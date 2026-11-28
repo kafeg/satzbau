@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 import { type AnyExercise, EXERCISES } from '../core/exercises/index.ts'
-import { type Card, type Overview, build, overview, steps } from '../core/lesson.ts'
+import { type Card, type Overview, build, fieldOf, overview, steps } from '../core/lesson.ts'
 import { pool } from '../core/pool.ts'
 import { type Lesson as L, start } from '../core/run.ts'
 import { type Memory, apply, empty, init, replay } from '../core/srs.ts'
@@ -87,10 +87,10 @@ export function App() {
   }, [])
 
   const theme = data?.themes.find((t) => t.id === themeId)
-  const words = useMemo(() => (data ? pool(data.nouns, level, theme) : []), [data, level, theme])
+  const words = useMemo(() => (data ? pool(data.words, level, theme) : []), [data, level, theme])
   const where = useMemo(() => {
     const of = new Map(data?.themes.flatMap((t) => t.words.map((id) => [id, t.title] as const)))
-    const lv = new Map(data?.nouns.map((w) => [w.id, w.level]))
+    const lv = new Map(data?.words.map((w) => [w.id, w.level]))
     return (id: string) => [of.get(id), lv.get(id)].filter(Boolean).join(' · ')
   }, [data])
   // screen в зависимостях: «пора» пересчитывается при каждом возврате на главную
@@ -106,7 +106,7 @@ export function App() {
   }
 
   // подачи урока: для «во фразе» нужна фраза с пропуском по полю упражнения (docs/app.md, «Подача»)
-  const can = (how: How, c: Card) => how !== 'phrase' || !!data?.cloze(c.word.id, c.ex.field)
+  const can = (how: How, c: Card) => how !== 'phrase' || !!data?.cloze(c.word.id, fieldOf(c))
   const lessonOf = (cards: Card[]) => start(steps(cards, mem ?? empty(), can))
 
   const begin = (extra: number, only?: string) => {
@@ -221,6 +221,7 @@ export function App() {
       <Home
         level={level}
         theme={title}
+        themed={!!theme}
         ov={ov}
         each={each}
         onPick={() => setScreen({ k: 'pick' })}

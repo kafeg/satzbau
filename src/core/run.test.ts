@@ -1,8 +1,9 @@
 import { expect, test } from 'vitest'
+import { conj } from './exercises/conj.ts'
 import { gender } from './exercises/gender.ts'
 import type { Card, Step } from './lesson.ts'
 import { answer, current, done, firstTry, next, start } from './run.ts'
-import { noun } from './test-words.ts'
+import { FAHREN, noun } from './test-words.ts'
 
 const card = (l: string, fresh = true): Card => ({ ex: gender, word: noun(l), fresh })
 const one = (c: Card): Step => ({ how: 'word', cards: [c], retry: false })
@@ -36,4 +37,10 @@ test('раскладка: каждая ошибочная карточка во�
     { how: 'word', cards: [six[4]], retry: true },
   ])
   expect(firstTry(l)).toBe(4)
+})
+
+test('повтор ошибки «все лица» спрашивает неверное лицо', () => {
+  const c: Card = { ex: conj, word: FAHREN, fresh: false, q: '1s' }
+  const l = answer(start([{ how: 'board', cards: [c], retry: false }]), [false], ['2p'])
+  expect(l.steps[1]).toEqual({ how: 'word', cards: [{ ...c, q: '2p' }], retry: true })
 })

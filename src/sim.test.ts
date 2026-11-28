@@ -1,24 +1,38 @@
 // Прогон ученика на 120 дней по настоящей базе и ядру урока (сначала `npm run data`). Проверяет подачи,
-// урок, повторы и перенос журнала; и что слова других частей речи в базе не меняют уроки существительных.
+// урок, повторы и перенос журнала у всех упражнений (род, множественное, спряжение); и что глаголы в базе не меняют
+// уроки упражнений на существительные.
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import initSqlJs, { type Database } from 'sql.js'
 import { expect, test } from 'vitest'
-import { EXERCISES } from './core/exercises/index.ts'
+import { type AnyExercise, EXERCISES } from './core/exercises/index.ts'
 import { ORDER } from './core/exercises/gender.ts'
 import { right as plRight, typesFor, plural as plEx } from './core/exercises/plural.ts'
-import { type Card, type Step, build, freshToday, overview, steps } from './core/lesson.ts'
+import { type Card, type Question, type Step, build, fieldOf, freshToday, overview, questions, results, steps } from './core/lesson.ts'
 import { pool } from './core/pool.ts'
 import { answer, cards as lessonCards, current, done, next, start } from './core/run.ts'
 import { type Memory, apply, dueIn, empty, init, replay } from './core/srs.ts'
 import type { Answer, How, Level } from './core/types.ts'
+import { type Person, at, presForms } from './core/verb.ts'
 import { type Data, open } from './store/db.ts'
 import { parse } from './store/transfer.ts'
 
 const DAY = 86_400_000
 const DAYS = 120
 
-function simulate(data: Data) {
+// ответ ученика на строку шага: верный или первый неверный вариант (у глагола с одной формой на все лица — верный)
+function reply({ card: c, q }: Question, ok: boolean): unknown {
+  const w = c.word
+  if (c.ex.id === 'gender' && w.pos === 'noun') return ok ? w.gender[0]! : ORDER.find((x) => !w.gender.includes(x))!
+  if (c.ex.id === 'plural' && w.pos === 'noun') return typesFor(w.lemma).find((t) => plRight(w, t) === ok) ?? typesFor(w.lemma)[0]
+  if (c.ex.id === 'conj' && w.pos === 'verb') {
+    const mine = w.pres[at(q as Person)]!
+    return { p: q, f: ok ? mine[0] : (presForms(w).find((f) => !mine.includes(f)) ?? mine[0]) }
+  }
+  throw new Error(`нет ответа для ${c.ex.id}`)
+}
+
+function simulate(data: Data, exercises: AnyExercise[] = EXERCISES) {
   // детерминированная случайность
   let seed = 42
   const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2 ** 31) / 2 ** 31)
@@ -34,12 +48,15 @@ function simulate(data: Data) {
   const hintOk = (wid: string, f: string) => data.hint(wid, f)?.ok === true
   const pOk = (c: Card, how: How, overdue: number) => {
     const s = skill.get(`${c.ex.id} ${c.word.id}`) ?? 0
-    let p = s === 0 ? (c.ex.id === 'gender' ? (hintOk(c.word.id, 'gender') ? 0.75 : 0.4) : hintOk(c.word.id, 'plural') ? 0.6 : 0.3) : 0.95 - 0.4 * 0.6 ** s
+    const first = c.ex.id === 'gender' ? (hintOk(c.word.id, 'gender') ? 0.75 : 0.4) : c.ex.id === 'plural' ? (hintOk(c.word.id, 'plural') ? 0.6 : 0.3) : 0.7
+    let p = s === 0 ? first : 0.95 - 0.4 * 0.6 ** s
     if (overdue > 7) p -= 0.1
     if (how === 'phrase') p += 0.03
     return Math.max(0.05, Math.min(0.98, p))
   }
-  const can = (how: How, c: Card) => how !== 'phrase' || !!data.cloze(c.word.id, c.ex.id)
+  const can = (how: How, c: Card) => how !== 'phrase' || !!data.cloze(c.word.id, fieldOf(c))
+  // подачи по упражнениям: ex how → число строк журнала
+  const hows = new Map<string, number>()
 
   let mem: Memory = empty()
   const journal: Answer[] = []
@@ -51,14 +68,15 @@ function simulate(data: Data) {
     const day0 = T0 + d * DAY + 19 * 3600_000
     const skip = (d >= 60 && d <= 66) || rnd() < 0.1
     if (d === 75) level = 'A2'
-    const words = pool(data.nouns, level)
-    const ov0 = overview(words, EXERCISES, mem, day0)
+    const words = pool(data.words, level)
+    const ov0 = overview(words, exercises, mem, day0)
     const row: Record<string, number | string | boolean> = { d, level, skip, due: ov0.due.length, fresh: freshToday(ov0), lessons: 0, cards: 0, ok: 0, word: 0, phrase: 0, board: 0, boardSteps: 0, retries: 0, extra: 0 }
     if (!skip) {
       let t = day0
       for (let k = 0; k < 8; k++) {
-        const only = d % 5 === 0 && k === 0 ? 'gender' : undefined
-        const exs = only ? EXERCISES.filter((e) => e.id === only) : EXERCISES
+        const only = k === 0 && d % 5 === 0 ? 'gender' : k === 0 && d % 5 === 2 ? 'conj' : undefined
+        const exs = only ? exercises.filter((e) => e.id === only) : exercises
+        if (exs.length === 0) break
         const ov = overview(words, exs, mem, t)
         let extra = 0
         let cards = build(ov, rnd, 0)
@@ -71,31 +89,42 @@ function simulate(data: Data) {
         // одно слово — один раз за урок
         const ids = cards.map((c) => c.word.id)
         if (new Set(ids).size !== ids.length) issues.push(`d${d}: слово дважды в уроке`)
-        const ss = steps(cards, mem, can)
+        const ss = steps(cards, mem, can, rnd)
         for (const s of ss) {
-          if (s.cards.some((c) => c.fresh) && s.how !== 'word') issues.push(`d${d}: новое не основной подачей (${s.how})`)
-          if (s.how === 'phrase' && !data.cloze(s.cards[0]!.word.id, s.cards[0]!.ex.id)) issues.push(`d${d}: phrase без фразы`)
-          if (s.how === 'board' && (s.cards.length !== 6 || s.cards.some((c) => c.ex.id !== 'gender'))) issues.push(`d${d}: раскладка не из шести повторов рода`)
+          const [c] = s.cards
+          if (s.cards.some((x) => x.fresh) && s.how !== 'word') issues.push(`d${d}: новое не основной подачей (${s.how})`)
+          if (s.how === 'phrase' && !data.cloze(c!.word.id, fieldOf(c!))) issues.push(`d${d}: phrase без фразы`)
+          if (c!.ex.id === 'conj' && !c!.q) issues.push(`d${d}: у спряжения нет лица`)
+          const words6 = s.cards.length === 6 && s.cards.every((x) => x.ex.id === 'gender')
+          const persons = s.cards.length === 1 && c!.ex.id === 'conj'
+          if (s.how === 'board' && !words6 && !persons) issues.push(`d${d}: раскладка не из шести повторов рода и не «все лица»`)
           if (s.how !== 'board' && s.cards.length !== 1) issues.push(`d${d}: шаг ${s.how} из ${s.cards.length} карточек`)
         }
         let l = start(ss)
         while (!done(l)) {
           const s: Step = current(l)!
-          const oks = s.cards.map((c) => rnd() < pOk(c, s.how, -(dueIn(mem, c.ex.id, c.word.id, t) ?? 0)))
+          const qs = questions(s)
+          // ошибается ученик по карточке: у «все лица» — в одной строке
+          const cardOk = new Map(s.cards.map((c) => [c, rnd() < pOk(c, s.how, -(dueIn(mem, c.ex.id, c.word.id, t) ?? 0))]))
+          const wrongRow = new Map(s.cards.map((c) => [c, qs.findIndex((x) => x.card === c) + Math.floor(rnd() * qs.filter((x) => x.card === c).length)]))
+          const as = qs.map((x, k) => reply(x, cardOk.get(x.card)! || wrongRow.get(x.card) !== k))
+          const res = results(s, as)
           if (s.retry && s.how !== 'word') issues.push(`d${d}: повтор ошибки не основной подачей`)
+          if (s.retry && s.cards[0]!.ex.id === 'conj' && !s.cards[0]!.q) issues.push(`d${d}: повтор спряжения без лица`)
           if (!s.retry) {
             row[s.how] = (row[s.how] as number) + s.cards.length
             if (s.how === 'board') row.boardSteps = (row.boardSteps as number) + 1
-            s.cards.forEach((c, i) => {
-              const g = c.ex.id === 'gender' ? (oks[i] ? c.word.gender[0]! : ORDER.find((x) => !c.word.gender.includes(x))!) : 'e'
-              const a: Answer = { t, ex: c.ex.id, word: c.word.id, ok: oks[i] ? 1 : 0, given: g, how: s.how }
+            for (const r of res) {
+              const c = r.card
+              const a: Answer = { t, ex: c.ex.id, word: c.word.id, ok: r.ok ? 1 : 0, given: r.given, how: s.how }
+              hows.set(`${c.ex.id} ${s.how}`, (hows.get(`${c.ex.id} ${s.how}`) ?? 0) + 1)
               journal.push(a)
               mem = apply(mem, a)
-              if (oks[i]) skill.set(`${c.ex.id} ${c.word.id}`, (skill.get(`${c.ex.id} ${c.word.id}`) ?? 0) + 1)
+              if (r.ok) skill.set(`${c.ex.id} ${c.word.id}`, (skill.get(`${c.ex.id} ${c.word.id}`) ?? 0) + 1)
               t += 6000
-            })
+            }
           } else row.retries = (row.retries as number) + 1
-          l = next(answer(l, oks))
+          l = next(answer(l, res.map((r) => r.ok), res.map((r) => r.q)))
         }
         row.lessons = (row.lessons as number) + 1
         row.cards = (row.cards as number) + lessonCards(l).length
@@ -103,12 +132,12 @@ function simulate(data: Data) {
         t += 60_000
       }
     }
-    const end = overview(words, EXERCISES, mem, day0 + 4 * 3600_000)
+    const end = overview(words, exercises, mem, day0 + 4 * 3600_000)
     Object.assign(row, { learned: end.words.learned, learning: end.words.learning, untouched: end.words.untouched, dueLeft: end.due.length })
     days.push(row)
   }
 
-  return { journal, issues, mem, days }
+  return { journal, issues, mem, days, hows }
 }
 
 let SQL: Awaited<ReturnType<typeof initSqlJs>>
@@ -117,7 +146,21 @@ const base = (): Database => new SQL.Database(gunzipSync(readFileSync('build/sat
 test('ученик 120 дней', async () => {
   await init()
   SQL = await initSqlJs()
-  const { journal, issues, mem } = simulate(open(base()))
+  const { journal, issues, mem, hows } = simulate(open(base()))
+  // доли подач по упражнениям — для docs/app.md, «Подача»
+  for (const ex of EXERCISES) {
+    const mine = [...hows].filter(([k]) => k.startsWith(`${ex.id} `))
+    const n = mine.reduce((a, [, v]) => a + v, 0)
+    console.log(ex.id, n, mine.map(([k, v]) => `${k.split(' ')[1]} ${Math.round((100 * v) / n)}%`).join(', '))
+  }
+  expect(journal.some((a) => a.ex === 'conj' && a.how === 'board')).toBe(true)
+  expect(journal.some((a) => a.ex === 'conj' && a.how === 'phrase')).toBe(true)
+  // после ошибки спряжения следующий ответ карточки — то же лицо
+  const byCard = new Map<string, Answer[]>()
+  for (const a of journal.filter((x) => x.ex === 'conj')) byCard.set(a.word, [...(byCard.get(a.word) ?? []), a])
+  for (const xs of byCard.values())
+    for (let i = 1; i < xs.length; i++)
+      if (!xs[i - 1]!.ok && xs[i]!.how !== 'board') expect(xs[i]!.given.split(':')[0], xs[i]!.word).toBe(xs[i - 1]!.given.split(/[: ]/)[0])
   // журнал проигрывается так же, как копился; перенос файлом сохраняет подачу
   const again = replay(journal)
   expect([...again.cards.keys()].sort()).toEqual([...mem.cards.keys()].sort())
@@ -128,12 +171,13 @@ test('ученик 120 дней', async () => {
   expect(issues).toEqual([])
 }, 600_000)
 
-test('глаголы в базе не меняют уроки существительных: журнал тот же, что без строк глаголов', async () => {
+test('глаголы в базе не меняют уроки упражнений на существительные: журнал тот же, что без строк глаголов', async () => {
   await init()
   SQL ??= await initSqlJs()
   const db = base()
+  const nouns = EXERCISES.filter((e) => e.pos === 'noun')
   expect(db.exec("SELECT count(*) FROM words WHERE pos = 'verb'")[0]!.values[0]![0]).toBeGreaterThan(700)
-  const withVerbs = simulate(open(db)).journal
+  const withVerbs = simulate(open(db), nouns).journal
   db.run("DELETE FROM words WHERE pos = 'verb'")
-  expect(simulate(open(db)).journal).toEqual(withVerbs)
+  expect(simulate(open(db), nouns).journal).toEqual(withVerbs)
 }, 600_000)

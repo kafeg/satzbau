@@ -1,6 +1,7 @@
 """Фраза для пропуска (docs/app.md, «Подача»): подача «во фразе» спрашивает поле слова пропуском в настоящей фразе.
 
-Таблица GAPS — «поле → как найти пропуск»: функция (слово, фраза, формы глаголов) → номер токена-пропуска или None.
+Таблица GAPS — «поле → часть речи и как найти пропуск»: функция (слово, фраза, формы глаголов) → номер
+токена-пропуска или None. Поле с лицом — pres:2s: Präsens во втором лице ед. ч.
 
 Род: слово стоит первым с определённым артиклем в единственном числе. Тогда артикль равен роду,
 и проверка однозначна без разметки падежа: «Der Frau» (дательный) и «Die Tische» (множественное)
@@ -14,7 +15,16 @@
 «Gefahren bin ich.» — глагол, а не множественное. Артикль единственного числа прямо перед формой («ein Häfen») —
 ошибка фразы или разметки. Форма равна единственному числу (Fenster, Ski) — множественное видно только по
 разметке, а она ошибается («Fenster oder Gang?»): берём, только если прямо перед формой числительное или
-артикль, прилагательное во множественном («die Fenster», «drei Lehrer»).
+артикль, прилагательное во множественном того же падежа («die Fenster», «drei Lehrer»; в «fahren alle Ski» alle —
+подлежащее: падеж другой).
+
+Präsens по лицу: пропуск — токен этой записи в Präsens с этим лицом (по разметке, и форма — из pres записи), а лицо
+видно по местоимению-подлежащему прямо перед или после пропуска: ich, du, er/es/man, wir, ihr, Sie не в начале
+предложения (там это и sie). sie не берём — она и 3 л. ед. ч., и мн. ч.: форма в пропуске не однозначна. Imperativ не подходит: «Bitte iss
+etwas!» — без подлежащего, а «Lesen Sie weiter!», «Fahren wir!» разметка путает с Präsens — глагол первым в
+предложении (в начале фразы, после знака или bitte), подлежащее за ним, и это не вопрос. Глагол во фразе один раз, и ни один другой токен не равен
+форме Präsens этого глагола — иначе он выдал бы ответ. У отделяемого пропуска нет: на кнопках форма целиком
+(«stehst auf»), а в пропуск встала бы только её первая часть («Er ___ um 7 Uhr auf.»).
 
 Порядок: сначала русский перевод человека, потом любой русский; потом проще — самое редкое слово фразы
 (сущ. и глаголы, по freq слов базы, слово не из базы — редкое; спрашиваемое слово не считается); потом Tatoeba, потом короче.
@@ -68,7 +78,8 @@ def plural_gap(word, s, verbs=frozenset()):
     before = tok[i - 1] if i > 0 else None
     if before and before[2] == 'DET' and 'Number=Sing' in before[3]:
         return None
-    if text == word['lemma'] and not (before and (before[2] == 'NUM' or (before[2] in ('DET', 'ADJ') and 'Number=Plur' in before[3]))):
+    if text == word['lemma'] and not (before and (before[2] == 'NUM' or (
+            before[2] in ('DET', 'ADJ') and 'Number=Plur' in before[3] and _same_case(before[3], morph)))):
         return None
     ends = tuple(f.lower() for f in forms)
     if any(t[0].lower().endswith(ends) for k, t in enumerate(tok) if k != i):
@@ -76,7 +87,53 @@ def plural_gap(word, s, verbs=frozenset()):
     return i
 
 
-GAPS = {'gender': gender_gap, 'plural': plural_gap}
+def _feat(morph, name):
+    return next((x.split('=', 1)[1] for x in morph.split('|') if x.startswith(name + '=')), None)
+
+
+def _same_case(a, b):
+    """Падеж у обоих токенов совпадает (или у одного не размечен)."""
+    x, y = _feat(a, 'Case'), _feat(b, 'Case')
+    return not x or not y or x == y
+
+
+PERSONS = ('1s', '2s', '3s', '1p', '2p', '3p')
+# местоимение-подлежащее, по которому видно лицо; sie — и 3 л. ед. ч., и мн. ч.: не берём
+SUBJECT = {'1s': {'ich'}, '2s': {'du'}, '3s': {'er', 'es', 'man'}, '1p': {'wir'}, '2p': {'ihr'}, '3p': {'Sie'}}
+# после них начинается предложение: Sie там может быть и sie
+OPEN = {'.', '!', '?', ':', ';', '„', '“', '"', '«', '»', '–', '-'}
+
+
+def pres_gap(p):
+    def gap(word, s, verbs=frozenset()):
+        """Номер токена-пропуска во фразе s для формы Präsens лица p глагола word или None."""
+        tok = s['tok']
+        if word.get('sep') or len(tok) < 3:
+            return None
+        mine = [i for i, t in enumerate(tok) if t[4] == word['id']]
+        if len(mine) != 1:
+            return None
+        i = mine[0]
+        text, _, upos, morph, _ = tok[i]
+        if upos not in ('VERB', 'AUX') or _feat(morph, 'Mood') != 'Ind' or _feat(morph, 'Tense') != 'Pres' \
+                or _feat(morph, 'VerbForm') != 'Fin' or (_feat(morph, 'Person'), _feat(morph, 'Number')) != (p[0], 'Sing' if p[1] == 's' else 'Plur'):
+            return None
+        forms = {x.split(' ')[0] for xs in word['pres'] for x in xs}
+        if (text if i else text[0].lower() + text[1:]) not in word['pres'][PERSONS.index(p)]:
+            return None
+        if any(t[0].lower() in {f.lower() for f in forms} for k, t in enumerate(tok) if k != i):
+            return None
+        subj = [k for k in (i - 1, i + 1) if 0 <= k < len(tok) and tok[k][2] == 'PRON' and _feat(tok[k][3], 'Case') in (None, 'Nom')
+                and (tok[k][0] if k else tok[k][0].lower()) in SUBJECT[p] and not (p == '3p' and (k == 0 or tok[k - 1][0] in OPEN))]
+        first = i == 0 or tok[i - 1][2] == 'PUNCT' or tok[i - 1][0].lower() == 'bitte'
+        if subj == [i + 1] and first and tok[-1][0] != '?':
+            return None
+        return i if subj else None
+    return gap
+
+
+# поле → (часть речи, как найти пропуск)
+GAPS = {'gender': ('noun', gender_gap), 'plural': ('noun', plural_gap), **{f'pres:{p}': ('verb', pres_gap(p)) for p in PERSONS}}
 
 
 RARE = 60000

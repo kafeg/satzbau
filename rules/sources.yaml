@@ -36,3 +36,12 @@ de-wikt-nis:
 en-wikt-lein:
   url: https://en.wiktionary.org/wiki/-lein
   license: CC BY-SA 4.0
+de-wp-konj:
+  url: https://de.wikipedia.org/wiki/Deutsche_Konjugation
+  license: CC BY-SA 4.0
+de-wp-personalendung:
+  url: https://de.wikipedia.org/wiki/Personalendung
+  license: CC BY-SA 4.0
+en-wp-conj:
+  url: https://en.wikipedia.org/wiki/German_conjugation
+  license: CC BY-SA 4.0

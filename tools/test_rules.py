@@ -87,6 +87,21 @@ class Guard(unittest.TestCase):
             rule(rules, 'pl-in')['when']['gender'] = ['x']
         self.assertIn('rule-schema', run(m))
 
+    def test_present_ending_needs_a_person(self):
+        def m(rules, stats, sources):
+            del rule(rules, 'pres-2s')['when']['person']
+        self.assertIn('rule-schema', run(m))
+
+    def test_person_condition_only_for_present(self):
+        def m(rules, stats, sources):
+            rule(rules, 'suffix-ung')['when'] = {'person': '2s'}
+        self.assertIn('rule-schema', run(m))
+
+    def test_unknown_person(self):
+        def m(rules, stats, sources):
+            rule(rules, 'pres-2s')['when']['person'] = '4s'
+        self.assertIn('rule-schema', run(m))
+
     def test_unknown_plural_type(self):
         def m(rules, stats, sources):
             rule(rules, 'pl-ung')['then'] = {'plural': '-en'}
@@ -183,6 +198,41 @@ class PluralChoice(unittest.TestCase):
 
     def test_form_outside_types_has_no_hint(self):
         self.assertIsNone(self.hint('Museum', 'n', 'Museen'))
+
+
+class PresentChoice(unittest.TestCase):
+    """Окончание Präsens: подсказка по лицу (pres:2s), форма кончается окончанием правила."""
+    def hint(self, lemma, pres, past, pp, p):
+        rules, stats, heads, _ = REAL
+        w = {'lemma': lemma, 'pres': [[x] for x in pres], 'past': [past], 'pp': [pp]}
+        return hints.hint(w, f'pres:{p}', rules, stats, heads)
+
+    FAHREN = ('fahren', ['fahre', 'fährst', 'fährt', 'fahren', 'fahrt', 'fahren'], 'fuhr', 'gefahren')
+
+    def test_regular_and_vowel_change(self):
+        self.assertEqual(self.hint('lernen', ['lerne', 'lernst', 'lernt', 'lernen', 'lernt', 'lernen'], 'lernte', 'gelernt', '3s'),
+                         {'rule': 'pres-3s', 'ok': True, 'head': None})
+        # смена гласной окончание не меняет: fährst — -st
+        self.assertEqual(self.hint(*self.FAHREN, '2s'), {'rule': 'pres-2s', 'ok': True, 'head': None})
+
+    def test_separable_form_without_particle(self):
+        self.assertTrue(self.hint('aufstehen', ['stehe auf', 'stehst auf', 'steht auf', 'stehen auf', 'steht auf', 'stehen auf'],
+                                  'stand auf', 'aufgestanden', '2s')['ok'])
+
+    def test_exception_is_named(self):
+        # основа на -ß: du heißt — без -s
+        self.assertEqual(self.hint('heißen', ['heiße', 'heißt', 'heißt', 'heißen', 'heißt', 'heißen'], 'hieß', 'geheißen', '2s'),
+                         {'rule': 'pres-2s', 'ok': False, 'head': None})
+        self.assertFalse(self.hint('wandern', ['wandere', 'wanderst', 'wandert', 'wandern', 'wandert', 'wandern'],
+                                   'wanderte', 'gewandert', '1p')['ok'])
+
+    def test_irregular_has_no_hint(self):
+        self.assertIsNone(self.hint('sein', ['bin', 'bist', 'ist', 'sind', 'seid', 'sind'], 'war', 'gewesen', '2s'))
+        self.assertIsNone(self.hint('können', ['kann', 'kannst', 'kann', 'können', 'könnt', 'können'], 'konnte', 'gekonnt', '2s'))
+
+    def test_noun_has_no_present(self):
+        rules, stats, heads, _ = REAL
+        self.assertIsNone(hints.hint({'lemma': 'Tisch', 'gender': ['m'], 'plural': ['Tische']}, 'pres:2s', rules, stats, heads))
 
 
 if __name__ == '__main__':

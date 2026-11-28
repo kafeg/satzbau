@@ -7,7 +7,7 @@
 ## Файлы
 | что | где |
 |---|---|
-| правила по полям слова | `rules/gender.yaml` (род), `rules/plural.yaml` (тип множественного) |
+| правила по полям слова | `rules/gender.yaml` (род), `rules/plural.yaml` (тип множественного), `rules/pres.yaml` (окончание Präsens по лицу) |
 | источники | `rules/sources.yaml`: адрес и лицензия |
 | доля правила на всём словаре | `evidence/rules.jsonl` — `tools/import_rules.py` по `data/raw` |
 | последняя часть сложных слов базы | `evidence/heads.jsonl` — тот же скрипт, `dewikt` и `enwikt`; её род и тип множественного |
@@ -24,6 +24,10 @@
     - {src: en-wp-gender, at: Noun forms, find: "''-ung,''"}
     - {src: de-wp-genus, at: Deklinationsklasse, find: "''-ung''<sup>''(f)''</sup>"}
 ```
+- `person` — лицо Präsens (`1s` … `3p`), только у правил окончаний (`then: {pres: -st}`): «du → -st». Значение слова —
+  его основная форма лица без приставки; правило верно, если форма кончается окончанием правила (liest → -t; du heißt —
+  исключение из -st, wir wandern — из -en). У неправильного глагола (sein, kann; класс — `verb_class`) значения нет:
+  его формы учат наизусть, подсказки нет. Имя подсказки — поле и лицо: `pres:2s`.
 - `suffix` — слово кончается так (без учёта регистра) и длиннее окончания хотя бы на две буквы.
   Это окончание, а не суффикс: der Sprung попадает под -ung и становится исключением.
 - `list` — закрытый список слов (времена года и месяцы, дни недели, стороны света, алкогольные
@@ -83,6 +87,10 @@
 
 Подсказка показывает силу и долю: «-e → die · чаще всего, 87% слов словаря».
 
+Окончания Präsens — доля по основной форме лица всех глаголов `dewikt` (≈14 тысяч): ich -e 98%, du -st 94% (основа на
+s, ß, z: du heißt), er -t 99,5%, wir -en 83% (на -eln, -ern: wir wandern), ihr -t 100%, sie -en 83%. Источники —
+de.wikipedia «Deutsche Konjugation» и «Personalendung», en.wikipedia «German conjugation».
+
 ## Подсказка для слова
 Подсказка считается при сборке базы, а не при ответе: приложение только читает её из `hints`.
 Ответ проверяется по фактам слова (`docs/app.md`, «Упражнение»), правило лишь объясняет. Подсказкой
@@ -95,7 +103,7 @@
 подсказки: короткие частые слова (der Tisch) учат с артиклем, das Regal → Regale — с формой.
 Подсказка показывается и при верном, и при неверном ответе.
 
-В `hints` у слова до одной строки на поле: `field` — `gender` или `plural`; приложение берёт её
+В `hints` у слова до одной строки на поле: `field` — `gender`, `plural` или `pres:2s` (по лицу); приложение берёт её
 так: `data.hint(word.id, 'plural')`.
 
 ## Проверки
@@ -112,7 +120,8 @@
 правиле о роде, тип множественного вне типов — и ждёт ошибку; проверяет разбор типа
 множественного и выбор подсказки на настоящих словах: род (Zeitung, Kinderzimmer, Auge, Kuchen,
 Montag, Norden, Wein; Bier — исключение), множественное (Zeitung, Mädchen, Lampe, Lehrerin,
-Kinderzimmer, Tisch, Charakter; исключения Hand, Käse, Garten, Rucksack, Mann; без правила Regal).
+Kinderzimmer, Tisch, Charakter; исключения Hand, Käse, Garten, Rucksack, Mann; без правила Regal), окончания Präsens
+(lernen, fahren, aufstehen; исключения heißen, wandern; у sein и können подсказки нет).
 
 `tools/check_sources.py` (нужна сеть, не в CI; при правке `rules/`): открывает каждую страницу,
 находит раздел `at` и строку `find`.

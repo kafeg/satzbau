@@ -1,6 +1,7 @@
 // Варианты ответа и клавиши 1…N. После ответа: нажатая — зелёная (верно) или красная с подписью «ты»;
 // при ошибке верная — зелёная пунктирная рамка с подписью «верно»; остальные приглушены (docs/app.md).
 import { type CSSProperties, type ReactNode, useEffect } from 'react'
+import { fitLen } from './fit.ts'
 
 // tone — класс ответа в строке раскладки (Board); show — как нарисовать подпись, если не текстом
 export type Option = { label: string; tone?: string; show?: ReactNode }
@@ -32,7 +33,7 @@ export function Choices({ options, chosen, right, onPick }: Props) {
   const { cols, small } = layout(options.map((o) => o.label))
   const ok = done && chosen === right
   return (
-    <div className={`choices ${small ? 'small' : ''}`} style={{ '--cols': cols } as CSSProperties}>
+    <div className={`choices ${small ? 'small' : ''} ${cols === 1 ? 'one' : ''}`} style={{ '--cols': cols, '--len': fitLen(options.map((o) => o.label)) } as CSSProperties}>
       {options.map((o, i) => {
         const cls = !done ? '' : i === chosen ? `me ${ok ? 'ok' : 'bad'}` : i === right ? 'right' : 'dim'
         const cap = !done || ok ? null : i === chosen ? 'ты' : i === right ? 'верно' : null

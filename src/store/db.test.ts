@@ -3,19 +3,23 @@ import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import initSqlJs from 'sql.js'
 import { beforeAll, expect, test } from 'vitest'
+import { conj } from '../core/exercises/conj.ts'
 import { gender } from '../core/exercises/gender.ts'
 import { EXERCISES } from '../core/exercises/index.ts'
 import { parse, plural, typeLabel } from '../core/exercises/plural.ts'
 import { pool } from '../core/pool.ts'
 import { around } from '../core/text.ts'
-import { LEVELS } from '../core/types.ts'
+import { LEVELS, type Verb } from '../core/types.ts'
+import { PERSONS, at, verbClass } from '../core/verb.ts'
 import { type Data, open } from './db.ts'
 
 let data: Data
+let db: import('sql.js').Database
 
 beforeAll(async () => {
   const SQL = await initSqlJs()
-  data = open(new SQL.Database(gunzipSync(readFileSync('build/satzbau.sqlite.gz'))))
+  db = new SQL.Database(gunzipSync(readFileSync('build/satzbau.sqlite.gz')))
+  data = open(db)
 })
 
 test('в базе есть источники, а версии нет: база меняется только с данными', () => {
@@ -55,7 +59,7 @@ test('в каждом примере подсвечивается именно �
   const miss: string[] = []
   let n = 0
   for (const w of data.nouns) {
-    const ex = data.example(w.id, 'sg')
+    const ex = data.example(w.id, ['Number=Sing'])
     if (!ex) continue
     n++
     if (around(ex.de, ex.word, ex.nth)[1] !== ex.word) miss.push(`${w.id}: ${ex.de}`)
@@ -69,7 +73,7 @@ test('множественное: почти все формы в пяти ти�
   expect(fit.length).toBeGreaterThan(1900)
   let n = 0
   for (const w of fit) {
-    const ex = data.example(w.id, 'pl')
+    const ex = data.example(w.id, ['Number=Plur'])
     if (!ex) continue
     n++
     expect(around(ex.de, ex.word, ex.nth)[1]).toBe(ex.word)
@@ -78,7 +82,7 @@ test('множественное: почти все формы в пяти ти�
 })
 
 test('пример к роду — со словом в единственном числе: Lampe — не «Lampen»', () => {
-  expect(data.example('n:Lampe', 'sg')?.word).toBe('Lampe')
+  expect(data.example('n:Lampe', ['Number=Sing'])?.word).toBe('Lampe')
 })
 
 test('фраза для пропуска: в начале артикль рода, дальше слово, пропуск и слово находятся в тексте', () => {
@@ -153,5 +157,72 @@ test('глагол читается тем же путём, что сущест�
   expect(data.words.find((w) => w.id === 'v:aufstehen')).toMatchObject({ sep: true, pp: ['aufgestanden'] })
   // nouns — те же слова, что words с pos noun: второго пути чтения нет
   expect(data.nouns).toEqual(data.words.filter((w) => w.pos === 'noun'))
-  for (const ex of EXERCISES) expect(verbs.filter(ex.fits)).toEqual([])
+  for (const ex of EXERCISES.filter((e) => e.pos === 'noun')) expect(verbs.filter(ex.fits)).toEqual([])
+  expect(data.nouns.filter(conj.fits)).toEqual([])
+})
+
+const courseVerbs = () => data.words.filter((w): w is Verb => w.pos === 'verb')
+
+test('класс глагола в ядре — тот же, что verb_class в tools/checks/verbs.py, на всех глаголах курса', () => {
+  const py = new Map(db.exec("SELECT id, vclass FROM words WHERE pos = 'verb' AND level IS NOT NULL")[0]!.values.map(([i, c]) => [i, c]))
+  const off: string[] = []
+  for (const w of courseVerbs()) {
+    const c = verbClass(w)
+    const ts = [c.cls, ...(c.vowel ? ['vowel'] : [])].sort().join(' ')
+    if (ts !== py.get(w.id)) off.push(`${w.id}: ${ts} ≠ ${py.get(w.id)}`)
+  }
+  expect(courseVerbs().length).toBeGreaterThan(1500)
+  expect(off).toEqual([])
+})
+
+test('спряжение: все глаголы курса с формами; возвратные — по фразам', () => {
+  const fit = courseVerbs().filter(conj.fits)
+  expect(fit.length).toBeGreaterThan(1500)
+  const refl = (id: string) => (data.words.find((w) => w.id === id) as Verb).refl
+  expect(refl('v:freuen')).toBe(true)
+  expect(refl('v:fahren')).toBe(false)
+})
+
+test('фраза для пропуска по лицу: пропуск — форма этого лица, местоимение рядом', () => {
+  const pron: Record<string, string[]> = { '1s': ['ich'], '2s': ['du'], '3s': ['er', 'es', 'man'], '1p': ['wir'], '2p': ['ihr'], '3p': ['Sie'] }
+  let n = 0
+  for (const w of courseVerbs().filter(conj.fits)) {
+    for (const p of PERSONS) {
+      const c = data.cloze(w.id, `pres:${p}`)
+      if (!c) continue
+      n++
+      const f = c.gap.text
+      expect(w.pres[at(p)]!.map((x) => x.toLowerCase()), w.id).toContain(f.toLowerCase())
+      expect(c.word).toBeNull()
+      const [a, , b] = around(c.de, f, c.gap.nth)
+      const near = [a.trim().split(/\s+/).pop(), b.trim().split(/[\s,.!?]+/)[0]].map((x) => x && (x === 'Sie' ? x : x.toLowerCase()))
+      expect(near.some((x) => x && pron[p]!.includes(x)), `${w.id} ${p}: ${c.de}`).toBe(true)
+    }
+  }
+  expect(n).toBeGreaterThan(2000)
+  expect(data.cloze('v:fahren', 'pres:2s')).not.toBeNull()
+})
+
+test('пример к спряжению — с этим лицом в Präsens; у отделяемого выделена приставка', () => {
+  const ex = data.example('v:fahren', ['Mood=Ind', 'Number=Sing', 'Person=2', 'Tense=Pres', 'VerbForm=Fin'])
+  expect(ex?.word.toLowerCase()).toBe('fährst')
+  const auf = data.example('v:aufstehen', ['Mood=Ind', 'Number=Sing', 'Person=3', 'Tense=Pres', 'VerbForm=Fin'], 'auf')
+  expect(auf?.word.toLowerCase()).toBe('steht')
+  expect(auf?.also?.text).toBe('auf')
+  expect(around(auf!.de, 'auf', auf!.also!.nth)[1]).toBe('auf')
+  // не Imperativ, который разметка путает с Präsens («Steht auf, Brüder!»)
+  for (const w of courseVerbs().filter((x) => x.level === 'A1'))
+    for (const p of PERSONS) {
+      const e = data.example(w.id, ['Mood=Ind', `Number=${p[1] === 's' ? 'Sing' : 'Plur'}`, `Person=${p[0]}`, 'Tense=Pres', 'VerbForm=Fin'])
+      if (e) expect(e.de.endsWith('!'), `${w.id} ${p}: ${e.de}`).toBe(false)
+    }
+})
+
+test('подсказка окончаний: у слабых и сильных — по лицу, у неправильных нет', () => {
+  expect(data.hint('v:lernen', 'pres:3s')).toMatchObject({ text: 'er/sie/es → -t', ok: true })
+  expect(data.hint('v:fahren', 'pres:2s')).toMatchObject({ text: 'du → -st', ok: true })
+  expect(data.hint('v:heißen', 'pres:2s')).toMatchObject({ ok: false })
+  expect(data.hint('v:sein', 'pres:2s')).toBeNull()
+  // неправильные по ядру — те же, что без подсказки в базе
+  for (const w of courseVerbs()) expect(!!data.hint(w.id, 'pres:1s') || verbClass(w).cls === 'irregular' || !w.pres[0]!.length, w.id).toBe(true)
 })

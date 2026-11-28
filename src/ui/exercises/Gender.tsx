@@ -10,18 +10,18 @@ import type { View } from './index.ts'
 // над словом и в пропуске фразы: выбранный, если он тоже верен (у слова с двумя родами), иначе верный
 const art = (w: Noun, given: G | null) => (given === null ? null : right(w, given) ? given : w.gender[0]!)
 
-export const gender: View<G> = {
+export const gender: View<G, Noun> = {
   // tone — артикль в строке раскладки цветом рода
   options: () => ORDER.map((g) => ({ a: g, label: ARTICLE[g], tone: `art g-${g}` })),
   art,
   ask: () => null,
   phrase: { fill: (w, given) => art(w, given)!, cue: () => null },
-  board: { title: 'Разложи по артиклям', place: 'before', row: (w) => w.lemma, said: (w) => `${ARTICLE[w.gender[0]!]} ${w.lemma}` },
+  board: { title: 'Разложи по артиклям', tag: (n) => `${n} слов`, place: 'before', row: (w) => w.lemma, said: (w) => `${ARTICLE[w.gender[0]!]} ${w.lemma}` },
   facts: (w) => {
     const [g, ...also] = w.gender
     return {
       forms: <NounForms word={w} also={also.map((x) => ARTICLE[x]).join(', ')} />,
-      number: 'sg',
+      morph: ['Number=Sing'],
       mark: `g-${g}`,
       rule: {
         own: <Art g={g!} />,

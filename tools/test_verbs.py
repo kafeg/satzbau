@@ -6,7 +6,7 @@
 import os, sys, unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import import_sentences as S, srcs  # noqa: E402
+import import_sentences as S, morph, srcs  # noqa: E402
 from checks import verbs, words  # noqa: E402
 
 
@@ -130,6 +130,24 @@ class Particle(unittest.TestCase):
         self.assertIsNone(morph.particle(auf, 'aufstehen'))
         self.assertEqual(morph.particle(gut, 'macht'), 'wieder gut')
         self.assertIsNone(morph.particle(gut, 'wiedergutmachen'))
+
+
+class Reflexive(unittest.TestCase):
+    """Возвратное местоимение во фразе — признак возвратного глагола в tools/build.py."""
+    @staticmethod
+    def t(text, upos='PRON', m=''):
+        return [text, text.lower(), upos, m, None]
+
+    def test_pronoun_of_the_subject(self):
+        habe = self.t('habe', 'AUX', 'Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin')
+        self.assertTrue(morph.reflexive([self.t('Ich'), habe, self.t('mich'), self.t('verspätet', 'VERB', 'VerbForm=Part')]))
+        beeil = self.t('Beeil', 'VERB', 'Mood=Imp|Number=Sing|Person=2|VerbForm=Fin')
+        self.assertTrue(morph.reflexive([beeil, self.t('dich')]))
+        self.assertTrue(morph.reflexive([self.t('Er'), self.t('freut', 'VERB'), self.t('sich')]))
+
+    def test_object_of_another_person_is_not_reflexive(self):
+        sieht = self.t('sieht', 'VERB', 'Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin')
+        self.assertFalse(morph.reflexive([self.t('Er'), sieht, self.t('mich')]))
 
 
 class Translations(unittest.TestCase):

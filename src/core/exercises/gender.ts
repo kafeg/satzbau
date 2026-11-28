@@ -13,6 +13,7 @@ export const gender: Exercise<Gender> = {
   id: 'gender',
   title: 'Род: der, die, das',
   // у слов только во множественном артикль множественного, а не род
+  pos: 'noun',
   fits: (w: Word): w is Noun => w.pos === 'noun' && w.number === 'sg' && w.gender.length > 0 && !('gender' in w.skip),
   check: right,
   key: (g) => g,

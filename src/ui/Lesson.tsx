@@ -1,7 +1,7 @@
 // Рамка урока (docs/app.md): полоса, счётчик, метка, панель ответа, «Дальше», Enter и Escape.
 // Вопрос рисует подача из общих частей ui/answer; упражнение даёт им только данные (VIEWS).
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import type { Step } from '../core/lesson.ts'
+import { type Result, type Step, fieldOf, questions, results } from '../core/lesson.ts'
 import type { How } from '../core/types.ts'
 import { type Lesson as L, answer, current, next } from '../core/run.ts'
 import type { Answer } from '../core/types.ts'
@@ -28,11 +28,12 @@ const KEEP: Record<How, boolean> = { word: true, phrase: true, board: false }
 
 function tagOf(step: Step): [string, boolean] {
   if (step.retry) return ['ещё раз', false]
-  if (step.how === 'board') return [`повтор · ${step.cards.length} слов`, false]
+  if (step.how === 'board') return [`повтор · ${viewOf(step.cards[0]!.ex.id).board!.tag(step.cards.length)}`, false]
   return step.cards[0]!.fresh ? ['новое', true] : ['повтор', false]
 }
 
-type Given = { as: unknown[]; oks: boolean[] }
+// as — ответы по строкам шага (questions), res — по карточкам
+type Given = { as: unknown[]; res: Result[] }
 type Props = { data: Data; lesson: L; where: (wordId: string) => string; onRecord: (a: Answer) => void; onDone: (l: L) => void; onClose: () => void }
 
 export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }: Props) {
@@ -43,14 +44,12 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
   const onAnswer = useCallback(
     (as: unknown[]) => {
       if (given || !step) return
-      const oks = step.cards.map((c, k) => c.ex.check(c.word, as[k] as never))
-      setGiven({ as, oks })
-      setLesson(answer(lesson, oks))
+      const res = results(step, as)
+      setGiven({ as, res })
+      setLesson(answer(lesson, res.map((r) => r.ok), res.map((r) => r.q)))
       if (step.retry) return
       const t = Date.now()
-      step.cards.forEach((c, k) =>
-        onRecord({ t, ex: c.ex.id, word: c.word.id, ok: oks[k] ? 1 : 0, given: c.ex.key(as[k] as never), how: step.how }),
-      )
+      for (const r of res) onRecord({ t, ex: r.card.ex.id, word: r.card.word.id, ok: r.ok ? 1 : 0, given: r.given, how: step.how })
     },
     [given, step, lesson, onRecord],
   )
@@ -76,14 +75,26 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
   }, [given, go, onClose])
 
   const card = step?.cards[0]
-  const cloze = useMemo(() => (card && step?.how === 'phrase' ? data.cloze(card.word.id, card.ex.field) : null), [data, card, step?.how])
+  const cloze = useMemo(() => (card && step?.how === 'phrase' ? data.cloze(card.word.id, fieldOf(card)) : null), [data, card, step?.how])
   if (!step || !card) return null
   const view = viewOf(card.ex.id)
   const [label, isNew] = tagOf(step)
   const tag = <span className={`tag ${isNew ? 'new' : ''}`}>{label}</span>
-  // в разборе: у одного слова — оно само, у раскладки — только ошибочные
-  const shown = given ? step.cards.map((c, k) => [c, given.as[k]] as const).filter((_, k) => step.cards.length === 1 || !given.oks[k]) : []
-  const options = view.options(card.word)
+  // строки шага: у раскладки из слов — карточки, у «все лица» — вопросы одной карточки; у остальных — одна
+  const qs = questions(step)
+  const optionsOf = (k: number) => view.options(qs[k]!.card.word, qs[k]!.q)
+  const options = optionsOf(0)
+  // в разборе: у одной карточки — она сама, у раскладки из слов — только ошибочные; ответы карточки — её неверные
+  // строки, а если все верны — все
+  const shown = given
+    ? given.res
+        .filter((r) => step.cards.length === 1 || !r.ok)
+        .map((r) => {
+          const all = qs.map((x, k) => [x, given.as[k]] as const).filter(([x]) => x.card === r.card).map(([, a]) => a)
+          const bad = all.filter((a) => !r.card.ex.check(r.card.word, a as never))
+          return [r.card, bad.length > 0 ? bad : all] as const
+        })
+    : []
   const pick = (i: number) => onAnswer([options[i]!.a])
   const mine = given ? (given.as[0] as never) : null
   const at = (a: never) => options.findIndex((o) => card.ex.key(o.a) === card.ex.key(a))
@@ -103,24 +114,28 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
       </header>
 
       {board ? (
-        // строки — слова шага, варианты — одни на все карточки раскладки (у рода — der, die, das)
+        // строки — вопросы шага; подписи вариантов одни на все строки (у рода — der, die, das; у «все лица» — формы глагола)
         <Board
           key={lesson.i}
           tag={tag}
           head={
-            <>
-              <div className="art-line" />
-              <div className="q">{board.title}</div>
-            </>
+            board.title ? (
+              <>
+                <div className="art-line" />
+                <div className="q">{board.title}</div>
+              </>
+            ) : (
+              <WordPrompt word={card.word} art={null} ask={null} />
+            )
           }
-          rows={step.cards.map((c) => board.row(c.word))}
+          rows={qs.map((x) => board.row(x.card.word, x.q))}
           place={board.place}
           options={options}
-          right={(k, i) => step.cards[k]!.ex.check(step.cards[k]!.word, options[i]!.a)}
+          right={(k, i) => qs[k]!.card.ex.check(qs[k]!.card.word, optionsOf(k)[i]!.a)}
           done={!!given}
           keep={keep}
-          said={step.cards.map((c) => board.said(c.word)).join(', ')}
-          onAnswer={(picks) => onAnswer(picks.map((i) => options[i]!.a))}
+          said={qs.map((x) => board.said(x.card.word, x.q)).join(', ')}
+          onAnswer={(picks) => onAnswer(picks.map((i, k) => optionsOf(k)[i]!.a))}
         />
       ) : (
         <>
@@ -129,7 +144,7 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
             {cloze ? (
               <PhrasePrompt cloze={cloze} fill={mine === null ? null : view.phrase!.fill(card.word, mine)} cue={view.phrase!.cue(card.word)} />
             ) : (
-              <WordPrompt word={card.word} art={view.art(card.word, mine)} ask={view.ask(card.word)} />
+              <WordPrompt word={card.word} art={view.art(card.word, mine)} ask={view.ask(card.word, card.q)} strong={!!card.q} />
             )}
             {/* «послушать» — одна, в углу карточки и только после ответа: фраза с ответом или показанные формы */}
             {given && <Say text={cloze ? cloze.de : view.said(card.word, mine)} />}
@@ -140,7 +155,7 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
               options={options}
               chosen={mine === null ? null : at(mine)}
               // верный ответ засчитан — это нажатая; иначе первая подходящая (у слова с двумя родами верен любой)
-              right={mine === null ? null : given!.oks[0] ? at(mine) : options.findIndex((o) => card.ex.check(card.word, o.a))}
+              right={mine === null ? null : given!.res[0]!.ok ? at(mine) : options.findIndex((o) => card.ex.check(card.word, o.a))}
               onPick={pick}
             />
           )}
@@ -149,9 +164,18 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
       )}
 
       {given && (
-        <AnswerPanel ok={given.oks.every(Boolean)} fill={!keep} onNext={go}>
-          {shown.map(([c, a]) => (
-            <WordFacts key={c.word.id} view={viewOf(c.ex.id)} field={c.ex.field} word={c.word} given={a} data={data} phrase={!!cloze} />
+        <AnswerPanel ok={given.res.every((r) => r.ok)} fill={!keep} onNext={go}>
+          {shown.map(([c, got]) => (
+            <WordFacts
+              key={c.word.id}
+              view={viewOf(c.ex.id)}
+              // подсказка правила — по вопросу строки; у «все лица» — по первому неверному лицу
+              field={fieldOf({ ...c, q: qs.find((x, k) => x.card === c && got.includes(given.as[k]))?.q ?? c.q })}
+              word={c.word}
+              got={got}
+              data={data}
+              phrase={!!cloze}
+            />
           ))}
         </AnswerPanel>
       )}

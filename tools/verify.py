@@ -63,13 +63,12 @@ def main():
     for i, n in ids.items():
         if n > 1:
             errors['id-dup'].append(f'{i}: {n} раз')
-    # темы и правила — пока только у существительных (docs/app.md, «Глагол в приложении»)
-    words = by['nouns']
+    # темы — только у существительных (docs/app.md, «Глагол в приложении»); правила — у всех частей речи
     if '--full' in sys.argv:
         full(errors)
     n = sentences.check_sentences(set(ids), errors)
-    n_themes = themes.check_themes(words, errors)
-    n_hints = rules.check_rules(words, errors, warnings)
+    n_themes = themes.check_themes(by['nouns'], errors)
+    n_hints = rules.check_rules([w for ws in by.values() for w in ws], errors, warnings)
     for name, ws in by.items():
         lv = collections.Counter(w.get('level') for w in ws)
         print(f'{name}: {len(ws)} (A1 {lv["A1"]}, A2 {lv["A2"]}, B1 {lv["B1"]}, вне курса {lv[None]})')

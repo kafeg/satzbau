@@ -9,7 +9,7 @@ import collections, json, urllib.parse
 import hints
 
 ALLOWED = ('wikipedia.org', 'wikibooks.org', 'wiktionary.org')
-WHEN = {'suffix', 'list', 'head'}
+WHEN = {'suffix', 'list', 'head', 'person'}
 
 
 def check_rules(words, errors, warnings):
@@ -37,6 +37,8 @@ def check_rules(words, errors, warnings):
             errors['rule-schema'].append(f'{rid}: then {then} — одно поле из {sorted(hints.FIELDS)} с допустимым значением')
         elif (v == 'head') != ('head' in r.get('when', {})):
             errors['rule-schema'].append(f'{rid}: «как у последней части» — только с условием head')
+        if ('person' in when) != (f == 'pres') or 'person' in when and when['person'] not in hints.PERSONS:
+            errors['rule-schema'].append(f'{rid}: окончание Präsens (pres) — только с условием person из {hints.PERSONS}')
         if 'list' in r.get('when', {}) and not r.get('title'):
             errors['rule-schema'].append(f'{rid}: у списка нужен title')
         srcs_ = r.get('sources', [])
@@ -54,7 +56,7 @@ def check_rules(words, errors, warnings):
     for w in words:
         if not w.get('level') or w.get('number') == 'pl':
             continue
-        for name in hints.FIELDS:
+        for name in hints.NAMES:
             h = hints.hint(w, name, rules, stats, heads)
             if not h:
                 continue

@@ -31,13 +31,14 @@ function Line({ text }: { text: string }) {
 }
 
 // lead — то же простыми словами («без окончания, только умлаут a → ä»), первой строкой той же карточки;
-// с ним «а здесь …» у исключения не повторяем
-export function Rule({ hint, view, lead }: { hint: Hint; view: RuleView; lead?: string | null }) {
+// с ним «а здесь …» у исключения не повторяем; label — метка над правилом от упражнения (класс глагола)
+export function Rule({ hint, view, lead, label }: { hint: Hint; view: RuleView; lead?: string | null; label?: string }) {
   const lvl = level(hint.share)
   const kind = hint.head ? 'сложное слово' : hint.ok ? null : 'исключение из правила'
   return (
     <div className="hint-rule">
       {lead && <p className="lead">{lead}</p>}
+      {label && <p className="kind">{label}</p>}
       {kind && <p className="kind">{kind}</p>}
       <p className={`line ${hint.ok || hint.head ? '' : 'off'}`}>{hint.head ? view.part(hint.head) : <Line text={hint.text} />}</p>
       {hint.head ? <p className="why">{view.why}</p> : !hint.ok && !lead && <p className="why">а здесь {view.own}</p>}

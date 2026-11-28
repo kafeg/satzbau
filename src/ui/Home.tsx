@@ -1,14 +1,18 @@
 // Главная — «Занятие»: что учим (уровень и тема одной кнопкой), смешанный урок и упражнения по отдельности.
-import type { AnyExercise } from '../core/exercises/index.ts'
+import { type AnyExercise, exercise } from '../core/exercises/index.ts'
 import { type Overview, freshToday } from '../core/lesson.ts'
-import type { Level } from '../core/types.ts'
+import type { Level, Word } from '../core/types.ts'
 import { ProgressIcon } from './Nav.tsx'
 
 export const EXTRA = 10
+// раздел главной по части речи упражнения (Exercise.pos)
+const SECTION: Record<Word['pos'], string> = { noun: 'Существительные', verb: 'Глаголы' }
 
 type Props = {
   level: Level
   theme: string
+  // выбрана тема: она отбирает только существительные — у других разделов подпись «без темы»
+  themed: boolean
   ov: Overview
   // по упражнению отдельно: строки под «Заниматься»
   each: [AnyExercise, Overview][]
@@ -27,7 +31,7 @@ export function Brand() {
   )
 }
 
-export function Home({ level, theme, ov, each, onPick, onProgress, onStart, onUpdate }: Props) {
+export function Home({ level, theme, themed, ov, each, onPick, onProgress, onStart, onUpdate }: Props) {
   const due = ov.due.length
   const fresh = freshToday(ov)
   const { learned, learning, untouched } = ov.words
@@ -79,10 +83,14 @@ export function Home({ level, theme, ov, each, onPick, onProgress, onStart, onUp
         </div>
       )}
 
-      <div>
-        <div className="section">Существительные</div>
+      {[...new Set(each.map(([ex]) => ex.pos))].map((pos) => (
+      <div key={pos}>
+        <div className="section">
+          {SECTION[pos]}
+          {themed && pos !== 'noun' && <span className="sub"> · без темы</span>}
+        </div>
         <ul className="exl">
-          {each.map(([ex, o]) => {
+          {each.filter(([ex]) => ex.pos === pos).map(([ex, o]) => {
             const d = o.due.length
             const f = freshToday(o)
             // на сегодня всё, но новые есть — та же «ещё N новых», что у большой кнопки, только для этого упражнения
@@ -94,7 +102,7 @@ export function Home({ level, theme, ov, each, onPick, onProgress, onStart, onUp
                 : extra > 0
                   ? `на сегодня всё · взять ещё ${extra} новых`
                   : ex.after && o.words.untouched > 0
-                    ? 'новые слова открываются после рода'
+                    ? `новые открываются после «${exercise(ex.after)?.title}»`
                     : 'повторять пока нечего'
             return (
               <li key={ex.id}>
@@ -113,6 +121,7 @@ export function Home({ level, theme, ov, each, onPick, onProgress, onStart, onUp
           })}
         </ul>
       </div>
+      ))}
 
       <p className="mini">
         <span>

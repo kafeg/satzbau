@@ -1537,3 +1537,95 @@ main.load .sub b {
   }
 }
 
+
+/* ---------- спряжение ---------- */
+/* форма глагола в пропуске фразы и в примере: цвет ответа, не рода */
+.g-v {
+  background: var(--ok-bg);
+  color: var(--ok-fg);
+}
+
+.example mark.v {
+  background: #e8edfb;
+  color: var(--accent);
+}
+
+/* таблица форм (FormsTable): спрошенное лицо выделено, смена гласной — синим, отделяемая приставка — серым */
+.ftab {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 17px;
+}
+
+.ftab td {
+  padding: 3px 4px;
+  white-space: nowrap;
+}
+
+.ftab td.p {
+  width: 1%;
+  padding-right: 8px;
+  text-align: right;
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.ftab td.hit {
+  background: var(--surface);
+  font-weight: 700;
+}
+
+.ftab td.p.hit {
+  color: var(--text);
+  border-radius: 6px 0 0 6px;
+}
+
+.ftab td.f.hit {
+  border-radius: 0 6px 6px 0;
+}
+
+.chg {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.prt {
+  color: var(--text-2);
+}
+
+.section .sub {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+/* строка вопроса — сам вопрос показа (лицо): крупно и тёмным, не подсказкой */
+.ask.strong {
+  font-size: 26px;
+  color: var(--text);
+}
+
+/* в один столбец (длинные формы: lädst herunter) кнопки ниже и плотнее: пять вариантов и панель разбора под ними
+   помещаются на экран; панель под кнопками не сжимается в ноль — тогда прокручивается урок, «Дальше» в фокусе */
+.choices.one {
+  gap: var(--s2);
+}
+
+.choices.one > .choice {
+  min-height: 48px;
+}
+
+.sheet:not(.fill) {
+  min-height: min(176px, 30dvh);
+}
+
+/* подпись кнопки не рвётся посередине («stehst auf» на 320 px): шрифт по длине самой длинной подписи (--len), чтобы
+   она влезла в столбец, не крупнее шрифта кнопки — то же правило, что .fit */
+.choices {
+  container-type: inline-size;
+}
+
+.choice > span:first-child {
+  font-size: min(1em, ((100cqi - (var(--cols) - 1) * var(--s3)) / var(--cols) - 20px) / (var(--len, 1) * 0.62));
+  white-space: nowrap;
+}

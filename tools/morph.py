@@ -61,3 +61,28 @@ def particle(w, text):
         return None
     prt = w['pres'][2][0].split()[1:]
     return None if text.lower().startswith(''.join(prt)) else ' '.join(prt)
+
+
+# возвратное местоимение подлежащего: ich … mich, du … dich (и Imperativ: beeil dich), er/sie/es/sie … sich
+REFLEXIVE = {'1s': 'mich', '2s': 'dich', '3s': 'sich', '1p': 'uns', '2p': 'euch', '3p': 'sich'}
+
+
+def reflexive(tok):
+    """Во фразе возвратное местоимение: sich (или Reflex=Yes в разметке) либо mich, dich, uns, euch того лица, что у
+    личной формы глагола фразы. «Er sieht mich» — не возвратное: mich не его лица."""
+    words = {t[0].lower() for t in tok}
+    if 'sich' in words or any('Reflex=Yes' in t[3] for t in tok):
+        return True
+    for t in tok:
+        if t[2] not in ('VERB', 'AUX'):
+            continue
+        m = Morph(t[3])
+        if one(m, 'VerbForm') == 'Fin' and one(m, 'Mood') in ('Ind', 'Sub'):
+            slot = SLOT.get((one(m, 'Person'), one(m, 'Number')))
+        elif one(m, 'Mood') == 'Imp':
+            slot = {'Sing': '2s', 'Plur': '2p'}.get(one(m, 'Number'))
+        else:
+            continue
+        if slot and REFLEXIVE[slot] in words:
+            return True
+    return False

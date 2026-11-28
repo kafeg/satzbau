@@ -1,15 +1,19 @@
 // Сборка урока (docs/app.md, «Урок»): сначала пора повторить, потом новые по порядку пула.
 import type { AnyExercise } from './exercises/index.ts'
-import { type Memory, dueIn, learned, reps, seen, startedTodayAll } from './srs.ts'
-import type { How, Noun } from './types.ts'
+import { type Memory, dueIn, last, learned, reps, seen, startedTodayAll } from './srs.ts'
+import { type How, LEVELS, type Word } from './types.ts'
 
 export const SIZE = 10
 // новых в день на все упражнения вместе (как «новых карточек в день» у Anki)
 export const NEW_PER_DAY = 20
 
-export type Card = { ex: AnyExercise; word: Noun; fresh: boolean }
-// шаг урока: подача и её карточки — у раскладки (board) их несколько, у остальных одна
+// q — вопрос показа (у спряжения — лицо, Exercise.ask), у рода и множественного его нет
+export type Card = { ex: AnyExercise; word: Word; fresh: boolean; q?: string }
+// шаг урока: подача и её карточки — у раскладки из слов (род) их несколько, у остальных одна
 export type Step = { how: How; cards: Card[]; retry: boolean }
+
+// поле фразы и подсказки карточки: с вопросом показа — «pres:2s»
+export const fieldOf = (c: Card) => (c.q ? `${c.ex.field}:${c.q}` : c.ex.field)
 // раскладка собирается, когда в уроке столько повторов упражнения с подачей board
 export const BOARD = 6
 
@@ -21,9 +25,9 @@ export type Overview = {
   words: { learned: number; learning: number; untouched: number }
 }
 
-export function overview(pool: Noun[], exs: AnyExercise[], m: Memory, now: number): Overview {
+export function overview(pool: Word[], exs: AnyExercise[], m: Memory, now: number): Overview {
   const due: [number, Card][] = []
-  const fresh: Card[] = []
+  const queues = new Map<AnyExercise, Card[]>(exs.map((ex) => [ex, []]))
   const words = { learned: 0, learning: 0, untouched: 0 }
   for (const word of pool) {
     const mine = exs.filter((ex) => ex.fits(word))
@@ -35,11 +39,25 @@ export function overview(pool: Noun[], exs: AnyExercise[], m: Memory, now: numbe
     for (const ex of mine) {
       const d = dueIn(m, ex.id, word.id, now)
       if (d === null) {
-        if (!ex.after || seen(m, ex.after, word.id)) fresh.push({ ex, word, fresh: true })
+        if (!ex.after || seen(m, ex.after, word.id)) queues.get(ex)!.push({ ex, word, fresh: true })
       } else if (d <= 0) due.push([d, { ex, word, fresh: false }])
     }
   }
   due.sort((a, b) => a[0] - b[0])
+  // очередь новых у упражнения — порядок пула или свой (Exercise.order) внутри уровня; очереди сливаются по очереди упражнений
+  for (const [ex, q] of queues) {
+    const lv = (c: Card) => LEVELS.indexOf(c.word.level)
+    if (ex.order) q.sort((a, b) => lv(a) - lv(b) || ex.order!(a.word) - ex.order!(b.word))
+  }
+  const fresh: Card[] = []
+  for (let i = 0, more = true; more; i++) {
+    more = false
+    for (const q of queues.values())
+      if (i < q.length) {
+        fresh.push(q[i]!)
+        more = true
+      }
+  }
   const left = Math.max(0, NEW_PER_DAY - startedTodayAll(m, now))
   return { due: due.map(([, c]) => c), fresh, left, words }
 }
@@ -75,14 +93,16 @@ export function build(o: Overview, rnd: () => number = Math.random, extra = 0, s
   return out
 }
 
-// Подачи урока (docs/app.md, «Подача»): новые — основной; BOARD и больше повторов упражнения с board —
-// BOARD из них одной раскладкой; у остальных повторов основная — каждый третий, в другие разы — другие
-// подачи, доступные карточке, по кругу. can — есть ли для неё данные (фраза для phrase).
-export function steps(cards: Card[], m: Memory, can: (how: How, c: Card) => boolean): Step[] {
+// Подачи урока (docs/app.md, «Подача»): новые — основной; BOARD и больше повторов упражнения с раскладкой из слов —
+// BOARD из них одной раскладкой. У остальных повторов подача по кругу: основная — каждый третий (по числу прошлых
+// ответов), в другие разы — другие подачи по порядку Exercise.hows (раскладка из одной карточки — Exercise.asks —
+// среди них); нет данных для подачи (can: фраза для phrase) — основная. Вопрос показа (Exercise.ask, случайность —
+// rnd) выбирается тут же: у «во фразе» — среди тех, для которых есть фраза.
+export function steps(cards: Card[], m: Memory, can: (how: How, c: Card) => boolean, rnd: () => number = Math.random): Step[] {
   const boards = new Map<AnyExercise, Step>()
   for (const ex of new Set(cards.map((c) => c.ex))) {
     const due = cards.filter((c) => c.ex === ex && !c.fresh)
-    if (ex.hows.includes('board') && due.length >= BOARD) boards.set(ex, { how: 'board', cards: due.slice(0, BOARD), retry: false })
+    if (ex.hows.includes('board') && !ex.asks && due.length >= BOARD) boards.set(ex, { how: 'board', cards: due.slice(0, BOARD), retry: false })
   }
   const out: Step[] = []
   for (const c of cards) {
@@ -92,9 +112,42 @@ export function steps(cards: Card[], m: Memory, can: (how: How, c: Card) => bool
       continue
     }
     const [main] = c.ex.hows
-    const others = c.fresh ? [] : c.ex.hows.filter((h) => h !== main && h !== 'board' && can(h, c))
+    const others = c.fresh ? [] : c.ex.hows.filter((h) => h !== main && (h !== 'board' || !!c.ex.asks))
     const r = reps(m, c.ex.id, c.word.id)
-    out.push({ how: others.length === 0 || r % 3 === 0 ? main! : others[r % others.length]!, cards: [c], retry: false })
+    let how = others.length === 0 || r % 3 === 0 ? main! : others[(r % 3) - 1]! ?? others[0]!
+    let card = c
+    if (c.ex.ask) {
+      const prev = last(m, c.ex.id, c.word.id)
+      const x = rnd()
+      const only = how === 'phrase' ? (c.ex.asks?.(c.word) ?? []).filter((q) => can('phrase', { ...c, q })) : undefined
+      const q = c.ex.ask(c.word, prev, x, only)
+      card = { ...c, q }
+    }
+    if (how !== main && !can(how, card)) how = main!
+    out.push({ how, cards: [card], retry: false })
   }
   return out
+}
+
+// вопросы шага по строкам: у раскладки из одной карточки — все её вопросы (Exercise.asks), иначе — карточка и её q
+export type Question = { card: Card; q?: string }
+export function questions(s: Step): Question[] {
+  const [one] = s.cards
+  if (s.how === 'board' && s.cards.length === 1 && one!.ex.asks) return one!.ex.asks(one!.word).map((q) => ({ card: one!, q }))
+  return s.cards.map((card) => ({ card, q: card.q }))
+}
+
+// Ответы по строкам шага → запись журнала по карточке: верно, если верны все её строки; given — key ответа, у карточки
+// с несколькими вопросами — key неверных строк через пробел («2s:fahrt 2p:fährt»; все верны — пусто); q — вопрос
+// повтора ошибки в конце урока: первый неверный.
+export type Result = { card: Card; ok: boolean; given: string; q?: string }
+export function results(s: Step, as: unknown[]): Result[] {
+  const qs = questions(s)
+  return s.cards.map((card) => {
+    const mine = qs.map((x, k) => [x, as[k]] as const).filter(([x]) => x.card === card)
+    const bad = mine.filter(([, a]) => !card.ex.check(card.word, a as never))
+    const ok = bad.length === 0
+    const given = mine.length === 1 ? card.ex.key(mine[0]![1] as never) : bad.map(([, a]) => card.ex.key(a as never)).join(' ')
+    return { card, ok, given, q: bad[0]?.[0].q ?? card.q }
+  })
 }

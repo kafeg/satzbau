@@ -4,8 +4,8 @@
   python3 -I tools/import_rules.py
 
 Пишет:
-  evidence/rules.jsonl — по правилу: сколько существительных `dewikt` оно касается и у скольких совпало
-                         поле (род, тип множественного);
+  evidence/rules.jsonl — по правилу: сколько слов `dewikt` оно касается и у скольких совпало поле (род и
+                         тип множественного — у существительных, окончание Präsens по лицу — у глаголов);
   evidence/heads.jsonl — у слов базы последняя часть сложного слова по `dewikt` и `enwikt`, её род и тип
                          множественного.
 Нужны data/raw (tools/fetch.py). Выписки в git: verify.py и build.py работают по ним без сети.
@@ -16,7 +16,7 @@ import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import srcs  # noqa: E402
-from hints import FIELDS, TRUTH, applies, field, plural_type  # noqa: E402
+from hints import FIELDS, PERSONS, TRUTH, applies, field, holds, plural_type  # noqa: E402
 
 ROOT = srcs.ROOT
 # «Determinativkompositum aus … und X»: X — последняя часть; служебные слова разбора — не она
@@ -55,7 +55,15 @@ def main():
     # значения полей у слов словаря: род — все записи, тип множественного — по первой форме каждой записи
     values = {'gender': {}, 'plural': {}}
     plurals, compounds, de_heads = {}, [], {}
+    # основная форма лица у глаголов словаря, без приставки: по ней доля правил окончаний
+    pres = {p: {} for p in PERSONS}
     for r in srcs.jsonl(srcs.raw('dewikt.jsonl.gz')):
+        if r.get('pos') == 'verb' and 'form-of' not in (r.get('tags') or []):
+            v = srcs.verb_forms(r, 'dewikt')
+            for p in PERSONS:
+                if v['pres'][p] and r['word'] not in pres[p]:
+                    pres[p][r['word']] = v['pres'][p][0].split()[0]
+            continue
         if r.get('pos') != 'noun' or 'form-of' in (r.get('tags') or []):
             continue
         f = srcs.noun_forms(r)
@@ -83,7 +91,10 @@ def main():
     with open(os.path.join(ROOT, 'evidence', 'rules.jsonl'), 'w', encoding='utf-8') as f:
         for rule in rs:
             name, claim = field(rule)
-            if 'head' in rule['when']:
+            if 'person' in rule['when']:
+                forms = pres[rule['when']['person']].values()
+                n, ok = len(forms), sum(holds('pres', claim, x) for x in forms)
+            elif 'head' in rule['when']:
                 known = [(TRUTH[name](w), values[name][h]) for w, h in compounds
                          if h in values[name] and (name != 'plural' or w['plural'])]
                 n, ok = len(known), sum(v in hv for v, hv in known)
@@ -101,7 +112,7 @@ def main():
             heads += 1
             parts = sorted({d, e} - {None})
             rec = {'lemma': w, 'dewikt': d, 'enwikt': e}
-            for name in FIELDS:
+            for name in ('gender', 'plural'):
                 rec[name] = {h: sorted(values[name][h]) for h in parts if h in values[name]}
             f.write(json.dumps(rec, ensure_ascii=False, sort_keys=False) + '\n')
     print(f'сложных слов в базе по двум источникам: {heads}')

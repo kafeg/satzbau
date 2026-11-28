@@ -5,20 +5,26 @@
 
 Нужен только PyYAML: источники из data/raw не читаются, поэтому скрипт работает и в CI.
 """
-import glob, gzip, json, os, re, shutil, sqlite3, sys
+import collections, glob, gzip, json, os, re, shutil, sqlite3, sys
 
 import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import clozes, hints, lexicon  # noqa: E402
+from checks.verbs import verb_class  # noqa: E402
+from morph import reflexive  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'build', 'satzbau.sqlite')
 PARTS = lexicon.parts()
 # колонки words: общие, потом колонки частей речи (Pos.columns, в порядке lexicon.PARTS), потом общие
 HEAD = ['id TEXT PRIMARY KEY', 'pos TEXT NOT NULL', 'lemma TEXT NOT NULL', 'sense TEXT']
+# refl и vclass — выводы сборки, не поля words/: возвратный по фразам (REFL), класс глагола по формам
 TAIL = ['ru TEXT', 'ru_llm INTEGER NOT NULL', 'en TEXT', 'en_llm INTEGER NOT NULL', 'freq INTEGER', 'level TEXT',
-        'skip TEXT NOT NULL']
+        'skip TEXT NOT NULL', 'refl INTEGER', 'vclass TEXT']
+# учим возвратное значение, если возвратное местоимение во фразах глагола не реже, чем в 60 % (от 5 фраз; фразы, где
+# глагол курса один) — docs/data-model.md, «Глагол: список»
+REFL_SHARE, REFL_MIN = 0.6, 5
 COLUMNS = {c: k for p in PARTS for c, k in p.columns.items()}
 
 SCHEMA = '''
@@ -115,22 +121,25 @@ def main():
         db.execute('INSERT INTO rules VALUES (?,?,?,?,?,?,?)', (r['id'], f, v, hints.text(r),
                    stats[r['id']]['n'], stats[r['id']]['ok'], json.dumps(src, ensure_ascii=False)))
     n_hints = 0
-    nouns, verbs, freq = {}, set(), {}
+    course, verbs, freq = {}, set(), {}
     for pos, w in words():
         ids.add(w['id'])
         freq[w['id']] = w.get('freq')
-        if pos.wikt == 'verb':
+        verb = pos.wikt == 'verb'
+        if verb:
             verbs |= clozes.verb_forms(w)
-        # подсказки правил и фразы для пропуска — у слов с полями правил (род, множественное)
-        if w.get('level') and w.get('number', 'sg') == 'sg' and all(f in w for f in hints.FIELDS):
-            nouns[w['id']] = w
-            for name in hints.FIELDS:
+        # подсказки правил и фразы для пропуска — у слов курса (у существительных — в ед. ч.)
+        if w.get('level') and w.get('number', 'sg') == 'sg':
+            course[w['id']] = (pos.wikt, w)
+            for name in hints.NAMES:
                 h = hints.hint(w, name, rules, stats, heads)
                 if h:
                     n_hints += 1
                     db.execute('INSERT INTO hints VALUES (?,?,?,?,?)', (w['id'], name, h['rule'], int(h['ok']), h['head']))
+        vclass = ' '.join(sorted(verb_class(w['lemma'], w['pres'], w['past'], w['pp']))) if verb else None
         row = [w['id'], pos.wikt, w['lemma'], w.get('sense'), *(cell(pos, w, c) for c in COLUMNS),
-               w['ru'], llm(w, 'ru'), w['en'], llm(w, 'en'), w['freq'], w['level'], json.dumps(w.get('skip', {}), ensure_ascii=False)]
+               w['ru'], llm(w, 'ru'), w['en'], llm(w, 'en'), w['freq'], w['level'], json.dumps(w.get('skip', {}), ensure_ascii=False),
+               0 if verb else None, vclass]
         db.execute(f'INSERT INTO words VALUES ({",".join("?" * len(row))})', row)
     for p in sorted(glob.glob(os.path.join(ROOT, 'themes', '*.yaml'))):
         t = yaml.safe_load(open(p, encoding='utf-8'))
@@ -140,12 +149,17 @@ def main():
                 sys.exit(f'тема {t["id"]}: {ref}, такого слова нет (сначала verify.py)')
             db.execute('INSERT INTO theme_words VALUES (?,?,?)', (t['id'], i, ref))
     n, morphs, gaps = 0, {}, {}
+    refl, said = collections.Counter(), collections.Counter()
     for s in sentences():
         n += 1
-        # пропуск по полю: каждое слово фразы с полями правил × строка таблицы clozes.GAPS
-        for w in {t[4]: nouns[t[4]] for t in s['tok'] if t[4] in nouns}.values():
-            for field, gap in clozes.GAPS.items():
-                g = gap(w, s, verbs)
+        one = {t[4] for t in s['tok'] if t[2] == 'VERB' and course.get(t[4], ('',))[0] == 'verb'}
+        if len(one) == 1 and s['id'].startswith('t:'):
+            said[next(iter(one))] += 1
+            refl[next(iter(one))] += reflexive(s['tok'])
+        # пропуск по полю: каждое слово курса во фразе × строка таблицы clozes.GAPS своей части речи
+        for pos, w in {t[4]: course[t[4]] for t in s['tok'] if t[4] in course}.values():
+            for field, (part, gap) in clozes.GAPS.items():
+                g = gap(w, s, verbs) if part == pos else None
                 key = (w['id'], field)
                 if g is None:
                     continue
@@ -160,6 +174,8 @@ def main():
             m = morphs.setdefault((upos, morph), len(morphs) + 1)
             db.execute('INSERT INTO tokens VALUES (?,?,?,?,?,?)',
                        (n, i, text, None if lemma == text else lemma, m, ref if ref != '?' else None))
+    db.executemany('UPDATE words SET refl = 1 WHERE id = ?',
+                   [(i,) for i, k in said.items() if k >= REFL_MIN and refl[i] / k >= REFL_SHARE])
     db.executemany('INSERT INTO morphs VALUES (?,?,?)', [(m, u, x) for (u, x), m in morphs.items()])
     db.executemany('INSERT INTO clozes VALUES (?,?,?,?)', [(i, f, n_, g) for (i, f), (_, n_, g) in sorted(gaps.items())])
     db.commit()
@@ -170,7 +186,7 @@ def main():
     with open(OUT, 'rb') as f, open(OUT + '.gz', 'wb') as raw, \
             gzip.GzipFile(fileobj=raw, mode='wb', compresslevel=9, mtime=0) as g:
         shutil.copyfileobj(f, g)
-    print(f'{os.path.relpath(OUT, ROOT)}: слов {len(ids)}, подсказок {n_hints}, фраз {n}, для пропуска {", ".join(f"{f} {sum(k[1] == f for k in gaps)}" for f in clozes.GAPS)}, '
+    print(f'{os.path.relpath(OUT, ROOT)}: слов {len(ids)}, подсказок {n_hints}, фраз {n}, для пропуска {", ".join(f"{f} {sum(k[1] == f for k in gaps)}" for f in clozes.GAPS)}, возвратных {sum(k >= REFL_MIN and refl[i] / k >= REFL_SHARE for i, k in said.items())}, '
           f'{os.path.getsize(OUT) / 1e6:.1f} МБ, сжатая {os.path.getsize(OUT + ".gz") / 1e6:.1f} МБ')
 
 

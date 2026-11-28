@@ -10,8 +10,12 @@ type Card = ReturnType<Scheduler['newCard']>
 export const LEARNED_DAYS = 21
 const DAY = 86_400_000
 
+// последний ответ карточки: по нему вопрос показа после ошибки тот же (у спряжения — лицо)
+export type Last = Pick<Answer, 'ok' | 'given'>
+
 export type Memory = {
   cards: Map<string, Card>
+  last: Map<string, Last>
   // сколько карточек упражнения впервые отвечено в этот день: `${день} ${упражнение}`
   started: Map<string, number>
 }
@@ -42,7 +46,7 @@ function engine(): Scheduler {
 }
 
 export function empty(): Memory {
-  return { cards: new Map(), started: new Map() }
+  return { cards: new Map(), last: new Map(), started: new Map() }
 }
 
 function put(m: Memory, a: Answer): void {
@@ -57,6 +61,11 @@ function put(m: Memory, a: Answer): void {
     card = { ...s.newCard({ now }), cardId: key }
   }
   m.cards.set(key, s.review({ card, grade: a.ok ? Rating.Good : Rating.Again, now }).card)
+  m.last.set(key, { ok: a.ok, given: a.given })
+}
+
+export function last(m: Memory, ex: string, word: string): Last | undefined {
+  return m.last.get(cardKey(ex, word))
 }
 
 export function replay(answers: Answer[]): Memory {
@@ -67,7 +76,7 @@ export function replay(answers: Answer[]): Memory {
 
 // Один новый ответ поверх: копия, а не правка на месте — старое состояние держит React.
 export function apply(m: Memory, a: Answer): Memory {
-  const next = { cards: new Map(m.cards), started: new Map(m.started) }
+  const next = { cards: new Map(m.cards), last: new Map(m.last), started: new Map(m.started) }
   put(next, a)
   return next
 }

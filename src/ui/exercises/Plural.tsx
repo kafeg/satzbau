@@ -57,21 +57,22 @@ function note(w: Noun, a: Pl): Note {
   return { text: p.uml ? 'окончание угадал, не хватило умлаута' : 'окончание угадал, умлаут здесь не нужен', kind: 'answer' }
 }
 
-export const plural: View<Pl> = {
+export const plural: View<Pl, Noun> = {
   // типы и «kein Pl.» последней — обычной кнопкой: столбцы по общему правилу (Choices.layout)
   options: (w) => typesFor(w.lemma).map((t) => ({ a: t, label: typeLabel(t), show: <Type p={t} /> })),
   art: (w) => w.gender[0]!,
   ask: () => 'die …?',
   // в пропуске — форма из фразы цветом множественного; какое слово — под фразой: в пропуске его нет
   phrase: { fill: () => 'pl', cue: (w) => `${ARTICLE[w.gender[0]!]} ${w.lemma}` },
-  facts: (w, given) => {
+  facts: (w, got) => {
+    const given = got[0] ?? null
     const ok = given !== null && right(w, given)
     const pl = form(w, given)
     if (!pl)
       return {
         forms: <NounForms word={w} />,
         note: given && !ok ? { text: 'множественного у этого слова нет', kind: 'form' } : undefined,
-        number: 'sg',
+        morph: ['Number=Sing'],
         mark: `g-${w.gender[0]}`,
         rule: null,
       }
@@ -79,7 +80,7 @@ export const plural: View<Pl> = {
     return {
       forms: <NounForms word={w} pl={<Form form={f} p={p} />} also={w.plural.filter((x) => x !== f).join(', ')} />,
       note: given && !ok ? note(w, given) : undefined,
-      number: 'pl',
+      morph: ['Number=Plur'],
       mark: 'g-pl',
       // правило судит о первой форме слова: при другой показанной форме («также») оно бы ей противоречило
       rule: f !== w.plural[0] ? null : {

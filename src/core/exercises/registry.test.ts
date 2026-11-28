@@ -6,6 +6,7 @@ import { EXERCISES, type AnyExercise, type Exercise } from './index.ts'
 const conj: Exercise<string, Verb> = {
   id: 'conj-test',
   title: 'спряжение (тест реестра)',
+  pos: 'verb',
   fits: (w: Word): w is Verb => w.pos === 'verb',
   check: (w, a) => w.pres.some((xs) => xs.includes(a)),
   key: (a) => a,
@@ -16,7 +17,7 @@ const conj: Exercise<string, Verb> = {
 test('глагольное упражнение кладётся в реестр рядом с родом и множественным', () => {
   const all: AnyExercise[] = [...EXERCISES, conj]
   const fahren: Verb = { id: 'v:fahren', pos: 'verb', lemma: 'fahren', pres: [['fahre'], ['fährst'], ['fährt'], ['fahren'], ['fahrt'], ['fahren']],
-    past: ['fuhr'], pp: ['gefahren'], aux: ['sein'], sep: false, imp: [['fahr'], ['fahrt'], ['fahren Sie']], ru: 'ехать', level: 'A1', freq: null, skip: {} }
-  expect(all.filter((e) => e.fits(fahren)).map((e) => e.id)).toEqual(['conj-test'])
+    past: ['fuhr'], pp: ['gefahren'], aux: ['sein'], sep: false, imp: [['fahr'], ['fahrt'], ['fahren Sie']], refl: false, ru: 'ехать', level: 'A1', freq: null, skip: {} }
+  expect(all.filter((e) => e.fits(fahren)).map((e) => e.id)).toEqual(['conj', 'conj-test'])
   expect(conj.check(fahren, 'fährst')).toBe(true)
 })

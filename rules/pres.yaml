@@ -1,0 +1,52 @@
+# Окончание Präsens по лицу (docs/rules.md): основная форма лица кончается так — ich lerne, du lernst, er lernt.
+# Значение слова — его основная форма лица без приставки; правило верно, если форма кончается окончанием правила
+# (liest → -t, heißt — исключение из -st). У неправильных глаголов (sein, kann) подсказки нет: их формы учат
+# наизусть. Доля — tools/import_rules.py по всем глаголам dewikt. Каждое правило — минимум два источника.
+
+- id: pres-1s
+  when: {person: 1s}
+  then: {pres: -e}
+  sources:
+    - {src: de-wp-konj, at: Personalformen, find: "ich lach'''e'''"}
+    - {src: de-wp-personalendung, at: Beispiel einer Personalendung im Deutschen, find: "1. Person Singular, Beispiel: „ich spiel-e“; die Personalendung ist: „-e“"}
+    - {src: en-wp-conj, at: "Regular ''-en'' verbs (weak verbs) (''lieben'', to love)", find: "|Präsens||''lieb'''e'''''||''lieb'''st'''''||''lieb'''t'''''||''lieb'''en'''''||''lieb'''t'''''||''lieb'''en'''''"}
+
+- id: pres-2s
+  when: {person: 2s}
+  then: {pres: -st}
+  sources:
+    - {src: de-wp-konj, at: Personalformen, find: "du lach'''st'''"}
+    - {src: de-wp-personalendung, at: Beispiel einer Personalendung im Deutschen, find: "2. Person Singular, Beispiel: „du spiel-st“; die Personalendung ist: „-st“"}
+    - {src: en-wp-conj, at: "Regular ''-en'' verbs (weak verbs) (''lieben'', to love)", find: "|Präsens||''lieb'''e'''''||''lieb'''st'''''||''lieb'''t'''''||''lieb'''en'''''||''lieb'''t'''''||''lieb'''en'''''"}
+
+- id: pres-3s
+  when: {person: 3s}
+  then: {pres: -t}
+  sources:
+    - {src: de-wp-konj, at: Personalformen, find: "er lach'''t'''"}
+    - {src: de-wp-personalendung, at: Beispiel einer Personalendung im Deutschen, find: "3. Person Singular, Beispiel: „er, sie, es spiel-t“; die Personalendung ist: „-t“"}
+    - {src: en-wp-conj, at: "Regular ''-en'' verbs (weak verbs) (''lieben'', to love)", find: "|Präsens||''lieb'''e'''''||''lieb'''st'''''||''lieb'''t'''''||''lieb'''en'''''||''lieb'''t'''''||''lieb'''en'''''"}
+
+- id: pres-1p
+  when: {person: 1p}
+  then: {pres: -en}
+  sources:
+    - {src: de-wp-konj, at: Personalformen, find: "wir lach'''en'''"}
+    - {src: de-wp-personalendung, at: Beispiel einer Personalendung im Deutschen, find: "1. Person Plural, Beispiel: „wir spiel-en“; die Personalendung ist: „-en“"}
+    - {src: en-wp-conj, at: "Regular ''-en'' verbs (weak verbs) (''lieben'', to love)", find: "|Präsens||''lieb'''e'''''||''lieb'''st'''''||''lieb'''t'''''||''lieb'''en'''''||''lieb'''t'''''||''lieb'''en'''''"}
+
+- id: pres-2p
+  when: {person: 2p}
+  then: {pres: -t}
+  sources:
+    - {src: de-wp-konj, at: Personalformen, find: "ihr lach'''t'''"}
+    - {src: de-wp-personalendung, at: Beispiel einer Personalendung im Deutschen, find: "2. Person Plural, Beispiel: „ihr spiel-t“; die Personalendung ist: „-t“"}
+    - {src: en-wp-conj, at: "Regular ''-en'' verbs (weak verbs) (''lieben'', to love)", find: "|Präsens||''lieb'''e'''''||''lieb'''st'''''||''lieb'''t'''''||''lieb'''en'''''||''lieb'''t'''''||''lieb'''en'''''"}
+
+- id: pres-3p
+  when: {person: 3p}
+  then: {pres: -en}
+  sources:
+    - {src: de-wp-konj, at: Personalformen, find: "sie lach'''en'''"}
+    - {src: de-wp-personalendung, at: Beispiel einer Personalendung im Deutschen, find: "3. Person Plural, Beispiel: „sie spiel-en“; die Personalendung ist: „-en“"}
+    - {src: en-wp-conj, at: "Regular ''-en'' verbs (weak verbs) (''lieben'', to love)", find: "|Präsens||''lieb'''e'''''||''lieb'''st'''''||''lieb'''t'''''||''lieb'''en'''''||''lieb'''t'''''||''lieb'''en'''''"}

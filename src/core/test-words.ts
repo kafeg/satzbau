@@ -1,5 +1,5 @@
 // Слова для тестов ядра.
-import type { Gender, Level, Noun } from './types.ts'
+import type { Gender, Level, Noun, Verb } from './types.ts'
 
 export const noun = (lemma: string, gender: Gender[] = ['m'], extra: Partial<Noun> = {}): Noun => ({
   id: `n:${lemma}`,
@@ -14,3 +14,33 @@ export const noun = (lemma: string, gender: Gender[] = ['m'], extra: Partial<Nou
   skip: {},
   ...extra,
 })
+
+// глагол: шесть форм Präsens по лицам (вариант — через «/»: «backst/bäckst»), Präteritum, Partizip II
+export const verb = (lemma: string, pres: string[], past: string, pp: string, extra: Partial<Verb> = {}): Verb => ({
+  id: `v:${lemma}`,
+  pos: 'verb',
+  lemma,
+  pres: pres.map((x) => (x ? x.split('/') : [])),
+  past: [past],
+  pp: [pp],
+  aux: ['haben'],
+  sep: pres[2]!.includes(' '),
+  imp: [[], [], []],
+  refl: false,
+  ru: null,
+  level: 'A1' as Level,
+  freq: null,
+  skip: {},
+  ...extra,
+})
+
+export const FAHREN = verb('fahren', ['fahre', 'fährst', 'fährt', 'fahren', 'fahrt', 'fahren'], 'fuhr', 'gefahren')
+export const LERNEN = verb('lernen', ['lerne', 'lernst', 'lernt', 'lernen', 'lernt', 'lernen'], 'lernte', 'gelernt')
+export const SEIN = verb('sein', ['bin', 'bist', 'ist', 'sind', 'seid', 'sind'], 'war', 'gewesen')
+export const HABEN = verb('haben', ['habe', 'hast', 'hat', 'haben', 'habt', 'haben'], 'hatte', 'gehabt')
+export const KOENNEN = verb('können', ['kann', 'kannst', 'kann', 'können', 'könnt', 'können'], 'konnte', 'gekonnt')
+export const AUFSTEHEN = verb('aufstehen', ['stehe auf', 'stehst auf', 'steht auf', 'stehen auf', 'steht auf', 'stehen auf'], 'stand auf', 'aufgestanden')
+export const BACKEN = verb('backen', ['backe', 'backst/bäckst', 'backt/bäckt', 'backen', 'backt', 'backen'], 'backte', 'gebacken')
+export const BRINGEN = verb('bringen', ['bringe', 'bringst', 'bringt', 'bringen', 'bringt', 'bringen'], 'brachte', 'gebracht')
+export const GEBEN = verb('geben', ['gebe', 'gibst', 'gibt', 'geben', 'gebt', 'geben'], 'gab', 'gegeben')
+export const GEHEN = verb('gehen', ['gehe', 'gehst', 'geht', 'gehen', 'geht', 'gehen'], 'ging', 'gegangen')

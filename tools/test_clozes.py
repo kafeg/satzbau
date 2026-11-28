@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Тесты фразы для пропуска рода и множественного (tools/clozes.py).
+"""Тесты фразы для пропуска рода, множественного и Präsens по лицу (tools/clozes.py).
 
   python3 -I tools/test_clozes.py
 """
@@ -96,7 +96,7 @@ HUNDE = ('Hunde', 'Hund', 'NOUN', 'Case=Acc|Gender=Masc|Number=Plur', 'n:Hund')
 class PluralGap(unittest.TestCase):
     def test_plural_form_is_gap(self):
         self.assertEqual(clozes.plural_gap(HUND, s(ICH, HABE, ZWEI, HUNDE, END)), 3)
-        self.assertIs(clozes.GAPS['plural'], clozes.plural_gap)
+        self.assertEqual(clozes.GAPS['plural'], ('noun', clozes.plural_gap))
 
     def test_singular_is_not_plural(self):
         hund = ('Hund', 'Hund', 'NOUN', 'Case=Acc|Gender=Masc|Number=Sing', 'n:Hund')
@@ -154,9 +154,84 @@ class PluralGap(unittest.TestCase):
         self.assertEqual(clozes.plural_gap(fenster, s(die, f, ('sind', 'sein', 'AUX', '', None), ('offen', 'offen', 'ADJ', '', None), END)), 1)
         self.assertEqual(clozes.plural_gap(fenster, s(ICH, HABE, ZWEI, f, END)), 3)
 
+    def test_plural_word_before_must_agree_in_case(self):
+        # «Überall hier fahren alle Ski.» — alle подлежащее (Nom), Ski — дополнение (Acc): мн. ч. у Ski не видно
+        ski = {'id': 'n:Ski', 'lemma': 'Ski', 'gender': ['m'], 'plural': ['Ski']}
+        alle = ('alle', 'aller', 'DET', 'Case=Nom|Gender=Masc|Number=Plur|PronType=Ind', None)
+        tok = ('Ski', 'Ski', 'NOUN', 'Case=Acc|Gender=Masc|Number=Plur', 'n:Ski')
+        fahren = ('fahren', 'fahren', 'VERB', 'Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin', None)
+        self.assertIsNone(clozes.plural_gap(ski, s(('hier', 'hier', 'ADV', '', None), fahren, alle, tok, END)))
+        meine = ('meine', 'mein', 'DET', 'Case=Acc|Number=Plur|Poss=Yes', None)
+        self.assertEqual(clozes.plural_gap(ski, s(ICH, HABE, meine, tok, END)), 3)
+
     def test_no_plural_no_gap(self):
         obst = {'id': 'n:Obst', 'lemma': 'Obst', 'gender': ['n'], 'plural': []}
         self.assertIsNone(clozes.plural_gap(obst, s(ICH, HABE, ('Obst', 'Obst', 'NOUN', 'Number=Sing', 'n:Obst'), END)))
+
+
+FAHREN = {'id': 'v:fahren', 'lemma': 'fahren', 'sep': False,
+          'pres': [['fahre'], ['fährst'], ['fährt'], ['fahren'], ['fahrt'], ['fahren']]}
+FIN = 'Mood=Ind|Number={n}|Person={p}|Tense=Pres|VerbForm=Fin'
+
+
+def verb(text, p='2', n='Sing', ref='v:fahren'):
+    return (text, 'fahren', 'VERB', FIN.format(p=p, n=n), ref)
+
+
+def pron(text, p='2', n='Sing'):
+    return (text, text.lower(), 'PRON', f'Case=Nom|Number={n}|Person={p}|PronType=Prs', None)
+
+
+AUTO = ('Auto', 'Auto', 'NOUN', 'Case=Acc|Gender=Neut|Number=Sing', 'n:Auto')
+Q = ('?', '--', 'PUNCT', '', None)
+
+
+class PresGap(unittest.TestCase):
+    gap = staticmethod(lambda p, w, sent: clozes.GAPS[f'pres:{p}'][1](w, sent))
+
+    def test_person_seen_by_pronoun(self):
+        # «Fährst du Auto?» — пропуск в начале, лицо видно по du
+        self.assertEqual(clozes.GAPS['pres:2s'][0], 'verb')
+        self.assertEqual(self.gap('2s', FAHREN, s(verb('Fährst'), pron('du'), AUTO, Q)), 0)
+        self.assertEqual(self.gap('3s', FAHREN, s(pron('Er', '3'), verb('fährt', '3'), AUTO, END)), 1)
+
+    def test_other_person_no_gap(self):
+        self.assertIsNone(self.gap('3s', FAHREN, s(verb('Fährst'), pron('du'), AUTO, Q)))
+
+    def test_no_pronoun_no_gap(self):
+        # «Tom fährt Auto.» — лицо видно только по форме
+        self.assertIsNone(self.gap('3s', FAHREN, s(('Tom', 'Tom', 'PROPN', '', None), verb('fährt', '3'), AUTO, END)))
+
+    def test_sie_is_ambiguous(self):
+        # sie — и она (fährt), и они (fahren); Sie в начале предложения — тоже
+        self.assertIsNone(self.gap('3s', FAHREN, s(pron('sie', '3'), verb('fährt', '3'), AUTO, END)))
+        self.assertIsNone(self.gap('3p', FAHREN, s(pron('Sie', '3', 'Plur'), verb('fahren', '3', 'Plur'), AUTO, END)))
+        tok = s(('Gut', 'gut', 'ADJ', '', None), END, pron('Sie', '3', 'Plur'), verb('fahren', '3', 'Plur'), AUTO, END)
+        self.assertIsNone(self.gap('3p', FAHREN, tok))
+        self.assertEqual(self.gap('3p', FAHREN, s(verb('Fahren', '3', 'Plur'), pron('Sie', '3', 'Plur'), AUTO, Q)), 0)
+
+    def test_imperative_is_not_present(self):
+        # «Fahren Sie langsam!», «Fahren wir!» — разметка ставит Präsens, а это Imperativ
+        slow = ('langsam', 'langsam', 'ADV', '', None)
+        self.assertIsNone(self.gap('3p', FAHREN, s(verb('Fahren', '3', 'Plur'), pron('Sie', '3', 'Plur'), slow, ('!', '--', 'PUNCT', '', None))))
+        self.assertIsNone(self.gap('1p', FAHREN, s(('Ja', 'ja', 'ADV', '', None), (',', '--', 'PUNCT', '', None), verb('fahren', '1', 'Plur'), pron('wir', '1', 'Plur'), END)))
+        # инверсия после наречия — не Imperativ: «Morgen fahren wir.»
+        self.assertEqual(self.gap('1p', FAHREN, s(('Morgen', 'morgen', 'ADV', '', None), verb('fahren', '1', 'Plur'), pron('wir', '1', 'Plur'), END)), 1)
+
+    def test_form_given_away(self):
+        # «Fährst du oder fährt er?» — другой токен — форма того же глагола
+        tok = s(verb('Fährst'), pron('du'), ('oder', 'oder', 'CCONJ', '', None), ('fährt', 'fahren', 'VERB', FIN.format(p='3', n='Sing'), None), pron('er', '3'), Q)
+        self.assertIsNone(self.gap('2s', FAHREN, tok))
+
+    def test_form_must_be_of_the_word(self):
+        # разметка сказала 2 л., а токен — не форма du из записи
+        self.assertIsNone(self.gap('2s', FAHREN, s(verb('Fahrt'), pron('du'), AUTO, Q)))
+
+    def test_separable_has_no_gap(self):
+        auf = dict(FAHREN, id='v:aufstehen', lemma='aufstehen', sep=True,
+                   pres=[['stehe auf'], ['stehst auf'], ['steht auf'], ['stehen auf'], ['steht auf'], ['stehen auf']])
+        tok = s(pron('Er', '3'), ('steht', 'aufstehen', 'VERB', FIN.format(p='3', n='Sing'), 'v:aufstehen'), ('auf', 'auf', 'ADP', '', None), END)
+        self.assertIsNone(self.gap('3s', auf, tok))
 
 
 if __name__ == '__main__':

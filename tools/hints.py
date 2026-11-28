@@ -2,14 +2,16 @@
 
 Правило утверждает значение поля слова (`then: {gender: f}`) при условии (`when`). Подсказка для
 поля — самое надёжное из подходящих правил, которое даёт значение слова (доля на всём словаре);
-если ни одно не даёт — исключение из самого надёжного. Поля — род и тип множественного; новое
-поле (вспомогательный глагол) — строка в FIELDS и функция в TRUTH.
+если ни одно не даёт — исключение из самого надёжного. Поля — род, тип множественного и окончание
+Präsens по лицу (`pres:2s`: имя подсказки — поле и лицо); новое поле (вспомогательный глагол) — строка
+в FIELDS и функция в TRUTH.
 """
 import glob, json, os
 
 import yaml
 
-from srcs import ROOT
+from srcs import PERSONS, ROOT
+from checks.verbs import verb_class
 
 ARTICLE = {'m': 'der', 'f': 'die', 'n': 'das'}
 # тип множественного, как в src/core/exercises/plural.ts: окончание и умлаут основы
@@ -55,11 +57,40 @@ def _plural(w):
     return plural_type(w['lemma'], w['plural'][0])
 
 
+# окончание Präsens: правило по лицу (when: {person: 2s}) утверждает, чем кончается основная форма
+PERSON_TEXT = dict(zip(PERSONS, ('ich', 'du', 'er/sie/es', 'wir', 'ihr', 'sie/Sie')))
+ENDINGS = ('-e', '-st', '-t', '-en')
+
+
+def _pres(p):
+    """Основная форма лица без приставки (fährst, stehst); у неправильного глагола (sein, kann) — None:
+    его формы учат наизусть, правило окончаний к нему не прикладывают."""
+    def get(w):
+        pres = w.get('pres')
+        if not pres or not pres[PERSONS.index(p)] or 'irregular' in verb_class(w['lemma'], pres, w['past'], w['pp']):
+            return None
+        return pres[PERSONS.index(p)][0].split()[0]
+    return get
+
+
 # поле → значения, которые правило может утверждать; head — «как у последней части сложного слова»
-FIELDS = {'gender': {'m', 'f', 'n', 'head'}, 'plural': {*PLURAL, 'head'}}
-# поле → значение у слова (то, что учим); у множественного — тип первой формы
-TRUTH = {'gender': lambda w: (w.get('gender') or [None])[0], 'plural': _plural}
+FIELDS = {'gender': {'m', 'f', 'n', 'head'}, 'plural': {*PLURAL, 'head'}, 'pres': set(ENDINGS)}
+# имя подсказки → значение у слова (то, что учим); у множественного — тип первой формы, у Präsens — форма лица
+TRUTH = {'gender': lambda w: (w.get('gender') or [None])[0], 'plural': _plural,
+         **{f'pres:{p}': _pres(p) for p in PERSONS}}
+# подсказки слова: у Präsens по одной на лицо
+NAMES = tuple(TRUTH)
 HEAD_TEXT = {'gender': 'род последней части', 'plural': 'множественное как у последней части'}
+
+
+def base(name):
+    """Поле подсказки: pres:2s → pres."""
+    return name.split(':')[0]
+
+
+def holds(name, claim, value):
+    """Верно ли правило для слова: окончание — форма им кончается (liest → -t), остальное — равенство."""
+    return value.endswith(claim[1:]) if base(name) == 'pres' else value == claim
 
 
 def load():
@@ -83,9 +114,12 @@ def share(stats, rid):
     return s['ok'] / s['n'] if s['n'] else 0
 
 
-def applies(rule, word):
-    """word — lemma и gender. Условие gender (род слова из списка) — само или добавка к suffix или list."""
+def applies(rule, word, name=None):
+    """word — lemma и gender. Условие gender (род слова из списка) — само или добавка к suffix или list;
+    person — правило о лице подсказки name (pres:2s)."""
     w, lemma = rule['when'], word['lemma']
+    if 'person' in w:
+        return name == f'pres:{w["person"]}'
     if 'gender' in w and TRUTH['gender'](word) not in w['gender']:
         return False
     if 'suffix' in w:
@@ -113,7 +147,7 @@ def text(rule):
     if v == 'head':
         return HEAD_TEXT[f]
     shown = ARTICLE[v] if f == 'gender' else v
-    cond = f'-{w["suffix"]}' if 'suffix' in w else rule.get('title', '')
+    cond = f'-{w["suffix"]}' if 'suffix' in w else PERSON_TEXT[w['person']] if 'person' in w else rule.get('title', '')
     if 'gender' in w:
         art = ', '.join(ARTICLE[g] for g in w['gender'])
         cond = f'{cond} ({art})' if cond else art
@@ -134,14 +168,14 @@ def hint(word, name, rules, stats, heads):
     cands = []
     for r in rules:
         f, claim = field(r)
-        if f != name or share(stats, r['id']) < MIN_SHARE:
+        if f != base(name) or share(stats, r['id']) < MIN_SHARE:
             continue
         if 'head' in r['when']:
             part = word.get('compound') or head_of(word['lemma'], name, value, heads)
             if part:
                 cands.append((share(stats, r['id']), r, True, part))
-        elif applies(r, word):
-            cands.append((share(stats, r['id']), r, claim == value, None))
+        elif applies(r, word, name):
+            cands.append((share(stats, r['id']), r, holds(name, claim, value), None))
     if not cands:
         return None
     ok = [c for c in cands if c[2]]

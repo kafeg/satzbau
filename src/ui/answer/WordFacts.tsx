@@ -1,32 +1,33 @@
-// Карточка слова в разборе: формы → карточка объяснения (простыми словами, потом правило) → пример. Всегда в
-// этом порядке и одинаково при верном и неверном ответе; пример не показываем, если фраза уже на экране.
-import type { Noun } from '../../core/types.ts'
+// Карточка слова в разборе: формы → карточка объяснения (простыми словами, метка класса, потом правило) → пример.
+// Всегда в этом порядке и одинаково при верном и неверном ответе; пример не показываем, если фраза уже на экране.
+import type { Word } from '../../core/types.ts'
 import type { Data } from '../../store/db.ts'
 import type { View } from '../exercises/index.ts'
 import { Example } from './Example.tsx'
 import { Rule } from './Rule.tsx'
 
-// field — поле упражнения (Exercise.field): по нему подсказка правила; phrase — фраза задания на экране
-type Props = { view: View<any>; field: string; word: Noun; given: unknown; data: Data; phrase: boolean }
+// field — поле подсказки карточки (lesson.fieldOf: «gender», «pres:2s»); got — ответы по карточке; phrase — фраза задания на экране
+type Props = { view: View<any, any>; field: string; word: Word; got: unknown[]; data: Data; phrase: boolean }
 
-export function WordFacts({ view, field, word, given, data, phrase }: Props) {
-  const f = view.facts(word, given)
+export function WordFacts({ view, field, word, got, data, phrase }: Props) {
+  const f = view.facts(word, got)
   const hint = f.rule ? data.hint(word.id, field) : null
-  // одно объяснение — одна карточка: сначала простыми словами, под ним правило
+  // одно объяснение — одна карточка: сначала простыми словами, под ним метка и правило
   const lead = f.note?.text ?? null
   return (
     <div className="wf">
       <div className="full forms">{f.forms}</div>
       {hint && f.rule ? (
-        <Rule hint={hint} view={f.rule} lead={lead} />
+        <Rule hint={hint} view={f.rule} lead={lead} label={f.label} />
       ) : (
-        lead && (
+        (lead || f.label) && (
           <div className="hint-rule">
-            <p className="lead">{lead}</p>
+            {lead && <p className="lead">{lead}</p>}
+            {f.label && <p className="kind">{f.label}</p>}
           </div>
         )
       )}
-      {!phrase && <Example data={data} wordId={word.id} number={f.number} mark={f.mark} />}
+      {!phrase && <Example data={data} wordId={word.id} morph={f.morph} part={f.part} mark={f.mark} />}
     </div>
   )
 }

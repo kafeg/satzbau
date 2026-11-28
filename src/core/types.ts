@@ -29,7 +29,6 @@ export type Noun = {
 }
 
 // Глагол (docs/data-model.md, «Глагол»): у каждого лица и формы — варианты, первый — основной.
-// Упражнений на глаголы ещё нет (шаг 15): тип — шов, чтобы глагол читался тем же путём, что существительное.
 export type Verb = {
   id: string
   pos: 'verb'
@@ -43,6 +42,8 @@ export type Verb = {
   sep: boolean
   // Imperativ: du, ihr, Sie
   imp: string[][]
+  // учим возвратное значение: sich freuen (вывод сборки по фразам, tools/build.py)
+  refl: boolean
   ru: string | null
   level: Level
   freq: number | null
@@ -58,6 +59,8 @@ export type Example = {
   // токен со словом: его текст и номер среди одинаковых токенов фразы
   word: string
   nth: number
+  // отделяемая приставка глагола после него («steht … auf»), так же текстом и номером
+  also?: { text: string; nth: number }
 }
 
 // Фраза для подачи «во фразе»: где в тексте пропуск и где спрашиваемое слово (как Example.word и nth);

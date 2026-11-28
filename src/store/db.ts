@@ -12,9 +12,10 @@ export type Data = {
   nouns: Noun[]
   // темы по порядку, слова темы — в порядке показа
   themes: Theme[]
-  // сначала фразы с переводом человека, среди них — самая короткая; слово в нужном числе:
-  // для рода — в единственном (во множественном род не виден), для множественного — во множественном
-  example(wordId: string, number: 'sg' | 'pl'): Example | null
+  // сначала фразы с переводом человека, среди них — самая короткая; токен слова с признаками morph («Number=Sing»):
+  // для рода — в единственном (во множественном род не виден), для множественного — во множественном, для спряжения —
+  // лицо в Präsens; part — отделяемая приставка глагола: её токен после глагола выделяется тоже
+  example(wordId: string, morph: string[], part?: string): Example | null
   // фраза для подачи «во фразе» по полю слова (tools/clozes.py) или null
   cloze(wordId: string, field: string): Cloze | null
   // подсказка правила по полю слова (Exercise.field: 'gender', 'plural'): самое надёжное подходящее правило или исключение
@@ -81,7 +82,7 @@ export function open(db: Database): Data {
       case 'noun':
         return { ...base, pos: 'noun', gender: json(r.gender), plural: json(r.plural), number: r.number as Noun['number'] }
       case 'verb':
-        return { ...base, pos: 'verb', pres: json(r.pres), past: json(r.past), pp: json(r.pp), aux: json(r.aux), sep: r.sep === 1, imp: json(r.imp) }
+        return { ...base, pos: 'verb', pres: json(r.pres), past: json(r.past), pp: json(r.pp), aux: json(r.aux), sep: r.sep === 1, imp: json(r.imp), refl: r.refl === 1 }
       default:
         // новая часть речи в базе без своего типа в Word — ошибка сразу, а не слово не той формы
         throw new Error(`words: неизвестная часть речи ${String(r.pos)} у ${base.id}`)
@@ -112,13 +113,22 @@ export function open(db: Database): Data {
         sources: JSON.parse(r.sources as string),
       }
     },
-    example(wordId, number) {
-      const [r] = rows(db, `SELECT s.n, s.de, s.ru, s.ru_by, s.en, s.en_by, t.i, t.text FROM tokens t
+    example(wordId, morph, part) {
+      const like = morph.map(() => ' AND m.morph LIKE ?').join('')
+      // с приставкой — только фраза, где она стоит после глагола отдельным токеном
+      const prt = part ? ' AND p.i IS NOT NULL' : ''
+      // личная форма глагола: не Imperativ, который разметка путает с Präsens («Steht auf, Brüder!»), — без «!» и не
+      // глаголом первым в утверждении (как фраза для пропуска, tools/clozes.py)
+      const imp = morph.includes('VerbForm=Fin') ? " AND s.de NOT LIKE '%!' AND NOT (t.i = 0 AND s.de NOT LIKE '%?')" : ''
+      const [r] = rows(db, `SELECT s.n, s.de, s.ru, s.ru_by, s.en, s.en_by, t.i, t.text, max(p.i) AS pi FROM tokens t
         JOIN sentences s ON s.n = t.sentence JOIN morphs m ON m.n = t.morph
-        WHERE t.word_id = ? AND m.morph LIKE ?
-        ORDER BY s.ru_by LIKE 'tatoeba:%' DESC, s.len, s.n LIMIT 1`, [wordId, number === 'pl' ? '%Number=Plur%' : '%Number=Sing%'])
+        LEFT JOIN tokens p ON p.sentence = t.sentence AND p.i > t.i AND p.text = ?
+        WHERE t.word_id = ?${like}${prt}${imp} GROUP BY s.n, t.i
+        ORDER BY s.ru_by LIKE 'tatoeba:%' DESC, s.len, s.n LIMIT 1`, [part ?? '', wordId, ...morph.map((x) => `%${x}%`)])
       if (!r) return null
-      return { de: r.de as string, tr: (r.ru as string | null) ?? (r.en as string), word: r.text as string, nth: nth(r.n as number, r.i as number, r.text as string) }
+      const n = r.n as number
+      const also = r.pi === null ? undefined : { text: part!, nth: nth(n, r.pi as number, part!) }
+      return { de: r.de as string, tr: (r.ru as string | null) ?? (r.en as string), word: r.text as string, nth: nth(n, r.i as number, r.text as string), also }
     },
     cloze(wordId, field) {
       const [r] = rows(db, `SELECT s.n, s.de, s.ru, s.en, c.gap, g.text AS gap_text, t.i, t.text FROM clozes c

@@ -12,11 +12,11 @@ export function current(l: Lesson): Step | undefined {
   return l.steps[l.i]
 }
 
-// oks — по карточке шага, в том же порядке
-export function answer(l: Lesson, oks: boolean[]): Lesson {
+// oks — по карточке шага, в том же порядке; qs — вопрос повтора ошибки (у раскладки «все лица» — неверное лицо)
+export function answer(l: Lesson, oks: boolean[], qs: (string | undefined)[] = []): Lesson {
   const step = current(l)
   if (!step || step.retry) return l
-  const wrong = step.cards.filter((_, k) => !oks[k])
+  const wrong = step.cards.map((c, k) => (qs[k] === undefined ? c : { ...c, q: qs[k] })).filter((_, k) => !oks[k])
   if (wrong.length === 0) return l
   const back = wrong.map((card): Step => ({ how: card.ex.hows[0]!, cards: [card], retry: true }))
   return { ...l, steps: [...l.steps, ...back], wrong: [...l.wrong, ...wrong] }
