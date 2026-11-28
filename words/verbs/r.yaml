@@ -246,7 +246,7 @@
   - [rechne]
   - [rechnet]
   - [rechnen Sie]
-  ru: считать, вычислять
+  ru: вычислять, считать
   en: calculate, compute
   freq: 3000
   level: A1
@@ -315,7 +315,7 @@
   - [rede, red]
   - [redet]
   - [reden Sie]
-  ru: говорить, поговорить
+  ru: разговаривать, беседовать
   en: speak, talk
   freq: 200
   level: A1
@@ -453,8 +453,8 @@
   - [reiche]
   - [reicht]
   - [reichen Sie]
-  ru: хватать
-  en: hand
+  ru: быть достаточным, хватать
+  en: be enough, do
   freq: 500
   level: A2
   decided: {}
@@ -706,7 +706,7 @@
   - [reservier, reserviere]
   - [reserviert]
   - [reservieren Sie]
-  ru: бронировать
+  ru: резервировать, бронировать
   en: reserve
   freq: 6000
   level: A2

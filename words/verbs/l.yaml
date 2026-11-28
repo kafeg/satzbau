@@ -155,7 +155,7 @@
   - [lauf, laufe]
   - [lauft]
   - [laufen Sie]
-  ru: идти (пешком), бежать
+  ru: бежать, идти (пешком)
   en: run
   freq: 300
   level: A1
@@ -201,7 +201,7 @@
   - [laute]
   - [lautet]
   - [lauten Sie]
-  ru: звучать
+  ru: гласить, звучать
   en: go, be read
   freq: 800
   level: A2
@@ -224,7 +224,7 @@
   - [lebe, leb]
   - [lebt]
   - [leben Sie]
-  ru: жить
+  ru: жить, существовать
   en: live
   freq: 200
   level: A1
@@ -500,7 +500,7 @@
   - [lenk]
   - [lenkt]
   - [lenken Sie]
-  ru: вести
+  ru: управлять, направлять
   en: steer
   freq: 4000
   level: A1
@@ -661,7 +661,7 @@
   - [liefere]
   - [liefert]
   - [liefern Sie]
-  ru: доставлять
+  ru: поставлять, доставлять
   en: deliver, ship
   freq: 2000
   level: A1
@@ -799,7 +799,7 @@
   - [geh los, gehe los]
   - [geht los]
   - [gehen Sie los]
-  ru: уходить, отправляться
+  ru: отправляться, уходить
   en: leave
   freq: 3000
   level: A2
@@ -1007,7 +1007,7 @@
   - [löse, lös]
   - [löst]
   - [lösen Sie]
-  ru: решать
+  ru: решать (задачу), разгадывать
   en: resolve, solve
   freq: 1000
   level: A1

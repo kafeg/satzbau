@@ -637,7 +637,7 @@
   - [nimm ein]
   - [nehmt ein]
   - [nehmen Sie ein]
-  ru: принять
+  ru: принять (лекарство)
   en: occupy, capture
   freq: 3000
   level: A2
@@ -1051,7 +1051,7 @@
   - [steig ein, steige ein]
   - [steigt ein]
   - [steigen Sie ein]
-  ru: садиться
+  ru: садиться (в транспорт)
   en: board, get in
   freq: 3000
   level: A1
@@ -1580,7 +1580,7 @@
   - [entkomme, entkomm]
   - [entkommt]
   - [entkommen Sie]
-  ru: бежать, скрываться
+  ru: скрываться, бежать
   en: escape
   freq: 2000
   level: A2
@@ -2109,7 +2109,7 @@
   - [erfahr, erfahre]
   - [erfahrt]
   - [erfahren Sie]
-  ru: узнать
+  ru: узнать (новость)
   en: learn, find out
   freq: 600
   level: A1
@@ -2339,7 +2339,7 @@
   - [erhole]
   - [erholt]
   - [erholen Sie]
-  ru: отдыхать
+  ru: приходить в себя, отдыхать
   en: relax
   freq: 3000
   level: A2

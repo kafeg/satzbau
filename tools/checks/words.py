@@ -1,5 +1,5 @@
 """Общее для проверки слов любой части речи: файлы, выписки, голоса источников, формат решений, переводы."""
-import glob, json, os
+import collections, glob, json, os, re
 
 import yaml
 
@@ -150,3 +150,24 @@ def check_translations(w, ev, err):
 def check_freq(w, ev, err):
     if w['freq'] != srcs.bucket(ev.get('rank')):
         err('freq', w, f'{w["freq"]} ≠ {srcs.bucket(ev.get("rank"))} по рангу {ev.get("rank")}')
+
+
+# различающий перевод: у слов курса одного уровня и одной части речи первый перевод разный (docs/data-model.md,
+# «Глагол: перевод»); строго пока у глаголов A1 и A2, у остальных — предупреждение
+DISTINCT = {'verbs': {'A1', 'A2'}}
+
+
+def first_ru(w):
+    """Первый перевод записи, как его видит ученик: до первой запятой, вместе со скобками."""
+    return srcs.norm(re.sub(r'\s+', ' ', (w.get('ru') or '').split(',')[0]))
+
+
+def check_distinct(name, ws, err, warn):
+    groups = collections.defaultdict(list)
+    for w in ws:
+        if w.get('level') and w.get('ru') and 'ru_same' not in w['decided']:
+            groups[(w['level'], first_ru(w))].append(w)
+    for (lv, r), g in groups.items():
+        for w in g if len(g) > 1 else ():
+            other = ', '.join(x['id'] for x in g if x is not w)
+            (err if lv in DISTINCT.get(name, ()) else warn)('ru-same', w, f'первый перевод «{r}» — как у {other} ({lv})')

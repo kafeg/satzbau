@@ -15,7 +15,7 @@
   - [mach, mache]
   - [macht]
   - [machen Sie]
-  ru: делать
+  ru: делать, изготовлять
   en: make
   freq: 100
   level: A1
@@ -61,7 +61,7 @@
   - [male, mal]
   - [malt]
   - [malen Sie]
-  ru: рисовать
+  ru: рисовать красками, красить
   en: paint
   freq: 200
   level: A1
@@ -200,7 +200,7 @@
   - [meine]
   - [meint]
   - [meinen Sie]
-  ru: считать, иметь в виду
+  ru: иметь в виду, считать
   en: think
   freq: 100
   level: A1
@@ -832,7 +832,7 @@
   skip: {}
 - id: v:mögen:2
   lemma: mögen
-  sense: любить
+  sense: нравиться
   pres:
   - [mag]
   - [magst]
@@ -848,7 +848,7 @@
   - []
   - []
   - []
-  ru: любить, нравиться
+  ru: нравиться, любить
   en: like
   freq: 200
   level: A1
@@ -871,7 +871,7 @@
   - []
   - []
   - []
-  ru: быть должным
+  ru: должен, быть вынужденным
   en: must, have to
   freq: 100
   level: A1

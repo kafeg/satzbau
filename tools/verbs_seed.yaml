@@ -10,22 +10,22 @@ A1:
   haben: иметь
   werden: становиться
   können: мочь
-  müssen: быть должным
+  müssen: должен, быть вынужденным
   wollen: хотеть
   dürfen: иметь право
-  sollen: быть должным
-  mögen: любить, нравиться
+  sollen: следует, быть обязанным
+  mögen: нравиться, любить
   wissen: знать
-  machen: делать
+  machen: делать, изготовлять
   sagen: сказать, говорить
-  tun: делать
+  tun: делать вообще, совершать
   lassen: оставлять, позволять
   versuchen: пытаться
   aussehen: выглядеть
   scheinen: светить
   passieren: случаться
   bekommen: получать
-  reden: говорить, поговорить
+  reden: разговаривать, беседовать
   fallen: падать
   gehören: принадлежать
   erinnern: помнить
@@ -34,16 +34,16 @@ A1:
   verlassen: покидать, оставлять
   beschäftigen: занимать
   erwarten: ожидать, ждать
-  ansehen: смотреть, посмотреть
+  ansehen: рассматривать, смотреть
   ändern: изменять, менять
   stimmen: быть верным, соответствовать
   versprechen: обещать
   nennen: называть
   küssen: целовать
   benutzen: пользоваться, использовать
-  geschehen: случаться
+  geschehen: происходить, случаться
   ziehen: тянуть
-  führen: приводить, вести
+  führen: вести, приводить
   interessieren: интересовать
   annehmen: принимать
   kümmern: заботиться
@@ -51,14 +51,14 @@ A1:
   befinden: находиться
   vertrauen: доверять
   lügen: врать, лгать
-  beantworten: отвечать
+  beantworten: отвечать на что-либо
   vorhaben: null
   entscheiden: решать
   verlieben: влюбляться
-  erfahren: узнать
-  nachdenken: думать
+  erfahren: узнать новость
+  nachdenken: размышлять, задумываться
   schlagen: ударять
-  lösen: решать
+  lösen: решать задачу, разгадывать
   zuhören: слушать
   stehlen: воровать
   hingehen: пойти, идти
@@ -76,7 +76,7 @@ A1:
   leisten: позволить себе
   träumen: мечтать
   unterhalten: беседовать
-  ausmachen: выключать
+  ausmachen: гасить, выключать
   leidtun: null
   # поправки значения у отбора v1 (уровень — из v1): значение уровня по переводам людей Tatoeba и доле sich
   schmecken: иметь вкус, быть по вкусу
@@ -85,12 +85,33 @@ A1:
   setzen: садиться
   wiegen: весить, взвешивать
   fühlen: чувствовать себя, чувствовать
+  # различающие переводы: у глаголов одного уровня первый перевод разный (docs/data-model.md, «Глагол: перевод»)
+  lenken: управлять, направлять
+  ausschalten: выключать, отключать
+  sprechen: говорить
+  abstimmen: проводить голосование, голосовать
+  wählen: выбирать, голосовать
+  liefern: поставлять, доставлять
+  zustellen: вручать, доставлять по адресу
+  leben: жить, существовать
+  wohnen: проживать, жить
+  telefonieren: разговаривать по телефону
+  kennen: быть знакомым, знать
+  laufen: бежать, идти пешком
+  bezahlen: оплатить, заплатить
+  bringen: приводить, приносить
+  malen: рисовать красками, красить
+  einsteigen: садиться в транспорт
+  abgeben: отдавать, сдавать
+  hören: слышать, слушать
+  meinen: иметь в виду, считать
+  rechnen: вычислять, считать
 A2:
   verschwinden: исчезать
-  anschauen: смотреть
+  anschauen: рассматривать, смотреть
   verwenden: использовать, употреблять
   klingen: звучать
-  wirken: null
+  wirken: воздействовать, действовать
   irren: ошибаться
   lächeln: улыбаться
   trauen: доверять
@@ -105,9 +126,9 @@ A2:
   raten: посоветовать
   bewegen: двигаться
   beeindrucken: произвести впечатление
-  reichen: хватать
+  reichen: быть достаточным, хватать
   stören: мешать
-  abschließen: закончить
+  abschließen: запирать, заканчивать
   vorkommen: случаться, происходить
   weggehen: уходить
   gewöhnen: привыкать, привыкнуть
@@ -120,7 +141,7 @@ A2:
   spazieren: гулять
   wecken: будить
   besitzen: владеть, иметь
-  behalten: null
+  behalten: сохранять, оставлять
   weigern: отказываться
   wiederkommen: вернуться
   vorbeikommen: зайти
@@ -144,7 +165,7 @@ A2:
   anhalten: остановиться
   verlangen: требовать, просить
   kämpfen: бороться, сражаться
-  fassen: null
+  fassen: хватать, схватывать
   betreten: входить, заходить
   vergehen: проходить
   drücken: null
@@ -153,30 +174,30 @@ A2:
   begleiten: сопровождать, провожать
   treten: ступать
   schwerfallen: null
-  benehmen: вести себя
+  benehmen: держаться, вести себя
   zumachen: закрывать
   gelten: считаться
-  beenden: закончить
+  beenden: закончить, завершить
   verbessern: улучшать
-  umgehen: обращаться
+  umgehen: обходиться, обращаться
   aufmachen: открывать
   beobachten: наблюдать
   ergeben: null
   ignorieren: игнорировать
-  gucken: смотреть
+  gucken: глядеть, смотреть
   enthalten: содержать
   anhören: слушать, послушать
-  hereinkommen: входить
+  hereinkommen: входить сюда
   zerstören: разрушать
   überleben: выжить, пережить
   anhaben: носить
   klingeln: звонить
-  zusehen: смотреть, наблюдать
+  zusehen: следить, смотреть
   einfallen: приходить на ум, приходить в голову
   erwischen: поймать, поймать за руку
   unternehmen: предпринимать
   hierbleiben: оставаться здесь
-  lauten: null
+  lauten: гласить, звучать
   langweilen: скучать
   antun: поступить, поступать
   überlassen: уступать
@@ -185,11 +206,11 @@ A2:
   bemühen: стараться
   auskommen: ладить
   entdecken: обнаружить
-  hinterlassen: оставлять
+  hinterlassen: оставлять после себя
   hinzufügen: добавлять
   aufnehmen: записывать, принимать
   verursachen: вызывать
-  nachsehen: проверять, справляться
+  nachsehen: справляться, проверять
   schweigen: молчать
   ertragen: терпеть, выносить
   befolgen: последовать, следовать
@@ -199,10 +220,10 @@ A2:
   unterstützen: поддержать
   erwähnen: упоминать
   ausleihen: одолжить
-  belügen: лгать, врать
+  belügen: врать, лгать
   ähneln: null
-  nutzen: использовать
-  zurückgehen: возвращаться
+  nutzen: пользоваться, использовать
+  zurückgehen: идти обратно, возвращаться
   angehen: null
   verbrennen: сжечь
   absagen: отменять
@@ -210,37 +231,37 @@ A2:
   aussprechen: произносить
   angreifen: нападать, атаковать
   beschreiben: описать
-  verlaufen: заблудиться
+  verlaufen: заблудиться пешком
   entschließen: решиться
   aufschreiben: записать
   fällen: рубить
-  berühren: трогать, касаться
+  berühren: касаться, трогать
   eingehen: null
   beweisen: доказывать
   zusammenarbeiten: работать вместе
   existieren: существовать
   abhängen: зависеть
-  überreden: null
+  überreden: уговаривать, убеждать
   verbergen: скрывать, прятать
   verirren: заблудиться, потеряться
   verwechseln: путать
   zerbrechen: ломаться
-  abreisen: уезжать
+  abreisen: отправляться в путь, уезжать
   wagen: сметь
   betrügen: обманывать, изменить
   vergeben: прощать
-  festnehmen: null
-  entkommen: бежать, скрываться
+  festnehmen: арестовывать, задерживать
+  entkommen: скрываться, бежать
   erfinden: изобретать
-  beschützen: защищать
+  beschützen: оберегать, защищать
   verschwenden: тратить зря
   heben: поднимать
   beleidigen: оскорблять
   aufgehen: восходить
   erschießen: застрелить
-  überprüfen: проверять
+  überprüfen: контролировать, проверять
   vermeiden: избегать
-  losgehen: null
+  losgehen: отправляться, уходить
   begreifen: понимать
   treiben: заниматься
   zurückrufen: null
@@ -258,14 +279,14 @@ A2:
   landen: приземляться
   konzentrieren: null
   füllen: наполнять
-  akzeptieren: принять, принимать
+  akzeptieren: принимать, соглашаться
   amüsieren: развлекаться
-  abhalten: null
+  abhalten: удерживать, задерживать
   neigen: склонять
-  verhaften: null
+  verhaften: брать под стражу, арестовывать
   bedecken: null
   anfassen: трогать, прикасаться
-  übernehmen: null
+  übernehmen: перенимать, брать на себя
   scheiden: null
   verhalten: вести себя
   respektieren: уважать
@@ -279,6 +300,16 @@ A2:
   verschieben: откладывать, переносить
   schminken: краситься
   zunehmen: поправляться, увеличиваться
+  # различающие переводы: у глаголов одного уровня первый перевод разный (docs/data-model.md, «Глагол: перевод»)
+  buchen: заказывать, бронировать
+  reservieren: резервировать, бронировать
+  zurückkommen: возвращаться сюда
+  diskutieren: дискутировать, обсуждать
+  erholen: приходить в себя, отдыхать
+  abschicken: отсылать, отправлять
+  versenden: рассылать, отправлять
+  einnehmen: принять лекарство
+  verzeihen: извинять, прощать
 B1:
   bieten: предлагать
   gebären: родить

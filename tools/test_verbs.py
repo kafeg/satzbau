@@ -159,6 +159,24 @@ class Translations(unittest.TestCase):
         self.assertEqual(srcs.ru_items('bark ( at someone') + srcs.ru_items('something )'), ['bark'])
 
 
+class Distinct(unittest.TestCase):
+    def test_same_first_translation_same_level(self):
+        ws = [{'id': 'v:müssen', 'level': 'A1', 'ru': 'быть должным', 'decided': {}},
+              {'id': 'v:sollen', 'level': 'A1', 'ru': 'быть должным, следует', 'decided': {}},
+              {'id': 'v:tun', 'level': 'A1', 'ru': 'делать (вообще), совершать', 'decided': {}},
+              {'id': 'v:machen', 'level': 'A1', 'ru': 'делать', 'decided': {}},
+              {'id': 'v:schulden', 'level': 'A2', 'ru': 'быть должным', 'decided': {}}]
+        errs, warns = [], []
+        words.check_distinct('verbs', ws, lambda k, w, m: errs.append(w['id']), lambda k, w, m: warns.append(w['id']))
+        self.assertEqual(sorted(errs), ['v:müssen', 'v:sollen'])  # скобки различают tun и machen; A2 — другой уровень
+        ws[1]['decided']['ru_same'] = 'причина'
+        errs = []
+        words.check_distinct('verbs', ws, lambda k, w, m: errs.append(w['id']), lambda k, w, m: None)
+        self.assertEqual(errs, [])
+        words.check_distinct('nouns', ws[:2], lambda k, w, m: errs.append(w['id']), lambda k, w, m: warns.append(w['id']))
+        self.assertEqual(errs, [])
+
+
 class Merge(unittest.TestCase):
     def test_existing_kept_new_added(self):
         import lexicon

@@ -10,7 +10,7 @@ import collections, glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lexicon  # noqa: E402
 from checks import rules, sentences, themes  # noqa: E402
-from checks.words import check_word as words_check, load_evidence, load_words  # noqa: E402
+from checks.words import check_distinct, check_word as words_check, load_evidence, load_words  # noqa: E402
 from srcs import ROOT, ru_items  # noqa: E402
 from verb_facts import verb_facts  # noqa: E402
 
@@ -61,6 +61,7 @@ def main():
             # вне курса (level: null) — справочные значения из dewikt: строгая проверка только у курса
             soft = w.get('level') is None
             words_check(w, ev.get(w.get('lemma')), pos.check, warn if soft else err, warn, seen)
+        check_distinct(pos.name, ws, err, warn)
     ids = collections.Counter(w.get('id') for ws in by.values() for w in ws)
     for i, n in ids.items():
         if n > 1:

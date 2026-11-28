@@ -199,7 +199,7 @@
   - [gib ab]
   - [gebt ab]
   - [geben Sie ab]
-  ru: сдавать, отдавать
+  ru: отдавать, сдавать
   en: concede, hand over
   freq: 3000
   level: A1
@@ -245,7 +245,7 @@
   - [halte ab]
   - [haltet ab]
   - [halten Sie ab]
-  ru: задерживать, удерживать
+  ru: удерживать, задерживать
   en: prevent, detain
   freq: 3000
   level: A2
@@ -615,7 +615,7 @@
   - [reise ab]
   - [reist ab]
   - [reisen Sie ab]
-  ru: уезжать
+  ru: отправляться в путь, уезжать
   en: depart, leave
   freq: 5000
   level: A2
@@ -753,7 +753,7 @@
   - [schick ab, schicke ab]
   - [schickt ab, schicket ab]
   - [schicken Sie ab]
-  ru: отправлять
+  ru: отсылать, отправлять
   en: send, dispatch
   freq: 11000
   level: A2
@@ -847,7 +847,7 @@
   - [schließ ab]
   - [schließt ab]
   - [schließen Sie ab]
-  ru: закончить
+  ru: запирать, заканчивать
   en: end, terminate
   freq: 3000
   level: A2
@@ -1031,7 +1031,7 @@
   - [stimm ab]
   - [stimmt ab]
   - [stimmen Sie ab]
-  ru: голосовать, проводить голосование
+  ru: проводить голосование, голосовать
   en: vote
   freq: 7000
   level: A1
@@ -1376,7 +1376,7 @@
   - [akzeptier, akzeptiere]
   - [akzeptiert]
   - [akzeptieren Sie]
-  ru: принять, принимать
+  ru: принимать, соглашаться
   en: accept
   freq: 2000
   level: A2
@@ -2412,7 +2412,7 @@
   - [schau an]
   - [schaut an]
   - [schauen Sie an]
-  ru: смотреть
+  ru: рассматривать, смотреть
   en: look at, watch
   freq: 3000
   level: A2
@@ -2550,7 +2550,7 @@
   - [sieh an]
   - [seht an]
   - [sehen Sie an]
-  ru: смотреть, посмотреть
+  ru: рассматривать, смотреть
   en: look at, watch
   freq: 700
   level: A1
@@ -4873,7 +4873,7 @@
   - [mach aus]
   - [macht aus]
   - [machen Sie aus]
-  ru: выключать
+  ru: гасить, выключать
   en: switch off, put out
   freq: 2000
   level: A1
@@ -5149,7 +5149,7 @@
   - [schalt aus, schalte aus]
   - [schaltet aus]
   - [schalten Sie aus]
-  ru: выключать
+  ru: выключать, отключать
   en: switch off, turn off
   freq: 4000
   level: A1

@@ -188,7 +188,7 @@
   skip: {}
 - id: v:umgehen:2
   lemma: umgehen
-  sense: обращаться
+  sense: обходиться
   pres:
   - [gehe um]
   - [gehst um]
@@ -204,7 +204,7 @@
   - [gehe um]
   - [geht um]
   - [gehen Sie um]
-  ru: обращаться
+  ru: обходиться, обращаться
   en: handle, deal with
   freq: 2000
   level: A2
@@ -1485,11 +1485,11 @@
   - [überlasse]
   - [überlasst]
   - [überlassen Sie]
-  ru: уступать
+  ru: отдавать, уступать
   en: cede, to relinquish
   freq: 2000
   level: A2
-  decided: {ru: 'ruwikt: уступать (запись ruwikt без форм); enwikt überließ — to relinquish, to leave (something) up to (someone)'}
+  decided: {ru: 'ruwikt: отдавать, уступать (запись ruwikt без форм); enwikt überließ — to relinquish, to leave (something) up to (someone); «отдавать» первым — у nachgeben того же уровня «уступать»'}
   skip: {}
   sense: уступать
 - id: v:überlassen:2
@@ -1625,7 +1625,7 @@
   - [übernimm]
   - [übernehmt]
   - [übernehmen Sie]
-  ru: принимать, взять
+  ru: перенимать, брать на себя
   en: take, take over
   freq: 700
   level: A2
@@ -1648,7 +1648,7 @@
   - [überprüfe]
   - [überprüft]
   - [überprüfen Sie]
-  ru: проверять
+  ru: контролировать, проверять
   en: check, recheck
   freq: 1000
   level: A2
@@ -1717,7 +1717,7 @@
   - [überrede]
   - [überredet]
   - [überreden Sie]
-  ru: убеждать, переубеждать
+  ru: уговаривать, убеждать
   en: talk over, persuade
   freq: 3000
   level: A2
