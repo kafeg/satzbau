@@ -1778,13 +1778,18 @@ button.srow:active {
   left: 21px;
 }
 
-/* голос — системный список, видом как значение строки */
-.srow select.val {
+/* голос — системный список без системной стрелки: рамка и «›» вниз, как у строк */
+.pick {
+  position: relative;
   flex: 0 1 auto;
   min-width: 0;
   max-width: 55%;
+}
+
+.pick select {
+  width: 100%;
   min-height: 36px;
-  padding: 0 22px 0 8px;
+  padding: 0 28px 0 10px;
   border: 1px solid var(--line-strong);
   border-radius: var(--r-s);
   background: var(--surface);
@@ -1792,6 +1797,51 @@ button.srow:active {
   font: inherit;
   font-size: 14px;
   text-overflow: ellipsis;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.pick .chev {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%) rotate(90deg);
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* точка «есть новая версия»: на вкладке «Настройки», на шестерёнке, в «О приложении» */
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: 2px;
+  margin-left: 6px;
+}
+
+.ico,
+.tabbar .ic {
+  position: relative;
+}
+
+.tabbar .ic {
+  display: inline-flex;
+}
+
+.ico .dot,
+.tabbar .ic .dot {
+  position: absolute;
+  top: -1px;
+  right: -3px;
+  margin: 0;
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+.ico .dot {
+  top: 7px;
+  right: 7px;
 }
 
 /* источники и лицензии — раскрываются на месте */

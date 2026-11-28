@@ -2,7 +2,8 @@ import { beforeAll, expect, test } from 'vitest'
 import type { AnyExercise } from './exercises/index.ts'
 import { conj } from './exercises/conj.ts'
 import { gender } from './exercises/gender.ts'
-import { NEW_PER_DAY, BOARD, type Step, build, fieldOf, freshToday, overview, questions, results, steps } from './lesson.ts'
+import { BOARD, type Step, build, fieldOf, freshToday, overview, questions, results, steps } from './lesson.ts'
+import { DEFAULTS } from './settings.ts'
 import { init, replay } from './srs.ts'
 import { AUFSTEHEN, FAHREN, GEHEN, HABEN, KOENNEN, LERNEN, SEIN, noun } from './test-words.ts'
 import type { Answer, Noun } from './types.ts'
@@ -18,48 +19,48 @@ beforeAll(init)
 
 test('сначала пора повторить, потом новые по порядку пула', () => {
   const m = replay([a(5, 0), a(7, 0)])
-  const o = overview(words, [gender], m, T0 + DAY)
-  const ids = build(o, keep).map((c) => c.word.lemma)
+  const o = overview(words, [gender], m, T0 + DAY, DEFAULTS.perDay)
+  const ids = build(o, DEFAULTS.size, keep).map((c) => c.word.lemma)
   expect(ids.slice(0, 2).sort()).toEqual(['W05', 'W07'])
   expect(ids).toHaveLength(10)
   expect(ids).toContain('W00')
   expect(ids).toContain('W09')
   expect(ids).not.toContain('W10')
-  expect(build(o, keep).filter((c) => c.fresh)).toHaveLength(8)
+  expect(build(o, DEFAULTS.size, keep).filter((c) => c.fresh)).toHaveLength(8)
 })
 
 test('лимит новых в день; сверх лимита — только «ещё»', () => {
-  const xs = Array.from({ length: NEW_PER_DAY }, (_, i) => a(i, 1))
-  const o = overview(words, [gender], replay(xs), T0 + 60_000)
+  const xs = Array.from({ length: DEFAULTS.perDay }, (_, i) => a(i, 1))
+  const o = overview(words, [gender], replay(xs), T0 + 60_000, DEFAULTS.perDay)
   expect(o.left).toBe(0)
   expect(freshToday(o)).toBe(0)
-  expect(build(o, keep)).toEqual([])
-  expect(build(o, keep, 10).map((c) => c.word.lemma)[0]).toBe(`W${NEW_PER_DAY}`)
-  expect(freshToday(overview(words, [gender], replay(xs), T0 + DAY))).toBe(NEW_PER_DAY)
+  expect(build(o, DEFAULTS.size, keep)).toEqual([])
+  expect(build(o, DEFAULTS.size, keep, 10).map((c) => c.word.lemma)[0]).toBe(`W${DEFAULTS.perDay}`)
+  expect(freshToday(overview(words, [gender], replay(xs), T0 + DAY, DEFAULTS.perDay))).toBe(DEFAULTS.perDay)
 })
 
 test('after: новая карточка — только когда у слова начато первое упражнение', () => {
-  const o = overview(words.slice(0, 3), [gender, plural], replay([a(1, 1)]), T0)
+  const o = overview(words.slice(0, 3), [gender, plural], replay([a(1, 1)]), T0, DEFAULTS.perDay)
   expect(o.fresh.filter((c) => c.ex.id === 'plural').map((c) => c.word.lemma)).toEqual(['W01'])
 })
 
 test('одно слово — один раз за урок', () => {
   const m = replay([a(0, 0), a(0, 0, T0, 'plural')])
-  const cards = build(overview(words.slice(0, 2), [gender, plural], m, T0 + DAY), keep)
+  const cards = build(overview(words.slice(0, 2), [gender, plural], m, T0 + DAY, DEFAULTS.perDay), DEFAULTS.size, keep)
   expect(cards.map((c) => c.word.lemma).sort()).toEqual(['W00', 'W01'])
 })
 
 test('слова, которым упражнение не подходит, не берутся', () => {
   const pl = noun('Eltern', [], { number: 'pl' })
-  expect(overview([pl], [gender], replay([]), T0).fresh).toEqual([])
+  expect(overview([pl], [gender], replay([]), T0, DEFAULTS.perDay).fresh).toEqual([])
 })
 
 test('лимит новых — общий на все упражнения', () => {
-  const xs = Array.from({ length: NEW_PER_DAY / 2 }, (_, i) => a(i, 1))
-  const ys = Array.from({ length: NEW_PER_DAY / 2 }, (_, i) => a(i, 1, T0, 'plural'))
-  const o = overview(words, [gender, plural], replay([...xs, ...ys]), T0 + 60_000)
+  const xs = Array.from({ length: DEFAULTS.perDay / 2 }, (_, i) => a(i, 1))
+  const ys = Array.from({ length: DEFAULTS.perDay / 2 }, (_, i) => a(i, 1, T0, 'plural'))
+  const o = overview(words, [gender, plural], replay([...xs, ...ys]), T0 + 60_000, DEFAULTS.perDay)
   expect(o.left).toBe(0)
-  expect(build(o, keep).filter((c) => c.fresh)).toEqual([])
+  expect(build(o, DEFAULTS.size, keep).filter((c) => c.fresh)).toEqual([])
 })
 
 const all = () => true
@@ -68,33 +69,33 @@ const none = () => false
 test('подачи: новые — основной; повтор — основной каждый третий, иначе во фразе, если есть фраза', () => {
   // W00 отвечен раз, W01 — дважды, W02 — трижды, W03 — новое
   const m = replay([a(0, 0), a(1, 0), a(1, 0, T0 + DAY), a(2, 0), a(2, 0, T0 + DAY), a(2, 0, T0 + 2 * DAY)])
-  const cards = build(overview(words.slice(0, 4), [gender], m, T0 + 4 * DAY), keep)
+  const cards = build(overview(words.slice(0, 4), [gender], m, T0 + 4 * DAY, DEFAULTS.perDay), DEFAULTS.size, keep)
   const how = (ss: ReturnType<typeof steps>, l: string) => ss.find((s) => s.cards[0]!.word.lemma === l)!.how
-  const ss = steps(cards, m, all)
+  const ss = steps(cards, m, all, DEFAULTS.vary, Math.random)
   expect(how(ss, 'W00')).toBe('phrase')
   expect(how(ss, 'W01')).toBe('phrase')
   expect(how(ss, 'W02')).toBe('word')
   expect(how(ss, 'W03')).toBe('word')
-  expect(how(steps(cards, m, none), 'W00')).toBe('word')
+  expect(how(steps(cards, m, none, DEFAULTS.vary, Math.random), 'W00')).toBe('word')
 })
 
 test('раскладка: BOARD повторов упражнения с board — один шаг; меньше — по одной', () => {
   const m = replay(Array.from({ length: BOARD }, (_, i) => a(i, 0)))
-  const cards = build(overview(words, [gender], m, T0 + DAY), keep)
-  const ss = steps(cards, m, none)
+  const cards = build(overview(words, [gender], m, T0 + DAY, DEFAULTS.perDay), DEFAULTS.size, keep)
+  const ss = steps(cards, m, none, DEFAULTS.vary, Math.random)
   const board = ss.filter((s) => s.how === 'board')
   expect(board).toHaveLength(1)
   expect(board[0]!.cards).toHaveLength(BOARD)
   expect(board[0]!.cards.every((c) => !c.fresh)).toBe(true)
   expect(ss.flatMap((s) => s.cards)).toHaveLength(cards.length)
   const few = replay(Array.from({ length: BOARD - 1 }, (_, i) => a(i, 0)))
-  expect(steps(build(overview(words, [gender], few, T0 + DAY), keep), few, none).some((s) => s.how === 'board')).toBe(false)
+  expect(steps(build(overview(words, [gender], few, T0 + DAY, DEFAULTS.perDay), DEFAULTS.size, keep), few, none, DEFAULTS.vary, Math.random).some((s) => s.how === 'board')).toBe(false)
 })
 
 test('упражнение без board раскладкой не спрашивается', () => {
   const xs = Array.from({ length: BOARD }, (_, i) => a(i, 0, T0, 'plural'))
   const m = replay(xs)
-  const ss = steps(build(overview(words, [plural], m, T0 + DAY), keep), m, all)
+  const ss = steps(build(overview(words, [plural], m, T0 + DAY, DEFAULTS.perDay), DEFAULTS.size, keep), m, all, DEFAULTS.vary, Math.random)
   expect(ss.some((s) => s.how === 'board')).toBe(false)
   expect(ss.every((s) => s.cards.length === 1)).toBe(true)
 })
@@ -104,16 +105,16 @@ const verbs = [FAHREN, LERNEN, GEHEN, KOENNEN, HABEN, SEIN]
 const va = (w: (typeof verbs)[number], ok: 0 | 1, given: string, t = T0): Answer => ({ t, ex: 'conj', word: w.id, ok, given })
 
 test('новые глаголы — в порядке упражнения; очереди упражнений сливаются по очереди', () => {
-  const o = overview([...verbs, ...words.slice(0, 3)], [gender, conj], replay([]), T0)
+  const o = overview([...verbs, ...words.slice(0, 3)], [gender, conj], replay([]), T0, DEFAULTS.perDay)
   expect(o.fresh.filter((c) => c.ex === conj).map((c) => c.word.lemma)).toEqual(['sein', 'haben', 'können', 'lernen', 'gehen', 'fahren'])
   expect(o.fresh.slice(0, 4).map((c) => c.ex.id)).toEqual(['gender', 'conj', 'gender', 'conj'])
 })
 
 test('лицо выбирается при сборке шагов, детерминированно; после ошибки — то же', () => {
   const m = replay([va(FAHREN, 0, '2p:fährt')])
-  const cards = build(overview([FAHREN, LERNEN], [conj], m, T0 + DAY), keep)
-  const a = steps(cards, m, none, () => 0.5)
-  const b = steps(cards, m, none, () => 0.5)
+  const cards = build(overview([FAHREN, LERNEN], [conj], m, T0 + DAY, DEFAULTS.perDay), DEFAULTS.size, keep)
+  const a = steps(cards, m, none, DEFAULTS.vary, () => 0.5)
+  const b = steps(cards, m, none, DEFAULTS.vary, () => 0.5)
   expect(a.map((s) => s.cards[0]!.q)).toEqual(b.map((s) => s.cards[0]!.q))
   expect(a.find((s) => s.cards[0]!.word === FAHREN)!.cards[0]!.q).toBe('2p')
   expect(a.every((s) => s.cards[0]!.q)).toBe(true)
@@ -124,15 +125,15 @@ test('«все лица» — одна карточка, своё место в 
   const noPhrase = (h: string) => h !== 'phrase'
   // второй повтор — место раскладки: одна карточка, а не раскладка из шести глаголов
   const m2 = replay(verbs.flatMap((w) => [va(w, 1, '1s:x'), va(w, 1, '1s:x', T0 + DAY)]))
-  const s2 = steps(build(overview(verbs, [conj], m2, T0 + 30 * DAY), keep), m2, all)
+  const s2 = steps(build(overview(verbs, [conj], m2, T0 + 30 * DAY, DEFAULTS.perDay), DEFAULTS.size, keep), m2, all, DEFAULTS.vary, Math.random)
   expect(s2.every((s) => s.how === 'board' && s.cards.length === 1)).toBe(true)
   // первый повтор — место фразы; фразы нет — основная
   const m1 = replay(verbs.map((w) => va(w, 1, '1s:x')))
-  expect(steps(build(overview(verbs, [conj], m1, T0 + 30 * DAY), keep), m1, all).every((s) => s.how === 'phrase')).toBe(true)
-  expect(steps(build(overview(verbs, [conj], m1, T0 + 30 * DAY), keep), m1, noPhrase).every((s) => s.how === 'word')).toBe(true)
+  expect(steps(build(overview(verbs, [conj], m1, T0 + 30 * DAY, DEFAULTS.perDay), DEFAULTS.size, keep), m1, all, DEFAULTS.vary, Math.random).every((s) => s.how === 'phrase')).toBe(true)
+  expect(steps(build(overview(verbs, [conj], m1, T0 + 30 * DAY, DEFAULTS.perDay), DEFAULTS.size, keep), m1, noPhrase, DEFAULTS.vary, Math.random).every((s) => s.how === 'word')).toBe(true)
   // третий — основная
   const m3 = replay(verbs.flatMap((w) => [va(w, 1, '1s:x'), va(w, 1, '1s:x', T0 + DAY), va(w, 1, '1s:x', T0 + 2 * DAY)]))
-  expect(steps(build(overview(verbs, [conj], m3, T0 + 90 * DAY), keep), m3, all).every((s) => s.how === 'word')).toBe(true)
+  expect(steps(build(overview(verbs, [conj], m3, T0 + 90 * DAY, DEFAULTS.perDay), DEFAULTS.size, keep), m3, all, DEFAULTS.vary, Math.random).every((s) => s.how === 'word')).toBe(true)
 })
 
 test('настройки урока — параметры: новых в день, карточек в уроке, подачи в повторах', () => {
@@ -142,29 +143,29 @@ test('настройки урока — параметры: новых в ден
   expect(overview(words, [gender], replay(xs), T0 + 60_000, 30).left).toBe(20)
   expect(overview(words, [gender], replay([]), T0, 10).left).toBe(10)
   // карточек в уроке
-  expect(build(overview(words, [gender], replay([]), T0, 30), keep, 0, 15)).toHaveLength(15)
+  expect(build(overview(words, [gender], replay([]), T0, 30), 15, keep)).toHaveLength(15)
   // «во фразе» выключена: в повторах её нет, круг — основная и раскладка; раскладка выключена — её нет и из слов
   const m1 = replay(verbs.map((w) => va(w, 1, '1s:x')))
-  const c1 = build(overview(verbs, [conj], m1, T0 + 30 * DAY), keep)
-  expect(steps(c1, m1, all, Math.random, ['board']).every((s) => s.how === 'board')).toBe(true)
-  expect(steps(c1, m1, all, Math.random, []).every((s) => s.how === 'word')).toBe(true)
+  const c1 = build(overview(verbs, [conj], m1, T0 + 30 * DAY, DEFAULTS.perDay), DEFAULTS.size, keep)
+  expect(steps(c1, m1, all, ['board'], Math.random).every((s) => s.how === 'board')).toBe(true)
+  expect(steps(c1, m1, all, [], Math.random).every((s) => s.how === 'word')).toBe(true)
   const m6 = replay(Array.from({ length: BOARD }, (_, i) => a(i, 0)))
-  const c6 = build(overview(words, [gender], m6, T0 + DAY), keep)
-  expect(steps(c6, m6, none, Math.random, ['phrase']).some((s) => s.how === 'board')).toBe(false)
-  expect(steps(c6, m6, all, Math.random, ['board']).some((s) => s.how === 'phrase')).toBe(false)
+  const c6 = build(overview(words, [gender], m6, T0 + DAY, DEFAULTS.perDay), DEFAULTS.size, keep)
+  expect(steps(c6, m6, none, ['phrase'], Math.random).some((s) => s.how === 'board')).toBe(false)
+  expect(steps(c6, m6, all, ['board'], Math.random).some((s) => s.how === 'phrase')).toBe(false)
 })
 
 test('«во фразе»: лицо — среди тех, для которых есть фраза; после ошибки — то же, а нет фразы — основная', () => {
   const m1 = replay([va(FAHREN, 1, '1s:fahre')])
   const only2p = (h: string, c: { q?: string }) => h !== 'phrase' || c.q === '2p'
-  const [s] = steps(build(overview([FAHREN], [conj], m1, T0 + 30 * DAY), keep), m1, only2p, () => 0)
+  const [s] = steps(build(overview([FAHREN], [conj], m1, T0 + 30 * DAY, DEFAULTS.perDay), DEFAULTS.size, keep), m1, only2p, DEFAULTS.vary, () => 0)
   expect(s).toMatchObject({ how: 'phrase', cards: [{ q: '2p' }] })
   const bad = replay([va(FAHREN, 0, '3s:fahrt')])
-  const [t] = steps(build(overview([FAHREN], [conj], bad, T0 + DAY), keep), bad, only2p, () => 0)
+  const [t] = steps(build(overview([FAHREN], [conj], bad, T0 + DAY, DEFAULTS.perDay), DEFAULTS.size, keep), bad, only2p, DEFAULTS.vary, () => 0)
   expect(t).toMatchObject({ how: 'word', cards: [{ q: '3s' }] })
   // ошибка, а фраза для того же лица есть — во фразе с тем же лицом
   const bad2 = replay([va(FAHREN, 0, '2p:fährt')])
-  const [u] = steps(build(overview([FAHREN], [conj], bad2, T0 + DAY), keep), bad2, only2p, () => 0)
+  const [u] = steps(build(overview([FAHREN], [conj], bad2, T0 + DAY, DEFAULTS.perDay), DEFAULTS.size, keep), bad2, only2p, DEFAULTS.vary, () => 0)
   expect(u).toMatchObject({ how: 'phrase', cards: [{ q: '2p' }] })
 })
 

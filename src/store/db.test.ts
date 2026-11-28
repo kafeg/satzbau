@@ -14,6 +14,7 @@ import { PERSONS, at, persons, verbClass } from '../core/verb.ts'
 import { overview } from '../core/lesson.ts'
 import { empty } from '../core/srs.ts'
 import { type Data, open } from './db.ts'
+import { DEFAULTS } from '../core/settings.ts'
 
 let data: Data
 let db: import('sql.js').Database
@@ -196,7 +197,7 @@ test('спряжение: все глаголы курса с формами; в
 })
 
 test('порядок новых спряжения: частые сильные — в первых уроках, а не после всех слабых', () => {
-  const fresh = overview(pool(data.words, 'A1'), [conj], empty(), Date.now()).fresh.map((c) => c.word.lemma)
+  const fresh = overview(pool(data.words, 'A1'), [conj], empty(), Date.now(), DEFAULTS.perDay).fresh.map((c) => c.word.lemma)
   expect(fresh.slice(0, 2)).toEqual(['sein', 'haben'])
   expect(fresh.indexOf('fahren')).toBeLessThan(45)
   expect(fresh.indexOf('essen')).toBeLessThan(75)

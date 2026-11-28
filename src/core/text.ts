@@ -16,6 +16,9 @@ export function around(de: string, word: string, nth: number): [string, string, 
 }
 
 // Русское число с существительным: 1 день, 3 дня, 5 дней, 21 день.
+// мегабайты по-русски: 3,1
+export const mb = (n: number) => (n / 1e6).toFixed(1).replace('.', ',')
+
 export function plural(n: number, [one, few, many]: [string, string, string]): string {
   const a = n % 10
   const b = n % 100

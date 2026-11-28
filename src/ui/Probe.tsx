@@ -2,7 +2,7 @@
 // и немецкая озвучка в этом браузере и в PWA с иконки. Ничего не пишет в журнал и никуда не отправляет сам —
 // распознавание браузера может уходить на серверы Apple или Google.
 import { useEffect, useRef, useState } from 'react'
-import { onVoices, say as speak, speaks, voices as german } from './speech.ts'
+import { current, onVoices, say as speak, speaks, voices as german } from './speech.ts'
 
 type Rec = {
   lang: string
@@ -45,7 +45,8 @@ export function Probe({ onBack }: { onBack: () => void }) {
     const load = () => {
       const de = german()
       setVoices(de)
-      setVoice((x) => x || de[0]?.name || '')
+      // для сравнения можно выбрать любой; сначала — тот, что звучит в уроках (настройка «Голос»)
+      setVoice((x) => x || current()?.name || de[0]?.name || '')
     }
     load()
     return onVoices(load)

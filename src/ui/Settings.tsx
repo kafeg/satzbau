@@ -2,16 +2,17 @@
 // ядро получает их параметрами. На компьютере — две колонки.
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import type { How } from '../core/types.ts'
-import { PER_DAY, type Prefs, SCHEMES, type Scheme, SIZES, prefs, setPref, usePrefs } from './prefs.ts'
+import { SCHEMES, SPEC, type Scheme } from '../core/settings.ts'
+import { type Prefs, prefs, setPref, usePrefs } from './prefs.ts'
 import { current, onVoices, speaks, voices } from './speech.ts'
-import type { Check } from './update.ts'
+import { mb } from '../core/text.ts'
+import { Dot } from './Nav.tsx'
+import type { Update } from './update.ts'
 
 const SCHEME: Record<Scheme, string> = { auto: 'авто', light: 'светлая', dark: 'тёмная' }
-const CHECK: Record<Check, string> = {
-  idle: '',
+// что сказать о проверке; ready и installing — свои строки
+const CHECK: Partial<Record<Update['k'], string>> = {
   checking: 'проверяю…',
-  loading: 'скачиваю новую версию…',
-  ready: 'новая скачана — встанет при следующем открытии',
   latest: 'это последняя версия',
   failed: 'не удалось: нет сети?',
 }
@@ -23,7 +24,9 @@ type Props = {
   answers: number
   stored: boolean
   notice: string | null
-  update: { check: Check; onCheck: () => void; onApply: () => void }
+  update: Update
+  onCheck: () => void
+  onUpdate: () => void
   onExport: () => void
   onImport: (f: File) => void
   onReset: () => void
@@ -44,11 +47,14 @@ function Row({ t, s, children, danger }: { t: ReactNode; s?: ReactNode; children
 }
 
 // строка-кнопка: вся строка нажимается, справа — стрелка
-function Go({ t, s, onClick, danger }: { t: ReactNode; s?: ReactNode; onClick: () => void; danger?: boolean }) {
+function Go({ t, s, onClick, danger, dot }: { t: ReactNode; s?: ReactNode; onClick: () => void; danger?: boolean; dot?: boolean }) {
   return (
     <button className="srow go" onClick={onClick}>
       <span className="sl">
-        <span className={`t ${danger ? 'danger' : ''}`}>{t}</span>
+        <span className={`t ${danger ? 'danger' : ''}`}>
+          {t}
+          {dot && <Dot on />}
+        </span>
         {s && <span className="s">{s}</span>}
       </span>
       {!danger && (
@@ -100,16 +106,16 @@ function Lesson({ p }: { p: Prefs }) {
   return (
     <Group title="Занятие">
       <Row t="Новых в день" s="на все упражнения вместе">
-        <Seg label="Новых в день" xs={PER_DAY} on={p.perDay} set={(x) => setPref('perDay', x)} />
+        <Seg label="Новых в день" xs={SPEC.perDay.xs} on={p.perDay} set={(x) => setPref('perDay', x)} />
       </Row>
       <Row t="Карточек в уроке">
-        <Seg label="Карточек в уроке" xs={SIZES} on={p.size} set={(x) => setPref('size', x)} />
+        <Seg label="Карточек в уроке" xs={SPEC.size.xs} on={p.size} set={(x) => setPref('size', x)} />
       </Row>
-      <Row t="Во фразе в повторах" s="слово пропущено во фразе">
-        <Switch label="Во фразе в повторах" on={p.vary.includes('phrase')} set={(on) => vary('phrase', on)} />
+      <Row t="Повтор фразой с пропуском" s="вставить слово во фразу: «___ Tisch ist neu»">
+        <Switch label="Повтор фразой с пропуском" on={p.vary.includes('phrase')} set={(on) => vary('phrase', on)} />
       </Row>
-      <Row t="Раскладка в повторах" s="шесть слов одной карточкой, у глаголов — все лица">
-        <Switch label="Раскладка в повторах" on={p.vary.includes('board')} set={(on) => vary('board', on)} />
+      <Row t="Повтор несколькими сразу" s="артикли шести слов одной карточкой, у глагола — все лица">
+        <Switch label="Повтор несколькими сразу" on={p.vary.includes('board')} set={(on) => vary('board', on)} />
       </Row>
     </Group>
   )
@@ -129,14 +135,20 @@ function Sound({ p, onProbe }: { p: Prefs; onProbe: () => void }) {
             <span className="t">Голос</span>
             <span className="s">немецкий голос этого устройства</span>
           </span>
-          <select className="val" value={de.some((v) => v.name === p.voice) ? p.voice : ''} onChange={(e) => setPref('voice', e.target.value)}>
-            <option value="">{`авто${!p.voice && now ? `: ${now.name}` : ''}`}</option>
-            {de.map((v) => (
-              <option key={v.voiceURI} value={v.name}>
-                {v.lang.replace('_', '-') === 'de-DE' ? v.name : `${v.name} · ${v.lang}`}
-              </option>
-            ))}
-          </select>
+          {/* свой значок вместо системной стрелки: та же «›», что у строк, повёрнутая вниз */}
+          <span className="pick">
+            <select value={de.some((v) => v.name === p.voice) ? p.voice : ''} onChange={(e) => setPref('voice', e.target.value)}>
+              <option value="">{`авто${!p.voice && now ? `: ${now.name}` : ''}`}</option>
+              {de.map((v) => (
+                <option key={v.voiceURI} value={v.name}>
+                  {v.lang.replace('_', '-') === 'de-DE' ? v.name : `${v.name} · ${v.lang}`}
+                </option>
+              ))}
+            </select>
+            <span className="chev" aria-hidden>
+              ›
+            </span>
+          </span>
         </label>
       )}
       <Go t="Проверить голос" s="озвучка и распознавание на этом устройстве" onClick={onProbe} />
@@ -210,16 +222,22 @@ function Device({ answers, stored, notice, onExport, onImport, onReset }: Pick<P
   )
 }
 
-function About({ attribution, update }: Pick<Props, 'attribution' | 'update'>) {
-  const busy = update.check === 'checking' || update.check === 'loading'
+function About({ attribution, update, onCheck, onUpdate, p }: Pick<Props, 'attribution' | 'update' | 'onCheck' | 'onUpdate'> & { p: Prefs }) {
   return (
     <Group title="О приложении">
-      <Row t="Версия" s={[__VERSION__, CHECK[update.check]].filter(Boolean).join(' · ')} />
-      {update.check === 'ready' ? (
-        <Go t="Обновить сейчас" s="не ждать следующего открытия" onClick={update.onApply} />
-      ) : (
-        <Go t="Проверить обновления" s={busy ? CHECK[update.check] : undefined} onClick={update.onCheck} />
+      <Row t="Версия" s={update.k === 'ready' ? `${__VERSION__} · есть новая ${update.remote.version}` : __VERSION__} />
+      {update.k === 'ready' && (
+        <Go
+          t={`Обновить до ${update.remote.version}`}
+          s={`скачать примерно ${mb(Math.max(update.bytes, 1e5))} МБ и перезапустить; без сети работает и эта версия`}
+          dot
+          onClick={onUpdate}
+        />
       )}
+      <Go t="Проверить обновления" s={CHECK[update.k]} onClick={onCheck} />
+      <Row t="Проверять обновления" s="раз в сутки узнавать, есть ли новая версия; скачивание — только по кнопке">
+        <Switch label="Проверять обновления" on={p.autoCheck} set={(on) => setPref('autoCheck', on)} />
+      </Row>
       <details className="srow lic">
         <summary>
           <span className="sl">
@@ -270,7 +288,7 @@ export function Settings(props: Props) {
         </div>
         <div>
           <Device {...props} />
-          <About attribution={props.attribution} update={props.update} />
+          <About attribution={props.attribution} update={props.update} onCheck={props.onCheck} onUpdate={props.onUpdate} p={p} />
         </div>
       </div>
     </main>

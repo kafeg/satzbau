@@ -1,8 +1,9 @@
 // Единственный модуль, который читает базу (docs/data-model.md, «База приложения»).
-// База только читается: sql.js держит её в памяти, офлайн её хранит кэш service worker.
+// База только читается: sql.js держит её в памяти, офлайн — в кэше поставленной версии (store/offline.ts).
 import initSqlJs, { type Database, type SqlValue } from 'sql.js'
 import wasmUrl from 'sql.js/dist/sql-wasm.wasm?url'
 import type { Cloze, Example, Hint, Level, Noun, Theme, Word } from '../core/types.ts'
+import { cached } from './offline.ts'
 
 export type Data = {
   meta: Record<string, string>
@@ -26,8 +27,8 @@ export type Data = {
 // тогда Content-Length — сжатые байты, а поток отдаёт распакованные, и проценты врали бы)
 export type Progress = (got: number, total: number | null) => void
 
-export async function bytes(url: string, progress?: Progress): Promise<Uint8Array> {
-  const res = await fetch(url)
+export async function bytes(url: string, progress?: Progress, have?: Response): Promise<Uint8Array> {
+  const res = have ?? (await fetch(url))
   if (!res.ok) throw new Error(`база: ${res.status} ${url}`)
   const size = Number(res.headers.get('Content-Length'))
   const total = size > 0 && !res.headers.get('Content-Encoding') ? size : null
@@ -149,6 +150,7 @@ export function open(db: Database): Data {
 }
 
 export async function load(progress?: Progress): Promise<Data> {
-  const [SQL, buf] = await Promise.all([initSqlJs({ locateFile: () => wasmUrl }), bytes(import.meta.env.BASE_URL + __DB__, progress)])
+  const have = await cached(__DB__)
+  const [SQL, buf] = await Promise.all([initSqlJs({ locateFile: () => wasmUrl }), bytes(import.meta.env.BASE_URL + __DB__, progress, have)])
   return open(new SQL.Database(buf))
 }

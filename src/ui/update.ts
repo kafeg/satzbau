@@ -1,96 +1,65 @@
-// Обновление без плашки (docs/app.md, «Обновление»): service worker качает новую версию в фоне, она встаёт сама в
-// безопасный момент — на главной, пока её не трогали после открытия или после перерыва. Посреди урока — никогда.
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { useRegisterSW } from 'virtual:pwa-register/react'
-import { save, saved } from './prefs.ts'
+// Обновление (docs/app.md, «Обновление»): проверка — маленький version.json, по кнопке или сама, если включено в
+// настройках, не чаще раза в сутки; скачивание и установка — только по кнопке «Обновить», с прогрессом, потом
+// перезагрузка. Состояние одно на всё приложение: из него и бейдж, и «О приложении».
+import { useCallback, useEffect, useState } from 'react'
+import { type Remote, check as fetchVersion, install, size } from '../store/offline.ts'
+import { prefs, setPref, usePrefs } from './prefs.ts'
 
-export type Check = 'idle' | 'checking' | 'loading' | 'ready' | 'latest' | 'failed'
-// перерыв: приложение было скрыто дольше
-const BREAK = 5 * 60_000
+export type Update =
+  | { k: 'idle' | 'checking' | 'latest' | 'failed' }
+  | { k: 'ready'; remote: Remote; bytes: number }
+  | { k: 'installing'; got: number; total: number }
+
+const DAY = 86_400_000
 const HOUR = 3_600_000
 
+// пора ли проверить самим: включено и с прошлой проверки прошли сутки
+export const due = (auto: boolean, checked: number, now: number): boolean => auto && now - checked >= DAY
+
 // версия прошлого запуска: другая — один раз «Обновлено до …» внизу главной
-const before = saved('version')
-save('version', __VERSION__)
-const fresh = before !== null && before !== __VERSION__
+const before = prefs().version
+if (before !== __VERSION__) setPref('version', __VERSION__)
+const fresh = before !== '' && before !== __VERSION__
 
-// home — на экране главная: только там новая версия встаёт сама
+// home — на экране главная: строка «Обновлено» — только там и до первого ухода с неё
 export function useUpdate(home: boolean) {
-  const reg = useRef<ServiceWorkerRegistration | null>(null)
-  const [check, setCheck] = useState<Check>('idle')
+  const [state, setState] = useState<Update>({ k: 'idle' })
   const [updated, setUpdated] = useState(fresh)
-  // главную не трогали с открытия или с конца перерыва
-  const rest = useRef(true)
-  const [, wake] = useState(0)
-  const at = useRef(home)
-  at.current = home
+  const auto = usePrefs().autoCheck
 
-  const watch = (w: ServiceWorker) => {
-    setCheck('loading')
-    w.addEventListener('statechange', () => w.state === 'redundant' && setCheck('failed'))
-  }
-  const {
-    needRefresh: [ready],
-    updateServiceWorker,
-  } = useRegisterSW({
-    onRegisteredSW: (_, r) => {
-      if (!r) return
-      reg.current = r
-      if (r.installing) watch(r.installing)
-      r.addEventListener('updatefound', () => r.installing && watch(r.installing))
-      setInterval(() => void r.update(), HOUR)
-    },
-  })
-
-  useEffect(() => {
-    let hidden = 0
-    const vis = () => {
-      if (document.hidden) hidden = Date.now()
-      else if (hidden && Date.now() - hidden >= BREAK) {
-        rest.current = true
-        wake((n) => n + 1)
-      }
-    }
-    // касание или клавиша на главной — человек начал что-то делать: не перезагружаем под рукой
-    const touch = () => {
-      if (at.current) rest.current = false
-    }
-    document.addEventListener('visibilitychange', vis)
-    window.addEventListener('pointerdown', touch, true)
-    window.addEventListener('keydown', touch, true)
-    return () => {
-      document.removeEventListener('visibilitychange', vis)
-      window.removeEventListener('pointerdown', touch, true)
-      window.removeEventListener('keydown', touch, true)
+  const check = useCallback(async () => {
+    setState({ k: 'checking' })
+    try {
+      const remote = await fetchVersion()
+      setPref('checked', Date.now())
+      setState(remote.version === __VERSION__ ? { k: 'latest' } : { k: 'ready', remote, bytes: await size(remote) })
+    } catch {
+      setState({ k: 'failed' })
     }
   }, [])
 
+  // сама — только если включено; раз в час смотрим, не прошли ли сутки (в сеть — только тогда)
   useEffect(() => {
-    if (ready && home && rest.current) void updateServiceWorker(true)
-  })
+    if (!auto) return
+    const tick = () => due(prefs().autoCheck, prefs().checked, Date.now()) && void check()
+    tick()
+    const t = setInterval(tick, HOUR)
+    return () => clearInterval(t)
+  }, [auto, check])
 
-  // ушёл с главной — строка «Обновлено» больше не показывается
   useEffect(() => {
     if (!home) setUpdated(false)
   }, [home])
 
-  const recheck = useCallback(async () => {
-    const r = reg.current
-    if (!r) return setCheck('latest')
-    setCheck('checking')
+  const apply = async () => {
+    if (state.k !== 'ready') return
     try {
-      await r.update()
+      await install(state.remote, (got, total) => setState({ k: 'installing', got, total }))
+      location.reload()
     } catch {
-      return setCheck('failed')
+      setState({ k: 'failed' })
     }
-    if (r.installing) watch(r.installing)
-    else if (!r.waiting) setCheck('latest')
-  }, [])
-
-  return {
-    check: ready ? ('ready' as Check) : check,
-    updated: updated ? __VERSION__ : null,
-    recheck: () => void recheck(),
-    apply: () => void updateServiceWorker(true),
   }
+
+  return { state, updated: updated ? __VERSION__ : null, check: () => void check(), apply: () => void apply() }
 }

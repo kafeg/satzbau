@@ -1,4 +1,5 @@
 import { beforeEach, expect, test, vi } from 'vitest'
+import { DEFAULTS } from '../core/settings.ts'
 
 const store = new Map<string, string>()
 vi.stubGlobal('localStorage', {
@@ -13,23 +14,28 @@ beforeEach(() => {
 
 const load = () => import('./prefs.ts')
 
-test('по умолчанию: 20 новых, 10 карточек, все подачи, «послушать», голос устройства, тема авто, подсказки клавиш', async () => {
-  const { prefs } = await load()
-  expect(prefs()).toEqual({ perDay: 20, size: 10, vary: ['phrase', 'board'], say: true, voice: '', scheme: 'auto', keys: true })
+test('пусто — значения по умолчанию из описания', async () => {
+  expect((await load()).prefs()).toEqual(DEFAULTS)
 })
 
-test('значение не из списка или испорченная запись — по умолчанию', async () => {
-  store.set('satzbau.prefs', JSON.stringify({ perDay: 25, size: 15, vary: ['board', 'x'], scheme: 'sepia', say: 'no' }))
-  expect((await load()).prefs()).toMatchObject({ perDay: 20, size: 15, vary: ['board'], scheme: 'auto', say: true })
-  vi.resetModules()
+test('испорченная запись — значения по умолчанию', async () => {
   store.set('satzbau.prefs', '{')
-  expect((await load()).prefs().perDay).toBe(20)
+  expect((await load()).prefs()).toEqual(DEFAULTS)
 })
 
-test('сохраняется и читается заново', async () => {
+test('сохраняется одним ключом и читается заново', async () => {
   const { setPref } = await load()
   setPref('perDay', 30)
   setPref('vary', [])
   vi.resetModules()
   expect((await load()).prefs()).toMatchObject({ perDay: 30, vary: [] })
+  expect([...store.keys()]).toEqual(['satzbau.prefs'])
+})
+
+test('старые ключи уровня, темы, подсказки и версии читаются, если их нет в общем', async () => {
+  store.set('satzbau.level', 'A2')
+  store.set('satzbau.theme', 'essen')
+  store.set('satzbau.said', '1')
+  store.set('satzbau.version', '0.2.229')
+  expect((await load()).prefs()).toMatchObject({ level: 'A2', topic: 'essen', said: true, version: '0.2.229' })
 })

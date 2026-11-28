@@ -16,6 +16,7 @@ import type { Answer, How, Level } from './core/types.ts'
 import { type Person, at, presForms } from './core/verb.ts'
 import { type Data, open } from './store/db.ts'
 import { parse } from './store/transfer.ts'
+import { DEFAULTS } from './core/settings.ts'
 
 const DAY = 86_400_000
 const DAYS = 120
@@ -69,7 +70,7 @@ function simulate(data: Data, exercises: AnyExercise[] = EXERCISES) {
     const skip = (d >= 60 && d <= 66) || rnd() < 0.1
     if (d === 75) level = 'A2'
     const words = pool(data.words, level)
-    const ov0 = overview(words, exercises, mem, day0)
+    const ov0 = overview(words, exercises, mem, day0, DEFAULTS.perDay)
     const row: Record<string, number | string | boolean> = { d, level, skip, due: ov0.due.length, fresh: freshToday(ov0), lessons: 0, cards: 0, ok: 0, word: 0, phrase: 0, board: 0, boardSteps: 0, retries: 0, extra: 0 }
     if (!skip) {
       let t = day0
@@ -77,19 +78,19 @@ function simulate(data: Data, exercises: AnyExercise[] = EXERCISES) {
         const only = k === 0 && d % 5 === 0 ? 'gender' : k === 0 && d % 5 === 2 ? 'conj' : undefined
         const exs = only ? exercises.filter((e) => e.id === only) : exercises
         if (exs.length === 0) break
-        const ov = overview(words, exs, mem, t)
+        const ov = overview(words, exs, mem, t, DEFAULTS.perDay)
         let extra = 0
-        let cards = build(ov, rnd, 0)
+        let cards = build(ov, DEFAULTS.size, rnd)
         if (cards.length === 0 && ov.fresh.length > 0 && rnd() < 0.3 && (row.extra as number) === 0) {
           extra = 10
-          cards = build(ov, rnd, extra)
+          cards = build(ov, DEFAULTS.size, rnd, extra)
           row.extra = cards.length
         }
         if (cards.length === 0) break
         // одно слово — один раз за урок
         const ids = cards.map((c) => c.word.id)
         if (new Set(ids).size !== ids.length) issues.push(`d${d}: слово дважды в уроке`)
-        const ss = steps(cards, mem, can, rnd)
+        const ss = steps(cards, mem, can, DEFAULTS.vary, rnd)
         for (const s of ss) {
           const [c] = s.cards
           if (s.cards.some((x) => x.fresh) && s.how !== 'word') issues.push(`d${d}: новое не основной подачей (${s.how})`)
@@ -132,7 +133,7 @@ function simulate(data: Data, exercises: AnyExercise[] = EXERCISES) {
         t += 60_000
       }
     }
-    const end = overview(words, exercises, mem, day0 + 4 * 3600_000)
+    const end = overview(words, exercises, mem, day0 + 4 * 3600_000, DEFAULTS.perDay)
     Object.assign(row, { learned: end.words.learned, learning: end.words.learning, untouched: end.words.untouched, dueLeft: end.due.length })
     days.push(row)
   }

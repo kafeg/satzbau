@@ -33,7 +33,7 @@ export function onVoices(f: () => void): () => void {
 }
 
 // есть ли немецкий голос: нет — кнопок озвучки нет
-export const useGerman = (): boolean => useSyncExternalStore(onVoices, ready)
+export const useGerman = (): boolean => useSyncExternalStore(onVoices, ready, ready)
 // голос по умолчанию — для настроек: какой сейчас звучит
 export const current = (): SpeechSynthesisVoice | null => (ready() ? voice : null)
 

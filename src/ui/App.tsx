@@ -5,9 +5,10 @@ import { type Card, type Overview, build, fieldOf, overview, steps } from '../co
 import { pool } from '../core/pool.ts'
 import { type Lesson as L, start } from '../core/run.ts'
 import { type Memory, apply, empty, init, replay } from '../core/srs.ts'
-import { type Answer, type How, LEVELS, type Level } from '../core/types.ts'
+import type { Answer, How } from '../core/types.ts'
 import { type Data, load } from '../store/db.ts'
 import * as journal from '../store/journal.ts'
+import { first } from '../store/offline.ts'
 import { download, parse } from '../store/transfer.ts'
 import { Home } from './Home.tsx'
 import { Lesson } from './Lesson.tsx'
@@ -15,16 +16,11 @@ import { Loading } from './Loading.tsx'
 import { TabBar } from './Nav.tsx'
 import { Pick } from './Pick.tsx'
 import { Probe } from './Probe.tsx'
-import { save, saved, usePrefs } from './prefs.ts'
+import { setPref, usePrefs } from './prefs.ts'
 import { Progress } from './Progress.tsx'
 import { Result } from './Result.tsx'
 import { Settings } from './Settings.tsx'
 import { useUpdate } from './update.ts'
-
-const savedLevel = (): Level => {
-  const v = saved('level')
-  return LEVELS.includes(v as Level) ? (v as Level) : 'A1'
-}
 
 // only — урок одного упражнения; без него — все вперемешку
 type Screen = { k: 'home' } | { k: 'pick' } | { k: 'progress' } | { k: 'settings' } | { k: 'probe' } | { k: 'lesson'; lesson: L; only?: string } | { k: 'result'; lesson: L; only?: string }
@@ -34,8 +30,6 @@ export function App() {
   const [error, setError] = useState<string | null>(null)
   // сколько базы скачано при первой загрузке (экран Loading)
   const [loaded, setLoaded] = useState<{ got: number; total: number | null }>({ got: 0, total: null })
-  const [level, setLevel] = useState<Level>(savedLevel)
-  const [themeId, setThemeId] = useState<string>(() => saved('theme') ?? '')
   // #probe — проверка голоса (временно): так её можно открыть и ссылкой в Safari
   const [screen, setScreen] = useState<Screen>(location.hash === '#probe' ? { k: 'probe' } : { k: 'home' })
   const [answers, setAnswers] = useState<Answer[]>([])
@@ -43,24 +37,29 @@ export function App() {
   const [stored, setStored] = useState(true)
   const [notice, setNotice] = useState<string | null>(null)
   const asked = useRef(false)
-  // новая версия качается в фоне и встаёт сама только на главной (ui/update.ts)
+  // обновление: проверка и установка по кнопке (ui/update.ts); состояние одно — для бейджа и «О приложении»
   const update = useUpdate(screen.k === 'home')
-  // настройки занятия ядро получает параметрами
+  const fresh = update.state.k === 'ready'
+  // настройки — одна точка правды (ui/prefs.ts); ядро получает их параметрами
   const p = usePrefs()
+  const { level, topic } = p
 
   useEffect(() => {
     const saved = journal.all().catch(() => {
       setStored(false)
       return [] as Answer[]
     })
-    Promise.all([load((got, total) => setLoaded({ got, total })), init().then(() => saved)]).then(([d, xs]) => {
+    const progress = (got: number, total: number | null) => setLoaded({ got, total })
+    // первое открытие ставит версию на устройство (офлайн), потом база — уже из неё
+    const db = first(progress).then(() => load(progress))
+    Promise.all([db, init().then(() => saved)]).then(([d, xs]) => {
       setData(d)
       setAnswers(xs)
       setMem(replay(xs))
     }, (e: unknown) => setError(String(e)))
   }, [])
 
-  const theme = data?.themes.find((t) => t.id === themeId)
+  const theme = data?.themes.find((t) => t.id === topic)
   const words = useMemo(() => (data ? pool(data.words, level, theme) : []), [data, level, theme])
   const where = useMemo(() => {
     const of = new Map(data?.themes.flatMap((t) => t.words.map((id) => [id, t.title] as const)))
@@ -74,17 +73,12 @@ export function App() {
     [words, mem, screen, p.perDay],
   )
 
-  const choose = (l: Level) => {
-    setLevel(l)
-    save('level', l)
-  }
-
   // подачи урока: для «во фразе» нужна фраза с пропуском по полю упражнения (docs/app.md, «Подача»)
   const can = (how: How, c: Card) => how !== 'phrase' || !!data?.cloze(c.word.id, fieldOf(c))
-  const lessonOf = (cards: Card[]) => start(steps(cards, mem ?? empty(), can, Math.random, p.vary))
+  const lessonOf = (cards: Card[]) => start(steps(cards, mem ?? empty(), can, p.vary, Math.random))
 
   const begin = (extra: number, only?: string) => {
-    const cards = build(each.find(([ex]) => ex.id === only)?.[1] ?? ov, Math.random, extra, p.size)
+    const cards = build(each.find(([ex]) => ex.id === only)?.[1] ?? ov, p.size, Math.random, extra)
     if (cards.length > 0) setScreen({ k: 'lesson', lesson: lessonOf(cards), only })
   }
 
@@ -128,6 +122,8 @@ export function App() {
 
   if (error) return <main className="home"><h1>der Satzbau</h1><p className="sub">Не удалось открыть базу: {error}</p></main>
   if (!data || !mem) return <Loading got={loaded.got} total={loaded.total} />
+  if (update.state.k === 'installing')
+    return <Loading got={update.state.got} total={update.state.total} what="Обновляю" note="Прогресс не трогается — он хранится отдельно." />
 
   if (screen.k === 'pick')
     return (
@@ -136,11 +132,11 @@ export function App() {
         themes={data.themes}
         level={level}
         mem={mem}
-        theme={theme ? themeId : ''}
-        onLevel={choose}
+        perDay={p.perDay}
+        theme={theme ? topic : ''}
+        onLevel={(l) => setPref('level', l)}
         onPick={(id) => {
-          setThemeId(id)
-          save('theme', id)
+          setPref('topic', id)
           setScreen({ k: 'home' })
         }}
         onBack={() => setScreen({ k: 'home' })}
@@ -168,7 +164,7 @@ export function App() {
         now={Date.now()}
         onMore={() => {
           const exs = EXERCISES.filter((ex) => !screen.only || ex.id === screen.only)
-          const cards = build(overview(words, exs, mem, Date.now(), p.perDay), Math.random, 0, p.size)
+          const cards = build(overview(words, exs, mem, Date.now(), p.perDay), p.size, Math.random)
           setScreen(cards.length > 0 ? { k: 'lesson', lesson: lessonOf(cards), only: screen.only } : { k: 'home' })
         }}
         onHome={() => setScreen({ k: 'home' })}
@@ -177,7 +173,7 @@ export function App() {
 
   const title = theme?.title ?? 'Все темы'
   const tab = screen.k === 'progress' || screen.k === 'settings' ? screen.k : 'learn'
-  const tabs = <TabBar tab={tab} onTab={(t) => setScreen({ k: t === 'learn' ? 'home' : t })} />
+  const tabs = <TabBar tab={tab} dot={fresh} onTab={(t) => setScreen({ k: t === 'learn' ? 'home' : t })} />
 
   if (screen.k === 'probe') return <Probe onBack={() => setScreen({ k: 'settings' })} />
 
@@ -197,7 +193,9 @@ export function App() {
           answers={answers.length}
           stored={stored}
           notice={notice}
-          update={{ check: update.check, onCheck: update.recheck, onApply: update.apply }}
+          update={update.state}
+          onCheck={update.check}
+          onUpdate={update.apply}
           onExport={() => download(answers)}
           onImport={restore}
           onReset={() => void reset()}
@@ -219,6 +217,7 @@ export function App() {
         onPick={() => setScreen({ k: 'pick' })}
         onProgress={() => setScreen({ k: 'progress' })}
         onSettings={() => setScreen({ k: 'settings' })}
+        dot={fresh}
         onStart={begin}
         updated={update.updated}
       />

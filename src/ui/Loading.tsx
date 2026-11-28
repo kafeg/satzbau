@@ -1,10 +1,11 @@
-// Первая загрузка базы (docs/app.md, «Экраны»): полоса, «3,1 из 8,9 МБ · 35 %». Размер неизвестен — полоса
-// бежит без процентов и пишет только скачанное: цифр, которых нет, не показываем.
+// Первая загрузка и обновление по кнопке (docs/app.md, «Экраны»): полоса, «3,1 из 8,9 МБ · 35 %». Размер неизвестен —
+// полоса бежит без процентов и пишет только скачанное: цифр, которых нет, не показываем.
+import { mb } from '../core/text.ts'
 import { Art } from './answer/Art.tsx'
 
-const mb = (n: number) => (n / 1e6).toFixed(1).replace('.', ',')
+type Props = { got: number; total: number | null; what?: string; note?: string }
 
-export function Loading({ got, total }: { got: number; total: number | null }) {
+export function Loading({ got, total, what = 'Загружаю базу', note = 'Один раз: потом приложение работает без сети.' }: Props) {
   const pct = total ? Math.min(100, Math.round((got / total) * 100)) : null
   return (
     <main className="home load">
@@ -12,12 +13,12 @@ export function Loading({ got, total }: { got: number; total: number | null }) {
         <Art g="m" /> Satzbau
       </h1>
       <p className="sub">
-        Загружаю базу: <b>{pct === null ? `${mb(got)} МБ` : `${mb(got)} из ${mb(total!)} МБ · ${pct} %`}</b>
+        {what}: <b>{pct === null ? `${mb(got)} МБ` : `${mb(got)} из ${mb(total!)} МБ · ${pct} %`}</b>
       </p>
       <div className={`pbar ${pct === null ? 'run' : ''}`} role="progressbar" aria-valuenow={pct ?? undefined} aria-valuemin={0} aria-valuemax={100}>
         <i style={pct === null ? undefined : { width: `${pct}%` }} />
       </div>
-      <p className="sub">Один раз: потом приложение работает без сети.</p>
+      <p className="sub">{note}</p>
     </main>
   )
 }

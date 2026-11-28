@@ -1,3 +1,3 @@
-/// <reference types="vite-plugin-pwa/react" />
+/// <reference types="vite/client" />
 declare const __VERSION__: string
 declare const __DB__: string

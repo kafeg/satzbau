@@ -12,16 +12,18 @@ type Props = {
   themes: Theme[]
   level: Level
   mem: Memory
+  // настройка «новых в день»: обзору она нужна, здесь из него берутся только числа слов
+  perDay: number
   theme: string
   onLevel: (l: Level) => void
   onPick: (id: string) => void
   onBack: () => void
 }
 
-export function Pick({ nouns, themes, level, mem, theme, onLevel, onPick, onBack }: Props) {
+export function Pick({ nouns, themes, level, mem, perDay, theme, onLevel, onPick, onBack }: Props) {
   const now = Date.now()
   // слова, у которых есть хоть одно упражнение, — как на главной
-  const words = (l: Level, t?: Theme) => overview(pool(nouns, l, t), EXERCISES, mem, now)
+  const words = (l: Level, t?: Theme) => overview(pool(nouns, l, t), EXERCISES, mem, now, perDay)
   const count = (o: ReturnType<typeof words>) => o.words.learned + o.words.learning + o.words.untouched
   const levels = LEVELS.map((l) => [l, words(l)] as const)
   const at = LEVELS.indexOf(level)

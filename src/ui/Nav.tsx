@@ -36,12 +36,20 @@ const TABS: [Tab, string, () => React.JSX.Element][] = [
   ['settings', 'Настройки', GearIcon],
 ]
 
-export function TabBar({ tab, onTab }: { tab: Tab; onTab: (t: Tab) => void }) {
+// точка на «Настройках» — есть новая версия (то же состояние обновления, что в «О приложении»)
+export function Dot({ on }: { on: boolean }) {
+  return on ? <i className="dot" aria-label="есть новая версия" /> : null
+}
+
+export function TabBar({ tab, dot, onTab }: { tab: Tab; dot: boolean; onTab: (t: Tab) => void }) {
   return (
     <nav className="tabbar">
       {TABS.map(([t, title, Icon]) => (
         <button key={t} className={tab === t ? 'on' : ''} aria-current={tab === t} onClick={() => onTab(t)}>
-          <Icon />
+          <span className="ic">
+            <Icon />
+            <Dot on={dot && t === 'settings'} />
+          </span>
           {title}
         </button>
       ))}
