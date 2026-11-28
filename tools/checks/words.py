@@ -4,9 +4,17 @@ import glob, json, os
 import yaml
 
 import srcs
-from srcs import ROOT
+from srcs import IMP, PERSONS, ROOT
 
 LEVELS = {'A1', 'A2', 'B1', None}
+WIKT = ('dewikt', 'enwikt', 'ruwikt')
+# поле записи → источники, чьи голоса его подтверждают (docs/data-model.md, «Подтверждение»).
+# Правило у всех одно: первое значение — минимум два голоса, остальные — один (`proof`).
+# Поля вне таблицы (Imperativ Sie, sep, number, compound) проверяет сама часть речи (`own`).
+VOICES = {
+    'n': {f: WIKT for f in ('gender', 'plural', 'gen_sg')},
+    'v': {**{f: WIKT + ('ltdict',) for f in PERSONS + ('past', 'pp') + IMP[:2]}, 'aux': ('dewikt', 'enwikt')},
+}
 
 
 def load_words(pos):
@@ -43,6 +51,34 @@ def proof(ev, field, value, w, err, warn, first, sources, name=None):
     else:
         err(f'{name}-disagree' if v else f'{name}-none', w,
             f'{value}: подтверждён {v} из {speaks(ev, field, sources)} источников, которые знают слово')
+
+
+def check_word(w, ev, spec, err, warn, seen=None):
+    """Одна проверка слова любой части речи: формат, выписка, поля по таблице VOICES, порядок первой
+    формы, свои правила части речи, переводы, частотность. spec — модуль части речи (checks/nouns.py …):
+    KEY, KEYS, OPT, shape, values, empty, order, own."""
+    if not check_head(w, spec.KEYS, spec.OPT, spec.KEY, err) or not spec.shape(w, err):
+        return
+    if ev is None:
+        err('evidence', w, 'нет выписки из источников')
+        return
+    vals = spec.values(w)
+    for field, sources in VOICES[spec.KEY].items():
+        if field not in vals or field in w['decided']:
+            continue
+        xs = vals[field]
+        if not xs:
+            spec.empty(w, ev, field, err, warn)
+            continue
+        for i, x in enumerate(xs):
+            proof(ev, field, x, w, err, warn, i == 0, sources)
+        if seen is not None and len(xs) > 1:
+            want = spec.order(w, ev, field, xs, seen)
+            if want is not None and want != xs:
+                err(f'{field}-order', w, f'основная форма первой: {want} (docs/data-model.md, «Основная форма»)')
+    spec.own(w, ev, err, warn)
+    check_translations(w, ev, err)
+    check_freq(w, ev, err)
 
 
 def check_head(w, keys, opt, pos, err):

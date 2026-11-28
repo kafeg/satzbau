@@ -4,14 +4,14 @@ import { gender } from './exercises/gender.ts'
 import { NEW_PER_DAY, SORT, build, freshToday, overview, steps } from './lesson.ts'
 import { init, replay } from './srs.ts'
 import { noun } from './test-words.ts'
-import type { Answer } from './types.ts'
+import type { Answer, Noun } from './types.ts'
 
 const T0 = new Date(2026, 10, 26, 10).getTime()
 const DAY = 86_400_000
 const words = Array.from({ length: 40 }, (_, i) => noun(`W${String(i).padStart(2, '0')}`))
 const keep = () => 0.99 // перемешивание без перестановок: порядок виден в тестах
 const a = (i: number, ok: 0 | 1, t = T0, ex = 'gender'): Answer => ({ t, ex, word: words[i]!.id, ok, given: 'm' })
-const plural: AnyExercise = { id: 'plural', title: 'мн. ч.', after: 'gender', fits: () => true, check: () => true, key: String, hows: ['word'], field: 'plural' }
+const plural: AnyExercise = { id: 'plural', title: 'мн. ч.', after: 'gender', fits: (w): w is Noun => w.pos === 'noun', check: () => true, key: String, hows: ['word'], field: 'plural' }
 
 beforeAll(init)
 

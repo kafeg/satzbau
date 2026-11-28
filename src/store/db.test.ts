@@ -4,6 +4,7 @@ import { gunzipSync } from 'node:zlib'
 import initSqlJs from 'sql.js'
 import { beforeAll, expect, test } from 'vitest'
 import { gender } from '../core/exercises/gender.ts'
+import { EXERCISES } from '../core/exercises/index.ts'
 import { parse, plural, typeLabel } from '../core/exercises/plural.ts'
 import { pool } from '../core/pool.ts'
 import { around } from '../core/text.ts'
@@ -127,4 +128,17 @@ test('тип множественного в подсказке совпадае
   }
   expect(n).toBeGreaterThan(700)
   expect(off).toEqual([])
+})
+
+test('глагол читается тем же путём, что существительное, а род и множественное его не берут', () => {
+  const verbs = data.words.filter((w) => w.pos === 'verb')
+  expect(verbs.length).toBeGreaterThan(700)
+  const fahren = data.words.find((w) => w.id === 'v:fahren')
+  expect(fahren).toMatchObject({ pos: 'verb', lemma: 'fahren', level: 'A1', sep: false, aux: ['sein', 'haben'] })
+  if (fahren?.pos !== 'verb') throw new Error('v:fahren')
+  expect(fahren.pres.map((xs) => xs[0])).toEqual(['fahre', 'fährst', 'fährt', 'fahren', 'fahrt', 'fahren'])
+  expect(data.words.find((w) => w.id === 'v:aufstehen')).toMatchObject({ sep: true, pp: ['aufgestanden'] })
+  // nouns — те же слова, что words с pos noun: второго пути чтения нет
+  expect(data.nouns).toEqual(data.words.filter((w) => w.pos === 'noun'))
+  for (const ex of EXERCISES) expect(verbs.filter(ex.fits)).toEqual([])
 })

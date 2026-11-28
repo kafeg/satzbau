@@ -1,5 +1,5 @@
 // Упражнение «Род» (docs/ex-gender.md).
-import type { Gender, Noun } from '../types.ts'
+import type { Gender, Noun, Word } from '../types.ts'
 import type { Exercise } from './index.ts'
 
 export const ORDER: Gender[] = ['m', 'f', 'n']
@@ -13,7 +13,7 @@ export const gender: Exercise<Gender> = {
   id: 'gender',
   title: 'Род: der, die, das',
   // у слов только во множественном артикль множественного, а не род
-  fits: (w) => w.number === 'sg' && w.gender.length > 0 && !('gender' in w.skip),
+  fits: (w: Word): w is Noun => w.pos === 'noun' && w.number === 'sg' && w.gender.length > 0 && !('gender' in w.skip),
   check: right,
   key: (g) => g,
   hows: ['word', 'phrase', 'sort'],

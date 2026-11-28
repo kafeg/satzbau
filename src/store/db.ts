@@ -2,11 +2,13 @@
 // База только читается: sql.js держит её в памяти, офлайн её хранит кэш service worker.
 import initSqlJs, { type Database, type SqlValue } from 'sql.js'
 import wasmUrl from 'sql.js/dist/sql-wasm.wasm?url'
-import type { Cloze, Example, Hint, Level, Noun, Theme } from '../core/types.ts'
+import type { Cloze, Example, Hint, Level, Noun, Theme, Word } from '../core/types.ts'
 
 export type Data = {
   meta: Record<string, string>
-  // существительные курса; кому из них какое упражнение подходит, решает упражнение
+  // слова курса всех частей речи, одним чтением таблицы words; кому какое упражнение подходит — решает fits
+  words: Word[]
+  // существительные из words — экранам, которые пока знают только их
   nouns: Noun[]
   // темы по порядку, слова темы — в порядке показа
   themes: Theme[]
@@ -42,18 +44,22 @@ export function open(db: Database): Data {
   const nth = (sentence: number, i: number, text: string) =>
     (rows(db, 'SELECT count(*) AS c FROM tokens WHERE sentence = ? AND i < ? AND text = ?', [sentence, i, text])[0]?.c as number) ?? 0
   const meta = Object.fromEntries(rows(db, 'SELECT key, value FROM meta').map((r) => [r.key, r.value])) as Record<string, string>
-  const nouns = rows(db, `SELECT id, lemma, gender, plural, number, ru, level, freq, skip FROM words
-    WHERE pos = 'noun' AND level IS NOT NULL`).map((r) => ({
-    id: r.id as string,
-    lemma: r.lemma as string,
-    gender: JSON.parse(r.gender as string),
-    plural: JSON.parse(r.plural as string),
-    number: r.number as Noun['number'],
-    ru: r.ru as string | null,
-    level: r.level as Level,
-    freq: r.freq as number | null,
-    skip: JSON.parse(r.skip as string),
-  }))
+  // одна строка words → слово своей части речи; поля части речи — JSON-колонки (tools/build.py)
+  const json = (v: SqlValue | undefined) => JSON.parse(v as string)
+  const words: Word[] = rows(db, `SELECT * FROM words WHERE level IS NOT NULL`).map((r) => {
+    const base = {
+      id: r.id as string,
+      lemma: r.lemma as string,
+      ru: r.ru as string | null,
+      level: r.level as Level,
+      freq: r.freq as number | null,
+      skip: json(r.skip),
+    }
+    return r.pos === 'verb'
+      ? { ...base, pos: 'verb', pres: json(r.pres), past: json(r.past), pp: json(r.pp), aux: json(r.aux), sep: r.sep === 1, imp: json(r.imp) }
+      : { ...base, pos: 'noun', gender: json(r.gender), plural: json(r.plural), number: r.number as Noun['number'] }
+  })
+  const nouns = words.filter((w): w is Noun => w.pos === 'noun')
   const themes: Theme[] = rows(db, 'SELECT id, title FROM themes ORDER BY n').map((r) => ({
     id: r.id as string,
     title: r.title as string,
@@ -61,6 +67,7 @@ export function open(db: Database): Data {
   }))
   return {
     meta,
+    words,
     nouns,
     themes,
     hint(wordId, field) {

@@ -6,12 +6,37 @@ export type Level = 'A1' | 'A2' | 'B1'
 export type How = 'word' | 'phrase' | 'sort'
 export const LEVELS: Level[] = ['A1', 'A2', 'B1']
 
+// Слово базы: запись words с полями своей части речи (docs/data-model.md, «Слово»). Различает pos.
+export type Word = Noun | Verb
+
 export type Noun = {
   id: string
+  pos: 'noun'
   lemma: string
   gender: Gender[]
   plural: string[]
   number: 'sg' | 'pl'
+  ru: string | null
+  level: Level
+  freq: number | null
+  skip: Record<string, string>
+}
+
+// Глагол (docs/data-model.md, «Глагол»): у каждого лица и формы — варианты, первый — основной.
+// Упражнений на глаголы ещё нет (шаг 15): тип — шов, чтобы глагол читался тем же путём, что существительное.
+export type Verb = {
+  id: string
+  pos: 'verb'
+  lemma: string
+  // Präsens: ich, du, er/sie/es, wir, ihr, sie/Sie; пустой список — лица нет (es hagelt)
+  pres: string[][]
+  past: string[]
+  pp: string[]
+  aux: ('haben' | 'sein')[]
+  // отделяемая приставка: формы «stehe auf»
+  sep: boolean
+  // Imperativ: du, ihr, Sie
+  imp: string[][]
   ru: string | null
   level: Level
   freq: number | null

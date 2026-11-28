@@ -28,7 +28,7 @@ v2 строится с модели данных; v1 заморожена в в�
 | питон 3.12 (spaCy) | `uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r tools/requirements.txt` |
 | скачать источники | `.venv/bin/python -I tools/fetch.py` — в `data/raw/`, по `sources.lock`; большие — в 8 соединений |
 | импорт существительных | `.venv/bin/python -I tools/import_nouns.py` — ⚠ перезаписывает `words/nouns` и стирает решения `decided`: **сейчас не запускать** |
-| импорт глаголов | `.venv/bin/python -I tools/import_verbs.py` — ⚠ перезаписывает `words/verbs` и стирает `decided`: **сейчас не запускать**; список — отбор v1 и `tools/verbs_seed.yaml`; тесты правил — `tools/test_verbs.py` |
+| импорт глаголов | `.venv/bin/python -I tools/import_verbs.py` — ⚠ перезаписывает `words/verbs` и стирает `decided`: **сейчас не запускать**; список — отбор v1 и `tools/verbs_seed.yaml`; тесты правил — `tools/test_verbs.py`. Импорт и проверка любой части речи — один конвейер (`tools/lexicon.py`, `tools/checks/words.py`; `docs/data-model.md`, «Конвейер») |
 | темы | `.venv/bin/python -I tools/import_themes.py` — ⚠ перезаписывает `themes/`: после ручных правок не запускать |
 | фразы | `.venv/bin/python -I tools/import_sentences.py` (`--no-nlp` — только отбор, без разметки; `--relink` — заново привязать токены к словам по готовой разметке, без spaCy: после правок слов и правила привязки) |
 | примеры для слов без фраз | `.venv/bin/python -I tools/import_examples.py todo` → задание LLM-сессии; потом без `todo` — разметка в `sentences/wikt/`, `sentences/gen/` |

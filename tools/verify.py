@@ -9,20 +9,42 @@ import collections, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from checks import nouns, rules, sentences, themes, verbs  # noqa: E402
-from checks.words import load_evidence, load_words  # noqa: E402
+from checks.words import check_word as words_check, load_evidence, load_words  # noqa: E402
+
+
+DECISIONS = {'id', 'lemma', 'level', 'sense', 'skip', 'decided'}
 
 
 def full(errors):
-    """Выписки, пересобранные импортом из data/raw, совпадают с evidence/: их не правили руками."""
-    import import_nouns, import_verbs, wordfiles
-    for name, mod in (('nouns', import_nouns), ('verbs', import_verbs)):
-        lines = mod.build()[1]
-        path = os.path.join(wordfiles.ROOT, 'evidence', f'{name}.jsonl')
+    """Импорт по data/raw (без записи) даёт те же выписки evidence/ строка в строку и те же слова words/:
+    каждая клетка-факт совпадает, кроме клеток в `decided`; level, sense, skip — решения, порядок значений
+    проверяет main_first. Так рефакторинг конвейера и ручные правки без причины видны сразу."""
+    import import_nouns, import_verbs, lexicon
+    for name, mod, spec in (('nouns', import_nouns, nouns), ('verbs', import_verbs, verbs)):
+        records, lines = mod.build()[:2]
+        path = os.path.join(lexicon.ROOT, 'evidence', f'{name}.jsonl')
         have = open(path, encoding='utf-8').read().splitlines()
-        want = wordfiles.evidence_text(lines).splitlines()
+        want = lexicon.evidence_text(lines).splitlines()
         bad = [w.split('"', 4)[3] for h, w in zip(have, want) if h != w] + (['число строк'] if len(have) != len(want) else [])
         for b in bad:
             errors[f'evidence-{name}'].append(f'{b}: выписка не совпадает с источниками')
+        words = {w['id']: w for w in load_words(name)}
+        for i in sorted(set(words) ^ {r['id'] for r in records}):
+            errors[f'import-{name}'].append(f'{i}: запись есть только в {"words" if i in words else "импорте"}')
+        for r in records:
+            w = words.get(r['id'])
+            if not w:
+                continue
+            # клетки части речи (у глагола — лица и Imperativ по отдельности) вместо целых списков
+            a, b = {**r, **spec.values(r)}, {**w, **spec.values(w)}
+            for k in sorted((set(a) | set(b)) - {'pres', 'imp'}):
+                if k in DECISIONS or k in w['decided']:
+                    continue
+                x, y = a.get(k), b.get(k)
+                if isinstance(x, list) and isinstance(y, list) and all(isinstance(v, str) for v in x + y):
+                    x, y = sorted(x), sorted(y)
+                if x != y:
+                    errors[f'import-{name}'].append(f'{r["id"]}: {k} {b.get(k)} ≠ импорт {a.get(k)} и нет в decided')
 
 
 def main():
@@ -45,10 +67,10 @@ def main():
     for w in words:
         # вне курса (level: null) — справочные значения из dewikt: строгая проверка только у курса
         soft = w.get('level') is None
-        nouns.check_noun(w, ev.get(w.get('lemma')), warn if soft else err, warn, seen)
+        words_check(w, ev.get(w.get('lemma')), nouns, warn if soft else err, warn, seen)
     for w in vs:
         soft = w.get('level') is None
-        verbs.check_verb(w, vev.get(w.get('lemma')), warn if soft else err, warn, vseen)
+        words_check(w, vev.get(w.get('lemma')), verbs, warn if soft else err, warn, vseen)
     if '--full' in sys.argv:
         full(errors)
     n = sentences.check_sentences(set(ids), errors)

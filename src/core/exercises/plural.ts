@@ -1,5 +1,5 @@
 // Упражнение «Множественное число» (docs/ex-plural.md): тип формы — окончание и умлаут.
-import type { Noun } from '../types.ts'
+import type { Noun, Word } from '../types.ts'
 import type { Exercise } from './index.ts'
 
 export type Ending = 'e' | 'er' | 'en' | 's' | ''
@@ -85,7 +85,8 @@ export const plural: Exercise<Pl> = {
   after: 'gender',
   // форма вне восьми типов (Museum → Museen) не спрашивается: кнопки — типы, а не слова; слово без
   // множественного (plural: [] подтверждён словарём) спрашивается — ответ «только ед. ч.»
-  fits: (w) =>
+  fits: (w: Word): w is Noun =>
+    w.pos === 'noun' &&
     w.number === 'sg' && w.gender.length > 0 && !('plural' in w.skip) && (w.plural.length === 0 || parse(w.lemma, w.plural[0]!) !== null),
   check: right,
   key: (a) => (a.end === null ? 'none' : `${a.uml ? 'uml+' : ''}${a.end || '0'}`),

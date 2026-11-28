@@ -1,14 +1,15 @@
 // Реестр упражнений ядра (docs/app.md, «Упражнение»). Экраны — ui/exercises/index.ts.
-import type { How, Noun } from '../types.ts'
+import type { How, Noun, Word } from '../types.ts'
 import { gender } from './gender.ts'
 import { plural } from './plural.ts'
 
-export type Exercise<A = never> = {
+// W — часть речи упражнения: fits берёт любое слово и сужает его до W (род и множественное — Noun)
+export type Exercise<A = never, W extends Word = Noun> = {
   id: string
   title: string
   after?: string
-  fits(w: Noun): boolean
-  check(w: Noun, a: A): boolean
+  fits(w: Word): w is W
+  check(w: W, a: A): boolean
   key(a: A): string
   // подачи (docs/app.md, «Подача»), первая — основная
   hows: How[]
