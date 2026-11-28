@@ -146,11 +146,19 @@ def _fits(form, s, ending):
     return form in (s + 't', s + 'et') or s.endswith('t') and form == s
 
 
+CLASSES = ('weak', 'strong', 'mixed', 'irregular')
+
+
 def verb_class(lemma, pres, past, pp):
-    """Классы глагола по основным формам (первые в списках): чистая функция, без источников.
-      'strong' — Präteritum не «основа + te» или Partizip II не на -t: сильные и смешанные (bringen, kennen);
-      'vowel'  — смена гласной в du и er (fährst, gibt, läuft, stößt);
-      'pres'   — Präsens не выводится из основы даже со сменой гласной (bin, hast, wird, kann, weiß, tritt).
+    """Класс глагола по основным формам (первые в списках) — чистая функция, без источников. Термины —
+    docs/data-model.md, «Глагол: классы». Возвращает {класс} или {класс, 'vowel'}:
+      'weak'      — слабый (schwach): Präteritum «основа + te», Partizip II на -t (machen — machte — gemacht);
+      'strong'    — сильный (stark): Präteritum без -te, обычно со сменой гласной (fahren — fuhr — gefahren);
+      'mixed'     — смешанный (gemischt): гласная меняется, окончания слабые (bringen — brachte — gebracht);
+      'irregular' — неправильный (unregelmäßig): Präteritopräsens — ich и er одной формой (kann, weiß);
+                    инфинитив на гласную + n (sein, tun); Präteritum без смены гласной, но с другой основой (hatte)
+                    или «согласная + e» без -te (wurde; schrie — сильный);
+      'vowel'     — смена гласной в Präsens у du и er (fährst, gibt, läuft, stößt, nimmst).
     Отделяемая приставка не влияет: берётся слово без неё. pres — шесть основных форм (или списки)."""
     first = [(x[0] if isinstance(x, list) else x) if x else '' for x in pres]
     # приставка — всё после глагола: «macht wieder gut» → wiedergut
@@ -158,21 +166,21 @@ def verb_class(lemma, pres, past, pp):
     base = lemma[len(prt):] if prt and lemma.startswith(prt) else lemma
     word = [x.split()[0] if x else '' for x in first]
     s = stem(base)
-    out = set()
-    p = (past[0] if isinstance(past, list) else past or '').split()
-    pt = (pp[0] if isinstance(pp, list) else pp or '')
-    weak_past = bool(p) and p[0] in (s + 'te', s + 'ete')
-    # слабое причастие — на -t (gemacht, notgelandet, studiert); смешанные (gebracht) выдаёт Präteritum
-    weak_pp = pt.endswith('t')
-    if not (weak_past and weak_pp):
-        out.add('strong')
-    alt = _vowel_stems(s)
+    p = ((past[0] if isinstance(past, list) else past or '').split() or [''])[0]
+    pt = pp[0] if isinstance(pp, list) else pp or ''
+    if word[0] and word[0] == word[2] \
+            or len(base) > 1 and base[-1] == 'n' and base[-2] in 'aiouäöü' \
+            or p.endswith('te') and p not in (s + 'te', s + 'ete') and _vowels(p[:-2]) == _vowels(s) \
+            or len(p) > 1 and p[-1] == 'e' and p[-2] not in 'aeiouäöüt':
+        out = {'irregular'}
+    elif p in (s + 'te', s + 'ete') and pt.endswith('t'):
+        out = {'weak'}
+    elif p.endswith('te') and pt.endswith('t'):
+        out = {'mixed'}
+    else:
+        out = {'strong'}
     du, er = word[1], word[2]
     # смена гласной — по гласным основы, согласные не важны: nehm → nimm (nimmst), tret → tritt
-    if du and er and not _fits(er, s, 't') and _vowels(du) in {_vowels(v) for v in alt}:
+    if du and er and not _fits(er, s, 't') and _vowels(du) in {_vowels(v) for v in _vowel_stems(s)}:
         out.add('vowel')
-    regular = [_fits(word[0], s, 'e'), any(_fits(du, v, 'st') for v in [s] + alt), any(_fits(er, v, 't') for v in [s] + alt),
-               word[3] == base, _fits(word[4], s, 't'), word[5] == base]
-    if any(w and not ok for w, ok in zip(word, regular)):
-        out.add('pres')
     return out

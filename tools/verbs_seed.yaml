@@ -1084,7 +1084,7 @@ B1:
   zusammenkommen: собираться
   aufbrauchen: null
   meistern: null
-  # закрытые списки сильных и неправильных (docs/data-model.md, «Глагол: классы») — вне первых 1500: B1
+  # таблица неправильных глаголов — сильные, смешанные, неправильные (docs/data-model.md, «Глагол: классы»); вне первых 1500: B1
   bersten: null
   biegen: null
   dingen: null

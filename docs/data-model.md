@@ -178,7 +178,7 @@ korrekturen.de, выгрузка которых больше не отдаётс
   - sondern — класс DWDS считается по написанию, это союз.
 
   Отбор v1 тематический: из первых 500 в нём было 254, без aussehen, versuchen, bekommen, gehören.
-  Плюс закрытые списки сильных и неправильных (см. «Глагол: классы»): 41 глагол вне первых 1500 — B1.
+  Плюс таблица неправильных глаголов (см. «Глагол: классы»): 41 глагол вне первых 1500 — B1.
   Итого 1619 глаголов: A1 265, A2 379, B1 975; доля глагольных токенов
   Tatoeba, которую покрывает список, — 97,1 % (760 глаголов, первые 500 — 92,3 %; отбор v1 с базовыми —
   81,8 %).
@@ -210,40 +210,57 @@ korrekturen.de, выгрузка которых больше не отдаётс
 4. иначе — порядок `dewikt` (fahren: sein, haben — у `enwikt` наоборот).
 
 ### Глагол: классы
-Класс — вывод из форм, нового поля нет: `verb_class(лемма, pres, past, pp)` в `tools/checks/verbs.py` (чистая
-функция по основным формам; тесты — `tools/test_verbs.py`, «Classes»). На шаге 15 то же правило — в `core` на
-TS, с тестом на совпадение с Python, как у типов множественного. Классы:
-- `strong` — Präteritum не «основа + te» или Partizip II не на -t: сильные и смешанные (bringen, kennen, haben);
-- `vowel` — смена гласной в du и er: e → i/ie, a → ä, au → äu, o → ö (по гласным основы: nimmst, tritt — тоже);
-- `pres` — Präsens не выводится из основы даже со сменой гласной: sein, haben, werden, wissen, модальные,
-  nehmen (nimmst), treten (trittst), bersten (du birst).
-Отделяемая приставка не влияет (класс aufstehen — как у stehen).
+**Термины** (одно место; в приложении метки — «сильный глагол», «смешанный глагол», «неправильный глагол»):
 
-**Закрытые списки.** Сильные и неправильные учат таблицей наизусть, поэтому в курсе — все, а не только частые.
-Список — простые глаголы, где сходятся два голоса: правило по формам `dewikt` и класс `enwikt` (strong,
-irregular) или «не слабый» у LanguageTool — для `strong`; то же правило по формам `enwikt` или LanguageTool —
-для `vowel` и `pres`. Простой — не производный: производный — отделяемый от существующей основы или
-неотделяемая приставка (be-, emp-, ent-, er-, ge-, miss-, ver-, zer-, über-…) либо существительное (bergsteigen,
-notlanden) + основа, и основное Präteritum — приставка + Präteritum основы (bekam ← kam, empfing ← fing;
-gleichen и befehlen — простые: «gleichte» и «befehlte» — слабые омонимы). Производный берёт класс от основы
-и в список не идёт. Отброшены как не для курса: все значения `dewikt` или `enwikt` устаревшие или только
-региональные (kiesen, zeihen, klimmen, klieben, speiben, schleißen, befleißen, befangen); литературные (bersten,
-sinnen, schelten) — в списке.
-
-| список | глаголов | было в курсе | добавлено |
+| класс | по-немецки | признак по формам | примеры |
 |---|---|---|---|
-| сильные и неправильные (`strong`) | 173 | 132 | 41 |
-| со сменой гласной в Präsens (`vowel`) | 52 | 43 | 9 |
-| неправильные в Präsens (`pres`) | 14 | 13 | 1 (bersten) |
+| слабый | schwaches Verb | основа не меняется, Präteritum -te, Partizip II -t | lernen — lernte — gelernt |
+| сильный | starkes Verb | корневая гласная меняется в Präteritum (обычно и в Partizip II), Präteritum без -te, Partizip II -en | fahren — fuhr — gefahren |
+| смешанный | gemischtes Verb | гласная меняется, окончания слабые | bringen — brachte — gebracht; denken, kennen, nennen, rennen, brennen, wenden |
+| неправильный | unregelmäßiges Verb (в узком смысле) | своя схема: sein, haben, werden, tun и Präteritopräsentien — können, müssen, dürfen, sollen, wollen, mögen, wissen | bin — war — gewesen; kann — konnte — gekonnt |
 
-Добавленные (biegen, dreschen, fechten, gleiten, ringen, saufen, schreiten, schwinden, werben, weichen…) — вне
-первых 1500, поэтому B1: решение «закрытый список» (комментарий в `tools/verbs_seed.yaml`).
+Отдельно от класса — **смена гласной в Präsens** у du и er: e → i/ie, a → ä, au → äu, o → ö (fährst, gibt, liest,
+läuft, stößt); есть у многих сильных и у werden. «Таблица неправильных глаголов» учебника — сильные, смешанные
+и неправильные вместе; английское «irregular» — то же самое в целом, а в немецком это три класса.
 
-**Правило против источников** (на 1619 глаголах курса): у 21 источники говорят «сильный», а правило — «слабый»
-(hängen, erschrecken, bewegen, schleifen, senden, stecken, pflegen, bellen): у них есть и сильные, и слабые
-формы, и правило берёт формы изучаемого значения (hängte — «вешать»); модальные wollen и sollen — `pres`, но
-Präteritum слабое. У 5 наоборот (herhaben, hinbringen, hinuntergehen…) — их нет у `enwikt` и LanguageTool,
-правило верно по основе. Решение: класс записи — по правилу на её формах.
+Класс — вывод из форм, нового поля нет: `verb_class(лемма, pres, past, pp)` в `tools/checks/verbs.py` по основным
+формам (тесты — `tools/test_verbs.py`, «Classes»). Неправильный по формам: ich и er одной формой (kann, weiß —
+Präteritopräsens); инфинитив на гласную + n, не -en (sein, tun); Präteritum без смены гласной, но с другой основой
+(hatte) или «согласная + e» без -te (wurde). wissen — неправильный: так у `enwikt` (preterite-present, вместе с
+модальными) и по формам (ich weiß = er weiß). На шаге 15 то же правило — в `core` на TS с тестом на совпадение.
+Отделяемая и неотделяемая приставка класс не меняет: aufstehen и verstehen — сильные, как stehen.
+
+**Закрытый список — таблица неправильных глаголов.** Учат её наизусть, поэтому в курсе — все, а не только частые.
+Простые глаголы (производные берут класс основы и в таблицу не идут), где сходятся два голоса: правило по формам
+`dewikt` и класс `enwikt` (weak — слабый, strong и irregular strong — сильный, irregular weak — смешанный,
+irregular и preterite-present — неправильный), а если `enwikt` молчит — «не слабый» у LanguageTool. Смена
+гласной — то же правило по формам `enwikt` или LanguageTool. Производный — отделяемый от существующей основы или
+неотделяемая приставка (be-, emp-, ent-, er-, ge-, miss-, ver-, zer-, über-…) либо существительное (bergsteigen,
+notlanden) + основа, и основное Präteritum — приставка + Präteritum основы (bekam ← kam, empfing ← fing; gleichen
+и befehlen — простые). Отброшены как не для курса — все значения устаревшие или только региональные: kiesen,
+zeihen, klimmen, klieben, speiben, schleißen, befleißen; литературные (bersten, sinnen, schelten) — в таблице.
+
+| класс | в таблице (простые) | в курсе всего (с производными) |
+|---|---|---|
+| сильный | 157 | 587 |
+| смешанный | 7 | 34 |
+| неправильный | 11 | 28 |
+| слабый | — | 970 |
+| со сменой гласной в Präsens (признак) | 52 | 255 |
+
+Все 175 глаголов таблицы — в курсе: 41 недоставало (biegen, dreschen, fechten, gleiten, ringen, saufen, schreiten,
+schwinden, weichen, werben…) — добавлены как B1 с решением «закрытый список» (комментарий в `tools/verbs_seed.yaml`).
+
+**Правило против источников** (3494 простых глагола с классом `enwikt`): совпало у слабых 3302, сильных 159,
+смешанных 7, неправильных 11. Расходится 15:
+- «irregular weak» у `enwikt` — не только смешанные, но и заимствования с особым написанием (checken, canceln,
+  e-mailen, cachen): по формам они слабые — верно правило;
+- senden: у `dewikt` основное Präteritum sendete (sandte — второе), и в записи курса так же (порядок — по
+  голосам и фразам), поэтому класс записи — слабый; sandte и gesandt в записи есть и засчитываются. wenden
+  (wandte первым) — смешанный;
+- salzen (salzte, gesalzen) — по правилу сильный (Partizip на -en), у `enwikt` слабый; krauchen — наоборот.
+Решение: класс записи — по правилу на её формах. У омонимов с разными рядами форм класс у записей разный
+(hängen «вешать» — слабый, abhängen «зависеть» — сильный от hing; schaffen «создать» — сильный, verschaffen — слабый).
 
 ### Прилагательное
 ```yaml

@@ -137,32 +137,39 @@ def cls(lemma, pres, past, pp):
 
 
 class Classes(unittest.TestCase):
-    """Класс глагола по формам (docs/data-model.md, «Глагол: классы»); тот же разбор будет в core на шаге 15."""
+    """Класс глагола по формам — термины docs/data-model.md, «Глагол: классы»; тот же разбор будет в core на шаге 15."""
     def test_weak(self):
-        self.assertEqual(cls('machen', 'mache, machst, macht, machen, macht, machen', 'machte', 'gemacht'), [])
-        self.assertEqual(cls('arbeiten', 'arbeite, arbeitest, arbeitet, arbeiten, arbeitet, arbeiten', 'arbeitete', 'gearbeitet'), [])
-        self.assertEqual(cls('einkaufen', 'kaufe ein, kaufst ein, kauft ein, kaufen ein, kauft ein, kaufen ein', 'kaufte ein', 'eingekauft'), [])
+        self.assertEqual(cls('machen', 'mache, machst, macht, machen, macht, machen', 'machte', 'gemacht'), ['weak'])
+        self.assertEqual(cls('arbeiten', 'arbeite, arbeitest, arbeitet, arbeiten, arbeitet, arbeiten', 'arbeitete', 'gearbeitet'), ['weak'])
+        self.assertEqual(cls('einkaufen', 'kaufe ein, kaufst ein, kauft ein, kaufen ein, kauft ein, kaufen ein', 'kaufte ein', 'eingekauft'), ['weak'])
         self.assertEqual(cls('wiedergutmachen', 'mache wieder gut, machst wieder gut, macht wieder gut, machen wieder gut, '
-                             'macht wieder gut, machen wieder gut', 'machte wieder gut', 'wiedergutgemacht'), [])
-        self.assertEqual(cls('becircen', 'becirce, becirct, becirct, becircen, becirct, becircen', 'becircte', 'becirct'), [])
+                             'macht wieder gut, machen wieder gut', 'machte wieder gut', 'wiedergutgemacht'), ['weak'])
+        self.assertEqual(cls('wandern', 'wandere, wanderst, wandert, wandern, wandert, wandern', 'wanderte', 'gewandert'), ['weak'])
 
-    def test_strong_and_mixed(self):
-        self.assertEqual(cls('bringen', 'bringe, bringst, bringt, bringen, bringt, bringen', 'brachte', 'gebracht'), ['strong'])
-        self.assertEqual(cls('heißen', 'heiße, heißt, heißt, heißen, heißt, heißen', 'hieß', 'geheißen'), ['strong'])
-        self.assertEqual(cls('aufstehen', 'stehe auf, stehst auf, steht auf, stehen auf, steht auf, stehen auf', 'stand auf', 'aufgestanden'), ['strong'])
-
-    def test_vowel(self):
+    def test_strong(self):
         self.assertEqual(cls('fahren', 'fahre, fährst, fährt, fahren, fahrt, fahren', 'fuhr', 'gefahren'), ['strong', 'vowel'])
+        self.assertEqual(cls('stehen', 'stehe, stehst, steht, stehen, steht, stehen', 'stand', 'gestanden'), ['strong'])
+        self.assertEqual(cls('aufstehen', 'stehe auf, stehst auf, steht auf, stehen auf, steht auf, stehen auf', 'stand auf', 'aufgestanden'), ['strong'])
+        self.assertEqual(cls('schreien', 'schreie, schreist, schreit, schreien, schreit, schreien', 'schrie', 'geschrien'), ['strong'])
+        # nimmst, läuft, stößt: смена гласной в Präsens — признак, а не класс
+        self.assertEqual(cls('nehmen', 'nehme, nimmst, nimmt, nehmen, nehmt, nehmen', 'nahm', 'genommen'), ['strong', 'vowel'])
         self.assertEqual(cls('laufen', 'laufe, läufst, läuft, laufen, lauft, laufen', 'lief', 'gelaufen'), ['strong', 'vowel'])
-        self.assertEqual(cls('halten', 'halte, hältst, hält, halten, haltet, halten', 'hielt', 'gehalten'), ['strong', 'vowel'])
         self.assertEqual(cls('stoßen', 'stoße, stößt, stößt, stoßen, stoßt, stoßen', 'stieß', 'gestoßen'), ['strong', 'vowel'])
 
-    def test_irregular_present(self):
-        self.assertEqual(cls('sein', 'bin, bist, ist, sind, seid, sind', 'war', 'gewesen'), ['pres', 'strong'])
-        self.assertEqual(cls('können', 'kann, kannst, kann, können, könnt, können', 'konnte', 'gekonnt'), ['pres', 'strong'])
-        # nimmst: смена гласной и согласной — и vowel, и pres
-        self.assertEqual(cls('nehmen', 'nehme, nimmst, nimmt, nehmen, nehmt, nehmen', 'nahm', 'genommen'), ['pres', 'strong', 'vowel'])
+    def test_mixed(self):
+        self.assertEqual(cls('bringen', 'bringe, bringst, bringt, bringen, bringt, bringen', 'brachte', 'gebracht'), ['mixed'])
+        self.assertEqual(cls('kennen', 'kenne, kennst, kennt, kennen, kennt, kennen', 'kannte', 'gekannt'), ['mixed'])
+        self.assertEqual(cls('denken', 'denke, denkst, denkt, denken, denkt, denken', 'dachte', 'gedacht'), ['mixed'])
 
+    def test_irregular(self):
+        self.assertEqual(cls('sein', 'bin, bist, ist, sind, seid, sind', 'war', 'gewesen'), ['irregular'])
+        self.assertEqual(cls('haben', 'habe, hast, hat, haben, habt, haben', 'hatte', 'gehabt'), ['irregular'])
+        self.assertEqual(cls('werden', 'werde, wirst, wird, werden, werdet, werden', 'wurde', 'geworden'), ['irregular', 'vowel'])
+        self.assertEqual(cls('tun', 'tue, tust, tut, tun, tut, tun', 'tat', 'getan'), ['irregular'])
+        # Präteritopräsentien: ich и er одной формой
+        self.assertEqual(cls('können', 'kann, kannst, kann, können, könnt, können', 'konnte', 'gekonnt'), ['irregular'])
+        self.assertEqual(cls('sollen', 'soll, sollst, soll, sollen, sollt, sollen', 'sollte', 'gesollt'), ['irregular'])
+        self.assertEqual(cls('wissen', 'weiß, weißt, weiß, wissen, wisst, wissen', 'wusste', 'gewusst'), ['irregular'])
 
 if __name__ == '__main__':
     unittest.main()
