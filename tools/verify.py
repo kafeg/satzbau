@@ -8,7 +8,8 @@
 import collections, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from checks import nouns, rules, sentences, themes, verbs  # noqa: E402
+import lexicon  # noqa: E402
+from checks import rules, sentences, themes  # noqa: E402
 from checks.words import check_word as words_check, load_evidence, load_words  # noqa: E402
 
 
@@ -17,11 +18,11 @@ DECISIONS = {'id', 'lemma', 'level', 'sense', 'skip', 'decided'}
 
 def full(errors):
     """Импорт по data/raw (без записи) даёт те же выписки evidence/ строка в строку и те же слова words/:
-    каждая клетка-факт совпадает, кроме клеток в `decided`; level, sense, skip — решения, порядок значений
-    проверяет main_first. Так рефакторинг конвейера и ручные правки без причины видны сразу."""
-    import import_nouns, import_verbs, lexicon
-    for name, mod, spec in (('nouns', import_nouns, nouns), ('verbs', import_verbs, verbs)):
-        records, lines = mod.build()[:2]
+    каждая клетка-факт совпадает вместе с порядком (первая — основная), кроме клеток в `decided`;
+    level, sense, skip — решения. Так рефакторинг конвейера и ручные правки без причины видны сразу."""
+    for pos in lexicon.parts():
+        name, spec = pos.name, pos.check
+        records, lines = lexicon.build(pos)[:2]
         path = os.path.join(lexicon.ROOT, 'evidence', f'{name}.jsonl')
         have = open(path, encoding='utf-8').read().splitlines()
         want = lexicon.evidence_text(lines).splitlines()
@@ -38,12 +39,7 @@ def full(errors):
             # клетки части речи (у глагола — лица и Imperativ по отдельности) вместо целых списков
             a, b = {**r, **spec.values(r)}, {**w, **spec.values(w)}
             for k in sorted((set(a) | set(b)) - {'pres', 'imp'}):
-                if k in DECISIONS or k in w['decided']:
-                    continue
-                x, y = a.get(k), b.get(k)
-                if isinstance(x, list) and isinstance(y, list) and all(isinstance(v, str) for v in x + y):
-                    x, y = sorted(x), sorted(y)
-                if x != y:
+                if k not in DECISIONS and k not in w['decided'] and a.get(k) != b.get(k):
                     errors[f'import-{name}'].append(f'{r["id"]}: {k} {b.get(k)} ≠ импорт {a.get(k)} и нет в decided')
 
 
@@ -54,29 +50,27 @@ def main():
         errors[kind].append(f'{w["id"]}: {msg}')
     def warn(kind, w, msg):
         warnings[kind].append(f'{w["id"]}: {msg}')
-    words = load_words('nouns')
-    ev = load_evidence('nouns')
-    seen = nouns.phrase_plurals()
-    vs = load_words('verbs')
-    vev = load_evidence('verbs')
-    vseen = verbs.phrase_forms()
-    ids = collections.Counter(w.get('id') for w in words + vs)
+    by = {}
+    for pos in lexicon.parts():
+        ws, ev = load_words(pos.name), load_evidence(pos.name)
+        by[pos.name] = ws
+        seen = pos.check.seen(ws)
+        for w in ws:
+            # вне курса (level: null) — справочные значения из dewikt: строгая проверка только у курса
+            soft = w.get('level') is None
+            words_check(w, ev.get(w.get('lemma')), pos.check, warn if soft else err, warn, seen)
+    ids = collections.Counter(w.get('id') for ws in by.values() for w in ws)
     for i, n in ids.items():
         if n > 1:
             errors['id-dup'].append(f'{i}: {n} раз')
-    for w in words:
-        # вне курса (level: null) — справочные значения из dewikt: строгая проверка только у курса
-        soft = w.get('level') is None
-        words_check(w, ev.get(w.get('lemma')), nouns, warn if soft else err, warn, seen)
-    for w in vs:
-        soft = w.get('level') is None
-        words_check(w, vev.get(w.get('lemma')), verbs, warn if soft else err, warn, vseen)
+    # темы и правила — пока только у существительных (docs/app.md, «Глагол в приложении»)
+    words = by['nouns']
     if '--full' in sys.argv:
         full(errors)
     n = sentences.check_sentences(set(ids), errors)
     n_themes = themes.check_themes(words, errors)
     n_hints = rules.check_rules(words, errors, warnings)
-    for name, ws in (('существительных', words), ('глаголов', vs)):
+    for name, ws in by.items():
         lv = collections.Counter(w.get('level') for w in ws)
         print(f'{name}: {len(ws)} (A1 {lv["A1"]}, A2 {lv["A2"]}, B1 {lv["B1"]}, вне курса {lv[None]})')
     print(f'тем: {n_themes}; фраз: {n}; подсказок: {n_hints}')

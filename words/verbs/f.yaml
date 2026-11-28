@@ -12,7 +12,7 @@
   aux: [sein, haben]
   sep: false
   imp:
-  - [fahre, fahr]
+  - [fahr, fahre]
   - [fahrt]
   - [fahren Sie]
   ru: ехать, ездить
@@ -428,7 +428,7 @@
   imp:
   - [freu]
   - [freut]
-  - []
+  - [freuen Sie]
   ru: радоваться
   en: be happy, be pleased
   freq: 500

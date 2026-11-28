@@ -1,16 +1,26 @@
 """Общий конвейер импорта слов любой части речи: words/<pos>/*.yaml и evidence/<pos>.jsonl из data/raw.
 
-Импорт разовый: дальше правда — words/, их правят руками; повторный прогон стирает решения `decided`.
+Правда — words/: их правят руками. Импорт сливает: выписки пересобирает целиком, записи с новым id
+дописывает, а записи, которые уже есть в words/, оставляет как есть — решения `decided` не теряются.
 Часть речи объявляет своё (`Pos` ниже): список лемм, какие записи словарей её, как извлечь формы
 из записи каждого источника (сами извлечения — в srcs.py: noun_forms, verb_forms…), какие записи
-других источников описывают то же значение, поля записи и порядок первой формы. Всё остальное —
-проходы по источникам, голоса, выбор записи и перевода, частотность, запись слов и выписок — одно.
+других источников описывают то же значение, поля записи, колонки базы и модуль проверки. Всё остальное —
+таблица форм и ранги, проходы по источникам, голоса, выбор записи и перевода, запись слов и выписок — одно.
+Список частей речи — PARTS, одно место для импорта, проверки (verify.py), базы (build.py) и фраз.
 """
-import collections, gzip, json, os, subprocess
+import collections, gzip, importlib, json, os, subprocess, sys
 
 import yaml
 
 import srcs
+from checks import words as wordcheck
+
+# части речи: модуль импорта, в нём POS — объявление части речи
+PARTS = ('import_nouns', 'import_verbs')
+
+
+def parts():
+    return [importlib.import_module(m).POS for m in PARTS]
 
 ROOT = srcs.ROOT
 WORD_POS = {'noun', 'verb', 'adj', 'adv', 'pron', 'det', 'article', 'num', 'prep', 'conj', 'intj', 'particle'}
@@ -23,6 +33,10 @@ class Pos:
     key = ''              # префикс id: n, v
     name = ''             # words/<name>/, evidence/<name>.jsonl
     wikt = ''             # часть речи в дампах Викисловарей
+    upos = ()             # части речи разметки фраз (UD), чьи токены привязываются к этим словам
+    check = None          # модуль проверки (checks/<name>.py): KEYS, VOICES, shape, values, empty, order, own, seen
+    columns = {}          # колонки базы words: поле → 'json' | 'text' | 'bool' (tools/build.py)
+    defaults = {}         # значение колонки, если поля в записи нет (number: sg)
     sources = ('enwikt', 'ruwikt')   # голоса вне dewikt, в порядке выписки
     keep = ()             # поля-формы: запись другого источника берём, если в ней есть хоть одно (или перевод)
     glosses_skip_form_of = False     # глоссы без значений-ссылок «форма слова …»
@@ -30,7 +44,7 @@ class Pos:
     partial_ru = False    # перевод отбора — подтверждёнными словами по одному, с уточнением в скобках
     en_by_ru = False      # en — из того значения dewikt, чей ru выбран
     dewikt_keys = None    # поля записи dewikt в выписке; None — все
-    makes_forms = False   # этот прогон строит общую таблицу «форма → лемма» и ранги (data/work)
+    taught_first_word = False        # запись отбора — по первому слову его перевода («снимать деньги» → снимать)
 
     def seed(self):
         """лемма → {lv, ru, …}: список лемм и решения отбора."""
@@ -38,6 +52,10 @@ class Pos:
 
     def wanted(self, lemmas):
         return lemmas
+
+    def form_names(self, lemmas):
+        """Леммы, чьи записи-имена собственные dewikt идут в общую таблицу форм (у существительного — страны)."""
+        return set()
 
     def entry(self, r, wanted):
         """Часть речи записи dewikt, если запись — наша; иначе None."""
@@ -66,13 +84,11 @@ class Pos:
         return cands
 
     def taught_score(self, e, info, ruwikt):
-        """Насколько запись e — та, что имел в виду отбор (больше — лучше)."""
-        mine = {srcs.norm(x) for x in srcs.ru_items(info.get('ru') or '')}
+        """Насколько запись e — та, что имел в виду отбор (больше — лучше): совпадение перевода отбора
+        с переводами записи."""
+        items = srcs.ru_items(info.get('ru') or '')
+        mine = {srcs.norm(x.split()[0] if self.taught_first_word else x) for x in items}
         return (len(mine & {srcs.norm(x) for v in e['ru'].values() for x in v}),)
-
-    def seen(self):
-        """Счёт значений во фразах — для порядка первой формы (у глагола: формы по лицам, aux)."""
-        return {}
 
     def head(self, line):
         """Поля записи между lemma и sense (у существительного — compound)."""
@@ -143,12 +159,16 @@ def collect_forms(r, names, forms):
             forms[x].add((w, pos))
 
 
-def scan_dewikt(pos, wanted, forms=None):
-    """Записи dewikt этой части речи по порядку дампа; заодно — таблица форм, если она нужна."""
+def form_names():
+    """Имена собственные в таблице форм — от всех частей речи: таблица одна на весь словарь."""
+    return set().union(*(p.form_names(set(p.seed())) for p in parts()))
+
+
+def scan_dewikt(pos, wanted, forms, names):
+    """Записи dewikt этой части речи по порядку дампа и общая таблица «форма → (лемма, часть речи)»."""
     entries = collections.defaultdict(list)
     for r in srcs.jsonl(srcs.raw(WIKT['dewikt'])):
-        if forms is not None:
-            collect_forms(r, wanted, forms)
+        collect_forms(r, names, forms)
         p = pos.entry(r, wanted)
         if not p:
             continue
@@ -189,25 +209,22 @@ def write_forms(forms):
     return ranks
 
 
-def ranks():
-    """Ранг леммы (lower) — общая таблица data/work/ranks.json.gz: её строит прогон с makes_forms."""
-    with gzip.open(os.path.join(srcs.WORK, 'ranks.json.gz'), 'rt', encoding='utf-8') as f:
-        return json.load(f)
-
-
 def freedict(fd, lemma):
     return fd.get(lemma, []) or fd.get('sich ' + lemma, [])
 
 
 # ——— голоса и переводы ———
 
-def votes(field, value, lemma, other):
-    return sum(any(value in e.get(field, []) for e in other[src].get(lemma, [])) for src in other)
+def ordered(xs, line, field, sources):
+    """Значения поля, самое подтверждённое первым (голоса — checks/words.votes по выписке); при равенстве —
+    порядок dewikt."""
+    return sorted(xs, key=lambda x: -wordcheck.votes(line, field, x, sources))
 
 
-def ordered(field, entry, lemma, other):
-    """Значения поля из dewikt, самое подтверждённое первым; при равенстве — порядок dewikt."""
-    return sorted(entry[field], key=lambda x: -votes(field, x, lemma, other))
+def dewikt_or(e, line, field, source='enwikt'):
+    """Значения поля записи dewikt; пусто — все значения записей источника (у глагола: таблица возвратного
+    у dewikt съехала). Существительное так не делает: пустое множественное у dewikt — «только ед. ч.»."""
+    return list(dict.fromkeys(e[field] or [x for o in line[source] for x in o.get(field, [])]))
 
 
 def ranked(cands, confirm):
@@ -263,21 +280,23 @@ def pick_en(pos, e, gl, own, ru):
 # ——— сборка ———
 
 def build(pos):
-    """Записи слов и строки выписки по data/raw; пишет только data/work (если makes_forms)."""
+    """Записи слов и строки выписки по data/raw; пишет только data/work: таблицу форм и ранги — общий шаг,
+    его делает прогон любой части речи (таблица одна, от всех частей речи)."""
     S = pos.seed()
     lemmas = set(S)
     print(f'{pos.name}: лемм {len(lemmas)}', flush=True)
     wanted = pos.wanted(lemmas)
-    forms = collections.defaultdict(set) if pos.makes_forms else None
-    dew = scan_dewikt(pos, wanted, forms)
+    forms = collections.defaultdict(set)
+    dew = scan_dewikt(pos, wanted, forms, form_names())
     print(f'dewikt: записей {sum(map(len, dew.values()))} у {len(dew)} лемм', flush=True)
-    rk = write_forms(forms) if pos.makes_forms else ranks()
+    rk = write_forms(forms)
     other = {k: scan_other(pos, k, wanted) for k in ('enwikt', 'ruwikt')}
     other.update(pos.extra(lemmas))
     other = {k: other[k] for k in pos.sources}
     print(', '.join(f'{k}: {len(v)} лемм' for k, v in other.items()), flush=True)
     fd = srcs.freedict()
-    ctx = {'other': {k: other[k] for k in ('enwikt', 'ruwikt')}, 'all': other, 'seen': pos.seen()}
+    have = wordcheck.load_words(pos.name)
+    ctx = {'other': {k: other[k] for k in ('enwikt', 'ruwikt')}, 'seen': pos.check.seen(have)}
     records, lines, missing, notes = [], [], [], []
     for lemma in sorted(lemmas, key=str.lower):
         es, extra = dew.get(lemma, []), {}
@@ -355,10 +374,24 @@ def dump_evidence(lines, name):
         f.write(evidence_text(lines))
 
 
+def merge(records, have):
+    """Слияние импорта со словами: записи, которые уже есть в words/, остаются как есть (решения, правки);
+    новые id — из импорта. Записи только в words/ остаются, verify --full о них скажет."""
+    old = {w['id']: w for w in have}
+    new = [r for r in records if r['id'] not in old]
+    return [old.get(r['id'], r) for r in records] + [w for i, w in old.items() if i not in {r['id'] for r in records}], new
+
+
 def main(pos):
     records, lines, missing, notes = build(pos)
+    out, new = merge(records, wordcheck.load_words(pos.name))
     dump_evidence(lines, pos.name)
-    dump_words(records, pos.name)
-    print(f'записей: {len(records)}; лемм без источника: {len(missing)} {", ".join(missing)}')
+    dump_words(out, pos.name)
+    print(f'записей: {len(out)}, новых: {len(new)} {", ".join(r["id"] for r in new[:20])}; '
+          f'лемм без источника: {len(missing)} {", ".join(missing)}')
     if notes:
         print('  ' + ', '.join(notes))
+
+
+if __name__ == '__main__':
+    sys.exit('запуск — через tools/import_<часть речи>.py')

@@ -981,7 +981,7 @@
   imp:
   - [entschuldige]
   - [entschuldigt]
-  - []
+  - [entschuldigen Sie]
   ru: извиняться
   en: apologize, excuse
   freq: 400
@@ -1234,7 +1234,7 @@
   imp:
   - [erhole]
   - [erholt]
-  - []
+  - [erholen Sie]
   ru: отдыхать
   en: relax
   freq: 3000
@@ -1278,7 +1278,7 @@
   aux: [haben]
   sep: false
   imp:
-  - [erkenn, erkenne]
+  - [erkenne, erkenn]
   - [erkennt]
   - [erkennen Sie]
   ru: узнать
@@ -1303,7 +1303,7 @@
   imp:
   - [erkläre, erklär]
   - [erklärt]
-  - []
+  - [erklären Sie]
   ru: объяснять, толковать, истолковывать
   en: explain
   freq: 500
@@ -1349,7 +1349,7 @@
   imp:
   - [erkälte]
   - [erkältet]
-  - []
+  - [erkälten Sie]
   ru: простужаться
   en: catch a cold
   freq: 7000
@@ -1646,7 +1646,7 @@
   aux: [haben]
   sep: false
   imp:
-  - [erzähl, erzähle]
+  - [erzähle, erzähl]
   - [erzählt]
   - [erzählen Sie]
   ru: рассказывать

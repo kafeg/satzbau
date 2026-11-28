@@ -55,9 +55,15 @@ export function open(db: Database): Data {
       freq: r.freq as number | null,
       skip: json(r.skip),
     }
-    return r.pos === 'verb'
-      ? { ...base, pos: 'verb', pres: json(r.pres), past: json(r.past), pp: json(r.pp), aux: json(r.aux), sep: r.sep === 1, imp: json(r.imp) }
-      : { ...base, pos: 'noun', gender: json(r.gender), plural: json(r.plural), number: r.number as Noun['number'] }
+    switch (r.pos) {
+      case 'noun':
+        return { ...base, pos: 'noun', gender: json(r.gender), plural: json(r.plural), number: r.number as Noun['number'] }
+      case 'verb':
+        return { ...base, pos: 'verb', pres: json(r.pres), past: json(r.past), pp: json(r.pp), aux: json(r.aux), sep: r.sep === 1, imp: json(r.imp) }
+      default:
+        // новая часть речи в базе без своего типа в Word — ошибка сразу, а не слово не той формы
+        throw new Error(`words: неизвестная часть речи ${String(r.pos)} у ${base.id}`)
+    }
   })
   const nouns = words.filter((w): w is Noun => w.pos === 'noun')
   const themes: Theme[] = rows(db, 'SELECT id, title FROM themes ORDER BY n').map((r) => ({

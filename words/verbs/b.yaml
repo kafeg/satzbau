@@ -200,7 +200,7 @@
   imp:
   - [bedank]
   - [bedankt]
-  - []
+  - [bedanken Sie]
   ru: поблагодарить
   en: thank
   freq: 3000
@@ -292,7 +292,7 @@
   imp:
   - [bedien, bediene]
   - [bedient]
-  - []
+  - [bedienen Sie]
   ru: пользоваться, обслуживать
   en: serve, wait on
   freq: 3000
@@ -315,7 +315,7 @@
   imp:
   - [beeile]
   - [beeilt]
-  - []
+  - [beeilen Sie]
   ru: торопиться, спешить
   en: hurry
   freq: 800
@@ -707,7 +707,7 @@
   imp:
   - [behaupte]
   - [behauptet]
-  - []
+  - [behaupten Sie]
   ru: утверждать, уверять
   en: maintain, assert
   freq: 2000
@@ -914,7 +914,7 @@
   imp:
   - [bemüh]
   - [bemüht]
-  - []
+  - [bemühen Sie]
   ru: стараться
   en: make an effort, try
   freq: 4000
@@ -1192,7 +1192,7 @@
   imp:
   - [beruhige]
   - [beruhigt]
-  - []
+  - [beruhigen Sie]
   ru: успокаивать
   en: calm
   freq: 800
@@ -1307,7 +1307,7 @@
   imp:
   - [beschäftige]
   - [beschäftigt]
-  - []
+  - [beschäftigen Sie]
   ru: занимать
   en: absorb, occupy
   freq: 2000
@@ -1699,7 +1699,7 @@
   imp:
   - [bewege, beweg]
   - [bewegt]
-  - []
+  - [bewegen Sie]
   ru: двигать
   en: move
   freq: 700
@@ -1723,7 +1723,7 @@
   imp:
   - [bewege]
   - [bewegt]
-  - []
+  - [bewegen Sie]
   ru: склонять
   en: induce
   freq: 700
@@ -1928,7 +1928,7 @@
   aux: [sein]
   sep: false
   imp:
-  - [bleibe, bleib]
+  - [bleib, bleibe]
   - [bleibt]
   - [bleiben Sie]
   ru: оставаться, остаться

@@ -173,7 +173,7 @@
   aux: [haben]
   sep: false
   imp:
-  - [nenn, nenne]
+  - [nenne, nenn]
   - [nennt]
   - [nennen Sie]
   ru: называть

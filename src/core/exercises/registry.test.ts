@@ -1,0 +1,22 @@
+// Шов шага 14: упражнение другой части речи кладётся в общий реестр (проверяет tsc в npm run check).
+import { expect, test } from 'vitest'
+import type { Verb, Word } from '../types.ts'
+import { EXERCISES, type AnyExercise, type Exercise } from './index.ts'
+
+const conj: Exercise<string, Verb> = {
+  id: 'conj-test',
+  title: 'спряжение (тест реестра)',
+  fits: (w: Word): w is Verb => w.pos === 'verb',
+  check: (w, a) => w.pres.some((xs) => xs.includes(a)),
+  key: (a) => a,
+  hows: ['word'],
+  field: 'pres',
+}
+
+test('глагольное упражнение кладётся в реестр рядом с родом и множественным', () => {
+  const all: AnyExercise[] = [...EXERCISES, conj]
+  const fahren: Verb = { id: 'v:fahren', pos: 'verb', lemma: 'fahren', pres: [['fahre'], ['fährst'], ['fährt'], ['fahren'], ['fahrt'], ['fahren']],
+    past: ['fuhr'], pp: ['gefahren'], aux: ['sein'], sep: false, imp: [['fahr'], ['fahrt'], ['fahren Sie']], ru: 'ехать', level: 'A1', freq: null, skip: {} }
+  expect(all.filter((e) => e.fits(fahren)).map((e) => e.id)).toEqual(['conj-test'])
+  expect(conj.check(fahren, 'fährst')).toBe(true)
+})

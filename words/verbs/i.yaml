@@ -60,7 +60,7 @@
   imp:
   - [informiere, informier]
   - [informiert]
-  - []
+  - [informieren Sie]
   ru: информировать, сообщать, докладывать
   en: inform, let know
   freq: 2000
@@ -129,7 +129,7 @@
   imp:
   - [interessiere, interessier]
   - [interessiert]
-  - []
+  - [interessieren Sie]
   ru: интересовать
   en: interest
   freq: 900
@@ -175,7 +175,7 @@
   imp:
   - [irr, irre]
   - [irrt]
-  - []
+  - [irren Sie]
   ru: ошибаться
   en: err, be mistaken
   freq: 2000

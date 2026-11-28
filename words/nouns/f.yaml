@@ -399,7 +399,7 @@
 - id: n:Feld:2
   lemma: Feld
   gender: [n]
-  plural: [Felder, Felde, Felden]
+  plural: [Felde, Felder, Felden]
   gen_sg: [Feldes, Felds]
   ru: null
   en: null

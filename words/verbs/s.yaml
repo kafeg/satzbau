@@ -60,7 +60,7 @@
   imp:
   - [sanier, saniere]
   - [saniert]
-  - []
+  - [sanieren Sie]
   ru: оздоровлять
   en: redevelop
   freq: 37000
@@ -175,7 +175,7 @@
   aux: [haben]
   sep: false
   imp:
-  - [schaue, schau]
+  - [schau, schaue]
   - [schaut]
   - [schauen Sie]
   ru: смотреть, глядеть, взглянуть
@@ -429,7 +429,7 @@
   aux: [haben]
   sep: false
   imp:
-  - [schließe, schließ]
+  - [schließ, schließe]
   - [schließt]
   - [schließen Sie]
   ru: закрывать
@@ -592,7 +592,7 @@
   imp:
   - [schraube, schraub]
   - [schraubt]
-  - []
+  - [schrauben Sie]
   ru: винтить
   en: screw
   freq: 10000
@@ -613,7 +613,7 @@
   aux: [haben]
   sep: false
   imp:
-  - [schreibe, schreib]
+  - [schreib, schreibe]
   - [schreibt]
   - [schreiben Sie]
   ru: писать
@@ -776,7 +776,7 @@
   imp:
   - [schäm]
   - [schämt]
-  - []
+  - [schämen Sie]
   ru: стыдиться
   en: be ashamed of
   freq: 2000
@@ -866,7 +866,7 @@
   aux: [haben]
   sep: false
   imp:
-  - [siehe, sieh]
+  - [sieh, siehe]
   - [seht]
   - [sehen Sie]
   ru: видеть
@@ -1695,7 +1695,7 @@
   aux: [haben]
   sep: false
   imp:
-  - [suche, such]
+  - [such, suche]
   - [sucht]
   - [suchen Sie]
   ru: искать

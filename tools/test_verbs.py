@@ -7,7 +7,7 @@ import os, sys, unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import import_sentences as S, srcs  # noqa: E402
-from checks import verbs  # noqa: E402
+from checks import verbs, words  # noqa: E402
 
 
 def form(x, *tags, table=True):
@@ -51,27 +51,27 @@ class Ruwikt(unittest.TestCase):
 
 class MainFirst(unittest.TestCase):
     def test_phrases_first(self):
-        self.assertEqual(verbs.main_first(['fahr', 'fahre'], ['fahr', 'fahre'], [], {'fahre': 3}, lambda x: 2), ['fahre', 'fahr'])
+        self.assertEqual(words.main_first(['fahr', 'fahre'], ['fahr', 'fahre'], [], {'fahre': 3}, lambda x: 2), ['fahre', 'fahr'])
 
     def test_votes_then_firsts(self):
         # lehn ab — только у dewikt, lehne ab — у трёх: основная lehne ab, хотя dewikt ставит её второй
         votes = {'lehn ab': 1, 'lehne ab': 3}.get
-        self.assertEqual(verbs.main_first(['lehn ab', 'lehne ab'], ['lehn ab', 'lehne ab'], [['lehne ab']], {}, votes),
+        self.assertEqual(words.main_first(['lehn ab', 'lehne ab'], ['lehn ab', 'lehne ab'], [[['lehne ab']]], {}, votes),
                          ['lehne ab', 'lehn ab'])
 
     def test_dewikt_order_breaks_tie(self):
         # fahren: dewikt sein, haben; enwikt haben, sein — порядок dewikt
-        self.assertEqual(verbs.main_first(['sein', 'haben'], ['sein', 'haben'], [['haben', 'sein']], {}, lambda x: 2),
+        self.assertEqual(words.main_first(['sein', 'haben'], ['sein', 'haben'], [[['haben', 'sein']]], {}, lambda x: 2),
                          ['sein', 'haben'])
 
     def test_phrases_only_among_confirmed(self):
         # «er ist verhaftet» — Zustandspassiv: sein из одного источника фразы первым не ставят
         votes = {'haben': 2, 'sein': 1}.get
-        self.assertEqual(verbs.main_first(['haben', 'sein'], ['haben', 'sein'], [['haben']], {'sein': 5}, votes),
+        self.assertEqual(words.main_first(['haben', 'sein'], ['haben', 'sein'], [[['haben']]], {'sein': 5}, votes),
                          ['haben', 'sein'])
 
     def test_single_phrase_does_not_count(self):
-        self.assertEqual(verbs.main_first(['fahr', 'fahre'], ['fahr', 'fahre'], [], {'fahre': 1}, lambda x: 1), ['fahr', 'fahre'])
+        self.assertEqual(words.main_first(['fahr', 'fahre'], ['fahr', 'fahre'], [], {'fahre': 1}, lambda x: 1), ['fahr', 'fahre'])
 
 
 class Sie(unittest.TestCase):
@@ -118,6 +118,18 @@ class Link(unittest.TestCase):
                                                                      'steht auf', 'stehen auf'])]})
         self.assertEqual(S.surface_verbs(['Ich', 'stehe', 'um', 'sieben', 'auf'], idx)['v:aufstehen'][1], '1s')
         self.assertNotIn('v:aufstehen', S.surface_verbs(['Das', 'Buch', 'steht', 'auf', 'dem', 'Tisch'], idx))
+
+
+
+class Merge(unittest.TestCase):
+    def test_existing_kept_new_added(self):
+        import lexicon
+        have = [{'id': 'v:fahren', 'lemma': 'fahren', 'ru': 'ехать', 'decided': {'ru': 'решение'}}]
+        built = [{'id': 'v:fahren', 'lemma': 'fahren', 'ru': 'водить', 'decided': {}},
+                 {'id': 'v:möchten', 'lemma': 'möchten', 'ru': 'хотеть', 'decided': {}}]
+        out, new = lexicon.merge(built, have)
+        self.assertEqual(out, [have[0], built[1]])
+        self.assertEqual(new, [built[1]])
 
 
 if __name__ == '__main__':

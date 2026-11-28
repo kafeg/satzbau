@@ -27,8 +27,9 @@ v2 строится с модели данных; v1 заморожена в в�
 |---|---|
 | питон 3.12 (spaCy) | `uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r tools/requirements.txt` |
 | скачать источники | `.venv/bin/python -I tools/fetch.py` — в `data/raw/`, по `sources.lock`; большие — в 8 соединений |
-| импорт существительных | `.venv/bin/python -I tools/import_nouns.py` — ⚠ перезаписывает `words/nouns` и стирает решения `decided`: **сейчас не запускать** |
-| импорт глаголов | `.venv/bin/python -I tools/import_verbs.py` — ⚠ перезаписывает `words/verbs` и стирает `decided`: **сейчас не запускать**; список — отбор v1 и `tools/verbs_seed.yaml`; тесты правил — `tools/test_verbs.py`. Импорт и проверка любой части речи — один конвейер (`tools/lexicon.py`, `tools/checks/words.py`; `docs/data-model.md`, «Конвейер») |
+| импорт существительных | `.venv/bin/python -I tools/import_nouns.py` — выписки заново, в `words/nouns` только новые записи: существующие и их `decided` не трогает |
+| импорт глаголов | `.venv/bin/python -I tools/import_verbs.py` — так же сливает; список — отбор v1 и `tools/verbs_seed.yaml`; тесты правил — `tools/test_verbs.py`. Импорт и проверка любой части речи — один конвейер (`tools/lexicon.py`, `tools/checks/words.py`; `docs/data-model.md`, «Конвейер») |
+| основная форма после фраз | `.venv/bin/python -I tools/main_forms.py` — ставит первой основную форму прямо в `words/` по новым фразам, без импорта |
 | темы | `.venv/bin/python -I tools/import_themes.py` — ⚠ перезаписывает `themes/`: после ручных правок не запускать |
 | фразы | `.venv/bin/python -I tools/import_sentences.py` (`--no-nlp` — только отбор, без разметки; `--relink` — заново привязать токены к словам по готовой разметке, без spaCy: после правок слов и правила привязки) |
 | примеры для слов без фраз | `.venv/bin/python -I tools/import_examples.py todo` → задание LLM-сессии; потом без `todo` — разметка в `sentences/wikt/`, `sentences/gen/` |
@@ -36,7 +37,7 @@ v2 строится с модели данных; v1 заморожена в в�
 | проверка | `.venv/bin/python -I tools/verify.py` (`-v` — все ошибки; `--full` — пересобрать выписки из `data/raw` и сверить, минуты) |
 | база приложения | `npm run data` → `build/satzbau.sqlite` и `.gz` (нужен только PyYAML: системный `python3` без него — `.venv/bin/python -I tools/build.py`) |
 | фразы для «во фразе» | строит `tools/build.py` по `tools/clozes.py`; тесты — `tools/test_clozes.py` |
-| приложение | `npm ci`, `npm run dev` (http://localhost:5173/satzbau/); `npm run check` — типы и тесты, тесты базы требуют `npm run data` |
+| приложение | `npm ci`, `npm run dev` (http://localhost:5173/satzbau/); `npm run check` — типы и тесты (с ними прогон ученика на 120 дней, `src/sim.test.ts`), тесты базы требуют `npm run data` |
 | боевая сборка | `npm run build && npm run preview` — с service worker; офлайн проверять тут, не в `dev` |
 
 ## Правила

@@ -288,7 +288,7 @@
   aux: [sein]
   sep: false
   imp:
-  - [komme, komm]
+  - [komm, komme]
   - [kommt]
   - [kommen Sie]
   ru: приходить
@@ -359,7 +359,7 @@
   imp:
   - [konzentriere, konzentrier]
   - [konzentriert]
-  - []
+  - [konzentrieren Sie]
   ru: сосредоточиваться, концентрироваться
   en: pay attention, concentrate
   freq: 2000
@@ -497,9 +497,9 @@
   aux: [haben]
   sep: false
   imp:
-  - [kämme, kämm]
+  - [kämm, kämme]
   - [kämmt]
-  - []
+  - [kämmen Sie]
   ru: расчесывать, причесывать
   en: comb
   freq: 13000

@@ -292,7 +292,7 @@
   imp:
   - [weiger]
   - [weigert]
-  - []
+  - [weigern Sie]
   ru: отказывать
   en: refuse, decline
   freq: 3000
@@ -452,7 +452,7 @@
   aux: [haben]
   sep: false
   imp:
-  - [wiederhol, wiederhole]
+  - [wiederhole, wiederhol]
   - [wiederholt]
   - [wiederholen Sie]
   ru: повторять

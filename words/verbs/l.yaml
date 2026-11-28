@@ -173,7 +173,7 @@
   aux: [haben]
   sep: false
   imp:
-  - [lege, leg]
+  - [leg, lege]
   - [legt]
   - [legen Sie]
   ru: класть
@@ -519,7 +519,7 @@
   aux: [haben]
   sep: false
   imp:
-  - [lösche, lösch]
+  - [lösch, lösche]
   - [löscht]
   - [löschen Sie]
   ru: удалять

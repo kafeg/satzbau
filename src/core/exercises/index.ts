@@ -17,8 +17,8 @@ export type Exercise<A = never, W extends Word = Noun> = {
   field: string
 }
 
-// реестру тип ответа не важен: его знают модуль и экран упражнения
-export type AnyExercise = Exercise<any>
+// реестру тип ответа и часть речи не важны: их знают модуль и экран упражнения (род — Noun, спряжение — Verb)
+export type AnyExercise = Exercise<any, Word>
 
 export const EXERCISES: AnyExercise[] = [gender, plural]
 

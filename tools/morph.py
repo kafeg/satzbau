@@ -1,0 +1,62 @@
+"""Разметка токена фразы → клетка формы глагола: одно место для импорта фраз и для проверки.
+
+Токен — [текст, лемма, UPOS, морфология «Mood=Ind|Number=Sing|…», id записи] (docs/data-model.md, «Фраза»).
+"""
+from srcs import PERSONS
+
+# лицо и число разметки → клетка Präsens в записи глагола (pres: ich, du, er, wir, ihr, sie)
+SLOT = {('1', 'Sing'): '1s', ('2', 'Sing'): '2s', ('3', 'Sing'): '3s', ('1', 'Plur'): '1p', ('2', 'Plur'): '2p', ('3', 'Plur'): '3p'}
+
+
+class Morph(dict):
+    """Морфология из строки разметки «Case=Nom|Number=Sing» с тем же get, что у spaCy (список значений)."""
+    def __init__(self, s):
+        super().__init__(kv.split('=', 1) for kv in str(s).split('|') if '=' in kv)
+
+    def get(self, k):
+        v = dict.get(self, k)
+        return v.split(',') if v else []
+
+
+def one(m, k):
+    return (m.get(k) or [None])[0]
+
+
+def cell(morph):
+    """Клетка формы по разметке: лицо Präsens (1s…3p), 'pp', 'du'/'ihr' (Imperativ), 'imp' (Imperativ без
+    числа) или None. Präteritum и инфинитив — None: в упражнениях пока не спрашиваются."""
+    m = morph if isinstance(morph, Morph) else Morph(morph)
+    if one(m, 'Mood') == 'Ind' and one(m, 'Tense') == 'Pres':
+        return SLOT.get((one(m, 'Person'), one(m, 'Number')))
+    if one(m, 'VerbForm') == 'Part':
+        return 'pp'
+    if one(m, 'Mood') == 'Imp':
+        return {'Sing': 'du', 'Plur': 'ihr'}.get(one(m, 'Number'), 'imp')
+    return None
+
+
+def has_form(w, key, field):
+    """Есть ли у записи глагола форма key в клетке field (None — в любой)."""
+    if field in PERSONS:
+        return key in w['pres'][PERSONS.index(field)]
+    if field == 'pp':
+        return key in w['pp']
+    if field in ('du', 'ihr'):
+        return key in w['imp'][0 if field == 'du' else 1]
+    if field == 'imp':
+        return any(key in xs for xs in w['imp'])
+    return True
+
+
+def verb_key(text, i, particle):
+    """Форма глагола во фразе, как в words/verbs: строчная в начале фразы, приставка в конце (stehe auf)."""
+    w = text if i else text[0].lower() + text[1:]
+    return w + (' ' + particle if particle else '')
+
+
+def particle(w, text):
+    """Приставка отделяемого глагола w для токена: «stehe» → auf; «aufgestanden», «aufstehen» — нет."""
+    if not w.get('sep') or not w['pres'][2]:
+        return None
+    prt = w['pres'][2][0].split()[-1]
+    return None if text.lower().startswith(prt) else prt

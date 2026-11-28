@@ -4,17 +4,10 @@ import glob, json, os
 import yaml
 
 import srcs
-from srcs import IMP, PERSONS, ROOT
+from srcs import ROOT
 
 LEVELS = {'A1', 'A2', 'B1', None}
 WIKT = ('dewikt', 'enwikt', 'ruwikt')
-# поле записи → источники, чьи голоса его подтверждают (docs/data-model.md, «Подтверждение»).
-# Правило у всех одно: первое значение — минимум два голоса, остальные — один (`proof`).
-# Поля вне таблицы (Imperativ Sie, sep, number, compound) проверяет сама часть речи (`own`).
-VOICES = {
-    'n': {f: WIKT for f in ('gender', 'plural', 'gen_sg')},
-    'v': {**{f: WIKT + ('ltdict',) for f in PERSONS + ('past', 'pp') + IMP[:2]}, 'aux': ('dewikt', 'enwikt')},
-}
 
 
 def load_words(pos):
@@ -53,17 +46,43 @@ def proof(ev, field, value, w, err, warn, first, sources, name=None):
             f'{value}: подтверждён {v} из {speaks(ev, field, sources)} источников, которые знают слово')
 
 
+def own_dewikt(w, ev):
+    """Запись dewikt, из которой взята эта запись слова: n:Bank — первая, n:Bank:2 — вторая."""
+    parts = w['id'].split(':')
+    i = int(parts[2]) - 1 if len(parts) > 2 else 0
+    de = ev.get('dewikt', [])
+    return de[i] if i < len(de) else None
+
+
+def main_first(xs, de, others, seen, votes=None):
+    """Основная форма — первой (docs/data-model.md, «Основная форма»), правило одно для всех полей:
+    1. во фразах Tatoeba от двух раз и чаще других (если votes дан — только среди значений с двумя голосами:
+       «er ist verhaftet», Zustandspassiv, не должен поднять sein из одного источника);
+    2. больше голосов (если votes дан: у глагола четыре источника, у LanguageTool и ruwikt порядок —
+       алфавит и шаблон, поэтому важно, сколько их, а не кто первым);
+    3. больше источников ставят её первой: de — значения записи dewikt, others — по источнику списки
+       значений его записей;
+    4. порядок dewikt."""
+    def firsts(x):
+        return (de[:1] == [x]) + sum(any(e[:1] == [x] for e in es) for es in others)
+    def phrases(x):
+        n = seen.get(x, 0)
+        return n if n >= 2 and (votes is None or votes(x) >= 2) else 0
+    return sorted(xs, key=lambda x: (-phrases(x), -(votes(x) if votes else 0), -firsts(x),
+                                     de.index(x) if x in de else len(de)))
+
+
 def check_word(w, ev, spec, err, warn, seen=None):
-    """Одна проверка слова любой части речи: формат, выписка, поля по таблице VOICES, порядок первой
+    """Одна проверка слова любой части речи: формат, выписка, поля по таблице spec.VOICES, порядок первой
     формы, свои правила части речи, переводы, частотность. spec — модуль части речи (checks/nouns.py …):
-    KEY, KEYS, OPT, shape, values, empty, order, own."""
+    KEY, KEYS, OPT, VOICES («поле → источники»), shape, values, empty, order, own."""
     if not check_head(w, spec.KEYS, spec.OPT, spec.KEY, err) or not spec.shape(w, err):
         return
     if ev is None:
         err('evidence', w, 'нет выписки из источников')
         return
     vals = spec.values(w)
-    for field, sources in VOICES[spec.KEY].items():
+    for field, sources in spec.VOICES.items():
         if field not in vals or field in w['decided']:
             continue
         xs = vals[field]

@@ -81,7 +81,7 @@
   aux: [haben]
   sep: false
   imp:
-  - [verbesser, verbessere]
+  - [verbessere, verbesser]
   - [verbessert]
   - [verbessern Sie]
   ru: улучшать
@@ -451,7 +451,7 @@
   imp:
   - [verirr]
   - [verirrt]
-  - []
+  - [verirren Sie]
   ru: заблудиться, потеряться
   en: get lost
   freq: 6000
@@ -472,7 +472,7 @@
   aux: [haben]
   sep: false
   imp:
-  - [verkauf, verkaufe]
+  - [verkaufe, verkauf]
   - [verkauft]
   - [verkaufen Sie]
   ru: продавать
@@ -635,7 +635,7 @@
   imp:
   - [verlieb]
   - [verliebt]
-  - []
+  - [verlieben Sie]
   ru: влюбляться
   en: fall in love
   freq: 2000
@@ -1557,7 +1557,7 @@
   imp:
   - [bereite vor]
   - [bereitet vor]
-  - []
+  - [bereiten Sie vor]
   ru: готовить, подготовить
   en: prepare
   freq: 2000

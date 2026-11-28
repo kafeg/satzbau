@@ -222,7 +222,7 @@
   imp:
   - [regne]
   - [regnet]
-  - []
+  - [regnen Sie]
   ru: дождь идти
   en: rain
   freq: 3000
@@ -358,7 +358,7 @@
   aux: [sein]
   sep: false
   imp:
-  - [renn, renne]
+  - [renne, renn]
   - [rennt]
   - [rennen Sie]
   ru: бежать, бегать

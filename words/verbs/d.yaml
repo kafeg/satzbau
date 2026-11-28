@@ -12,7 +12,7 @@
   aux: [haben]
   sep: false
   imp:
-  - [dank, danke]
+  - [danke, dank]
   - [dankt]
   - [danken Sie]
   ru: благодарить
@@ -242,7 +242,7 @@
   aux: [haben]
   sep: false
   imp:
-  - [drück, drücke]
+  - [drücke, drück]
   - [drückt]
   - [drücken Sie]
   ru: давить, жать

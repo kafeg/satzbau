@@ -107,7 +107,7 @@
   imp:
   - [halbier, halbiere]
   - [halbiert]
-  - []
+  - [halbieren Sie]
   ru: делить пополам
   en: bisect, halve
   freq: 21000
@@ -128,7 +128,7 @@
   aux: [haben]
   sep: false
   imp:
-  - [halt, halte]
+  - [halte, halt]
   - [haltet]
   - [halten Sie]
   ru: останавливаться
@@ -569,7 +569,7 @@
   imp:
   - [lege hin]
   - [legt hin]
-  - []
+  - [legen Sie hin]
   ru: положить
   en: lay down, put down
   freq: 4000
@@ -613,7 +613,7 @@
   aux: [haben]
   sep: true
   imp:
-  - [füg hinzu, füge hinzu]
+  - [füge hinzu, füg hinzu]
   - [fügt hinzu]
   - [fügen Sie hinzu]
   ru: добавлять
@@ -682,7 +682,7 @@
   aux: [haben]
   sep: false
   imp:
-  - [hole, hol]
+  - [hol, hole]
   - [holt]
   - [holen Sie]
   ru: приносить

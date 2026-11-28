@@ -196,7 +196,7 @@
   aux: [haben]
   sep: false
   imp:
-  - [genieß, genieße]
+  - [genieße, genieß]
   - [genießt]
   - [genießen Sie]
   ru: наслаждаться
@@ -244,7 +244,7 @@
   imp:
   - [geschieh]
   - [gescheht]
-  - []
+  - [geschehen Sie]
   ru: случаться
   en: happen, occur
   freq: 600
@@ -403,7 +403,7 @@
   aux: [haben]
   sep: false
   imp:
-  - [grüße, grüß]
+  - [grüß, grüße]
   - [grüßt]
   - [grüßen Sie]
   ru: приветствовать

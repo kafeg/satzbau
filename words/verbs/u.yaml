@@ -12,9 +12,9 @@
   aux: [haben]
   sep: false
   imp:
-  - [umarm, umarme]
+  - [umarme, umarm]
   - [umarmt]
-  - []
+  - [umarmen Sie]
   ru: обнимать, заключать в объятия
   en: embrace, hug
   freq: 3000
@@ -711,7 +711,7 @@
   aux: [haben]
   sep: false
   imp:
-  - [überquer, überquere]
+  - [überquere, überquer]
   - [überquert]
   - [überqueren Sie]
   ru: переходить, пересекать
@@ -781,7 +781,7 @@
   aux: [haben]
   sep: false
   imp:
-  - [übersetz, übersetze]
+  - [übersetze, übersetz]
   - [übersetzt]
   - [übersetzen Sie]
   ru: переводить

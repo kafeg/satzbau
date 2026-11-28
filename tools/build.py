@@ -10,22 +10,20 @@ import glob, gzip, json, os, re, shutil, sqlite3, sys
 import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import clozes, hints  # noqa: E402
+import clozes, hints, lexicon  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'build', 'satzbau.sqlite')
-POS = {'nouns': 'noun', 'verbs': 'verb'}
-# списки — JSON; у глагола pres — шесть списков форм, imp — три (docs/data-model.md, «Глагол»)
-LISTS = ('gender', 'plural', 'gen_sg', 'pres', 'past', 'pp', 'aux', 'imp')
+PARTS = lexicon.parts()
+# колонки words: общие, потом колонки частей речи (Pos.columns, в порядке lexicon.PARTS), потом общие
+HEAD = ['id TEXT PRIMARY KEY', 'pos TEXT NOT NULL', 'lemma TEXT NOT NULL', 'sense TEXT']
+TAIL = ['ru TEXT', 'ru_llm INTEGER NOT NULL', 'en TEXT', 'en_llm INTEGER NOT NULL', 'freq INTEGER', 'level TEXT',
+        'skip TEXT NOT NULL']
+COLUMNS = {c: k for p in PARTS for c, k in p.columns.items()}
 
 SCHEMA = '''
 CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
-CREATE TABLE words (
-  id TEXT PRIMARY KEY, pos TEXT NOT NULL, lemma TEXT NOT NULL, sense TEXT, compound TEXT,
-  gender TEXT, plural TEXT, gen_sg TEXT, number TEXT,
-  pres TEXT, past TEXT, pp TEXT, aux TEXT, sep INTEGER, imp TEXT,
-  ru TEXT, ru_llm INTEGER NOT NULL, en TEXT, en_llm INTEGER NOT NULL,
-  freq INTEGER, level TEXT, skip TEXT NOT NULL);
+CREATE TABLE words (%s);
 CREATE TABLE sentences (n INTEGER PRIMARY KEY, id TEXT NOT NULL UNIQUE, de TEXT NOT NULL,
   ru TEXT, ru_by TEXT, en TEXT, en_by TEXT, len INTEGER NOT NULL);
 CREATE TABLE morphs (n INTEGER PRIMARY KEY, upos TEXT NOT NULL, morph TEXT NOT NULL, UNIQUE (upos, morph));
@@ -46,7 +44,7 @@ CREATE TABLE hints (word_id TEXT NOT NULL, field TEXT NOT NULL, rule_id TEXT NOT
 -- фраза для подачи «во фразе» (tools/clozes.py): поле слова, фраза, номер токена-пропуска
 CREATE TABLE clozes (word_id TEXT NOT NULL, field TEXT NOT NULL, sentence INTEGER NOT NULL, gap INTEGER NOT NULL,
   PRIMARY KEY (word_id, field)) WITHOUT ROWID;
-'''
+''' % ', '.join(HEAD + [f'{c} {"INTEGER" if k == "bool" else "TEXT"}' for c, k in COLUMNS.items()] + TAIL)
 
 
 def section_title(at):
@@ -70,8 +68,17 @@ def attribution():
     return '; '.join(f'{", ".join(ns)} ({lic})' for lic, ns in by.items())
 
 
+def cell(pos, w, c):
+    """Значение колонки части речи: JSON у списков, 0/1 у bool; поля нет — значение по умолчанию или NULL."""
+    if c not in w:
+        return pos.defaults.get(c) if c in pos.columns else None
+    k = pos.columns[c]
+    return json.dumps(w[c], ensure_ascii=False) if k == 'json' else int(w[c]) if k == 'bool' else w[c]
+
+
 def words():
-    for d, pos in POS.items():
+    for pos in PARTS:
+        d = pos.name
         for p in sorted(glob.glob(os.path.join(ROOT, 'words', d, '*.yaml'))):
             for w in yaml.safe_load(open(p, encoding='utf-8')) or []:
                 yield pos, w
@@ -111,20 +118,17 @@ def main():
     nouns = {}
     for pos, w in words():
         ids.add(w['id'])
-        if pos == 'noun' and w.get('level') and w.get('number', 'sg') == 'sg':
+        # подсказки правил и фраза для пропуска рода — у слов с полями правил (род, множественное)
+        if w.get('level') and w.get('number', 'sg') == 'sg' and all(f in w for f in hints.FIELDS):
             nouns[w['id']] = w
             for name in hints.FIELDS:
                 h = hints.hint(w, name, rules, stats, heads)
                 if h:
                     n_hints += 1
                     db.execute('INSERT INTO hints VALUES (?,?,?,?,?)', (w['id'], name, h['rule'], int(h['ok']), h['head']))
-        lists = {k: json.dumps(w[k], ensure_ascii=False) if k in w else None for k in LISTS}
-        db.execute('INSERT INTO words VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', (
-            w['id'], pos, w['lemma'], w.get('sense'), w.get('compound'),
-            *(lists[k] for k in ('gender', 'plural', 'gen_sg')), w.get('number', 'sg') if pos == 'noun' else None,
-            *(lists[k] for k in ('pres', 'past', 'pp', 'aux')), int(w['sep']) if 'sep' in w else None, lists['imp'],
-            w['ru'], llm(w, 'ru'), w['en'], llm(w, 'en'), w['freq'], w['level'],
-            json.dumps(w.get('skip', {}), ensure_ascii=False)))
+        row = [w['id'], pos.wikt, w['lemma'], w.get('sense'), *(cell(pos, w, c) for c in COLUMNS),
+               w['ru'], llm(w, 'ru'), w['en'], llm(w, 'en'), w['freq'], w['level'], json.dumps(w.get('skip', {}), ensure_ascii=False)]
+        db.execute(f'INSERT INTO words VALUES ({",".join("?" * len(row))})', row)
     for p in sorted(glob.glob(os.path.join(ROOT, 'themes', '*.yaml'))):
         t = yaml.safe_load(open(p, encoding='utf-8'))
         db.execute('INSERT INTO themes VALUES (?,?,?)', (t['id'], t['title'], t['order']))

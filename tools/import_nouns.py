@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
 """Импорт существительных — общий конвейер tools/lexicon.py; здесь только то, что объявляет существительное.
 
-  python3 -I tools/import_nouns.py      ⚠ перезаписывает words/nouns и стирает решения: сейчас не запускать
+  python3 -I tools/import_nouns.py      выписки — заново, в words/nouns — только новые записи (lexicon.merge)
 
-Список лемм — существительные ручного отбора v1 (`git show v1:content/build/nouns.json`). Этот прогон
-строит общую таблицу «форма → леммы» и ранги (data/work): имена стран — существительные.
+Список лемм — существительные ручного отбора v1 (`git show v1:content/build/nouns.json`).
 """
 import os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lexicon, srcs  # noqa: E402
-from checks import nouns  # noqa: E402
+from checks import nouns, words  # noqa: E402
 
 
 def align(entry, cands):
@@ -29,15 +28,22 @@ def heads(lemmas):
 
 class Noun(lexicon.Pos):
     key, name, wikt = 'n', 'nouns', 'noun'
+    upos = ('NOUN', 'PROPN')
+    check = nouns
+    columns = {'compound': 'text', 'gender': 'json', 'plural': 'json', 'gen_sg': 'json', 'number': 'text'}
+    defaults = {'number': 'sg'}
     keep = ('gender', 'plural')
     dewikt_keys = ('gender', 'plural', 'gen_sg', 'number', 'ru', 'en', 'de_gloss')
-    makes_forms = True
 
     def seed(self):
         return lexicon.v1('content/build/nouns.json')
 
     def wanted(self, lemmas):
         return lemmas | heads(lemmas)
+
+    def form_names(self, lemmas):
+        # страны и моря у dewikt — имена собственные с родом: их формы — в общей таблице
+        return self.wanted(lemmas)
 
     def entry(self, r, wanted):
         w, pos, tags = r['word'], r.get('pos'), r.get('tags') or []
@@ -101,23 +107,25 @@ class Noun(lexicon.Pos):
         return {'compound': line['head']} if line.get('head') else {}
 
     def fields(self, rid, e, lemma, line, ctx):
-        other = ctx['other']
-        out = {'gender': lexicon.ordered('gender', e, lemma, other),
-               # основная форма первой — правило проверки; фраз при импорте ещё нет
-               'plural': nouns.main_first(e['plural'], e['plural'],
-                                          [[x['plural'] for x in other[s].get(lemma, [])] for s in other], {}),
-               'gen_sg': lexicon.ordered('gen_sg', e, lemma, other)}
+        v = nouns.VOICES
+        # голоса самой леммы: у сложного слова по основному (Busführerschein ← Führerschein) их нет — порядок dewikt
+        own = {**line, **{s: ctx['other'][s].get(lemma, []) for s in ('enwikt', 'ruwikt')}}
+        out = {'gender': lexicon.ordered(e['gender'], own, 'gender', v['gender']),
+               # основная форма первой — то же правило и те же фразы, что у проверки
+               'plural': words.main_first(e['plural'], e['plural'], [[x['plural'] for x in own[s]] for s in ('enwikt', 'ruwikt')],
+                                          ctx['seen'].get(rid, {})),
+               'gen_sg': lexicon.ordered(e['gen_sg'], own, 'gen_sg', v['gen_sg'])}
         if e['number'] == 'pl':
             out['number'] = 'pl'
         return out
 
 
-NOUN = Noun()
+POS = Noun()
 
 
 def build():
-    return lexicon.build(NOUN)
+    return lexicon.build(POS)
 
 
 if __name__ == '__main__':
-    lexicon.main(NOUN)
+    lexicon.main(POS)

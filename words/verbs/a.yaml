@@ -12,7 +12,7 @@
   aux: [haben, sein]
   sep: true
   imp:
-  - [bieg ab, biege ab]
+  - [biege ab, bieg ab]
   - [biegt ab]
   - [biegen Sie ab]
   ru: поворачивать
@@ -524,7 +524,7 @@
   imp:
   - [schleppe ab]
   - [schleppt ab]
-  - []
+  - [schleppen Sie ab]
   ru: оттаскивать, отбуксировать
   en: tow
   freq: 9000
@@ -570,7 +570,7 @@
   imp:
   - [schminke ab]
   - [schminkt ab]
-  - []
+  - [schminken Sie ab]
   ru: снимать грим, разгримировать
   en: remove make up
   freq: 24000
@@ -639,7 +639,7 @@
   imp:
   - [stimm ab]
   - [stimmt ab]
-  - []
+  - [stimmen Sie ab]
   ru: голосовать, проводить голосование
   en: vote
   freq: 7000
@@ -1051,7 +1051,7 @@
   aux: [haben]
   sep: true
   imp:
-  - [halt an, halte an]
+  - [halte an, halt an]
   - [haltet an]
   - [halten Sie an]
   ru: остановиться
@@ -1145,7 +1145,7 @@
   imp:
   - [leg an, lege an]
   - [legt an]
-  - []
+  - [legen Sie an]
   ru: вкладывать (деньги)
   en: invest
   freq: 3000
@@ -1191,7 +1191,7 @@
   imp:
   - [melde an]
   - [meldet an]
-  - []
+  - [melden Sie an]
   ru: регистрировать, прописывать
   en: announce
   freq: 5000
@@ -1283,7 +1283,7 @@
   imp:
   - [schau an]
   - [schaut an]
-  - []
+  - [schauen Sie an]
   ru: смотреть
   en: look at, watch
   freq: 3000
@@ -1304,7 +1304,7 @@
   aux: [haben]
   sep: true
   imp:
-  - [schließ an, schließe an]
+  - [schließe an, schließ an]
   - [schließt an]
   - [schließen Sie an]
   ru: присоединять, подключать
@@ -1329,7 +1329,7 @@
   imp:
   - [schnalle an]
   - [schnallt an]
-  - []
+  - [schnallen Sie an]
   ru: пристёгивать
   en: buckle on
   freq: 9000
@@ -1812,7 +1812,7 @@
   imp:
   - [reg auf, rege auf]
   - [regt auf]
-  - []
+  - [regen Sie auf]
   ru: волновать, возбуждать, нервировать
   en: excite
   freq: 2000
@@ -2341,7 +2341,7 @@
   imp:
   - [ruh aus, ruhe aus]
   - [ruht aus]
-  - []
+  - [ruhen Sie aus]
   ru: отдыхать
   en: rest
   freq: 3000
@@ -2477,7 +2477,7 @@
   aux: [haben]
   sep: true
   imp:
-  - [suche aus, such aus]
+  - [such aus, suche aus]
   - [sucht aus]
   - [suchen Sie aus]
   ru: выбирать

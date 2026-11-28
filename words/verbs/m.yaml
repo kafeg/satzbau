@@ -12,7 +12,7 @@
   aux: [haben]
   sep: false
   imp:
-  - [mache, mach]
+  - [mach, mache]
   - [macht]
   - [machen Sie]
   ru: делать
@@ -106,7 +106,7 @@
   imp:
   - [melde, meld]
   - [meldet]
-  - []
+  - [melden Sie]
   ru: сообщать
   en: report
   freq: 900
@@ -129,7 +129,7 @@
   imp:
   - [merke, merk]
   - [merkt]
-  - []
+  - [merken Sie]
   ru: запоминать
   en: remember, keep in mind
   freq: 800
@@ -314,7 +314,7 @@
   imp:
   - [teil mit, teile mit]
   - [teilt mit]
-  - []
+  - [teilen Sie mit]
   ru: сообщить
   en: inform, communicate
   freq: 3000

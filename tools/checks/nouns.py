@@ -11,15 +11,12 @@ from checks import words
 KEY = 'n'
 KEYS = ['id', 'lemma', 'gender', 'plural', 'gen_sg', 'ru', 'en', 'freq', 'level', 'decided', 'skip']
 OPT = {'sense', 'number', 'compound'}
-FORM_SOURCES = words.VOICES[KEY]['plural']
+FORM_SOURCES = words.WIKT
+# поле → источники, чьи голоса его подтверждают (docs/data-model.md, «Подтверждение»)
+VOICES = {f: FORM_SOURCES for f in ('gender', 'plural', 'gen_sg')}
 
 
-def own_dewikt(w, ev):
-    """Запись dewikt, из которой взята эта запись слова: n:Bank — первая, n:Bank:2 — вторая."""
-    parts = w['id'].split(':')
-    i = int(parts[2]) - 1 if len(parts) > 2 else 0
-    de = ev.get('dewikt', [])
-    return de[i] if i < len(de) else None
+own_dewikt = words.own_dewikt
 
 
 def phrase_plurals():
@@ -33,14 +30,8 @@ def phrase_plurals():
     return out
 
 
-def main_first(xs, de, others, seen):
-    """Основная форма — первой: во фразах (от двух раз) чаще других; иначе её ставит первой больше
-    источников (у каждого первой стоит основная); иначе — порядок dewikt.
-    de — формы записи dewikt, others — списки форм по записям enwikt и ruwikt, seen — счёт во фразах."""
-    def firsts(x):
-        return (de[:1] == [x]) + sum(any(e[:1] == [x] for e in es) for es in others)
-    return sorted(xs, key=lambda x: (-seen.get(x, 0) if seen.get(x, 0) >= 2 else 0, -firsts(x),
-                                     de.index(x) if x in de else len(de)))
+def seen(ws):
+    return phrase_plurals()
 
 
 def shape(w, err):
@@ -72,7 +63,8 @@ def order(w, ev, field, xs, seen):
         return None
     de = own_dewikt(w, ev)
     others = [[e['plural'] for e in ev.get(src, [])] for src in ('enwikt', 'ruwikt')]
-    return main_first(xs, de['plural'] if de else [], others, seen.get(w['id'], {}))
+    # у трёх Викисловарей первой стоит основная: решает, кто ставит её первой, голоса не нужны
+    return words.main_first(xs, de['plural'] if de else [], others, seen.get(w['id'], {}))
 
 
 def own(w, ev, err, warn):

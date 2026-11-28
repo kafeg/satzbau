@@ -19,7 +19,9 @@ import bz2, collections, glob, gzip, json, os, re, sys, tarfile
 import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import srcs  # noqa: E402
+import lexicon, srcs  # noqa: E402
+from morph import SLOT, Morph, cell, has_form, verb_key  # noqa: E402
+import morph as M  # noqa: E402
 
 ROOT = srcs.ROOT
 PER_WORD = 20
@@ -63,9 +65,10 @@ def load_words():
     return by_lemma
 
 
-UPOS = {'NOUN': 'n', 'PROPN': 'n', 'VERB': 'v', 'AUX': 'v', 'ADJ': 'a'}
+# часть речи разметки → префикс id и часть речи Викисловаря — из объявлений частей речи (lexicon.PARTS)
+UPOS = {u: p.key for p in lexicon.parts() for u in p.upos}
+WIKT = {p.key: p.wikt for p in lexicon.parts()}
 PERSONS = srcs.PERSONS
-SLOT = {('1', 'Sing'): '1s', ('2', 'Sing'): '2s', ('3', 'Sing'): '3s', ('1', 'Plur'): '1p', ('2', 'Plur'): '2p', ('3', 'Plur'): '3p'}
 PRONOUN = {'ich': '1s', 'du': '2s', 'er': '3s', 'es': '3s', 'man': '3s', 'wir': '1p', 'ihr': '2p'}
 
 
@@ -128,7 +131,7 @@ def select(de, tr, forms, ranks, words):
             r = min((ranks.get(l.lower(), UNKNOWN) for l, _ in cands), default=UNKNOWN)
             hard = max(hard, r)
             for l, pos in cands:
-                key = (l, {'noun': 'n', 'verb': 'v', 'adj': 'a'}.get(pos, ''))
+                key = (l, {v: k for k, v in WIKT.items()}.get(pos, ''))
                 if key in lemma_pos:
                     hits.add(key)
         for key in hits:
@@ -196,36 +199,7 @@ def candidates(text, lemma, p, words, forms, index=None, morph=''):
     hit = words.get((lemma, p)) or words.get((text, p))
     if hit:
         return hit
-    pos = {'n': 'noun', 'v': 'verb', 'a': 'adj'}[p]
-    return [w for l, lp in forms.get(text, []) if lp == pos for w in words.get((l, p), [])]
-
-
-def verb_key(text, i, particle):
-    """Форма глагола во фразе, как в words/verbs: строчная в начале фразы, приставка в конце."""
-    w = text if i else text[0].lower() + text[1:]
-    return w + (' ' + particle if particle else '')
-
-
-def verb_field(morph):
-    """Клетка формы по разметке: лицо Präsens, pp, imp или None — любая."""
-    m = Morph(morph) if isinstance(morph, str) else morph
-    if m.get('Mood') == ['Ind'] and m.get('Tense') == ['Pres']:
-        return SLOT.get(((m.get('Person') or [''])[0], (m.get('Number') or [''])[0]))
-    if m.get('VerbForm') == ['Part']:
-        return 'pp'
-    if m.get('Mood') == ['Imp']:
-        return 'imp'
-    return None
-
-
-def has_form(w, key, field):
-    if field in PERSONS:
-        return key in w['pres'][PERSONS.index(field)]
-    if field == 'pp':
-        return key in w['pp']
-    if field == 'imp':
-        return any(key in xs for xs in w['imp'])
-    return True
+    return [w for l, lp in forms.get(text, []) if lp == WIKT[p] for w in words.get((l, p), [])]
 
 
 def verb_candidates(key, lemma, index, morph=''):
@@ -235,15 +209,21 @@ def verb_candidates(key, lemma, index, morph=''):
     for w, _ in index.get(key, ()):
         if w not in ws:
             ws.append(w)
-    f = verb_field(morph)
+    f = field(morph)
     ws = [w for w in ws if has_form(w, key, f)] or ws
     return [w for w in ws if w['lemma'] == lemma] or ws
+
+
+def field(morph):
+    """Клетка для выбора записи: Imperativ — любой из du и ihr (число у spaCy ненадёжно)."""
+    f = cell(morph)
+    return 'imp' if f in ('du', 'ihr') else f
 
 
 def same_form(cands, key, morph):
     """У омонимов одна и та же форма в этой клетке (können «мочь» и «уметь»): спряжению важна только форма —
     берём запись курса, если она одна. Разные формы (hing и hängte) — решает только перевод."""
-    f = verb_field(morph)
+    f = field(morph)
     if f is None or not all(has_form(w, key, f) for w in cands):
         return None
     course = [w for w in cands if w.get('level')]
@@ -259,16 +239,6 @@ def link_any(p, key, lemma, text, morph, words, forms, index, human):
     if ref == '?' and p == 'v':
         ref = same_form(cands, key, morph) or '?'
     return ref
-
-
-class Morph(dict):
-    """Морфология из строки разметки «Case=Nom|Number=Sing» с тем же get, что у spaCy."""
-    def __init__(self, s):
-        super().__init__(kv.split('=', 1) for kv in s.split('|') if '=' in kv)
-
-    def get(self, k):
-        v = dict.get(self, k)
-        return v.split(',') if v else []
 
 
 SUBJECT = {'ich': ('1', 'Sing'), 'du': ('2', 'Sing'), 'wir': ('1', 'Plur'), 'ihr': ('2', 'Plur')}
@@ -291,13 +261,15 @@ def agree(t, key, index):
     return '|'.join(f'{k}={v}' for k, v in sorted(m.items()))
 
 
-def particle(lemma, text, words):
-    """Приставка отделяемого по лемме токена: aufstehen у токена «stehe» → auf; у «aufgestanden» — нет."""
-    for w in words.get((lemma, 'v'), ()):
-        if w['sep'] and w['pres'][2]:
-            prt = w['pres'][2][0].split()[-1]
-            return None if text.lower().startswith(prt) else prt
-    return None
+def particle(lemma, text, words, rest=()):
+    """Приставка отделяемого по лемме токена — как её записала разметка (annotate: приставка + лемма):
+    aufstehen у «stehe» → auf (morph.particle); лемма глагола вне списка (nachlassen у «lässt … nach») —
+    по другому токену фразы, с которого лемма начинается (zustande … kommt)."""
+    p = next((p for w in words.get((lemma, 'v'), ()) if (p := M.particle(w, text))), None)
+    if p or (lemma, 'v') in words:
+        return p
+    low = lemma.lower()
+    return next((t for t in (x.lower() for x in rest) if low.startswith(t) and not text.lower().startswith(t)), None)
 
 
 def relink(words, forms):
@@ -312,7 +284,7 @@ def relink(words, forms):
             for i, t in enumerate(s['tok']):
                 text, lemma, upos, morph, ref = t
                 q = UPOS.get(upos)
-                key = verb_key(text, i, particle(lemma, text, words)) if q == 'v' else text
+                key = verb_key(text, i, particle(lemma, text, words, [x[0] for j, x in enumerate(s['tok']) if j != i])) if q == 'v' else text
                 new = link_any(q, key, lemma, text, morph, words, forms, index, human)
                 if new != ref:
                     changed[(ref == '?', new == '?')] += 1
