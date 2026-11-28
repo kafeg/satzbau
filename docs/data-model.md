@@ -174,10 +174,7 @@ korrekturen.de, выгрузка которых больше не отдаётс
     hersein, rausgehen, reinkommen, schlafengehen — 20;
   - нет записи `dewikt` (есть только у LanguageTool) — не из чего взять значение и перевод: hierherkommen,
     spazierengehen, Rad fahren — 12;
-  - грубое: у первого значения первой записи `dewikt` или `enwikt` помета vulgar, impolite (derb),
-    derogatory, pejorative или offensive (kotzen, ficken, scheißen). «Разговорное» и «фамильярное»
-    (colloquial, casual — salopp) — не причина: verarschen, wegschmeißen в списке. В первых 1500 таких 0:
-    грубые начинаются с ранга 1700;
+  - грубые и обсценные (kotzen, verarschen) идут на общих основаниях: помета стиля — не причина;
   - sondern — класс DWDS считается по написанию, это союз.
 
   Отбор v1 тематический: из первых 500 в нём было 254, без aussehen, versuchen, bekommen, gehören.
