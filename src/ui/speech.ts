@@ -1,5 +1,6 @@
 // Немецкая озвучка голосом системы (docs/app.md, «Озвучка»): единственное место, где приложение трогает speechSynthesis.
 import { useSyncExternalStore } from 'react'
+import { onPrefs, prefs } from './prefs.ts'
 
 const synth = typeof speechSynthesis === 'undefined' ? null : speechSynthesis
 // есть ли озвучка в браузере вообще
@@ -10,19 +11,21 @@ let voice: SpeechSynthesisVoice | null = null
 
 export const voices = (): SpeechSynthesisVoice[] => synth?.getVoices().filter((v) => /^de([-_]|$)/i.test(v.lang)) ?? []
 
-// de-DE на устройстве, потом любой de-DE, потом любой немецкий (de-AT, de-CH)
+// выбранный в настройках, потом de-DE на устройстве, потом любой de-DE, потом любой немецкий (de-AT, de-CH)
 function best(): SpeechSynthesisVoice | null {
   const de = voices()
   const dd = de.filter((v) => v.lang.replace('_', '-') === 'de-DE')
-  return dd.find((v) => v.localService) ?? dd[0] ?? de[0] ?? null
+  return de.find((v) => v.name === prefs().voice) ?? dd.find((v) => v.localService) ?? dd[0] ?? de[0] ?? null
 }
 
 const ready = () => (voice ??= best()) !== null
 
-synth?.addEventListener('voiceschanged', () => {
+const reset = () => {
   voice = best()
   subs.forEach((f) => f())
-})
+}
+synth?.addEventListener('voiceschanged', reset)
+onPrefs(reset)
 
 export function onVoices(f: () => void): () => void {
   subs.add(f)
@@ -31,6 +34,8 @@ export function onVoices(f: () => void): () => void {
 
 // есть ли немецкий голос: нет — кнопок озвучки нет
 export const useGerman = (): boolean => useSyncExternalStore(onVoices, ready)
+// голос по умолчанию — для настроек: какой сейчас звучит
+export const current = (): SpeechSynthesisVoice | null => (ready() ? voice : null)
 
 type On = { voice?: SpeechSynthesisVoice; onstart?: () => void; onend?: () => void; onerror?: (e: SpeechSynthesisErrorEvent) => void }
 

@@ -26,7 +26,7 @@ export default defineConfig({
     react(),
     db(),
     VitePWA({
-      // обновление — по кнопке на главной: сама перезагрузка оборвала бы урок
+      // новая версия ждёт: ставит её ui/update.ts в безопасный момент — сама перезагрузка оборвала бы урок
       registerType: 'prompt',
       includeAssets: ['apple-touch-icon-180.png', 'favicon.svg', 'favicon-32.png'],
       manifest: {

@@ -2,7 +2,7 @@
 import { type AnyExercise, exercise } from '../core/exercises/index.ts'
 import { type Overview, freshToday } from '../core/lesson.ts'
 import type { Level, Word } from '../core/types.ts'
-import { ProgressIcon } from './Nav.tsx'
+import { GearIcon, ProgressIcon } from './Nav.tsx'
 
 export const EXTRA = 10
 // раздел главной по части речи упражнения (Exercise.pos)
@@ -18,9 +18,10 @@ type Props = {
   each: [AnyExercise, Overview][]
   onPick: () => void
   onProgress: () => void
+  onSettings: () => void
   onStart: (extra: number, only?: string) => void
-  // новая версия скачана и ждёт кнопки
-  onUpdate: (() => void) | null
+  // встала новая версия: один раз тихая строка внизу
+  updated: string | null
 }
 
 export function Brand() {
@@ -31,7 +32,7 @@ export function Brand() {
   )
 }
 
-export function Home({ level, theme, themed, ov, each, onPick, onProgress, onStart, onUpdate }: Props) {
+export function Home({ level, theme, themed, ov, each, onPick, onProgress, onSettings, onStart, updated }: Props) {
   const due = ov.due.length
   const fresh = freshToday(ov)
   const { learned, learning, untouched } = ov.words
@@ -39,11 +40,6 @@ export function Home({ level, theme, themed, ov, each, onPick, onProgress, onSta
 
   return (
     <main className="home with-bar">
-      {onUpdate && (
-        <button className="update" onClick={onUpdate}>
-          Есть новая версия · <b>Обновить</b>
-        </button>
-      )}
       <header className="hdr">
         <h1>
           <Brand />
@@ -54,6 +50,9 @@ export function Home({ level, theme, themed, ov, each, onPick, onProgress, onSta
         </button>
         <button className="ico wide" onClick={onProgress} aria-label="Прогресс">
           <ProgressIcon />
+        </button>
+        <button className="ico wide" onClick={onSettings} aria-label="Настройки">
+          <GearIcon />
         </button>
       </header>
 
@@ -134,6 +133,7 @@ export function Home({ level, theme, themed, ov, each, onPick, onProgress, onSta
           <b>{untouched}</b> не начато
         </span>
       </p>
+      {updated && <p className="updated">Обновлено до {updated}</p>}
     </main>
   )
 }

@@ -135,6 +135,25 @@ test('«все лица» — одна карточка, своё место в 
   expect(steps(build(overview(verbs, [conj], m3, T0 + 90 * DAY), keep), m3, all).every((s) => s.how === 'word')).toBe(true)
 })
 
+test('настройки урока — параметры: новых в день, карточек в уроке, подачи в повторах', () => {
+  // новых в день: 10 — после 10 начатых сегодня новых нет; 30 — ещё есть
+  const xs = Array.from({ length: 10 }, (_, i) => a(i, 1))
+  expect(overview(words, [gender], replay(xs), T0 + 60_000, 10).left).toBe(0)
+  expect(overview(words, [gender], replay(xs), T0 + 60_000, 30).left).toBe(20)
+  expect(overview(words, [gender], replay([]), T0, 10).left).toBe(10)
+  // карточек в уроке
+  expect(build(overview(words, [gender], replay([]), T0, 30), keep, 0, 15)).toHaveLength(15)
+  // «во фразе» выключена: в повторах её нет, круг — основная и раскладка; раскладка выключена — её нет и из слов
+  const m1 = replay(verbs.map((w) => va(w, 1, '1s:x')))
+  const c1 = build(overview(verbs, [conj], m1, T0 + 30 * DAY), keep)
+  expect(steps(c1, m1, all, Math.random, ['board']).every((s) => s.how === 'board')).toBe(true)
+  expect(steps(c1, m1, all, Math.random, []).every((s) => s.how === 'word')).toBe(true)
+  const m6 = replay(Array.from({ length: BOARD }, (_, i) => a(i, 0)))
+  const c6 = build(overview(words, [gender], m6, T0 + DAY), keep)
+  expect(steps(c6, m6, none, Math.random, ['phrase']).some((s) => s.how === 'board')).toBe(false)
+  expect(steps(c6, m6, all, Math.random, ['board']).some((s) => s.how === 'phrase')).toBe(false)
+})
+
 test('«во фразе»: лицо — среди тех, для которых есть фраза; после ошибки — то же, а нет фразы — основная', () => {
   const m1 = replay([va(FAHREN, 1, '1s:fahre')])
   const only2p = (h: string, c: { q?: string }) => h !== 'phrase' || c.q === '2p'

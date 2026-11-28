@@ -1,7 +1,7 @@
 // Кнопка «послушать» (docs/app.md, «Озвучка»): только по нажатию; нет немецкого голоса — кнопки нет.
 // После первого нажатия за всё время под панелью ответа — подсказка про беззвучный режим iPhone (SayTip).
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { save, saved } from '../prefs.ts'
+import { save, saved, usePrefs } from '../prefs.ts'
 import { say, stop, useGerman } from '../speech.ts'
 
 // видна ли подсказка сейчас (до закрытия панели); что её уже показывали — флаг said
@@ -17,7 +17,9 @@ const watch = (f: () => void) => {
 }
 
 export function Say({ text }: { text: string }) {
-  const can = useGerman()
+  const german = useGerman()
+  // кнопку можно выключить в настройках
+  const can = usePrefs().say && german
   const [on, setOn] = useState(false)
   const playing = useRef(false)
   // кнопка ушла с экрана («Дальше») — её слово не договаривается поверх следующего вопроса

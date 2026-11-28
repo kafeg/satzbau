@@ -1,45 +1,53 @@
 /* Поверхности, отступы и кегли — из визуальной системы v1 (docs/design.md в ветке v1).
    Цвет рода — как в курсе и учебниках: der синий, die красный, das зелёный, множественное жёлтое.
-   Верно или неверно — панель ответа под вариантами (зелёная или красная) с галочкой или крестиком:
-   цвет никогда не единственный признак, рядом всегда слово или знак. */
+   Верно или неверно — панель ответа под вариантами (зелёная или красная), рядом всегда слово:
+   цвет никогда не единственный признак.
+   Тема: каждый цвет — пара light-dark(светлая, тёмная), выбирает color-scheme. «Авто» — по системе,
+   выбор в настройках — data-theme на <html> (ui/look.ts). Тёмная — те же роли: метка рода — тёмный фон
+   своего цвета и светлый текст, ответ — тёмно-зелёная и тёмно-красная панели. */
 :root {
-  --bg: #f5f4ef;
-  --surface: #ffffff;
-  --sunk: #f0eee7;
-  --inverse: #1c1c21;
-  --line: #e4e1d7;
-  --line-strong: #d3cfc2;
+  color-scheme: light dark;
+  --bg: light-dark(#f5f4ef, #131316);
+  --surface: light-dark(#ffffff, #1e1e23);
+  --sunk: light-dark(#f0eee7, #26262c);
+  --inverse: light-dark(#1c1c21, #e9e7df);
+  --line: light-dark(#e4e1d7, #303037);
+  --line-strong: light-dark(#d3cfc2, #45454e);
 
-  --text: #17171c;
-  --text-2: #5e5e66;
-  --on-inverse: #f7f6f1;
-  --on-inverse-2: #b9b7ae;
+  --text: light-dark(#17171c, #ecebe6);
+  --text-2: light-dark(#5e5e66, #a4a3ab);
+  --on-inverse: light-dark(#f7f6f1, #17171c);
+  --on-inverse-2: light-dark(#b9b7ae, #56565e);
 
-  --accent: #2448b8;
-  --accent-ink: #ffffff;
+  --accent: light-dark(#2448b8, #8aa4ff);
+  --accent-ink: light-dark(#ffffff, #0d1433);
+  /* выбранное и «новое»: фон, рамка, вторая доля полосы */
+  --accent-bg: light-dark(#eef2fd, #1d2541);
+  --accent-line: light-dark(#c9d3f3, #34457e);
+  --accent-2: light-dark(#9fb0e6, #4a5c99);
 
   /* род: фон и текст метки */
-  --der-bg: #dcebf7;
-  --der-fg: #1b5e8c;
-  --die-bg: #f8dfdc;
-  --die-fg: #922b20;
-  --das-bg: #dbf2e4;
-  --das-fg: #1c7a44;
-  --pl-bg: #fbf0c4;
-  --pl-fg: #6e5500;
+  --der-bg: light-dark(#dcebf7, #183549);
+  --der-fg: light-dark(#1b5e8c, #9fd0f5);
+  --die-bg: light-dark(#f8dfdc, #4a201b);
+  --die-fg: light-dark(#922b20, #ffb3a8);
+  --das-bg: light-dark(#dbf2e4, #163b27);
+  --das-fg: light-dark(#1c7a44, #95e0b1);
+  --pl-bg: light-dark(#fbf0c4, #40340d);
+  --pl-fg: light-dark(#6e5500, #f3d671);
 
-  /* панель ответа */
-  --ok: #2e9e57;
-  --ok-bg: #e9f7ee;
-  --ok-line: #b7e2c4;
-  --ok-fg: #1d6e3b;
-  --bad: #d0392b;
-  --bad-bg: #fdeceb;
-  --bad-line: #f3c2bd;
-  --bad-fg: #9b2a1f;
+  /* панель ответа; --ok и --bad — сплошная кнопка «Дальше» с белым текстом и рамки кнопок */
+  --ok: light-dark(#2e9e57, #2f9b57);
+  --ok-bg: light-dark(#e9f7ee, #132a1c);
+  --ok-line: light-dark(#b7e2c4, #24513a);
+  --ok-fg: light-dark(#1d6e3b, #86e0a6);
+  --bad: light-dark(#d0392b, #d0473a);
+  --bad-bg: light-dark(#fdeceb, #361816);
+  --bad-line: light-dark(#f3c2bd, #6a2e28);
+  --bad-fg: light-dark(#9b2a1f, #ffa59a);
 
-  --press: #ebe9e1;
-  --press-inverse: #2a2a31;
+  --press: light-dark(#ebe9e1, #2b2b31);
+  --press-inverse: light-dark(#2a2a31, #d4d2c9);
   --off: 0.45;
 
   --s1: 4px;
@@ -64,10 +72,17 @@
 
   --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   --mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
-  --shadow-1: 0 1px 2px rgb(28 28 33 / 5%);
-  --shadow-2: 0 2px 10px rgb(28 28 33 / 8%);
+  --shadow-1: 0 1px 2px light-dark(rgb(28 28 33 / 5%), rgb(0 0 0 / 30%));
+  --shadow-2: 0 2px 10px light-dark(rgb(28 28 33 / 8%), rgb(0 0 0 / 40%));
   --col: 560px;
+}
+
+:root[data-theme='light'] {
   color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
 }
 
 * {
@@ -376,7 +391,7 @@ button.exr:not(:disabled):active {
 
 .lvc.on {
   border: 2px solid var(--accent);
-  background: #eef2fd;
+  background: var(--accent-bg);
 }
 
 .lvc .code {
@@ -510,7 +525,7 @@ button.exr:not(:disabled):active {
 }
 
 .meter i.w {
-  background: #9fb0e6;
+  background: var(--accent-2);
 }
 
 /* сроков бывает больше, чем влезает в строку: переносятся, а не вылезают за экран */
@@ -545,31 +560,8 @@ button.exr:not(:disabled):active {
   color: var(--text-2);
 }
 
-.link {
-  padding: 0;
-  border: 0;
-  background: none;
-  text-decoration: underline;
-  font-size: inherit;
-}
-
-.about p {
-  margin: 0 0 var(--s2);
-}
-
 .notice {
   color: var(--text);
-}
-
-.about {
-  margin-top: auto !important;
-  padding-top: var(--s6);
-  font-size: var(--fs-caption);
-  color: var(--text-2);
-}
-
-.about a {
-  color: inherit;
 }
 
 .score {
@@ -901,7 +893,7 @@ button.exr:not(:disabled):active {
 
 .tag.new {
   color: var(--accent);
-  border-color: #c9d3f3;
+  border-color: var(--accent-line);
 }
 
 /* шрифт по длине (answer/fit.ts): --len моноширинных знаков (~0.62em) влезают в --fit-w, не крупнее --fit-max;
@@ -1262,6 +1254,11 @@ button.exr:not(:disabled):active {
   }
 }
 
+/* подсказки клавиш выключены в настройках */
+:root[data-keys='off'] .choice kbd {
+  display: none;
+}
+
 /* ---------- темы ---------- */
 .chev {
   font-size: 20px;
@@ -1304,7 +1301,7 @@ main.themes > * + * {
 }
 
 .theme.on {
-  background: #eef2fd;
+  background: var(--accent-bg);
 }
 
 .theme .name {
@@ -1356,16 +1353,6 @@ main.themes > * + * {
   color: var(--accent-ink);
 }
 
-.update {
-  width: 100%;
-  min-height: 44px;
-  padding: var(--s2) var(--s4);
-  border: 1px solid #c9d3f3;
-  border-radius: var(--r-m);
-  background: #eef2fd;
-  color: var(--accent);
-  text-align: left;
-}
 
 /* ---------- подсказка правила ---------- */
 .hint-rule {
@@ -1546,7 +1533,7 @@ main.load .sub b {
 }
 
 .example mark.v {
-  background: #e8edfb;
+  background: var(--accent-bg);
   color: var(--accent);
 }
 
@@ -1628,4 +1615,225 @@ main.load .sub b {
 .choice > span:first-child {
   font-size: min(1em, ((100cqi - (var(--cols) - 1) * var(--s3)) / var(--cols) - 20px) / (var(--len, 1) * 0.62));
   white-space: nowrap;
+}
+
+/* ---------- настройки ---------- */
+/* группы — карточками, как списки упражнений; строка: подпись слева, значение справа */
+.settings .cols > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+}
+
+.settings .cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s5);
+}
+
+/* компьютер: страница в две колонки, шире обычной */
+@media (min-width: 701px) {
+  #root:has(> .settings) {
+    max-width: 960px;
+  }
+
+  .settings .cols {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--s6);
+    align-items: start;
+  }
+}
+
+.grp {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  overflow: hidden;
+}
+
+.srow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  width: 100%;
+  min-height: 56px;
+  margin: 0;
+  padding: var(--s2) var(--s4);
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.srow + .srow,
+.grp > input + .srow {
+  border-top: 1px solid var(--line);
+}
+
+button.srow:active {
+  background: var(--press);
+}
+
+.srow .sl {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.srow .t {
+  display: block;
+  font-weight: 600;
+}
+
+.srow .s {
+  display: block;
+  margin-top: 1px;
+  font-size: var(--fs-sub);
+  color: var(--text-2);
+}
+
+.danger {
+  color: var(--bad-fg);
+}
+
+.srow.sure {
+  flex-wrap: wrap;
+  padding-block: var(--s3);
+  background: var(--bad-bg);
+}
+
+.srow.sure .btnrow {
+  margin-left: auto;
+}
+
+.btn2.danger {
+  border-color: var(--bad);
+  background: var(--bad);
+  color: #fff;
+}
+
+.srow.notice {
+  min-height: 0;
+  padding-block: var(--s3);
+  font-size: var(--fs-sub);
+}
+
+/* выбор из нескольких — сегменты; выбранный — тёмный */
+.seg {
+  flex: none;
+  display: inline-flex;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-s);
+  overflow: hidden;
+}
+
+.seg button {
+  min-width: 40px;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.seg button + button {
+  border-left: 1px solid var(--line-strong);
+}
+
+.seg button.on {
+  background: var(--text);
+  color: var(--bg);
+}
+
+/* вкл/выкл */
+.sw {
+  flex: none;
+  position: relative;
+  width: 46px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: var(--line-strong);
+}
+
+.sw::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 25%);
+  transition: left 0.15s;
+}
+
+.sw.on {
+  background: var(--ok);
+}
+
+.sw.on::after {
+  left: 21px;
+}
+
+/* голос — системный список, видом как значение строки */
+.srow select.val {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 55%;
+  min-height: 36px;
+  padding: 0 22px 0 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-s);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  text-overflow: ellipsis;
+}
+
+/* источники и лицензии — раскрываются на месте */
+.lic {
+  display: block;
+  padding: 0;
+}
+
+.lic summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  min-height: 56px;
+  padding: var(--s2) var(--s4);
+  list-style: none;
+  cursor: pointer;
+}
+
+.lic summary::-webkit-details-marker {
+  display: none;
+}
+
+.lic[open] .chev {
+  transform: rotate(90deg);
+}
+
+.lic p {
+  margin: 0;
+  padding: 0 var(--s4) var(--s3);
+  font-size: var(--fs-sub);
+  color: var(--text-2);
+}
+
+.lic a {
+  color: inherit;
+}
+
+/* встала новая версия — один раз тихая строка внизу главной */
+.updated {
+  margin-bottom: 0;
+  text-align: center;
+  font-size: var(--fs-caption);
+  color: var(--text-2);
 }
