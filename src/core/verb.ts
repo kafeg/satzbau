@@ -28,7 +28,7 @@ function vowelStems(s: string): [string, [string, string]][] {
   const out: [string, [string, string]][] = []
   for (const [a, b] of VOWEL) {
     const i = s.lastIndexOf(a)
-    if (i < 0 || (a === 'a' && s.slice(i, i + 2) === 'au') || (a === 'e' && ['ie', 'ei', 'ee'].includes(s.slice(i - 1, i + 1)))) continue
+    if (i < 0 || (a === 'a' && s.slice(i, i + 2) === 'au') || (a === 'e' && ['ie', 'ee'].includes(s.slice(i - 1, i + 1)))) continue
     out.push([s.slice(0, i) + b + s.slice(i + a.length), [a, b]])
   }
   return out
@@ -71,6 +71,11 @@ export function vowelChange(w: Pick<Verb, 'lemma' | 'pres' | 'past' | 'pp'>): [s
   return vowelStems(s).find(([v]) => vowels(v) === vowels(du))?.[1] ?? null
 }
 
+// глагол, как его учат: у возвратного — с sich («sich freuen»)
+export function lemmaOf(w: Verb): string {
+  return w.refl ? `sich ${w.lemma}` : w.lemma
+}
+
 // форма лица равна инфинитиву (wir fahren, sie stehen auf — без приставки как основа инфинитива)
 export function infinitive(w: Verb, p: Person): boolean {
   const { word, base } = parts(w)
@@ -82,9 +87,9 @@ export function presForms(w: Verb): string[] {
   return [...new Set(w.pres.flat())]
 }
 
-// лица, у которых форма есть (у безличных — только er: es hagelt)
+// лица, о которых спрашиваем: у которых есть форма, а у безличных — только те, что во фразах (es regnet: 3s; Verb.asked)
 export function persons(w: Verb): Person[] {
-  return PERSONS.filter((p) => w.pres[at(p)]!.length > 0)
+  return PERSONS.filter((p) => w.pres[at(p)]!.length > 0 && (!w.asked || w.asked.includes(p)))
 }
 
 // форма с возвратным местоимением после глагола: «freue mich», «ziehe mich an»

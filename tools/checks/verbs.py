@@ -178,7 +178,7 @@ def _vowel_stems(s):
     for a, b in VOWEL:
         i = s.rfind(a)
         # au раньше a: у «lauf» a — часть au, её меняет только пара au → äu
-        if i >= 0 and not (a == 'a' and s[i:i + 2] == 'au') and not (a == 'e' and s[i - 1:i + 1] in ('ie', 'ei', 'ee')):
+        if i >= 0 and not (a == 'a' and s[i:i + 2] == 'au') and not (a == 'e' and s[i - 1:i + 1] in ('ie', 'ee')):
             out.append(s[:i] + b + s[i + len(a):])
     return out
 

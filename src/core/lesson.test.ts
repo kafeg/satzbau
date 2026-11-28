@@ -4,7 +4,7 @@ import { conj } from './exercises/conj.ts'
 import { gender } from './exercises/gender.ts'
 import { NEW_PER_DAY, BOARD, type Step, build, fieldOf, freshToday, overview, questions, results, steps } from './lesson.ts'
 import { init, replay } from './srs.ts'
-import { FAHREN, GEHEN, HABEN, KOENNEN, LERNEN, SEIN, noun } from './test-words.ts'
+import { AUFSTEHEN, FAHREN, GEHEN, HABEN, KOENNEN, LERNEN, SEIN, noun } from './test-words.ts'
 import type { Answer, Noun } from './types.ts'
 
 const T0 = new Date(2026, 10, 26, 10).getTime()
@@ -143,6 +143,10 @@ test('«во фразе»: лицо — среди тех, для которых
   const bad = replay([va(FAHREN, 0, '3s:fahrt')])
   const [t] = steps(build(overview([FAHREN], [conj], bad, T0 + DAY), keep), bad, only2p, () => 0)
   expect(t).toMatchObject({ how: 'word', cards: [{ q: '3s' }] })
+  // ошибка, а фраза для того же лица есть — во фразе с тем же лицом
+  const bad2 = replay([va(FAHREN, 0, '2p:fährt')])
+  const [u] = steps(build(overview([FAHREN], [conj], bad2, T0 + DAY), keep), bad2, only2p, () => 0)
+  expect(u).toMatchObject({ how: 'phrase', cards: [{ q: '2p' }] })
 })
 
 test('строки шага: раскладка из слов — карточки, «все лица» — лица одной карточки; запись — одна на карточку', () => {
@@ -151,9 +155,14 @@ test('строки шага: раскладка из слов — карточк
   const qs = questions(s)
   expect(qs.map((x) => x.q)).toEqual(['1s', '2s', '3s', '1p', '2p', '3p'])
   const good = FAHREN.pres.map((xs, k) => ({ p: qs[k]!.q, f: xs[0] }))
-  expect(results(s, good)).toEqual([{ card: c, ok: true, given: '', q: '2s' }])
+  // все верны: в журнал пусто, разбор — все строки и первое лицо (не случайное card.q)
+  expect(results(s, good)).toEqual([{ card: c, ok: true, given: '', got: good, q: '1s' }])
   const bad = good.map((a) => (a.p === '2s' ? { ...a, f: 'fahrt' } : a.p === '2p' ? { ...a, f: 'fährt' } : a))
-  expect(results(s, bad)).toEqual([{ card: c, ok: false, given: '2s:fahrt 2p:fährt', q: '2s' }])
+  expect(results(s, bad)).toEqual([{ card: c, ok: false, given: '2s:fahrt,2p:fährt', got: [bad[1], bad[4]], q: '2s' }])
+  // разделитель — запятая: в формах бывает пробел
+  const auf = { ex: conj, word: AUFSTEHEN, fresh: false, q: '1s' }
+  const as = AUFSTEHEN.pres.map((xs, k) => ({ p: questions({ how: 'board', cards: [auf], retry: false })[k]!.q, f: k === 1 ? 'steht auf' : xs[0] }))
+  expect(results({ how: 'board', cards: [auf], retry: false }, as)[0]!.given).toBe('2s:steht auf')
   // одна строка — key ответа
   const one: Step = { how: 'word', cards: [c], retry: false }
   expect(results(one, [{ p: '2s', f: 'fährst' }])[0]).toMatchObject({ ok: true, given: '2s:fährst' })

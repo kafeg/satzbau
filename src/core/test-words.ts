@@ -27,6 +27,7 @@ export const verb = (lemma: string, pres: string[], past: string, pp: string, ex
   sep: pres[2]!.includes(' '),
   imp: [[], [], []],
   refl: false,
+  asked: null,
   ru: null,
   level: 'A1' as Level,
   freq: null,

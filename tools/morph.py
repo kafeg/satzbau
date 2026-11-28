@@ -63,16 +63,15 @@ def particle(w, text):
     return None if text.lower().startswith(''.join(prt)) else ' '.join(prt)
 
 
-# возвратное местоимение подлежащего: ich … mich, du … dich (и Imperativ: beeil dich), er/sie/es/sie … sich
+
+# возвратное местоимение подлежащего: ich … mich, du … dich (и Imperativ: beeil dich), er/sie/es/sie … sich;
+# дательное у ich и du — mir, dir (ich höre mir das an)
 REFLEXIVE = {'1s': 'mich', '2s': 'dich', '3s': 'sich', '1p': 'uns', '2p': 'euch', '3p': 'sich'}
+DATIVE = {'1s': 'mir', '2s': 'dir'}
 
 
-def reflexive(tok):
-    """Во фразе возвратное местоимение: sich (или Reflex=Yes в разметке) либо mich, dich, uns, euch того лица, что у
-    личной формы глагола фразы. «Er sieht mich» — не возвратное: mich не его лица."""
-    words = {t[0].lower() for t in tok}
-    if 'sich' in words or any('Reflex=Yes' in t[3] for t in tok):
-        return True
+def slots(tok):
+    """Лицо каждой личной формы фразы (и Imperativ: du, ihr)."""
     for t in tok:
         if t[2] not in ('VERB', 'AUX'):
             continue
@@ -83,6 +82,26 @@ def reflexive(tok):
             slot = {'Sing': '2s', 'Plur': '2p'}.get(one(m, 'Number'))
         else:
             continue
-        if slot and REFLEXIVE[slot] in words:
-            return True
-    return False
+        if slot:
+            yield slot
+
+
+def reflexive(tok):
+    """Во фразе возвратное местоимение: sich (или Reflex=Yes в разметке) либо mich, dich, uns, euch того лица, что у
+    личной формы глагола фразы. «Er sieht mich» — не возвратное: mich не его лица."""
+    words = {t[0].lower() for t in tok}
+    if 'sich' in words or any('Reflex=Yes' in t[3] for t in tok):
+        return True
+    return any(REFLEXIVE[s] in words for s in slots(tok))
+
+
+def reflexive_case(tok):
+    """Падеж возвратного у ich и du: 'acc' (ich freue mich), 'dat' (ich höre mir … an) или None — там, где падеж виден
+    (у sich, uns, euch он не виден)."""
+    words = {t[0].lower() for t in tok}
+    for s in slots(tok):
+        if s in DATIVE and DATIVE[s] in words:
+            return 'dat'
+        if s in DATIVE and REFLEXIVE[s] in words:
+            return 'acc'
+    return None

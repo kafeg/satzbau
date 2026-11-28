@@ -42,8 +42,10 @@ export type Verb = {
   sep: boolean
   // Imperativ: du, ihr, Sie
   imp: string[][]
-  // учим возвратное значение: sich freuen (вывод сборки по фразам, tools/build.py)
+  // учим возвратное значение: sich freuen (вывод сборки по фразам, tools/verb_facts.py)
   refl: boolean
+  // лица, о которых спрашиваем, у безличных (es regnet: только 3s); null — все лица с формой (вывод сборки)
+  asked: string[] | null
   ru: string | null
   level: Level
   freq: number | null

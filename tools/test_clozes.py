@@ -227,6 +227,29 @@ class PresGap(unittest.TestCase):
         # разметка сказала 2 л., а токен — не форма du из записи
         self.assertIsNone(self.gap('2s', FAHREN, s(verb('Fahrt'), pron('du'), AUTO, Q)))
 
+    def test_modal_and_aux(self):
+        # «Kannst du schwimmen?» — модальный размечен AUX; «Bist du müde?» — sein
+        koennen = {'id': 'v:können', 'lemma': 'können', 'sep': False, 'pres': [['kann'], ['kannst'], ['kann'], ['können'], ['könnt'], ['können']]}
+        kannst = ('Kannst', 'können', 'AUX', FIN.format(p='2', n='Sing'), 'v:können')
+        self.assertEqual(self.gap('2s', koennen, s(kannst, pron('du'), ('schwimmen', 'schwimmen', 'VERB', 'VerbForm=Inf', None), Q)), 0)
+
+    def test_man_and_es(self):
+        self.assertEqual(self.gap('3s', FAHREN, s(('Hier', 'hier', 'ADV', '', None), verb('fährt', '3'), pron('man', '3'), ('langsam', 'langsam', 'ADV', '', None), END)), 1)
+        self.assertEqual(self.gap('3s', FAHREN, s(pron('Es', '3'), verb('fährt', '3'), ('gut', 'gut', 'ADV', '', None), END)), 1)
+
+    def test_pronoun_not_nominative(self):
+        # «Wann sehen wir Sie?» — Sie здесь дополнение (Acc); рядом с глаголом — wir, лицо 1p, не 3p
+        sehen = {'id': 'v:sehen', 'lemma': 'sehen', 'sep': False, 'pres': [['sehe'], ['siehst'], ['sieht'], ['sehen'], ['seht'], ['sehen']]}
+        tok = s(('Morgen', 'morgen', 'ADV', '', None), ('sehen', 'sehen', 'VERB', FIN.format(p='3', n='Plur'), 'v:sehen'),
+                ('Sie', 'sie', 'PRON', 'Case=Acc|Number=Plur|Person=3|PronType=Prs', None), ('dort', 'dort', 'ADV', '', None), END)
+        self.assertIsNone(self.gap('3p', sehen, tok))
+
+    def test_bitte_before_verb_is_imperative(self):
+        # «Bitte fahren Sie langsam.» — Imperativ Sie, хотя без «!»
+        bitte = ('Bitte', 'bitte', 'ADV', '', None)
+        tok = s(bitte, verb('fahren', '3', 'Plur'), pron('Sie', '3', 'Plur'), ('langsam', 'langsam', 'ADV', '', None), END)
+        self.assertIsNone(self.gap('3p', FAHREN, tok))
+
     def test_separable_has_no_gap(self):
         auf = dict(FAHREN, id='v:aufstehen', lemma='aufstehen', sep=True,
                    pres=[['stehe auf'], ['stehst auf'], ['steht auf'], ['stehen auf'], ['steht auf'], ['stehen auf']])

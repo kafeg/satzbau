@@ -84,17 +84,8 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
   const qs = questions(step)
   const optionsOf = (k: number) => view.options(qs[k]!.card.word, qs[k]!.q)
   const options = optionsOf(0)
-  // в разборе: у одной карточки — она сама, у раскладки из слов — только ошибочные; ответы карточки — её неверные
-  // строки, а если все верны — все
-  const shown = given
-    ? given.res
-        .filter((r) => step.cards.length === 1 || !r.ok)
-        .map((r) => {
-          const all = qs.map((x, k) => [x, given.as[k]] as const).filter(([x]) => x.card === r.card).map(([, a]) => a)
-          const bad = all.filter((a) => !r.card.ex.check(r.card.word, a as never))
-          return [r.card, bad.length > 0 ? bad : all] as const
-        })
-    : []
+  // в разборе: у одной карточки — она сама, у раскладки из слов — только ошибочные; ответы и вопрос — из results
+  const shown = given ? given.res.filter((r) => step.cards.length === 1 || !r.ok) : []
   const pick = (i: number) => onAnswer([options[i]!.a])
   const mine = given ? (given.as[0] as never) : null
   const at = (a: never) => options.findIndex((o) => card.ex.key(o.a) === card.ex.key(a))
@@ -125,7 +116,7 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
                 <div className="q">{board.title}</div>
               </>
             ) : (
-              <WordPrompt word={card.word} art={null} ask={null} />
+              <WordPrompt lemma={view.title(card.word)} ru={card.word.ru} art={null} ask={null} />
             )
           }
           rows={qs.map((x) => board.row(x.card.word, x.q))}
@@ -144,7 +135,7 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
             {cloze ? (
               <PhrasePrompt cloze={cloze} fill={mine === null ? null : view.phrase!.fill(card.word, mine)} cue={view.phrase!.cue(card.word)} />
             ) : (
-              <WordPrompt word={card.word} art={view.art(card.word, mine)} ask={view.ask(card.word, card.q)} strong={!!card.q} />
+              <WordPrompt lemma={view.title(card.word)} ru={card.word.ru} art={view.art(card.word, mine)} ask={view.ask(card.word, card.q)} strong={!!card.q} />
             )}
             {/* «послушать» — одна, в углу карточки и только после ответа: фраза с ответом или показанные формы */}
             {given && <Say text={cloze ? cloze.de : view.said(card.word, mine)} />}
@@ -165,14 +156,15 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
 
       {given && (
         <AnswerPanel ok={given.res.every((r) => r.ok)} fill={!keep} onNext={go}>
-          {shown.map(([c, got]) => (
+          {shown.map((r) => (
             <WordFacts
-              key={c.word.id}
-              view={viewOf(c.ex.id)}
-              // подсказка правила — по вопросу строки; у «все лица» — по первому неверному лицу
-              field={fieldOf({ ...c, q: qs.find((x, k) => x.card === c && got.includes(given.as[k]))?.q ?? c.q })}
-              word={c.word}
-              got={got}
+              key={r.card.word.id}
+              view={viewOf(r.card.ex.id)}
+              // подсказка правила — по вопросу разбора
+              field={fieldOf({ ...r.card, q: r.q })}
+              word={r.card.word}
+              got={r.got}
+              q={r.q}
               data={data}
               phrase={!!cloze}
             />

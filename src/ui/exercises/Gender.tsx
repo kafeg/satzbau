@@ -11,6 +11,7 @@ import type { View } from './index.ts'
 const art = (w: Noun, given: G | null) => (given === null ? null : right(w, given) ? given : w.gender[0]!)
 
 export const gender: View<G, Noun> = {
+  title: (w) => w.lemma,
   // tone — артикль в строке раскладки цветом рода
   options: () => ORDER.map((g) => ({ a: g, label: ARTICLE[g], tone: `art g-${g}` })),
   art,

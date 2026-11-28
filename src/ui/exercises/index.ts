@@ -21,6 +21,8 @@ export type Facts = { forms: ReactNode; note?: Note; label?: string; rule: RuleV
 
 // q — вопрос показа карточки (Card.q, у спряжения — лицо); у упражнений без него — undefined
 export type View<A = never, W extends Word = Word> = {
+  // слово в карточке задания, как его учат: «Tisch», «sich freuen»
+  title(w: W): string
   // варианты ответа по порядку клавиш 1…N
   options(w: W, q?: string): (Option & { a: A })[]
   // что в строке над словом: у рода — артикль после ответа (тот, что выбран, если он тоже верен), у множественного — сразу
@@ -33,8 +35,9 @@ export type View<A = never, W extends Word = Word> = {
   // раскладка, если она есть у упражнения: заголовок (null — карточка слова), метка «повтор · 6 слов», где ответ
   // относительно строки, подпись строки и её текст для озвучки — по слову и вопросу строки
   board?: { title: string | null; tag(n: number): string; place: Place; row(w: W, q?: string): string; said(w: W, q?: string): string }
-  // got — ответы человека по этой карточке (у раскладки «все лица» — неверные строки, а если все верны — все)
-  facts(w: W, got: A[]): Facts
+  // got и q — ответы и вопрос разбора карточки из lesson.results (у «все лица» — неверные строки и первое неверное лицо,
+  // а если все верны — все и первое)
+  facts(w: W, got: A[], q?: string): Facts
   // те же формы, что в facts, простым текстом для озвучки: «der Tisch, die Tische», «du fährst»
   said(w: W, given: A | null): string
   // слово в итоге урока (перевод под ним дописывает итог)

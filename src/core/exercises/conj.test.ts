@@ -3,10 +3,12 @@ import { AUFSTEHEN, BACKEN, FAHREN, GEHEN, HABEN, KOENNEN, LERNEN, SEIN, verb } 
 import { PERSONS } from '../verb.ts'
 import { ask, conj, order, personOf, weight } from './conj.ts'
 
-const share = (w: typeof FAHREN, n = 1200) => {
+// повтор (ответ уже был, верный): все лица по весам
+const AGAIN = { ok: 1 as const, given: '1s:x' }
+const share = (w: typeof FAHREN, n = 1200, last: { ok: 0 | 1; given: string } | null = AGAIN) => {
   const c = new Map<string, number>()
   for (let i = 0; i < n; i++) {
-    const p = ask(w, undefined, i / n)
+    const p = ask(w, last ?? undefined, i / n)
     c.set(p, (c.get(p) ?? 0) + 1)
   }
   return c
@@ -24,9 +26,17 @@ test('лицо: все шесть; du и er чаще; wir и sie, где фор�
 })
 
 test('лицо детерминировано: та же случайность — то же лицо', () => {
-  expect(ask(FAHREN, undefined, 0.42)).toBe(ask(FAHREN, undefined, 0.42))
-  expect(ask(FAHREN, undefined, 0)).toBe('1s')
-  expect(ask(FAHREN, undefined, 0.9999)).toBe('3p')
+  expect(ask(FAHREN, AGAIN, 0.42)).toBe(ask(FAHREN, AGAIN, 0.42))
+  expect(ask(FAHREN, AGAIN, 0)).toBe('1s')
+  expect(ask(FAHREN, AGAIN, 0.9999)).toBe('3p')
+})
+
+test('первый показ: без лиц, где форма — инфинитив; du и er чаще; у неправильного — все лица', () => {
+  const c = share(FAHREN, 1200, null)
+  expect([...c.keys()].sort()).toEqual(['1s', '2p', '2s', '3s'])
+  expect(c.get('2s')!).toBeGreaterThan(c.get('1s')!)
+  expect([...share(AUFSTEHEN, 1200, null).keys()]).not.toContain('3p')
+  expect([...share(SEIN, 1200, null).keys()].sort()).toEqual([...PERSONS].sort())
 })
 
 test('после ошибки — то же лицо; после верного — снова по весам; старая запись без лица — по весам', () => {
@@ -35,14 +45,19 @@ test('после ошибки — то же лицо; после верного 
   expect(ask(FAHREN, { ok: 0, given: '3s:fahrt 2p:fährt' }, 0)).toBe('3s')
   expect(ask(FAHREN, { ok: 1, given: '2p:fahrt' }, 0)).toBe('1s')
   expect(ask(FAHREN, { ok: 0, given: 'fährst' }, 0)).toBe('1s')
+  // разделитель неверных строк раньше был пробел: лицо всё равно первое
+  expect(personOf('2s:stehst auf 2p:steht auf')).toBe('2s')
+  expect(personOf('2s:stehst auf,2p:steht auf')).toBe('2s')
   expect(personOf('fährst')).toBeNull()
 })
 
-test('у безличного — только лица с формой', () => {
-  const hageln = verb('hageln', ['', '', 'hagelt', '', '', ''], 'hagelte', 'gehagelt')
-  expect([...share(hageln, 50).keys()]).toEqual(['3s'])
-  expect(conj.fits(hageln)).toBe(true)
-  expect(conj.asks!(hageln)).toEqual(['3s'])
+test('у безличного — только лица из фраз (Verb.asked), у глагола без форм лица — только лица с формой', () => {
+  const regnen = verb('regnen', ['regne', 'regnest', 'regnet', 'regnen', 'regnet', 'regnen'], 'regnete', 'geregnet', { asked: ['3s'] })
+  expect([...share(regnen, 50).keys()]).toEqual(['3s'])
+  expect(conj.asks!(regnen)).toEqual(['3s'])
+  const nur3 = verb('x', ['', '', 'xt', '', '', 'xen'], 'xte', 'gext')
+  expect(conj.asks!(nur3)).toEqual(['3s', '3p'])
+  expect(conj.fits(nur3)).toBe(true)
 })
 
 test('проверка — по форме лица: оба варианта засчитываются, форма другого лица — нет', () => {
@@ -54,9 +69,13 @@ test('проверка — по форме лица: оба варианта з�
   expect(conj.key({ p: '2s', f: 'fährst' })).toBe('2s:fährst')
 })
 
-test('порядок новых: sein, haben, неправильные, слабые и без смены гласной, со сменой гласной', () => {
-  const ws = [FAHREN, LERNEN, GEHEN, KOENNEN, HABEN, SEIN]
+test('порядок новых: внутри полосы частотности sein, haben, неправильные, слабые и без смены гласной, со сменой гласной', () => {
+  const f = (w: typeof FAHREN, freq: number) => ({ ...w, freq })
+  const ws = [f(FAHREN, 100), f(LERNEN, 100), f(GEHEN, 100), f(KOENNEN, 100), f(HABEN, 100), f(SEIN, 100)]
   expect([...ws].sort((a, b) => order(a) - order(b)).map((w) => w.lemma)).toEqual(['sein', 'haben', 'können', 'lernen', 'gehen', 'fahren'])
+  // класс — внутри полосы, а не по всему списку: частый сильный раньше редкого слабого
+  expect(order(f(FAHREN, 200))).toBeLessThan(order(f(LERNEN, 300)))
+  expect(order(f(KOENNEN, 300))).toBeGreaterThan(order(f(FAHREN, 200)))
 })
 
 test('упражнение берёт только глаголы', () => {

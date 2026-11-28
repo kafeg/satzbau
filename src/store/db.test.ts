@@ -10,7 +10,9 @@ import { parse, plural, typeLabel } from '../core/exercises/plural.ts'
 import { pool } from '../core/pool.ts'
 import { around } from '../core/text.ts'
 import { LEVELS, type Verb } from '../core/types.ts'
-import { PERSONS, at, verbClass } from '../core/verb.ts'
+import { PERSONS, at, persons, verbClass } from '../core/verb.ts'
+import { overview } from '../core/lesson.ts'
+import { empty } from '../core/srs.ts'
 import { type Data, open } from './db.ts'
 
 let data: Data
@@ -175,12 +177,30 @@ test('класс глагола в ядре — тот же, что verb_class �
   expect(off).toEqual([])
 })
 
-test('спряжение: все глаголы курса с формами; возвратные — по фразам', () => {
+const verb = (id: string) => data.words.find((w) => w.id === id) as Verb
+
+test('спряжение: все глаголы курса с формами; возвратные — винительные по фразам; безличные — только 3 л.', () => {
   const fit = courseVerbs().filter(conj.fits)
   expect(fit.length).toBeGreaterThan(1500)
-  const refl = (id: string) => (data.words.find((w) => w.id === id) as Verb).refl
-  expect(refl('v:freuen')).toBe(true)
-  expect(refl('v:fahren')).toBe(false)
+  expect(verb('v:freuen')).toMatchObject({ refl: true, asked: null })
+  expect(verb('v:fahren').refl).toBe(false)
+  // дательное возвратное (ich höre mir das an) — не «ich höre mich an»
+  expect(verb('v:anhören').refl).toBe(false)
+  expect(verb('v:freinehmen').refl).toBe(false)
+  // безличные: es ereignet sich, es lohnt sich, es regnet — «ich …?» не спрашиваем
+  expect(persons(verb('v:ereignen'))).toEqual(['3s', '3p'])
+  expect(persons(verb('v:lohnen'))).toEqual(['3s', '3p'])
+  expect(persons(verb('v:regnen'))).toEqual(['3s'])
+  expect(persons(verb('v:hageln')).every((p) => p[0] === '3')).toBe(true)
+  expect(persons(verb('v:fahren'))).toHaveLength(6)
+})
+
+test('порядок новых спряжения: частые сильные — в первых уроках, а не после всех слабых', () => {
+  const fresh = overview(pool(data.words, 'A1'), [conj], empty(), Date.now()).fresh.map((c) => c.word.lemma)
+  expect(fresh.slice(0, 2)).toEqual(['sein', 'haben'])
+  expect(fresh.indexOf('fahren')).toBeLessThan(45)
+  expect(fresh.indexOf('essen')).toBeLessThan(75)
+  expect(fresh.indexOf('sprechen')).toBeLessThan(75)
 })
 
 test('фраза для пропуска по лицу: пропуск — форма этого лица, местоимение рядом', () => {
@@ -222,7 +242,7 @@ test('подсказка окончаний: у слабых и сильных �
   expect(data.hint('v:lernen', 'pres:3s')).toMatchObject({ text: 'er/sie/es → -t', ok: true })
   expect(data.hint('v:fahren', 'pres:2s')).toMatchObject({ text: 'du → -st', ok: true })
   expect(data.hint('v:heißen', 'pres:2s')).toMatchObject({ ok: false })
-  expect(data.hint('v:sein', 'pres:2s')).toBeNull()
+  for (const v of ['v:sein', 'v:haben', 'v:können', 'v:wissen', 'v:werden', 'v:tun']) expect(data.hint(v, 'pres:2s'), v).toBeNull()
   // неправильные по ядру — те же, что без подсказки в базе
   for (const w of courseVerbs()) expect(!!data.hint(w.id, 'pres:1s') || verbClass(w).cls === 'irregular' || !w.pres[0]!.length, w.id).toBe(true)
 })

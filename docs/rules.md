@@ -89,7 +89,10 @@
 
 Окончания Präsens — доля по основной форме лица всех глаголов `dewikt` (≈14 тысяч): ich -e 98%, du -st 94% (основа на
 s, ß, z: du heißt), er -t 99,5%, wir -en 83% (на -eln, -ern: wir wandern), ihr -t 100%, sie -en 83%. Источники —
-de.wikipedia «Deutsche Konjugation» и «Personalendung», en.wikipedia «German conjugation».
+de.wikipedia «Deutsche Konjugation» и «Personalendung», en.wikipedia «German conjugation». «wir, sie → как инфинитив»
+на словаре точнее (99,7%, мешают только sein и подобные), но ни один из этих источников и de.wikipedia «Infinitiv»,
+«Präsens», en.wikipedia «German verbs» так не говорит — правилом не взято. Тот же факт у самого слова экран спряжения
+пишет простыми словами («wir fahren — как инфинитив», `docs/ex-conj.md`): это вывод из форм слова, не правило.
 
 ## Подсказка для слова
 Подсказка считается при сборке базы, а не при ответе: приложение только читает её из `hints`.

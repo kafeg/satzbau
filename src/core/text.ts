@@ -1,4 +1,4 @@
-import { ARTICLE, type Noun, type Word } from './types.ts'
+import { ARTICLE, type Noun } from './types.ts'
 
 // подпись «множественного нет»: кнопка множественного, строка форм в разборе и в итоге — у всех упражнений
 export const NO_PLURAL = 'kein Pl.'
@@ -35,9 +35,4 @@ export function when(days: number): string {
 export function spoken(w: Noun, pl: string | undefined = w.plural[0]): string {
   const sg = `${ARTICLE[w.gender[0]!]} ${w.lemma}`
   return pl ? `${sg}, die ${pl}` : sg
-}
-
-// слово, как его учат: у возвратного глагола — с sich («sich freuen»)
-export function lemmaOf(w: Word): string {
-  return w.pos === 'verb' && w.refl ? `sich ${w.lemma}` : w.lemma
 }

@@ -58,6 +58,7 @@ function note(w: Noun, a: Pl): Note {
 }
 
 export const plural: View<Pl, Noun> = {
+  title: (w) => w.lemma,
   // типы и «kein Pl.» последней — обычной кнопкой: столбцы по общему правилу (Choices.layout)
   options: (w) => typesFor(w.lemma).map((t) => ({ a: t, label: typeLabel(t), show: <Type p={t} /> })),
   art: (w) => w.gender[0]!,

@@ -2,9 +2,8 @@
 // этого глагола, без возвратного местоимения (оно выдало бы лицо); в таблице разбора — с ним: ich freue mich.
 import { Fragment } from 'react'
 import { type Conj as A, right } from '../../core/exercises/conj.ts'
-import { lemmaOf } from '../../core/text.ts'
 import type { Verb } from '../../core/types.ts'
-import { type Person, PRONOUN, at, persons, presForms, stem, verbClass, vowelChange, withPronoun } from '../../core/verb.ts'
+import { PERSONS, type Person, PRONOUN, at, infinitive, lemmaOf, persons, presForms, stem, verbClass, vowelChange, withPronoun } from '../../core/verb.ts'
 import { FormsTable } from '../answer/FormsTable.tsx'
 import type { Note, View } from './index.ts'
 
@@ -37,12 +36,14 @@ function Form({ w, p, f }: { w: Verb; p: Person; f: string }) {
   )
 }
 
-// перед окончанием вставлено -e: основа на -t, -d (arbeitest, findet)
+// перед окончанием вставлено -e: основа на -t, -d (arbeitest, findet) или на согласную + m, n (öffnest, atmet, rechnet)
 function inserted(w: Verb, p: Person): string | null {
   const s = stem(w.lemma.slice(particle(w).replace(/ /g, '').length))
   const f = main(w, p).split(' ')[0]
   const end = p === '2s' ? 'st' : 't'
-  return f === `${s}e${end}` ? `основа на -${s.slice(-1)}: перед -${end} вставляется -e` : null
+  if (f !== `${s}e${end}`) return null
+  const why = 'td'.includes(s.slice(-1)) ? `основа на -${s.slice(-1)}` : `основа на согласную + ${s.slice(-1)}`
+  return `${why}: перед -${end} вставляется -e`
 }
 
 // при ошибке — чья это форма и какая верная; без ошибки у отделяемого — куда уходит приставка
@@ -50,12 +51,16 @@ function note(w: Verb, got: A[]): Note | undefined {
   const bad = got.filter((a) => !right(w, a))
   if (bad.length === 1) {
     const [{ p, f }] = bad as [A]
-    const owners = persons(w).filter((x) => w.pres[at(x)]!.includes(f)).map((x) => SHORT[x])
+    // чья форма — по всем лицам с формой, и у безличного (regne — это ich), хоть его и не спрашиваем
+    const owners = PERSONS.filter((x) => w.pres[at(x)]!.includes(f)).map((x) => SHORT[x])
     const why = inserted(w, p)
     return { text: `${f} — это ${owners.join(' и ')}. У ${ASK[p]}: ${main(w, p)}${why ? ` — ${why}` : ''}`, kind: 'answer' }
   }
   if (bad.length > 1) return { text: bad.map((a) => `${ASK[a.p]} — ${main(w, a.p)}`).join(', '), kind: 'answer' }
-  return w.sep ? { text: 'отделяемая приставка: в предложении уходит в конец', kind: 'form' } : undefined
+  if (w.sep) return { text: 'отделяемая приставка: в предложении уходит в конец', kind: 'form' }
+  // у wir и sie форма как инфинитив — проще правила «-en» (wir wandern — тоже)
+  const p = got[0]?.p
+  return p && (p === '1p' || p === '3p') && infinitive(w, p) ? { text: `${SHORT[p]} ${main(w, p)} — как инфинитив`, kind: 'form' } : undefined
 }
 
 // метка класса над правилом (docs/data-model.md, «Глагол: классы»): у слабых и сильных без смены гласной её нет
@@ -73,20 +78,22 @@ const morph = (p: Person) => ['Mood=Ind', `Number=${p[1] === 's' ? 'Sing' : 'Plu
 const spoken = (w: Verb, p: Person) => `${SHORT[p]} ${full(w, p, main(w, p))}`
 
 export const conj: View<A, Verb> = {
+  title: lemmaOf,
   options: (w, q) => presForms(w).map((f) => ({ a: { p: q as Person, f }, label: f })),
   art: () => null,
   ask: (_, q) => (q ? `${ASK[q as Person]} …?` : null),
   // в пропуске — форма из фразы; какой глагол — под фразой
-  phrase: { fill: () => 'v', cue: (w) => lemmaOf(w) },
+  phrase: { fill: () => 'v', cue: lemmaOf },
   board: { title: null, tag: () => 'все лица', place: 'after', row: (_, q) => PRONOUN[q as Person], said: (w, q) => spoken(w, q as Person) },
-  facts: (w, got) => {
+  facts: (w, got, q) => {
     const ps = persons(w)
-    const p = (got.find((a) => !right(w, a)) ?? got[0])?.p ?? ps[0]!
+    const p = (q as Person | undefined) ?? got[0]?.p ?? ps[0]!
     const part = particle(w)
     return {
       forms: (
         <FormsTable
           rows={ps.map((x) => ({ label: PRONOUN[x], text: full(w, x, shown(w, x, got)), show: <Form w={w} p={x} f={shown(w, x, got)} /> }))}
+          // выделены спрошенные строки: неверные, а у одного вопроса — и верный
           hit={got.filter((a) => got.length === 1 || !right(w, a)).map((a) => ps.indexOf(a.p))}
         />
       ),

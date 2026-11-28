@@ -5,12 +5,14 @@
   python3 -I tools/verify.py -v       со списком всех ошибок, а не первых по 10 на вид
   python3 -I tools/verify.py --full   ещё и пересобрать выписки из data/raw и сверить с evidence/ (минуты)
 """
-import collections, os, sys
+import collections, glob, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lexicon  # noqa: E402
 from checks import rules, sentences, themes  # noqa: E402
 from checks.words import check_word as words_check, load_evidence, load_words  # noqa: E402
+from srcs import ROOT, ru_items  # noqa: E402
+from verb_facts import verb_facts  # noqa: E402
 
 
 DECISIONS = {'id', 'lemma', 'level', 'sense', 'skip', 'decided'}
@@ -69,6 +71,7 @@ def main():
     n = sentences.check_sentences(set(ids), errors)
     n_themes = themes.check_themes(by['nouns'], errors)
     n_hints = rules.check_rules([w for ws in by.values() for w in ws], errors, warnings)
+    check_refl(by['verbs'], warnings)
     for name, ws in by.items():
         lv = collections.Counter(w.get('level') for w in ws)
         print(f'{name}: {len(ws)} (A1 {lv["A1"]}, A2 {lv["A2"]}, B1 {lv["B1"]}, вне курса {lv[None]})')
@@ -84,6 +87,21 @@ def main():
             print('  ' + x)
     print(f'\nошибок: {total}' if total else '\nвсё подтверждено')
     sys.exit(1 if total else 0)
+
+
+REFL_RU = re.compile(r'(ся|сь)$|\bсебя\b')
+
+
+def check_refl(verbs, report):
+    """Глагол, у которого учим возвратное значение (verb_facts.refl: «sich freuen» на экране), переводится возвратным
+    («радоваться»); иначе — decided.refl с причиной (sich erinnern — «помнить»: sich перевода не меняет)."""
+    tatoeba = (json.loads(x) for p in sorted(glob.glob(os.path.join(ROOT, 'sentences', 'tatoeba', '*.jsonl')))
+               for x in open(p, encoding='utf-8'))
+    course = {w['id']: w for w in verbs if w.get('level')}
+    for i, f in verb_facts(tatoeba, course).items():
+        w = course[i]
+        if f['refl'] and 'refl' not in w['decided'] and not any(REFL_RU.search(x) for x in ru_items(w['ru'] or '')):
+            report['refl-ru'].append(f'{i} «{w["ru"]}»: учим sich {w["lemma"]}, а перевод невозвратный')
 
 
 if __name__ == '__main__':

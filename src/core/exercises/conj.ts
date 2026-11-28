@@ -12,18 +12,22 @@ export type Conj = { p: Person; f: string }
 const WEIGHT: Record<Person, number> = { '1s': 2, '2s': 3, '3s': 3, '1p': 2, '2p': 2, '3p': 2 }
 export const weight = (w: Verb, p: Person) => (p[1] === 'p' && p !== '2p' && infinitive(w, p) ? 1 : WEIGHT[p])
 
-// лицо из записи журнала: «2s:fährst», у раскладки — первое неверное («2s:fahrst 2p:fährt»); старая запись без лица — null
+// лицо из записи журнала: «2s:fährst», у раскладки — первое неверное («2s:fahrt,2p:fährt»; до разделителя-запятой
+// писался пробел — лицо всё равно первое до «:»); старая запись без лица — null
 export function personOf(given: string): Person | null {
-  const p = given.split(/[: ]/)[0]
+  const p = given.split(':')[0]
   return isPerson(p) ? p : null
 }
 
-// лицо показа: после ошибки — то же, что спросили; иначе по весам среди only (если среди них есть лица глагола), r ∈ [0, 1)
+// лицо показа: после ошибки — то же, что спросили; иначе по весам среди only (если среди них есть лица глагола), r ∈ [0, 1).
+// Первый показ (ответов ещё нет) — без лиц, где форма равна инфинитиву: ответ просто повторял бы слово с карточки
+// (у неправильных такого нет: wir sind)
 export function ask(w: Verb, last: Last | undefined, r: number, only?: string[]): Person {
   const all = persons(w)
   const again = last && !last.ok ? personOf(last.given) : null
   if (again && all.includes(again)) return again
-  const some = all.filter((p) => !only || only.includes(p))
+  const first = last ? all : all.filter((p) => verbClass(w).cls === 'irregular' || !infinitive(w, p))
+  const some = (first.length > 0 ? first : all).filter((p) => !only || only.includes(p))
   const ps = some.length > 0 ? some : all
   const total = ps.reduce((n, p) => n + weight(w, p), 0)
   let x = r * total
@@ -34,12 +38,15 @@ export function ask(w: Verb, last: Last | undefined, r: number, only?: string[])
 // любая форма лица засчитывается: backst и bäckst
 export const right = (w: Verb, a: Conj) => w.pres[at(a.p)]!.includes(a.f)
 
-// порядок новых (docs/ex-conj.md): sein, haben, неправильные → слабые и все без смены гласной → со сменой гласной
+// порядок новых (docs/ex-conj.md): полосами частотности — freq в данных округлён до сотни, полоса — сотня рангов; внутри
+// полосы sein, haben, неправильные → слабые и все без смены гласной → со сменой гласной. Класс задаёт порядок внутри
+// полосы, а не всего списка: иначе частые fahren, essen, sprechen шли бы после всех слабых (≈ месяц уроков)
 export function order(w: Verb): number {
-  if (w.lemma === 'sein') return 0
-  if (w.lemma === 'haben') return 1
+  const band = Math.floor((w.freq ?? 1e6) / 100)
+  if (w.lemma === 'sein') return band * 10
+  if (w.lemma === 'haben') return band * 10 + 1
   const c = verbClass(w)
-  return c.cls === 'irregular' ? 2 : c.vowel ? 4 : 3
+  return band * 10 + (c.cls === 'irregular' ? 2 : c.vowel ? 4 : 3)
 }
 
 export const conj: Exercise<Conj, Verb> = {

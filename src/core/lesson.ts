@@ -137,17 +137,21 @@ export function questions(s: Step): Question[] {
   return s.cards.map((card) => ({ card, q: card.q }))
 }
 
-// Ответы по строкам шага → запись журнала по карточке: верно, если верны все её строки; given — key ответа, у карточки
-// с несколькими вопросами — key неверных строк через пробел («2s:fahrt 2p:fährt»; все верны — пусто); q — вопрос
-// повтора ошибки в конце урока: первый неверный.
-export type Result = { card: Card; ok: boolean; given: string; q?: string }
+// Ответы по строкам шага → итог по карточке, одно место для журнала, разбора и повтора ошибки:
+// - ok — верны все её строки; given — в журнал: key ответа, у карточки с несколькими строками — key неверных через
+//   запятую («2s:fahrt,2p:fährt»: в формах бывает пробел — «stehst auf»), все верны — пусто;
+// - got — ответы для разбора: неверные строки, а если все верны — все; q — вопрос разбора и повтора ошибки в конце
+//   урока: первой неверной строки, а если все верны — первой строки.
+export const SEP = ','
+export type Result = { card: Card; ok: boolean; given: string; got: unknown[]; q?: string }
 export function results(s: Step, as: unknown[]): Result[] {
   const qs = questions(s)
   return s.cards.map((card) => {
     const mine = qs.map((x, k) => [x, as[k]] as const).filter(([x]) => x.card === card)
     const bad = mine.filter(([, a]) => !card.ex.check(card.word, a as never))
     const ok = bad.length === 0
-    const given = mine.length === 1 ? card.ex.key(mine[0]![1] as never) : bad.map(([, a]) => card.ex.key(a as never)).join(' ')
-    return { card, ok, given, q: bad[0]?.[0].q ?? card.q }
+    const given = mine.length === 1 ? card.ex.key(mine[0]![1] as never) : bad.map(([, a]) => card.ex.key(a as never)).join(SEP)
+    const show = ok ? mine : bad
+    return { card, ok, given, got: show.map(([, a]) => a), q: show[0]![0].q }
   })
 }
