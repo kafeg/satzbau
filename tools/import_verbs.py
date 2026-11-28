@@ -35,6 +35,7 @@ class Verb(lexicon.Pos):
     ruwikt_senses = None      # у ruwikt значения не совпадают с dewikt по номерам: берём все
     partial_ru = True
     en_by_ru = True
+    ru_labels = True
     taught_first_word = True
 
     def seed(self):
@@ -46,8 +47,8 @@ class Verb(lexicon.Pos):
         return out
 
     def match(self, e, cands, line):
-        # у омонима (schuf / schaffte) значение — в записи источника с тем же Präteritum
-        return verbs.same_forms((e['past'] or [''])[0], cands) if verbs.homonym(line) else cands
+        # у омонима (schuf / schaffte; zog hin с sein / haben) значение — в записи источника с теми же формами
+        return verbs.same_forms(verbs.main_forms(e), cands) if verbs.homonym(line) else cands
 
     def freedict_votes(self, line):
         return not verbs.homonym(line)

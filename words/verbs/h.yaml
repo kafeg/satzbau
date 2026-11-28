@@ -894,7 +894,7 @@
   - [kommandier herum]
   - [kommandiert herum]
   - [kommandieren Sie herum]
-  ru: неодобр. раздавать приказы, хозяйничать
+  ru: раздавать приказы, хозяйничать
   en: boss around
   freq: 18000
   level: B1
@@ -963,7 +963,7 @@
   - [treib herum, treibe herum]
   - [treibt herum]
   - [treiben Sie herum]
-  ru: разг. шляться, шататься
+  ru: шляться, шататься
   en: run around, hang around
   freq: 15000
   level: B1
@@ -1400,7 +1400,7 @@
   - [kriege hin, krieg hin]
   - [kriegt hin]
   - [kriegen Sie hin]
-  ru: разг. справиться, осуществить
+  ru: справиться, осуществить
   en: to manage
   freq: 5000
   level: B1
@@ -1639,7 +1639,6 @@
   skip: {}
 - id: v:hinziehen
   lemma: hinziehen
-  sense: тащить
   pres:
   - [ziehe hin]
   - [ziehst hin]
@@ -1655,10 +1654,10 @@
   - [ziehe hin, zieh hin]
   - [zieht hin]
   - [ziehen Sie hin]
-  ru: тащить, тянуть
+  ru: null
   en: move in
   freq: 8000
-  level: B1
+  level: null
   decided: {}
   skip: {}
 - id: v:hinziehen:2
@@ -1678,12 +1677,14 @@
   - [ziehe hin, zieh hin]
   - [zieht hin]
   - [ziehen Sie hin]
-  ru: null
-  en: null
+  ru: тянуть, привлекать
+  en: attract, pull
   freq: 8000
-  level: null
-  decided: {}
+  level: B1
+  decided: {ru: 'ruwikt: тянуть, привлекать (запись ruwikt без форм); enwikt zog hin — to attract, pull; у dewikt у записи с haben перевода нет; в курсе — это значение: Tatoeba «sich hingezogen fühlen»
+      49 из 60 фраз', en: 'enwikt zog hin — to attract, pull; у dewikt у записи с haben перевода нет'}
   skip: {}
+  sense: тянуть
 - id: v:hinzufügen
   lemma: hinzufügen
   pres:
@@ -1885,7 +1886,7 @@
   - [hämmere]
   - [hämmert]
   - [hämmern Sie]
-  ru: бить (молотком)
+  ru: бить молотком
   en: to hammer
   freq: 8000
   level: A2

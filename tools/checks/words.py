@@ -21,7 +21,8 @@ def load_evidence(name):
     path = os.path.join(ROOT, 'evidence', f'{name}.jsonl')
     if not os.path.exists(path):
         return {}
-    return {e['lemma']: e for e in map(json.loads, open(path, encoding='utf-8'))}
+    with open(path, encoding='utf-8') as f:
+        return {e['lemma']: e for e in map(json.loads, f)}
 
 
 def votes(ev, field, value, sources):

@@ -121,6 +121,17 @@ class Link(unittest.TestCase):
 
 
 
+class Particle(unittest.TestCase):
+    def test_particle_of_one_and_two_words(self):
+        import morph
+        auf = {'sep': True, 'pres': [[], [], ['steht auf']]}
+        gut = {'sep': True, 'pres': [[], [], ['macht wieder gut']]}
+        self.assertEqual(morph.particle(auf, 'stehe'), 'auf')
+        self.assertIsNone(morph.particle(auf, 'aufstehen'))
+        self.assertEqual(morph.particle(gut, 'macht'), 'wieder gut')
+        self.assertIsNone(morph.particle(gut, 'wiedergutmachen'))
+
+
 class Merge(unittest.TestCase):
     def test_existing_kept_new_added(self):
         import lexicon
@@ -210,6 +221,28 @@ class Homonyms(unittest.TestCase):
         self.assertEqual(import_verbs.POS.match(e, SCHAFFEN['enwikt'], SCHAFFEN), SCHAFFEN['enwikt'][:1])
         self.assertEqual(import_verbs.POS.match(e, SCHAFFEN['ruwikt'], SCHAFFEN), [])
         self.assertFalse(import_verbs.POS.freedict_votes(SCHAFFEN))
+
+    def test_cases_from_review(self):
+        # пары до исправления, выписки — настоящие (evidence/verbs.jsonl): у каждой перевод от другого омонима
+        ev = words.load_evidence('verbs')
+        old = {'schaffen': (['schuf'], ['haben'], 'справиться', 'shape, make'),
+               'weichen': (['wich'], ['sein'], 'мокнуть, вымачиваться', 'give way'),
+               'unterziehen': (['unterzog'], ['haben'], 'подтягивать, подтаскивать', 'undergo'),
+               'unterlaufen': (['unterlief'], ['sein'], 'бежать подо что-л., укрыться под чем-л.', 'to circumvent'),
+               'überziehen': (['zog über'], ['haben'], 'покрывать', 'put on'),
+               'hängen': (['hängte'], ['haben'], 'висеть, вешать', 'hang'),
+               'hinziehen': (['zog hin'], ['sein'], 'тащить, тянуть', 'move in')}
+        for lemma, (past, aux, ru, en) in old.items():
+            out = []
+            verbs.sense_pair({'level': 'A1', 'decided': {}, 'past': past, 'aux': aux, 'ru': ru, 'en': en},
+                             ev[lemma], lambda k, w, m: out.append(k))
+            self.assertIn('ru-sense', out, lemma)
+        # schleifen проверка не видит: у dewikt «точить» стоит в записи schleifte рядом с en drag — ошибка его
+        # таблицы перевода; исправлено решением (decided), см. docs/data-model.md, «Глагол: омонимы»
+        out = []
+        verbs.sense_pair({'level': 'B1', 'decided': {}, 'past': ['schleifte'], 'aux': ['haben'], 'ru': 'точить',
+                          'en': 'drag'}, ev['schleifen'], lambda k, w, m: out.append(k))
+        self.assertEqual(out, [])
 
 
 if __name__ == '__main__':

@@ -43,6 +43,7 @@ class Pos:
     ruwikt_senses = 3     # сколько значений ruwikt идёт в перевод; None — все
     partial_ru = False    # перевод отбора — подтверждёнными словами по одному, с уточнением в скобках
     en_by_ru = False      # en — из того значения dewikt, чей ru выбран
+    ru_labels = False     # снять пометы ruwikt («разг.», «sich ~») у переводов в выписке
     dewikt_keys = None    # поля записи dewikt в выписке; None — все
     taught_first_word = False        # запись отбора — по первому слову его перевода («снимать деньги» → снимать)
 
@@ -192,7 +193,8 @@ def scan_other(pos, kind, wanted):
         if kind == 'enwikt':
             e['en'] = e.get('en') or glosses(r, 3, pos.glosses_skip_form_of)
         else:
-            e['ru'] = [x for g in glosses(r, pos.ruwikt_senses, pos.glosses_skip_form_of) for x in srcs.ru_items(g)]
+            e['ru'] = [x for g in glosses(r, pos.ruwikt_senses, pos.glosses_skip_form_of)
+                       for x in srcs.ru_items(g, pos.ru_labels)]
         e.update(tail)
         if any(e.get(k) for k in pos.keep) or e.get('ru') or e.get('en'):
             out[r['word']].append(e)

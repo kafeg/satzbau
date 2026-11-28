@@ -57,10 +57,19 @@ def enwikt_gender(r):
     return out
 
 
-def ru_items(text):
-    """«скамья, скамейка; парта» → ['скамья', 'скамейка', 'парта']: только короткие слова."""
+def ru_items(text, labels=False):
+    """«скамья, скамейка; парта» → ['скамья', 'скамейка', 'парта']: только короткие слова. labels — снять пометы
+    ruwikt перед переводом («разг.», «ж.-д.», «sich ~», управление «G», «auf A») и лишние пробелы."""
     text = STRESS.sub('', re.sub(r'\([^)]*\)|\[[^]]*\]', '', text or ''))
-    return [x.strip() for x in re.split(r'[,;]', text) if x.strip() and len(x.split()) <= 3]
+    out = []
+    for x in re.split(r'[,;]', text):
+        # обрывок скобки, разрезанной по запятой источником: «bark ( at someone», «something )»
+        x = re.sub(r'\(.*$|^[^(]*\)', '', x).strip()
+        if labels and re.search('[а-яё]', x):
+            x = re.sub(r'\s+', ' ', re.sub(r'^(?:(?:[а-яё-]+\.|sich ~|(?:[a-zäöü]+ )?[GDA]\b)\s*)+', '', x))
+        if x and len(x.split()) <= 3 and x not in out:
+            out.append(x)
+    return out
 
 
 def norm(s):

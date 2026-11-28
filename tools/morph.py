@@ -55,8 +55,9 @@ def verb_key(text, i, particle):
 
 
 def particle(w, text):
-    """Приставка отделяемого глагола w для токена: «stehe» → auf; «aufgestanden», «aufstehen» — нет."""
+    """Приставка отделяемого глагола w для токена: «stehe» → auf, «mache» → «wieder gut» (macht wieder gut);
+    «aufgestanden», «aufstehen», «wiedergutmachen» — нет."""
     if not w.get('sep') or not w['pres'][2]:
         return None
-    prt = w['pres'][2][0].split()[-1]
-    return None if text.lower().startswith(prt) else prt
+    prt = w['pres'][2][0].split()[1:]
+    return None if text.lower().startswith(''.join(prt)) else ' '.join(prt)

@@ -120,16 +120,24 @@ def own(w, ev, err, warn):
 
 # ——— омонимы: формы и значение — из одной записи (docs/data-model.md, «Глагол: омонимы») ———
 
+def main_forms(e):
+    """Основные формы записи, по которым различаются омонимы: Präteritum и вспомогательный глагол."""
+    return (e.get('past') or [''])[0], (e.get('aux') or [''])[0]
+
+
 def homonym(ev):
-    """У леммы записи dewikt с разным основным Präteritum: у каждой своё значение (schuf — «создавать»,
-    schaffte — «справиться»), а таблица спряжения у dewikt на все записи одна."""
-    return len({p[0] for e in ev.get('dewikt', []) if (p := e.get('past'))}) > 1
+    """У леммы записи dewikt с разными основными формами: у каждой своё значение — schuf «создавать» и schaffte
+    «справиться»; zog hin с sein «направляться» и с haben «тянуть». Таблица спряжения у dewikt на все записи
+    одна, а Präteritum и aux у записи — свои."""
+    return len({main_forms(e) for e in ev.get('dewikt', []) if e.get('past')}) > 1
 
 
-def same_forms(past, es):
-    """Записи источника с этим Präteritum: у омонима значения — только в записи со своими формами;
-    запись без форм (ruwikt без таблицы) о значении омонима ничего не говорит."""
-    return [e for e in es if past and past in e.get('past', [])]
+def same_forms(forms, es):
+    """Записи источника с этими основными формами (past, aux): у омонима значения — только в записи со своими
+    формами; запись без Präteritum (ruwikt без таблицы) о значении омонима ничего не говорит, без aux — aux не
+    различает (enwikt: одна этимология с haben и sein)."""
+    past, aux = forms
+    return [e for e in es if past and past in e.get('past', []) and (not aux or not e.get('aux') or aux in e['aux'])]
 
 
 def _items(xs):
@@ -138,21 +146,21 @@ def _items(xs):
 
 
 def sense_pair(w, ev, err):
-    """У записи курса с омонимом ru и en — из записей источников с тем же Präteritum, что past[0] записи:
+    """У записи курса с омонимом ru и en — из записей источников с теми же основными формами (past[0], aux[0]):
     у dewikt и ruwikt — переводы, у enwikt — глоссы. FreeDict формы не знает и не голосует."""
     if not w['level'] or not w['past'] or not homonym(ev):
         return
-    past = w['past'][0]
-    de = same_forms(past, ev.get('dewikt', []))
+    forms = main_forms(w)
+    de = same_forms(forms, ev.get('dewikt', []))
     known = {'ru': _items([x for e in de for v in e['ru'].values() for x in v] +
-                          [x for e in same_forms(past, ev.get('ruwikt', [])) for x in e['ru']]),
+                          [x for e in same_forms(forms, ev.get('ruwikt', [])) for x in e['ru']]),
              'en': _items([x for e in de for v in e['en'].values() for x in v] +
-                          [g for e in same_forms(past, ev.get('enwikt', [])) for g in e['en']])}
+                          [g for e in same_forms(forms, ev.get('enwikt', [])) for g in e['en']])}
     for lang in ('ru', 'en'):
         if lang in w['decided'] or not w[lang]:
             continue
         if bad := [x for x in ru_items(w[lang]) if _items([x]) - known[lang]]:
-            err(f'{lang}-sense', w, f'{bad}: нет в записях с Präteritum {past} — значение другого омонима')
+            err(f'{lang}-sense', w, f'{bad}: нет в записях с формами {" + ".join(forms)} — значение другого омонима')
 
 
 # ——— класс глагола: вывод из форм, нового поля нет (docs/data-model.md, «Глагол: классы») ———

@@ -477,11 +477,11 @@
   - [misslinge]
   - [misslingt]
   - [misslingen Sie]
-  ru: удаваться
+  ru: не удаваться, не получаться
   en: fail
   freq: 17000
   level: B1
-  decided: {}
+  decided: {ru: 'ruwikt: не удаваться, не получаться; у dewikt и FreeDict «удаваться» — перевод gelingen без отрицания; en fail'}
   skip: {}
 - id: v:missverstehen
   lemma: missverstehen
@@ -684,7 +684,7 @@
   - [nimm mit]
   - [nehmt mit]
   - [nehmen Sie mit]
-  ru: подвозить
+  ru: брать с собой
   en: take with
   freq: 1000
   level: A2

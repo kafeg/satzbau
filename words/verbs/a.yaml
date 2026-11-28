@@ -781,7 +781,7 @@
   en: deport
   freq: 12000
   level: B1
-  decided: {}
+  decided: {ru: 'ruwikt: выдворять (запись ruwikt без форм); enwikt schob ab — to deport (from a country), у dewikt — запись с haben: deport'}
   skip: {}
 - id: v:abschieben:2
   lemma: abschieben
@@ -1399,7 +1399,7 @@
   - [alarmier, alarmiere]
   - [alarmiert]
   - [alarmieren Sie]
-  ru: поднимать  по тревоге, мобилизовать
+  ru: поднимать по тревоге, мобилизовать
   en: alarm
   freq: 8000
   level: A2
@@ -1492,8 +1492,8 @@
   - [bell an, belle an, bill an, bille an]
   - [bellt an, bellet an]
   - [bellen Sie an]
-  ru: облаять, облаять
-  en: something )
+  ru: облаять
+  en: bark
   freq: 47000
   level: B1
   decided: {}
@@ -1722,7 +1722,7 @@
   - [freunde an]
   - [freundet an]
   - [freunden Sie an]
-  ru: sich ~  подружиться, сдружиться
+  ru: подружиться, сдружиться
   en: befriend
   freq: 10000
   level: B1
@@ -1952,7 +1952,7 @@
   - [heb an, hebe an]
   - [hebt an]
   - [heben Sie an]
-  ru: приподнимать, поэт.
+  ru: приподнимать, начать
   en: raise, lift up
   freq: 11000
   level: B1
@@ -2435,7 +2435,7 @@
   - [schieß an, schieße an]
   - [schießt an]
   - [schießen Sie an]
-  ru: воен. пристреливать, подранивать
+  ru: пристреливать, подранивать
   en: to shoot and wound
   freq: 4000
   level: B1
@@ -3240,7 +3240,7 @@
   - [bringe auf]
   - [bringt auf]
   - [bringen Sie auf]
-  ru: разг.  открывать, доставать
+  ru: открывать, доставать
   en: upset
   freq: 6000
   level: B1
@@ -3562,7 +3562,7 @@
   - [heiter auf, heitere auf]
   - [heitert auf]
   - [heitern Sie auf]
-  ru: развеселить, sich ~ проясниться
+  ru: развеселить, проясниться
   en: to cheer  up
   freq: 10000
   level: B1
@@ -3907,7 +3907,7 @@
   - [runde auf]
   - [rundet auf]
   - [runden Sie auf]
-  ru: матем.  округлять
+  ru: округлять
   en: round up, round off
   freq: 44000
   level: B1
@@ -4505,7 +4505,7 @@
   - [druck aus, drucke aus]
   - [druckt aus]
   - [drucken Sie aus]
-  ru: полигр. отпечатывать полностью, напечатать полностью
+  ru: отпечатывать полностью, напечатать полностью
   en: print
   freq: 18000
   level: A2

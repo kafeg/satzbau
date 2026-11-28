@@ -250,7 +250,7 @@
   en: burst
   freq: 900
   level: B1
-  decided: {}
+  decided: {ru: 'ruwikt: лопаться, лопнуть (запись ruwikt без форм); dewikt — запись с sein: burst'}
   skip: {}
 - id: v:platzen:2
   lemma: platzen
