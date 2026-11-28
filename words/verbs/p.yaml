@@ -275,6 +275,29 @@
   level: null
   decided: {}
   skip: {}
+- id: v:preisen
+  lemma: preisen
+  pres:
+  - [preise]
+  - [preist]
+  - [preist]
+  - [preisen]
+  - [preist]
+  - [preisen]
+  past: [pries]
+  pp: [gepriesen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [preise]
+  - [preist]
+  - [preisen Sie]
+  ru: восхвалять, восхвалить
+  en: laud, praise
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:probieren
   lemma: probieren
   pres:

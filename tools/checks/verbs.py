@@ -109,3 +109,70 @@ def own(w, ev, err, warn):
                 'построение «3 л. мн. ч. + Sie»')
     if 'sep' not in w['decided'] and w['pres'][2] and w['sep'] != (' ' in w['pres'][2][0]):
         err('sep', w, f'sep {w["sep"]}, а 3 л. ед. ч. {w["pres"][2][0]}')
+
+
+# ——— класс глагола: вывод из форм, нового поля нет (docs/data-model.md, «Глагол: классы») ———
+VOWEL = (('au', 'äu'), ('a', 'ä'), ('o', 'ö'), ('e', 'ie'), ('e', 'i'))
+
+
+def stem(inf):
+    """Основа инфинитива: fahren → fahr, wandern → wander, tun → tu."""
+    return inf[:-2] if inf.endswith('en') else inf[:-1] if inf.endswith('n') else inf
+
+
+def _vowel_stems(s):
+    """Основа со сменой последней гласной: fahr → fähr, geb → gib/gieb, lauf → läuf, stoß → stöß."""
+    out = []
+    for a, b in VOWEL:
+        i = s.rfind(a)
+        # au раньше a: у «lauf» a — часть au, её меняет только пара au → äu
+        if i >= 0 and not (a == 'a' and s[i:i + 2] == 'au') and not (a == 'e' and s[i - 1:i + 1] in ('ie', 'ei', 'ee')):
+            out.append(s[:i] + b + s[i + len(a):])
+    return out
+
+
+def _vowels(x):
+    return ''.join(c for c in x if c in 'aeiouäöü')
+
+
+def _fits(form, s, ending):
+    """Форма = основа + окончание по правилу (fährt, arbeitest, heißt, hält)."""
+    if ending == 'e':
+        # ich lehn, ich wandre — разговорная форма без -e и выпавшее e основы — тоже правило
+        return form in (s + 'e', s, s[:-2] + s[-1] + 'e')
+    if ending == 'st':
+        # du heißt, tanzt, becirct (c — как z)
+        return form in (s + 'st', s + 'est') or s.endswith(('s', 'ß', 'z', 'x', 'c')) and form == s + 't'
+    return form in (s + 't', s + 'et') or s.endswith('t') and form == s
+
+
+def verb_class(lemma, pres, past, pp):
+    """Классы глагола по основным формам (первые в списках): чистая функция, без источников.
+      'strong' — Präteritum не «основа + te» или Partizip II не на -t: сильные и смешанные (bringen, kennen);
+      'vowel'  — смена гласной в du и er (fährst, gibt, läuft, stößt);
+      'pres'   — Präsens не выводится из основы даже со сменой гласной (bin, hast, wird, kann, weiß, tritt).
+    Отделяемая приставка не влияет: берётся слово без неё. pres — шесть основных форм (или списки)."""
+    first = [(x[0] if isinstance(x, list) else x) if x else '' for x in pres]
+    # приставка — всё после глагола: «macht wieder gut» → wiedergut
+    prt = ''.join(first[2].split()[1:])
+    base = lemma[len(prt):] if prt and lemma.startswith(prt) else lemma
+    word = [x.split()[0] if x else '' for x in first]
+    s = stem(base)
+    out = set()
+    p = (past[0] if isinstance(past, list) else past or '').split()
+    pt = (pp[0] if isinstance(pp, list) else pp or '')
+    weak_past = bool(p) and p[0] in (s + 'te', s + 'ete')
+    # слабое причастие — на -t (gemacht, notgelandet, studiert); смешанные (gebracht) выдаёт Präteritum
+    weak_pp = pt.endswith('t')
+    if not (weak_past and weak_pp):
+        out.add('strong')
+    alt = _vowel_stems(s)
+    du, er = word[1], word[2]
+    # смена гласной — по гласным основы, согласные не важны: nehm → nimm (nimmst), tret → tritt
+    if du and er and not _fits(er, s, 't') and _vowels(du) in {_vowels(v) for v in alt}:
+        out.add('vowel')
+    regular = [_fits(word[0], s, 'e'), any(_fits(du, v, 'st') for v in [s] + alt), any(_fits(er, v, 't') for v in [s] + alt),
+               word[3] == base, _fits(word[4], s, 't'), word[5] == base]
+    if any(w and not ok for w, ok in zip(word, regular)):
+        out.add('pres')
+    return out

@@ -159,6 +159,29 @@
   level: B1
   decided: {}
   skip: {}
+- id: v:fechten
+  lemma: fechten
+  pres:
+  - [fechte]
+  - [fichtst]
+  - [ficht]
+  - [fechten]
+  - [fechtet]
+  - [fechten]
+  past: [focht]
+  pp: [gefochten]
+  aux: [haben]
+  sep: false
+  imp:
+  - [ficht]
+  - [fechtet]
+  - [fechten Sie]
+  ru: фехтовать
+  en: fence
+  freq: 13000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:fegen
   lemma: fegen
   pres:

@@ -481,6 +481,29 @@
   level: B1
   decided: {}
   skip: {}
+- id: v:dingen
+  lemma: dingen
+  pres:
+  - [dinge]
+  - [dingst]
+  - [dingt]
+  - [dingen]
+  - [dingt]
+  - [dingen]
+  past: [dang, dingte]
+  pp: [gedungen, gedingt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [dinge, ding]
+  - [dingt]
+  - [dingen Sie]
+  ru: нанять, рекрутировать
+  en: hire
+  freq: 500
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:diskutieren
   lemma: diskutieren
   pres:
@@ -548,6 +571,52 @@
   en: shoot
   freq: 900
   level: A2
+  decided: {}
+  skip: {}
+- id: v:dreschen
+  lemma: dreschen
+  pres:
+  - [dresche]
+  - [drischst, drischt, dreschst, drescht]
+  - [drischt, drescht]
+  - [dreschen]
+  - [drescht]
+  - [dreschen]
+  past: [drosch, dreschte]
+  pp: [gedroschen, gedrescht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [drisch, dresche, dresch]
+  - [drescht]
+  - [dreschen Sie]
+  ru: молотить
+  en: thresh
+  freq: 30000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:dringen
+  lemma: dringen
+  pres:
+  - [dringe]
+  - [dringst]
+  - [dringt]
+  - [dringen]
+  - [dringt]
+  - [dringen]
+  past: [drang]
+  pp: [gedrungen]
+  aux: [sein]
+  sep: false
+  imp:
+  - [dring, dringe]
+  - [dringt]
+  - [dringen Sie]
+  ru: проникать
+  en: penetrate
+  freq: 2000
+  level: B1
   decided: {}
   skip: {}
 - id: v:drohen

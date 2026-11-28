@@ -90,6 +90,29 @@
   level: B1
   decided: {}
   skip: {}
+- id: v:saufen
+  lemma: saufen
+  pres:
+  - [saufe]
+  - [säufst]
+  - [säuft]
+  - [saufen]
+  - [sauft]
+  - [saufen]
+  past: [soff]
+  pp: [gesoffen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [sauf]
+  - [sauft]
+  - [saufen Sie]
+  ru: пить, лакать
+  en: drink
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:scannen
   lemma: scannen
   pres:
@@ -295,6 +318,52 @@
   - [scheitern Sie]
   ru: терпеть неудачу
   en: fail
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:scheißen
+  lemma: scheißen
+  pres:
+  - [scheiße]
+  - [scheißt]
+  - [scheißt]
+  - [scheißen]
+  - [scheißt]
+  - [scheißen]
+  past: [schiss]
+  pp: [geschissen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [scheiß]
+  - [scheißt]
+  - [scheißen Sie]
+  ru: груб. испражняться
+  en: shit
+  freq: 400
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:schelten
+  lemma: schelten
+  pres:
+  - [schelte]
+  - [schiltst]
+  - [schilt]
+  - [schelten]
+  - [scheltet]
+  - [schelten]
+  past: [schalt]
+  pp: [gescholten]
+  aux: [haben]
+  sep: false
+  imp:
+  - [schilt]
+  - [scheltet]
+  - [schelten Sie]
+  ru: бранить
+  en: scold, reprimand
   freq: 5000
   level: B1
   decided: {}
@@ -601,6 +670,29 @@
   level: B1
   decided: {}
   skip: {}
+- id: v:schinden
+  lemma: schinden
+  pres:
+  - [schinde]
+  - [schindest]
+  - [schindet]
+  - [schinden]
+  - [schindet]
+  - [schinden]
+  past: [schindete, schund]
+  pp: [geschunden]
+  aux: [haben]
+  sep: false
+  imp:
+  - [schinde, schind]
+  - [schindet]
+  - [schinden Sie]
+  ru: терзать, эксплуатировать
+  en: to mistreat, maltreat
+  freq: 11000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:schlafen
   lemma: schlafen
   pres:
@@ -740,6 +832,52 @@
   level: B1
   decided: {}
   skip: {}
+- id: v:schliefen
+  lemma: schliefen
+  pres:
+  - [schliefe]
+  - [schliefst]
+  - [schlieft]
+  - [schliefen]
+  - [schlieft]
+  - [schliefen]
+  past: [schloff, schliefte]
+  pp: [geschloffen, geschlieft]
+  aux: [sein]
+  sep: false
+  imp:
+  - [schliefe]
+  - [schlieft]
+  - [schliefen Sie]
+  ru: забираться (в нору), проскальзывать
+  en: slip, huddle under something
+  freq: 7000
+  level: B1
+  decided: {ru: 'llm:claude-opus-5-5:2026-11-28 — в словарях перевода нет'}
+  skip: {}
+- id: v:schliefen:2
+  lemma: schliefen
+  pres:
+  - [schliefe]
+  - [schliefst]
+  - [schlieft]
+  - [schliefen]
+  - [schlieft]
+  - [schliefen]
+  past: [schloff]
+  pp: [geschloffen]
+  aux: [sein]
+  sep: false
+  imp:
+  - [schleufe, schleuf]
+  - [schlieft, schliefet]
+  - [schliefen Sie]
+  ru: null
+  en: null
+  freq: 7000
+  level: null
+  decided: {}
+  skip: {}
 - id: v:schließen
   lemma: schließen
   pres:
@@ -761,6 +899,29 @@
   en: shut, close
   freq: 800
   level: A1
+  decided: {}
+  skip: {}
+- id: v:schlingen
+  lemma: schlingen
+  pres:
+  - [schlinge]
+  - [schlingst]
+  - [schlingt]
+  - [schlingen]
+  - [schlingt]
+  - [schlingen]
+  past: [schlang]
+  pp: [geschlungen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [schlinge, schling]
+  - [schlingt]
+  - [schlingen Sie]
+  ru: обвивать
+  en: tie, wrap
+  freq: 7000
+  level: B1
   decided: {}
   skip: {}
 - id: v:schlucken
@@ -1132,6 +1293,54 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:schrecken
+  lemma: schrecken
+  sense: пугать
+  pres:
+  - [schrecke]
+  - [schreckst]
+  - [schreckt]
+  - [schrecken]
+  - [schreckt]
+  - [schrecken]
+  past: [schreckte]
+  pp: [geschreckt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [schrecke, schreck]
+  - [schreckt]
+  - [schrecken Sie]
+  ru: пугать, пугаться
+  en: frighten
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:schrecken:2
+  lemma: schrecken
+  sense: разбудить
+  pres:
+  - [schrecke]
+  - [schrickst]
+  - [schrickt]
+  - [schrecken]
+  - [schreckt]
+  - [schrecken]
+  past: [schrak]
+  pp: [geschrocken]
+  aux: [sein]
+  sep: false
+  imp:
+  - [schrick]
+  - [schreckt]
+  - [schrecken Sie]
+  ru: разбудить
+  en: null
+  freq: 6000
+  level: null
+  decided: {}
+  skip: {}
 - id: v:schreiben
   lemma: schreiben
   pres:
@@ -1176,6 +1385,29 @@
   en: cry out, shriek
   freq: 700
   level: A2
+  decided: {}
+  skip: {}
+- id: v:schreiten
+  lemma: schreiten
+  pres:
+  - [schreite]
+  - [schreitest]
+  - [schreitet]
+  - [schreiten]
+  - [schreitet]
+  - [schreiten]
+  past: [schritt]
+  pp: [geschritten]
+  aux: [sein]
+  sep: false
+  imp:
+  - [schreit, schreite]
+  - [schreitet]
+  - [schreiten Sie]
+  ru: шагать, ступать
+  en: stride
+  freq: 2000
+  level: B1
   decided: {}
   skip: {}
 - id: v:schubsen
@@ -1293,6 +1525,29 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:schwellen
+  lemma: schwellen
+  pres:
+  - [schwelle]
+  - [schwillst]
+  - [schwillt]
+  - [schwellen]
+  - [schwellt]
+  - [schwellen]
+  past: [schwoll]
+  pp: [geschwollen]
+  aux: [sein]
+  sep: false
+  imp:
+  - [schwill]
+  - [schwellt]
+  - [schwellen Sie]
+  ru: пухнуть, опухать
+  en: swell
+  freq: 9000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:schwerfallen
   lemma: schwerfallen
   pres:
@@ -1337,6 +1592,52 @@
   en: swim
   freq: 2000
   level: A1
+  decided: {}
+  skip: {}
+- id: v:schwinden
+  lemma: schwinden
+  pres:
+  - [schwinde]
+  - [schwindest]
+  - [schwindet]
+  - [schwinden]
+  - [schwindet]
+  - [schwinden]
+  past: [schwand]
+  pp: [geschwunden]
+  aux: [sein]
+  sep: false
+  imp:
+  - [schwinde]
+  - [schwindet]
+  - [schwinden Sie]
+  ru: убывать
+  en: dwindle, diminish
+  freq: 11000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:schwingen
+  lemma: schwingen
+  pres:
+  - [schwinge]
+  - [schwingst]
+  - [schwingt]
+  - [schwingen]
+  - [schwingt]
+  - [schwingen]
+  past: [schwang]
+  pp: [geschwungen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [schwinge]
+  - [schwingt]
+  - [schwingen Sie]
+  ru: качаться, раскачиваться
+  en: swing
+  freq: 5000
+  level: B1
   decided: {}
   skip: {}
 - id: v:schwitzen
@@ -1868,6 +2169,29 @@
   level: B1
   decided: {}
   skip: {}
+- id: v:sieden
+  lemma: sieden
+  pres:
+  - [siede]
+  - [siedest]
+  - [siedet]
+  - [sieden]
+  - [siedet]
+  - [sieden]
+  past: [sott, siedete]
+  pp: [gesotten, gesiedet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [siede, sied]
+  - [siedet]
+  - [sieden Sie]
+  ru: кипятить, варить
+  en: boil
+  freq: 35000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:siegen
   lemma: siegen
   pres:
@@ -1957,6 +2281,29 @@
   ru: падать
   en: sink
   freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:sinnen
+  lemma: sinnen
+  pres:
+  - [sinne]
+  - [sinnst]
+  - [sinnt]
+  - [sinnen]
+  - [sinnt]
+  - [sinnen]
+  past: [sann]
+  pp: [gesonnen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [sinne]
+  - [sinnt]
+  - [sinnen Sie]
+  ru: думать
+  en: meditate, brood
+  freq: 2000
   level: B1
   decided: {}
   skip: {}
@@ -2121,6 +2468,29 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:speien
+  lemma: speien
+  pres:
+  - [speie]
+  - [speist]
+  - [speit]
+  - [speien]
+  - [speit]
+  - [speien]
+  past: [spie]
+  pp: [gespien]
+  aux: [haben]
+  sep: false
+  imp:
+  - [speie, spei]
+  - [speit]
+  - [speien Sie]
+  ru: плевать
+  en: spit
+  freq: 19000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:spenden
   lemma: spenden
   pres:
@@ -2190,6 +2560,52 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:spinnen
+  lemma: spinnen
+  pres:
+  - [spinne]
+  - [spinnst]
+  - [spinnt]
+  - [spinnen]
+  - [spinnt]
+  - [spinnen]
+  past: [spann]
+  pp: [gesponnen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [spinn]
+  - [spinnt]
+  - [spinnen Sie]
+  ru: прясть
+  en: spin
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:spleißen
+  lemma: spleißen
+  pres:
+  - [spleiße]
+  - [spleißt]
+  - [spleißt]
+  - [spleißen]
+  - [spleißt]
+  - [spleißen]
+  past: [spliss, spleißte]
+  pp: [gesplissen, gespleißt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [spleiß, spleiße]
+  - [spleißt]
+  - [spleißen Sie]
+  ru: колоть, щепать
+  en: splice
+  freq: 44000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:sprechen
   lemma: sprechen
   pres:
@@ -2211,6 +2627,53 @@
   en: speak, propose
   freq: 300
   level: A1
+  decided: {}
+  skip: {}
+- id: v:sprießen
+  lemma: sprießen
+  sense: прорастать
+  pres:
+  - [sprieße]
+  - [sprießt]
+  - [sprießt]
+  - [sprießen]
+  - [sprießt]
+  - [sprießen]
+  past: [spross]
+  pp: [gesprossen]
+  aux: [sein]
+  sep: false
+  imp:
+  - [sprieß]
+  - [sprießt]
+  - [sprießen Sie]
+  ru: прорастать, расти
+  en: sprout
+  freq: 20000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:sprießen:2
+  lemma: sprießen
+  pres:
+  - [sprieße]
+  - [sprießt]
+  - [sprießt]
+  - [sprießen]
+  - [sprießt]
+  - [sprießen]
+  past: [sprießte]
+  pp: [gesprießt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [sprieß, sprieße]
+  - [sprießt]
+  - [sprießen Sie]
+  ru: null
+  en: prop up
+  freq: 20000
+  level: null
   decided: {}
   skip: {}
 - id: v:springen
@@ -2649,6 +3112,29 @@
   en: die, perish
   freq: 300
   level: A1
+  decided: {}
+  skip: {}
+- id: v:stieben
+  lemma: stieben
+  pres:
+  - [stiebe]
+  - [stiebst]
+  - [stiebt]
+  - [stieben]
+  - [stiebt]
+  - [stieben]
+  past: [stob, stiebte]
+  pp: [gestoben, gestiebt]
+  aux: [sein, haben]
+  sep: false
+  imp:
+  - [stiebe]
+  - [stiebt]
+  - [stieben Sie]
+  ru: разлетаться, расеиваться
+  en: scatter, spray
+  freq: null
+  level: B1
   decided: {}
   skip: {}
 - id: v:stillen

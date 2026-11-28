@@ -804,6 +804,52 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:ringen
+  lemma: ringen
+  pres:
+  - [ringe]
+  - [ringst]
+  - [ringt]
+  - [ringen]
+  - [ringt]
+  - [ringen]
+  past: [rang]
+  pp: [gerungen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [ring]
+  - [ringt]
+  - [ringen Sie]
+  ru: бороться
+  en: wrestle
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:rinnen
+  lemma: rinnen
+  pres:
+  - [rinne]
+  - [rinnst]
+  - [rinnt]
+  - [rinnen]
+  - [rinnt]
+  - [rinnen]
+  past: [rann]
+  pp: [geronnen]
+  aux: [sein]
+  sep: false
+  imp:
+  - [rinn, rinne]
+  - [rinnt]
+  - [rinnen Sie]
+  ru: течь, струиться
+  en: flow, run
+  freq: 18000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:riskieren
   lemma: riskieren
   pres:

@@ -458,6 +458,29 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:verdrießen
+  lemma: verdrießen
+  pres:
+  - [verdrieße]
+  - [verdrießt]
+  - [verdrießt]
+  - [verdrießen]
+  - [verdrießt]
+  - [verdrießen]
+  past: [verdross]
+  pp: [verdrossen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verdrieß, verdrieße]
+  - [verdrießt]
+  - [verdrießen Sie]
+  ru: сердить, раздражать
+  en: irritate, annoy
+  freq: 49000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:verdächtigen
   lemma: verdächtigen
   pres:

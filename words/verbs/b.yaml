@@ -2004,6 +2004,29 @@
   level: B1
   decided: {}
   skip: {}
+- id: v:bersten
+  lemma: bersten
+  pres:
+  - [berste]
+  - [birst]
+  - [birst]
+  - [bersten]
+  - [berstet]
+  - [bersten]
+  past: [barst]
+  pp: [geborsten]
+  aux: [sein]
+  sep: false
+  imp:
+  - [birst]
+  - [berstet]
+  - [bersten Sie]
+  ru: трескаться, разрывать
+  en: burst, open )
+  freq: 28000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:beruhen
   lemma: beruhen
   pres:
@@ -3407,6 +3430,29 @@
   en: doubt
   freq: 3000
   level: A2
+  decided: {}
+  skip: {}
+- id: v:biegen
+  lemma: biegen
+  pres:
+  - [biege]
+  - [biegst]
+  - [biegt]
+  - [biegen]
+  - [biegt]
+  - [biegen]
+  past: [bog]
+  pp: [gebogen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [biege]
+  - [biegt]
+  - [biegen Sie]
+  ru: гнуть, сгибать
+  en: bend
+  freq: 5000
+  level: B1
   decided: {}
   skip: {}
 - id: v:bieten

@@ -132,5 +132,37 @@ class Merge(unittest.TestCase):
         self.assertEqual(new, [built[1]])
 
 
+def cls(lemma, pres, past, pp):
+    return sorted(verbs.verb_class(lemma, pres.split(', '), [past], [pp]))
+
+
+class Classes(unittest.TestCase):
+    """Класс глагола по формам (docs/data-model.md, «Глагол: классы»); тот же разбор будет в core на шаге 15."""
+    def test_weak(self):
+        self.assertEqual(cls('machen', 'mache, machst, macht, machen, macht, machen', 'machte', 'gemacht'), [])
+        self.assertEqual(cls('arbeiten', 'arbeite, arbeitest, arbeitet, arbeiten, arbeitet, arbeiten', 'arbeitete', 'gearbeitet'), [])
+        self.assertEqual(cls('einkaufen', 'kaufe ein, kaufst ein, kauft ein, kaufen ein, kauft ein, kaufen ein', 'kaufte ein', 'eingekauft'), [])
+        self.assertEqual(cls('wiedergutmachen', 'mache wieder gut, machst wieder gut, macht wieder gut, machen wieder gut, '
+                             'macht wieder gut, machen wieder gut', 'machte wieder gut', 'wiedergutgemacht'), [])
+        self.assertEqual(cls('becircen', 'becirce, becirct, becirct, becircen, becirct, becircen', 'becircte', 'becirct'), [])
+
+    def test_strong_and_mixed(self):
+        self.assertEqual(cls('bringen', 'bringe, bringst, bringt, bringen, bringt, bringen', 'brachte', 'gebracht'), ['strong'])
+        self.assertEqual(cls('heißen', 'heiße, heißt, heißt, heißen, heißt, heißen', 'hieß', 'geheißen'), ['strong'])
+        self.assertEqual(cls('aufstehen', 'stehe auf, stehst auf, steht auf, stehen auf, steht auf, stehen auf', 'stand auf', 'aufgestanden'), ['strong'])
+
+    def test_vowel(self):
+        self.assertEqual(cls('fahren', 'fahre, fährst, fährt, fahren, fahrt, fahren', 'fuhr', 'gefahren'), ['strong', 'vowel'])
+        self.assertEqual(cls('laufen', 'laufe, läufst, läuft, laufen, lauft, laufen', 'lief', 'gelaufen'), ['strong', 'vowel'])
+        self.assertEqual(cls('halten', 'halte, hältst, hält, halten, haltet, halten', 'hielt', 'gehalten'), ['strong', 'vowel'])
+        self.assertEqual(cls('stoßen', 'stoße, stößt, stößt, stoßen, stoßt, stoßen', 'stieß', 'gestoßen'), ['strong', 'vowel'])
+
+    def test_irregular_present(self):
+        self.assertEqual(cls('sein', 'bin, bist, ist, sind, seid, sind', 'war', 'gewesen'), ['pres', 'strong'])
+        self.assertEqual(cls('können', 'kann, kannst, kann, können, könnt, können', 'konnte', 'gekonnt'), ['pres', 'strong'])
+        # nimmst: смена гласной и согласной — и vowel, и pres
+        self.assertEqual(cls('nehmen', 'nehme, nimmst, nimmt, nehmen, nehmt, nehmen', 'nahm', 'genommen'), ['pres', 'strong', 'vowel'])
+
+
 if __name__ == '__main__':
     unittest.main()

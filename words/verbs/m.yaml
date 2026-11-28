@@ -437,6 +437,29 @@
   level: B1
   decided: {ru: 'llm:claude-opus-5-5:2026-11-28 — в словарях перевода нет'}
   skip: {}
+- id: v:misslingen
+  lemma: misslingen
+  pres:
+  - [misslinge]
+  - [misslingst]
+  - [misslingt]
+  - [misslingen]
+  - [misslingt]
+  - [misslingen]
+  past: [misslang]
+  pp: [misslungen]
+  aux: [sein]
+  sep: false
+  imp:
+  - [misslinge]
+  - [misslingt]
+  - [misslingen Sie]
+  ru: удаваться
+  en: fail
+  freq: 17000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:missverstehen
   lemma: missverstehen
   pres:

@@ -575,6 +575,53 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:weichen
+  lemma: weichen
+  sense: мокнуть
+  pres:
+  - [weiche]
+  - [weichst]
+  - [weicht]
+  - [weichen]
+  - [weicht]
+  - [weichen]
+  past: [wich]
+  pp: [gewichen]
+  aux: [sein]
+  sep: false
+  imp:
+  - [weiche]
+  - [weicht]
+  - [weichen Sie]
+  ru: мокнуть, вымачиваться
+  en: give way
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:weichen:2
+  lemma: weichen
+  pres:
+  - [weiche]
+  - [weichst]
+  - [weicht]
+  - [weichen]
+  - [weicht]
+  - [weichen]
+  past: [weichte]
+  pp: [geweicht]
+  aux: [haben, sein]
+  sep: false
+  imp:
+  - [weiche]
+  - [weicht]
+  - [weichen Sie]
+  ru: null
+  en: soften
+  freq: 4000
+  level: null
+  decided: {}
+  skip: {}
 - id: v:weigern
   lemma: weigern
   pres:
@@ -756,6 +803,29 @@
   ru: меняться
   en: turn
   freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:werben
+  lemma: werben
+  pres:
+  - [werbe]
+  - [wirbst]
+  - [wirbt]
+  - [werben]
+  - [werbt]
+  - [werben]
+  past: [warb]
+  pp: [geworben]
+  aux: [haben]
+  sep: false
+  imp:
+  - [wirb]
+  - [werbt]
+  - [werben Sie]
+  ru: вербовать, набирать
+  en: advertise
+  freq: 9000
   level: B1
   decided: {}
   skip: {}
@@ -1267,6 +1337,53 @@
   level: B1
   decided: {}
   skip: {}
+- id: v:winden
+  lemma: winden
+  sense: вить
+  pres:
+  - [winde]
+  - [windest]
+  - [windet]
+  - [winden]
+  - [windet]
+  - [winden]
+  past: [wand]
+  pp: [gewunden]
+  aux: [haben]
+  sep: false
+  imp:
+  - [winde]
+  - [windet]
+  - [winden Sie]
+  ru: вить
+  en: wind
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:winden:2
+  lemma: winden
+  pres:
+  - [winde]
+  - [windest]
+  - [windet]
+  - [winden]
+  - [windet]
+  - [winden]
+  past: [windete]
+  pp: [gewindet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [wind, winde]
+  - [windet]
+  - [winden Sie]
+  ru: null
+  en: be windy, blow
+  freq: 2000
+  level: null
+  decided: {}
+  skip: {}
 - id: v:wirken
   lemma: wirken
   pres:
@@ -1382,6 +1499,29 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:wringen
+  lemma: wringen
+  pres:
+  - [wringe]
+  - [wringst]
+  - [wringt]
+  - [wringen]
+  - [wringt]
+  - [wringen]
+  past: [wrang]
+  pp: [gewrungen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [wringe]
+  - [wringt]
+  - [wringen Sie]
+  ru: выжимать, отжимать
+  en: wring
+  freq: null
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:wundern
   lemma: wundern
   pres:
@@ -1402,6 +1542,29 @@
   ru: удивлять
   en: surprise
   freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:wägen
+  lemma: wägen
+  pres:
+  - [wäge]
+  - [wägst]
+  - [wägt]
+  - [wägen]
+  - [wägt]
+  - [wägen]
+  past: [wog, wägte]
+  pp: [gewogen, gewägt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [wäge]
+  - [wägt]
+  - [wägen Sie]
+  ru: взвешивать
+  en: weigh
+  freq: 8000
   level: B1
   decided: {}
   skip: {}

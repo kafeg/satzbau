@@ -504,6 +504,29 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:triefen
+  lemma: triefen
+  pres:
+  - [triefe]
+  - [triefst]
+  - [trieft]
+  - [triefen]
+  - [trieft]
+  - [triefen]
+  past: [troff, triefte]
+  pp: [getroffen, getrieft]
+  aux: [haben]
+  sep: false
+  imp:
+  - [trief, triefe]
+  - [trieft]
+  - [triefen Sie]
+  ru: капать
+  en: drip
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:trinken
   lemma: trinken
   pres:
@@ -594,6 +617,29 @@
   en: console, comfort
   freq: 5000
   level: A2
+  decided: {}
+  skip: {}
+- id: v:trügen
+  lemma: trügen
+  pres:
+  - [trüge]
+  - [trügst]
+  - [trügt]
+  - [trügen]
+  - [trügt]
+  - [trügen]
+  past: [trog]
+  pp: [getrogen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [trüg, trüge]
+  - [trügt]
+  - [trügen Sie]
+  ru: обманывать
+  en: deceive
+  freq: 18000
+  level: B1
   decided: {}
   skip: {}
 - id: v:tun

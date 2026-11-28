@@ -1,3 +1,50 @@
+- id: v:quellen
+  lemma: quellen
+  sense: просачиваться
+  pres:
+  - [quelle]
+  - [quillst]
+  - [quillt]
+  - [quellen]
+  - [quellt]
+  - [quellen]
+  past: [quoll]
+  pp: [gequollen]
+  aux: [sein]
+  sep: false
+  imp:
+  - [quill]
+  - [quellt]
+  - [quellen Sie]
+  ru: просачиваться
+  en: well, gush
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:quellen:2
+  lemma: quellen
+  pres:
+  - [quelle]
+  - [quellst]
+  - [quellt]
+  - [quellen]
+  - [quellt]
+  - [quellen]
+  past: [quellte]
+  pp: [gequellt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [quell, quelle]
+  - [quellt]
+  - [quellen Sie]
+  ru: null
+  en: soak
+  freq: 4000
+  level: null
+  decided: {}
+  skip: {}
 - id: v:quälen
   lemma: quälen
   pres:

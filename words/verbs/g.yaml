@@ -90,6 +90,29 @@
   level: B1
   decided: {}
   skip: {}
+- id: v:gedeihen
+  lemma: gedeihen
+  pres:
+  - [gedeihe]
+  - [gedeihst]
+  - [gedeiht]
+  - [gedeihen]
+  - [gedeiht]
+  - [gedeihen]
+  past: [gedieh]
+  pp: [gediehen]
+  aux: [sein]
+  sep: false
+  imp:
+  - [gedeihe, gedeih]
+  - [gedeiht]
+  - [gedeihen Sie]
+  ru: расти, развиваться
+  en: prosper, flourish
+  freq: 11000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:gedenken
   lemma: gedenken
   pres:
@@ -318,6 +341,29 @@
   en: be valid, be in effect
   freq: 2000
   level: A2
+  decided: {}
+  skip: {}
+- id: v:genesen
+  lemma: genesen
+  pres:
+  - [genese]
+  - [genest]
+  - [genest]
+  - [genesen]
+  - [genest]
+  - [genesen]
+  past: [genas]
+  pp: [genesen]
+  aux: [sein]
+  sep: false
+  imp:
+  - [genese]
+  - [genest]
+  - [genesen Sie]
+  ru: выздоравливать
+  en: recover
+  freq: 25000
+  level: B1
   decided: {}
   skip: {}
 - id: v:genießen
@@ -593,6 +639,29 @@
   ru: устар. выравнивать, ровнять
   en: closely resemble
   freq: 400
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:gleiten
+  lemma: gleiten
+  pres:
+  - [gleite]
+  - [gleitest]
+  - [gleitet]
+  - [gleiten]
+  - [gleitet]
+  - [gleiten]
+  past: [glitt]
+  pp: [geglitten]
+  aux: [sein]
+  sep: false
+  imp:
+  - [gleit, gleite]
+  - [gleitet]
+  - [gleiten Sie]
+  ru: скользить
+  en: float, glide
+  freq: 9000
   level: B1
   decided: {}
   skip: {}
@@ -916,6 +985,53 @@
   en: yawn
   freq: 11000
   level: B1
+  decided: {}
+  skip: {}
+- id: v:gären
+  lemma: gären
+  sense: бродить
+  pres:
+  - [gäre]
+  - [gärst]
+  - [gärt]
+  - [gären]
+  - [gärt]
+  - [gären]
+  past: [gor]
+  pp: [gegoren]
+  aux: [haben, sein]
+  sep: false
+  imp:
+  - [gäre]
+  - [gärt]
+  - [gären Sie]
+  ru: бродить
+  en: ferment, leaven
+  freq: 10000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:gären:2
+  lemma: gären
+  pres:
+  - [gäre]
+  - [gärst]
+  - [gärt]
+  - [gären]
+  - [gärt]
+  - [gären]
+  past: [gärte]
+  pp: [gegärt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [gär, gäre]
+  - [gärt]
+  - [gären Sie]
+  ru: null
+  en: bubble, seethe
+  freq: 10000
+  level: null
   decided: {}
   skip: {}
 - id: v:gönnen

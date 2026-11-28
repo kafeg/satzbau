@@ -1084,4 +1084,46 @@ B1:
   zusammenkommen: собираться
   aufbrauchen: null
   meistern: null
+  # закрытые списки сильных и неправильных (docs/data-model.md, «Глагол: классы») — вне первых 1500: B1
+  bersten: null
+  biegen: null
+  dingen: null
+  dreschen: null
+  dringen: null
+  fechten: null
+  gedeihen: null
+  genesen: null
+  gleiten: null
+  gären: null
+  misslingen: null
+  preisen: null
+  quellen: null
+  ringen: null
+  rinnen: null
+  saufen: null
+  scheißen: null
+  schelten: null
+  schinden: null
+  schliefen: null
+  schrecken: null
+  schreiten: null
+  schwinden: null
+  schlingen: null
+  schwellen: null
+  schwingen: null
+  sieden: null
+  sinnen: null
+  speien: null
+  spinnen: null
+  spleißen: null
+  sprießen: null
+  stieben: null
+  triefen: null
+  trügen: null
+  verdrießen: null
+  weichen: null
+  werben: null
+  winden: null
+  wringen: null
+  wägen: null
 # gebären: B1 — ранг Tatoeba 119 — почти весь от «geboren» (ich bin geboren); спряжение gebären — B1
