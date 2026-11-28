@@ -132,6 +132,15 @@ class Particle(unittest.TestCase):
         self.assertIsNone(morph.particle(gut, 'wiedergutmachen'))
 
 
+class Translations(unittest.TestCase):
+    def test_labels_and_bracket_fragments(self):
+        self.assertEqual(srcs.strip_labels('разг. папа'), 'папа')
+        self.assertEqual(srcs.strip_labels('мн. ч. сооружение, устройство'), 'сооружение, устройство')
+        self.assertEqual(srcs.strip_labels('снимать (деньги)'), 'снимать (деньги)')
+        self.assertEqual(srcs.ru_items('sich ~  подружиться', labels=True), ['подружиться'])
+        self.assertEqual(srcs.ru_items('bark ( at someone') + srcs.ru_items('something )'), ['bark'])
+
+
 class Merge(unittest.TestCase):
     def test_existing_kept_new_added(self):
         import lexicon

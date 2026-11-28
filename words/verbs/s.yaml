@@ -1034,8 +1034,8 @@
   - [schmecke, schmeck]
   - [schmeckt]
   - [schmecken Sie]
-  ru: пробовать
-  en: taste, smack
+  ru: иметь вкус, быть по вкусу
+  en: taste
   freq: 2000
   level: A1
   decided: {}
@@ -1173,7 +1173,7 @@
   - [schmink]
   - [schminkt]
   - [schminken Sie]
-  ru: красить (лицо)
+  ru: краситься
   en: make up
   freq: 11000
   level: A2
@@ -1865,7 +1865,7 @@
   - [schätze, schätz]
   - [schätzt]
   - [schätzen Sie]
-  ru: оценивать (приблизительно)
+  ru: ценить, оценивать
   en: to assess, to guess
   freq: 1000
   level: A2
@@ -2142,8 +2142,8 @@
   - [setz, setze]
   - [setzt]
   - [setzen Sie]
-  ru: ставить
-  en: sit, seat
+  ru: садиться
+  en: sit down
   freq: 300
   level: A1
   decided: {}
@@ -3064,7 +3064,7 @@
   - [steck]
   - [steckt]
   - [stecken Sie]
-  ru: помещать
+  ru: вставлять, засовывать
   en: insert, stick
   freq: 500
   level: A2
@@ -3271,8 +3271,8 @@
   - [stimm, stimme]
   - [stimmt]
   - [stimmen Sie]
-  ru: настраивать
-  en: tune
+  ru: быть верным, соответствовать
+  en: be correct, be spot on
   freq: 300
   level: A1
   decided: {}

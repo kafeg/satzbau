@@ -761,7 +761,6 @@
   skip: {}
 - id: v:abschieben
   lemma: abschieben
-  sense: выдворять
   pres:
   - [schiebe ab]
   - [schiebst ab]
@@ -783,6 +782,7 @@
   level: B1
   decided: {ru: 'ruwikt: выдворять (запись ruwikt без форм); enwikt schob ab — to deport (from a country), у dewikt — запись с haben: deport'}
   skip: {}
+  sense: выдворять
 - id: v:abschieben:2
   lemma: abschieben
   sense: убраться
@@ -1100,11 +1100,11 @@
   - [trockne ab]
   - [trocknet ab]
   - [trocknen Sie ab]
-  ru: вытирать
+  ru: вытираться, вытирать
   en: dry, dry up
   freq: 20000
   level: A2
-  decided: {}
+  decided: {ru: 'возвратное: с sich 12 из 14 фраз Tatoeba с глаголом; словари дают только невозвратный перевод «вытирать»'}
   skip: {}
 - id: v:abwarten
   lemma: abwarten
@@ -1238,7 +1238,7 @@
   - [achte]
   - [achtet]
   - [achten Sie]
-  ru: уважать
+  ru: обращать внимание, уважать
   en: respect
   freq: 2000
   level: A2
@@ -1422,7 +1422,7 @@
   - [amüsiere, amüsier]
   - [amüsiert]
   - [amüsieren Sie]
-  ru: развлекать
+  ru: развлекаться
   en: amuse, entertain
   freq: 3000
   level: A2
@@ -2205,8 +2205,8 @@
   - [melde an]
   - [meldet an]
   - [melden Sie an]
-  ru: регистрировать, прописывать
-  en: announce
+  ru: регистрироваться, записываться
+  en: register, enroll
   freq: 5000
   level: A2
   decided: {}
@@ -2481,11 +2481,11 @@
   - [schnalle an]
   - [schnallt an]
   - [schnallen Sie an]
-  ru: пристёгивать
+  ru: пристёгиваться
   en: buckle on
   freq: 9000
   level: A2
-  decided: {}
+  decided: {ru: 'возвратное: с sich 12 из 17 фраз Tatoeba с глаголом; словари дают только невозвратный перевод «пристегивать»'}
   skip: {}
 - id: v:anschreiben
   lemma: anschreiben
@@ -3563,7 +3563,7 @@
   - [heitert auf]
   - [heitern Sie auf]
   ru: развеселить, проясниться
-  en: to cheer  up
+  en: to cheer up
   freq: 10000
   level: B1
   decided: {}
@@ -3792,8 +3792,8 @@
   - [nimm auf]
   - [nehmt auf]
   - [nehmen Sie auf]
-  ru: поднимать, брать
-  en: pick up
+  ru: записывать, принимать
+  en: take up, include
   freq: 2000
   level: A2
   decided: {}

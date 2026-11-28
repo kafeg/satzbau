@@ -80,7 +80,7 @@
   gender: [f]
   plural: [Haftungen]
   gen_sg: [Haftung]
-  ru: юр. материальная ответственность, порука
+  ru: материальная ответственность, порука
   en: liability, guarantee
   freq: 30000
   level: B1
@@ -480,7 +480,7 @@
   gender: [n]
   plural: [Hausmittel]
   gen_sg: [Hausmittels]
-  ru: домашнее  средство
+  ru: домашнее средство
   en: home remedy, domestic remedy
   freq: null
   level: B1
@@ -756,7 +756,7 @@
   gender: [m]
   plural: [Hilferufe]
   gen_sg: [Hilferufes, Hilferufs]
-  ru: крик  о помощи, зов на помощь
+  ru: крик о помощи, зов на помощь
   en: appeal for help, cry for help
   freq: 17000
   level: B1
@@ -855,7 +855,7 @@
   gender: [n]
   plural: [Hochländer, Hochlande]
   gen_sg: [Hochlandes, Hochlands]
-  ru: геогр. нагорье
+  ru: нагорье
   en: highlands
   freq: 31000
   level: B1

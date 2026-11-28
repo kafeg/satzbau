@@ -319,11 +319,12 @@
   - [meld um, melde um]
   - [meldet um]
   - [melden Sie um]
-  ru: переадресовать
+  ru: перерегистрировать (место жительства)
   en: to re-register
   freq: null
   level: A2
-  decided: {en: 'llm:claude-opus-5-5:2026-11-28 — в словарях перевода нет'}
+  decided: {en: 'llm:claude-opus-5-5:2026-11-28 — в словарях перевода нет', ru: 'llm:claude-opus-5-5:2026-11-28 — в словарях только «переадресовать»; enwikt: to report a change (to an authority) — смена
+      адреса в регистрации'}
   skip: {}
 - id: v:umrühren
   lemma: umrühren
@@ -722,7 +723,6 @@
   skip: {}
 - id: v:unterlaufen
   lemma: unterlaufen
-  sense: вкрадываться
   pres:
   - [unterlaufe]
   - [unterläufst]
@@ -745,6 +745,7 @@
   decided: {ru: 'ruwikt: вкрадываться, случаться (запись ruwikt без форм); enwikt unterlief — to crop up (of a mistake); «бежать подо что-л.» — lief unter', en: 'enwikt unterlief, второе значение; в Tatoeba
       unterlaufen почти только «Fehler unterlaufen» (46 из 53 фраз)'}
   skip: {}
+  sense: вкрадываться
 - id: v:unterlaufen:2
   lemma: unterlaufen
   pres:
@@ -855,7 +856,7 @@
   - [unterscheide]
   - [unterscheidet]
   - [unterscheiden Sie]
-  ru: отличать
+  ru: отличаться
   en: distinguish, tell apart
   freq: 2000
   level: A2
@@ -1049,7 +1050,6 @@
   skip: {}
 - id: v:unterziehen
   lemma: unterziehen
-  sense: подвергать
   pres:
   - [unterziehe]
   - [unterziehst]
@@ -1071,6 +1071,7 @@
   level: B1
   decided: {ru: 'ruwikt: подвергать, sich ~ подвергаться (запись ruwikt без форм); enwikt unterzog — to subject, to undergo; «подтягивать» — zog unter'}
   skip: {}
+  sense: подвергать
 - id: v:unterziehen:2
   lemma: unterziehen
   pres:
@@ -1469,7 +1470,6 @@
   skip: {}
 - id: v:überlassen
   lemma: überlassen
-  sense: уступать
   pres:
   - [überlasse]
   - [überlässt]
@@ -1491,6 +1491,7 @@
   level: A2
   decided: {ru: 'ruwikt: уступать (запись ruwikt без форм); enwikt überließ — to relinquish, to leave (something) up to (someone)'}
   skip: {}
+  sense: уступать
 - id: v:überlassen:2
   lemma: überlassen
   pres:
@@ -1770,7 +1771,6 @@
   skip: {}
 - id: v:übersehen
   lemma: übersehen
-  sense: не замечать
   pres:
   - [übersehe]
   - [übersiehst]
@@ -1792,6 +1792,7 @@
   level: B1
   decided: {ru: 'ruwikt: не замечать, пропускать (запись ruwikt без форм); enwikt übersah — to overlook, disregard; «обозревать» — значение «überblicken», enwikt его у übersah не даёт'}
   skip: {}
+  sense: не замечать
 - id: v:übersehen:2
   lemma: übersehen
   pres:
@@ -1913,7 +1914,6 @@
   skip: {}
 - id: v:übersteigen
   lemma: übersteigen
-  sense: превышать
   pres:
   - [übersteige]
   - [übersteigst]
@@ -1935,6 +1935,7 @@
   level: B1
   decided: {ru: 'ruwikt: превышать, превосходить (запись ruwikt без форм); enwikt überstieg — to exceed; «перелезать» — stieg über'}
   skip: {}
+  sense: превышать
 - id: v:übersteigen:2
   lemma: übersteigen
   pres:

@@ -341,8 +341,9 @@ def record(pos, i, e, lemma, n, info, taught, line, ctx):
     if n > 1 and ru:
         rec['sense'] = srcs.ru_items(ru)[0]
     rec.update(pos.fields(rid, e, lemma, line, ctx))
-    rec['ru'] = ru
-    rec['en'] = pick_en(pos, e, [g for c in pos.match(e, line['enwikt'], line) for g in c['en']], own, ru)
+    # пометы ruwikt («разг. папа») — только в выписке: выбор перевода по ним не меняется
+    rec['ru'] = srcs.strip_labels(ru)
+    rec['en'] = srcs.strip_labels(pick_en(pos, e, [g for c in pos.match(e, line['enwikt'], line) for g in c['en']], own, ru))
     rec['freq'] = srcs.bucket(line['rank'])
     rec['level'] = info.get('lv') if taught else None
     rec['decided'] = {}

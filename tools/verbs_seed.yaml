@@ -36,13 +36,13 @@ A1:
   erwarten: ожидать, ждать
   ansehen: смотреть, посмотреть
   ändern: изменять, менять
-  stimmen: настраивать
+  stimmen: быть верным, соответствовать
   versprechen: обещать
   nennen: называть
   küssen: целовать
   benutzen: пользоваться, использовать
   geschehen: случаться
-  ziehen: переезжать
+  ziehen: тянуть
   führen: приводить, вести
   interessieren: интересовать
   annehmen: принимать
@@ -70,14 +70,21 @@ A1:
   bemerken: замечать
   erkennen: узнать
   bauen: построить
-  verstecken: прятать, прятатся
-  brechen: сломить
+  verstecken: прятаться, прятать
+  brechen: ломать
   töten: убить
   leisten: позволить себе
   träumen: мечтать
   unterhalten: беседовать
   ausmachen: выключать
   leidtun: null
+  # поправки значения у отбора v1 (уровень — из v1): значение уровня по переводам людей Tatoeba и доле sich
+  schmecken: иметь вкус, быть по вкусу
+  beschweren: пожаловаться
+  halten: держать, останавливаться
+  setzen: садиться
+  wiegen: весить, взвешивать
+  fühlen: чувствовать себя, чувствовать
 A2:
   verschwinden: исчезать
   anschauen: смотреть
@@ -88,7 +95,7 @@ A2:
   lächeln: улыбаться
   trauen: доверять
   erhalten: получать
-  stecken: null
+  stecken: вставлять, засовывать
   wiedersehen: снова увидеться
   fressen: есть
   zwingen: заставить, заставлять
@@ -96,17 +103,17 @@ A2:
   gelingen: получаться
   aufhalten: задерживать
   raten: посоветовать
-  bewegen: двигать
+  bewegen: двигаться
   beeindrucken: произвести впечатление
   reichen: хватать
   stören: мешать
   abschließen: закончить
-  vorkommen: null
+  vorkommen: случаться, происходить
   weggehen: уходить
   gewöhnen: привыкать, привыкнуть
   handeln: действовать, поступать
   betrachten: смотреть на что-либо
-  unterscheiden: отличать
+  unterscheiden: отличаться
   sorgen: беспокоиться
   wehtun: болеть
   geraten: null
@@ -114,7 +121,7 @@ A2:
   wecken: будить
   besitzen: владеть, иметь
   behalten: null
-  weigern: отказывать
+  weigern: отказываться
   wiederkommen: вернуться
   vorbeikommen: зайти
   benötigen: нуждаться
@@ -124,10 +131,10 @@ A2:
   schreien: кричать
   anlügen: лгать
   begegnen: встретить, встречать
-  achten: уважать
+  achten: обращать внимание, уважать
   überlegen: подумать
   herkommen: приходить
-  mitkommen: null
+  mitkommen: идти вместе, сопровождать
   stattfinden: состояться
   planen: планировать
   mitteilen: сообщить
@@ -135,7 +142,7 @@ A2:
   anbieten: предлагать
   enden: заканчиваться, кончаться
   anhalten: остановиться
-  verlangen: просить
+  verlangen: требовать, просить
   kämpfen: бороться, сражаться
   fassen: null
   betreten: входить, заходить
@@ -146,7 +153,7 @@ A2:
   begleiten: сопровождать, провожать
   treten: ступать
   schwerfallen: null
-  benehmen: null
+  benehmen: вести себя
   zumachen: закрывать
   gelten: считаться
   beenden: закончить
@@ -180,9 +187,9 @@ A2:
   entdecken: обнаружить
   hinterlassen: оставлять
   hinzufügen: добавлять
-  aufnehmen: null
+  aufnehmen: записывать, принимать
   verursachen: вызывать
-  nachsehen: смотреть сквозь пальцы
+  nachsehen: проверять, справляться
   schweigen: молчать
   ertragen: терпеть, выносить
   befolgen: последовать, следовать
@@ -214,16 +221,16 @@ A2:
   existieren: существовать
   abhängen: зависеть
   überreden: null
-  verbergen: скрываться
+  verbergen: скрывать, прятать
   verirren: заблудиться, потеряться
   verwechseln: путать
   zerbrechen: ломаться
   abreisen: уезжать
   wagen: сметь
-  betrügen: изменить
+  betrügen: обманывать, изменить
   vergeben: прощать
   festnehmen: null
-  entkommen: null
+  entkommen: бежать, скрываться
   erfinden: изобретать
   beschützen: защищать
   verschwenden: тратить зря
@@ -242,8 +249,8 @@ A2:
   eintreten: войти
   klopfen: стучать
   ausführen: выполнить / выполнять
-  bereiten: доставить
-  entfernen: удаляться
+  bereiten: готовить, доставлять
+  entfernen: удалять, удаляться
   vorziehen: предпочитать
   hinlegen: положить
   empfinden: испытывать, чувствовать
@@ -252,7 +259,7 @@ A2:
   konzentrieren: null
   füllen: наполнять
   akzeptieren: принять, принимать
-  amüsieren: null
+  amüsieren: развлекаться
   abhalten: null
   neigen: склонять
   verhaften: null
@@ -263,6 +270,15 @@ A2:
   verhalten: вести себя
   respektieren: уважать
   aufsetzen: null
+  # поправки значения у отбора v1 (уровень — из v1): значение уровня по переводам людей Tatoeba и доле sich
+  bewerben: подавать заявление
+  anmelden: регистрироваться, записываться
+  drehen: вращаться, поворачиваться
+  einigen: договориться, согласиться
+  schätzen: ценить, оценивать
+  verschieben: откладывать, переносить
+  schminken: краситься
+  zunehmen: поправляться, увеличиваться
 B1:
   bieten: предлагать
   gebären: родить

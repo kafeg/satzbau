@@ -600,7 +600,6 @@
   skip: {}
 - id: v:weichen
   lemma: weichen
-  sense: уступать
   pres:
   - [weiche]
   - [weichst]
@@ -623,6 +622,7 @@
   decided: {ru: 'llm:claude-opus-5-5:2026-11-28 — у записи wich (enwikt: to move farther away, to make room, to yield) русского перевода в словарях нет; «мокнуть» у ruwikt — без форм, это weichte (enwikt:
       to soften)'}
   skip: {}
+  sense: уступать
 - id: v:weichen:2
   lemma: weichen
   pres:
@@ -663,7 +663,7 @@
   - [weiger]
   - [weigert]
   - [weigern Sie]
-  ru: отказывать
+  ru: отказываться
   en: refuse, decline
   freq: 3000
   level: A2
@@ -1170,7 +1170,7 @@
   - [habt wieder]
   - [haben Sie wieder]
   ru: получить обратно
-  en: have  back
+  en: have back
   freq: 6000
   level: B1
   decided: {}
@@ -1293,7 +1293,7 @@
   skip: {}
 - id: v:wiegen
   lemma: wiegen
-  sense: взвешивать
+  sense: весить
   pres:
   - [wiege]
   - [wiegst]
@@ -1309,7 +1309,7 @@
   - [wieg, wiege]
   - [wiegt]
   - [wiegen Sie]
-  ru: взвешивать
+  ru: весить, взвешивать
   en: weigh
   freq: 6000
   level: A1

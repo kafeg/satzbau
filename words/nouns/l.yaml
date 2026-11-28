@@ -238,7 +238,7 @@
   gender: [f]
   plural: [Laufzeiten]
   gen_sg: [Laufzeit]
-  ru: срок действия, техн. продолжительность хода
+  ru: срок действия, продолжительность хода
   en: time
   freq: 50000
   level: A2

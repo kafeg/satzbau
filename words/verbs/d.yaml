@@ -567,8 +567,8 @@
   - [drehe, dreh]
   - [dreht]
   - [drehen Sie]
-  ru: снимать (фильм)
-  en: shoot
+  ru: вращаться, поворачиваться
+  en: turn, spin
   freq: 900
   level: A2
   decided: {}
@@ -759,7 +759,6 @@
   skip: {}
 - id: v:durchfallen
   lemma: durchfallen
-  sense: провалиться
   pres:
   - [falle durch]
   - [fällst durch]
@@ -781,6 +780,7 @@
   level: B1
   decided: {ru: 'ruwikt: провалиться (запись ruwikt без форм); enwikt fiel durch — to fail, to not pass'}
   skip: {}
+  sense: провалиться
 - id: v:durchfallen:2
   lemma: durchfallen
   pres:
@@ -829,7 +829,6 @@
   skip: {}
 - id: v:durchgehen
   lemma: durchgehen
-  sense: проходить
   pres:
   - [gehe durch]
   - [gehst durch]
@@ -851,6 +850,7 @@
   level: B1
   decided: {ru: 'ruwikt: проходить, проникать (запись ruwikt без форм); enwikt ging durch — to go through'}
   skip: {}
+  sense: проходить
 - id: v:durchgehen:2
   lemma: durchgehen
   pres:
@@ -991,7 +991,6 @@
   skip: {}
 - id: v:durchschneiden
   lemma: durchschneiden
-  sense: прорезать
   pres:
   - [durchschneide]
   - [durchschneidest]
@@ -1013,6 +1012,7 @@
   level: B1
   decided: {ru: 'ruwikt: прорезать, перерезать (запись ruwikt без форм); enwikt durchschnitt — to cut through'}
   skip: {}
+  sense: прорезать
 - id: v:durchschneiden:2
   lemma: durchschneiden
   pres:
@@ -1038,7 +1038,6 @@
   skip: {}
 - id: v:durchsetzen
   lemma: durchsetzen
-  sense: проводить
   pres:
   - [setze durch]
   - [setzt durch]
@@ -1060,6 +1059,7 @@
   level: B1
   decided: {ru: 'ruwikt: проводить, осуществлять (запись ruwikt без форм); enwikt setzte durch — to enforce, to assert oneself'}
   skip: {}
+  sense: проводить
 - id: v:durchsetzen:2
   lemma: durchsetzen
   pres:

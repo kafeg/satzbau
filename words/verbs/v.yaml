@@ -153,8 +153,8 @@
   - [verbirg]
   - [verbergt]
   - [verbergen Sie]
-  ru: скрываться
-  en: hide
+  ru: скрывать, прятать
+  en: hide, conceal
   freq: 3000
   level: A2
   decided: {}
@@ -1211,7 +1211,7 @@
   - [verlange]
   - [verlangt]
   - [verlangen Sie]
-  ru: просить
+  ru: требовать, просить
   en: demand, to request
   freq: 900
   level: A2
@@ -1947,7 +1947,7 @@
   - [verschiebe]
   - [verschiebt]
   - [verschieben Sie]
-  ru: сдвигать / сдвинуть, передвигать / передвинуть
+  ru: откладывать, переносить
   en: move
   freq: 3000
   level: A2
@@ -2476,7 +2476,7 @@
   - [verstecke]
   - [versteckt]
   - [verstecken Sie]
-  ru: прятать, прятатся
+  ru: прятаться, прятать
   en: hide
   freq: 900
   level: A1
@@ -3674,8 +3674,8 @@
   - [komm vor]
   - [kommt vor]
   - [kommen Sie vor]
-  ru: быть, существовать
-  en: exist
+  ru: случаться, происходить
+  en: occur
   freq: 4000
   level: A2
   decided: {}

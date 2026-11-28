@@ -176,11 +176,11 @@
   - [ziehe, zieh]
   - [zieht]
   - [ziehen Sie]
-  ru: переезжать
-  en: roam, wander
+  ru: тянуть
+  en: pull, draw
   freq: 500
   level: A1
-  decided: {}
+  decided: {en: 'dewikt: «pull tow» — два слова без запятой (pull, tow); enwikt: to pull, to draw'}
   skip: {}
 - id: v:zitieren
   lemma: zitieren
@@ -567,7 +567,7 @@
   - [nimm zu]
   - [nehmt zu]
   - [nehmen Sie zu]
-  ru: прибавляться
+  ru: поправляться, увеличиваться
   en: increase
   freq: 7000
   level: A2
@@ -912,11 +912,11 @@
   - [ruf zurück, rufe zurück]
   - [ruft zurück]
   - [rufen Sie zurück]
-  ru: кричать в ответ, откликаться
+  ru: перезванивать
   en: call back
   freq: 4000
   level: A2
-  decided: {}
+  decided: {ru: 'llm:claude-opus-5-5:2026-11-28 — в словарях «кричать в ответ», «откликаться», «звать назад»; основное значение — по телефону (enwikt: to call back, to ring back; dewikt: call back)'}
   skip: {}
 - id: v:zurückschreiben
   lemma: zurückschreiben

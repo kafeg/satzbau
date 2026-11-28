@@ -58,7 +58,7 @@
   gender: [m]
   plural: [Fahrersitze]
   gen_sg: [Fahrersitzes]
-  ru: сиденье водителя машины, устар. козлы
+  ru: сиденье водителя машины, козлы
   en: driver's seat
   freq: 27000
   level: A1
@@ -832,7 +832,7 @@
   plural: [Flugzeuge]
   gen_sg: [Flugzeuges, Flugzeugs]
   ru: самолёт
-  en: airplane, aeroplane  aircraft
+  en: airplane, aeroplane aircraft
   freq: 2000
   level: A1
   decided: {}

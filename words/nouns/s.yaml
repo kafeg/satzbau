@@ -36,7 +36,7 @@
   gender: [f]
   plural: [Sachbeschädigungen]
   gen_sg: [Sachbeschädigung]
-  ru: повреждение  чужого имущества
+  ru: повреждение чужого имущества
   en: property damage, vandalism
   freq: 32000
   level: B1
@@ -157,7 +157,7 @@
   gender: [m]
   plural: [Sanitäter]
   gen_sg: [Sanitäters]
-  ru: мед. санитар
+  ru: санитар
   en: paramedic
   freq: 6000
   level: A1
@@ -489,7 +489,7 @@
   gender: [m]
   plural: [Schlaganfälle]
   gen_sg: [Schlaganfalles, Schlaganfalls]
-  ru: мед. инсульт, апоплексия
+  ru: инсульт, апоплексия
   en: stroke
   freq: 7000
   level: B1
@@ -666,7 +666,7 @@
   gender: [f]
   plural: [Schnittstellen]
   gen_sg: [Schnittstelle]
-  ru: информ. интерфейс
+  ru: интерфейс
   en: interface
   freq: 29000
   level: B1
@@ -790,7 +790,7 @@
   gender: [f]
   plural: [Schraubenmuttern]
   gen_sg: [Schraubenmutter]
-  ru: техн. гайка
+  ru: гайка
   en: nut, female screw
   freq: null
   level: B1
@@ -1332,7 +1332,7 @@
   gender: [f]
   plural: [Sirenen]
   gen_sg: [Sirene]
-  ru: мифол. сирена, морская нимфа
+  ru: сирена, морская нимфа
   en: siren
   freq: 5000
   level: A2
@@ -1794,7 +1794,7 @@
   gender: [m]
   plural: [Spielstände]
   gen_sg: [Spielstandes, Spielstands]
-  ru: спорт. счёт очков
+  ru: счёт очков
   en: score
   freq: 36000
   level: B1
@@ -2548,7 +2548,7 @@
   gender: [n]
   plural: []
   gen_sg: [Strafrechtes, Strafrechts]
-  ru: юр. уголовное право
+  ru: уголовное право
   en: criminal law
   freq: 31000
   level: B1
@@ -2790,7 +2790,7 @@
   gender: [f]
   plural: [Suchmaschinen]
   gen_sg: [Suchmaschine]
-  ru: комп. поисковая система
+  ru: поисковая система
   en: search engine
   freq: 31000
   level: A2

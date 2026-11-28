@@ -129,7 +129,8 @@ def pool(ev, lang):
         out |= {srcs.norm(x) for x in ev.get('freedict', [])}
     else:
         out |= {srcs.norm(x) for e in ev.get('enwikt', []) for g in e.get('en', []) for x in srcs.ru_items(g)}
-    return out
+    # в записи перевод без помет ruwikt (srcs.strip_labels): «разг. папа» подтверждает «папа»
+    return out | {srcs.norm(y) for x in out if (y := srcs.strip_labels(x))}
 
 
 def check_translations(w, ev, err):

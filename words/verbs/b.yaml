@@ -1651,7 +1651,7 @@
   - [benimm]
   - [benehmt]
   - [benehmen Sie]
-  ru: лишать, отнимать
+  ru: вести себя
   en: behave
   freq: 2000
   level: A2
@@ -1866,7 +1866,7 @@
   skip: {}
 - id: v:bereiten
   lemma: bereiten
-  sense: доставить
+  sense: готовить
   pres:
   - [bereite]
   - [bereitest]
@@ -1882,8 +1882,8 @@
   - [bereite]
   - [bereitet]
   - [bereiten Sie]
-  ru: доставить
-  en: cause
+  ru: готовить, доставлять
+  en: prepare, get something ready
   freq: 600
   level: A2
   decided: {}
@@ -2274,8 +2274,8 @@
   - [beschwere]
   - [beschwert]
   - [beschweren Sie]
-  ru: утяжелять
-  en: weight down
+  ru: пожаловаться
+  en: complain
   freq: 3000
   level: A1
   decided: {}
@@ -2964,8 +2964,8 @@
   - [betrüge, betrüg]
   - [betrügt]
   - [betrügen Sie]
-  ru: изменить
-  en: cheat
+  ru: обманывать, изменить
+  en: betray, deceive
   freq: 2000
   level: A2
   decided: {}
@@ -3133,7 +3133,7 @@
   skip: {}
 - id: v:bewegen
   lemma: bewegen
-  sense: двигать
+  sense: двигаться
   pres:
   - [bewege]
   - [bewegst]
@@ -3149,7 +3149,7 @@
   - [bewege, beweg]
   - [bewegt]
   - [bewegen Sie]
-  ru: двигать
+  ru: двигаться
   en: move
   freq: 700
   level: A2
@@ -3219,7 +3219,7 @@
   - [bewirb]
   - [bewerbt]
   - [bewerben Sie]
-  ru: добиваться
+  ru: подавать заявление
   en: apply
   freq: 6000
   level: A2
@@ -3863,7 +3863,7 @@
   - [brich]
   - [brecht]
   - [brechen Sie]
-  ru: сломить
+  ru: ломать
   en: break
   freq: 800
   level: A1

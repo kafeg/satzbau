@@ -38,11 +38,11 @@
   - [parke]
   - [parkt]
   - [parken Sie]
-  ru: ставить
+  ru: парковать, ставить (машину)
   en: park
   freq: 2000
   level: A1
-  decided: {}
+  decided: {ru: 'llm:claude-opus-5-5:2026-11-28 — в словарях только «ставить», «поставить на стоянке»; Tatoeba: «парк…» в 15 из 65 переводов людей, «став…» — ни в одном'}
   skip: {}
 - id: v:passen
   lemma: passen
@@ -230,7 +230,6 @@
   skip: {}
 - id: v:platzen
   lemma: platzen
-  sense: лопаться
   pres:
   - [platze]
   - [platzt]
@@ -252,6 +251,7 @@
   level: B1
   decided: {ru: 'ruwikt: лопаться, лопнуть (запись ruwikt без форм); dewikt — запись с sein: burst'}
   skip: {}
+  sense: лопаться
 - id: v:platzen:2
   lemma: platzen
   pres:

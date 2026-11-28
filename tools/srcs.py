@@ -57,6 +57,22 @@ def enwikt_gender(r):
     return out
 
 
+# пометы ruwikt перед переводом: «разг.», «мн. ч.», «ж.-д.», «sich ~», управление «G», «auf A»
+LABELS = re.compile(r'^(?:(?:[а-яё-]+\.|sich ~|(?:[a-zäöü]+ )?[GDA]\b)\s*)+')
+
+
+def strip_labels(text):
+    """Перевод записи без помет ruwikt и лишних пробелов; слова, порядок и скобки — те же."""
+    out = []
+    for x in (text or '').split(','):
+        x = re.sub(r'\s+', ' ', x).strip()
+        if re.search('[а-яё]', x):
+            x = LABELS.sub('', x)
+        if x and x not in out:
+            out.append(x)
+    return ', '.join(out) or None
+
+
 def ru_items(text, labels=False):
     """«скамья, скамейка; парта» → ['скамья', 'скамейка', 'парта']: только короткие слова. labels — снять пометы
     ruwikt перед переводом («разг.», «ж.-д.», «sich ~», управление «G», «auf A») и лишние пробелы."""
@@ -66,7 +82,7 @@ def ru_items(text, labels=False):
         # обрывок скобки, разрезанной по запятой источником: «bark ( at someone», «something )»
         x = re.sub(r'\(.*$|^[^(]*\)', '', x).strip()
         if labels and re.search('[а-яё]', x):
-            x = re.sub(r'\s+', ' ', re.sub(r'^(?:(?:[а-яё-]+\.|sich ~|(?:[a-zäöü]+ )?[GDA]\b)\s*)+', '', x))
+            x = re.sub(r'\s+', ' ', LABELS.sub('', x))
         if x and len(x.split()) <= 3 and x not in out:
             out.append(x)
     return out

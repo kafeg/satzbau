@@ -166,7 +166,9 @@ GENDER = {'Masc': 'm', 'Fem': 'f', 'Neut': 'n'}
 
 
 def stem(x):
-    return srcs.norm(x)[:max(3, len(x) - 2)]
+    """Основа для поиска в переводе: без -ся/-сь и двух последних букв («двигаться» ~ «двигайся», «матери» ~ «мать»)."""
+    x = re.sub(r'(ся|сь)$', '', srcs.norm(x))
+    return x[:max(3, len(x) - 2)]
 
 
 def in_translation(w, tr, lang):

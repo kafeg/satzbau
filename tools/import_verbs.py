@@ -39,11 +39,13 @@ class Verb(lexicon.Pos):
     taught_first_word = True
 
     def seed(self):
-        """Отбор v1, потом tools/verbs_seed.yaml: уровень и подсказка значения — решения (docs/data-model.md)."""
+        """Отбор v1, потом tools/verbs_seed.yaml: уровень и подсказка значения — решения (docs/data-model.md);
+        подсказка из файла сильнее подсказки v1."""
         out = {w: {'lv': v['lv'], 'ru': v.get('ru')} for w, v in lexicon.v1('content/build/verbs.json').items()}
         for lv, ws in lexicon.seed_yaml('verbs_seed.yaml').items():
             for w, ru in ws.items():
-                out.setdefault(w, {'lv': lv, 'ru': ru})
+                # глагол отбора v1 в файле — поправка значения: уровень остаётся из v1
+                out.setdefault(w, {'lv': lv})['ru'] = ru
         return out
 
     def match(self, e, cands, line):
