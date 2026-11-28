@@ -1466,3 +1466,58 @@ main.themes > * + * {
   margin-bottom: var(--s2);
   font: inherit;
 }
+
+/* первая загрузка базы: полоса с процентами; размер неизвестен — бегущая полоса без цифр */
+main.load {
+  flex: 1;
+  justify-content: center;
+  gap: 14px;
+}
+
+main.load > * {
+  margin: 0;
+}
+
+main.load .sub b {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.pbar {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.pbar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 4px;
+  background: var(--accent);
+  transition: width 0.2s;
+}
+
+.pbar.run i {
+  width: 30%;
+  animation: pbar-run 1.2s ease-in-out infinite;
+}
+
+@keyframes pbar-run {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(340%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pbar.run i {
+    animation: none;
+    width: 100%;
+    opacity: 0.4;
+  }
+}
+

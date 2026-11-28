@@ -12,6 +12,7 @@ import * as journal from '../store/journal.ts'
 import { download, parse } from '../store/transfer.ts'
 import { Home } from './Home.tsx'
 import { Lesson } from './Lesson.tsx'
+import { Loading } from './Loading.tsx'
 import { TabBar } from './Nav.tsx'
 import { Pick } from './Pick.tsx'
 import { Probe } from './Probe.tsx'
@@ -30,6 +31,8 @@ type Screen = { k: 'home' } | { k: 'pick' } | { k: 'progress' } | { k: 'probe' }
 export function App() {
   const [data, setData] = useState<Data | null>(null)
   const [error, setError] = useState<string | null>(null)
+  // сколько базы скачано при первой загрузке (экран Loading)
+  const [loaded, setLoaded] = useState<{ got: number; total: number | null }>({ got: 0, total: null })
   const [level, setLevel] = useState<Level>(savedLevel)
   const [themeId, setThemeId] = useState<string>(() => saved('theme') ?? '')
   // #probe — проверка голоса (временно): так её можно открыть и ссылкой в Safari
@@ -76,7 +79,7 @@ export function App() {
       setStored(false)
       return [] as Answer[]
     })
-    Promise.all([load(), init().then(() => saved)]).then(([d, xs]) => {
+    Promise.all([load((got, total) => setLoaded({ got, total })), init().then(() => saved)]).then(([d, xs]) => {
       setData(d)
       setAnswers(xs)
       setMem(replay(xs))
@@ -139,7 +142,7 @@ export function App() {
   }
 
   if (error) return <main className="home"><h1>der Satzbau</h1><p className="sub">Не удалось открыть базу: {error}</p></main>
-  if (!data || !mem) return <main className="home"><h1>der Satzbau</h1><p className="sub">Загружаю базу…</p></main>
+  if (!data || !mem) return <Loading got={loaded.got} total={loaded.total} />
 
   if (screen.k === 'pick')
     return (

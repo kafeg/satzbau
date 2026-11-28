@@ -1,7 +1,7 @@
 // Раскладка (docs/app.md, «Подача»): несколько вопросов строками в карточке, ответы — те же кнопки (Choices) снизу.
 // Выделенная строка получает нажатый ответ, выделение идёт к следующей пустой; заполнена последняя — шаг отвечен.
-// Кнопки активны до конца (погасшая выдала бы ответ). После ответа кнопки ничего не сообщают — их место занимает
-// панель разбора. Ничего не знает об упражнении: строки, место ответа, варианты и проверка — от того, кто её ставит.
+// Кнопки активны до конца (погасшая выдала бы ответ). После ответа они остаются, только если несут ответ (keep —
+// признак подачи, решает Lesson); иначе их место занимает панель разбора. Ничего не знает об упражнении: строки, место ответа, варианты и проверка — от того, кто её ставит.
 import { type ReactNode, useState } from 'react'
 import { Choices, type Option } from './Choices.tsx'
 import { Say } from './Say.tsx'
@@ -23,12 +23,14 @@ type Props = {
   // верен ли вариант i для строки k
   right: (k: number, i: number) => boolean
   done: boolean
+  // кнопки после ответа несут ответ — остаются; нет — уходят
+  keep: boolean
   // «послушать» после ответа — вся карточка
   said: string
   onAnswer: (picks: number[]) => void
 }
 
-export function Board({ tag, head, rows, place, options, right, done, said, onAnswer }: Props) {
+export function Board({ tag, head, rows, place, options, right, done, keep, said, onAnswer }: Props) {
   const [picks, setPicks] = useState<(number | null)[]>(() => rows.map(() => null))
   const [sel, setSel] = useState(0)
   const cur = done ? -1 : sel
@@ -83,7 +85,7 @@ export function Board({ tag, head, rows, place, options, right, done, said, onAn
         <div className={`brows ${place} ${small ? 'small' : ''} ${two ? 'roomy' : ''}`}>{list}</div>
         {done && <Say text={said} />}
       </section>
-      {!done && <Choices options={options} chosen={null} right={null} onPick={put} />}
+      {(!done || keep) && <Choices options={options} chosen={done ? -1 : null} right={null} onPick={put} />}
     </>
   )
 }

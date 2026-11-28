@@ -21,10 +21,32 @@ export type Data = {
   hint(wordId: string, field: string): Hint | null
 }
 
-async function bytes(url: string): Promise<Uint8Array> {
+// сколько скачано: total — размер файла от сервера; null — размер неизвестен или сервер снял gzip сам (Content-Encoding:
+// тогда Content-Length — сжатые байты, а поток отдаёт распакованные, и проценты врали бы)
+export type Progress = (got: number, total: number | null) => void
+
+async function bytes(url: string, progress?: Progress): Promise<Uint8Array> {
   const res = await fetch(url)
   if (!res.ok) throw new Error(`база: ${res.status} ${url}`)
-  const buf = new Uint8Array(await res.arrayBuffer())
+  const size = Number(res.headers.get('Content-Length'))
+  const total = size > 0 && !res.headers.get('Content-Encoding') ? size : null
+  const parts: Uint8Array[] = []
+  let got = 0
+  const reader = res.body!.getReader()
+  progress?.(0, total)
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) break
+    parts.push(value)
+    got += value.length
+    progress?.(got, total)
+  }
+  const buf = new Uint8Array(got)
+  let at = 0
+  for (const p of parts) {
+    buf.set(p, at)
+    at += p.length
+  }
   // сервер мог уже снять gzip сам (Content-Encoding): тогда магических байтов нет
   if (buf[0] !== 0x1f || buf[1] !== 0x8b) return buf
   const out = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))
@@ -116,7 +138,7 @@ export function open(db: Database): Data {
   }
 }
 
-export async function load(): Promise<Data> {
-  const [SQL, buf] = await Promise.all([initSqlJs({ locateFile: () => wasmUrl }), bytes(import.meta.env.BASE_URL + __DB__)])
+export async function load(progress?: Progress): Promise<Data> {
+  const [SQL, buf] = await Promise.all([initSqlJs({ locateFile: () => wasmUrl }), bytes(import.meta.env.BASE_URL + __DB__, progress)])
   return open(new SQL.Database(buf))
 }

@@ -2,6 +2,7 @@
 // Вопрос рисует подача из общих частей ui/answer; упражнение даёт им только данные (VIEWS).
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { Step } from '../core/lesson.ts'
+import type { How } from '../core/types.ts'
 import { type Lesson as L, answer, current, next } from '../core/run.ts'
 import type { Answer } from '../core/types.ts'
 import type { Data } from '../store/db.ts'
@@ -19,6 +20,11 @@ function count(l: L): string {
   const base = l.steps.filter((s) => !s.retry).length
   return l.i < base ? `${l.i + 1} / ${base}` : `повтор ${l.i - base + 1} / ${l.steps.length - base}`
 }
+
+// Один признак подачи на весь экран ответа: несут ли кнопки ответ после ответа. Несут («ты», «верно»: основная,
+// во фразе) — панель разбора под ними; не несут (раскладка: гаснут все) — кнопки уходят, панель встаёт на их место
+// и берёт остаток экрана (docs/app.md, «Экран ответа»)
+const KEEP: Record<How, boolean> = { word: true, phrase: true, board: false }
 
 function tagOf(step: Step): [string, boolean] {
   if (step.retry) return ['ещё раз', false]
@@ -82,6 +88,7 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
   const mine = given ? (given.as[0] as never) : null
   const at = (a: never) => options.findIndex((o) => card.ex.key(o.a) === card.ex.key(a))
   const board = step.how === 'board' ? view.board : undefined
+  const keep = KEEP[step.how]
 
   return (
     <div className={`lesson ${board ? 'boarding' : ''}`}>
@@ -111,6 +118,7 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
           options={options}
           right={(k, i) => step.cards[k]!.ex.check(step.cards[k]!.word, options[i]!.a)}
           done={!!given}
+          keep={keep}
           said={step.cards.map((c) => board.said(c.word)).join(', ')}
           onAnswer={(picks) => onAnswer(picks.map((i) => options[i]!.a))}
         />
@@ -126,20 +134,22 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
             {/* «послушать» — одна, в углу карточки и только после ответа: фраза с ответом или показанные формы */}
             {given && <Say text={cloze ? cloze.de : view.said(card.word, mine)} />}
           </section>
-          <Choices
-            key={lesson.i}
-            options={options}
-            chosen={mine === null ? null : at(mine)}
-            // верный ответ засчитан — это нажатая; иначе первая подходящая (у слова с двумя родами верен любой)
-            right={mine === null ? null : given!.oks[0] ? at(mine) : options.findIndex((o) => card.ex.check(card.word, o.a))}
-            onPick={pick}
-          />
+          {(!given || keep) && (
+            <Choices
+              key={lesson.i}
+              options={options}
+              chosen={mine === null ? null : at(mine)}
+              // верный ответ засчитан — это нажатая; иначе первая подходящая (у слова с двумя родами верен любой)
+              right={mine === null ? null : given!.oks[0] ? at(mine) : options.findIndex((o) => card.ex.check(card.word, o.a))}
+              onPick={pick}
+            />
+          )}
           {!given && <p className="where">{where(card.word.id)}</p>}
         </>
       )}
 
       {given && (
-        <AnswerPanel ok={given.oks.every(Boolean)} fill={!!board && shown.length > 0} onNext={go}>
+        <AnswerPanel ok={given.oks.every(Boolean)} fill={!keep && shown.length > 0} onNext={go}>
           {shown.map(([c, a]) => (
             <WordFacts key={c.word.id} view={viewOf(c.ex.id)} field={c.ex.field} word={c.word} given={a} data={data} phrase={!!cloze} />
           ))}
