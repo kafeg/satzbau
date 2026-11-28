@@ -6,7 +6,7 @@ export type Ending = 'e' | 'er' | 'en' | 's' | ''
 export const ENDINGS: Ending[] = ['e', 'er', 'en', 's', '']
 export const LABEL: Record<Ending, string> = { e: '-e', er: '-er', en: '-(e)n', s: '-s', '': '—' }
 
-// ответ: тип формы; end: null — «только ед. ч.», множественного у слова нет
+// ответ: тип формы; end: null — «kein Pl.», множественного у слова нет
 export type Pl = { uml: boolean; end: Ending | null }
 // форма разобрана: где умлаут (индекс буквы или -1) и сколько букв окончания в конце
 export type Parse = { uml: boolean; end: Ending; at: number; tail: number }
@@ -36,13 +36,16 @@ export const TYPES: Pl[] = [
 
 export const SINGULAR: Pl = { uml: false, end: null }
 
+// подпись «множественного нет»: кнопка, строка форм в разборе и в итоге — у рода и у множественного
+export const NO_PLURAL = 'kein Pl.'
+
 // тип коротко, как на кнопке и в правилах (tools/hints.py): «-e», «¨-e», «-(e)n», «—», «¨»
 export function typeLabel(p: Pl): string {
-  if (p.end === null) return 'только ед. ч.'
+  if (p.end === null) return NO_PLURAL
   return p.uml && p.end === '' ? '¨' : `${p.uml ? '¨' : ''}${LABEL[p.end]}`
 }
 
-// варианты для слова: умлаутные — только если в слове есть a, o, u; «только ед. ч.» — всегда, это тоже ответ
+// варианты для слова: умлаутные — только если в слове есть a, o, u; «kein Pl.» — всегда, последней: это тоже ответ
 export function typesFor(lemma: string): Pl[] {
   return [...(canUmlaut(lemma) ? TYPES : TYPES.filter((t) => !t.uml)), SINGULAR]
 }
@@ -84,12 +87,12 @@ export const plural: Exercise<Pl> = {
   title: 'Множественное число',
   after: 'gender',
   // форма вне восьми типов (Museum → Museen) не спрашивается: кнопки — типы, а не слова; слово без
-  // множественного (plural: [] подтверждён словарём) спрашивается — ответ «только ед. ч.»
+  // множественного (plural: [] подтверждён словарём) спрашивается — ответ «kein Pl.»
   fits: (w: Word): w is Noun =>
     w.pos === 'noun' &&
     w.number === 'sg' && w.gender.length > 0 && !('plural' in w.skip) && (w.plural.length === 0 || parse(w.lemma, w.plural[0]!) !== null),
   check: right,
   key: (a) => (a.end === null ? 'none' : `${a.uml ? 'uml+' : ''}${a.end || '0'}`),
-  hows: ['word'],
+  hows: ['word', 'phrase'],
   field: 'plural',
 }

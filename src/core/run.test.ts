@@ -29,7 +29,7 @@ test('верный ответ ничего не добавляет', () => {
 
 test('раскладка: каждая ошибочная карточка возвращается одна, основной подачей', () => {
   const six = ['A', 'B', 'C', 'D', 'E', 'F'].map((x) => card(x, false))
-  let l = start([{ how: 'sort', cards: six, retry: false }])
+  let l = start([{ how: 'board', cards: six, retry: false }])
   l = answer(l, [true, false, true, true, false, true])
   expect(l.steps.slice(1)).toEqual([
     { how: 'word', cards: [six[1]], retry: true },

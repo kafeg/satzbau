@@ -3,6 +3,8 @@
 import type { ReactNode } from 'react'
 import type { Noun } from '../../core/types.ts'
 import type { Tone } from '../answer/Art.tsx'
+import type { Place } from '../answer/Board.tsx'
+import type { Option } from '../answer/Choices.tsx'
 import type { RuleView } from '../answer/Rule.tsx'
 import { gender } from './Gender.tsx'
 import { plural } from './Plural.tsx'
@@ -16,19 +18,22 @@ export type Note = { text: string; kind: 'answer' | 'form' }
 export type Facts = { forms: ReactNode; note?: Note; rule: RuleView | null; number: 'sg' | 'pl'; mark: string }
 
 export type View<A = never> = {
-  // варианты ответа по порядку клавиш 1…N; tone — цвет варианта; show — подпись, если не просто текстом
-  options(w: Noun): { a: A; label: string; tone?: string; show?: ReactNode; full?: boolean }[]
+  // варианты ответа по порядку клавиш 1…N
+  options(w: Noun): (Option & { a: A })[]
   // что в строке над словом: у рода — артикль после ответа (тот, что выбран, если он тоже верен), у множественного — сразу
   art(w: Noun, given: A | null): Tone | null
-  // вопрос под словом: «die …?»
-  ask?: string
-  // заголовок подачи «разложи», если она есть у упражнения
-  sort?: string
+  // строка вопроса под словом: «die …?»; null — нет
+  ask(w: Noun): string | null
+  // подача «во фразе», если она есть у упражнения: цвет ответа в пропуске после ответа; cue — какое слово
+  // спрашиваем, под фразой («der Hund»), если его не видно во фразе
+  phrase?: { fill(w: Noun, given: A): Tone; cue(w: Noun): string | null }
+  // раскладка, если она есть у упражнения: заголовок, где ответ относительно строки, строка слова, слово для озвучки
+  board?: { title: string; place: Place; row(w: Noun): string; said(w: Noun): string }
   // given — ответ человека или null
   facts(w: Noun, given: A | null): Facts
   // те же формы, что в facts, простым текстом для озвучки: «der Tisch, die Tische»
   said(w: Noun, given: A | null): string
-  // строка слова в итоге урока
+  // слово в итоге урока (перевод под ним дописывает итог)
   summary(w: Noun): ReactNode
 }
 

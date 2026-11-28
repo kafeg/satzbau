@@ -3,7 +3,13 @@ export type Gender = 'm' | 'f' | 'n'
 export const ARTICLE: Record<Gender, string> = { m: 'der', f: 'die', n: 'das' }
 export type Level = 'A1' | 'A2' | 'B1'
 // подача — как спрашиваем карточку (docs/app.md, «Подача»): основная, во фразе, раскладкой
-export type How = 'word' | 'phrase' | 'sort'
+export type How = 'word' | 'phrase' | 'board'
+export const HOWS: How[] = ['word', 'phrase', 'board']
+
+// подача записи журнала: раскладка до общего компонента писалась как 'sort'; неизвестная — основная (нет поля)
+export function howOf(x: unknown): How | undefined {
+  return x === 'sort' ? 'board' : HOWS.includes(x as How) ? (x as How) : undefined
+}
 export const LEVELS: Level[] = ['A1', 'A2', 'B1']
 
 // Слово базы: запись words с полями своей части речи (docs/data-model.md, «Слово»). Различает pos.
@@ -54,12 +60,13 @@ export type Example = {
   nth: number
 }
 
-// Фраза для подачи «во фразе»: где в тексте пропуск и где спрашиваемое слово (как Example.word и nth).
+// Фраза для подачи «во фразе»: где в тексте пропуск и где спрашиваемое слово (как Example.word и nth);
+// word: null — пропуск и есть слово (множественное: «Ich habe zwei ___.»)
 export type Cloze = {
   de: string
   tr: string
   gap: { text: string; nth: number }
-  word: { text: string; nth: number }
+  word: { text: string; nth: number } | null
 }
 
 // Подсказка правила по полю слова (docs/rules.md): правило, его доля на всём словаре, верно ли оно для слова.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Тесты фразы для пропуска рода (tools/clozes.py).
+"""Тесты фразы для пропуска рода и множественного (tools/clozes.py).
 
   python3 -I tools/test_clozes.py
 """
@@ -68,6 +68,54 @@ class Gap(unittest.TestCase):
         short_llm = s(ART, NOUN, END, ru_by='llm:x')
         long_human = s(ART, NOUN, ('ging', 'gehen', 'VERB', '', None), ('aus', 'aus', 'ADP', '', None), END)
         self.assertLess(clozes.rank(long_human), clozes.rank(short_llm))
+
+
+HUND = {'id': 'n:Hund', 'lemma': 'Hund', 'gender': ['m'], 'plural': ['Hunde']}
+ICH = ('Ich', 'ich', 'PRON', 'Case=Nom|Number=Sing|Person=1', None)
+HABE = ('habe', 'haben', 'VERB', '', None)
+ZWEI = ('zwei', 'zwei', 'NUM', '', None)
+HUNDE = ('Hunde', 'Hund', 'NOUN', 'Case=Acc|Gender=Masc|Number=Plur', 'n:Hund')
+
+
+class PluralGap(unittest.TestCase):
+    def test_plural_form_is_gap(self):
+        self.assertEqual(clozes.plural_gap(HUND, s(ICH, HABE, ZWEI, HUNDE, END)), 3)
+        self.assertIs(clozes.GAPS['plural'], clozes.plural_gap)
+
+    def test_singular_is_not_plural(self):
+        hund = ('Hund', 'Hund', 'NOUN', 'Case=Acc|Gender=Masc|Number=Sing', 'n:Hund')
+        self.assertIsNone(clozes.plural_gap(HUND, s(ICH, HABE, ('einen', 'ein', 'DET', '', None), hund, END)))
+
+    def test_dative_form_is_not_in_plural(self):
+        # «mit Hunden» — форма не из plural, по ней тип не проверить
+        hunden = ('Hunden', 'Hund', 'NOUN', 'Case=Dat|Gender=Masc|Number=Plur', 'n:Hund')
+        self.assertIsNone(clozes.plural_gap(HUND, s(ICH, ('spiele', 'spielen', 'VERB', '', None), ('mit', 'mit', 'ADP', '', None), hunden, END)))
+
+    def test_word_again_gives_form_away(self):
+        hund = ('Hund', 'Hund', 'NOUN', 'Case=Nom|Gender=Masc|Number=Sing', 'n:Hund')
+        self.assertIsNone(clozes.plural_gap(HUND, s(ICH, HABE, ZWEI, HUNDE, ('und', 'und', 'CCONJ', '', None), hund, END)))
+
+    def test_compound_with_form_gives_form_away(self):
+        # «Hunde … Schäferhunde»: другое слово кончается той же формой
+        other = ('Schäferhunde', 'Schäferhund', 'NOUN', 'Number=Plur', 'n:Schäferhund')
+        self.assertIsNone(clozes.plural_gap(HUND, s(ZWEI, HUNDE, ('und', 'und', 'CCONJ', '', None), other, END)))
+
+    def test_verb_form_first_is_not_plural(self):
+        # «Grüße deine Eltern.» — повелительное grüßen, разметка ошиблась
+        gruss = {'id': 'n:Gruß', 'lemma': 'Gruß', 'gender': ['m'], 'plural': ['Grüße']}
+        gruesse = ('Grüße', 'Gruß', 'NOUN', 'Case=Acc|Number=Plur', 'n:Gruß')
+        tok = s(gruesse, ('deine', 'dein', 'DET', '', None), ('Eltern', 'Eltern', 'NOUN', 'Number=Plur', None), END)
+        verbs = clozes.verb_forms({'lemma': 'grüßen', 'pres': [['grüße']], 'imp': [['grüß', 'grüße']]})
+        self.assertIsNone(clozes.plural_gap(gruss, tok, verbs))
+        self.assertEqual(clozes.plural_gap(gruss, tok), 0)
+
+    def test_singular_article_before_form(self):
+        ein = ('ein', 'ein', 'DET', 'Case=Nom|Gender=Masc|Number=Sing', None)
+        self.assertIsNone(clozes.plural_gap(HUND, s(('Das', 'der', 'PRON', '', None), ('ist', 'sein', 'AUX', '', None), ein, HUNDE, END)))
+
+    def test_no_plural_no_gap(self):
+        obst = {'id': 'n:Obst', 'lemma': 'Obst', 'gender': ['n'], 'plural': []}
+        self.assertIsNone(clozes.plural_gap(obst, s(ICH, HABE, ('Obst', 'Obst', 'NOUN', 'Number=Sing', 'n:Obst'), END)))
 
 
 if __name__ == '__main__':

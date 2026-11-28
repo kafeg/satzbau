@@ -4,45 +4,32 @@ import { ORDER, right } from '../../core/exercises/gender.ts'
 import { spoken } from '../../core/text.ts'
 import { ARTICLE, type Gender as G, type Noun } from '../../core/types.ts'
 import { Art } from '../answer/Art.tsx'
+import { NounForms } from '../answer/NounForms.tsx'
 import type { View } from './index.ts'
 
-// формы слова: артикль и слово · die и множественное · также другой род
-export function Full({ word }: { word: Noun }) {
-  const [g, ...also] = word.gender
-  return (
-    <>
-      <Art g={g!} /> <span className="mono">{word.lemma}</span>
-      {word.plural[0] ? (
-        <span className="pl">
-          {' · '}
-          <Art g="pl" /> <span className="mono">{word.plural[0]}</span>
-        </span>
-      ) : (
-        // plural: [] — словарь подтвердил: множественного нет (docs/data-model.md, «Только ед. ч.»)
-        <span className="also"> · только ед. ч.</span>
-      )}
-      {also.length > 0 && <span className="also"> · также {also.map((x) => ARTICLE[x]).join(', ')}</span>}
-    </>
-  )
-}
+// над словом и в пропуске фразы: выбранный, если он тоже верен (у слова с двумя родами), иначе верный
+const art = (w: Noun, given: G | null) => (given === null ? null : right(w, given) ? given : w.gender[0]!)
 
 export const gender: View<G> = {
-  options: () => ORDER.map((g) => ({ a: g, label: ARTICLE[g], tone: `g-${g}` })),
-  art: (w, given) => (given === null ? null : right(w, given) ? given : w.gender[0]!),
-  sort: 'Разложи по артиклям',
+  // tone — артикль в строке раскладки цветом рода
+  options: () => ORDER.map((g) => ({ a: g, label: ARTICLE[g], tone: `art g-${g}` })),
+  art,
+  ask: () => null,
+  phrase: { fill: (w, given) => art(w, given)!, cue: () => null },
+  board: { title: 'Разложи по артиклям', place: 'before', row: (w) => w.lemma, said: (w) => `${ARTICLE[w.gender[0]!]} ${w.lemma}` },
   facts: (w) => {
-    const g = w.gender[0]!
+    const [g, ...also] = w.gender
     return {
-      forms: <Full word={w} />,
+      forms: <NounForms word={w} also={also.map((x) => ARTICLE[x]).join(', ')} />,
       number: 'sg',
       mark: `g-${g}`,
       rule: {
-        own: <Art g={g} />,
+        own: <Art g={g!} />,
         part: (head) => (
           <>
             <span className="pre">как последняя часть</span>
             <span>
-              <Art g={g} /> {head}
+              <Art g={g!} /> {head}
             </span>
           </>
         ),
@@ -53,10 +40,7 @@ export const gender: View<G> = {
   said: (w) => spoken(w),
   summary: (w) => (
     <>
-      <span>
-        <Art g={w.gender[0]!} /> <span className="mono">{w.lemma}</span>
-      </span>
-      {w.ru && <span className="sub">{w.ru}</span>}
+      <Art g={w.gender[0]!} /> <span className="mono">{w.lemma}</span>
     </>
   ),
 }

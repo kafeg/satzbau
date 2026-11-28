@@ -53,7 +53,7 @@ function simulate(data: Data) {
     if (d === 75) level = 'A2'
     const words = pool(data.nouns, level)
     const ov0 = overview(words, EXERCISES, mem, day0)
-    const row: Record<string, number | string | boolean> = { d, level, skip, due: ov0.due.length, fresh: freshToday(ov0), lessons: 0, cards: 0, ok: 0, word: 0, phrase: 0, sort: 0, sortSteps: 0, retries: 0, extra: 0 }
+    const row: Record<string, number | string | boolean> = { d, level, skip, due: ov0.due.length, fresh: freshToday(ov0), lessons: 0, cards: 0, ok: 0, word: 0, phrase: 0, board: 0, boardSteps: 0, retries: 0, extra: 0 }
     if (!skip) {
       let t = day0
       for (let k = 0; k < 8; k++) {
@@ -75,8 +75,8 @@ function simulate(data: Data) {
         for (const s of ss) {
           if (s.cards.some((c) => c.fresh) && s.how !== 'word') issues.push(`d${d}: новое не основной подачей (${s.how})`)
           if (s.how === 'phrase' && !data.cloze(s.cards[0]!.word.id, s.cards[0]!.ex.id)) issues.push(`d${d}: phrase без фразы`)
-          if (s.how === 'sort' && (s.cards.length !== 6 || s.cards.some((c) => c.ex.id !== 'gender'))) issues.push(`d${d}: раскладка не из шести повторов рода`)
-          if (s.how !== 'sort' && s.cards.length !== 1) issues.push(`d${d}: шаг ${s.how} из ${s.cards.length} карточек`)
+          if (s.how === 'board' && (s.cards.length !== 6 || s.cards.some((c) => c.ex.id !== 'gender'))) issues.push(`d${d}: раскладка не из шести повторов рода`)
+          if (s.how !== 'board' && s.cards.length !== 1) issues.push(`d${d}: шаг ${s.how} из ${s.cards.length} карточек`)
         }
         let l = start(ss)
         while (!done(l)) {
@@ -85,7 +85,7 @@ function simulate(data: Data) {
           if (s.retry && s.how !== 'word') issues.push(`d${d}: повтор ошибки не основной подачей`)
           if (!s.retry) {
             row[s.how] = (row[s.how] as number) + s.cards.length
-            if (s.how === 'sort') row.sortSteps = (row.sortSteps as number) + 1
+            if (s.how === 'board') row.boardSteps = (row.boardSteps as number) + 1
             s.cards.forEach((c, i) => {
               const g = c.ex.id === 'gender' ? (oks[i] ? c.word.gender[0]! : ORDER.find((x) => !c.word.gender.includes(x))!) : 'e'
               const a: Answer = { t, ex: c.ex.id, word: c.word.id, ok: oks[i] ? 1 : 0, given: g, how: s.how }

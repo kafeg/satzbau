@@ -31,7 +31,7 @@ test('формы вне пяти типов не разбираются, и сл
   expect(plural.fits(noun('Tisch', ['m'], { plural: ['Tische'] }))).toBe(true)
 })
 
-test('слово без множественного спрашивается, ответ — «только ед. ч.»', () => {
+test('слово без множественного спрашивается, ответ — «kein Pl.»', () => {
   const obst = noun('Obst', ['n'], { plural: [] })
   const tisch = noun('Tisch', ['m'], { plural: ['Tische'] })
   expect(plural.fits(obst)).toBe(true)

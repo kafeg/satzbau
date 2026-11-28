@@ -6,10 +6,10 @@ import { type Lesson as L, answer, current, next } from '../core/run.ts'
 import type { Answer } from '../core/types.ts'
 import type { Data } from '../store/db.ts'
 import { AnswerPanel } from './answer/AnswerPanel.tsx'
+import { Board } from './answer/Board.tsx'
 import { Choices } from './answer/Choices.tsx'
 import { PhrasePrompt } from './answer/PhrasePrompt.tsx'
 import { Say, SayTip } from './answer/Say.tsx'
-import { SortBoard } from './answer/SortBoard.tsx'
 import { WordFacts } from './answer/WordFacts.tsx'
 import { WordPrompt } from './answer/WordPrompt.tsx'
 import { viewOf } from './exercises/index.ts'
@@ -22,7 +22,7 @@ function count(l: L): string {
 
 function tagOf(step: Step): [string, boolean] {
   if (step.retry) return ['ещё раз', false]
-  if (step.how === 'sort') return [`повтор · ${step.cards.length} слов`, false]
+  if (step.how === 'board') return [`повтор · ${step.cards.length} слов`, false]
   return step.cards[0]!.fresh ? ['новое', true] : ['повтор', false]
 }
 
@@ -81,9 +81,10 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
   const pick = (i: number) => onAnswer([options[i]!.a])
   const mine = given ? (given.as[0] as never) : null
   const at = (a: never) => options.findIndex((o) => card.ex.key(o.a) === card.ex.key(a))
+  const board = step.how === 'board' ? view.board : undefined
 
   return (
-    <div className={`lesson ${step.how === 'sort' ? 'sorting' : ''}`}>
+    <div className={`lesson ${board ? 'boarding' : ''}`}>
       <header className="bar">
         <button className="close" aria-label="Закрыть урок" onClick={onClose}>
           ×
@@ -94,16 +95,33 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
         <span className="count">{count(lesson)}</span>
       </header>
 
-      {step.how === 'sort' ? (
-        <SortBoard key={lesson.i} cards={step.cards} view={view} tag={tag} done={!!given} onAnswer={onAnswer} />
+      {board ? (
+        // строки — слова шага, варианты — одни на все карточки раскладки (у рода — der, die, das)
+        <Board
+          key={lesson.i}
+          tag={tag}
+          head={
+            <>
+              <div className="art-line" />
+              <div className="q">{board.title}</div>
+            </>
+          }
+          rows={step.cards.map((c) => board.row(c.word))}
+          place={board.place}
+          options={options}
+          right={(k, i) => step.cards[k]!.ex.check(step.cards[k]!.word, options[i]!.a)}
+          done={!!given}
+          said={step.cards.map((c) => board.said(c.word)).join(', ')}
+          onAnswer={(picks) => onAnswer(picks.map((i) => options[i]!.a))}
+        />
       ) : (
         <>
           <section className="word">
             {tag}
             {cloze ? (
-              <PhrasePrompt cloze={cloze} art={view.art(card.word, mine)} />
+              <PhrasePrompt cloze={cloze} fill={mine === null ? null : view.phrase!.fill(card.word, mine)} cue={view.phrase!.cue(card.word)} />
             ) : (
-              <WordPrompt word={card.word} art={view.art(card.word, mine)} ask={view.ask} />
+              <WordPrompt word={card.word} art={view.art(card.word, mine)} ask={view.ask(card.word)} />
             )}
             {/* «послушать» — одна, в углу карточки и только после ответа: фраза с ответом или показанные формы */}
             {given && <Say text={cloze ? cloze.de : view.said(card.word, mine)} />}
@@ -115,14 +133,13 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
             // верный ответ засчитан — это нажатая; иначе первая подходящая (у слова с двумя родами верен любой)
             right={mine === null ? null : given!.oks[0] ? at(mine) : options.findIndex((o) => card.ex.check(card.word, o.a))}
             onPick={pick}
-            wide={options.length > 3}
           />
           {!given && <p className="where">{where(card.word.id)}</p>}
         </>
       )}
 
       {given && (
-        <AnswerPanel ok={given.oks.every(Boolean)} fill={step.how === 'sort' && shown.length > 0} onNext={go}>
+        <AnswerPanel ok={given.oks.every(Boolean)} fill={!!board && shown.length > 0} onNext={go}>
           {shown.map(([c, a]) => (
             <WordFacts key={c.word.id} view={viewOf(c.ex.id)} field={c.ex.field} word={c.word} given={a} data={data} phrase={!!cloze} />
           ))}

@@ -24,7 +24,10 @@ export function Result({ lesson, mem, now, onMore, onHome }: Props) {
             {lesson.wrong.map((c) => {
               return (
                 <li key={`${c.ex.id} ${c.word.id}`} className="mistake">
-                  <span className="what">{viewOf(c.ex.id).summary(c.word)}</span>
+                  <span className="what">
+                    <span>{viewOf(c.ex.id).summary(c.word)}</span>
+                    {c.word.ru && <span className="sub">{c.word.ru}</span>}
+                  </span>
                   <span className="when">{when(days(c))}</span>
                 </li>
               )

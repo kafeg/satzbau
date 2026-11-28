@@ -8,10 +8,10 @@ export const SIZE = 10
 export const NEW_PER_DAY = 20
 
 export type Card = { ex: AnyExercise; word: Noun; fresh: boolean }
-// шаг урока: подача и её карточки — у sort их несколько, у остальных одна
+// шаг урока: подача и её карточки — у раскладки (board) их несколько, у остальных одна
 export type Step = { how: How; cards: Card[]; retry: boolean }
-// раскладка собирается, когда в уроке столько повторов упражнения с подачей sort
-export const SORT = 6
+// раскладка собирается, когда в уроке столько повторов упражнения с подачей board
+export const BOARD = 6
 
 export type Overview = {
   due: Card[]
@@ -75,24 +75,24 @@ export function build(o: Overview, rnd: () => number = Math.random, extra = 0, s
   return out
 }
 
-// Подачи урока (docs/app.md, «Подача»): новые — основной; SORT и больше повторов упражнения с sort —
-// SORT из них одной раскладкой; у остальных повторов основная — каждый третий, в другие разы — другие
+// Подачи урока (docs/app.md, «Подача»): новые — основной; BOARD и больше повторов упражнения с board —
+// BOARD из них одной раскладкой; у остальных повторов основная — каждый третий, в другие разы — другие
 // подачи, доступные карточке, по кругу. can — есть ли для неё данные (фраза для phrase).
 export function steps(cards: Card[], m: Memory, can: (how: How, c: Card) => boolean): Step[] {
-  const sorts = new Map<AnyExercise, Step>()
+  const boards = new Map<AnyExercise, Step>()
   for (const ex of new Set(cards.map((c) => c.ex))) {
     const due = cards.filter((c) => c.ex === ex && !c.fresh)
-    if (ex.hows.includes('sort') && due.length >= SORT) sorts.set(ex, { how: 'sort', cards: due.slice(0, SORT), retry: false })
+    if (ex.hows.includes('board') && due.length >= BOARD) boards.set(ex, { how: 'board', cards: due.slice(0, BOARD), retry: false })
   }
   const out: Step[] = []
   for (const c of cards) {
-    const sort = sorts.get(c.ex)
-    if (sort?.cards.includes(c)) {
-      if (sort.cards[0] === c) out.push(sort)
+    const board = boards.get(c.ex)
+    if (board?.cards.includes(c)) {
+      if (board.cards[0] === c) out.push(board)
       continue
     }
     const [main] = c.ex.hows
-    const others = c.fresh ? [] : c.ex.hows.filter((h) => h !== main && h !== 'sort' && can(h, c))
+    const others = c.fresh ? [] : c.ex.hows.filter((h) => h !== main && h !== 'board' && can(h, c))
     const r = reps(m, c.ex.id, c.word.id)
     out.push({ how: others.length === 0 || r % 3 === 0 ? main! : others[r % others.length]!, cards: [c], retry: false })
   }

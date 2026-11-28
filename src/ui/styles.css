@@ -701,13 +701,9 @@ button.exr:not(:disabled):active {
   font-size: var(--fs-sub);
 }
 
-/* подача «разложи»: место под весь список слов и под две строки в полосе заложено сразу; всё — на экран
-   375×667 без прокрутки: отступы плотнее, чем у карточки одного слова */
-.word.wide-tag {
-  padding: 36px var(--s4) var(--s4);
-}
-
-.lesson.sorting {
+/* раскладка (Board): вопросы строками в карточке, ответы — общими кнопками снизу; всё — на экран 375×667
+   без прокрутки, поэтому отступы плотнее, чем у карточки одного слова */
+.lesson.boarding {
   gap: var(--s3);
 }
 
@@ -716,84 +712,126 @@ button.exr:not(:disabled):active {
   font-weight: 600;
 }
 
-.pile {
+/* левая колонка — одной ширины во всех раскладках и прижата вправо: слова и формы начинаются на одной линии */
+.brows {
+  --board-col: 84px;
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--s2);
-  justify-content: center;
-  align-content: flex-start;
-  min-height: 124px;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
   margin-top: var(--s3);
-}
-
-.chipw {
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  padding: 0 var(--s3);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-m);
-  background: var(--surface);
-  font-size: 16px;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-
-.chipw.sel {
-  border: 2px solid var(--text);
-  box-shadow: var(--shadow-2);
-}
-
-.chipw.err {
-  border: 2px solid var(--bad);
-  background: var(--bad-bg);
-  color: var(--bad-fg);
-}
-
-.bins {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.bin {
-  display: flex;
-  flex-direction: column;
-  padding: 0;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-m);
-  background: var(--surface);
   text-align: left;
-  overflow: hidden;
 }
 
-.bin:disabled {
+.brows.roomy {
+  gap: 8px;
+}
+
+.brow {
+  display: grid;
+  grid-template-columns: var(--board-col) minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: center;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font: 600 16px var(--mono);
+}
+
+.brow:disabled {
   cursor: default;
 }
 
-.bin .bh {
-  padding: 2px var(--s3);
-  font: 700 15px var(--mono);
+.brows.small .brow {
+  font-size: 13px;
 }
 
-.bin .in {
+.brow > span {
   display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.brow > .p {
+  justify-content: flex-end;
+}
+
+.brows.after .brow > .p {
+  font: 13px var(--sans);
+  color: var(--text-2);
+}
+
+.brows.after .brow.cur > .p {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.brow > .v {
   flex-wrap: wrap;
-  align-content: flex-start;
-  gap: 6px;
-  min-height: 86px;
-  padding: var(--s2) 10px;
+  column-gap: 8px;
+  overflow-wrap: anywhere;
 }
 
-/* после ответа запас не нужен: место отдаём панели разбора */
-.bins.done .in {
-  min-height: 0;
+/* пустое место — светлая полоска, текущее — тёмная */
+.brow .gap {
+  display: inline-block;
+  width: 7em;
+  height: 1.1em;
+  border-bottom: 2px solid var(--line-strong);
 }
 
-.bin .chipw {
-  min-height: 32px;
-  padding: 0 10px;
-  font-size: 15px;
+.brow > .p .gap {
+  width: 2.6em;
+}
+
+.brow.cur .gap {
+  border-bottom: 3px solid var(--text);
+}
+
+/* выделена заполненная строка (нажал, чтобы переответить) — под ответом та же тёмная полоска */
+.brow.cur .art,
+.brow.cur .x {
+  box-shadow: 0 3px 0 var(--text);
+}
+
+.brow .art {
+  animation: sheet-in 0.15s ease-out;
+}
+
+.brow.ok .x {
+  color: var(--ok-fg);
+}
+
+/* ошибка: твой зачёркнут красным, верный рядом обычным цветом; строку не подсвечиваем */
+.brow .strike {
+  color: var(--bad-fg);
+  font-weight: 600;
+}
+
+.brow > .p .strike {
+  margin-right: 8px;
+  font-size: 14px;
+}
+
+.brow .fix {
+  color: var(--text);
+}
+
+/* длинная форма при ошибке — в два этажа: твой сверху, верный под ним, лицо вровень с первым этажом */
+.brow.two {
+  align-items: start;
+}
+
+.brow.two > .v {
+  flex-direction: column;
+  align-items: flex-start;
+  row-gap: 2px;
+}
+
+.brow.two > span {
+  line-height: 18px;
 }
 
 .bar {
@@ -861,10 +899,15 @@ button.exr:not(:disabled):active {
   border-color: #c9d3f3;
 }
 
+/* слово в карточке не рвётся посередине: моноширинный знак ~0.62em, шрифт — чтобы --len знаков влезли в строку */
+.word {
+  container-type: inline-size;
+}
+
 .lemma {
-  font-size: var(--fs-display);
+  font-size: min(var(--fs-display), 100cqi / (var(--len, 1) * 0.62));
   font-weight: 600;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
 }
 
 .art-line {
@@ -887,10 +930,23 @@ button.exr:not(:disabled):active {
 }
 
 
+/* кнопки ответа: ровно --cols в ряд (Choices.layout), неполный последний ряд — по центру */
 .choices {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: var(--s3);
+}
+
+.choices > .choice {
+  flex: 0 0 calc((100% - (var(--cols) - 1) * var(--s3)) / var(--cols));
+  min-width: 0;
+}
+
+/* в три столбца длинные подписи (kein Pl., erklärst) — мельче, ряды ниже */
+.choices.small > .choice {
+  min-height: 56px;
+  font-size: var(--fs-card);
 }
 
 .choice {
@@ -975,26 +1031,6 @@ button.exr:not(:disabled):active {
   color: inherit;
 }
 
-/* вариант во всю ширину под сеткой: «только ед. ч.» */
-.choice.full {
-  grid-column: 1 / -1;
-  min-height: 48px;
-  font: 600 var(--fs-body) var(--sans);
-}
-
-/* восемь типов множественного — по четыре в ряд */
-.choices.types {
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--s2);
-}
-
-.types .choice {
-  min-height: 56px;
-  padding: 0;
-  font-size: var(--fs-card);
-  white-space: nowrap;
-}
-
 .choice.dim {
   opacity: var(--off);
 }
@@ -1043,6 +1079,19 @@ button.exr:not(:disabled):active {
   font-size: 19px;
 }
 
+/* формы существительного: артикль со словом не разрываются; длинное слово — шрифт мельче, чтобы пара влезла в строку */
+.wf {
+  container-type: inline-size;
+}
+
+.nf .pair {
+  white-space: nowrap;
+}
+
+.forms .nf {
+  font-size: min(1em, 100cqi / (var(--len, 1) * 0.62));
+}
+
 /* во множественном изменённые буквы формы */
 .forms b {
   font-weight: 800;
@@ -1058,9 +1107,8 @@ button.exr:not(:disabled):active {
   }
 }
 
-/* ошибка — короткое покачивание нажатой кнопки или неверного слова в раскладке; верно — без движения */
-.choice.me.bad,
-.bin .chipw.err {
+/* ошибка — короткое покачивание нажатой кнопки; верно — без движения */
+.choice.me.bad {
   animation: nudge 0.28s ease-out;
 }
 
@@ -1086,7 +1134,7 @@ button.exr:not(:disabled):active {
   .art-line .art,
   .phrase .art,
   .choice.me.bad,
-  .bin .chipw.err {
+  .brow .art {
     animation: none;
   }
 }
@@ -1186,7 +1234,7 @@ button.exr:not(:disabled):active {
   text-align: center;
 }
 
-.lesson:not(.sorting) > .tip {
+.lesson:not(.boarding) > .tip {
   margin-top: calc(-1 * var(--s3));
 }
 

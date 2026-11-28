@@ -1,15 +1,23 @@
 // Варианты ответа и клавиши 1…N. После ответа: нажатая — зелёная (верно) или красная с подписью «ты»;
 // при ошибке верная — зелёная пунктирная рамка с подписью «верно»; остальные приглушены (docs/app.md).
-import { useEffect } from 'react'
+import { type CSSProperties, type ReactNode, useEffect } from 'react'
 
-import type { ReactNode } from 'react'
+// tone — класс ответа в строке раскладки (Board); show — как нарисовать подпись, если не текстом
+export type Option = { label: string; tone?: string; show?: ReactNode }
 
-// tone — класс цвета варианта (g-m): заголовок полосы в раскладке; show — как нарисовать подпись, если не текстом
-export type Option = { label: string; tone?: string; show?: ReactNode; full?: boolean }
+// Столбцы — одно правило для всех упражнений, по самому длинному варианту: до 8 знаков — 3, до 12 — 2,
+// длиннее — 1; четыре варианта — 2×2, а не 3 + 1. small — в три столбца не влезает крупный шрифт (> 6 знаков).
+export function layout(labels: string[]): { cols: number; small: boolean } {
+  const n = Math.max(...labels.map((l) => [...l].length))
+  const c = n <= 8 ? 3 : n <= 12 ? 2 : 1
+  const cols = labels.length === 4 && c === 3 ? 2 : c
+  return { cols, small: cols === 3 && n > 6 }
+}
 
-type Props = { options: Option[]; chosen: number | null; right: number | null; onPick: (i: number) => void; wide?: boolean }
+// chosen — нажатая (null — ответа ещё нет), right — верная
+type Props = { options: Option[]; chosen: number | null; right: number | null; onPick: (i: number) => void }
 
-export function Choices({ options, chosen, right, onPick, wide }: Props) {
+export function Choices({ options, chosen, right, onPick }: Props) {
   const done = chosen !== null
   useEffect(() => {
     if (done) return
@@ -21,14 +29,15 @@ export function Choices({ options, chosen, right, onPick, wide }: Props) {
     window.addEventListener('keydown', key)
     return () => window.removeEventListener('keydown', key)
   }, [done, options.length, onPick])
+  const { cols, small } = layout(options.map((o) => o.label))
+  const ok = done && chosen === right
   return (
-    <div className={`choices ${wide ? 'types' : ''}`}>
+    <div className={`choices ${small ? 'small' : ''}`} style={{ '--cols': cols } as CSSProperties}>
       {options.map((o, i) => {
-        const ok = done && chosen === right
         const cls = !done ? '' : i === chosen ? `me ${ok ? 'ok' : 'bad'}` : i === right ? 'right' : 'dim'
         const cap = !done || ok ? null : i === chosen ? 'ты' : i === right ? 'верно' : null
         return (
-          <button key={o.label} className={`choice mono ${cls} ${o.full ? 'full' : ''}`} disabled={done} onClick={() => onPick(i)}>
+          <button key={o.label} className={`choice mono ${cls}`} disabled={done} onClick={() => onPick(i)}>
             <span>{o.show ?? o.label}</span>
             {cap && <span className="cap">{cap}</span>}
             <kbd>{i + 1}</kbd>

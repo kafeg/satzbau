@@ -1,6 +1,6 @@
 // Журнал ответов в IndexedDB — единственное, что приложение хранит (docs/app.md, «Журнал»).
 // Своя база `satzbau-v2`: в `satzbau` лежит журнал v1 другого формата, его не трогаем.
-import type { Answer } from '../core/types.ts'
+import { type Answer, howOf } from '../core/types.ts'
 
 const NAME = 'satzbau-v2'
 const STORE = 'answers'
@@ -43,10 +43,18 @@ export function all(): Promise<Answer[]> {
     (d) =>
       new Promise<Answer[]>((ok, fail) => {
         const req = d.transaction(STORE, 'readonly').objectStore(STORE).getAll()
-        req.onsuccess = () => ok((req.result as Answer[]).sort((a, b) => a.t - b.t))
+        // в базе подача лежит, как её записали: старое имя читаем новым (howOf)
+        req.onsuccess = () => ok((req.result as Answer[]).map(norm).sort((a, b) => a.t - b.t))
         req.onerror = () => fail(req.error ?? new Error('чтение не удалось'))
       }),
   )
+}
+
+function norm(a: Answer): Answer {
+  const how = howOf(a.how)
+  if (how === a.how) return a
+  const { how: _, ...rest } = a
+  return how ? { ...rest, how } : rest
 }
 
 export function add(a: Answer): Promise<void> {

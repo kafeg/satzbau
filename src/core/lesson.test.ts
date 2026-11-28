@@ -1,7 +1,7 @@
 import { beforeAll, expect, test } from 'vitest'
 import type { AnyExercise } from './exercises/index.ts'
 import { gender } from './exercises/gender.ts'
-import { NEW_PER_DAY, SORT, build, freshToday, overview, steps } from './lesson.ts'
+import { NEW_PER_DAY, BOARD, build, freshToday, overview, steps } from './lesson.ts'
 import { init, replay } from './srs.ts'
 import { noun } from './test-words.ts'
 import type { Answer, Noun } from './types.ts'
@@ -77,22 +77,23 @@ test('подачи: новые — основной; повтор — основ
   expect(how(steps(cards, m, none), 'W00')).toBe('word')
 })
 
-test('раскладка: SORT повторов упражнения с sort — один шаг; меньше — по одной', () => {
-  const m = replay(Array.from({ length: SORT }, (_, i) => a(i, 0)))
+test('раскладка: BOARD повторов упражнения с board — один шаг; меньше — по одной', () => {
+  const m = replay(Array.from({ length: BOARD }, (_, i) => a(i, 0)))
   const cards = build(overview(words, [gender], m, T0 + DAY), keep)
   const ss = steps(cards, m, none)
-  const sort = ss.filter((s) => s.how === 'sort')
-  expect(sort).toHaveLength(1)
-  expect(sort[0]!.cards).toHaveLength(SORT)
-  expect(sort[0]!.cards.every((c) => !c.fresh)).toBe(true)
+  const board = ss.filter((s) => s.how === 'board')
+  expect(board).toHaveLength(1)
+  expect(board[0]!.cards).toHaveLength(BOARD)
+  expect(board[0]!.cards.every((c) => !c.fresh)).toBe(true)
   expect(ss.flatMap((s) => s.cards)).toHaveLength(cards.length)
-  const few = replay(Array.from({ length: SORT - 1 }, (_, i) => a(i, 0)))
-  expect(steps(build(overview(words, [gender], few, T0 + DAY), keep), few, none).some((s) => s.how === 'sort')).toBe(false)
+  const few = replay(Array.from({ length: BOARD - 1 }, (_, i) => a(i, 0)))
+  expect(steps(build(overview(words, [gender], few, T0 + DAY), keep), few, none).some((s) => s.how === 'board')).toBe(false)
 })
 
-test('упражнение без sort раскладкой не спрашивается', () => {
-  const xs = Array.from({ length: SORT }, (_, i) => a(i, 0, T0, 'plural'))
+test('упражнение без board раскладкой не спрашивается', () => {
+  const xs = Array.from({ length: BOARD }, (_, i) => a(i, 0, T0, 'plural'))
   const m = replay(xs)
   const ss = steps(build(overview(words, [plural], m, T0 + DAY), keep), m, all)
-  expect(ss.every((s) => s.how === 'word')).toBe(true)
+  expect(ss.some((s) => s.how === 'board')).toBe(false)
+  expect(ss.every((s) => s.cards.length === 1)).toBe(true)
 })

@@ -89,10 +89,23 @@ test('фраза для пропуска: в начале артикль род�
     n++
     expect(c.gap.text.toLowerCase()).toBe({ m: 'der', f: 'die', n: 'das' }[w.gender[0]!])
     expect(around(c.de, c.gap.text, c.gap.nth)[1]).toBe(c.gap.text)
-    expect(around(c.de, c.word.text, c.word.nth)[1]).toBe(w.lemma)
+    expect(around(c.de, c.word!.text, c.word!.nth)[1]).toBe(w.lemma)
   }
   expect(n).toBeGreaterThan(800)
   expect(data.cloze('n:Rechnung', 'gender')?.de).toBe('Die Rechnung bitte.')
+})
+
+test('фраза для пропуска множественного: пропуск — форма слова из plural, само слово больше не встречается', () => {
+  let n = 0
+  for (const w of data.nouns.filter(plural.fits)) {
+    const c = data.cloze(w.id, 'plural')
+    if (!c) continue
+    n++
+    expect(w.plural).toContain(c.gap.text)
+    expect(c.word).toBeNull()
+    expect(around(c.de, c.gap.text, c.gap.nth)[1]).toBe(c.gap.text)
+  }
+  expect(n).toBeGreaterThan(1000)
 })
 
 test('подсказки рода: у большинства слов, согласованы с родом, у каждой — два источника', () => {

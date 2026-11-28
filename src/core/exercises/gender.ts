@@ -16,6 +16,6 @@ export const gender: Exercise<Gender> = {
   fits: (w: Word): w is Noun => w.pos === 'noun' && w.number === 'sg' && w.gender.length > 0 && !('gender' in w.skip),
   check: right,
   key: (g) => g,
-  hows: ['word', 'phrase', 'sort'],
+  hows: ['word', 'phrase', 'board'],
   field: 'gender',
 }

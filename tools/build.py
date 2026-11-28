@@ -115,10 +115,12 @@ def main():
         db.execute('INSERT INTO rules VALUES (?,?,?,?,?,?,?)', (r['id'], f, v, hints.text(r),
                    stats[r['id']]['n'], stats[r['id']]['ok'], json.dumps(src, ensure_ascii=False)))
     n_hints = 0
-    nouns = {}
+    nouns, verbs = {}, set()
     for pos, w in words():
         ids.add(w['id'])
-        # подсказки правил и фраза для пропуска рода — у слов с полями правил (род, множественное)
+        if pos.wikt == 'verb':
+            verbs |= clozes.verb_forms(w)
+        # подсказки правил и фразы для пропуска — у слов с полями правил (род, множественное)
         if w.get('level') and w.get('number', 'sg') == 'sg' and all(f in w for f in hints.FIELDS):
             nouns[w['id']] = w
             for name in hints.FIELDS:
@@ -139,10 +141,13 @@ def main():
     n, morphs, gaps = 0, {}, {}
     for s in sentences():
         n += 1
-        w = nouns.get(s['tok'][1][4]) if len(s['tok']) > 1 else None
-        g = clozes.gender_gap(w, s) if w else None
-        if g is not None and (w['id'] not in gaps or clozes.rank(s) < gaps[w['id']][0]):
-            gaps[w['id']] = (clozes.rank(s), n, g)
+        # пропуск по полю: каждое слово фразы с полями правил × строка таблицы clozes.GAPS
+        for w in {t[4]: nouns[t[4]] for t in s['tok'] if t[4] in nouns}.values():
+            for field, gap in clozes.GAPS.items():
+                g = gap(w, s, verbs)
+                key = (w['id'], field)
+                if g is not None and (key not in gaps or clozes.rank(s) < gaps[key][0]):
+                    gaps[key] = (clozes.rank(s), n, g)
         db.execute('INSERT INTO sentences VALUES (?,?,?,?,?,?,?,?)', (
             n, s['id'], s['de'], s.get('ru'), s.get('ru_by'), s.get('en'), s.get('en_by'), len(s['tok'])))
         for i, (text, lemma, upos, morph, ref) in enumerate(s['tok']):
@@ -152,7 +157,7 @@ def main():
             db.execute('INSERT INTO tokens VALUES (?,?,?,?,?,?)',
                        (n, i, text, None if lemma == text else lemma, m, ref if ref != '?' else None))
     db.executemany('INSERT INTO morphs VALUES (?,?,?)', [(m, u, x) for (u, x), m in morphs.items()])
-    db.executemany('INSERT INTO clozes VALUES (?,?,?,?)', [(i, 'gender', n_, g) for i, (_, n_, g) in sorted(gaps.items())])
+    db.executemany('INSERT INTO clozes VALUES (?,?,?,?)', [(i, f, n_, g) for (i, f), (_, n_, g) in sorted(gaps.items())])
     db.commit()
     db.execute('VACUUM')
     db.close()
@@ -161,7 +166,7 @@ def main():
     with open(OUT, 'rb') as f, open(OUT + '.gz', 'wb') as raw, \
             gzip.GzipFile(fileobj=raw, mode='wb', compresslevel=9, mtime=0) as g:
         shutil.copyfileobj(f, g)
-    print(f'{os.path.relpath(OUT, ROOT)}: слов {len(ids)}, подсказок {n_hints}, фраз {n}, для пропуска {len(gaps)}, '
+    print(f'{os.path.relpath(OUT, ROOT)}: слов {len(ids)}, подсказок {n_hints}, фраз {n}, для пропуска {", ".join(f"{f} {sum(k[1] == f for k in gaps)}" for f in clozes.GAPS)}, '
           f'{os.path.getsize(OUT) / 1e6:.1f} МБ, сжатая {os.path.getsize(OUT + ".gz") / 1e6:.1f} МБ')
 
 

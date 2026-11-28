@@ -2,10 +2,9 @@
 // не слова: неправильные формы на экран не выводятся никогда.
 import { LABEL, type Parse, type Pl, parse, right, typeLabel, typesFor } from '../../core/exercises/plural.ts'
 import { spoken } from '../../core/text.ts'
-import type { Noun } from '../../core/types.ts'
-import { Art } from '../answer/Art.tsx'
+import { ARTICLE, type Noun } from '../../core/types.ts'
+import { NounForms } from '../answer/NounForms.tsx'
 import type { Note, View } from './index.ts'
-
 
 // тип на кнопке: знак умлаута крупнее и цветом — мелкие две точки над чёрточкой читались как прочерк
 function Type({ p }: { p: Pl }) {
@@ -59,35 +58,26 @@ function note(w: Noun, a: Pl): Note {
 }
 
 export const plural: View<Pl> = {
-  // «только ед. ч.» — широкой кнопкой под сеткой типов
-  options: (w) => typesFor(w.lemma).map((t) => ({ a: t, label: typeLabel(t), show: <Type p={t} />, full: t.end === null })),
+  // типы и «kein Pl.» последней — обычной кнопкой: столбцы по общему правилу (Choices.layout)
+  options: (w) => typesFor(w.lemma).map((t) => ({ a: t, label: typeLabel(t), show: <Type p={t} /> })),
   art: (w) => w.gender[0]!,
-  ask: 'die …?',
+  ask: () => 'die …?',
+  // в пропуске — форма из фразы цветом множественного; какое слово — под фразой: в пропуске его нет
+  phrase: { fill: () => 'pl', cue: (w) => `${ARTICLE[w.gender[0]!]} ${w.lemma}` },
   facts: (w, given) => {
     const ok = given !== null && right(w, given)
     const pl = form(w, given)
     if (!pl)
       return {
-        forms: (
-          <>
-            <Art g={w.gender[0]!} /> <span className="mono">{w.lemma}</span>
-            <span className="also"> · только ед. ч.</span>
-          </>
-        ),
+        forms: <NounForms word={w} />,
         note: given && !ok ? { text: 'множественного у этого слова нет', kind: 'form' } : undefined,
         number: 'sg',
         mark: `g-${w.gender[0]}`,
         rule: null,
       }
     const [f, p] = pl
-    const also = w.plural.filter((x) => x !== f)
     return {
-      forms: (
-        <>
-          <Art g={w.gender[0]!} /> <span className="mono">{w.lemma}</span> · <Art g="pl" /> <Form form={f} p={p} />
-          {also.length > 0 && <span className="also"> · также {also.join(', ')}</span>}
-        </>
-      ),
+      forms: <NounForms word={w} pl={<Form form={f} p={p} />} also={w.plural.filter((x) => x !== f).join(', ')} />,
       note: given && !ok ? note(w, given) : undefined,
       number: 'pl',
       mark: 'g-pl',
@@ -106,20 +96,5 @@ export const plural: View<Pl> = {
     }
   },
   said: (w, given) => spoken(w, form(w, given)?.[0]),
-  summary: (w) => (
-    <>
-      <span>
-        <Art g={w.gender[0]!} /> <span className="mono">{w.lemma}</span>
-        {w.plural[0] ? (
-          <>
-            {' · '}
-            <Art g="pl" /> <span className="mono">{w.plural[0]}</span>
-          </>
-        ) : (
-          <span className="also"> · только ед. ч.</span>
-        )}
-      </span>
-      {w.ru && <span className="sub">{w.ru}</span>}
-    </>
-  ),
+  summary: (w) => <NounForms word={w} />,
 }
