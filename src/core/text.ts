@@ -1,5 +1,8 @@
 import { ARTICLE, type Noun } from './types.ts'
 
+// подпись «множественного нет»: кнопка множественного, строка форм в разборе и в итоге — у всех упражнений
+export const NO_PLURAL = 'kein Pl.'
+
 // Фраза примера на три части вокруг nth-го вхождения слова целиком (не внутри другого слова).
 export function around(de: string, word: string, nth: number): [string, string, string] {
   const esc = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')

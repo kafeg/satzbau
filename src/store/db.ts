@@ -25,7 +25,7 @@ export type Data = {
 // тогда Content-Length — сжатые байты, а поток отдаёт распакованные, и проценты врали бы)
 export type Progress = (got: number, total: number | null) => void
 
-async function bytes(url: string, progress?: Progress): Promise<Uint8Array> {
+export async function bytes(url: string, progress?: Progress): Promise<Uint8Array> {
   const res = await fetch(url)
   if (!res.ok) throw new Error(`база: ${res.status} ${url}`)
   const size = Number(res.headers.get('Content-Length'))

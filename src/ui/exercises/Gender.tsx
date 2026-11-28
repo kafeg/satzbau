@@ -4,7 +4,7 @@ import { ORDER, right } from '../../core/exercises/gender.ts'
 import { spoken } from '../../core/text.ts'
 import { ARTICLE, type Gender as G, type Noun } from '../../core/types.ts'
 import { Art } from '../answer/Art.tsx'
-import { NounForms } from '../answer/NounForms.tsx'
+import { NounForms, NounSg } from '../answer/NounForms.tsx'
 import type { View } from './index.ts'
 
 // над словом и в пропуске фразы: выбранный, если он тоже верен (у слова с двумя родами), иначе верный
@@ -38,9 +38,5 @@ export const gender: View<G> = {
     }
   },
   said: (w) => spoken(w),
-  summary: (w) => (
-    <>
-      <Art g={w.gender[0]!} /> <span className="mono">{w.lemma}</span>
-    </>
-  ),
+  summary: (w) => <NounSg word={w} />,
 }

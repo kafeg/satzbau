@@ -64,6 +64,22 @@ class Gap(unittest.TestCase):
         kilo = {'id': 'n:Kilo', 'lemma': 'Kilo', 'gender': ['n', 'm']}
         self.assertIsNone(clozes.gender_gap(kilo, s(('Das', 'der', 'DET', '', None), ('Kilo', 'Kilo', 'NOUN', '', 'n:Kilo'), END)))
 
+    def test_simpler_first(self):
+        # A1 получает «Der Weg ist lang», а не «Der Weg windet sich wie ein Eidechsenschwanz»
+        freq = {'v:sein': 100, 'v:winden': 9000}
+        easy = s(ART, NOUN, ('ist', 'sein', 'VERB', '', 'v:sein'), ('lang', 'lang', 'ADJ', '', None), END)
+        hard = s(ART, NOUN, ('windet', 'winden', 'VERB', '', 'v:winden'), END)
+        self.assertLess(clozes.rank(easy, freq, 'n:Lampe'), clozes.rank(hard, freq, 'n:Lampe'))
+        # само спрашиваемое слово простоту не решает
+        self.assertEqual(clozes.rank(s(ART, NOUN, END), {}, 'n:Lampe')[2], 0)
+
+    def test_human_russian_before_english(self):
+        en_only = dict(s(ART, NOUN, END, ru=None, ru_by=None), id='t:2')
+        llm_ru = s(ART, NOUN, ('ging', 'gehen', 'VERB', '', None), END, ru_by='llm:x')
+        human = s(ART, NOUN, ('ging', 'gehen', 'VERB', '', None), ('aus', 'aus', 'ADP', '', None), END)
+        self.assertLess(clozes.rank(human), clozes.rank(llm_ru))
+        self.assertLess(clozes.rank(llm_ru), clozes.rank(en_only))
+
     def test_human_translation_first(self):
         short_llm = s(ART, NOUN, END, ru_by='llm:x')
         long_human = s(ART, NOUN, ('ging', 'gehen', 'VERB', '', None), ('aus', 'aus', 'ADP', '', None), END)
@@ -112,6 +128,31 @@ class PluralGap(unittest.TestCase):
     def test_singular_article_before_form(self):
         ein = ('ein', 'ein', 'DET', 'Case=Nom|Gender=Masc|Number=Sing', None)
         self.assertIsNone(clozes.plural_gap(HUND, s(('Das', 'der', 'PRON', '', None), ('ist', 'sein', 'AUX', '', None), ein, HUNDE, END)))
+
+    def test_participle_first_is_not_plural(self):
+        # «Gefahren bin ich.» — Partizip II от fahren, разметка приняла за мн. ч. от Gefahr
+        gefahr = {'id': 'n:Gefahr', 'lemma': 'Gefahr', 'gender': ['f'], 'plural': ['Gefahren']}
+        tok = s(('Gefahren', 'Gefahr', 'NOUN', 'Case=Nom|Number=Plur', 'n:Gefahr'), ('bin', 'sein', 'AUX', '', None), ICH, END)
+        verbs = clozes.verb_forms({'lemma': 'fahren', 'pres': [['fahre']], 'imp': [['fahr']], 'past': ['fuhr'], 'pp': ['gefahren']})
+        self.assertIsNone(clozes.plural_gap(gefahr, tok, verbs))
+        # после кавычки — тоже начало: «„Gefahren?“»
+        quote = ('„', '--', 'PUNCT', '', None)
+        self.assertIsNone(clozes.plural_gap(gefahr, s(ICH, ('sagte', 'sagen', 'VERB', '', None), quote, tok['tok'][0], END), verbs))
+
+    def test_only_main_form(self):
+        # Praxis: Praxen, Praktiken — разбор и правило по первой форме, вторая в пропуске им бы противоречила
+        praxis = {'id': 'n:Praxis', 'lemma': 'Praxis', 'gender': ['f'], 'plural': ['Praxen', 'Praktiken']}
+        prakt = ('Praktiken', 'Praxis', 'NOUN', 'Case=Acc|Number=Plur', 'n:Praxis')
+        self.assertIsNone(clozes.plural_gap(praxis, s(ICH, ('kenne', 'kennen', 'VERB', '', None), prakt, END)))
+
+    def test_form_same_as_lemma_needs_plural_word_before(self):
+        fenster = {'id': 'n:Fenster', 'lemma': 'Fenster', 'gender': ['n'], 'plural': ['Fenster']}
+        f = ('Fenster', 'Fenster', 'NOUN', 'Case=Nom|Number=Plur', 'n:Fenster')
+        # «Fenster oder Gang?» — что это мн. ч., видит только разметка
+        self.assertIsNone(clozes.plural_gap(fenster, s(f, ('oder', 'oder', 'CCONJ', '', None), ('Gang', 'Gang', 'NOUN', '', None), END)))
+        die = ('Die', 'der', 'DET', 'Case=Nom|Definite=Def|Number=Plur|PronType=Art', None)
+        self.assertEqual(clozes.plural_gap(fenster, s(die, f, ('sind', 'sein', 'AUX', '', None), ('offen', 'offen', 'ADJ', '', None), END)), 1)
+        self.assertEqual(clozes.plural_gap(fenster, s(ICH, HABE, ZWEI, f, END)), 3)
 
     def test_no_plural_no_gap(self):
         obst = {'id': 'n:Obst', 'lemma': 'Obst', 'gender': ['n'], 'plural': []}

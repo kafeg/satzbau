@@ -1,4 +1,5 @@
 // Упражнение «Множественное число» (docs/ex-plural.md): тип формы — окончание и умлаут.
+import { NO_PLURAL } from '../text.ts'
 import type { Noun, Word } from '../types.ts'
 import type { Exercise } from './index.ts'
 
@@ -35,9 +36,6 @@ export const TYPES: Pl[] = [
 ]
 
 export const SINGULAR: Pl = { uml: false, end: null }
-
-// подпись «множественного нет»: кнопка, строка форм в разборе и в итоге — у рода и у множественного
-export const NO_PLURAL = 'kein Pl.'
 
 // тип коротко, как на кнопке и в правилах (tools/hints.py): «-e», «¨-e», «-(e)n», «—», «¨»
 export function typeLabel(p: Pl): string {

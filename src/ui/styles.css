@@ -715,6 +715,9 @@ button.exr:not(:disabled):active {
 /* левая колонка — одной ширины во всех раскладках и прижата вправо: слова и формы начинаются на одной линии */
 .brows {
   --board-col: 84px;
+  /* строки — шрифт по длине самого длинного слова или ответа: свободная колонка — карточка без левой */
+  --fit-max: 16px;
+  --fit-w: calc(100cqi - var(--board-col) - 10px);
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -737,15 +740,13 @@ button.exr:not(:disabled):active {
   border: 0;
   background: none;
   text-align: left;
-  font: 600 16px var(--mono);
+  font-family: var(--mono);
+  font-weight: 600;
+  white-space: normal;
 }
 
 .brow:disabled {
   cursor: default;
-}
-
-.brows.small .brow {
-  font-size: 13px;
 }
 
 .brow > span {
@@ -756,6 +757,11 @@ button.exr:not(:disabled):active {
 
 .brow > .p {
   justify-content: flex-end;
+}
+
+/* левая колонка — своего размера, не по длине строк: артикли одинаковые у любых слов */
+.brows.before .brow > .p {
+  font-size: 16px;
 }
 
 .brows.after .brow > .p {
@@ -771,7 +777,6 @@ button.exr:not(:disabled):active {
 .brow > .v {
   flex-wrap: wrap;
   column-gap: 8px;
-  overflow-wrap: anywhere;
 }
 
 /* пустое место — светлая полоска, текущее — тёмная */
@@ -899,15 +904,20 @@ button.exr:not(:disabled):active {
   border-color: #c9d3f3;
 }
 
-/* слово в карточке не рвётся посередине: моноширинный знак ~0.62em, шрифт — чтобы --len знаков влезли в строку */
+/* шрифт по длине (answer/fit.ts): --len моноширинных знаков (~0.62em) влезают в --fit-w, не крупнее --fit-max;
+   слово не рвётся посередине. Ширина — по контейнеру: карточка задания, карточка разбора */
+.fit {
+  font-size: min(var(--fit-max, 1em), var(--fit-w, 100cqi) / (var(--len, 1) * 0.62));
+  white-space: nowrap;
+}
+
 .word {
   container-type: inline-size;
 }
 
 .lemma {
-  font-size: min(var(--fs-display), 100cqi / (var(--len, 1) * 0.62));
+  --fit-max: var(--fs-display);
   font-weight: 600;
-  white-space: nowrap;
 }
 
 .art-line {
@@ -1063,6 +1073,12 @@ button.exr:not(:disabled):active {
   flex: 1;
 }
 
+/* панель на месте кнопок без разборов (раскладка без ошибок): только «Дальше» внизу, без пустой коробки */
+.sheet.fill:has(> .facts:empty) {
+  background: none;
+  border-color: transparent;
+}
+
 /* карточка слова в разборе: формы → заметка → правило → пример */
 .wf {
   display: flex;
@@ -1088,8 +1104,8 @@ button.exr:not(:disabled):active {
   white-space: nowrap;
 }
 
-.forms .nf {
-  font-size: min(1em, 100cqi / (var(--len, 1) * 0.62));
+.nf.fit {
+  white-space: normal;
 }
 
 /* во множественном изменённые буквы формы */

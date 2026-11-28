@@ -23,7 +23,7 @@ function count(l: L): string {
 
 // Один признак подачи на весь экран ответа: несут ли кнопки ответ после ответа. Несут («ты», «верно»: основная,
 // во фразе) — панель разбора под ними; не несут (раскладка: гаснут все) — кнопки уходят, панель встаёт на их место
-// и берёт остаток экрана (docs/app.md, «Экран ответа»)
+// и берёт остаток экрана, «Дальше» всегда внизу — и без ошибок (docs/app.md, «Экран ответа»)
 const KEEP: Record<How, boolean> = { word: true, phrase: true, board: false }
 
 function tagOf(step: Step): [string, boolean] {
@@ -149,7 +149,7 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
       )}
 
       {given && (
-        <AnswerPanel ok={given.oks.every(Boolean)} fill={!keep && shown.length > 0} onNext={go}>
+        <AnswerPanel ok={given.oks.every(Boolean)} fill={!keep} onNext={go}>
           {shown.map(([c, a]) => (
             <WordFacts key={c.word.id} view={viewOf(c.ex.id)} field={c.ex.field} word={c.word} given={a} data={data} phrase={!!cloze} />
           ))}

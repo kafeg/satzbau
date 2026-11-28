@@ -115,9 +115,10 @@ def main():
         db.execute('INSERT INTO rules VALUES (?,?,?,?,?,?,?)', (r['id'], f, v, hints.text(r),
                    stats[r['id']]['n'], stats[r['id']]['ok'], json.dumps(src, ensure_ascii=False)))
     n_hints = 0
-    nouns, verbs = {}, set()
+    nouns, verbs, freq = {}, set(), {}
     for pos, w in words():
         ids.add(w['id'])
+        freq[w['id']] = w.get('freq')
         if pos.wikt == 'verb':
             verbs |= clozes.verb_forms(w)
         # подсказки правил и фразы для пропуска — у слов с полями правил (род, множественное)
@@ -146,8 +147,11 @@ def main():
             for field, gap in clozes.GAPS.items():
                 g = gap(w, s, verbs)
                 key = (w['id'], field)
-                if g is not None and (key not in gaps or clozes.rank(s) < gaps[key][0]):
-                    gaps[key] = (clozes.rank(s), n, g)
+                if g is None:
+                    continue
+                rk = clozes.rank(s, freq, w['id'])
+                if key not in gaps or rk < gaps[key][0]:
+                    gaps[key] = (rk, n, g)
         db.execute('INSERT INTO sentences VALUES (?,?,?,?,?,?,?,?)', (
             n, s['id'], s['de'], s.get('ru'), s.get('ru_by'), s.get('en'), s.get('en_by'), len(s['tok'])))
         for i, (text, lemma, upos, morph, ref) in enumerate(s['tok']):

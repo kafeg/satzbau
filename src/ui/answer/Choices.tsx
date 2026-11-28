@@ -37,7 +37,8 @@ export function Choices({ options, chosen, right, onPick }: Props) {
         const cls = !done ? '' : i === chosen ? `me ${ok ? 'ok' : 'bad'}` : i === right ? 'right' : 'dim'
         const cap = !done || ok ? null : i === chosen ? 'ты' : i === right ? 'верно' : null
         return (
-          <button key={o.label} className={`choice mono ${cls}`} disabled={done} onClick={() => onPick(i)}>
+          // фокус не остаётся на кнопке: иначе Enter и пробел в раскладке повторяли бы ответ в следующую строку
+          <button key={i} className={`choice mono ${cls}`} disabled={done} onClick={(e) => (e.currentTarget.blur(), onPick(i))}>
             <span>{o.show ?? o.label}</span>
             {cap && <span className="cap">{cap}</span>}
             <kbd>{i + 1}</kbd>
