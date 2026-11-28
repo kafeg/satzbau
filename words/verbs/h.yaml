@@ -457,7 +457,7 @@
   - [heiß, heiße]
   - [heißt]
   - [heißen Sie]
-  ru: называться, зваться
+  ru: называться
   en: be called, be named
   freq: 300
   level: A1
@@ -1893,7 +1893,7 @@
   skip: {}
 - id: v:hängen
   lemma: hängen
-  sense: висеть
+  sense: вешать
   pres:
   - [hänge]
   - [hängst]
@@ -1909,11 +1909,11 @@
   - [hänge, häng]
   - [hängt]
   - [hängen Sie]
-  ru: висеть, вешать
+  ru: вешать
   en: hang, pend
   freq: 800
   level: A1
-  decided: {}
+  decided: {level: 'A1 вместе с v:hängen:2: hängte — «вешать» (слабый), hing — «висеть» (сильный); Präsens общий, Perfekt разный (hat gehängt / hat gehangen); Tatoeba: hing, hingen 122, hängte 57'}
   skip: {}
 - id: v:hängen:2
   lemma: hängen
@@ -1936,8 +1936,8 @@
   ru: висеть
   en: hang
   freq: 800
-  level: null
-  decided: {}
+  level: A1
+  decided: {level: 'A1 вместе с v:hängen: «висеть» — чаще (Tatoeba: hing, hingen 122, hängte 57)'}
   skip: {}
 - id: v:hören
   lemma: hören

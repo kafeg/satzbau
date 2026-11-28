@@ -171,5 +171,46 @@ class Classes(unittest.TestCase):
         self.assertEqual(cls('sollen', 'soll, sollst, soll, sollen, sollt, sollen', 'sollte', 'gesollt'), ['irregular'])
         self.assertEqual(cls('wissen', 'weiß, weißt, weiß, wissen, wisst, wissen', 'wusste', 'gewusst'), ['irregular'])
 
+# выписка schaffen, как у источников: таблица перевода dewikt и глоссы enwikt — у каждой записи со своими формами
+SCHAFFEN = {'dewikt': [{'past': ['schuf'], 'ru': {'1': ['создать / создавать']}, 'en': {'1': ['create', 'shape']}},
+                       {'past': ['schaffte'], 'ru': {'1': ['справляться / справиться']}, 'en': {'1': ['make', 'manage']}}],
+            'enwikt': [{'past': ['schuf'], 'en': ['to create, make, form, shape']},
+                       {'past': ['schaffte'], 'en': ['to get done, to accomplish', 'to manage, to make it']}],
+            'ruwikt': [{'past': [], 'ru': ['создавать', 'справиться']}], 'freedict': ['справиться', 'создать']}
+
+
+def pair_errors(w):
+    out = []
+    verbs.sense_pair({'level': 'A1', 'decided': {}, **w}, SCHAFFEN, lambda k, w, m: out.append(k))
+    return out
+
+
+class Homonyms(unittest.TestCase):
+    """Омоним с другим Präteritum: перевод — из записей источников с теми же формами (docs/data-model.md,
+    «Глагол: омонимы»); ruwikt без форм и FreeDict значение не выбирают."""
+    def test_pair_from_one_entry(self):
+        self.assertEqual(pair_errors({'past': ['schaffte'], 'ru': 'справиться', 'en': 'manage'}), [])
+        self.assertEqual(pair_errors({'past': ['schuf'], 'ru': 'создавать', 'en': 'create, shape'}), [])
+
+    def test_forms_of_one_meaning_of_other(self):
+        # schuf с «справиться»: перевод знают FreeDict и ruwikt без форм, но не записи с формами schuf
+        self.assertEqual(pair_errors({'past': ['schuf'], 'ru': 'справиться', 'en': 'shape, make'}), ['ru-sense'])
+        self.assertEqual(pair_errors({'past': ['schaffte'], 'ru': 'справиться', 'en': 'create'}), ['en-sense'])
+
+    def test_decided_and_no_homonym_pass(self):
+        self.assertEqual(pair_errors({'past': ['schuf'], 'ru': 'справиться', 'en': 'make',
+                                      'decided': {'ru': 'причина'}}), [])
+        one = {**SCHAFFEN, 'dewikt': SCHAFFEN['dewikt'][:1]}
+        self.assertFalse(verbs.homonym(one))
+        self.assertTrue(verbs.homonym(SCHAFFEN))
+
+    def test_import_matches_by_forms(self):
+        import import_verbs
+        e = SCHAFFEN['dewikt'][0]
+        self.assertEqual(import_verbs.POS.match(e, SCHAFFEN['enwikt'], SCHAFFEN), SCHAFFEN['enwikt'][:1])
+        self.assertEqual(import_verbs.POS.match(e, SCHAFFEN['ruwikt'], SCHAFFEN), [])
+        self.assertFalse(import_verbs.POS.freedict_votes(SCHAFFEN))
+
+
 if __name__ == '__main__':
     unittest.main()

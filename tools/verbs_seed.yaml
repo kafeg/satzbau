@@ -75,7 +75,7 @@ A1:
   töten: убить
   leisten: позволить себе
   träumen: мечтать
-  unterhalten: null
+  unterhalten: беседовать
   ausmachen: выключать
   leidtun: null
 A2:
@@ -151,7 +151,7 @@ A2:
   gelten: считаться
   beenden: закончить
   verbessern: улучшать
-  umgehen: бродить, ходить
+  umgehen: обращаться
   aufmachen: открывать
   beobachten: наблюдать
   ergeben: null
@@ -1060,7 +1060,7 @@ B1:
   entzünden: null
   verwöhnen: null
   markieren: отметить
-  umstellen: null
+  umstellen: переставлять
   schimpfen: null
   vorbeugen: наклоняться
   beschimpfen: ругать
@@ -1126,4 +1126,14 @@ B1:
   winden: null
   wringen: null
   wägen: null
+  # оба ряда форм (saugte/sog) и слабое Präteritum с сильным Partizip II (mahlte — gemahlen) — тоже таблица
+  glimmen: null
+  kreischen: null
+  küren: null
+  mahlen: null
+  salzen: солить
+  saugen: null
+  schnauben: null
+  spalten: null
+  weben: null
 # gebären: B1 — ранг Tatoeba 119 — почти весь от «geboren» (ich bin geboren); спряжение gebären — B1

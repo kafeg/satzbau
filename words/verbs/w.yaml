@@ -207,6 +207,29 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:weben
+  lemma: weben
+  pres:
+  - [webe]
+  - [webst]
+  - [webt]
+  - [weben]
+  - [webt]
+  - [weben]
+  past: [webte, wob]
+  pp: [gewebt, gewoben]
+  aux: [haben]
+  sep: false
+  imp:
+  - [web, webe]
+  - [webt]
+  - [weben Sie]
+  ru: ткать
+  en: weave
+  freq: 15000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:wechseln
   lemma: wechseln
   pres:
@@ -577,7 +600,7 @@
   skip: {}
 - id: v:weichen
   lemma: weichen
-  sense: мокнуть
+  sense: уступать
   pres:
   - [weiche]
   - [weichst]
@@ -593,11 +616,12 @@
   - [weiche]
   - [weicht]
   - [weichen Sie]
-  ru: мокнуть, вымачиваться
+  ru: уступать, отступать
   en: give way
   freq: 4000
   level: B1
-  decided: {}
+  decided: {ru: 'llm:claude-opus-5-5:2026-11-28 — у записи wich (enwikt: to move farther away, to make room, to yield) русского перевода в словарях нет; «мокнуть» у ruwikt — без форм, это weichte (enwikt:
+      to soften)'}
   skip: {}
 - id: v:weichen:2
   lemma: weichen

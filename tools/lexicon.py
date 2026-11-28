@@ -79,16 +79,21 @@ class Pos:
         """Леммы нет в dewikt: (записи, {источник: записи}, поля выписки) или None — лемма пропадает."""
         return None
 
-    def match(self, e, cands):
+    def match(self, e, cands, line):
         """Записи другого источника о том же значении, что запись dewikt e."""
         return cands
+
+    def freedict_votes(self, line):
+        """FreeDict подтверждает перевод отбора (значений у него нет — только список слов леммы)."""
+        return True
 
     def taught_score(self, e, info, ruwikt):
         """Насколько запись e — та, что имел в виду отбор (больше — лучше): совпадение перевода отбора
         с переводами записи."""
         items = srcs.ru_items(info.get('ru') or '')
         mine = {srcs.norm(x.split()[0] if self.taught_first_word else x) for x in items}
-        return (len(mine & {srcs.norm(x) for v in e['ru'].values() for x in v}),)
+        # «справляться / справиться» — пара видов: оба слова
+        return (len(mine & {srcs.norm(y) for v in e['ru'].values() for x in v for y in x.split(' / ')}),)
 
     def head(self, line):
         """Поля записи между lemma и sense (у существительного — compound)."""
@@ -327,14 +332,15 @@ def record(pos, i, e, lemma, n, info, taught, line, ctx):
     # ruwikt, FreeDict и глоссы enwikt не говорят, какое из значений dewikt переводят:
     # они доказывают только изучаемую запись, у остальных — лишь таблица перевода самой записи
     own = n > 1 and not taught
-    ru_other = [x for c in pos.match(e, line['ruwikt']) for x in c['ru']]
-    ru = pick_ru(pos, e, info.get('ru') if taught else None, ru_other, line['freedict'], own)
+    ru_other = [x for c in pos.match(e, line['ruwikt'], line) for x in c['ru']]
+    fd = line['freedict'] if pos.freedict_votes(line) else []
+    ru = pick_ru(pos, e, info.get('ru') if taught else None, ru_other, fd, own)
     rec = {'id': rid, 'lemma': lemma, **pos.head(line)}
     if n > 1 and ru:
         rec['sense'] = srcs.ru_items(ru)[0]
     rec.update(pos.fields(rid, e, lemma, line, ctx))
     rec['ru'] = ru
-    rec['en'] = pick_en(pos, e, [g for c in pos.match(e, line['enwikt']) for g in c['en']], own, ru)
+    rec['en'] = pick_en(pos, e, [g for c in pos.match(e, line['enwikt'], line) for g in c['en']], own, ru)
     rec['freq'] = srcs.bucket(line['rank'])
     rec['level'] = info.get('lv') if taught else None
     rec['decided'] = {}

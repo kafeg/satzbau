@@ -188,7 +188,7 @@
   skip: {}
 - id: v:umgehen:2
   lemma: umgehen
-  sense: бродить
+  sense: обращаться
   pres:
   - [gehe um]
   - [gehst um]
@@ -204,8 +204,8 @@
   - [gehe um]
   - [geht um]
   - [gehen Sie um]
-  ru: бродить, ходить
-  en: circulate, be around
+  ru: обращаться
+  en: handle, deal with
   freq: 2000
   level: A2
   decided: {}
@@ -461,7 +461,7 @@
   ru: оцеплять
   en: surround
   freq: 7000
-  level: B1
+  level: null
   decided: {}
   skip: {}
 - id: v:umstellen:2
@@ -485,7 +485,7 @@
   ru: переставлять
   en: relocate
   freq: 7000
-  level: null
+  level: B1
   decided: {}
   skip: {}
 - id: v:umtauschen
@@ -629,7 +629,7 @@
   skip: {}
 - id: v:unterhalten
   lemma: unterhalten
-  sense: развлекать
+  sense: беседовать
   pres:
   - [unterhalte]
   - [unterhältst]
@@ -645,8 +645,8 @@
   - [unterhalte]
   - [unterhaltet]
   - [unterhalten Sie]
-  ru: развлекать, забавлять
-  en: entertain
+  ru: беседовать
+  en: talk, chat
   freq: 2000
   level: A1
   decided: {}
@@ -722,7 +722,7 @@
   skip: {}
 - id: v:unterlaufen
   lemma: unterlaufen
-  sense: бежать подо что-л.
+  sense: вкрадываться
   pres:
   - [unterlaufe]
   - [unterläufst]
@@ -738,11 +738,12 @@
   - [unterlauf, unterlaufe]
   - [unterlauft]
   - [unterlaufen Sie]
-  ru: бежать подо что-л., укрыться под чем-л.
-  en: to circumvent, to undermine
+  ru: вкрадываться, случаться
+  en: crop up, be made (of a mistake)
   freq: 18000
   level: B1
-  decided: {}
+  decided: {ru: 'ruwikt: вкрадываться, случаться (запись ruwikt без форм); enwikt unterlief — to crop up (of a mistake); «бежать подо что-л.» — lief unter', en: 'enwikt unterlief, второе значение; в Tatoeba
+      unterlaufen почти только «Fehler unterlaufen» (46 из 53 фраз)'}
   skip: {}
 - id: v:unterlaufen:2
   lemma: unterlaufen
@@ -1048,7 +1049,7 @@
   skip: {}
 - id: v:unterziehen
   lemma: unterziehen
-  sense: подтягивать
+  sense: подвергать
   pres:
   - [unterziehe]
   - [unterziehst]
@@ -1064,11 +1065,11 @@
   - [unterzieh, unterziehe]
   - [unterzieht]
   - [unterziehen Sie]
-  ru: подтягивать, подтаскивать
+  ru: подвергать
   en: undergo
   freq: 9000
   level: B1
-  decided: {}
+  decided: {ru: 'ruwikt: подвергать, sich ~ подвергаться (запись ruwikt без форм); enwikt unterzog — to subject, to undergo; «подтягивать» — zog unter'}
   skip: {}
 - id: v:unterziehen:2
   lemma: unterziehen
@@ -1421,7 +1422,7 @@
   skip: {}
 - id: v:überholen
   lemma: überholen
-  sense: обогнать
+  sense: обгонять
   pres:
   - [überhole]
   - [überholst]
@@ -1437,7 +1438,7 @@
   - [überhol, überhole]
   - [überholt]
   - [überholen Sie]
-  ru: обогнать
+  ru: обгонять
   en: overtake, outstrip
   freq: 9000
   level: A2
@@ -1488,7 +1489,7 @@
   en: cede, to relinquish
   freq: 2000
   level: A2
-  decided: {}
+  decided: {ru: 'ruwikt: уступать (запись ruwikt без форм); enwikt überließ — to relinquish, to leave (something) up to (someone)'}
   skip: {}
 - id: v:überlassen:2
   lemma: überlassen
@@ -1769,7 +1770,7 @@
   skip: {}
 - id: v:übersehen
   lemma: übersehen
-  sense: обозревать
+  sense: не замечать
   pres:
   - [übersehe]
   - [übersiehst]
@@ -1785,11 +1786,11 @@
   - [übersieh]
   - [überseht]
   - [übersehen Sie]
-  ru: обозревать, окидывать взглядом
+  ru: не замечать, пропускать
   en: overlook
   freq: 3000
   level: B1
-  decided: {}
+  decided: {ru: 'ruwikt: не замечать, пропускать (запись ruwikt без форм); enwikt übersah — to overlook, disregard; «обозревать» — значение «überblicken», enwikt его у übersah не даёт'}
   skip: {}
 - id: v:übersehen:2
   lemma: übersehen
@@ -1912,7 +1913,7 @@
   skip: {}
 - id: v:übersteigen
   lemma: übersteigen
-  sense: перелезать
+  sense: превышать
   pres:
   - [übersteige]
   - [übersteigst]
@@ -1928,11 +1929,11 @@
   - [übersteig, übersteige]
   - [übersteigt]
   - [übersteigen Sie]
-  ru: перелезать, переливаться через край
+  ru: превышать
   en: exceed
   freq: 11000
   level: B1
-  decided: {}
+  decided: {ru: 'ruwikt: превышать, превосходить (запись ruwikt без форм); enwikt überstieg — to exceed; «перелезать» — stieg über'}
   skip: {}
 - id: v:übersteigen:2
   lemma: übersteigen
@@ -2097,7 +2098,6 @@
   skip: {}
 - id: v:überziehen
   lemma: überziehen
-  sense: покрывать
   pres:
   - [ziehe über]
   - [ziehst über]
@@ -2113,10 +2113,10 @@
   - [zieh über]
   - [zieht über]
   - [ziehen Sie über]
-  ru: покрывать
+  ru: null
   en: put on
   freq: 9000
-  level: B1
+  level: null
   decided: {}
   skip: {}
 - id: v:überziehen:2
@@ -2136,12 +2136,13 @@
   - [überziehe]
   - [überzieht]
   - [überziehen Sie]
-  ru: null
+  ru: покрывать
   en: cover, overlay
   freq: 9000
-  level: null
-  decided: {}
+  level: B1
+  decided: {ru: 'ruwikt: покрывать (запись ruwikt без форм); enwikt überzog — to cover or overlay; в курсе — это значение: Tatoeba überzog, überzogen 25, zog über 2'}
   skip: {}
+  sense: покрывать
 - id: v:übrigbleiben
   lemma: übrigbleiben
   pres:

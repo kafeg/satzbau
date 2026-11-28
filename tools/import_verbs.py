@@ -45,6 +45,13 @@ class Verb(lexicon.Pos):
                 out.setdefault(w, {'lv': lv, 'ru': ru})
         return out
 
+    def match(self, e, cands, line):
+        # у омонима (schuf / schaffte) значение — в записи источника с тем же Präteritum
+        return verbs.same_forms((e['past'] or [''])[0], cands) if verbs.homonym(line) else cands
+
+    def freedict_votes(self, line):
+        return not verbs.homonym(line)
+
     def facts(self, r, kind):
         v = srcs.ruwikt_verb(r) if kind == 'ruwikt' else srcs.verb_forms(r, kind)
         return flat(v), ({'refl': v['refl']} if kind == 'dewikt' else {})

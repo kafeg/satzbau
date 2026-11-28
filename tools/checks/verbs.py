@@ -4,11 +4,11 @@
 В записи слова: pres — шесть списков (ich, du, er, wir, ihr, sie), imp — три (du, ihr, Sie); первое
 значение каждого списка — основное (docs/data-model.md, «Глагол»).
 """
-import collections, glob, json, os
+import collections, glob, json, os, re
 
-from srcs import IMP, PERSONS, ROOT
+from srcs import IMP, PERSONS, ROOT, norm, ru_items
 from checks import words
-from morph import cell, particle, verb_key
+from morph import Morph, cell, one, particle, verb_key
 
 KEY = 'v'
 KEYS = ['id', 'lemma', 'pres', 'past', 'pp', 'aux', 'sep', 'imp', 'ru', 'en', 'freq', 'level', 'decided', 'skip']
@@ -59,8 +59,8 @@ def order(w, ev, field, xs, seen):
 
 
 def phrase_forms(ws):
-    """id записи → клетка → {форма: сколько раз} во фразах Tatoeba: Präsens по лицу и Imperativ du, ihr — форма
-    с приставкой в конце, как в записи (fährt ab); Partizip II и вспомогательный Perfekt (haben/sein во фразе
+    """id записи → клетка → {форма: сколько раз} во фразах Tatoeba: Präsens по лицу, Präteritum (past) и Imperativ
+    du, ihr — форма с приставкой в конце, как в записи (fährt ab); Partizip II и вспомогательный Perfekt (haben/sein во фразе
     с Partizip II этой записи). ws — записи глаголов по id: у отделяемого приставку берём из записи."""
     out = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))
     for p in glob.glob(os.path.join(ROOT, 'sentences', 'tatoeba', '*.jsonl')):
@@ -75,9 +75,15 @@ def phrase_forms(ws):
                 if f == 'pp' and len(aux) == 1:
                     out[ref]['pp'][verb_key(text, i, None)] += 1
                     out[ref]['aux'][next(iter(aux))] += 1
-                elif f in PERSONS or f in ('du', 'ihr'):
-                    out[ref][f][verb_key(text, i, particle(w, text))] += 1
+                elif f in PERSONS or f in ('du', 'ihr') or f is None and _past(morph):
+                    out[ref][f or 'past'][verb_key(text, i, particle(w, text))] += 1
     return out
+
+
+def _past(morph):
+    """Präteritum 1 и 3 л. ед. ч. — форма поля past (sandte, stand auf)."""
+    m = Morph(morph)
+    return one(m, 'Mood') == 'Ind' and one(m, 'Tense') == 'Past' and one(m, 'Number') == 'Sing' and one(m, 'Person') in ('1', '3')
 
 
 def shape(w, err):
@@ -109,6 +115,44 @@ def own(w, ev, err, warn):
                 'построение «3 л. мн. ч. + Sie»')
     if 'sep' not in w['decided'] and w['pres'][2] and w['sep'] != (' ' in w['pres'][2][0]):
         err('sep', w, f'sep {w["sep"]}, а 3 л. ед. ч. {w["pres"][2][0]}')
+    sense_pair(w, ev, err)
+
+
+# ——— омонимы: формы и значение — из одной записи (docs/data-model.md, «Глагол: омонимы») ———
+
+def homonym(ev):
+    """У леммы записи dewikt с разным основным Präteritum: у каждой своё значение (schuf — «создавать»,
+    schaffte — «справиться»), а таблица спряжения у dewikt на все записи одна."""
+    return len({p[0] for e in ev.get('dewikt', []) if (p := e.get('past'))}) > 1
+
+
+def same_forms(past, es):
+    """Записи источника с этим Präteritum: у омонима значения — только в записи со своими формами;
+    запись без форм (ruwikt без таблицы) о значении омонима ничего не говорит."""
+    return [e for e in es if past and past in e.get('past', [])]
+
+
+def _items(xs):
+    """Переводы → нормированные слова: «справляться / справиться» — два, «to manage» — manage."""
+    return {re.sub(r'^to ', '', norm(y)) for x in xs for i in ru_items(x) for y in i.split(' / ')}
+
+
+def sense_pair(w, ev, err):
+    """У записи курса с омонимом ru и en — из записей источников с тем же Präteritum, что past[0] записи:
+    у dewikt и ruwikt — переводы, у enwikt — глоссы. FreeDict формы не знает и не голосует."""
+    if not w['level'] or not w['past'] or not homonym(ev):
+        return
+    past = w['past'][0]
+    de = same_forms(past, ev.get('dewikt', []))
+    known = {'ru': _items([x for e in de for v in e['ru'].values() for x in v] +
+                          [x for e in same_forms(past, ev.get('ruwikt', [])) for x in e['ru']]),
+             'en': _items([x for e in de for v in e['en'].values() for x in v] +
+                          [g for e in same_forms(past, ev.get('enwikt', [])) for g in e['en']])}
+    for lang in ('ru', 'en'):
+        if lang in w['decided'] or not w[lang]:
+            continue
+        if bad := [x for x in ru_items(w[lang]) if _items([x]) - known[lang]]:
+            err(f'{lang}-sense', w, f'{bad}: нет в записях с Präteritum {past} — значение другого омонима')
 
 
 # ——— класс глагола: вывод из форм, нового поля нет (docs/data-model.md, «Глагол: классы») ———

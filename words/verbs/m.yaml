@@ -21,6 +21,29 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:mahlen
+  lemma: mahlen
+  pres:
+  - [mahle]
+  - [mahlst]
+  - [mahlt]
+  - [mahlen]
+  - [mahlt]
+  - [mahlen]
+  past: [mahlte]
+  pp: [gemahlen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [mahle]
+  - [mahlt]
+  - [mahlen Sie]
+  ru: молоть
+  en: grind
+  freq: 13000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:malen
   lemma: malen
   pres:

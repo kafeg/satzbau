@@ -779,7 +779,7 @@
   en: fail, flop
   freq: 7000
   level: B1
-  decided: {}
+  decided: {ru: 'ruwikt: провалиться (запись ruwikt без форм); enwikt fiel durch — to fail, to not pass'}
   skip: {}
 - id: v:durchfallen:2
   lemma: durchfallen
@@ -849,7 +849,7 @@
   en: pass, go through
   freq: 3000
   level: B1
-  decided: {}
+  decided: {ru: 'ruwikt: проходить, проникать (запись ruwikt без форм); enwikt ging durch — to go through'}
   skip: {}
 - id: v:durchgehen:2
   lemma: durchgehen
@@ -1011,7 +1011,7 @@
   en: to cut through
   freq: 6000
   level: B1
-  decided: {}
+  decided: {ru: 'ruwikt: прорезать, перерезать (запись ruwikt без форм); enwikt durchschnitt — to cut through'}
   skip: {}
 - id: v:durchschneiden:2
   lemma: durchschneiden
@@ -1058,7 +1058,7 @@
   en: prevail, push through
   freq: 7000
   level: B1
-  decided: {}
+  decided: {ru: 'ruwikt: проводить, осуществлять (запись ruwikt без форм); enwikt setzte durch — to enforce, to assert oneself'}
   skip: {}
 - id: v:durchsetzen:2
   lemma: durchsetzen

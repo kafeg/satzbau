@@ -851,6 +851,29 @@
   level: B1
   decided: {}
   skip: {}
+- id: v:kreischen
+  lemma: kreischen
+  pres:
+  - [kreische]
+  - [kreischst, kreischt]
+  - [kreischt]
+  - [kreischen]
+  - [kreischt]
+  - [kreischen]
+  past: [kreischte, krisch]
+  pp: [gekreischt, gekrischen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [kreisch, kreische]
+  - [kreischt]
+  - [kreischen Sie]
+  ru: визжать, взвизгнуть
+  en: shriek, screech
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:kriechen
   lemma: kriechen
   pres:
@@ -1058,6 +1081,29 @@
   en: give notice, terminate
   freq: 3000
   level: A2
+  decided: {}
+  skip: {}
+- id: v:küren
+  lemma: küren
+  pres:
+  - [küre]
+  - [kürst]
+  - [kürt]
+  - [küren]
+  - [kürt]
+  - [küren]
+  past: [kürte, kor]
+  pp: [gekürt, gekoren]
+  aux: [haben]
+  sep: false
+  imp:
+  - [küre, kür]
+  - [kürt]
+  - [küren Sie]
+  ru: высок. выбирать, избирать
+  en: choose
+  freq: 24000
+  level: B1
   decided: {}
   skip: {}
 - id: v:küssen

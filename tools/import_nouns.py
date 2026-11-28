@@ -91,7 +91,7 @@ class Noun(lexicon.Pos):
                         {'head': head, 'note': f'{lemma} ← {head}'})
         return None
 
-    def match(self, e, cands):
+    def match(self, e, cands, line=None):
         al = align(e, cands)
         return [al] if al else []
 

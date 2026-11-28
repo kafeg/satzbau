@@ -21,6 +21,29 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:salzen
+  lemma: salzen
+  pres:
+  - [salze]
+  - [salzt]
+  - [salzt]
+  - [salzen]
+  - [salzt]
+  - [salzen]
+  past: [salzte]
+  pp: [gesalzen, gesalzt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [salze, salz]
+  - [salzt]
+  - [salzen Sie]
+  ru: солить
+  en: salt
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:sammeln
   lemma: sammeln
   pres:
@@ -113,6 +136,29 @@
   level: B1
   decided: {}
   skip: {}
+- id: v:saugen
+  lemma: saugen
+  pres:
+  - [sauge]
+  - [saugst]
+  - [saugt]
+  - [saugen]
+  - [saugt]
+  - [saugen]
+  past: [saugte, sog]
+  pp: [gesaugt, gesogen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [saug]
+  - [saugt]
+  - [saugen Sie]
+  ru: сосать
+  en: suck
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:scannen
   lemma: scannen
   pres:
@@ -161,7 +207,7 @@
   skip: {}
 - id: v:schaffen
   lemma: schaffen
-  sense: справиться
+  sense: создать / создавать
   pres:
   - [schaffe]
   - [schaffst]
@@ -177,15 +223,15 @@
   - [schaffe]
   - [schafft]
   - [schaffen Sie]
-  ru: справиться
-  en: shape, make
+  ru: создать / создавать, творить / сотворить
+  en: create, shape
   freq: 400
-  level: A1
+  level: null
   decided: {}
   skip: {}
 - id: v:schaffen:2
   lemma: schaffen
-  sense: справляться / справиться
+  sense: справиться
   pres:
   - [schaffe]
   - [schaffst]
@@ -201,10 +247,10 @@
   - [schaffe, schaff]
   - [schafft]
   - [schaffen Sie]
-  ru: справляться / справиться, управляться / управится
-  en: make, manage
+  ru: справиться
+  en: achieve, make
   freq: 400
-  level: null
+  level: A1
   decided: {}
   skip: {}
 - id: v:schalten
@@ -764,7 +810,7 @@
   skip: {}
 - id: v:schleifen
   lemma: schleifen
-  sense: точить
+  sense: тащить
   pres:
   - [schleife]
   - [schleifst]
@@ -780,11 +826,11 @@
   - [schleife]
   - [schleift]
   - [schleifen Sie]
-  ru: точить
+  ru: тащить, волочить
   en: drag
   freq: 6000
-  level: B1
-  decided: {}
+  level: null
+  decided: {ru: 'ruwikt: тащить, волочить (запись ruwikt без форм); enwikt schleifte — to drag; у dewikt «точить» стоит в записи schleifte рядом с en drag — перевод от schliff'}
   skip: {}
 - id: v:schleifen:2
   lemma: schleifen
@@ -803,12 +849,13 @@
   - [schleife]
   - [schleift]
   - [schleifen Sie]
-  ru: null
+  ru: точить, шлифовать
   en: grind, sand
   freq: 6000
-  level: null
-  decided: {}
+  level: B1
+  decided: {ru: 'ruwikt: точить, шлифовать (запись ruwikt без форм); enwikt schliff — to whet, grind; в курсе — это значение: Tatoeba schliff, geschliffen 17, schleifte, geschleift 8'}
   skip: {}
+  sense: точить
 - id: v:schlichten
   lemma: schlichten
   pres:
@@ -1201,6 +1248,29 @@
   level: B1
   decided: {}
   skip: {}
+- id: v:schnauben
+  lemma: schnauben
+  pres:
+  - [schnaube]
+  - [schnaubst]
+  - [schnaubt]
+  - [schnauben]
+  - [schnaubt]
+  - [schnauben]
+  past: [schnaubte, schnob]
+  pp: [geschnaubt, geschnoben]
+  aux: [haben]
+  sep: false
+  imp:
+  - [schnaub, schnaube]
+  - [schnaubt]
+  - [schnauben Sie]
+  ru: тяжело дышать, громко дышать
+  en: snort
+  freq: 10000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:schneiden
   lemma: schneiden
   pres:
@@ -1295,7 +1365,7 @@
   skip: {}
 - id: v:schrecken
   lemma: schrecken
-  sense: пугать
+  sense: пугаться
   pres:
   - [schrecke]
   - [schreckst]
@@ -1311,7 +1381,7 @@
   - [schrecke, schreck]
   - [schreckt]
   - [schrecken Sie]
-  ru: пугать, пугаться
+  ru: пугаться, пугать
   en: frighten
   freq: 6000
   level: B1
@@ -1994,7 +2064,7 @@
   - [senden]
   - [sendet]
   - [senden]
-  past: [sendete, sandte]
+  past: [sandte, sendete]
   pp: [gesandt, gesendet]
   aux: [haben]
   sep: false
@@ -2006,7 +2076,8 @@
   en: send
   freq: 2000
   level: A2
-  decided: {}
+  decided: {past: 'Tatoeba (все фразы): sandte, sandten, sandtest 50 — sendete, sendeten 6; значение записи «слать, посылать» — sandte, gesandt; sendete, gesendet — ещё и «транслировать» (Der Rundfunk hat
+      die Nachrichten gesendet); в отборе фраз Präteritum почти нет'}
   skip: {}
 - id: v:senken
   lemma: senken
@@ -2397,6 +2468,29 @@
   en: care, worry
   freq: 400
   level: A2
+  decided: {}
+  skip: {}
+- id: v:spalten
+  lemma: spalten
+  pres:
+  - [spalte]
+  - [spaltest]
+  - [spaltet]
+  - [spalten]
+  - [spaltet]
+  - [spalten]
+  past: [spaltete]
+  pp: [gespalten, gespaltet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [spalte]
+  - [spaltet]
+  - [spalten Sie]
+  ru: разделять
+  en: to cleave, split
+  freq: 10000
+  level: B1
   decided: {}
   skip: {}
 - id: v:sparen

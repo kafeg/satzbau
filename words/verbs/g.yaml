@@ -665,6 +665,29 @@
   level: B1
   decided: {}
   skip: {}
+- id: v:glimmen
+  lemma: glimmen
+  pres:
+  - [glimme]
+  - [glimmst]
+  - [glimmt]
+  - [glimmen]
+  - [glimmt]
+  - [glimmen]
+  past: [glomm, glimmte]
+  pp: [geglommen, geglimmt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [glimm, glimme]
+  - [glimmt]
+  - [glimmen Sie]
+  ru: тлеть
+  en: glow, smolder
+  freq: null
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:glänzen
   lemma: glänzen
   pres:
