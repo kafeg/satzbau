@@ -7,21 +7,18 @@ words/nouns, поэтому после ручных правок его не з�
 Список лемм — существительные ручного отбора v1 (`git show v1:content/build/nouns.json`).
 Таблица «форма → леммы» для частотности и разметки фраз — data/work/forms.json.gz.
 """
-import collections, gzip, json, os, subprocess, sys
-
-import yaml
+import collections, gzip, json, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import srcs  # noqa: E402
+import srcs, wordfiles  # noqa: E402
 from checks import nouns  # noqa: E402
+from wordfiles import ranked  # noqa: E402
 
 ROOT = srcs.ROOT
 
 
 def seed():
-    out = subprocess.run(['git', '-C', ROOT, 'show', 'v1:content/build/nouns.json'],
-                         capture_output=True, text=True, check=True).stdout
-    return {n['w']: n for n in json.loads(out)}
+    return wordfiles.v1('content/build/nouns.json')
 
 
 WORD_POS = {'noun', 'verb', 'adj', 'adv', 'pron', 'det', 'article', 'num', 'prep', 'conj', 'intj', 'particle'}
@@ -122,17 +119,6 @@ def ru_sources(entry, lemma, ruw, fd):
     return pool, al
 
 
-def ranked(cands, confirm):
-    """Кандидаты без скобок, подтверждённые вторым источником — первыми."""
-    xs = []
-    for c in cands:
-        for x in srcs.ru_items(c):
-            if x not in xs:
-                xs.append(x)
-    ok = {srcs.norm(x) for c in confirm for x in srcs.ru_items(c)}
-    return sorted(xs, key=lambda x: srcs.norm(x) not in ok)
-
-
 def pick_ru(entry, lemma, v1ru, ruw, fd, own):
     if own:
         return ', '.join(ranked(entry['ru'].get('1') or next(iter(entry['ru'].values()), []), [])[:2]) or None
@@ -222,22 +208,8 @@ def record(i, e, lemma, n_entries, seed_w, taught, other, ruw, enw, fd, rank):
     return rec
 
 
-def dump_words(records):
-    by_letter = collections.defaultdict(list)
-    for r in records:
-        first = r['lemma'][0].lower().translate(str.maketrans('äöü', 'aou'))
-        by_letter[first if first.isalpha() else '_'].append(r)
-    d = os.path.join(ROOT, 'words', 'nouns')
-    os.makedirs(d, exist_ok=True)
-    for f in os.listdir(d):
-        os.remove(os.path.join(d, f))
-    for letter, rs in sorted(by_letter.items()):
-        rs.sort(key=lambda r: (r['lemma'].lower(), r['id']))
-        with open(os.path.join(d, f'{letter}.yaml'), 'w', encoding='utf-8') as f:
-            yaml.safe_dump(rs, f, allow_unicode=True, sort_keys=False, default_flow_style=None, width=200)
-
-
-def main():
+def build():
+    """Записи слов и строки выписки по data/raw; пишет только data/work (формы и ранги)."""
     S = seed()
     lemmas = set(S)
     print(f'лемм в отборе v1: {len(lemmas)}', flush=True)
@@ -261,9 +233,7 @@ def main():
         json.dump(ranks, f, ensure_ascii=False)
 
     other = {'enwikt': enw, 'ruwikt': ruw}
-    records, missing, compounds = [], [], []
-    os.makedirs(os.path.join(ROOT, 'evidence'), exist_ok=True)
-    ev = open(os.path.join(ROOT, 'evidence', 'nouns.jsonl'), 'w', encoding='utf-8')
+    records, lines, missing, compounds = [], [], [], []
     for lemma in sorted(lemmas, key=str.lower):
         rank = ranks.get(lemma.lower())
         es, head = dew.get(lemma, []), None
@@ -290,9 +260,14 @@ def main():
                 'enwikt': enw_l, 'ruwikt': ruw_l, 'freedict': fd.get(lemma, []), 'rank': rank}
         if head:
             line['head'] = head
-        ev.write(json.dumps(line, ensure_ascii=False) + '\n')
-    ev.close()
-    dump_words(records)
+        lines.append(line)
+    return records, lines, compounds, missing
+
+
+def main():
+    records, lines, compounds, missing = build()
+    wordfiles.dump_evidence(lines, 'nouns')
+    wordfiles.dump_words(records, 'nouns')
     print(f'записей: {len(records)}; сложных слов по основному: {len(compounds)}; лемм без источника: {len(missing)}')
     if compounds:
         print('  ' + ', '.join(compounds))

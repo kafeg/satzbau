@@ -1,0 +1,715 @@
+- id: v:fahren
+  lemma: fahren
+  pres:
+  - [fahre]
+  - [fährst]
+  - [fährt]
+  - [fahren]
+  - [fahrt]
+  - [fahren]
+  past: [fuhr]
+  pp: [gefahren]
+  aux: [sein, haben]
+  sep: false
+  imp:
+  - [fahre, fahr]
+  - [fahrt]
+  - [fahren Sie]
+  ru: ехать, ездить
+  en: to drive, cart
+  freq: 200
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:fallen
+  lemma: fallen
+  pres:
+  - [falle]
+  - [fällst]
+  - [fällt]
+  - [fallen]
+  - [fallt]
+  - [fallen]
+  past: [fiel]
+  pp: [gefallen]
+  aux: [sein]
+  sep: false
+  imp:
+  - [falle, fall]
+  - [fallt]
+  - [fallen Sie]
+  ru: падать
+  en: fall, drop
+  freq: 300
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:fangen
+  lemma: fangen
+  pres:
+  - [fange]
+  - [fängst]
+  - [fängt]
+  - [fangen]
+  - [fangt]
+  - [fangen]
+  past: [fing]
+  pp: [gefangen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [fang, fange]
+  - [fangt]
+  - [fangen Sie]
+  ru: ловить
+  en: catch
+  freq: 500
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:fassen
+  lemma: fassen
+  pres:
+  - [fasse]
+  - [fasst]
+  - [fasst]
+  - [fassen]
+  - [fasst]
+  - [fassen]
+  past: [fasste]
+  pp: [gefasst]
+  aux: [haben]
+  sep: false
+  imp:
+  - [fass, fasse]
+  - [fasst]
+  - [fassen Sie]
+  ru: хватать
+  en: seize, grasp
+  freq: 900
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:fegen
+  lemma: fegen
+  pres:
+  - [fege]
+  - [fegst]
+  - [fegt]
+  - [fegen]
+  - [fegt]
+  - [fegen]
+  past: [fegte]
+  pp: [gefegt]
+  aux: [haben, sein]
+  sep: false
+  imp:
+  - [fege]
+  - [fegt]
+  - [fegen Sie]
+  ru: подметать
+  en: sweep clean
+  freq: 10000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:fehlen
+  lemma: fehlen
+  pres:
+  - [fehle]
+  - [fehlst]
+  - [fehlt]
+  - [fehlen]
+  - [fehlt]
+  - [fehlen]
+  past: [fehlte]
+  pp: [gefehlt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [fehl, fehle]
+  - [fehlt]
+  - [fehlen Sie]
+  ru: не хватать
+  en: miss, lack
+  freq: 700
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:feiern
+  lemma: feiern
+  pres:
+  - [feiere]
+  - [feierst]
+  - [feiert]
+  - [feiern]
+  - [feiert]
+  - [feiern]
+  past: [feierte]
+  pp: [gefeiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [feiere, feier, feire]
+  - [feiert]
+  - [feiern Sie]
+  ru: праздновать, справлять, отмечать
+  en: celebrate
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:fernsehen
+  lemma: fernsehen
+  pres:
+  - [sehe fern]
+  - [siehst fern]
+  - [sieht fern]
+  - [sehen fern]
+  - [seht fern]
+  - [sehen fern]
+  past: [sah fern]
+  pp: [ferngesehen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [sieh fern]
+  - [seht fern]
+  - [sehen Sie fern]
+  ru: смотреть телевизор
+  en: watch TV
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:festnehmen
+  lemma: festnehmen
+  pres:
+  - [nehme fest]
+  - [nimmst fest]
+  - [nimmt fest]
+  - [nehmen fest]
+  - [nehmt fest]
+  - [nehmen fest]
+  past: [nahm fest]
+  pp: [festgenommen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [nimm fest]
+  - [nehmt fest]
+  - [nehmen Sie fest]
+  ru: арестовывать
+  en: arrest, apprehend
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:finden
+  lemma: finden
+  pres:
+  - [finde]
+  - [findest]
+  - [findet]
+  - [finden]
+  - [findet]
+  - [finden]
+  past: [fand]
+  pp: [gefunden]
+  aux: [haben]
+  sep: false
+  imp:
+  - [finde]
+  - [findet]
+  - [finden Sie]
+  ru: находить
+  en: find
+  freq: 200
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:fliegen
+  lemma: fliegen
+  pres:
+  - [fliege]
+  - [fliegst]
+  - [fliegt]
+  - [fliegen]
+  - [fliegt]
+  - [fliegen]
+  past: [flog]
+  pp: [geflogen]
+  aux: [sein, haben]
+  sep: false
+  imp:
+  - [flieg, fliege]
+  - [fliegt]
+  - [fliegen Sie]
+  ru: летать, лететь
+  en: fly
+  freq: 700
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:fliehen
+  lemma: fliehen
+  pres:
+  - [fliehe]
+  - [fliehst]
+  - [flieht]
+  - [fliehen]
+  - [flieht]
+  - [fliehen]
+  past: [floh]
+  pp: [geflohen]
+  aux: [sein]
+  sep: false
+  imp:
+  - [fliehe, flieh]
+  - [flieht]
+  - [fliehen Sie]
+  ru: бежать, убегать
+  en: flee
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:flüchten
+  lemma: flüchten
+  pres:
+  - [flüchte]
+  - [flüchtest]
+  - [flüchtet]
+  - [flüchten]
+  - [flüchtet]
+  - [flüchten]
+  past: [flüchtete]
+  pp: [geflüchtet]
+  aux: [sein]
+  sep: false
+  imp:
+  - [flüchte]
+  - [flüchtet]
+  - [flüchten Sie]
+  ru: спасаться бегством
+  en: escape, flee
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:folgen
+  lemma: folgen
+  pres:
+  - [folge]
+  - [folgst]
+  - [folgt]
+  - [folgen]
+  - [folgt]
+  - [folgen]
+  past: [folgte]
+  pp: [gefolgt]
+  aux: [sein, haben]
+  sep: false
+  imp:
+  - [folge, folg]
+  - [folgt]
+  - [folgen Sie]
+  ru: следовать
+  en: follow
+  freq: 700
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:fotografieren
+  lemma: fotografieren
+  pres:
+  - [fotografiere]
+  - [fotografierst]
+  - [fotografiert]
+  - [fotografieren]
+  - [fotografiert]
+  - [fotografieren]
+  past: [fotografierte]
+  pp: [fotografiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [fotografiere, fotografier]
+  - [fotografiert]
+  - [fotografieren Sie]
+  ru: фотографировать
+  en: take a photo
+  freq: 4000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:fragen
+  lemma: fragen
+  pres:
+  - [frage]
+  - [fragst, frägst]
+  - [fragt, frägt]
+  - [fragen]
+  - [fragt]
+  - [fragen]
+  past: [fragte, frug]
+  pp: [gefragt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [frag, frage]
+  - [fragt]
+  - [fragen Sie]
+  ru: спрашивать
+  en: ask enquire
+  freq: 200
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:frankieren
+  lemma: frankieren
+  pres:
+  - [frankiere]
+  - [frankierst]
+  - [frankiert]
+  - [frankieren]
+  - [frankiert]
+  - [frankieren]
+  past: [frankierte]
+  pp: [frankiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [frankier, frankiere]
+  - [frankiert]
+  - [frankieren Sie]
+  ru: франкировать, оплачивать почтовым сбором
+  en: frank, stamp
+  freq: null
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:fressen
+  lemma: fressen
+  pres:
+  - [fresse]
+  - [frisst]
+  - [frisst]
+  - [fressen]
+  - [fresst]
+  - [fressen]
+  past: [fraß]
+  pp: [gefressen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [friss]
+  - [fresst]
+  - [fressen Sie]
+  ru: есть
+  en: gorge, feed
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:freuen
+  lemma: freuen
+  pres:
+  - [freue]
+  - [freust]
+  - [freut]
+  - [freuen]
+  - [freut]
+  - [freuen]
+  past: [freute]
+  pp: [gefreut]
+  aux: [haben]
+  sep: false
+  imp:
+  - [freu]
+  - [freut]
+  - []
+  ru: радоваться
+  en: be happy, be pleased
+  freq: 500
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:frieren
+  lemma: frieren
+  pres:
+  - [friere]
+  - [frierst]
+  - [friert]
+  - [frieren]
+  - [friert]
+  - [frieren]
+  past: [fror]
+  pp: [gefroren]
+  aux: [haben]
+  sep: false
+  imp:
+  - [friere, frier]
+  - [friert]
+  - [frieren Sie]
+  ru: мёрзнуть
+  en: freeze
+  freq: 5000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:frühstücken
+  lemma: frühstücken
+  pres:
+  - [frühstücke]
+  - [frühstückst]
+  - [frühstückt]
+  - [frühstücken]
+  - [frühstückt]
+  - [frühstücken]
+  past: [frühstückte]
+  pp: [gefrühstückt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [frühstücke]
+  - [frühstückt]
+  - [frühstücken Sie]
+  ru: завтракать
+  en: breakfast
+  freq: 3000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:funktionieren
+  lemma: funktionieren
+  pres:
+  - [funktioniere]
+  - [funktionierst]
+  - [funktioniert]
+  - [funktionieren]
+  - [funktioniert]
+  - [funktionieren]
+  past: [funktionierte]
+  pp: [funktioniert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [funktioniere, funktionier]
+  - [funktioniert]
+  - [funktionieren Sie]
+  ru: функционировать, действовать, работать
+  en: function, work
+  freq: 600
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:fällen
+  lemma: fällen
+  pres:
+  - [fälle]
+  - [fällst]
+  - [fällt]
+  - [fällen]
+  - [fällt]
+  - [fällen]
+  past: [fällte]
+  pp: [gefällt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [fälle]
+  - [fällt]
+  - [fällen Sie]
+  ru: рубить
+  en: fell, chop down
+  freq: 600
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:föhnen
+  lemma: föhnen
+  pres:
+  - [föhne]
+  - [föhnst]
+  - [föhnt]
+  - [föhnen]
+  - [föhnt]
+  - [föhnen]
+  past: [föhnte]
+  pp: [geföhnt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [föhn, föhne]
+  - [föhnt]
+  - [föhnen Sie]
+  ru: сушить феном
+  en: blow-dry
+  freq: 30000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:fördern
+  lemma: fördern
+  pres:
+  - [fördere]
+  - [förderst]
+  - [fördert]
+  - [fördern]
+  - [fördert]
+  - [fördern]
+  past: [förderte]
+  pp: [gefördert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [fördere]
+  - [fördert]
+  - [fördern Sie]
+  ru: содействовать
+  en: advance, support
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:fühlen
+  lemma: fühlen
+  pres:
+  - [fühle]
+  - [fühlst]
+  - [fühlt]
+  - [fühlen]
+  - [fühlt]
+  - [fühlen]
+  past: [fühlte]
+  pp: [gefühlt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [fühl, fühle]
+  - [fühlt]
+  - [fühlen Sie]
+  ru: чувствовать, ощущать
+  en: feel, sense
+  freq: 300
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:führen
+  lemma: führen
+  pres:
+  - [führe]
+  - [führst]
+  - [führt]
+  - [führen]
+  - [führt]
+  - [führen]
+  past: [führte]
+  pp: [geführt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [führe]
+  - [führt]
+  - [führen Sie]
+  ru: приводить, вести
+  en: lead
+  freq: 700
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:füllen
+  lemma: füllen
+  pres:
+  - [fülle]
+  - [füllst]
+  - [füllt]
+  - [füllen]
+  - [füllt]
+  - [füllen]
+  past: [füllte]
+  pp: [gefüllt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [fülle]
+  - [füllt]
+  - [füllen Sie]
+  ru: наполнять
+  en: fill
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:fürchten
+  lemma: fürchten
+  pres:
+  - [fürchte]
+  - [fürchtest]
+  - [fürchtet]
+  - [fürchten]
+  - [fürchtet]
+  - [fürchten]
+  past: [fürchtete]
+  pp: [gefürchtet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [fürchte, fürcht]
+  - [fürchtet]
+  - [fürchten Sie]
+  ru: бояться
+  en: fear
+  freq: 800
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:füttern
+  lemma: füttern
+  sense: кормить
+  pres:
+  - [füttere]
+  - [fütterst]
+  - [füttert]
+  - [füttern]
+  - [füttert]
+  - [füttern]
+  past: [fütterte]
+  pp: [gefüttert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [füttere, fütter]
+  - [füttert]
+  - [füttern Sie]
+  ru: кормить
+  en: feed
+  freq: 3000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:füttern:2
+  lemma: füttern
+  sense: кормить
+  pres:
+  - [füttere]
+  - [fütterst]
+  - [füttert]
+  - [füttern]
+  - [füttert]
+  - [füttern]
+  past: [fütterte]
+  pp: [gefüttert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [füttere, fütter]
+  - [füttert]
+  - [füttern Sie]
+  ru: кормить
+  en: null
+  freq: 3000
+  level: null
+  decided: {}
+  skip: {}

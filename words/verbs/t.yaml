@@ -1,0 +1,507 @@
+- id: v:tanken
+  lemma: tanken
+  pres:
+  - [tanke]
+  - [tankst]
+  - [tankt]
+  - [tanken]
+  - [tankt]
+  - [tanken]
+  past: [tankte]
+  pp: [getankt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [tank]
+  - [tankt]
+  - [tanken Sie]
+  ru: заправлять
+  en: refuel, fill up
+  freq: 6000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:tanzen
+  lemma: tanzen
+  pres:
+  - [tanze]
+  - [tanzt]
+  - [tanzt]
+  - [tanzen]
+  - [tanzt]
+  - [tanzen]
+  past: [tanzte]
+  pp: [getanzt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [tanze, tanz]
+  - [tanzt]
+  - [tanzen Sie]
+  ru: танцевать
+  en: dance
+  freq: 700
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:tapezieren
+  lemma: tapezieren
+  pres:
+  - [tapeziere]
+  - [tapezierst]
+  - [tapeziert]
+  - [tapezieren]
+  - [tapeziert]
+  - [tapezieren]
+  past: [tapezierte]
+  pp: [tapeziert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [tapezier, tapeziere]
+  - [tapeziert]
+  - [tapezieren Sie]
+  ru: оклеивать обоями
+  en: wallpaper, paper
+  freq: 31000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:tauchen
+  lemma: tauchen
+  pres:
+  - [tauche]
+  - [tauchst]
+  - [taucht]
+  - [tauchen]
+  - [taucht]
+  - [tauchen]
+  past: [tauchte]
+  pp: [getaucht]
+  aux: [sein, haben]
+  sep: false
+  imp:
+  - [tauche, tauch]
+  - [taucht]
+  - [tauchen Sie]
+  ru: нырять
+  en: dive
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:teilen
+  lemma: teilen
+  pres:
+  - [teile]
+  - [teilst]
+  - [teilt]
+  - [teilen]
+  - [teilt]
+  - [teilen]
+  past: [teilte]
+  pp: [geteilt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [teile]
+  - [teilt]
+  - [teilen Sie]
+  ru: делиться, делить
+  en: divide, part
+  freq: 600
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:teilnehmen
+  lemma: teilnehmen
+  pres:
+  - [nehme teil]
+  - [nimmst teil]
+  - [nimmt teil]
+  - [nehmen teil]
+  - [nehmt teil]
+  - [nehmen teil]
+  past: [nahm teil]
+  pp: [teilgenommen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [nimm teil]
+  - [nehmt teil]
+  - [nehmen Sie teil]
+  ru: принимать участие, участвовать
+  en: attend, participate
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:telefonieren
+  lemma: telefonieren
+  pres:
+  - [telefoniere]
+  - [telefonierst]
+  - [telefoniert]
+  - [telefonieren]
+  - [telefoniert]
+  - [telefonieren]
+  past: [telefonierte]
+  pp: [telefoniert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [telefoniere, telefonier]
+  - [telefoniert]
+  - [telefonieren Sie]
+  ru: звонить (по телефону)
+  en: telephone
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:tilgen
+  lemma: tilgen
+  pres:
+  - [tilge]
+  - [tilgst]
+  - [tilgt]
+  - [tilgen]
+  - [tilgt]
+  - [tilgen]
+  past: [tilgte]
+  pp: [getilgt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [tilg, tilge]
+  - [tilgt]
+  - [tilgen Sie]
+  ru: погашать (долг)
+  en: pay off
+  freq: 16000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:tippen
+  lemma: tippen
+  pres:
+  - [tippe]
+  - [tippst]
+  - [tippt]
+  - [tippen]
+  - [tippt]
+  - [tippen]
+  past: [tippte]
+  pp: [getippt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [tipp, tippe]
+  - [tippt]
+  - [tippen Sie]
+  ru: набирать, печатать
+  en: type
+  freq: 4000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:tragen
+  lemma: tragen
+  pres:
+  - [trage]
+  - [trägst]
+  - [trägt]
+  - [tragen]
+  - [tragt]
+  - [tragen]
+  past: [trug]
+  pp: [getragen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [trag, trage]
+  - [tragt]
+  - [tragen Sie]
+  ru: носить, нести
+  en: carry
+  freq: 600
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:trainieren
+  lemma: trainieren
+  pres:
+  - [trainiere]
+  - [trainierst]
+  - [trainiert]
+  - [trainieren]
+  - [trainiert]
+  - [trainieren]
+  past: [trainierte]
+  pp: [trainiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [trainier, trainiere]
+  - [trainiert]
+  - [trainieren Sie]
+  ru: тренировать, sich ~ тренироваться
+  en: train
+  freq: 3000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:trauen
+  lemma: trauen
+  pres:
+  - [traue]
+  - [traust]
+  - [traut]
+  - [trauen]
+  - [traut]
+  - [trauen]
+  past: [traute]
+  pp: [getraut]
+  aux: [haben]
+  sep: false
+  imp:
+  - [trau, traue]
+  - [traut]
+  - [trauen Sie]
+  ru: доверять
+  en: trust
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:treffen
+  lemma: treffen
+  pres:
+  - [treffe]
+  - [triffst]
+  - [trifft]
+  - [treffen]
+  - [trefft]
+  - [treffen]
+  past: [traf]
+  pp: [getroffen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [triff]
+  - [trefft]
+  - [treffen Sie]
+  ru: встречать
+  en: meet
+  freq: 300
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:treiben
+  lemma: treiben
+  pres:
+  - [treibe]
+  - [treibst]
+  - [treibt]
+  - [treiben]
+  - [treibt]
+  - [treiben]
+  past: [trieb]
+  pp: [getrieben]
+  aux: [haben, sein]
+  sep: false
+  imp:
+  - [treib, treibe]
+  - [treibt]
+  - [treiben Sie]
+  ru: заниматься
+  en: drive
+  freq: 1000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:trennen
+  lemma: trennen
+  pres:
+  - [trenne]
+  - [trennst]
+  - [trennt]
+  - [trennen]
+  - [trennt]
+  - [trennen]
+  past: [trennte]
+  pp: [getrennt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [trenne]
+  - [trennt]
+  - [trennen Sie]
+  ru: разделять
+  en: separate
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:treten
+  lemma: treten
+  pres:
+  - [trete]
+  - [trittst]
+  - [tritt]
+  - [treten]
+  - [tretet]
+  - [treten]
+  past: [trat]
+  pp: [getreten]
+  aux: [haben, sein]
+  sep: false
+  imp:
+  - [tritt]
+  - [tretet]
+  - [treten Sie]
+  ru: вступать  выступать
+  en: step, tread
+  freq: 800
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:trinken
+  lemma: trinken
+  pres:
+  - [trinke]
+  - [trinkst]
+  - [trinkt]
+  - [trinken]
+  - [trinkt]
+  - [trinken]
+  past: [trank]
+  pp: [getrunken]
+  aux: [haben]
+  sep: false
+  imp:
+  - [trink, trinke]
+  - [trinkt]
+  - [trinken Sie]
+  ru: пить
+  en: drink
+  freq: 400
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:träumen
+  lemma: träumen
+  pres:
+  - [träume]
+  - [träumst]
+  - [träumt]
+  - [träumen]
+  - [träumt]
+  - [träumen]
+  past: [träumte]
+  pp: [geträumt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [träume, träum]
+  - [träumt]
+  - [träumen Sie]
+  ru: мечтать
+  en: dream
+  freq: 1000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:trösten
+  lemma: trösten
+  pres:
+  - [tröste]
+  - [tröstest]
+  - [tröstet]
+  - [trösten]
+  - [tröstet]
+  - [trösten]
+  past: [tröstete]
+  pp: [getröstet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [tröste]
+  - [tröstet]
+  - [trösten Sie]
+  ru: утешать
+  en: console, comfort
+  freq: 5000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:tun
+  lemma: tun
+  sense: делать
+  pres:
+  - [tue, tu]
+  - [tust]
+  - [tut]
+  - [tun]
+  - [tut]
+  - [tun]
+  past: [tat]
+  pp: [getan]
+  aux: [haben]
+  sep: false
+  imp:
+  - [tu, tue]
+  - [tut]
+  - [tun Sie]
+  ru: делать
+  en: do
+  freq: 100
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:tun:2
+  lemma: tun
+  pres:
+  - [tue, tu]
+  - [tust]
+  - [tut]
+  - [tun]
+  - [tut]
+  - [tun]
+  past: [tat]
+  pp: [getan]
+  aux: [haben]
+  sep: false
+  imp:
+  - [tu, tue]
+  - [tut]
+  - [tun Sie]
+  ru: null
+  en: null
+  freq: 100
+  level: null
+  decided: {}
+  skip: {}
+- id: v:töten
+  lemma: töten
+  pres:
+  - [töte]
+  - [tötest]
+  - [tötet]
+  - [töten]
+  - [tötet]
+  - [töten]
+  past: [tötete]
+  pp: [getötet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [töte]
+  - [tötet]
+  - [töten Sie]
+  ru: убить
+  en: kill
+  freq: 300
+  level: A1
+  decided: {}
+  skip: {}

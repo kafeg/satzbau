@@ -35,6 +35,24 @@
   "sha256": "a5fc13f4efaaf70fd9226d11295fd3cd4c2264852ee1fad22c0abaf64acec8dc",
   "fetched": "2026-11-25"
  },
+ "ltdict": {
+  "url": "https://raw.githubusercontent.com/languagetool-org/german-pos-dict/a0d7adc94c13c0532e087b839159452663f7ea93/src/main/resources/org/languagetool/resource/de/german.dict",
+  "file": "ltdict-german.dict",
+  "license": "CC BY-SA 4.0",
+  "gives": "словарь форм LanguageTool (Morphy, korrekturen.de): лицо, число, время; читает tools/morfologik.py",
+  "size": 879291,
+  "sha256": "c9e1365054bc0c507e4d4de219c6a6794ae9e5616c2f6e985eb122684a8ad58b",
+  "fetched": "2026-11-28"
+ },
+ "ltdict_info": {
+  "url": "https://raw.githubusercontent.com/languagetool-org/german-pos-dict/a0d7adc94c13c0532e087b839159452663f7ea93/src/main/resources/org/languagetool/resource/de/german.info",
+  "file": "ltdict-german.info",
+  "license": "CC BY-SA 4.0",
+  "gives": "параметры словаря: разделитель, кодировка основы",
+  "size": 98,
+  "sha256": "836d85cd34282b15a7a553e46246f1e42ed934d03d07f512a9a1079407257725",
+  "fetched": "2026-11-28"
+ },
  "ruwikt": {
   "url": "https://kaikki.org/ruwiktionary/%D0%9D%D0%B5%D0%BC%D0%B5%D1%86%D0%BA%D0%B8%D0%B9/kaikki.org-dictionary-%D0%9D%D0%B5%D0%BC%D0%B5%D1%86%D0%BA%D0%B8%D0%B9.jsonl",
   "file": "kaikki-ru-de.jsonl",

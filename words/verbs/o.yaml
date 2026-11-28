@@ -1,0 +1,69 @@
+- id: v:operieren
+  lemma: operieren
+  pres:
+  - [operiere]
+  - [operierst]
+  - [operiert]
+  - [operieren]
+  - [operiert]
+  - [operieren]
+  past: [operierte]
+  pp: [operiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [operiere, operier]
+  - [operiert]
+  - [operieren Sie]
+  ru: оперировать
+  en: operate
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:öffnen
+  lemma: öffnen
+  pres:
+  - [öffne]
+  - [öffnest]
+  - [öffnet]
+  - [öffnen]
+  - [öffnet]
+  - [öffnen]
+  past: [öffnete]
+  pp: [geöffnet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [öffne]
+  - [öffnet]
+  - [öffnen Sie]
+  ru: открывать
+  en: open
+  freq: 700
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:ölen
+  lemma: ölen
+  pres:
+  - [öle]
+  - [ölst]
+  - [ölt]
+  - [ölen]
+  - [ölt]
+  - [ölen]
+  past: [ölte]
+  pp: [geölt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [öle]
+  - [ölt]
+  - [ölen Sie]
+  ru: смазывать маслом
+  en: to oil
+  freq: 6000
+  level: B1
+  decided: {ru: 'llm:claude-opus-5-5:2026-11-28 — в словарях перевода нет'}
+  skip: {}

@@ -1,0 +1,417 @@
+- id: v:machen
+  lemma: machen
+  pres:
+  - [mache]
+  - [machst]
+  - [macht]
+  - [machen]
+  - [macht]
+  - [machen]
+  past: [machte]
+  pp: [gemacht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [mache, mach]
+  - [macht]
+  - [machen Sie]
+  ru: делать
+  en: make
+  freq: 100
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:malen
+  lemma: malen
+  pres:
+  - [male]
+  - [malst]
+  - [malt]
+  - [malen]
+  - [malt]
+  - [malen]
+  past: [malte]
+  pp: [gemalt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [male, mal]
+  - [malt]
+  - [malen Sie]
+  ru: рисовать
+  en: paint
+  freq: 200
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:massieren
+  lemma: massieren
+  pres:
+  - [massiere]
+  - [massierst]
+  - [massiert]
+  - [massieren]
+  - [massiert]
+  - [massieren]
+  past: [massierte]
+  pp: [massiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [massiere, massier]
+  - [massiert]
+  - [massieren Sie]
+  ru: массировать, делать массаж
+  en: massage
+  freq: 8000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:meinen
+  lemma: meinen
+  pres:
+  - [meine]
+  - [meinst]
+  - [meint]
+  - [meinen]
+  - [meint]
+  - [meinen]
+  past: [meinte]
+  pp: [gemeint]
+  aux: [haben]
+  sep: false
+  imp:
+  - [meine]
+  - [meint]
+  - [meinen Sie]
+  ru: считать, иметь в виду
+  en: think
+  freq: 100
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:melden
+  lemma: melden
+  pres:
+  - [melde]
+  - [meldest]
+  - [meldet]
+  - [melden]
+  - [meldet]
+  - [melden]
+  past: [meldete]
+  pp: [gemeldet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [melde, meld]
+  - [meldet]
+  - []
+  ru: сообщать
+  en: report
+  freq: 900
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:merken
+  lemma: merken
+  pres:
+  - [merke]
+  - [merkst]
+  - [merkt]
+  - [merken]
+  - [merkt]
+  - [merken]
+  past: [merkte]
+  pp: [gemerkt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [merke, merk]
+  - [merkt]
+  - []
+  ru: запоминать
+  en: remember, keep in mind
+  freq: 800
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:messen
+  lemma: messen
+  pres:
+  - [messe]
+  - [misst]
+  - [misst]
+  - [messen]
+  - [messt]
+  - [messen]
+  past: [maß]
+  pp: [gemessen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [miss]
+  - [messt]
+  - [messen Sie]
+  ru: мерить, измерять
+  en: measure, gage
+  freq: 1000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:mieten
+  lemma: mieten
+  sense: арендовать
+  pres:
+  - [miete]
+  - [mietest]
+  - [mietet]
+  - [mieten]
+  - [mietet]
+  - [mieten]
+  past: [mietete]
+  pp: [gemietet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [miete]
+  - [mietet]
+  - [mieten Sie]
+  ru: арендовать, снимать
+  en: rent
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:mieten:2
+  lemma: mieten
+  pres:
+  - [miete]
+  - [mietest]
+  - [mietet]
+  - [mieten]
+  - [mietet]
+  - [mieten]
+  past: [mietete]
+  pp: [gemietet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [miete]
+  - [mietet]
+  - [mieten Sie]
+  ru: null
+  en: null
+  freq: 4000
+  level: null
+  decided: {}
+  skip: {}
+- id: v:mitbringen
+  lemma: mitbringen
+  pres:
+  - [bringe mit]
+  - [bringst mit]
+  - [bringt mit]
+  - [bringen mit]
+  - [bringt mit]
+  - [bringen mit]
+  past: [brachte mit]
+  pp: [mitgebracht]
+  aux: [haben]
+  sep: true
+  imp:
+  - [bringe mit]
+  - [bringt mit]
+  - [bringen Sie mit]
+  ru: привести с собой, принести с собой
+  en: to bring, bring along
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:mitkommen
+  lemma: mitkommen
+  pres:
+  - [komme mit]
+  - [kommst mit]
+  - [kommt mit]
+  - [kommen mit]
+  - [kommt mit]
+  - [kommen mit]
+  past: [kam mit]
+  pp: [mitgekommen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [komme mit]
+  - [kommt mit]
+  - [kommen Sie mit]
+  ru: сопроводить
+  en: accompany, come along
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:mitmachen
+  lemma: mitmachen
+  pres:
+  - [mache mit]
+  - [machst mit]
+  - [macht mit]
+  - [machen mit]
+  - [macht mit]
+  - [machen mit]
+  past: [machte mit]
+  pp: [mitgemacht]
+  aux: [haben]
+  sep: true
+  imp:
+  - [mach mit]
+  - [macht mit]
+  - [machen Sie mit]
+  ru: участвовать, принимать участие
+  en: participate, join in
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:mitnehmen
+  lemma: mitnehmen
+  pres:
+  - [nehme mit]
+  - [nimmst mit]
+  - [nimmt mit]
+  - [nehmen mit]
+  - [nehmt mit]
+  - [nehmen mit]
+  past: [nahm mit]
+  pp: [mitgenommen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [nimm mit]
+  - [nehmt mit]
+  - [nehmen Sie mit]
+  ru: подвозить
+  en: take with
+  freq: 1000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:mitteilen
+  lemma: mitteilen
+  pres:
+  - [teile mit]
+  - [teilst mit]
+  - [teilt mit]
+  - [teilen mit]
+  - [teilt mit]
+  - [teilen mit]
+  past: [teilte mit]
+  pp: [mitgeteilt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [teil mit, teile mit]
+  - [teilt mit]
+  - []
+  ru: сообщить
+  en: inform, communicate
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:montieren
+  lemma: montieren
+  pres:
+  - [montiere]
+  - [montierst]
+  - [montiert]
+  - [montieren]
+  - [montiert]
+  - [montieren]
+  past: [montierte]
+  pp: [montiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [montiere, montier]
+  - [montiert, montieret]
+  - [montieren Sie]
+  ru: монтировать
+  en: install, mount
+  freq: 18000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:mögen
+  lemma: mögen
+  sense: возможным
+  pres:
+  - [mag]
+  - [magst]
+  - [mag]
+  - [mögen]
+  - [mögt]
+  - [mögen]
+  past: [mochte]
+  pp: [gemocht, mögen]
+  aux: [haben]
+  sep: false
+  imp:
+  - []
+  - []
+  - []
+  ru: возможным
+  en: may
+  freq: 200
+  level: null
+  decided: {}
+  skip: {}
+- id: v:mögen:2
+  lemma: mögen
+  sense: любить
+  pres:
+  - [mag]
+  - [magst]
+  - [mag]
+  - [mögen]
+  - [mögt]
+  - [mögen]
+  past: [mochte]
+  pp: [gemocht]
+  aux: [haben]
+  sep: false
+  imp:
+  - []
+  - []
+  - []
+  ru: любить, нравиться
+  en: like
+  freq: 200
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:müssen
+  lemma: müssen
+  pres:
+  - [muss]
+  - [musst]
+  - [muss]
+  - [müssen]
+  - [müsst]
+  - [müssen]
+  past: [musste]
+  pp: [gemusst, müssen]
+  aux: [haben]
+  sep: false
+  imp:
+  - []
+  - []
+  - []
+  ru: быть должным
+  en: must, have to
+  freq: 100
+  level: A1
+  decided: {}
+  skip: {}

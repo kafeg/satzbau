@@ -1,0 +1,276 @@
+- id: v:packen
+  lemma: packen
+  pres:
+  - [packe]
+  - [packst]
+  - [packt]
+  - [packen]
+  - [packt]
+  - [packen]
+  past: [packte]
+  pp: [gepackt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [pack, packe]
+  - [packt]
+  - [packen Sie]
+  ru: паковать, укладывать
+  en: pack
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:parken
+  lemma: parken
+  pres:
+  - [parke]
+  - [parkst]
+  - [parkt]
+  - [parken]
+  - [parkt]
+  - [parken]
+  past: [parkte]
+  pp: [geparkt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [parke]
+  - [parkt]
+  - [parken Sie]
+  ru: ставить
+  en: park
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:passen
+  lemma: passen
+  pres:
+  - [passe]
+  - [passt]
+  - [passt]
+  - [passen]
+  - [passt]
+  - [passen]
+  past: [passte]
+  pp: [gepasst]
+  aux: [haben]
+  sep: false
+  imp:
+  - [pass, passe]
+  - [passt]
+  - [passen Sie]
+  ru: быть впору
+  en: fit, suit
+  freq: 500
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:passieren
+  lemma: passieren
+  pres:
+  - [passiere]
+  - [passierst]
+  - [passiert]
+  - [passieren]
+  - [passiert]
+  - [passieren]
+  past: [passierte]
+  pp: [passiert]
+  aux: [sein, haben]
+  sep: false
+  imp:
+  - [passiere, passier]
+  - [passiert]
+  - [passieren Sie]
+  ru: случаться
+  en: happen
+  freq: 300
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:pflanzen
+  lemma: pflanzen
+  pres:
+  - [pflanze]
+  - [pflanzt]
+  - [pflanzt]
+  - [pflanzen]
+  - [pflanzt]
+  - [pflanzen]
+  past: [pflanzte]
+  pp: [gepflanzt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [pflanze, pflanz]
+  - [pflanzt, pflanzet]
+  - [pflanzen Sie]
+  ru: сажать, посадить
+  en: plant
+  freq: 4000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:pflegen
+  lemma: pflegen
+  pres:
+  - [pflege]
+  - [pflegst]
+  - [pflegt]
+  - [pflegen]
+  - [pflegt]
+  - [pflegen]
+  past: [pflegte, pflog]
+  pp: [gepflegt, gepflogen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [pflege, pfleg]
+  - [pflegt]
+  - [pflegen Sie]
+  ru: ухаживать, заботиться
+  en: administer, maintain
+  freq: 4000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:planen
+  lemma: planen
+  pres:
+  - [plane]
+  - [planst]
+  - [plant]
+  - [planen]
+  - [plant]
+  - [planen]
+  past: [plante]
+  pp: [geplant]
+  aux: [haben]
+  sep: false
+  imp:
+  - [plane]
+  - [plant]
+  - [planen Sie]
+  ru: планировать
+  en: plan, contrive
+  freq: 700
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:probieren
+  lemma: probieren
+  pres:
+  - [probiere]
+  - [probierst]
+  - [probiert]
+  - [probieren]
+  - [probiert]
+  - [probieren]
+  past: [probierte]
+  pp: [probiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [probiere, probier]
+  - [probiert]
+  - [probieren Sie]
+  ru: пробовать
+  en: try, attempt
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:protestieren
+  lemma: protestieren
+  pres:
+  - [protestiere]
+  - [protestierst]
+  - [protestiert]
+  - [protestieren]
+  - [protestiert]
+  - [protestieren]
+  past: [protestierte]
+  pp: [protestiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [protestiere, protestier]
+  - [protestiert]
+  - [protestieren Sie]
+  ru: протестовать
+  en: protest
+  freq: 7000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:prüfen
+  lemma: prüfen
+  pres:
+  - [prüfe]
+  - [prüfst]
+  - [prüft]
+  - [prüfen]
+  - [prüft]
+  - [prüfen]
+  past: [prüfte]
+  pp: [geprüft]
+  aux: [haben]
+  sep: false
+  imp:
+  - [prüf, prüfe]
+  - [prüft]
+  - [prüfen Sie]
+  ru: проверять
+  en: examine, check
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:pudern
+  lemma: pudern
+  pres:
+  - [pudere]
+  - [puderst]
+  - [pudert]
+  - [pudern]
+  - [pudert]
+  - [pudern]
+  past: [puderte]
+  pp: [gepudert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [pudere, puder]
+  - [pudert]
+  - [pudern Sie]
+  ru: пудрить
+  en: powder
+  freq: 17000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:putzen
+  lemma: putzen
+  pres:
+  - [putze]
+  - [putzt]
+  - [putzt]
+  - [putzen]
+  - [putzt]
+  - [putzen]
+  past: [putzte]
+  pp: [geputzt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [putz, putze]
+  - [putzt]
+  - [putzen Sie]
+  ru: чистить, очищать
+  en: clean
+  freq: 4000
+  level: A1
+  decided: {}
+  skip: {}

@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Тесты правил глаголов: разбор форм источников, основная форма, Imperativ Sie, привязка во фразе.
+
+  python3 -I tools/test_verbs.py
+"""
+import os, sys, unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import import_sentences as S, srcs  # noqa: E402
+from checks import verbs  # noqa: E402
+
+
+def form(x, *tags, table=True):
+    return {'form': x, 'tags': list(tags), **({'source': 'Flexion:x'} if table else {})}
+
+
+IND = ('present', 'active', 'indicative')
+
+
+class Dewikt(unittest.TestCase):
+    def test_homonyms_share_table_head_rows_decide(self):
+        # у überholen одна таблица на обе записи: «holt über» и «überholt»; запись — по своим строкам заголовка
+        table = [form('ich hole über', 'first-person', 'singular', *IND), form('ich überhole', 'first-person', 'singular', *IND),
+                 form('er/sie/es holt über', 'third-person', 'singular', *IND), form('er/sie/es überholt', 'third-person', 'singular', *IND)]
+        insep = {'forms': [form('überhole', 'present', table=False), form('überholt', 'present', table=False)] + table}
+        v = srcs.verb_forms(insep, 'dewikt')
+        self.assertEqual(v['pres']['1s'], ['überhole'])
+        self.assertEqual(v['pres']['3s'], ['überholt'])
+
+    def test_reflexive_table_shifted_is_skipped(self):
+        # у «sich freuen» wiktextract сдвигает столбец: читаем строки заголовка
+        r = {'forms': [form('freue', 'present', table=False), form('freust', 'present', table=False),
+                       form('freut', 'present', table=False), form('sich freuen', 'infinitive'),
+                       form('Sg. 1. Pers.', 'present', 'indicative'), form('ich freue mich', 'present', 'subjunctive-i')]}
+        v = srcs.verb_forms(r, 'dewikt')
+        self.assertEqual([v['pres'][p] for p in ('1s', '2s', '3s')], [['freue'], ['freust'], ['freut']])
+        self.assertTrue(v['refl'])
+
+    def test_perfect_imperative_is_not_imperative(self):
+        r = {'forms': [form('fahr!', 'imperative', 'second-person', 'singular', 'present', 'active'),
+                       form('habe gefahren!', 'imperative', 'second-person', 'singular', 'perfect', 'active')]}
+        self.assertEqual(srcs.verb_forms(r, 'dewikt')['imp']['du'], ['fahr'])
+
+
+class Ruwikt(unittest.TestCase):
+    def test_alternatives(self):
+        self.assertEqual(srcs._alts('backst/bäckst'), ['backst', 'bäckst'])
+        self.assertEqual(srcs._alts('back(e)'), ['back', 'backe'])
+        self.assertEqual(srcs._alts('wisset, wisst'), ['wisset', 'wisst'])
+
+
+class MainFirst(unittest.TestCase):
+    def test_phrases_first(self):
+        self.assertEqual(verbs.main_first(['fahr', 'fahre'], ['fahr', 'fahre'], [], {'fahre': 3}, lambda x: 2), ['fahre', 'fahr'])
+
+    def test_votes_then_firsts(self):
+        # lehn ab — только у dewikt, lehne ab — у трёх: основная lehne ab, хотя dewikt ставит её второй
+        votes = {'lehn ab': 1, 'lehne ab': 3}.get
+        self.assertEqual(verbs.main_first(['lehn ab', 'lehne ab'], ['lehn ab', 'lehne ab'], [['lehne ab']], {}, votes),
+                         ['lehne ab', 'lehn ab'])
+
+    def test_dewikt_order_breaks_tie(self):
+        # fahren: dewikt sein, haben; enwikt haben, sein — порядок dewikt
+        self.assertEqual(verbs.main_first(['sein', 'haben'], ['sein', 'haben'], [['haben', 'sein']], {}, lambda x: 2),
+                         ['sein', 'haben'])
+
+    def test_phrases_only_among_confirmed(self):
+        # «er ist verhaftet» — Zustandspassiv: sein из одного источника фразы первым не ставят
+        votes = {'haben': 2, 'sein': 1}.get
+        self.assertEqual(verbs.main_first(['haben', 'sein'], ['haben', 'sein'], [['haben']], {'sein': 5}, votes),
+                         ['haben', 'sein'])
+
+    def test_single_phrase_does_not_count(self):
+        self.assertEqual(verbs.main_first(['fahr', 'fahre'], ['fahr', 'fahre'], [], {'fahre': 1}, lambda x: 1), ['fahr', 'fahre'])
+
+
+class Sie(unittest.TestCase):
+    def test_sie(self):
+        self.assertEqual(verbs.sie('fahren'), 'fahren Sie')
+        self.assertEqual(verbs.sie('stehen auf'), 'stehen Sie auf')
+
+
+def verb(lemma, pres, pp=(), level='A1', id_=None):
+    return {'id': id_ or f'v:{lemma}', 'lemma': lemma, 'pres': [[x] for x in pres], 'past': [], 'pp': list(pp),
+            'imp': [[], [], []], 'level': level, 'ru': None, 'en': None}
+
+
+GEFALLEN = verb('gefallen', ['gefalle', 'gefällst', 'gefällt', 'gefallen', 'gefallt', 'gefallen'], ['gefallen'])
+FAELLEN = verb('fällen', ['fälle', 'fällst', 'fällt', 'fällen', 'fällt', 'fällen'], ['gefällt'])
+KOENNEN = verb('können', ['kann', 'kannst', 'kann', 'können', 'könnt', 'können'], ['können'])
+KOENNEN2 = verb('können', ['kann', 'kannst', 'kann', 'können', 'könnt', 'können'], ['gekonnt'], None, 'v:können:2')
+INDEX = S.verb_index({('gefallen', 'v'): [GEFALLEN], ('fällen', 'v'): [FAELLEN], ('können', 'v'): [KOENNEN, KOENNEN2]})
+PRES3 = 'Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin'
+
+
+class Link(unittest.TestCase):
+    def test_cell_decides(self):
+        # gefällt: в Präsens — gefallen, Partizip II — fällen (лемма spaCy «gefällen» не помогает)
+        self.assertEqual(S.verb_candidates('gefällt', 'gefällen', INDEX, PRES3), [GEFALLEN])
+        self.assertEqual(S.verb_candidates('gefällt', 'gefällen', INDEX, 'VerbForm=Part'), [FAELLEN])
+
+    def test_same_form_goes_to_course(self):
+        # können «мочь» и «уметь»: форма kann у обоих — запись курса
+        self.assertEqual(S.link_any('v', 'kann', 'können', 'kann', PRES3, {}, {}, INDEX, {}), 'v:können')
+
+    def test_different_form_stays_unknown(self):
+        cands = [KOENNEN, KOENNEN2]
+        self.assertIsNone(S.same_form(cands, 'gekonnt', 'VerbForm=Part'))
+
+    def test_surface_slot_by_neighbour_pronoun(self):
+        idx = S.verb_index({('kaufen', 'v'): [verb('kaufen', ['kaufe', 'kaufst', 'kauft', 'kaufen', 'kauft', 'kaufen'])]})
+        # «ihr» не рядом с глаголом — чаще «ей»: kauft — и er, и ihr, лицо не решено
+        self.assertIsNone(S.surface_verbs(['Maria', 'kauft', 'heute', 'ihr', 'Blumen'], idx)['v:kaufen'][1])
+        self.assertEqual(S.surface_verbs(['Kauft', 'ihr', 'Brot'], idx)['v:kaufen'][1], '2p')
+
+    def test_separable_particle_at_end(self):
+        idx = S.verb_index({('aufstehen', 'v'): [verb('aufstehen', ['stehe auf', 'stehst auf', 'steht auf', 'stehen auf',
+                                                                     'steht auf', 'stehen auf'])]})
+        self.assertEqual(S.surface_verbs(['Ich', 'stehe', 'um', 'sieben', 'auf'], idx)['v:aufstehen'][1], '1s')
+        self.assertNotIn('v:aufstehen', S.surface_verbs(['Das', 'Buch', 'steht', 'auf', 'dem', 'Tisch'], idx))
+
+
+if __name__ == '__main__':
+    unittest.main()

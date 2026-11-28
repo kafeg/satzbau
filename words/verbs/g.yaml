@@ -1,0 +1,437 @@
+- id: v:geben
+  lemma: geben
+  pres:
+  - [gebe]
+  - [gibst]
+  - [gibt]
+  - [geben]
+  - [gebt]
+  - [geben]
+  past: [gab]
+  pp: [gegeben]
+  aux: [haben]
+  sep: false
+  imp:
+  - [gib]
+  - [gebt]
+  - [geben Sie]
+  ru: давать, подавать, вручать
+  en: give
+  freq: 100
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:gebären
+  lemma: gebären
+  pres:
+  - [gebäre]
+  - [gebierst, gebärst]
+  - [gebiert, gebärt]
+  - [gebären]
+  - [gebärt]
+  - [gebären]
+  past: [gebar]
+  pp: [geboren]
+  aux: [haben]
+  sep: false
+  imp:
+  - [gebär, gebäre, gebier]
+  - [gebärt]
+  - [gebären Sie]
+  ru: родить
+  en: give birth, bear
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:gedenken
+  lemma: gedenken
+  pres:
+  - [gedenke]
+  - [gedenkst]
+  - [gedenkt]
+  - [gedenken]
+  - [gedenkt]
+  - [gedenken]
+  past: [gedachte]
+  pp: [gedacht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [gedenk, gedenke]
+  - [gedenkt]
+  - [gedenken Sie]
+  ru: помнить
+  en: commemorate, remember
+  freq: 900
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:gefallen
+  lemma: gefallen
+  pres:
+  - [gefalle]
+  - [gefällst]
+  - [gefällt]
+  - [gefallen]
+  - [gefallt]
+  - [gefallen]
+  past: [gefiel]
+  pp: [gefallen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [gefalle, gefall]
+  - [gefallt]
+  - [gefallen Sie]
+  ru: нравиться, быть по вкусу
+  en: please
+  freq: 500
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:gehen
+  lemma: gehen
+  pres:
+  - [gehe]
+  - [gehst]
+  - [geht]
+  - [gehen]
+  - [geht]
+  - [gehen]
+  past: [ging]
+  pp: [gegangen]
+  aux: [sein]
+  sep: false
+  imp:
+  - [geh, gehe]
+  - [geht, gehet]
+  - [gehen Sie]
+  ru: идти, ходить
+  en: walk, go
+  freq: 100
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:gehören
+  lemma: gehören
+  pres:
+  - [gehöre]
+  - [gehörst]
+  - [gehört]
+  - [gehören]
+  - [gehört]
+  - [gehören]
+  past: [gehörte]
+  pp: [gehört]
+  aux: [haben]
+  sep: false
+  imp:
+  - [gehör, gehöre]
+  - [gehört]
+  - [gehören Sie]
+  ru: принадлежать
+  en: belong
+  freq: 400
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:gelingen
+  lemma: gelingen
+  pres:
+  - [gelinge]
+  - [gelingst]
+  - [gelingt]
+  - [gelingen]
+  - [gelingt]
+  - [gelingen]
+  past: [gelang]
+  pp: [gelungen]
+  aux: [sein]
+  sep: false
+  imp:
+  - [gelinge, geling]
+  - [gelingt]
+  - [gelingen Sie]
+  ru: получаться
+  en: work well, succeed
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:gelten
+  lemma: gelten
+  pres:
+  - [gelte]
+  - [giltst]
+  - [gilt]
+  - [gelten]
+  - [geltet]
+  - [gelten]
+  past: [galt]
+  pp: [gegolten]
+  aux: [haben]
+  sep: false
+  imp:
+  - [gilt]
+  - [geltet]
+  - [gelten Sie]
+  ru: считаться
+  en: be valid, be in effect
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:genießen
+  lemma: genießen
+  pres:
+  - [genieße]
+  - [genießt]
+  - [genießt]
+  - [genießen]
+  - [genießt]
+  - [genießen]
+  past: [genoss]
+  pp: [genossen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [genieß, genieße]
+  - [genießt]
+  - [genießen Sie]
+  ru: наслаждаться
+  en: relish, savour
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:geraten
+  lemma: geraten
+  pres:
+  - [gerate]
+  - [gerätst]
+  - [gerät]
+  - [geraten]
+  - [geratet]
+  - [geraten]
+  past: [geriet]
+  pp: [geraten]
+  aux: [sein]
+  sep: false
+  imp:
+  - [gerate, gerat]
+  - [geratet]
+  - [geraten Sie]
+  ru: очутиться
+  en: fall into, get into
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:geschehen
+  lemma: geschehen
+  pres:
+  - [geschehe]
+  - [geschiehst]
+  - [geschieht]
+  - [geschehen]
+  - [gescheht]
+  - [geschehen]
+  past: [geschah]
+  pp: [geschehen]
+  aux: [sein]
+  sep: false
+  imp:
+  - [geschieh]
+  - [gescheht]
+  - []
+  ru: случаться
+  en: happen, occur
+  freq: 600
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:gewinnen
+  lemma: gewinnen
+  pres:
+  - [gewinne]
+  - [gewinnst]
+  - [gewinnt]
+  - [gewinnen]
+  - [gewinnt]
+  - [gewinnen]
+  past: [gewann]
+  pp: [gewonnen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [gewinn]
+  - [gewinnt]
+  - [gewinnen Sie]
+  ru: выигрывать
+  en: win
+  freq: 600
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:gewöhnen
+  lemma: gewöhnen
+  pres:
+  - [gewöhne]
+  - [gewöhnst]
+  - [gewöhnt]
+  - [gewöhnen]
+  - [gewöhnt]
+  - [gewöhnen]
+  past: [gewöhnte]
+  pp: [gewöhnt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [gewöhn, gewöhne]
+  - [gewöhnt]
+  - [gewöhnen Sie]
+  ru: привыкать, привыкнуть
+  en: acclimate, accustom
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:gießen
+  lemma: gießen
+  pres:
+  - [gieße]
+  - [gießt]
+  - [gießt]
+  - [gießen]
+  - [gießt]
+  - [gießen]
+  past: [goss]
+  pp: [gegossen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [gieße, gieß]
+  - [gießt]
+  - [gießen Sie]
+  ru: поливать
+  en: water
+  freq: 5000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:glauben
+  lemma: glauben
+  pres:
+  - [glaube]
+  - [glaubst]
+  - [glaubt]
+  - [glauben]
+  - [glaubt]
+  - [glauben]
+  past: [glaubte]
+  pp: [geglaubt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [glaub, glaube]
+  - [glaubt]
+  - [glauben Sie]
+  ru: полагать, думать
+  en: believe, suppose
+  freq: 200
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:glätten
+  lemma: glätten
+  pres:
+  - [glätte]
+  - [glättest]
+  - [glättet]
+  - [glätten]
+  - [glättet]
+  - [glätten]
+  past: [glättete]
+  pp: [geglättet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [glätte, glätt]
+  - [glättet]
+  - [glätten Sie]
+  ru: диал. разглаживать, гладить
+  en: smooth, unwrinkle
+  freq: 17000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:gratulieren
+  lemma: gratulieren
+  pres:
+  - [gratuliere]
+  - [gratulierst]
+  - [gratuliert]
+  - [gratulieren]
+  - [gratuliert]
+  - [gratulieren]
+  past: [gratulierte]
+  pp: [gratuliert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [gratulier, gratuliere]
+  - [gratuliert]
+  - [gratulieren Sie]
+  ru: поздравлять
+  en: congratulate
+  freq: 3000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:grüßen
+  lemma: grüßen
+  pres:
+  - [grüße]
+  - [grüßt]
+  - [grüßt]
+  - [grüßen]
+  - [grüßt]
+  - [grüßen]
+  past: [grüßte]
+  pp: [gegrüßt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [grüße, grüß]
+  - [grüßt]
+  - [grüßen Sie]
+  ru: приветствовать
+  en: greet
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:gucken
+  lemma: gucken
+  pres:
+  - [gucke]
+  - [guckst]
+  - [guckt]
+  - [gucken]
+  - [guckt]
+  - [gucken]
+  past: [guckte]
+  pp: [geguckt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [guck]
+  - [guckt]
+  - [gucken Sie]
+  ru: смотреть
+  en: look
+  freq: 900
+  level: A2
+  decided: {}
+  skip: {}

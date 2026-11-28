@@ -94,10 +94,11 @@ def freq_ranks(form_lemmas):
             w, _, n = line.rstrip('\n').rpartition(' ')
             if not w or not n.isdigit():
                 continue
-            ls = form_lemmas.get(w) or (w,)
+            ls = sorted(form_lemmas.get(w) or (w,))
             for lemma in ls:
                 counts[lemma] += int(n) / len(ls)
-    return {l: i + 1 for i, (l, _) in enumerate(counts.most_common())}
+    # порядок сложения и равные счёты — детерминированно: иначе ранг пляшет на ±1 от прогона к прогону
+    return {l: i + 1 for i, (l, _) in enumerate(sorted(counts.items(), key=lambda kv: (-round(kv[1], 6), kv[0])))}
 
 
 def bucket(rank):
@@ -105,3 +106,217 @@ def bucket(rank):
     if not rank or rank > 50000:
         return None
     return math.ceil(rank / 100) * 100 if rank <= 1000 else math.ceil(rank / 1000) * 1000
+
+
+PERSONS = ('1s', '2s', '3s', '1p', '2p', '3p')
+IMP = ('du', 'ihr', 'Sie')
+_PERSON = {'first-person': '1', 'second-person': '2', 'third-person': '3'}
+_PRONOUN = {'ich', 'du', 'er', 'sie', 'es', 'wir', 'ihr', 'er/sie/es'}
+_NOT_FORM = {'subordinate-clause', 'multiword-construction', 'obsolete', 'archaic', 'dialectal', 'rare', 'poetic'}
+REFLEXIVE = {'mich', 'dich', 'sich', 'uns', 'euch'}
+_HEADER = re.compile(r'^(Sg|Pl)\. \d\. Pers\.$|^Höflichkeitsform$')
+
+
+def _slot(t):
+    p = next((_PERSON[x] for x in t if x in _PERSON), None)
+    n = 's' if 'singular' in t else 'p' if 'plural' in t else None
+    return p + n if p and n else None
+
+
+def _verb():
+    return dict(pres={p: [] for p in PERSONS}, past=[], pp=[], aux=[], imp={k: [] for k in IMP}, refl=False)
+
+
+def _put(xs, x):
+    if x and x not in xs:
+        xs.append(x)
+
+
+def verb_forms(r, kind):
+    """Präsens по лицам, Präteritum (3 л. ед. ч.), Partizip II, вспомогательный и Imperativ из записи
+    dewikt или enwikt. Формы главного предложения: «stehe auf», не «aufstehe»."""
+    v, head = _verb(), _verb()
+    forms = r.get('forms', [])
+    # таблица возвратного у wiktextract съезжает на столбец (заголовки «Sg. 1. Pers.» вместо форм,
+    # изъявительное помечено Konjunktiv I): такую таблицу не читаем, берём строки заголовка статьи
+    broken = kind == 'dewikt' and any(_HEADER.match(f.get('form') or '') for f in forms)
+    if broken:
+        forms = [f for f in forms if 'Flexion:' not in (f.get('source') or '')]
+        v['refl'] = any((f.get('form') or '').startswith('sich ') for f in r.get('forms', []))
+        pres = [f['form'] for f in forms if f.get('tags') == ['present']]
+        if len(pres) == 3:
+            for p, x in zip(PERSONS, pres):
+                v['pres'][p] = [x]
+    for f in forms:
+        t, x = set(f.get('tags') or []), (f.get('form') or '').strip().rstrip('!').strip()
+        if not x or t & _NOT_FORM:
+            continue
+        # таблица возвратного: «ich freue mich» — форма глагола без местоимения, возвратность отдельно
+        ws = x.split()
+        if len(ws) > 1 and REFLEXIVE & set(ws[1:]) and 'participle-2' not in t:
+            v['refl'] = True
+            x = ' '.join(w for i, w in enumerate(ws) if i == 0 or w not in REFLEXIVE)
+        if kind == 'dewikt' and 'Flexion:' not in (f.get('source') or ''):
+            # строки заголовка: та же таблица короче, без лиц — только как запасной голос
+            if t == {'past'}:
+                _put(head['past'], x)
+            elif 'participle-2' in t:
+                _put(head['pp'], x)
+            elif t == {'auxiliary', 'perfect'} and x in ('haben', 'sein'):
+                _put(v['aux'], x)
+            elif t == {'imperative', 'singular'}:
+                _put(head['imp']['du'], x)
+            elif t == {'imperative', 'plural'}:
+                _put(head['imp']['ihr'], x)
+            continue
+        if kind == 'dewikt':
+            # вторая таблица «sich waschen»: возвратность есть, формы те же, а пометы времени у неё сбиты
+            if 'reflexive' in t:
+                v['refl'] = True
+                continue
+            if 'active' not in t or t & {'perfect', 'pluperfect', 'future'}:
+                continue
+            if 'imperative' in t and 'present' in t:
+                k = 'Sie' if 'honorific' in t else 'du' if 'singular' in t else 'ihr' if 'plural' in t else None
+                if k:
+                    _put(v['imp'][k], x)
+                continue
+            s = _slot(t)
+            ws = x.split()
+            if ws and ws[0] in _PRONOUN:
+                ws = ws[1:]
+            x = ' '.join(ws)
+            if s and 'indicative' in t and 'present' in t:
+                _put(v['pres'][s], x)
+            elif s == '3s' and 'indicative' in t and 'past' in t:
+                _put(v['past'], x)
+            elif {'participle', 'perfect', 'passive'} <= t:
+                _put(head['pp'], x)
+            continue
+        if t & {'subjunctive', 'subjunctive-i', 'subjunctive-ii'}:
+            continue
+        s = _slot(t)
+        if 'imperative' in t and 'second-person' in t:
+            _put(v['imp']['du' if 'singular' in t else 'ihr'], x)
+        elif s and {'indicative', 'present'} <= t:
+            _put(v['pres'][s], x)
+        elif s == '3s' and {'indicative', 'preterite'} <= t:
+            _put(v['past'], x)
+        elif t == {'past'}:
+            _put(head['past'], x)
+        elif {'participle', 'past'} <= t:
+            _put(v['pp'], x)
+        elif t == {'auxiliary'}:
+            for a in re.split(r'\s+or\s+|,\s*', x):
+                if a in ('haben', 'sein'):
+                    _put(v['aux'], a)
+    if kind == 'dewikt':
+        # таблица спряжения у омонимов одна на все записи (überholen: holt über и überholt), а строки
+        # заголовка — свои у каждой: по ним оставляем формы этой записи
+        hp = [f['form'] for f in r.get('forms', []) if f.get('tags') == ['present'] and 'Flexion:' not in (f.get('source') or '')]
+        if hp:
+            sep = any(' ' in x for x in hp)
+            for p in PERSONS:
+                xs = [x for x in v['pres'][p] if (' ' in x) == sep or x.endswith(('mich', 'dich', 'sich'))]
+                if p in ('1s', '2s', '3s'):
+                    xs = [x for x in xs if x in hp] or xs
+                v['pres'][p] = xs
+            for k in ('du', 'ihr', 'Sie'):
+                v['imp'][k] = [x for x in v['imp'][k] if (' ' in x.replace(' Sie', '')) == sep]
+        for k in ('past', 'pp'):
+            v[k] = head[k] or v[k]
+        for k in ('du', 'ihr'):
+            v['imp'][k] = head['imp'][k] or v['imp'][k]
+        return v
+    for k in ('past', 'pp'):
+        v[k] = v[k] or head[k]
+    for k in ('du', 'ihr'):
+        v['imp'][k] = v['imp'][k] or head['imp'][k]
+    return v
+
+
+def _alts(x):
+    """ruwikt: «backst/bäckst» → две формы, «back(e)» → back и backe."""
+    out = []
+    for a in re.split(r'[/,]', x):
+        a = STRESS.sub('', a).strip()
+        m = re.fullmatch(r'(.*)\((\w+)\)(.*)', a)
+        for y in ([m.group(1) + m.group(3), m.group(1) + m.group(2) + m.group(3)] if m else [a]):
+            _put(out, y.strip())
+    return out
+
+
+# ruwikt «Гл de»: формы без помет, по местам — ich, du, er, ihr, Präteritum, Partizip II, Konjunktiv II, Imperativ du, ihr
+RUWIKT_VERB = ('1s', '2s', '3s', '2p', 'past', 'pp', 'k2', 'du', 'ihr')
+
+
+def ruwikt_verb(r):
+    fs = [f.get('form') or '' for f in r.get('forms', []) if not f.get('tags')]
+    v = _verb()
+    if len(fs) != len(RUWIKT_VERB):
+        return v
+    for k, x in zip(RUWIKT_VERB, fs):
+        xs = _alts(x)
+        if k in v['pres']:
+            v['pres'][k] = xs
+        elif k in ('past', 'pp'):
+            v[k] = xs
+        elif k in v['imp']:
+            v['imp'][k] = xs
+    return v
+
+
+def ltdict_verbs():
+    """Глаголы словаря LanguageTool (german-pos-dict: Morphy + korrekturen.de) → {лемма: формы}.
+
+    Теги: VER:2:SIN:PRÄ:SFT[:NEB], VER:IMP:SIN:NON, VER:PA2:SFT, VER:EIZ:SFT (aufzustehen), VER:MOD:…;
+    SFT — слабый глагол. У отделяемого формы главного предложения в словаре не записаны, только NEB
+    (aufstehst): делаем их перестановкой приставки, которую даёт EIZ (auf|zu|stehen) — «stehst auf».
+    """
+    import morfologik
+    V = collections.defaultdict(lambda: {'p': collections.defaultdict(list), 'imp': collections.defaultdict(list),
+                                         'pp': [], 'eiz': [], 'weak': set(), 'mod': False})
+    for form, lemma, tag in morfologik.read(raw('ltdict-german.dict')):
+        if not tag.startswith('VER') or not form[:1].islower():
+            continue
+        t = tag.split(':')
+        v = V[lemma]
+        v['mod'] |= 'MOD' in t
+        v['weak'] |= set(t) & {'SFT', 'NON'}
+        neb = 'n' if 'NEB' in t else ''
+        i = 2 if t[1] in ('MOD', 'AUX') else 1
+        if 'PRÄ' in t and t[i] in '123':
+            _put(v['p'][t[i] + ('s' if t[i + 1] == 'SIN' else 'p') + neb], form)
+        elif 'PRT' in t and t[i] == '3' and t[i + 1] == 'SIN':
+            _put(v['p']['past' + neb], form)
+        elif 'PA2' in t:
+            _put(v['pp'], form)
+        elif 'IMP' in t:
+            _put(v['imp']['du' if 'SIN' in t else 'ihr'], form)
+        elif 'EIZ' in t:
+            _put(v['eiz'], form)
+    out = {}
+    for lemma, v in V.items():
+        sep = next((e[:e.find('zu', 1)] for e in v['eiz'] if e.find('zu', 1) > 0
+                    and e[:e.find('zu', 1)] + e[e.find('zu', 1) + 2:] == lemma), None)
+        # umfahren, übersetzen: и отделяемый (umgefahren), и нет (umfahren) — NEB-формы годятся обоим;
+        # ab|bekommen → abbekommen без ge — это Partizip основы, не второй глагол
+        base_pp = V[lemma[len(sep):]]['pp'] if sep and lemma[len(sep):] in V else []
+        both = bool(sep) and any(not x.startswith(sep + 'ge') and x[len(sep):] not in base_pp for x in v['pp'])
+        def main(k):
+            if not sep:
+                return list(v['p'].get(k, []))
+            neb = v['p'].get(k + 'n', [])
+            return [x[len(sep):] + ' ' + sep for x in neb if x.startswith(sep)] + (neb if both else [])
+        r = _verb()
+        r['pres'] = {p: main(p) for p in PERSONS}
+        r['past'], r['pp'] = main('past'), v['pp']
+        r['imp'] = {k: list(v['imp'].get(k, [])) for k in IMP}
+        r.update(sep=sep, both=both, weak='SFT' in v['weak'] and 'NON' not in v['weak'], mod=v['mod'])
+        out[lemma] = r
+    # у отделяемого Imperativ в словаре только у основного глагола: steh → steh auf
+    for lemma, r in out.items():
+        base = out.get(lemma[len(r['sep']):]) if r['sep'] else None
+        if base and not any(r['imp'].values()):
+            r['imp'] = {k: [x + ' ' + r['sep'] for x in xs] for k, xs in base['imp'].items()}
+    return out

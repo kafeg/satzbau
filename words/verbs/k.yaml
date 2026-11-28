@@ -1,0 +1,648 @@
+- id: v:kandidieren
+  lemma: kandidieren
+  pres:
+  - [kandidiere]
+  - [kandidierst]
+  - [kandidiert]
+  - [kandidieren]
+  - [kandidiert]
+  - [kandidieren]
+  past: [kandidierte]
+  pp: [kandidiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [kandidiere, kandidier]
+  - [kandidiert]
+  - [kandidieren Sie]
+  ru: выставлять свою кандидатуру
+  en: contest, run for
+  freq: 8000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:kaufen
+  lemma: kaufen
+  pres:
+  - [kaufe]
+  - [kaufst]
+  - [kauft]
+  - [kaufen]
+  - [kauft]
+  - [kaufen]
+  past: [kaufte]
+  pp: [gekauft]
+  aux: [haben]
+  sep: false
+  imp:
+  - [kauf]
+  - [kauft]
+  - [kaufen Sie]
+  ru: покупать
+  en: buy
+  freq: 400
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:kennen
+  lemma: kennen
+  pres:
+  - [kenne]
+  - [kennst]
+  - [kennt]
+  - [kennen]
+  - [kennt]
+  - [kennen]
+  past: [kannte]
+  pp: [gekannt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [kenne, kenn]
+  - [kennt]
+  - [kennen Sie]
+  ru: знать
+  en: know
+  freq: 200
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:kennenlernen
+  lemma: kennenlernen
+  pres:
+  - [lerne kennen]
+  - [lernst kennen]
+  - [lernt kennen]
+  - [lernen kennen]
+  - [lernt kennen]
+  - [lernen kennen]
+  past: [lernte kennen]
+  pp: [kennengelernt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [lerne kennen]
+  - [lernt kennen]
+  - [lernen Sie kennen]
+  ru: знакомиться
+  en: get to know
+  freq: 900
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:kleben
+  lemma: kleben
+  pres:
+  - [klebe]
+  - [klebst]
+  - [klebt]
+  - [kleben]
+  - [klebt]
+  - [kleben]
+  past: [klebte]
+  pp: [geklebt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [kleb, klebe]
+  - [klebt]
+  - [kleben Sie]
+  ru: клеить
+  en: glue, paste
+  freq: 5000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:klettern
+  lemma: klettern
+  pres:
+  - [klettere]
+  - [kletterst]
+  - [klettert]
+  - [klettern]
+  - [klettert]
+  - [klettern]
+  past: [kletterte]
+  pp: [geklettert]
+  aux: [sein]
+  sep: false
+  imp:
+  - [kletter]
+  - [klettert]
+  - [klettern Sie]
+  ru: лазать, карабкаться
+  en: climb
+  freq: 4000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:klicken
+  lemma: klicken
+  pres:
+  - [klicke]
+  - [klickst]
+  - [klickt]
+  - [klicken]
+  - [klickt]
+  - [klicken]
+  past: [klickte]
+  pp: [geklickt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [klick, klicke]
+  - [klickt]
+  - [klicken Sie]
+  ru: щёлкать (мышью)
+  en: click
+  freq: 5000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:klingeln
+  lemma: klingeln
+  pres:
+  - [klingle, klingele]
+  - [klingelst]
+  - [klingelt]
+  - [klingeln]
+  - [klingelt]
+  - [klingeln]
+  past: [klingelte]
+  pp: [geklingelt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [klingle]
+  - [klingelt]
+  - [klingeln Sie]
+  ru: звонить
+  en: ring
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:klingen
+  lemma: klingen
+  pres:
+  - [klinge]
+  - [klingst]
+  - [klingt]
+  - [klingen]
+  - [klingt]
+  - [klingen]
+  past: [klang]
+  pp: [geklungen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [klinge, kling]
+  - [klingt]
+  - [klingen Sie]
+  ru: звучать
+  en: sound
+  freq: 500
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:klopfen
+  lemma: klopfen
+  pres:
+  - [klopfe]
+  - [klopfst]
+  - [klopft]
+  - [klopfen]
+  - [klopft]
+  - [klopfen]
+  past: [klopfte]
+  pp: [geklopft]
+  aux: [haben]
+  sep: false
+  imp:
+  - [klopf, klopfe]
+  - [klopft]
+  - [klopfen Sie]
+  ru: стучать
+  en: knock, tap
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:klären
+  lemma: klären
+  pres:
+  - [kläre]
+  - [klärst]
+  - [klärt]
+  - [klären]
+  - [klärt]
+  - [klären]
+  past: [klärte]
+  pp: [geklärt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [klär, kläre]
+  - [klärt]
+  - [klären Sie]
+  ru: выяснять, разрешать
+  en: clear, clarify
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:kochen
+  lemma: kochen
+  pres:
+  - [koche]
+  - [kochst]
+  - [kocht]
+  - [kochen]
+  - [kocht]
+  - [kochen]
+  past: [kochte]
+  pp: [gekocht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [koch, koche]
+  - [kocht]
+  - [kochen Sie]
+  ru: готовить
+  en: cook, make
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:kommen
+  lemma: kommen
+  pres:
+  - [komme]
+  - [kommst]
+  - [kommt]
+  - [kommen]
+  - [kommt]
+  - [kommen]
+  past: [kam]
+  pp: [gekommen]
+  aux: [sein]
+  sep: false
+  imp:
+  - [komme, komm]
+  - [kommt]
+  - [kommen Sie]
+  ru: приходить
+  en: come, arrive
+  freq: 100
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:komponieren
+  lemma: komponieren
+  pres:
+  - [komponiere]
+  - [komponierst]
+  - [komponiert]
+  - [komponieren]
+  - [komponiert]
+  - [komponieren]
+  past: [komponierte]
+  pp: [komponiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [komponiere, komponier]
+  - [komponiert]
+  - [komponieren Sie]
+  ru: сочинять (музыку)
+  en: compose
+  freq: 12000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:kontrollieren
+  lemma: kontrollieren
+  pres:
+  - [kontrolliere]
+  - [kontrollierst]
+  - [kontrolliert]
+  - [kontrollieren]
+  - [kontrolliert]
+  - [kontrollieren]
+  past: [kontrollierte]
+  pp: [kontrolliert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [kontrolliere, kontrollier]
+  - [kontrolliert]
+  - [kontrollieren Sie]
+  ru: проверять
+  en: check, inspect
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:konzentrieren
+  lemma: konzentrieren
+  pres:
+  - [konzentriere]
+  - [konzentrierst]
+  - [konzentriert]
+  - [konzentrieren]
+  - [konzentriert]
+  - [konzentrieren]
+  past: [konzentrierte]
+  pp: [konzentriert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [konzentriere, konzentrier]
+  - [konzentriert]
+  - []
+  ru: сосредоточиваться, концентрироваться
+  en: pay attention, concentrate
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:kopieren
+  lemma: kopieren
+  pres:
+  - [kopiere]
+  - [kopierst]
+  - [kopiert]
+  - [kopieren]
+  - [kopiert]
+  - [kopieren]
+  past: [kopierte]
+  pp: [kopiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [kopier, kopiere]
+  - [kopiert]
+  - [kopieren Sie]
+  ru: копировать
+  en: copy
+  freq: 6000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:korrigieren
+  lemma: korrigieren
+  pres:
+  - [korrigiere]
+  - [korrigierst]
+  - [korrigiert]
+  - [korrigieren]
+  - [korrigiert]
+  - [korrigieren]
+  past: [korrigierte]
+  pp: [korrigiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [korrigiere, korrigier]
+  - [korrigiert]
+  - [korrigieren Sie]
+  ru: исправлять
+  en: correct, adjust
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:kosten
+  lemma: kosten
+  sense: стоить
+  pres:
+  - [koste]
+  - [kostest]
+  - [kostet]
+  - [kosten]
+  - [kostet]
+  - [kosten]
+  past: [kostete]
+  pp: [gekostet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [koste]
+  - [kostet]
+  - [kosten Sie]
+  ru: стоить, обходиться
+  en: cost
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:kosten:2
+  lemma: kosten
+  sense: пробовать
+  pres:
+  - [koste]
+  - [kostest]
+  - [kostet]
+  - [kosten]
+  - [kostet]
+  - [kosten]
+  past: [kostete]
+  pp: [gekostet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [koste]
+  - [kostet]
+  - [kosten Sie]
+  ru: пробовать
+  en: taste
+  freq: 2000
+  level: null
+  decided: {}
+  skip: {}
+- id: v:kriegen
+  lemma: kriegen
+  pres:
+  - [kriege]
+  - [kriegst]
+  - [kriegt]
+  - [kriegen]
+  - [kriegt]
+  - [kriegen]
+  past: [kriegte]
+  pp: [gekriegt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [kriege, krieg]
+  - [kriegt]
+  - [kriegen Sie]
+  ru: получать
+  en: come down with, have
+  freq: 300
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:kämmen
+  lemma: kämmen
+  pres:
+  - [kämme]
+  - [kämmst]
+  - [kämmt]
+  - [kämmen]
+  - [kämmt]
+  - [kämmen]
+  past: [kämmte]
+  pp: [gekämmt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [kämme, kämm]
+  - [kämmt]
+  - []
+  ru: расчесывать, причесывать
+  en: comb
+  freq: 13000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:kämpfen
+  lemma: kämpfen
+  pres:
+  - [kämpfe]
+  - [kämpfst]
+  - [kämpft]
+  - [kämpfen]
+  - [kämpft]
+  - [kämpfen]
+  past: [kämpfte]
+  pp: [gekämpft]
+  aux: [haben]
+  sep: false
+  imp:
+  - [kämpf, kämpfe]
+  - [kämpft]
+  - [kämpfen Sie]
+  ru: бороться, сражаться
+  en: fight, struggle
+  freq: 700
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:können
+  lemma: können
+  sense: мочь
+  pres:
+  - [kann]
+  - [kannst]
+  - [kann]
+  - [können]
+  - [könnt]
+  - [können]
+  past: [konnte]
+  pp: [gekonnt, können]
+  aux: [haben]
+  sep: false
+  imp:
+  - []
+  - []
+  - []
+  ru: мочь
+  en: can
+  freq: 100
+  level: A1
+  decided: {pp: 'у модальной записи dewikt только Ersatzinfinitiv (hat … kommen können); Partizip II без инфинитива — gekonnt: enwikt, ltdict и вторая запись dewikt (уметь)'}
+  skip: {}
+- id: v:können:2
+  lemma: können
+  sense: уметь
+  pres:
+  - [kann]
+  - [kannst]
+  - [kann]
+  - [können]
+  - [könnt]
+  - [können]
+  past: [konnte]
+  pp: [gekonnt]
+  aux: [haben]
+  sep: false
+  imp:
+  - []
+  - []
+  - []
+  ru: уметь
+  en: know, be able to
+  freq: 100
+  level: null
+  decided: {}
+  skip: {}
+- id: v:kümmern
+  lemma: kümmern
+  pres:
+  - [kümmere]
+  - [kümmerst]
+  - [kümmert]
+  - [kümmern]
+  - [kümmert]
+  - [kümmern]
+  past: [kümmerte]
+  pp: [gekümmert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [kümmere]
+  - [kümmert]
+  - [kümmern Sie]
+  ru: заботиться
+  en: look after, take care of
+  freq: 400
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:kündigen
+  lemma: kündigen
+  pres:
+  - [kündige]
+  - [kündigst]
+  - [kündigt]
+  - [kündigen]
+  - [kündigt]
+  - [kündigen]
+  past: [kündigte]
+  pp: [gekündigt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [kündig, kündige]
+  - [kündigt]
+  - [kündigen Sie]
+  ru: расторгать (договор)
+  en: give notice, terminate
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:küssen
+  lemma: küssen
+  pres:
+  - [küsse]
+  - [küsst]
+  - [küsst]
+  - [küssen]
+  - [küsst]
+  - [küssen]
+  past: [küsste]
+  pp: [geküsst]
+  aux: [haben]
+  sep: false
+  imp:
+  - [küss, küsse]
+  - [küsst]
+  - [küssen Sie]
+  ru: целовать
+  en: kiss
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}

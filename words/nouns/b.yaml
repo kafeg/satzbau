@@ -915,7 +915,7 @@
   gen_sg: [Beweislage]
   ru: доказательная база
   en: body of evidence
-  freq: 27000
+  freq: 26000
   level: B1
   decided: {ru: 'llm:claude-opus-5-5:2026-11-26 — в словарях перевода нет', en: 'llm:claude-opus-5-5:2026-11-26 — в словарях перевода нет'}
   skip: {}
@@ -1793,7 +1793,7 @@
   gen_sg: [Buslinie]
   ru: автобусный маршрут
   en: bus route, bus line
-  freq: 48000
+  freq: 47000
   level: A1
   decided: {}
   skip: {}

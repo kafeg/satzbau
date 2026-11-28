@@ -30,6 +30,16 @@ SOURCES = {
         url='https://download.freedict.org/dictionaries/deu-rus/2025.11.23/freedict-deu-rus-2025.11.23.src.tar.xz',
         file='freedict-deu-rus.src.tar.xz', license='CC BY-SA 3.0',
         gives='русские переводы'),
+    # german-pos-dict LanguageTool на закреплённом коммите: Morphy + korrekturen.de, вне Викисловаря
+    'ltdict': dict(
+        url='https://raw.githubusercontent.com/languagetool-org/german-pos-dict/a0d7adc94c13c0532e087b839159452663f7ea93/'
+            'src/main/resources/org/languagetool/resource/de/german.dict',
+        file='ltdict-german.dict', license='CC BY-SA 4.0',
+        gives='словарь форм LanguageTool (Morphy, korrekturen.de): лицо, число, время; читает tools/morfologik.py'),
+    'ltdict_info': dict(
+        url='https://raw.githubusercontent.com/languagetool-org/german-pos-dict/a0d7adc94c13c0532e087b839159452663f7ea93/'
+            'src/main/resources/org/languagetool/resource/de/german.info',
+        file='ltdict-german.info', license='CC BY-SA 4.0', gives='параметры словаря: разделитель, кодировка основы'),
     'freq': dict(
         url='https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/de/de_full.txt',
         file='de_full.txt', license='CC BY-SA 4.0',

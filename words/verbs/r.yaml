@@ -1,0 +1,553 @@
+- id: v:rasieren
+  lemma: rasieren
+  pres:
+  - [rasiere]
+  - [rasierst]
+  - [rasiert]
+  - [rasieren]
+  - [rasiert]
+  - [rasieren]
+  past: [rasierte]
+  pp: [rasiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [rasier, rasiere]
+  - [rasiert]
+  - [rasieren Sie]
+  ru: бриться
+  en: shave
+  freq: 4000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:raten
+  lemma: raten
+  sense: посоветовать
+  pres:
+  - [rate]
+  - [rätst]
+  - [rät]
+  - [raten]
+  - [ratet]
+  - [raten]
+  past: [riet]
+  pp: [geraten]
+  aux: [haben]
+  sep: false
+  imp:
+  - [rat, rate]
+  - [ratet]
+  - [raten Sie]
+  ru: посоветовать
+  en: advise, give advice
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:raten:2
+  lemma: raten
+  pres:
+  - [rate]
+  - [ratest]
+  - [ratet]
+  - [raten]
+  - [ratet]
+  - [raten]
+  past: [ratete]
+  pp: [geratet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [rate]
+  - [ratet]
+  - [raten Sie]
+  ru: null
+  en: rate
+  freq: 2000
+  level: null
+  decided: {}
+  skip: {}
+- id: v:rauchen
+  lemma: rauchen
+  pres:
+  - [rauche]
+  - [rauchst]
+  - [raucht]
+  - [rauchen]
+  - [raucht]
+  - [rauchen]
+  past: [rauchte]
+  pp: [geraucht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [rauche]
+  - [raucht]
+  - [rauchen Sie]
+  ru: курить
+  en: smoke
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:recherchieren
+  lemma: recherchieren
+  pres:
+  - [recherchiere]
+  - [recherchierst]
+  - [recherchiert]
+  - [recherchieren]
+  - [recherchiert]
+  - [recherchieren]
+  past: [recherchierte]
+  pp: [recherchiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [recherchiere, recherchier]
+  - [recherchiert]
+  - [recherchieren Sie]
+  ru: исследовать, разыскивать
+  en: research, investigate
+  freq: 8000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:rechnen
+  lemma: rechnen
+  pres:
+  - [rechne]
+  - [rechnest]
+  - [rechnet]
+  - [rechnen]
+  - [rechnet]
+  - [rechnen]
+  past: [rechnete]
+  pp: [gerechnet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [rechne]
+  - [rechnet]
+  - [rechnen Sie]
+  ru: считать, вычислять
+  en: calculate, compute
+  freq: 3000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:recyceln
+  lemma: recyceln
+  pres:
+  - [recycele, recycle, recycel]
+  - [recycelst]
+  - [recycelt]
+  - [recyceln]
+  - [recycelt]
+  - [recyceln]
+  past: [recycelte]
+  pp: [recycelt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [recycele, recycel, recycle]
+  - [recycelt]
+  - [recyceln Sie]
+  ru: перерабатывать
+  en: to recycle
+  freq: 23000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:reden
+  lemma: reden
+  pres:
+  - [rede]
+  - [redest]
+  - [redet]
+  - [reden]
+  - [redet]
+  - [reden]
+  past: [redete]
+  pp: [geredet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [rede, red]
+  - [redet]
+  - [reden Sie]
+  ru: говорить, поговорить
+  en: speak, talk
+  freq: 200
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:regieren
+  lemma: regieren
+  pres:
+  - [regiere]
+  - [regierst]
+  - [regiert]
+  - [regieren]
+  - [regiert]
+  - [regieren]
+  past: [regierte]
+  pp: [regiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [regiere, regier]
+  - [regiert]
+  - [regieren Sie]
+  ru: править (страной)
+  en: govern, reign
+  freq: 5000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:regnen
+  lemma: regnen
+  pres:
+  - [regne]
+  - [regnest]
+  - [regnet]
+  - [regnen]
+  - [regnet]
+  - [regnen]
+  past: [regnete]
+  pp: [geregnet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [regne]
+  - [regnet]
+  - []
+  ru: дождь идти
+  en: rain
+  freq: 3000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:reichen
+  lemma: reichen
+  pres:
+  - [reiche]
+  - [reichst]
+  - [reicht]
+  - [reichen]
+  - [reicht]
+  - [reichen]
+  past: [reichte]
+  pp: [gereicht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [reiche]
+  - [reicht]
+  - [reichen Sie]
+  ru: хватать
+  en: hand
+  freq: 500
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:reinigen
+  lemma: reinigen
+  pres:
+  - [reinige]
+  - [reinigst]
+  - [reinigt]
+  - [reinigen]
+  - [reinigt]
+  - [reinigen]
+  past: [reinigte]
+  pp: [gereinigt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [reinig, reinige]
+  - [reinigt]
+  - [reinigen Sie]
+  ru: чистить
+  en: clean
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:reisen
+  lemma: reisen
+  pres:
+  - [reise]
+  - [reist]
+  - [reist]
+  - [reisen]
+  - [reist]
+  - [reisen]
+  past: [reiste]
+  pp: [gereist]
+  aux: [sein]
+  sep: false
+  imp:
+  - [reise]
+  - [reist]
+  - [reisen Sie]
+  ru: путешествовать, ездить
+  en: travel
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:reiten
+  lemma: reiten
+  pres:
+  - [reite]
+  - [reitest]
+  - [reitet]
+  - [reiten]
+  - [reitet]
+  - [reiten]
+  past: [ritt]
+  pp: [geritten]
+  aux: [sein, haben]
+  sep: false
+  imp:
+  - [reit, reite]
+  - [reitet]
+  - [reiten Sie]
+  ru: ездить верхом, скакать
+  en: ride, ride on horseback
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:reklamieren
+  lemma: reklamieren
+  pres:
+  - [reklamiere]
+  - [reklamierst]
+  - [reklamiert]
+  - [reklamieren]
+  - [reklamiert]
+  - [reklamieren]
+  past: [reklamierte]
+  pp: [reklamiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [reklamiere, reklamier]
+  - [reklamiert]
+  - [reklamieren Sie]
+  ru: заявлять рекламацию
+  en: complain
+  freq: 50000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:rennen
+  lemma: rennen
+  pres:
+  - [renne]
+  - [rennst]
+  - [rennt]
+  - [rennen]
+  - [rennt]
+  - [rennen]
+  past: [rannte]
+  pp: [gerannt]
+  aux: [sein]
+  sep: false
+  imp:
+  - [renn, renne]
+  - [rennt]
+  - [rennen Sie]
+  ru: бежать, бегать
+  en: run, race
+  freq: 900
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:renovieren
+  lemma: renovieren
+  pres:
+  - [renoviere]
+  - [renovierst]
+  - [renoviert]
+  - [renovieren]
+  - [renoviert]
+  - [renovieren]
+  past: [renovierte]
+  pp: [renoviert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [renoviere, renovier]
+  - [renoviert]
+  - [renovieren Sie]
+  ru: ремонтировать, обновлять
+  en: renovate, refurbish
+  freq: 7000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:reparieren
+  lemma: reparieren
+  pres:
+  - [repariere]
+  - [reparierst]
+  - [repariert]
+  - [reparieren]
+  - [repariert]
+  - [reparieren]
+  past: [reparierte]
+  pp: [repariert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [repariere, reparier]
+  - [repariert]
+  - [reparieren Sie]
+  ru: чинить, ремонтировать
+  en: repair
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:reservieren
+  lemma: reservieren
+  pres:
+  - [reserviere]
+  - [reservierst]
+  - [reserviert]
+  - [reservieren]
+  - [reserviert]
+  - [reservieren]
+  past: [reservierte]
+  pp: [reserviert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [reservier, reserviere]
+  - [reserviert]
+  - [reservieren Sie]
+  ru: бронировать
+  en: reserve
+  freq: 6000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:respektieren
+  lemma: respektieren
+  pres:
+  - [respektiere]
+  - [respektierst]
+  - [respektiert]
+  - [respektieren]
+  - [respektiert]
+  - [respektieren]
+  past: [respektierte]
+  pp: [respektiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [respektiere, respektier]
+  - [respektiert]
+  - [respektieren Sie]
+  ru: уважать
+  en: respect
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:retten
+  lemma: retten
+  pres:
+  - [rette]
+  - [rettest]
+  - [rettet]
+  - [retten]
+  - [rettet]
+  - [retten]
+  past: [rettete]
+  pp: [gerettet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [rette]
+  - [rettet]
+  - [retten Sie]
+  ru: спасать
+  en: save, rescue
+  freq: 400
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:riechen
+  lemma: riechen
+  pres:
+  - [rieche]
+  - [riechst]
+  - [riecht]
+  - [riechen]
+  - [riecht]
+  - [riechen]
+  past: [roch]
+  pp: [gerochen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [rieche, riech]
+  - [riecht]
+  - [riechen Sie]
+  ru: пахнуть, нюхать
+  en: smell
+  freq: 900
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:rufen
+  lemma: rufen
+  pres:
+  - [rufe]
+  - [rufst]
+  - [ruft]
+  - [rufen]
+  - [ruft]
+  - [rufen]
+  past: [rief]
+  pp: [gerufen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [rufe, ruf]
+  - [ruft]
+  - [rufen Sie]
+  ru: звать
+  en: shout, call
+  freq: 400
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:runden
+  lemma: runden
+  pres:
+  - [runde]
+  - [rundest]
+  - [rundet]
+  - [runden]
+  - [rundet]
+  - [runden]
+  past: [rundete]
+  pp: [gerundet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [runde]
+  - [rundet]
+  - [runden Sie]
+  ru: округлять
+  en: round
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}

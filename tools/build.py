@@ -14,14 +14,16 @@ import clozes, hints  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'build', 'satzbau.sqlite')
-POS = {'nouns': 'noun'}
-LISTS = ('gender', 'plural', 'gen_sg')
+POS = {'nouns': 'noun', 'verbs': 'verb'}
+# списки — JSON; у глагола pres — шесть списков форм, imp — три (docs/data-model.md, «Глагол»)
+LISTS = ('gender', 'plural', 'gen_sg', 'pres', 'past', 'pp', 'aux', 'imp')
 
 SCHEMA = '''
 CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE words (
   id TEXT PRIMARY KEY, pos TEXT NOT NULL, lemma TEXT NOT NULL, sense TEXT, compound TEXT,
   gender TEXT, plural TEXT, gen_sg TEXT, number TEXT,
+  pres TEXT, past TEXT, pp TEXT, aux TEXT, sep INTEGER, imp TEXT,
   ru TEXT, ru_llm INTEGER NOT NULL, en TEXT, en_llm INTEGER NOT NULL,
   freq INTEGER, level TEXT, skip TEXT NOT NULL);
 CREATE TABLE sentences (n INTEGER PRIMARY KEY, id TEXT NOT NULL UNIQUE, de TEXT NOT NULL,
@@ -53,7 +55,8 @@ def section_title(at):
 
 
 NAMES = {'dewikt': 'немецкий Викисловарь', 'enwikt': 'английский Викисловарь', 'ruwikt': 'русский Викисловарь',
-         'freedict': 'FreeDict', 'freq': 'FrequencyWords', 'tatoeba': 'Tatoeba'}
+         'freedict': 'FreeDict', 'freq': 'FrequencyWords', 'tatoeba': 'Tatoeba',
+         'ltdict': 'LanguageTool german-pos-dict (Morphy, korrekturen.de)'}
 
 
 def attribution():
@@ -115,9 +118,11 @@ def main():
                 if h:
                     n_hints += 1
                     db.execute('INSERT INTO hints VALUES (?,?,?,?,?)', (w['id'], name, h['rule'], int(h['ok']), h['head']))
-        db.execute('INSERT INTO words VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', (
+        lists = {k: json.dumps(w[k], ensure_ascii=False) if k in w else None for k in LISTS}
+        db.execute('INSERT INTO words VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', (
             w['id'], pos, w['lemma'], w.get('sense'), w.get('compound'),
-            *(json.dumps(w.get(k, []), ensure_ascii=False) for k in LISTS), w.get('number', 'sg'),
+            *(lists[k] for k in ('gender', 'plural', 'gen_sg')), w.get('number', 'sg') if pos == 'noun' else None,
+            *(lists[k] for k in ('pres', 'past', 'pp', 'aux')), int(w['sep']) if 'sep' in w else None, lists['imp'],
             w['ru'], llm(w, 'ru'), w['en'], llm(w, 'en'), w['freq'], w['level'],
             json.dumps(w.get('skip', {}), ensure_ascii=False)))
     for p in sorted(glob.glob(os.path.join(ROOT, 'themes', '*.yaml'))):

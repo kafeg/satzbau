@@ -60,7 +60,7 @@
   gen_sg: [Haartrockners]
   ru: фен
   en: hairdryer, hairdrier
-  freq: 47000
+  freq: 46000
   level: A2
   decided: {ru: 'llm:claude-opus-5-5:2026-11-26 — в словарях перевода нет'}
   skip: {}
@@ -339,7 +339,7 @@
   gen_sg: [Hantel, Hantels]
   ru: гантель
   en: barbell, dumbbell
-  freq: 49000
+  freq: 50000
   level: B1
   decided: {}
   skip: {}

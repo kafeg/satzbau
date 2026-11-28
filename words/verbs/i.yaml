@@ -1,0 +1,184 @@
+- id: v:ignorieren
+  lemma: ignorieren
+  pres:
+  - [ignoriere]
+  - [ignorierst]
+  - [ignoriert]
+  - [ignorieren]
+  - [ignoriert]
+  - [ignorieren]
+  past: [ignorierte]
+  pp: [ignoriert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [ignoriere, ignorier]
+  - [ignoriert]
+  - [ignorieren Sie]
+  ru: игнорировать
+  en: ignore
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:impfen
+  lemma: impfen
+  pres:
+  - [impfe]
+  - [impfst]
+  - [impft]
+  - [impfen]
+  - [impft]
+  - [impfen]
+  past: [impfte]
+  pp: [geimpft]
+  aux: [haben]
+  sep: false
+  imp:
+  - [impfe]
+  - [impft]
+  - [impfen Sie]
+  ru: прививать, вакцинировать
+  en: vaccinate
+  freq: 14000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:informieren
+  lemma: informieren
+  pres:
+  - [informiere]
+  - [informierst]
+  - [informiert]
+  - [informieren]
+  - [informiert]
+  - [informieren]
+  past: [informierte]
+  pp: [informiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [informiere, informier]
+  - [informiert]
+  - []
+  ru: информировать, сообщать, докладывать
+  en: inform, let know
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:installieren
+  lemma: installieren
+  pres:
+  - [installiere]
+  - [installierst]
+  - [installiert]
+  - [installieren]
+  - [installiert]
+  - [installieren]
+  past: [installierte]
+  pp: [installiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [installiere, installier]
+  - [installiert]
+  - [installieren Sie]
+  ru: устанавливать, устраивать, сооружать
+  en: install
+  freq: 6000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:integrieren
+  lemma: integrieren
+  pres:
+  - [integriere]
+  - [integrierst]
+  - [integriert]
+  - [integrieren]
+  - [integriert]
+  - [integrieren]
+  past: [integrierte]
+  pp: [integriert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [integriere, integrier]
+  - [integriert]
+  - [integrieren Sie]
+  ru: пополнять, комплектовать
+  en: integrate
+  freq: 16000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:interessieren
+  lemma: interessieren
+  pres:
+  - [interessiere]
+  - [interessierst]
+  - [interessiert]
+  - [interessieren]
+  - [interessiert]
+  - [interessieren]
+  past: [interessierte]
+  pp: [interessiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [interessiere, interessier]
+  - [interessiert]
+  - []
+  ru: интересовать
+  en: interest
+  freq: 900
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:investieren
+  lemma: investieren
+  pres:
+  - [investiere]
+  - [investierst]
+  - [investiert]
+  - [investieren]
+  - [investiert]
+  - [investieren]
+  past: [investierte]
+  pp: [investiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [investiere, investier]
+  - [investiert]
+  - [investieren Sie]
+  ru: инвестировать, вкладывать, помещать
+  en: invest
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:irren
+  lemma: irren
+  pres:
+  - [irre]
+  - [irrst]
+  - [irrt]
+  - [irren]
+  - [irrt]
+  - [irren]
+  past: [irrte]
+  pp: [geirrt]
+  aux: [haben, sein]
+  sep: false
+  imp:
+  - [irr, irre]
+  - [irrt]
+  - []
+  ru: ошибаться
+  en: err, be mistaken
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}

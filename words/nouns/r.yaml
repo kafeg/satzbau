@@ -93,7 +93,7 @@
   gen_sg: [Ratenzahlung]
   ru: уплата в рассрочку, уплата отдельными взносами
   en: payment by instalments
-  freq: 40000
+  freq: 39000
   level: A2
   decided: {}
   skip: {}

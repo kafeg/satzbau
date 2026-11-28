@@ -1,0 +1,23 @@
+- id: v:chatten
+  lemma: chatten
+  pres:
+  - [chatte]
+  - [chattest]
+  - [chattet]
+  - [chatten]
+  - [chattet]
+  - [chatten]
+  past: [chattete]
+  pp: [gechattet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [chatte]
+  - [chattet]
+  - [chatten Sie]
+  ru: чатиться, беседовать
+  en: chat
+  freq: 23000
+  level: A2
+  decided: {}
+  skip: {}

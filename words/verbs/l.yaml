@@ -1,0 +1,645 @@
+- id: v:lachen
+  lemma: lachen
+  pres:
+  - [lache]
+  - [lachst]
+  - [lacht]
+  - [lachen]
+  - [lacht]
+  - [lachen]
+  past: [lachte]
+  pp: [gelacht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [lache, lach]
+  - [lacht]
+  - [lachen Sie]
+  ru: смеяться
+  en: laugh, giggle
+  freq: 600
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:landen
+  lemma: landen
+  pres:
+  - [lande]
+  - [landest]
+  - [landet]
+  - [landen]
+  - [landet]
+  - [landen]
+  past: [landete]
+  pp: [gelandet]
+  aux: [sein]
+  sep: false
+  imp:
+  - [lande]
+  - [landet]
+  - [landen Sie]
+  ru: приземляться
+  en: land
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:langweilen
+  lemma: langweilen
+  pres:
+  - [langweile]
+  - [langweilst]
+  - [langweilt]
+  - [langweilen]
+  - [langweilt]
+  - [langweilen]
+  past: [langweilte]
+  pp: [gelangweilt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [langweil, langweile]
+  - [langweilt]
+  - [langweilen Sie]
+  ru: скучать
+  en: bore
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:lassen
+  lemma: lassen
+  pres:
+  - [lasse]
+  - [lässt]
+  - [lässt]
+  - [lassen]
+  - [lasst]
+  - [lassen]
+  past: [ließ]
+  pp: [gelassen, lassen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [lass, lasse]
+  - [lasst, lasset]
+  - [lassen Sie]
+  ru: оставлять, позволять
+  en: stop, quit
+  freq: 200
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:laufen
+  lemma: laufen
+  pres:
+  - [laufe]
+  - [läufst]
+  - [läuft]
+  - [laufen]
+  - [lauft]
+  - [laufen]
+  past: [lief]
+  pp: [gelaufen]
+  aux: [sein, haben]
+  sep: false
+  imp:
+  - [lauf, laufe]
+  - [lauft]
+  - [laufen Sie]
+  ru: идти (пешком), бежать
+  en: run
+  freq: 300
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:lauten
+  lemma: lauten
+  pres:
+  - [laute]
+  - [lautest]
+  - [lautet]
+  - [lauten]
+  - [lautet]
+  - [lauten]
+  past: [lautete]
+  pp: [gelautet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [laute]
+  - [lautet]
+  - [lauten Sie]
+  ru: звучать
+  en: go, be read
+  freq: 800
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:leben
+  lemma: leben
+  pres:
+  - [lebe]
+  - [lebst]
+  - [lebt]
+  - [leben]
+  - [lebt]
+  - [leben]
+  past: [lebte]
+  pp: [gelebt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [lebe, leb]
+  - [lebt]
+  - [leben Sie]
+  ru: жить
+  en: live
+  freq: 200
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:legen
+  lemma: legen
+  pres:
+  - [lege]
+  - [legst]
+  - [legt]
+  - [legen]
+  - [legt]
+  - [legen]
+  past: [legte]
+  pp: [gelegt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [lege, leg]
+  - [legt]
+  - [legen Sie]
+  ru: класть
+  en: lay, put
+  freq: 400
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:lehren
+  lemma: lehren
+  pres:
+  - [lehre]
+  - [lehrst]
+  - [lehrt]
+  - [lehren]
+  - [lehrt]
+  - [lehren]
+  past: [lehrte]
+  pp: [gelehrt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [lehre]
+  - [lehrt]
+  - [lehren Sie]
+  ru: преподавать, учить
+  en: teach
+  freq: 3000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:leiden
+  lemma: leiden
+  pres:
+  - [leide]
+  - [leidest]
+  - [leidet]
+  - [leiden]
+  - [leidet]
+  - [leiden]
+  past: [litt]
+  pp: [gelitten]
+  aux: [haben]
+  sep: false
+  imp:
+  - [leide, 'selten: leid']
+  - [leidet]
+  - [leiden Sie]
+  ru: страдать
+  en: suffer
+  freq: 300
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:leidtun
+  lemma: leidtun
+  pres:
+  - [tue leid]
+  - [tust leid]
+  - [tut leid]
+  - [tun leid]
+  - [tut leid]
+  - [tun leid]
+  past: [tat leid]
+  pp: [leidgetan]
+  aux: [haben]
+  sep: true
+  imp:
+  - [tu leid, tue leid]
+  - [tut leid]
+  - [tun Sie leid]
+  ru: жалеть (es tut mir leid — мне жаль)
+  en: be sorry
+  freq: 8000
+  level: A1
+  decided: {ru: 'llm:claude-opus-5-5:2026-11-28 — в словарях перевода нет'}
+  skip: {}
+- id: v:leihen
+  lemma: leihen
+  pres:
+  - [leihe]
+  - [leihst]
+  - [leiht]
+  - [leihen]
+  - [leiht]
+  - [leihen]
+  past: [lieh]
+  pp: [geliehen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [leih, leihe]
+  - [leiht]
+  - [leihen Sie]
+  ru: давать взаймы, одалживать, ссужать
+  en: lend
+  freq: 3000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:leisten
+  lemma: leisten
+  pres:
+  - [leiste]
+  - [leistest]
+  - [leistet]
+  - [leisten]
+  - [leistet]
+  - [leisten]
+  past: [leistete]
+  pp: [geleistet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [leiste]
+  - [leistet]
+  - [leisten Sie]
+  ru: позволить себе
+  en: afford
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:lenken
+  lemma: lenken
+  pres:
+  - [lenke]
+  - [lenkst]
+  - [lenkt]
+  - [lenken]
+  - [lenkt]
+  - [lenken]
+  past: [lenkte]
+  pp: [gelenkt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [lenk]
+  - [lenkt]
+  - [lenken Sie]
+  ru: вести
+  en: steer
+  freq: 4000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:lernen
+  lemma: lernen
+  pres:
+  - [lerne]
+  - [lernst]
+  - [lernt]
+  - [lernen]
+  - [lernt]
+  - [lernen]
+  past: [lernte]
+  pp: [gelernt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [lerne]
+  - [lernt]
+  - [lernen Sie]
+  ru: учиться
+  en: learn
+  freq: 500
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:lesen
+  lemma: lesen
+  pres:
+  - [lese]
+  - [liest]
+  - [liest]
+  - [lesen]
+  - [lest]
+  - [lesen]
+  past: [las]
+  pp: [gelesen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [lies]
+  - [lest]
+  - [lesen Sie]
+  ru: читать
+  en: read
+  freq: 600
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:lieben
+  lemma: lieben
+  pres:
+  - [liebe]
+  - [liebst]
+  - [liebt]
+  - [lieben]
+  - [liebt]
+  - [lieben]
+  past: [liebte]
+  pp: [geliebt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [liebe]
+  - [liebt]
+  - [lieben Sie]
+  ru: любить
+  en: love
+  freq: 300
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:liefern
+  lemma: liefern
+  pres:
+  - [liefere]
+  - [lieferst]
+  - [liefert]
+  - [liefern]
+  - [liefert]
+  - [liefern]
+  past: [lieferte]
+  pp: [geliefert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [liefere]
+  - [liefert]
+  - [liefern Sie]
+  ru: доставлять
+  en: deliver, ship
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:liegen
+  lemma: liegen
+  pres:
+  - [liege]
+  - [liegst]
+  - [liegt]
+  - [liegen]
+  - [liegt]
+  - [liegen]
+  past: [lag]
+  pp: [gelegen]
+  aux: [haben, sein]
+  sep: false
+  imp:
+  - [lieg, liege]
+  - [liegt]
+  - [liegen Sie]
+  ru: лежать
+  en: lie
+  freq: 300
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:loben
+  lemma: loben
+  pres:
+  - [lobe]
+  - [lobst]
+  - [lobt]
+  - [loben]
+  - [lobt]
+  - [loben]
+  past: [lobte]
+  pp: [gelobt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [lobe, lob]
+  - [lobt]
+  - [loben Sie]
+  ru: хвалить
+  en: praise
+  freq: 6000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:losgehen
+  lemma: losgehen
+  pres:
+  - [gehe los]
+  - [gehst los]
+  - [geht los]
+  - [gehen los]
+  - [geht los]
+  - [gehen los]
+  past: [ging los]
+  pp: [losgegangen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [geh los, gehe los]
+  - [geht los]
+  - [gehen Sie los]
+  ru: уходить, отправляться
+  en: leave
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:lächeln
+  lemma: lächeln
+  pres:
+  - [lächele, lächle]
+  - [lächelst]
+  - [lächelt]
+  - [lächeln]
+  - [lächelt]
+  - [lächeln]
+  past: [lächelte]
+  pp: [gelächelt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [lächele, lächle]
+  - [lächelt]
+  - [lächeln Sie]
+  ru: улыбаться
+  en: smile, grin
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:löschen
+  lemma: löschen
+  sense: удалять
+  pres:
+  - [lösche]
+  - [löschst, löscht]
+  - [löscht]
+  - [löschen]
+  - [löscht]
+  - [löschen]
+  past: [löschte]
+  pp: [gelöscht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [lösche, lösch]
+  - [löscht]
+  - [löschen Sie]
+  ru: удалять
+  en: delete, erase
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:löschen:2
+  lemma: löschen
+  pres:
+  - [lösche]
+  - [lischst, lischt]
+  - [lischt]
+  - [löschen]
+  - [löscht]
+  - [löschen]
+  past: [losch]
+  pp: [geloschen]
+  aux: [sein]
+  sep: false
+  imp:
+  - [lisch]
+  - [löscht]
+  - [löschen Sie]
+  ru: null
+  en: null
+  freq: 2000
+  level: null
+  decided: {}
+  skip: {}
+- id: v:löschen:3
+  lemma: löschen
+  pres:
+  - [lösche]
+  - [löschst, löscht]
+  - [löscht]
+  - [löschen]
+  - [löscht]
+  - [löschen]
+  past: [löschte]
+  pp: [gelöscht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [lösche]
+  - [löscht]
+  - [löschen Sie]
+  ru: null
+  en: unload
+  freq: 2000
+  level: null
+  decided: {}
+  skip: {}
+- id: v:lösen
+  lemma: lösen
+  pres:
+  - [löse]
+  - [löst]
+  - [löst]
+  - [lösen]
+  - [löst]
+  - [lösen]
+  past: [löste]
+  pp: [gelöst]
+  aux: [haben]
+  sep: false
+  imp:
+  - [löse, lös]
+  - [löst]
+  - [lösen Sie]
+  ru: решать
+  en: resolve, solve
+  freq: 1000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:lüften
+  lemma: lüften
+  pres:
+  - [lüfte]
+  - [lüftest]
+  - [lüftet]
+  - [lüften]
+  - [lüftet]
+  - [lüften]
+  past: [lüftete]
+  pp: [gelüftet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [lüfte]
+  - [lüftet]
+  - [lüften Sie]
+  ru: проветривать
+  en: air
+  freq: 11000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:lügen
+  lemma: lügen
+  pres:
+  - [lüge]
+  - [lügst]
+  - [lügt]
+  - [lügen]
+  - [lügt]
+  - [lügen]
+  past: [log]
+  pp: [gelogen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [lüg]
+  - [lügt]
+  - [lügen Sie]
+  ru: врать, лгать
+  en: lie
+  freq: 600
+  level: A1
+  decided: {}
+  skip: {}

@@ -1,0 +1,253 @@
+- id: v:nachdenken
+  lemma: nachdenken
+  pres:
+  - [denke nach]
+  - [denkst nach]
+  - [denkt nach]
+  - [denken nach]
+  - [denkt nach]
+  - [denken nach]
+  past: [dachte nach]
+  pp: [nachgedacht]
+  aux: [haben]
+  sep: true
+  imp:
+  - [denke nach]
+  - [denkt nach]
+  - [denken Sie nach]
+  ru: думать
+  en: think, reflect
+  freq: 800
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:nachfüllen
+  lemma: nachfüllen
+  pres:
+  - [fülle nach]
+  - [füllst nach]
+  - [füllt nach]
+  - [füllen nach]
+  - [füllt nach]
+  - [füllen nach]
+  past: [füllte nach]
+  pp: [nachgefüllt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [füll nach, fülle nach]
+  - [füllt nach]
+  - [füllen Sie nach]
+  ru: доливать, заново наполнять
+  en: refill
+  freq: 20000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:nachgeben
+  lemma: nachgeben
+  pres:
+  - [gebe nach]
+  - [gibst nach]
+  - [gibt nach]
+  - [geben nach]
+  - [gebt nach]
+  - [geben nach]
+  past: [gab nach]
+  pp: [nachgegeben]
+  aux: [haben]
+  sep: true
+  imp:
+  - [gib nach]
+  - [gebt nach]
+  - [geben Sie nach]
+  ru: уступать
+  en: give in, relent
+  freq: 7000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:nachsehen
+  lemma: nachsehen
+  pres:
+  - [sehe nach]
+  - [siehst nach]
+  - [sieht nach]
+  - [sehen nach]
+  - [seht nach]
+  - [sehen nach]
+  past: [sah nach]
+  pp: [nachgesehen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [sieh nach]
+  - [seht nach]
+  - [sehen Sie nach]
+  ru: смотреть сквозь пальцы
+  en: look up, check
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:nachweisen
+  lemma: nachweisen
+  pres:
+  - [weise nach]
+  - [weist nach]
+  - [weist nach]
+  - [weisen nach]
+  - [weist nach]
+  - [weisen nach]
+  past: [wies nach]
+  pp: [nachgewiesen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [weise nach]
+  - [weist nach]
+  - [weisen Sie nach]
+  ru: доказать, подтвердить
+  en: prove
+  freq: 11000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:nehmen
+  lemma: nehmen
+  pres:
+  - [nehme]
+  - [nimmst]
+  - [nimmt]
+  - [nehmen]
+  - [nehmt]
+  - [nehmen]
+  past: [nahm]
+  pp: [genommen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [nimm]
+  - [nehmt]
+  - [nehmen Sie]
+  ru: брать, взять
+  en: seize
+  freq: 200
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:neigen
+  lemma: neigen
+  pres:
+  - [neige]
+  - [neigst]
+  - [neigt]
+  - [neigen]
+  - [neigt]
+  - [neigen]
+  past: [neigte]
+  pp: [geneigt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [neig, neige]
+  - [neigt]
+  - [neigen Sie]
+  ru: склонять
+  en: bend, tilt
+  freq: 6000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:nennen
+  lemma: nennen
+  pres:
+  - [nenne]
+  - [nennst]
+  - [nennt]
+  - [nennen]
+  - [nennt]
+  - [nennen]
+  past: [nannte]
+  pp: [genannt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [nenn, nenne]
+  - [nennt]
+  - [nennen Sie]
+  ru: называть
+  en: name
+  freq: 400
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:nieseln
+  lemma: nieseln
+  pres:
+  - []
+  - []
+  - [nieselt]
+  - []
+  - []
+  - [nieseln]
+  past: [nieselte]
+  pp: [genieselt]
+  aux: [haben]
+  sep: false
+  imp:
+  - []
+  - []
+  - []
+  ru: моросить
+  en: drizzle
+  freq: null
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:nutzen
+  lemma: nutzen
+  pres:
+  - [nutze]
+  - [nutzt]
+  - [nutzt]
+  - [nutzen]
+  - [nutzt]
+  - [nutzen]
+  past: [nutzte]
+  pp: [genutzt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [nutze]
+  - [nutzt]
+  - [nutzen Sie]
+  ru: использовать
+  en: use, utilise
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:nähen
+  lemma: nähen
+  pres:
+  - [nähe]
+  - [nähst]
+  - [näht]
+  - [nähen]
+  - [näht]
+  - [nähen]
+  past: [nähte]
+  pp: [genäht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [nähe]
+  - [näht]
+  - [nähen Sie]
+  ru: шить
+  en: stitch, sew
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}

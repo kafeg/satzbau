@@ -2,7 +2,9 @@
 """Фразы Tatoeba для слов базы: отбор, перевод людей (ru, en), разметка spaCy.
 
 Отбор: немецкая фраза с переводом хотя бы на один язык, 3–12 токенов; на каждую лемму базы —
-до 20 самых простых (простота = худший ранг частотности среди слов фразы, потом длина).
+до 20 самых простых (простота = худший ранг частотности среди слов фразы, потом длина). У глагола
+20 фраз берутся по кругу между лицами Präsens (ich … sie) и «прочими» (Perfekt, инфинитив, Imperativ):
+иначе все 20 — с er и ich. Глагол во фразе ищется по его формам из words/verbs, с приставкой в конце.
 Пишет sentences/tatoeba/<NNN>.jsonl (шард = id // 100 000) и sentences/todo/ — фразы,
 которым не хватает перевода на один из языков. Их переводит отдельная сессия в sentences/llm/;
 отсюда переводы подмешиваются, если у Tatoeba нет своего.
@@ -62,12 +64,58 @@ def load_words():
 
 
 UPOS = {'NOUN': 'n', 'PROPN': 'n', 'VERB': 'v', 'AUX': 'v', 'ADJ': 'a'}
+PERSONS = srcs.PERSONS
+SLOT = {('1', 'Sing'): '1s', ('2', 'Sing'): '2s', ('3', 'Sing'): '3s', ('1', 'Plur'): '1p', ('2', 'Plur'): '2p', ('3', 'Plur'): '3p'}
+PRONOUN = {'ich': '1s', 'du': '2s', 'er': '3s', 'es': '3s', 'man': '3s', 'wir': '1p', 'ihr': '2p'}
+
+
+def verb_index(words):
+    """Форма глагола (с приставкой в конце: «stehe auf») → [(запись, лицо или None)]: Präsens по лицам,
+    Präteritum, Partizip II, Imperativ, инфинитив."""
+    out = collections.defaultdict(list)
+    for (lemma, p), ws in words.items():
+        if p != 'v':
+            continue
+        for w in ws:
+            forms = [(x, PERSONS[i]) for i, xs in enumerate(w['pres']) for x in xs]
+            forms += [(x, None) for k in ('past', 'pp') for x in w[k]] + [(x, None) for xs in w['imp'][:2] for x in xs]
+            forms.append((lemma, None))
+            for x, slot in forms:
+                if (w, slot) not in out[x]:
+                    out[x].append((w, slot))
+    return out
+
+
+def surface_verbs(toks, index):
+    """Глаголы фразы по простой токенизации: {id записи: (запись, лицо или None)}. Отделяемый — форма
+    и приставка в конце фразы; лицо — единственное у формы или по местоимению рядом с глаголом
+    (Ihr fahrt, Fahrt ihr): «ihr» где-то во фразе — чаще «ей», чем «вы» (Maria kauft ihr ein Buch)."""
+    low = [t if i else t[0].lower() + t[1:] for i, t in enumerate(toks)]
+    out = {}
+    for i, t in enumerate(low):
+        near = [toks[j] for j in (i - 1, i + 1) if 0 <= j < len(toks)]
+        pron = {PRONOUN[x.lower()] for x in near if x.lower() in PRONOUN}
+        # Sie рядом — 3 л. мн. ч. и у «вы», и у «они»: форма та же
+        if 'Sie' in near:
+            pron.add('3p')
+        # приставка отделяемого в главном предложении — в конце фразы: «Ich stehe um sieben auf»
+        keys = [t] + ([f'{t} {low[-1]}'] if i < len(low) - 1 else [])
+        for k in keys:
+            hits = index.get(k, ())
+            for w, _ in hits:
+                slots = {sl for x, sl in hits if x is w and sl}
+                slot = next(iter(slots)) if len(slots) == 1 else next(iter(slots & pron), None) if len(slots & pron) == 1 else None
+                if w['id'] not in out or slot:
+                    out[w['id']] = (w, slot)
+    return out
 
 
 def select(de, tr, forms, ranks, words):
     """Кандидаты по простой токенизации: какие леммы базы в них есть и насколько фраза проста."""
-    lemma_pos = {lp for lp in words}
+    lemma_pos = {lp for lp in words if lp[1] != 'v'}
+    index = verb_index(words)
     per = collections.defaultdict(list)
+    verbs = collections.defaultdict(lambda: collections.defaultdict(list))
     for sid, text in de.items():
         if sid not in tr['ru'] and sid not in tr['en']:
             continue
@@ -85,10 +133,30 @@ def select(de, tr, forms, ranks, words):
                     hits.add(key)
         for key in hits:
             per[key].append((hard, len(toks), sid))
+        for w, slot in surface_verbs(toks, index).values():
+            verbs[(w['lemma'], 'v')][slot].append((hard, len(toks), sid))
+            per[(w['lemma'], 'v')].append((hard, len(toks), sid))
     chosen = set()
     for key, xs in per.items():
-        chosen |= {sid for _, _, sid in sorted(xs)[:PER_WORD]}
+        if key[1] != 'v':
+            chosen |= {sid for _, _, sid in sorted(xs)[:PER_WORD]}
+    for key, by in verbs.items():
+        chosen |= round_robin(by)
     return chosen, per
+
+
+def round_robin(by):
+    """До PER_WORD фраз глагола: по кругу между лицами и «прочими», в каждом — самые простые."""
+    queues = [sorted(set(xs)) for _, xs in sorted(by.items(), key=lambda kv: (kv[0] is None, kv[0] or ''))]
+    out, i = [], 0
+    while len(out) < PER_WORD and any(queues):
+        q = queues[i % len(queues)]
+        while q and q[0][2] in out:
+            q.pop(0)
+        if q:
+            out.append(q.pop(0)[2])
+        i += 1
+    return set(out)
 
 
 GENDER = {'Masc': 'm', 'Fem': 'f', 'Neut': 'n'}
@@ -122,12 +190,75 @@ def link(cands, text, morph, tr):
     return xs[0]['id'] if len(xs) == 1 else '?'
 
 
-def candidates(text, lemma, p, words, forms):
+def candidates(text, lemma, p, words, forms, index=None, morph=''):
+    if p == 'v' and index is not None:
+        return verb_candidates(text, lemma, index, morph)
     hit = words.get((lemma, p)) or words.get((text, p))
     if hit:
         return hit
     pos = {'n': 'noun', 'v': 'verb', 'a': 'adj'}[p]
     return [w for l, lp in forms.get(text, []) if lp == pos for w in words.get((l, p), [])]
+
+
+def verb_key(text, i, particle):
+    """Форма глагола во фразе, как в words/verbs: строчная в начале фразы, приставка в конце."""
+    w = text if i else text[0].lower() + text[1:]
+    return w + (' ' + particle if particle else '')
+
+
+def verb_field(morph):
+    """Клетка формы по разметке: лицо Präsens, pp, imp или None — любая."""
+    m = Morph(morph) if isinstance(morph, str) else morph
+    if m.get('Mood') == ['Ind'] and m.get('Tense') == ['Pres']:
+        return SLOT.get(((m.get('Person') or [''])[0], (m.get('Number') or [''])[0]))
+    if m.get('VerbForm') == ['Part']:
+        return 'pp'
+    if m.get('Mood') == ['Imp']:
+        return 'imp'
+    return None
+
+
+def has_form(w, key, field):
+    if field in PERSONS:
+        return key in w['pres'][PERSONS.index(field)]
+    if field == 'pp':
+        return key in w['pp']
+    if field == 'imp':
+        return any(key in xs for xs in w['imp'])
+    return True
+
+
+def verb_candidates(key, lemma, index, morph=''):
+    """Записи глаголов с этой формой в клетке разметки (gefällt в Präsens — gefallen, Partizip — fällen);
+    лемма разметки (у отделяемого — с приставкой) только сужает: spaCy ошибается (fährst → fähren)."""
+    ws = []
+    for w, _ in index.get(key, ()):
+        if w not in ws:
+            ws.append(w)
+    f = verb_field(morph)
+    ws = [w for w in ws if has_form(w, key, f)] or ws
+    return [w for w in ws if w['lemma'] == lemma] or ws
+
+
+def same_form(cands, key, morph):
+    """У омонимов одна и та же форма в этой клетке (können «мочь» и «уметь»): спряжению важна только форма —
+    берём запись курса, если она одна. Разные формы (hing и hängte) — решает только перевод."""
+    f = verb_field(morph)
+    if f is None or not all(has_form(w, key, f) for w in cands):
+        return None
+    course = [w for w in cands if w.get('level')]
+    return course[0]['id'] if len(course) == 1 else None
+
+
+def link_any(p, key, lemma, text, morph, words, forms, index, human):
+    """Запись слова для токена: у глагола — по форме (verb_candidates), дальше общий link и same_form."""
+    if not p:
+        return None
+    cands = candidates(key, lemma, p, words, forms, index, morph)
+    ref = link(cands, text, Morph(morph), human)
+    if ref == '?' and p == 'v':
+        ref = same_form(cands, key, morph) or '?'
+    return ref
 
 
 class Morph(dict):
@@ -140,18 +271,49 @@ class Morph(dict):
         return v.split(',') if v else []
 
 
+SUBJECT = {'ich': ('1', 'Sing'), 'du': ('2', 'Sing'), 'wir': ('1', 'Plur'), 'ihr': ('2', 'Plur')}
+
+
+def agree(t, key, index):
+    """Лицо глагола по подлежащему-местоимению: spaCy путает «kommt ihr» с 3 л. ед. ч. (28 % глаголов при ihr)
+    и «Kommt ihr nicht?» с Imperativ. Правим, только если у формы по таблицам words/verbs есть это лицо."""
+    sb = next((c.text.lower() for c in t.children if c.dep_ == 'sb' and c.pos_ == 'PRON'), None)
+    if sb not in SUBJECT:
+        return None
+    slot = SLOT[SUBJECT[sb]]
+    if not any(sl == slot for _, sl in index.get(key, ())):
+        return None
+    m = Morph(str(t.morph))
+    if m.get('Person') == [SUBJECT[sb][0]] and m.get('Number') == [SUBJECT[sb][1]] and m.get('Mood') == ['Ind']:
+        return None
+    m = {k: v for k, v in dict.items(m)}
+    m.update(Mood='Ind', Number=SUBJECT[sb][1], Person=SUBJECT[sb][0], Tense='Pres', VerbForm='Fin')
+    return '|'.join(f'{k}={v}' for k, v in sorted(m.items()))
+
+
+def particle(lemma, text, words):
+    """Приставка отделяемого по лемме токена: aufstehen у токена «stehe» → auf; у «aufgestanden» — нет."""
+    for w in words.get((lemma, 'v'), ()):
+        if w['sep'] and w['pres'][2]:
+            prt = w['pres'][2][0].split()[-1]
+            return None if text.lower().startswith(prt) else prt
+    return None
+
+
 def relink(words, forms):
     """Новые ссылки токенов по готовой разметке: меняется только последнее поле токена."""
+    index = verb_index(words)
     changed = collections.Counter()
     for p in sorted(glob.glob(os.path.join(ROOT, 'sentences', 'tatoeba', '*.jsonl'))):
         out = []
         for line in open(p, encoding='utf-8'):
             s = json.loads(line)
             human = {lang: s[lang] for lang in ('ru', 'en') if str(s.get(f'{lang}_by', '')).startswith('tatoeba:')}
-            for t in s['tok']:
+            for i, t in enumerate(s['tok']):
                 text, lemma, upos, morph, ref = t
                 q = UPOS.get(upos)
-                new = link(candidates(text, lemma, q, words, forms), text, Morph(morph), human) if q else None
+                key = verb_key(text, i, particle(lemma, text, words)) if q == 'v' else text
+                new = link_any(q, key, lemma, text, morph, words, forms, index, human)
                 if new != ref:
                     changed[(ref == '?', new == '?')] += 1
                     t[4] = new
@@ -166,16 +328,27 @@ def relink(words, forms):
 def annotate(de, ids, words, forms, human):
     import spacy
     nlp = spacy.load('de_dep_news_trf')
+    index = verb_index(words)
     out = {}
     order = sorted(ids)
     for n, (sid, doc) in enumerate(zip(order, nlp.pipe((de[i] for i in order), batch_size=64))):
         toks = []
-        for t in doc:
-            if t.is_space:
-                continue
+        for j, t in enumerate(x for x in doc if not x.is_space):
             p = UPOS.get(t.pos_)
-            ref = link(candidates(t.text, t.lemma_, p, words, forms), t.text, t.morph, human(sid)) if p else None
-            toks.append([t.text, t.lemma_, t.pos_, str(t.morph), ref])
+            lemma, key, morph = t.lemma_, t.text, str(t.morph)
+            if p == 'v':
+                # отделяемая приставка (svp) — часть формы и леммы: «stehe … auf» → aufstehen;
+                # лемма — по форме из words/verbs, если форма одной леммы (spaCy: fährst → fähren)
+                prt = next((c.text.lower() for c in t.children if c.dep_ == 'svp'), None)
+                key = verb_key(t.text, j, prt)
+                morph = agree(t, key, index) or morph
+                cands = verb_candidates(key, (prt or '') + t.lemma_, index, morph)
+                if cands and len({w['lemma'] for w in cands}) == 1:
+                    lemma = cands[0]['lemma']
+                elif prt:
+                    lemma = prt + t.lemma_
+            ref = link_any(p, key, lemma, t.text, morph, words, forms, index, human(sid))
+            toks.append([t.text, lemma, t.pos_, morph, ref])
         out[sid] = toks
         if n % 2000 == 0:
             print(f'  разметка: {n}/{len(order)}', flush=True)
@@ -231,7 +404,8 @@ def main():
                 f.write(json.dumps(s, ensure_ascii=False, separators=(',', ':')) + '\n')
     t = os.path.join(ROOT, 'sentences', 'todo')
     os.makedirs(t, exist_ok=True)
-    for p in glob.glob(os.path.join(t, '*.jsonl')):
+    # только свои пачки NNN.jsonl: examples.jsonl и прочее в todo/ — задания других импортов
+    for p in glob.glob(os.path.join(t, '[0-9][0-9][0-9].jsonl')):
         os.remove(p)
     for i in range(0, len(todo), 500):
         with open(os.path.join(t, f'{i // 500:03d}.jsonl'), 'w', encoding='utf-8') as f:

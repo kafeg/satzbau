@@ -361,7 +361,7 @@
   gen_sg: [Maßbands, Maßbandes]
   ru: мерная лента
   en: measuring tape, tape measure
-  freq: 47000
+  freq: 46000
   level: A2
   decided: {}
   skip: {}
@@ -604,7 +604,7 @@
   gen_sg: [Messbechers]
   ru: мерный стакан
   en: measuring cup, measuring jug
-  freq: 47000
+  freq: 46000
   level: A2
   decided: {}
   skip: {}

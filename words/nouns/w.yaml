@@ -324,7 +324,7 @@
   gen_sg: [Wattestäbchens]
   ru: ватная палочка
   en: cotton swab, cotton bud
-  freq: 45000
+  freq: 46000
   level: A2
   decided: {ru: 'llm:claude-opus-5-5:2026-11-26 — в словарях перевода нет'}
   skip: {}
@@ -368,7 +368,7 @@
   gen_sg: [Weihnachten]
   ru: Рождество
   en: Christmas, Xmas
-  freq: 2000
+  freq: 3000
   level: A1
   decided: {}
   skip: {}
@@ -467,7 +467,7 @@
   gen_sg: [Werbepause]
   ru: рекламная пауза
   en: commercial break
-  freq: 36000
+  freq: 37000
   level: B1
   decided: {ru: 'llm:claude-opus-5-5:2026-11-26 — в словарях перевода нет'}
   skip: {}

@@ -293,7 +293,7 @@
   gen_sg: [Dienstreise]
   ru: командировка
   en: official trip, business trip
-  freq: 33000
+  freq: 32000
   level: A2
   decided: {}
   skip: {}
@@ -491,7 +491,7 @@
   gen_sg: [Dozenten]
   ru: доцент
   en: lecturer, university lecturer
-  freq: 19000
+  freq: 18000
   level: A2
   decided: {}
   skip: {}

@@ -1,0 +1,369 @@
+- id: v:danken
+  lemma: danken
+  pres:
+  - [danke]
+  - [dankst]
+  - [dankt]
+  - [danken]
+  - [dankt]
+  - [danken]
+  past: [dankte]
+  pp: [gedankt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [dank, danke]
+  - [dankt]
+  - [danken Sie]
+  ru: благодарить
+  en: thank
+  freq: 200
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:dauern
+  lemma: dauern
+  pres:
+  - [dauere]
+  - [dauerst]
+  - [dauert]
+  - [dauern]
+  - [dauert]
+  - [dauern]
+  past: [dauerte]
+  pp: [gedauert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [dauere]
+  - [dauert]
+  - [dauern Sie]
+  ru: длиться, продолжаться
+  en: last, take time
+  freq: 700
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:dehnen
+  lemma: dehnen
+  pres:
+  - [dehne]
+  - [dehnst]
+  - [dehnt]
+  - [dehnen]
+  - [dehnt]
+  - [dehnen]
+  past: [dehnte]
+  pp: [gedehnt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [dehn]
+  - [dehnt]
+  - [dehnen Sie]
+  ru: растягивать
+  en: stretch, extend
+  freq: 12000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:demonstrieren
+  lemma: demonstrieren
+  pres:
+  - [demonstriere]
+  - [demonstrierst]
+  - [demonstriert]
+  - [demonstrieren]
+  - [demonstriert]
+  - [demonstrieren]
+  past: [demonstrierte]
+  pp: [demonstriert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [demonstriere, demonstrier]
+  - [demonstriert]
+  - [demonstrieren Sie]
+  ru: демонстрировать, показывать
+  en: demonstrate
+  freq: 8000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:demontieren
+  lemma: demontieren
+  pres:
+  - [demontiere]
+  - [demontierst]
+  - [demontiert]
+  - [demontieren]
+  - [demontiert]
+  - [demontieren]
+  past: [demontierte]
+  pp: [demontiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [demontiere, demontier]
+  - [demontiert]
+  - [demontieren Sie]
+  ru: разбирать
+  en: disassemble, dismantle
+  freq: 29000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:denken
+  lemma: denken
+  pres:
+  - [denke]
+  - [denkst]
+  - [denkt]
+  - [denken]
+  - [denkt]
+  - [denken]
+  past: [dachte]
+  pp: [gedacht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [denk, denke]
+  - [denkt]
+  - [denken Sie]
+  ru: думать, мыслить
+  en: think
+  freq: 100
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:diskutieren
+  lemma: diskutieren
+  pres:
+  - [diskutiere]
+  - [diskutierst]
+  - [diskutiert]
+  - [diskutieren]
+  - [diskutiert]
+  - [diskutieren]
+  past: [diskutierte]
+  pp: [diskutiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [diskutier, diskutiere]
+  - [diskutiert]
+  - [diskutieren Sie]
+  ru: обсуждать
+  en: discuss
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:dolmetschen
+  lemma: dolmetschen
+  pres:
+  - [dolmetsche]
+  - [dolmetschst, dolmetscht]
+  - [dolmetscht]
+  - [dolmetschen]
+  - [dolmetscht]
+  - [dolmetschen]
+  past: [dolmetschte]
+  pp: [gedolmetscht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [dolmetsche]
+  - [dolmetscht]
+  - [dolmetschen Sie]
+  ru: переводить (устно)
+  en: interpret
+  freq: 46000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:drehen
+  lemma: drehen
+  pres:
+  - [drehe]
+  - [drehst]
+  - [dreht]
+  - [drehen]
+  - [dreht]
+  - [drehen]
+  past: [drehte]
+  pp: [gedreht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [drehe, dreh]
+  - [dreht]
+  - [drehen Sie]
+  ru: снимать (фильм)
+  en: shoot
+  freq: 900
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:drucken
+  lemma: drucken
+  pres:
+  - [drucke]
+  - [druckst]
+  - [druckt]
+  - [drucken]
+  - [druckt]
+  - [drucken]
+  past: [druckte]
+  pp: [gedruckt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [druck, drucke]
+  - [druckt]
+  - [drucken Sie]
+  ru: печатать
+  en: print
+  freq: 3000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:drücken
+  lemma: drücken
+  pres:
+  - [drücke]
+  - [drückst]
+  - [drückt]
+  - [drücken]
+  - [drückt]
+  - [drücken]
+  past: [drückte]
+  pp: [gedrückt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [drück, drücke]
+  - [drückt]
+  - [drücken Sie]
+  ru: давить, жать
+  en: push, shake
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:durchsetzen
+  lemma: durchsetzen
+  sense: проводить
+  pres:
+  - [setze durch]
+  - [setzt durch]
+  - [setzt durch]
+  - [setzen durch]
+  - [setzt durch]
+  - [setzen durch]
+  past: [setzte durch]
+  pp: [durchgesetzt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [setze durch]
+  - [setzt durch]
+  - [setzen Sie durch]
+  ru: проводить, осуществлять
+  en: prevail, push through
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:durchsetzen:2
+  lemma: durchsetzen
+  pres:
+  - [durchsetze]
+  - [durchsetzt]
+  - [durchsetzt]
+  - [durchsetzen]
+  - [durchsetzt]
+  - [durchsetzen]
+  past: [durchsetzte]
+  pp: [durchsetzt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [durchsetze]
+  - [durchsetzt]
+  - [durchsetzen Sie]
+  ru: null
+  en: null
+  freq: 7000
+  level: null
+  decided: {}
+  skip: {}
+- id: v:duschen
+  lemma: duschen
+  pres:
+  - [dusche]
+  - [duschst, duscht]
+  - [duscht]
+  - [duschen]
+  - [duscht]
+  - [duschen]
+  past: [duschte]
+  pp: [geduscht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [dusch, dusche]
+  - [duscht]
+  - [duschen Sie]
+  ru: принимать душ
+  en: shower, take a shower
+  freq: 3000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:duzen
+  lemma: duzen
+  pres:
+  - [duze]
+  - [duzt]
+  - [duzt]
+  - [duzen]
+  - [duzt]
+  - [duzen]
+  past: [duzte]
+  pp: [geduzt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [duze, duz]
+  - [duzt]
+  - [duzen Sie]
+  ru: обращаться на ты
+  en: to thou
+  freq: 15000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:dürfen
+  lemma: dürfen
+  pres:
+  - [darf]
+  - [darfst]
+  - [darf]
+  - [dürfen]
+  - [dürft]
+  - [dürfen]
+  past: [durfte]
+  pp: [gedurft, dürfen]
+  aux: [haben]
+  sep: false
+  imp:
+  - []
+  - []
+  - []
+  ru: иметь право
+  en: may
+  freq: 200
+  level: A1
+  decided: {}
+  skip: {}

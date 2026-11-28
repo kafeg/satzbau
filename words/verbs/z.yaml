@@ -1,0 +1,621 @@
+- id: v:zahlen
+  lemma: zahlen
+  pres:
+  - [zahle]
+  - [zahlst]
+  - [zahlt]
+  - [zahlen]
+  - [zahlt]
+  - [zahlen]
+  past: [zahlte]
+  pp: [gezahlt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [zahle, zahl]
+  - [zahlt]
+  - [zahlen Sie]
+  ru: платить
+  en: pay
+  freq: 800
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:zeichnen
+  lemma: zeichnen
+  pres:
+  - [zeichne]
+  - [zeichnest]
+  - [zeichnet]
+  - [zeichnen]
+  - [zeichnet]
+  - [zeichnen]
+  past: [zeichnete]
+  pp: [gezeichnet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [zeichne]
+  - [zeichnet]
+  - [zeichnen Sie]
+  ru: рисовать
+  en: draw, chart
+  freq: 3000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:zeigen
+  lemma: zeigen
+  pres:
+  - [zeige]
+  - [zeigst]
+  - [zeigt]
+  - [zeigen]
+  - [zeigt]
+  - [zeigen]
+  past: [zeigte]
+  pp: [gezeigt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [zeige, zeig]
+  - [zeigt]
+  - [zeigen Sie]
+  ru: показывать
+  en: show, present
+  freq: 300
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:zelten
+  lemma: zelten
+  pres:
+  - [zelte]
+  - [zeltest]
+  - [zeltet]
+  - [zelten]
+  - [zeltet]
+  - [zelten]
+  past: [zeltete]
+  pp: [gezeltet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [zelte]
+  - [zeltet]
+  - [zelten Sie]
+  ru: жить в палатке
+  en: camp
+  freq: 7000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:zerbrechen
+  lemma: zerbrechen
+  pres:
+  - [zerbreche]
+  - [zerbrichst]
+  - [zerbricht]
+  - [zerbrechen]
+  - [zerbrecht]
+  - [zerbrechen]
+  past: [zerbrach]
+  pp: [zerbrochen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [zerbrich]
+  - [zerbrecht]
+  - [zerbrechen Sie]
+  ru: ломаться
+  en: break
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:zerstören
+  lemma: zerstören
+  pres:
+  - [zerstöre]
+  - [zerstörst]
+  - [zerstört]
+  - [zerstören]
+  - [zerstört]
+  - [zerstören]
+  past: [zerstörte]
+  pp: [zerstört]
+  aux: [haben]
+  sep: false
+  imp:
+  - [zerstör, zerstöre]
+  - [zerstört]
+  - [zerstören Sie]
+  ru: разрушать
+  en: destroy
+  freq: 900
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:ziehen
+  lemma: ziehen
+  pres:
+  - [ziehe]
+  - [ziehst]
+  - [zieht]
+  - [ziehen]
+  - [zieht]
+  - [ziehen]
+  past: [zog]
+  pp: [gezogen]
+  aux: [haben, sein]
+  sep: false
+  imp:
+  - [ziehe, zieh]
+  - [zieht]
+  - [ziehen Sie]
+  ru: переезжать
+  en: roam, wander
+  freq: 500
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:zubereiten
+  lemma: zubereiten
+  pres:
+  - [bereite zu]
+  - [bereitest zu]
+  - [bereitet zu]
+  - [bereiten zu]
+  - [bereitet zu]
+  - [bereiten zu]
+  past: [bereitete zu]
+  pp: [zubereitet]
+  aux: [haben]
+  sep: true
+  imp:
+  - [bereite zu]
+  - [bereitet zu]
+  - [bereiten Sie zu]
+  ru: готовить
+  en: prepare
+  freq: 8000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:zugeben
+  lemma: zugeben
+  pres:
+  - [gebe zu]
+  - [gibst zu]
+  - [gibt zu]
+  - [geben zu]
+  - [gebt zu]
+  - [geben zu]
+  past: [gab zu]
+  pp: [zugegeben]
+  aux: [haben]
+  sep: true
+  imp:
+  - [gib zu]
+  - [gebt zu, gebet zu]
+  - [geben Sie zu]
+  ru: признавать
+  en: admit, acknowledge
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:zuhören
+  lemma: zuhören
+  pres:
+  - [höre zu]
+  - [hörst zu]
+  - [hört zu]
+  - [hören zu]
+  - [hört zu]
+  - [hören zu]
+  past: [hörte zu]
+  pp: [zugehört]
+  aux: [haben]
+  sep: true
+  imp:
+  - [höre zu]
+  - [hört zu]
+  - [hören Sie zu]
+  ru: слушать
+  en: listen, hear
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:zumachen
+  lemma: zumachen
+  pres:
+  - [mache zu]
+  - [machst zu]
+  - [macht zu]
+  - [machen zu]
+  - [macht zu]
+  - [machen zu]
+  past: [machte zu]
+  pp: [zugemacht]
+  aux: [haben]
+  sep: true
+  imp:
+  - [mach zu, mache zu]
+  - [macht zu]
+  - [machen Sie zu]
+  ru: закрывать
+  en: close, shut
+  freq: 6000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:zunehmen
+  lemma: zunehmen
+  pres:
+  - [nehme zu]
+  - [nimmst zu]
+  - [nimmt zu]
+  - [nehmen zu]
+  - [nehmt zu]
+  - [nehmen zu]
+  past: [nahm zu]
+  pp: [zugenommen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [nimm zu]
+  - [nehmt zu]
+  - [nehmen Sie zu]
+  ru: прибавляться
+  en: increase
+  freq: 7000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:zupfen
+  lemma: zupfen
+  pres:
+  - [zupfe]
+  - [zupfst]
+  - [zupft]
+  - [zupfen]
+  - [zupft]
+  - [zupfen]
+  past: [zupfte]
+  pp: [gezupft]
+  aux: [haben]
+  sep: false
+  imp:
+  - [zupfe]
+  - [zupft]
+  - [zupfen Sie]
+  ru: дёргать, подёргивать
+  en: pluck
+  freq: 18000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:zurückgeben
+  lemma: zurückgeben
+  pres:
+  - [gebe zurück]
+  - [gibst zurück]
+  - [gibt zurück]
+  - [geben zurück]
+  - [gebt zurück]
+  - [geben zurück]
+  past: [gab zurück]
+  pp: [zurückgegeben]
+  aux: [haben]
+  sep: true
+  imp:
+  - [gib zurück]
+  - [gebt zurück]
+  - [geben Sie zurück]
+  ru: возвращать, вернуть
+  en: return, resign
+  freq: 3000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:zurückgehen
+  lemma: zurückgehen
+  pres:
+  - [gehe zurück]
+  - [gehst zurück]
+  - [geht zurück]
+  - [gehen zurück]
+  - [geht zurück]
+  - [gehen zurück]
+  past: [ging zurück]
+  pp: [zurückgegangen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [geh zurück, gehe zurück]
+  - [geht zurück]
+  - [gehen Sie zurück]
+  ru: возвращаться
+  en: return, go back
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:zurückkehren
+  lemma: zurückkehren
+  pres:
+  - [kehre zurück]
+  - [kehrst zurück]
+  - [kehrt zurück]
+  - [kehren zurück]
+  - [kehrt zurück]
+  - [kehren zurück]
+  past: [kehrte zurück]
+  pp: [zurückgekehrt]
+  aux: [sein]
+  sep: true
+  imp:
+  - [kehre zurück]
+  - [kehrt zurück]
+  - [kehren Sie zurück]
+  ru: возвращаться
+  en: return, come back
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:zurückkommen
+  lemma: zurückkommen
+  pres:
+  - [komme zurück]
+  - [kommst zurück]
+  - [kommt zurück]
+  - [kommen zurück]
+  - [kommt zurück]
+  - [kommen zurück]
+  past: [kam zurück]
+  pp: [zurückgekommen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [komm zurück]
+  - [kommt zurück]
+  - [kommen Sie zurück]
+  ru: возвращаться
+  en: return, come back
+  freq: 1000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:zurückrufen
+  lemma: zurückrufen
+  pres:
+  - [rufe zurück]
+  - [rufst zurück]
+  - [ruft zurück]
+  - [rufen zurück]
+  - [ruft zurück]
+  - [rufen zurück]
+  past: [rief zurück]
+  pp: [zurückgerufen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [ruf zurück, rufe zurück]
+  - [ruft zurück]
+  - [rufen Sie zurück]
+  ru: кричать в ответ, откликаться
+  en: call back
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:zurückzahlen
+  lemma: zurückzahlen
+  pres:
+  - [zahle zurück]
+  - [zahlst zurück]
+  - [zahlt zurück]
+  - [zahlen zurück]
+  - [zahlt zurück]
+  - [zahlen zurück]
+  past: [zahlte zurück]
+  pp: [zurückgezahlt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [zahl zurück, zahle zurück]
+  - [zahlt zurück]
+  - [zahlen Sie zurück]
+  ru: уплачивать, возвращать
+  en: reimburse
+  freq: 6000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:zusammenarbeiten
+  lemma: zusammenarbeiten
+  pres:
+  - [arbeite zusammen]
+  - [arbeitest zusammen]
+  - [arbeitet zusammen]
+  - [arbeiten zusammen]
+  - [arbeitet zusammen]
+  - [arbeiten zusammen]
+  past: [arbeitete zusammen]
+  pp: [zusammengearbeitet]
+  aux: [haben]
+  sep: true
+  imp:
+  - [arbeite zusammen]
+  - [arbeitet zusammen]
+  - [arbeiten Sie zusammen]
+  ru: работать вместе
+  en: work together, cooperate
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:zuschauen
+  lemma: zuschauen
+  pres:
+  - [schaue zu]
+  - [schaust zu]
+  - [schaut zu]
+  - [schauen zu]
+  - [schaut zu]
+  - [schauen zu]
+  past: [schaute zu]
+  pp: [zugeschaut]
+  aux: [haben]
+  sep: true
+  imp:
+  - [schau zu, schaue zu]
+  - [schaut zu]
+  - [schauen Sie zu]
+  ru: смотреть (со стороны)
+  en: watch
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:zusehen
+  lemma: zusehen
+  pres:
+  - [sehe zu]
+  - [siehst zu]
+  - [sieht zu]
+  - [sehen zu]
+  - [seht zu]
+  - [sehen zu]
+  past: [sah zu]
+  pp: [zugesehen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [sieh zu]
+  - [seht zu, sehet zu]
+  - [sehen Sie zu]
+  ru: смотреть, наблюдать
+  en: watch
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:zustellen
+  lemma: zustellen
+  pres:
+  - [stelle zu]
+  - [stellst zu]
+  - [stellt zu]
+  - [stellen zu]
+  - [stellt zu]
+  - [stellen zu]
+  past: [stellte zu]
+  pp: [zugestellt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [stell zu, stelle zu]
+  - [stellt zu]
+  - [stellen Sie zu]
+  ru: доставлять (по адресу)
+  en: deliver, serve
+  freq: 16000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:zustimmen
+  lemma: zustimmen
+  pres:
+  - [stimme zu]
+  - [stimmst zu]
+  - [stimmt zu]
+  - [stimmen zu]
+  - [stimmt zu]
+  - [stimmen zu]
+  past: [stimmte zu]
+  pp: [zugestimmt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [stimme zu]
+  - [stimmt zu]
+  - [stimmen Sie zu]
+  ru: соглашаться
+  en: agree with
+  freq: 3000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:zwingen
+  lemma: zwingen
+  pres:
+  - [zwinge]
+  - [zwingst]
+  - [zwingt]
+  - [zwingen]
+  - [zwingt]
+  - [zwingen]
+  past: [zwang]
+  pp: [gezwungen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [zwinge, zwing]
+  - [zwingt]
+  - [zwingen Sie]
+  ru: заставить, заставлять
+  en: to compel, force
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:zählen
+  lemma: zählen
+  pres:
+  - [zähle]
+  - [zählst]
+  - [zählt]
+  - [zählen]
+  - [zählt]
+  - [zählen]
+  past: [zählte]
+  pp: [gezählt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [zähle]
+  - [zählt]
+  - [zählen Sie]
+  ru: считать
+  en: count
+  freq: 900
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:züchten
+  lemma: züchten
+  pres:
+  - [züchte]
+  - [züchtest]
+  - [züchtet]
+  - [züchten]
+  - [züchtet]
+  - [züchten]
+  past: [züchtete]
+  pp: [gezüchtet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [züchte]
+  - [züchtet]
+  - [züchten Sie]
+  ru: разводить, выращивать, культивировать
+  en: breed, cultivate
+  freq: 8000
+  level: A2
+  decided: {}
+  skip: {}

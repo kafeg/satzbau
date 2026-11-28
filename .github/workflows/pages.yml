@@ -30,6 +30,7 @@ jobs:
       - run: python -I tools/verify.py
       - run: python -I tools/test_rules.py
       - run: python -I tools/test_clozes.py
+      - run: python -I tools/test_verbs.py
       - run: python -I tools/build.py
       - uses: actions/setup-node@v5
         with:

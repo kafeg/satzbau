@@ -1258,7 +1258,7 @@
   gen_sg: [Kubikmeters]
   ru: кубический метр, кубометр
   en: cubic meter, cubic metre
-  freq: 36000
+  freq: 35000
   level: B1
   decided: {}
   skip: {}

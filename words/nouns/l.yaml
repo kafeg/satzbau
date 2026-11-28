@@ -573,7 +573,7 @@
   gen_sg: [Lieferscheines, Lieferscheins]
   ru: накладная
   en: delivery note, bordereau
-  freq: 47000
+  freq: 46000
   level: A2
   decided: {ru: 'llm:claude-opus-5-5:2026-11-26 — в словарях перевода нет'}
   skip: {}

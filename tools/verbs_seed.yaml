@@ -1,0 +1,268 @@
+# Глаголы сверх отбора v1 — нужен только импорту (tools/import_verbs.py), дальше правда — words/verbs.
+# Правило (docs/data-model.md, «Глагол»): каждый глагол из первых 500 по Tatoeba (разметка spaCy,
+# лемма по формам) и каждый класса DWDS 5–6 — в списке. Уровень — по рангу Tatoeba: 1–200 — A1,
+# 201–500 — A2, дальше — B1. Первыми в A1 — базовые глаголы, которых нет в отборе v1.
+# Перевод — значения, чей перевод (dewikt по значению, ruwikt, FreeDict) чаще всего встречается в
+# переводах людей фраз Tatoeba с этим глаголом; null — совпадений нет, импорт берёт первое значение dewikt.
+A1:
+  sein: быть
+  haben: иметь
+  werden: становиться
+  können: мочь
+  müssen: быть должным
+  wollen: хотеть
+  dürfen: иметь право
+  sollen: быть должным
+  mögen: любить, нравиться
+  wissen: знать
+  machen: делать
+  sagen: сказать, говорить
+  tun: делать
+  lassen: оставлять, позволять
+  versuchen: пытаться
+  aussehen: выглядеть
+  scheinen: светить
+  passieren: случаться
+  bekommen: получать
+  reden: говорить, поговорить
+  fallen: падать
+  gehören: принадлежать
+  erinnern: помнить
+  schaffen: справиться
+  hassen: ненавидеть
+  verlassen: покидать, оставлять
+  beschäftigen: занимать
+  erwarten: ожидать, ждать
+  ansehen: смотреть, посмотреть
+  ändern: изменять, менять
+  stimmen: настраивать
+  versprechen: обещать
+  nennen: называть
+  küssen: целовать
+  benutzen: пользоваться, использовать
+  geschehen: случаться
+  ziehen: переезжать
+  führen: приводить, вести
+  interessieren: интересовать
+  annehmen: принимать
+  kümmern: заботиться
+  fehlen: не хватать
+  befinden: находиться
+  vertrauen: доверять
+  lügen: врать, лгать
+  beantworten: отвечать
+  vorhaben: null
+  entscheiden: решать
+  verlieben: влюбляться
+  erfahren: узнать
+  nachdenken: думать
+  schlagen: ударять
+  lösen: решать
+  zuhören: слушать
+  stehlen: воровать
+  hingehen: пойти, идти
+  fürchten: бояться
+  beibringen: научить
+  verheiraten: женить
+  steigen: подниматься
+  umbringen: убивать
+  bemerken: замечать
+  erkennen: узнать
+  bauen: построить
+  verstecken: прятать, прятатся
+  brechen: сломить
+  töten: убить
+  leisten: позволить себе
+  träumen: мечтать
+  unterhalten: null
+  ausmachen: выключать
+  leidtun: null
+A2:
+  verschwinden: исчезать
+  anschauen: смотреть
+  verwenden: использовать, употреблять
+  klingen: звучать
+  wirken: null
+  irren: ошибаться
+  lächeln: улыбаться
+  trauen: доверять
+  erhalten: получать
+  stecken: null
+  wiedersehen: снова увидеться
+  fressen: есть
+  zwingen: заставить, заставлять
+  verändern: изменять, менять
+  gelingen: получаться
+  aufhalten: задерживать
+  raten: посоветовать
+  bewegen: двигать
+  beeindrucken: произвести впечатление
+  reichen: хватать
+  stören: мешать
+  abschließen: закончить
+  vorkommen: null
+  weggehen: уходить
+  gewöhnen: привыкать, привыкнуть
+  handeln: действовать, поступать
+  betrachten: смотреть на что-либо
+  unterscheiden: отличать
+  sorgen: беспокоиться
+  wehtun: болеть
+  geraten: null
+  spazieren: гулять
+  wecken: будить
+  besitzen: владеть, иметь
+  behalten: null
+  weigern: отказывать
+  wiederkommen: вернуться
+  vorbeikommen: зайти
+  benötigen: нуждаться
+  aufwachsen: null
+  teilnehmen: принимать участие, участвовать
+  herausfinden: выяснять
+  schreien: кричать
+  anlügen: лгать
+  begegnen: встретить, встречать
+  achten: уважать
+  überlegen: подумать
+  herkommen: приходить
+  mitkommen: null
+  stattfinden: состояться
+  planen: планировать
+  mitteilen: сообщить
+  beißen: кусать
+  anbieten: предлагать
+  enden: заканчиваться, кончаться
+  anhalten: остановиться
+  verlangen: просить
+  kämpfen: бороться, сражаться
+  fassen: null
+  betreten: входить, заходить
+  vergehen: проходить
+  drücken: null
+  verraten: предать
+  ausbrechen: null
+  begleiten: сопровождать, провожать
+  treten: вступать  выступать
+  schwerfallen: null
+  benehmen: null
+  zumachen: закрывать
+  gelten: считаться
+  beenden: закончить
+  verbessern: улучшать
+  umgehen: бродить, ходить
+  aufmachen: открывать
+  beobachten: наблюдать
+  ergeben: null
+  ignorieren: игнорировать
+  gucken: смотреть
+  enthalten: содержать
+  anhören: слушать, послушать
+  hereinkommen: входить
+  zerstören: разрушать
+  überleben: выжить, пережить
+  anhaben: носить
+  klingeln: звонить
+  zusehen: смотреть, наблюдать
+  einfallen: приходить на ум, приходить в голову
+  erwischen: поймать, поймать за руку
+  unternehmen: предпринимать
+  hierbleiben: оставаться здесь
+  lauten: null
+  langweilen: скучать
+  antun: поступить, поступать
+  überlassen: уступать
+  kriegen: null
+  bewundern: восхищаться
+  bemühen: стараться
+  auskommen: ладить
+  entdecken: обнаружить
+  hinterlassen: оставлять
+  hinzufügen: добавлять
+  aufnehmen: null
+  verursachen: вызывать
+  nachsehen: смотреть сквозь пальцы
+  schweigen: молчать
+  ertragen: терпеть, выносить
+  befolgen: последовать, следовать
+  herstellen: производить, изготовлять
+  ausdrücken: выражать
+  auffallen: null
+  unterstützen: поддержать
+  erwähnen: упоминать
+  ausleihen: одолжить
+  belügen: лгать, врать
+  ähneln: null
+  nutzen: использовать
+  zurückgehen: возвращаться
+  angehen: null
+  verbrennen: сжечь
+  absagen: отменять
+  bedanken: поблагодарить
+  aussprechen: произносить
+  angreifen: нападать, атаковать
+  beschreiben: описать
+  verlaufen: заблудиться
+  entschließen: решиться
+  aufschreiben: записать
+  fällen: рубить
+  berühren: трогать, касаться
+  eingehen: null
+  beweisen: доказывать
+  zusammenarbeiten: работать вместе
+  existieren: существовать
+  abhängen: зависеть
+  überreden: null
+  verbergen: скрываться
+  verirren: заблудиться, потеряться
+  verwechseln: путать
+  zerbrechen: ломаться
+  abreisen: уезжать
+  wagen: сметь
+  betrügen: изменить
+  vergeben: прощать
+  festnehmen: null
+  entkommen: null
+  erfinden: изобретать
+  beschützen: защищать
+  verschwenden: тратить зря
+  heben: поднимать
+  beleidigen: оскорблять
+  aufgehen: восходить
+  erschießen: застрелить
+  überprüfen: проверять
+  vermeiden: избегать
+  losgehen: null
+  begreifen: понимать
+  treiben: заниматься
+  zurückrufen: null
+  erfüllen: выполнять, исполнять
+  erkälten: простужаться
+  eintreten: войти
+  klopfen: стучать
+  ausführen: выполнить / выполнять
+  bereiten: доставить
+  entfernen: удаляться
+  vorziehen: предпочитать
+  hinlegen: положить
+  empfinden: испытывать, чувствовать
+  bezeichnen: называть
+  landen: приземляться
+  konzentrieren: null
+  füllen: наполнять
+  akzeptieren: принять, принимать
+  amüsieren: null
+  abhalten: null
+  neigen: склонять
+  verhaften: null
+  bedecken: null
+  anfassen: трогать, прикасаться
+  übernehmen: null
+  scheiden: null
+  verhalten: вести себя
+  respektieren: уважать
+  aufsetzen: null
+B1:
+  bieten: предлагать
+  gebären: родить
+# gebären: B1 — ранг Tatoeba 119 — почти весь от «geboren» (ich bin geboren); спряжение gebären — B1

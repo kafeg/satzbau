@@ -1,0 +1,1750 @@
+- id: v:verabschieden
+  lemma: verabschieden
+  pres:
+  - [verabschiede]
+  - [verabschiedest]
+  - [verabschiedet]
+  - [verabschieden]
+  - [verabschiedet]
+  - [verabschieden]
+  past: [verabschiedete]
+  pp: [verabschiedet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verabschiede, verabschied]
+  - [verabschiedet]
+  - [verabschieden Sie]
+  ru: прощаться
+  en: say goodbye, take leave
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:veranstalten
+  lemma: veranstalten
+  pres:
+  - [veranstalte]
+  - [veranstaltest]
+  - [veranstaltet]
+  - [veranstalten]
+  - [veranstaltet]
+  - [veranstalten]
+  past: [veranstaltete]
+  pp: [veranstaltet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [veranstalte, veranstalt]
+  - [veranstaltet]
+  - [veranstalten Sie]
+  ru: устраивать, организовывать
+  en: organize
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:verbergen
+  lemma: verbergen
+  pres:
+  - [verberge]
+  - [verbirgst]
+  - [verbirgt]
+  - [verbergen]
+  - [verbergt]
+  - [verbergen]
+  past: [verbarg]
+  pp: [verborgen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verbirg]
+  - [verbergt]
+  - [verbergen Sie]
+  ru: скрываться
+  en: hide
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:verbessern
+  lemma: verbessern
+  pres:
+  - [verbessere]
+  - [verbesserst]
+  - [verbessert]
+  - [verbessern]
+  - [verbessert]
+  - [verbessern]
+  past: [verbesserte]
+  pp: [verbessert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verbesser, verbessere]
+  - [verbessert]
+  - [verbessern Sie]
+  ru: улучшать
+  en: improve
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:verbieten
+  lemma: verbieten
+  pres:
+  - [verbiete]
+  - [verbietest]
+  - [verbietet]
+  - [verbieten]
+  - [verbietet]
+  - [verbieten]
+  past: [verbot]
+  pp: [verboten]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verbiet, verbiete]
+  - [verbietet]
+  - [verbieten Sie]
+  ru: запрещать, воспрещать
+  en: prohibit, forbid
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:verbinden
+  lemma: verbinden
+  pres:
+  - [verbinde]
+  - [verbindest]
+  - [verbindet]
+  - [verbinden]
+  - [verbindet]
+  - [verbinden]
+  past: [verband]
+  pp: [verbunden]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verbinde]
+  - [verbindet]
+  - [verbinden Sie]
+  ru: связывать, соединять
+  en: associate, connect
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:verbrennen
+  lemma: verbrennen
+  pres:
+  - [verbrenne]
+  - [verbrennst]
+  - [verbrennt]
+  - [verbrennen]
+  - [verbrennt]
+  - [verbrennen]
+  past: [verbrannte]
+  pp: [verbrannt]
+  aux: [sein, haben]
+  sep: false
+  imp:
+  - [verbrenn]
+  - [verbrennt]
+  - [verbrennen Sie]
+  ru: сжечь
+  en: burn
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:verbringen
+  lemma: verbringen
+  pres:
+  - [verbringe]
+  - [verbringst]
+  - [verbringt]
+  - [verbringen]
+  - [verbringt]
+  - [verbringen]
+  past: [verbrachte]
+  pp: [verbracht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verbringe, verbring]
+  - [verbringt]
+  - [verbringen Sie]
+  ru: проводить
+  en: acquire
+  freq: 1000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:verdienen
+  lemma: verdienen
+  pres:
+  - [verdiene]
+  - [verdienst]
+  - [verdient]
+  - [verdienen]
+  - [verdient]
+  - [verdienen]
+  past: [verdiente]
+  pp: [verdient]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verdiene]
+  - [verdient]
+  - [verdienen Sie]
+  ru: зарабатывать
+  en: earn
+  freq: 700
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:verdoppeln
+  lemma: verdoppeln
+  pres:
+  - [verdopple, verdoppele]
+  - [verdoppelst]
+  - [verdoppelt]
+  - [verdoppeln]
+  - [verdoppelt]
+  - [verdoppeln]
+  past: [verdoppelte]
+  pp: [verdoppelt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verdoppele]
+  - [verdoppelt]
+  - [verdoppeln Sie]
+  ru: удваивать, увеличивать вдвое
+  en: duplicate, double
+  freq: 6000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:vereinbaren
+  lemma: vereinbaren
+  pres:
+  - [vereinbare]
+  - [vereinbarst]
+  - [vereinbart]
+  - [vereinbaren]
+  - [vereinbart]
+  - [vereinbaren]
+  past: [vereinbarte]
+  pp: [vereinbart]
+  aux: [haben]
+  sep: false
+  imp:
+  - [vereinbar, vereinbare]
+  - [vereinbart]
+  - [vereinbaren Sie]
+  ru: согласовывать, sich ~ согласовываться
+  en: arrange something, agree upon
+  freq: 5000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:vergeben
+  lemma: vergeben
+  pres:
+  - [vergebe]
+  - [vergibst]
+  - [vergibt]
+  - [vergeben]
+  - [vergebt]
+  - [vergeben]
+  past: [vergab]
+  pp: [vergeben]
+  aux: [haben]
+  sep: false
+  imp:
+  - [vergib]
+  - [vergebt]
+  - [vergeben Sie]
+  ru: прощать
+  en: award, assign sth.
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:vergehen
+  lemma: vergehen
+  pres:
+  - [vergehe]
+  - [vergehst]
+  - [vergeht]
+  - [vergehen]
+  - [vergeht]
+  - [vergehen]
+  past: [verging]
+  pp: [vergangen]
+  aux: [sein, haben]
+  sep: false
+  imp:
+  - [vergehe]
+  - [vergeht]
+  - [vergehen Sie]
+  ru: проходить
+  en: elapse, pass
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:vergessen
+  lemma: vergessen
+  pres:
+  - [vergesse]
+  - [vergisst]
+  - [vergisst]
+  - [vergessen]
+  - [vergesst]
+  - [vergessen]
+  past: [vergaß]
+  pp: [vergessen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [vergiss]
+  - [vergesst]
+  - [vergessen Sie]
+  ru: забывать
+  en: forget
+  freq: 300
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:vergleichen
+  lemma: vergleichen
+  pres:
+  - [vergleiche]
+  - [vergleichst]
+  - [vergleicht]
+  - [vergleichen]
+  - [vergleicht]
+  - [vergleichen]
+  past: [verglich]
+  pp: [verglichen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [vergleich, vergleiche]
+  - [vergleicht]
+  - [vergleichen Sie]
+  ru: сравнивать
+  en: compare
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:verhaften
+  lemma: verhaften
+  pres:
+  - [verhafte]
+  - [verhaftest]
+  - [verhaftet]
+  - [verhaften]
+  - [verhaftet]
+  - [verhaften]
+  past: [verhaftete]
+  pp: [verhaftet]
+  aux: [haben, sein]
+  sep: false
+  imp:
+  - [verhafte, verhaft]
+  - [verhaftet]
+  - [verhaften Sie]
+  ru: арестовывать, брать под стражу
+  en: arrest seize
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:verhalten
+  lemma: verhalten
+  pres:
+  - [verhalte]
+  - [verhältst]
+  - [verhält]
+  - [verhalten]
+  - [verhaltet]
+  - [verhalten]
+  past: [verhielt]
+  pp: [verhalten]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verhalte]
+  - [verhaltet]
+  - [verhalten Sie]
+  ru: вести себя
+  en: behave
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:verhandeln
+  lemma: verhandeln
+  pres:
+  - [verhandele, verhandle]
+  - [verhandelst]
+  - [verhandelt]
+  - [verhandeln]
+  - [verhandelt]
+  - [verhandeln]
+  past: [verhandelte]
+  pp: [verhandelt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verhandele, verhandel]
+  - [verhandelt]
+  - [verhandeln Sie]
+  ru: вести переговоры
+  en: negotiate, treat
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:verheiraten
+  lemma: verheiraten
+  pres:
+  - [verheirate]
+  - [verheiratest]
+  - [verheiratet]
+  - [verheiraten]
+  - [verheiratet]
+  - [verheiraten]
+  past: [verheiratete]
+  pp: [verheiratet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verheirate, verheirat]
+  - [verheiratet]
+  - [verheiraten Sie]
+  ru: женить
+  en: to wed, to marry
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:verirren
+  lemma: verirren
+  pres:
+  - [verirre]
+  - [verirrst]
+  - [verirrt]
+  - [verirren]
+  - [verirrt]
+  - [verirren]
+  past: [verirrte]
+  pp: [verirrt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verirr]
+  - [verirrt]
+  - []
+  ru: заблудиться, потеряться
+  en: get lost
+  freq: 6000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:verkaufen
+  lemma: verkaufen
+  pres:
+  - [verkaufe]
+  - [verkaufst]
+  - [verkauft]
+  - [verkaufen]
+  - [verkauft]
+  - [verkaufen]
+  past: [verkaufte]
+  pp: [verkauft]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verkauf, verkaufe]
+  - [verkauft]
+  - [verkaufen Sie]
+  ru: продавать
+  en: sell
+  freq: 600
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:verkleiden
+  lemma: verkleiden
+  pres:
+  - [verkleide]
+  - [verkleidest]
+  - [verkleidet]
+  - [verkleiden]
+  - [verkleidet]
+  - [verkleiden]
+  past: [verkleidete]
+  pp: [verkleidet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verkleide]
+  - [verkleidet]
+  - [verkleiden Sie]
+  ru: наряжаться (в костюм)
+  en: dress up, disguise
+  freq: 6000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:verlangen
+  lemma: verlangen
+  pres:
+  - [verlange]
+  - [verlangst]
+  - [verlangt]
+  - [verlangen]
+  - [verlangt]
+  - [verlangen]
+  past: [verlangte]
+  pp: [verlangt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verlange]
+  - [verlangt]
+  - [verlangen Sie]
+  ru: просить
+  en: demand, to request
+  freq: 900
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:verlassen
+  lemma: verlassen
+  pres:
+  - [verlasse]
+  - [verlässt]
+  - [verlässt]
+  - [verlassen]
+  - [verlasst]
+  - [verlassen]
+  past: [verließ]
+  pp: [verlassen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verlasse]
+  - [verlasst]
+  - [verlassen Sie]
+  ru: покидать, оставлять
+  en: abandon, leave
+  freq: 400
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:verlaufen
+  lemma: verlaufen
+  pres:
+  - [verlaufe]
+  - [verläufst]
+  - [verläuft]
+  - [verlaufen]
+  - [verlauft]
+  - [verlaufen]
+  past: [verlief]
+  pp: [verlaufen]
+  aux: [haben, sein]
+  sep: false
+  imp:
+  - [verlaufe, verlauf]
+  - [verlauft]
+  - [verlaufen Sie]
+  ru: заблудиться
+  en: stray, get lost
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:verlegen
+  lemma: verlegen
+  pres:
+  - [verlege]
+  - [verlegst]
+  - [verlegt]
+  - [verlegen]
+  - [verlegt]
+  - [verlegen]
+  past: [verlegte]
+  pp: [verlegt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verlege]
+  - [verlegt]
+  - [verlegen Sie]
+  ru: укладывать (плитку)
+  en: lay
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:verletzen
+  lemma: verletzen
+  pres:
+  - [verletze]
+  - [verletzt]
+  - [verletzt]
+  - [verletzen]
+  - [verletzt]
+  - [verletzen]
+  past: [verletzte]
+  pp: [verletzt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verletze]
+  - [verletzt]
+  - [verletzen Sie]
+  ru: ранить
+  en: hurt, bruise
+  freq: 900
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:verlieben
+  lemma: verlieben
+  pres:
+  - [verliebe]
+  - [verliebst]
+  - [verliebt]
+  - [verlieben]
+  - [verliebt]
+  - [verlieben]
+  past: [verliebte]
+  pp: [verliebt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verlieb]
+  - [verliebt]
+  - []
+  ru: влюбляться
+  en: fall in love
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:verlieren
+  lemma: verlieren
+  pres:
+  - [verliere]
+  - [verlierst]
+  - [verliert]
+  - [verlieren]
+  - [verliert]
+  - [verlieren]
+  past: [verlor]
+  pp: [verloren]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verliere, verlier]
+  - [verliert]
+  - [verlieren Sie]
+  ru: проигрывать, терять
+  en: lose
+  freq: 400
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:verlängern
+  lemma: verlängern
+  pres:
+  - [verlängere]
+  - [verlängerst]
+  - [verlängert]
+  - [verlängern]
+  - [verlängert]
+  - [verlängern]
+  past: [verlängerte]
+  pp: [verlängert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verlängere]
+  - [verlängert]
+  - [verlängern Sie]
+  ru: продлевать
+  en: prolong
+  freq: 8000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:vermeiden
+  lemma: vermeiden
+  pres:
+  - [vermeide]
+  - [vermeidest]
+  - [vermeidet]
+  - [vermeiden]
+  - [vermeidet]
+  - [vermeiden]
+  past: [vermied]
+  pp: [vermieden]
+  aux: [haben]
+  sep: false
+  imp:
+  - [vermeide]
+  - [vermeidet]
+  - [vermeiden Sie]
+  ru: избегать
+  en: avoid
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:vermissen
+  lemma: vermissen
+  pres:
+  - [vermisse]
+  - [vermisst]
+  - [vermisst]
+  - [vermissen]
+  - [vermisst]
+  - [vermissen]
+  past: [vermisste]
+  pp: [vermisst]
+  aux: [haben]
+  sep: false
+  imp:
+  - [vermisse]
+  - [vermisst]
+  - [vermissen Sie]
+  ru: скучать (по кому-то)
+  en: miss
+  freq: 900
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:vermitteln
+  lemma: vermitteln
+  pres:
+  - [vermittele, vermittle, vermittel]
+  - [vermittelst]
+  - [vermittelt]
+  - [vermitteln]
+  - [vermittelt]
+  - [vermitteln]
+  past: [vermittelte]
+  pp: [vermittelt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [vermittele, vermittle, vermittel]
+  - [vermittelt]
+  - [vermitteln Sie]
+  ru: посредничать, быть посредником
+  en: convey
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:vermuten
+  lemma: vermuten
+  pres:
+  - [vermute]
+  - [vermutest]
+  - [vermutet]
+  - [vermuten]
+  - [vermutet]
+  - [vermuten]
+  past: [vermutete]
+  pp: [vermutet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [vermute, vermut]
+  - [vermutet]
+  - [vermuten Sie]
+  ru: предполагать
+  en: guess, suppose
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:verpacken
+  lemma: verpacken
+  pres:
+  - [verpacke]
+  - [verpackst]
+  - [verpackt]
+  - [verpacken]
+  - [verpackt]
+  - [verpacken]
+  past: [verpackte]
+  pp: [verpackt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verpacke, verpack]
+  - [verpackt, verpacket]
+  - [verpacken Sie]
+  ru: упаковывать
+  en: pack, wrap
+  freq: 9000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:verpassen
+  lemma: verpassen
+  pres:
+  - [verpasse]
+  - [verpasst]
+  - [verpasst]
+  - [verpassen]
+  - [verpasst]
+  - [verpassen]
+  past: [verpasste]
+  pp: [verpasst]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verpass, verpasse]
+  - [verpasst]
+  - [verpassen Sie]
+  ru: пропускать
+  en: miss
+  freq: 1000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:verraten
+  lemma: verraten
+  pres:
+  - [verrate]
+  - [verrätst]
+  - [verrät]
+  - [verraten]
+  - [verratet]
+  - [verraten]
+  past: [verriet]
+  pp: [verraten]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verrate]
+  - [verratet]
+  - [verraten Sie]
+  ru: предать
+  en: reveal
+  freq: 900
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:verreisen
+  lemma: verreisen
+  pres:
+  - [verreise]
+  - [verreist]
+  - [verreist]
+  - [verreisen]
+  - [verreist]
+  - [verreisen]
+  past: [verreiste]
+  pp: [verreist]
+  aux: [sein]
+  sep: false
+  imp:
+  - [verreise]
+  - [verreist]
+  - [verreisen Sie]
+  ru: уезжать
+  en: go away
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:verschicken
+  lemma: verschicken
+  pres:
+  - [verschicke]
+  - [verschickst]
+  - [verschickt]
+  - [verschicken]
+  - [verschickt]
+  - [verschicken]
+  past: [verschickte]
+  pp: [verschickt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verschick, verschicke]
+  - [verschickt]
+  - [verschicken Sie]
+  ru: отправлять
+  en: dispatch, ship
+  freq: 7000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:verschieben
+  lemma: verschieben
+  pres:
+  - [verschiebe]
+  - [verschiebst]
+  - [verschiebt]
+  - [verschieben]
+  - [verschiebt]
+  - [verschieben]
+  past: [verschob]
+  pp: [verschoben]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verschiebe]
+  - [verschiebt]
+  - [verschieben Sie]
+  ru: сдвигать / сдвинуть, передвигать / передвинуть
+  en: move
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:verschmutzen
+  lemma: verschmutzen
+  pres:
+  - [verschmutze]
+  - [verschmutzt]
+  - [verschmutzt]
+  - [verschmutzen]
+  - [verschmutzt]
+  - [verschmutzen]
+  past: [verschmutzte]
+  pp: [verschmutzt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verschmutze, verschmutz]
+  - [verschmutzt]
+  - [verschmutzen Sie]
+  ru: загрязнять
+  en: soil, make dirty
+  freq: 20000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:verschreiben
+  lemma: verschreiben
+  pres:
+  - [verschreibe]
+  - [verschreibst]
+  - [verschreibt]
+  - [verschreiben]
+  - [verschreibt]
+  - [verschreiben]
+  past: [verschrieb]
+  pp: [verschrieben]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verschreibe, verschreib]
+  - [verschreibt]
+  - [verschreiben Sie]
+  ru: выписывать (лекарство)
+  en: prescribe
+  freq: 7000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:verschulden
+  lemma: verschulden
+  pres:
+  - [verschulde]
+  - [verschuldest]
+  - [verschuldet]
+  - [verschulden]
+  - [verschuldet]
+  - [verschulden]
+  past: [verschuldete]
+  pp: [verschuldet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verschulde, verschuld]
+  - [verschuldet]
+  - [verschulden Sie]
+  ru: задолжать
+  en: cause
+  freq: 17000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:verschwenden
+  lemma: verschwenden
+  pres:
+  - [verschwende]
+  - [verschwendest]
+  - [verschwendet]
+  - [verschwenden]
+  - [verschwendet]
+  - [verschwenden]
+  past: [verschwendete]
+  pp: [verschwendet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verschwende]
+  - [verschwendet]
+  - [verschwenden Sie]
+  ru: тратить зря
+  en: waste, squander
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:verschwinden
+  lemma: verschwinden
+  pres:
+  - [verschwinde]
+  - [verschwindest]
+  - [verschwindet]
+  - [verschwinden]
+  - [verschwindet]
+  - [verschwinden]
+  past: [verschwand]
+  pp: [verschwunden]
+  aux: [sein]
+  sep: false
+  imp:
+  - [verschwinde]
+  - [verschwindet]
+  - [verschwinden Sie]
+  ru: исчезать
+  en: disappear, vanish
+  freq: 400
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:versenden
+  lemma: versenden
+  pres:
+  - [versende]
+  - [versendest]
+  - [versendet]
+  - [versenden]
+  - [versendet]
+  - [versenden]
+  past: [versandte, versendete]
+  pp: [versendet, versandt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [versende]
+  - [versendet]
+  - [versenden Sie]
+  ru: отправлять
+  en: send, dispatch
+  freq: 19000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:versprechen
+  lemma: versprechen
+  pres:
+  - [verspreche]
+  - [versprichst]
+  - [verspricht]
+  - [versprechen]
+  - [versprecht]
+  - [versprechen]
+  past: [versprach]
+  pp: [versprochen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [versprich]
+  - [versprecht]
+  - [versprechen Sie]
+  ru: обещать
+  en: promise, pledge
+  freq: 500
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:verspäten
+  lemma: verspäten
+  pres:
+  - [verspäte]
+  - [verspätest]
+  - [verspätet]
+  - [verspäten]
+  - [verspätet]
+  - [verspäten]
+  past: [verspätete]
+  pp: [verspätet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verspäte, verspät]
+  - [verspätet]
+  - [verspäten Sie]
+  ru: опаздывать
+  en: be late
+  freq: 8000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:verstecken
+  lemma: verstecken
+  pres:
+  - [verstecke]
+  - [versteckst]
+  - [versteckt]
+  - [verstecken]
+  - [versteckt]
+  - [verstecken]
+  past: [versteckte]
+  pp: [versteckt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verstecke]
+  - [versteckt]
+  - [verstecken Sie]
+  ru: прятать, прятатся
+  en: hide
+  freq: 900
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:verstehen
+  lemma: verstehen
+  sense: понимать
+  pres:
+  - [verstehe]
+  - [verstehst]
+  - [versteht]
+  - [verstehen]
+  - [versteht]
+  - [verstehen]
+  past: [verstand]
+  pp: [verstanden]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verstehe]
+  - [versteht]
+  - [verstehen Sie]
+  ru: понимать, осознавать
+  en: understand
+  freq: 200
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:verstehen:2
+  lemma: verstehen
+  sense: простоять
+  pres:
+  - [verstehe]
+  - [verstehst]
+  - [versteht]
+  - [verstehen]
+  - [versteht]
+  - [verstehen]
+  past: [verstand]
+  pp: [verstanden]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verstehe]
+  - [versteht]
+  - [verstehen Sie]
+  ru: простоять, отстоять
+  en: null
+  freq: 200
+  level: null
+  decided: {}
+  skip: {}
+- id: v:verstoßen
+  lemma: verstoßen
+  pres:
+  - [verstoße]
+  - [verstößt]
+  - [verstößt]
+  - [verstoßen]
+  - [verstoßt]
+  - [verstoßen]
+  past: [verstieß]
+  pp: [verstoßen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verstoß, verstoße]
+  - [verstoßt]
+  - [verstoßen Sie]
+  ru: нарушать (правило)
+  en: infringe
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:versuchen
+  lemma: versuchen
+  pres:
+  - [versuche]
+  - [versuchst]
+  - [versucht]
+  - [versuchen]
+  - [versucht]
+  - [versuchen]
+  past: [versuchte]
+  pp: [versucht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [versuche]
+  - [versucht]
+  - [versuchen Sie]
+  ru: пытаться
+  en: try
+  freq: 300
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:vertiefen
+  lemma: vertiefen
+  pres:
+  - [vertiefe]
+  - [vertiefst]
+  - [vertieft]
+  - [vertiefen]
+  - [vertieft]
+  - [vertiefen]
+  past: [vertiefte]
+  pp: [vertieft]
+  aux: [haben]
+  sep: false
+  imp:
+  - [vertief, vertiefe]
+  - [vertieft]
+  - [vertiefen Sie]
+  ru: углублять
+  en: to deepen
+  freq: 13000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:vertragen
+  lemma: vertragen
+  pres:
+  - [vertrage]
+  - [verträgst]
+  - [verträgt]
+  - [vertragen]
+  - [vertragt]
+  - [vertragen]
+  past: [vertrug]
+  pp: [vertragen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [vertrag, vertrage]
+  - [vertragt]
+  - [vertragen Sie]
+  ru: переносить (без вреда)
+  en: tolerate
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:vertrauen
+  lemma: vertrauen
+  pres:
+  - [vertraue]
+  - [vertraust]
+  - [vertraut]
+  - [vertrauen]
+  - [vertraut]
+  - [vertrauen]
+  past: [vertraute]
+  pp: [vertraut]
+  aux: [haben]
+  sep: false
+  imp:
+  - [vertrau, vertraue]
+  - [vertraut, vertrauet]
+  - [vertrauen Sie]
+  ru: доверять
+  en: trust
+  freq: 500
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:vertreten
+  lemma: vertreten
+  pres:
+  - [vertrete]
+  - [vertrittst]
+  - [vertritt]
+  - [vertreten]
+  - [vertretet]
+  - [vertreten]
+  past: [vertrat]
+  pp: [vertreten]
+  aux: [haben]
+  sep: false
+  imp:
+  - [vertritt]
+  - [vertretet]
+  - [vertreten Sie]
+  ru: замещать, представлять
+  en: represent, substitute
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:verursachen
+  lemma: verursachen
+  pres:
+  - [verursache]
+  - [verursachst]
+  - [verursacht]
+  - [verursachen]
+  - [verursacht]
+  - [verursachen]
+  past: [verursachte]
+  pp: [verursacht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verursach, verursache]
+  - [verursacht]
+  - [verursachen Sie]
+  ru: вызывать
+  en: cause, bring about
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:verurteilen
+  lemma: verurteilen
+  pres:
+  - [verurteile]
+  - [verurteilst]
+  - [verurteilt]
+  - [verurteilen]
+  - [verurteilt]
+  - [verurteilen]
+  past: [verurteilte]
+  pp: [verurteilt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verurteil, verurteile]
+  - [verurteilt]
+  - [verurteilen Sie]
+  ru: осуждать
+  en: sentence
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:verwechseln
+  lemma: verwechseln
+  pres:
+  - [verwechsle]
+  - [verwechselst]
+  - [verwechselt]
+  - [verwechseln]
+  - [verwechselt]
+  - [verwechseln]
+  past: [verwechselte]
+  pp: [verwechselt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verwechsle]
+  - [verwechselt]
+  - [verwechseln Sie]
+  ru: путать
+  en: confuse
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:verwenden
+  lemma: verwenden
+  pres:
+  - [verwende]
+  - [verwendest]
+  - [verwendet]
+  - [verwenden]
+  - [verwendet]
+  - [verwenden]
+  past: [verwendete, verwandte]
+  pp: [verwendet, verwandt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verwende]
+  - [verwendet]
+  - [verwenden Sie]
+  ru: использовать, употреблять
+  en: use, utilise
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:verzeihen
+  lemma: verzeihen
+  pres:
+  - [verzeihe]
+  - [verzeihst]
+  - [verzeiht]
+  - [verzeihen]
+  - [verzeiht]
+  - [verzeihen]
+  past: [verzieh]
+  pp: [verziehen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verzeihe, verzeih]
+  - [verzeiht]
+  - [verzeihen Sie]
+  ru: прощать
+  en: forgive, excuse
+  freq: 800
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:verzichten
+  lemma: verzichten
+  pres:
+  - [verzichte]
+  - [verzichtest]
+  - [verzichtet]
+  - [verzichten]
+  - [verzichtet]
+  - [verzichten]
+  past: [verzichtete]
+  pp: [verzichtet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verzichte]
+  - [verzichtet]
+  - [verzichten Sie]
+  ru: отказываться
+  en: renounce, resign
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:verzollen
+  lemma: verzollen
+  pres:
+  - [verzolle]
+  - [verzollst]
+  - [verzollt]
+  - [verzollen]
+  - [verzollt]
+  - [verzollen]
+  past: [verzollte]
+  pp: [verzollt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [verzoll, verzolle]
+  - [verzollt]
+  - [verzollen Sie]
+  ru: оплачивать  пошлиной
+  en: pay duty on, to tariff
+  freq: 38000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:verändern
+  lemma: verändern
+  pres:
+  - [verändere]
+  - [veränderst]
+  - [verändert]
+  - [verändern]
+  - [verändert]
+  - [verändern]
+  past: [veränderte]
+  pp: [verändert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [veränder]
+  - [verändert]
+  - [verändern Sie]
+  ru: изменять, менять
+  en: change
+  freq: 900
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:veröffentlichen
+  lemma: veröffentlichen
+  pres:
+  - [veröffentliche]
+  - [veröffentlichst]
+  - [veröffentlicht]
+  - [veröffentlichen]
+  - [veröffentlicht]
+  - [veröffentlichen]
+  past: [veröffentlichte]
+  pp: [veröffentlicht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [veröffentlich, veröffentliche]
+  - [veröffentlicht]
+  - [veröffentlichen Sie]
+  ru: обнародовать, публиковать
+  en: publish
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:vorbeikommen
+  lemma: vorbeikommen
+  pres:
+  - [komme vorbei]
+  - [kommst vorbei]
+  - [kommt vorbei]
+  - [kommen vorbei]
+  - [kommt vorbei]
+  - [kommen vorbei]
+  past: [kam vorbei]
+  pp: [vorbeigekommen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [komm vorbei, komme vorbei]
+  - [kommt vorbei]
+  - [kommen Sie vorbei]
+  ru: зайти
+  en: drop by, come by
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:vorbereiten
+  lemma: vorbereiten
+  pres:
+  - [bereite vor]
+  - [bereitest vor]
+  - [bereitet vor]
+  - [bereiten vor]
+  - [bereitet vor]
+  - [bereiten vor]
+  past: [bereitete vor]
+  pp: [vorbereitet]
+  aux: [haben]
+  sep: true
+  imp:
+  - [bereite vor]
+  - [bereitet vor]
+  - []
+  ru: готовить, подготовить
+  en: prepare
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:vorhaben
+  lemma: vorhaben
+  pres:
+  - [habe vor]
+  - [hast vor]
+  - [hat vor]
+  - [haben vor]
+  - [habt vor]
+  - [haben vor]
+  past: [hatte vor]
+  pp: [vorgehabt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [hab vor, habe vor]
+  - [habt vor]
+  - [haben Sie vor]
+  ru: планировать
+  en: intend
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:vorhersagen
+  lemma: vorhersagen
+  pres:
+  - [sage vorher]
+  - [sagst vorher]
+  - [sagt vorher]
+  - [sagen vorher]
+  - [sagt vorher]
+  - [sagen vorher]
+  past: [sagte vorher]
+  pp: [vorhergesagt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [sag vorher, sage vorher]
+  - [sagt vorher]
+  - [sagen Sie vorher]
+  ru: предсказывать
+  en: foretell, forecast
+  freq: 11000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:vorkommen
+  lemma: vorkommen
+  pres:
+  - [komme vor]
+  - [kommst vor]
+  - [kommt vor]
+  - [kommen vor]
+  - [kommt vor]
+  - [kommen vor]
+  past: [kam vor]
+  pp: [vorgekommen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [komm vor]
+  - [kommt vor]
+  - [kommen Sie vor]
+  ru: быть, существовать
+  en: exist
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:vorlegen
+  lemma: vorlegen
+  pres:
+  - [lege vor]
+  - [legst vor]
+  - [legt vor]
+  - [legen vor]
+  - [legt vor]
+  - [legen vor]
+  past: [legte vor]
+  pp: [vorgelegt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [leg vor, lege vor]
+  - [legt vor]
+  - [legen Sie vor]
+  ru: предъявлять, подавать
+  en: provide
+  freq: 8000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:vorlesen
+  lemma: vorlesen
+  pres:
+  - [lese vor]
+  - [liest vor]
+  - [liest vor]
+  - [lesen vor]
+  - [lest vor]
+  - [lesen vor]
+  past: [las vor]
+  pp: [vorgelesen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [lies vor]
+  - [lest vor]
+  - [lesen Sie vor]
+  ru: читать вслух
+  en: read out, read out loud
+  freq: 4000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:vorschlagen
+  lemma: vorschlagen
+  pres:
+  - [schlage vor]
+  - [schlägst vor]
+  - [schlägt vor]
+  - [schlagen vor]
+  - [schlagt vor]
+  - [schlagen vor]
+  past: [schlug vor]
+  pp: [vorgeschlagen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [schlag vor]
+  - [schlagt vor]
+  - [schlagen Sie vor]
+  ru: предлагать
+  en: propose, suggest
+  freq: 3000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:vorstellen
+  lemma: vorstellen
+  pres:
+  - [stelle vor]
+  - [stellst vor]
+  - [stellt vor]
+  - [stellen vor]
+  - [stellt vor]
+  - [stellen vor]
+  past: [stellte vor]
+  pp: [vorgestellt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [stell vor, stelle vor]
+  - [stellt vor]
+  - [stellen Sie vor]
+  ru: представлять, знакомить
+  en: put in front, move forward
+  freq: 700
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:vorziehen
+  lemma: vorziehen
+  pres:
+  - [ziehe vor]
+  - [ziehst vor]
+  - [zieht vor]
+  - [ziehen vor]
+  - [zieht vor]
+  - [ziehen vor]
+  past: [zog vor]
+  pp: [vorgezogen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [zieh vor]
+  - [zieht vor]
+  - [ziehen Sie vor]
+  ru: предпочитать
+  en: prefer
+  freq: 8000
+  level: A2
+  decided: {}
+  skip: {}

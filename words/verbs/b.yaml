@@ -1,0 +1,2284 @@
+- id: v:backen
+  lemma: backen
+  sense: печь
+  pres:
+  - [backe]
+  - [bäckst, backst]
+  - [backt, bäckt]
+  - [backen]
+  - [backt]
+  - [backen]
+  past: [buk, backte]
+  pp: [gebacken]
+  aux: [haben]
+  sep: false
+  imp:
+  - [backe, back]
+  - [backt]
+  - [backen Sie]
+  ru: печь, выпекать
+  en: bake
+  freq: 5000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:backen:2
+  lemma: backen
+  sense: клеить
+  pres:
+  - [backe]
+  - [backst]
+  - [backt]
+  - [backen]
+  - [backt]
+  - [backen]
+  past: [backte]
+  pp: [gebacken, gebackt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [backe, back]
+  - [backt]
+  - [backen Sie]
+  ru: клеить
+  en: stick
+  freq: 5000
+  level: null
+  decided: {}
+  skip: {}
+- id: v:baden
+  lemma: baden
+  pres:
+  - [bade]
+  - [badest]
+  - [badet]
+  - [baden]
+  - [badet]
+  - [baden]
+  past: [badete]
+  pp: [gebadet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [bade]
+  - [badet]
+  - [baden Sie]
+  ru: купаться, купать
+  en: bathe
+  freq: 4000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:basteln
+  lemma: basteln
+  pres:
+  - [bastele, bastle, bastel]
+  - [bastelst]
+  - [bastelt]
+  - [basteln]
+  - [bastelt]
+  - [basteln]
+  past: [bastelte]
+  pp: [gebastelt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [bastele, bastle, bastel]
+  - [bastelt]
+  - [basteln Sie]
+  ru: мастерить
+  en: tinker, do handicrafts
+  freq: 8000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:bauen
+  lemma: bauen
+  pres:
+  - [baue]
+  - [baust]
+  - [baut]
+  - [bauen]
+  - [baut]
+  - [bauen]
+  past: [baute]
+  pp: [gebaut]
+  aux: [haben]
+  sep: false
+  imp:
+  - [baue, bau]
+  - [baut]
+  - [bauen Sie]
+  ru: построить
+  en: construct, erect
+  freq: 1000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:beanstanden
+  lemma: beanstanden
+  pres:
+  - [beanstande]
+  - [beanstandest]
+  - [beanstandet]
+  - [beanstanden]
+  - [beanstandet]
+  - [beanstanden]
+  past: [beanstandete]
+  pp: [beanstandet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [beanstande]
+  - [beanstandet]
+  - [beanstanden Sie]
+  ru: жаловаться, выставлять претензию
+  en: complain about
+  freq: null
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:beantragen
+  lemma: beantragen
+  pres:
+  - [beantrage]
+  - [beantragst]
+  - [beantragt]
+  - [beantragen]
+  - [beantragt]
+  - [beantragen]
+  past: [beantragte]
+  pp: [beantragt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [beantrage]
+  - [beantragt]
+  - [beantragen Sie]
+  ru: подавать заявление
+  en: apply for, propose
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:beantworten
+  lemma: beantworten
+  pres:
+  - [beantworte]
+  - [beantwortest]
+  - [beantwortet]
+  - [beantworten]
+  - [beantwortet]
+  - [beantworten]
+  past: [beantwortete]
+  pp: [beantwortet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [beantworte]
+  - [beantwortet]
+  - [beantworten Sie]
+  ru: отвечать
+  en: answer, to respond
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:bedanken
+  lemma: bedanken
+  pres:
+  - [bedanke]
+  - [bedankst]
+  - [bedankt]
+  - [bedanken]
+  - [bedankt]
+  - [bedanken]
+  past: [bedankte]
+  pp: [bedankt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [bedank]
+  - [bedankt]
+  - []
+  ru: поблагодарить
+  en: thank
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:bedauern
+  lemma: bedauern
+  pres:
+  - [bedauere, bedaure]
+  - [bedauerst]
+  - [bedauert]
+  - [bedauern]
+  - [bedauert]
+  - [bedauern]
+  past: [bedauerte]
+  pp: [bedauert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [bedauere, bedaure]
+  - [bedauert]
+  - [bedauern Sie]
+  ru: сожалеть
+  en: lament, pity
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:bedecken
+  lemma: bedecken
+  pres:
+  - [bedecke]
+  - [bedeckst]
+  - [bedeckt]
+  - [bedecken]
+  - [bedeckt]
+  - [bedecken]
+  past: [bedeckte]
+  pp: [bedeckt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [bedecke]
+  - [bedeckt]
+  - [bedecken Sie]
+  ru: покрывать, накрывать
+  en: cover
+  freq: 6000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:bedeuten
+  lemma: bedeuten
+  pres:
+  - [bedeute]
+  - [bedeutest]
+  - [bedeutet]
+  - [bedeuten]
+  - [bedeutet]
+  - [bedeuten]
+  past: [bedeutete]
+  pp: [bedeutet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [bedeute]
+  - [bedeutet]
+  - [bedeuten Sie]
+  ru: значить, означать
+  en: mean
+  freq: 400
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:bedienen
+  lemma: bedienen
+  pres:
+  - [bediene]
+  - [bedienst]
+  - [bedient]
+  - [bedienen]
+  - [bedient]
+  - [bedienen]
+  past: [bediente]
+  pp: [bedient]
+  aux: [haben]
+  sep: false
+  imp:
+  - [bedien, bediene]
+  - [bedient]
+  - []
+  ru: пользоваться, обслуживать
+  en: serve, wait on
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:beeilen
+  lemma: beeilen
+  pres:
+  - [beeile]
+  - [beeilst]
+  - [beeilt]
+  - [beeilen]
+  - [beeilt]
+  - [beeilen]
+  past: [beeilte]
+  pp: [beeilt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [beeile]
+  - [beeilt]
+  - []
+  ru: торопиться, спешить
+  en: hurry
+  freq: 800
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:beeindrucken
+  lemma: beeindrucken
+  pres:
+  - [beeindrucke]
+  - [beeindruckst]
+  - [beeindruckt]
+  - [beeindrucken]
+  - [beeindruckt]
+  - [beeindrucken]
+  past: [beeindruckte]
+  pp: [beeindruckt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [beeindrucke]
+  - [beeindruckt]
+  - [beeindrucken Sie]
+  ru: произвести впечатление
+  en: impress
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:beenden
+  lemma: beenden
+  pres:
+  - [beende]
+  - [beendest]
+  - [beendet]
+  - [beenden]
+  - [beendet]
+  - [beenden]
+  past: [beendete]
+  pp: [beendet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [beende]
+  - [beendet]
+  - [beenden Sie]
+  ru: закончить
+  en: end, finish
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:befestigen
+  lemma: befestigen
+  sense: закреплять
+  pres:
+  - [befestige]
+  - [befestigst]
+  - [befestigt]
+  - [befestigen]
+  - [befestigt]
+  - [befestigen]
+  past: [befestigte]
+  pp: [befestigt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [befestige]
+  - [befestigt]
+  - [befestigen Sie]
+  ru: закреплять
+  en: affix, attach
+  freq: 8000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:befestigen:2
+  lemma: befestigen
+  pres:
+  - [befestige]
+  - [befestigst]
+  - [befestigt]
+  - [befestigen]
+  - [befestigt]
+  - [befestigen]
+  past: [befestigte]
+  pp: [befestigt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [befestige]
+  - [befestigt]
+  - [befestigen Sie]
+  ru: null
+  en: null
+  freq: 8000
+  level: null
+  decided: {}
+  skip: {}
+- id: v:befinden
+  lemma: befinden
+  pres:
+  - [befinde]
+  - [befindest]
+  - [befindet]
+  - [befinden]
+  - [befindet]
+  - [befinden]
+  past: [befand]
+  pp: [befunden]
+  aux: [haben]
+  sep: false
+  imp:
+  - [befinde]
+  - [befindet]
+  - [befinden Sie]
+  ru: находиться
+  en: be located
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:befolgen
+  lemma: befolgen
+  pres:
+  - [befolge]
+  - [befolgst]
+  - [befolgt]
+  - [befolgen]
+  - [befolgt]
+  - [befolgen]
+  past: [befolgte]
+  pp: [befolgt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [befolg, befolge]
+  - [befolgt]
+  - [befolgen Sie]
+  ru: последовать, следовать
+  en: obey
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:begegnen
+  lemma: begegnen
+  pres:
+  - [begegne]
+  - [begegnest]
+  - [begegnet]
+  - [begegnen]
+  - [begegnet]
+  - [begegnen]
+  past: [begegnete]
+  pp: [begegnet]
+  aux: [sein]
+  sep: false
+  imp:
+  - [begegne]
+  - [begegnet]
+  - [begegnen Sie]
+  ru: встретить, встречать
+  en: to come across, encounter
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:begehen
+  lemma: begehen
+  pres:
+  - [begehe]
+  - [begehst]
+  - [begeht]
+  - [begehen]
+  - [begeht]
+  - [begehen]
+  past: [beging]
+  pp: [begangen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [begeh]
+  - [begeht]
+  - [begehen Sie]
+  ru: отмечать (праздник)
+  en: inspect, visit
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:beginnen
+  lemma: beginnen
+  pres:
+  - [beginne]
+  - [beginnst]
+  - [beginnt]
+  - [beginnen]
+  - [beginnt]
+  - [beginnen]
+  past: [begann]
+  pp: [begonnen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [beginne, beginn]
+  - [beginnt]
+  - [beginnen Sie]
+  ru: начинаться, начинать
+  en: begin, start
+  freq: 700
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:beglaubigen
+  lemma: beglaubigen
+  pres:
+  - [beglaubige]
+  - [beglaubigst]
+  - [beglaubigt]
+  - [beglaubigen]
+  - [beglaubigt]
+  - [beglaubigen]
+  past: [beglaubigte]
+  pp: [beglaubigt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [beglaubig, beglaubige]
+  - [beglaubigt]
+  - [beglaubigen Sie]
+  ru: заверять
+  en: accredit, attest
+  freq: 24000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:begleiten
+  lemma: begleiten
+  pres:
+  - [begleite]
+  - [begleitest]
+  - [begleitet]
+  - [begleiten]
+  - [begleitet]
+  - [begleiten]
+  past: [begleitete]
+  pp: [begleitet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [begleite]
+  - [begleitet]
+  - [begleiten Sie]
+  ru: сопровождать, провожать
+  en: accompany, trace someone's journey
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:begreifen
+  lemma: begreifen
+  pres:
+  - [begreife]
+  - [begreifst]
+  - [begreift]
+  - [begreifen]
+  - [begreift]
+  - [begreifen]
+  past: [begriff]
+  pp: [begriffen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [begreife]
+  - [begreift]
+  - [begreifen Sie]
+  ru: понимать
+  en: to comprehend, understand
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:begründen
+  lemma: begründen
+  pres:
+  - [begründe]
+  - [begründest]
+  - [begründet]
+  - [begründen]
+  - [begründet]
+  - [begründen]
+  past: [begründete]
+  pp: [begründet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [begründe]
+  - [begründet]
+  - [begründen Sie]
+  ru: обосновывать
+  en: justify
+  freq: 14000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:begrüßen
+  lemma: begrüßen
+  pres:
+  - [begrüße]
+  - [begrüßt]
+  - [begrüßt]
+  - [begrüßen]
+  - [begrüßt]
+  - [begrüßen]
+  past: [begrüßte]
+  pp: [begrüßt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [begrüße, begrüß]
+  - [begrüßt]
+  - [begrüßen Sie]
+  ru: приветствовать
+  en: to welcome, greet
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:behalten
+  lemma: behalten
+  pres:
+  - [behalte]
+  - [behältst]
+  - [behält]
+  - [behalten]
+  - [behaltet]
+  - [behalten]
+  past: [behielt]
+  pp: [behalten]
+  aux: [haben]
+  sep: false
+  imp:
+  - [behalte]
+  - [behaltet]
+  - [behalten Sie]
+  ru: оставлять
+  en: keep
+  freq: 700
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:behandeln
+  lemma: behandeln
+  pres:
+  - [behandele, behandle]
+  - [behandelst]
+  - [behandelt]
+  - [behandeln]
+  - [behandelt]
+  - [behandeln]
+  past: [behandelte]
+  pp: [behandelt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [behandele, behandle]
+  - [behandelt]
+  - [behandeln Sie]
+  ru: обращаться, поступать
+  en: treat, handle
+  freq: 1000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:behaupten
+  lemma: behaupten
+  pres:
+  - [behaupte]
+  - [behauptest]
+  - [behauptet]
+  - [behaupten]
+  - [behauptet]
+  - [behaupten]
+  past: [behauptete]
+  pp: [behauptet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [behaupte]
+  - [behauptet]
+  - []
+  ru: утверждать, уверять
+  en: maintain, assert
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:beibringen
+  lemma: beibringen
+  pres:
+  - [bringe bei]
+  - [bringst bei]
+  - [bringt bei]
+  - [bringen bei]
+  - [bringt bei]
+  - [bringen bei]
+  past: [brachte bei]
+  pp: [beigebracht]
+  aux: [haben]
+  sep: true
+  imp:
+  - [bring bei, bringe bei]
+  - [bringt bei]
+  - [bringen Sie bei]
+  ru: научить
+  en: provide, produce
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:beißen
+  lemma: beißen
+  pres:
+  - [beiße]
+  - [beißt]
+  - [beißt]
+  - [beißen]
+  - [beißt]
+  - [beißen]
+  past: [biss]
+  pp: [gebissen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [beiße, beiß]
+  - [beißt]
+  - [beißen Sie]
+  ru: кусать
+  en: bite
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:bekommen
+  lemma: bekommen
+  pres:
+  - [bekomme]
+  - [bekommst]
+  - [bekommt]
+  - [bekommen]
+  - [bekommt]
+  - [bekommen]
+  past: [bekam]
+  pp: [bekommen]
+  aux: [haben, sein]
+  sep: false
+  imp:
+  - [bekomm, bekomme]
+  - [bekommt]
+  - [bekommen Sie]
+  ru: получать
+  en: get, receive
+  freq: 300
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:beleidigen
+  lemma: beleidigen
+  pres:
+  - [beleidige]
+  - [beleidigst]
+  - [beleidigt]
+  - [beleidigen]
+  - [beleidigt]
+  - [beleidigen]
+  past: [beleidigte]
+  pp: [beleidigt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [beleidige]
+  - [beleidigt]
+  - [beleidigen Sie]
+  ru: оскорблять
+  en: affront, insult
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:bellen
+  lemma: bellen
+  pres:
+  - [belle]
+  - [bellst]
+  - [bellt]
+  - [bellen]
+  - [bellt]
+  - [bellen]
+  past: [bellte]
+  pp: [gebellt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [bell, belle]
+  - [bellt]
+  - [bellen Sie]
+  ru: лаять, тявкать, гавкать
+  en: bark
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:belügen
+  lemma: belügen
+  pres:
+  - [belüge]
+  - [belügst]
+  - [belügt]
+  - [belügen]
+  - [belügt]
+  - [belügen]
+  past: [belog]
+  pp: [belogen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [belüge, belüg]
+  - [belügt]
+  - [belügen Sie]
+  ru: лгать, врать
+  en: lie to
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:bemerken
+  lemma: bemerken
+  pres:
+  - [bemerke]
+  - [bemerkst]
+  - [bemerkt]
+  - [bemerken]
+  - [bemerkt]
+  - [bemerken]
+  past: [bemerkte]
+  pp: [bemerkt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [bemerke, bemerk]
+  - [bemerkt]
+  - [bemerken Sie]
+  ru: замечать
+  en: notice, note
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:bemängeln
+  lemma: bemängeln
+  pres:
+  - [bemängle, bemängele, bemängel]
+  - [bemängelst]
+  - [bemängelt]
+  - [bemängeln]
+  - [bemängelt]
+  - [bemängeln]
+  past: [bemängelte]
+  pp: [bemängelt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [bemängle, bemängele, bemängel]
+  - [bemängelt]
+  - [bemängeln Sie]
+  ru: находить недостатки, критиковать
+  en: criticize, find fault with
+  freq: null
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:bemühen
+  lemma: bemühen
+  pres:
+  - [bemühe]
+  - [bemühst]
+  - [bemüht]
+  - [bemühen]
+  - [bemüht]
+  - [bemühen]
+  past: [bemühte]
+  pp: [bemüht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [bemüh]
+  - [bemüht]
+  - []
+  ru: стараться
+  en: make an effort, try
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:benachrichtigen
+  lemma: benachrichtigen
+  pres:
+  - [benachrichtige]
+  - [benachrichtigst]
+  - [benachrichtigt]
+  - [benachrichtigen]
+  - [benachrichtigt]
+  - [benachrichtigen]
+  past: [benachrichtigte]
+  pp: [benachrichtigt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [benachrichtige]
+  - [benachrichtigt]
+  - [benachrichtigen Sie]
+  ru: извещать
+  en: inform, notify
+  freq: 6000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:benehmen
+  lemma: benehmen
+  pres:
+  - [benehme]
+  - [benimmst]
+  - [benimmt]
+  - [benehmen]
+  - [benehmt]
+  - [benehmen]
+  past: [benahm]
+  pp: [benommen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [benimm]
+  - [benehmt]
+  - [benehmen Sie]
+  ru: лишать, отнимать
+  en: behave
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:beneiden
+  lemma: beneiden
+  pres:
+  - [beneide]
+  - [beneidest]
+  - [beneidet]
+  - [beneiden]
+  - [beneidet]
+  - [beneiden]
+  past: [beneidete, benied]
+  pp: [beneidet, benieden]
+  aux: [haben]
+  sep: false
+  imp:
+  - [beneide]
+  - [beneidet]
+  - [beneiden Sie]
+  ru: завидовать
+  en: envy
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:benutzen
+  lemma: benutzen
+  pres:
+  - [benutze]
+  - [benutzt]
+  - [benutzt]
+  - [benutzen]
+  - [benutzt]
+  - [benutzen]
+  past: [benutzte]
+  pp: [benutzt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [benutze, benutz]
+  - [benutzt]
+  - [benutzen Sie]
+  ru: пользоваться, использовать
+  en: use, utilize
+  freq: 800
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:benötigen
+  lemma: benötigen
+  pres:
+  - [benötige]
+  - [benötigst]
+  - [benötigt]
+  - [benötigen]
+  - [benötigt]
+  - [benötigen]
+  past: [benötigte]
+  pp: [benötigt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [benötige, benötig]
+  - [benötigt]
+  - [benötigen Sie]
+  ru: нуждаться
+  en: require, need
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:beobachten
+  lemma: beobachten
+  pres:
+  - [beobachte]
+  - [beobachtest]
+  - [beobachtet]
+  - [beobachten]
+  - [beobachtet]
+  - [beobachten]
+  past: [beobachtete]
+  pp: [beobachtet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [beobachte]
+  - [beobachtet]
+  - [beobachten Sie]
+  ru: наблюдать
+  en: watch, supervise
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:bereiten
+  lemma: bereiten
+  sense: доставить
+  pres:
+  - [bereite]
+  - [bereitest]
+  - [bereitet]
+  - [bereiten]
+  - [bereitet]
+  - [bereiten]
+  past: [bereitete]
+  pp: [bereitet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [bereite]
+  - [bereitet]
+  - [bereiten Sie]
+  ru: доставить
+  en: cause
+  freq: 600
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:bereiten:2
+  lemma: bereiten
+  sense: объезжать верхом
+  pres:
+  - [bereite]
+  - [bereitest]
+  - [bereitet]
+  - [bereiten]
+  - [bereitet]
+  - [bereiten]
+  past: [beritt]
+  pp: [beritten]
+  aux: [haben]
+  sep: false
+  imp:
+  - [bereit, bereite]
+  - [bereitet]
+  - [bereiten Sie]
+  ru: объезжать верхом
+  en: ride over, to ride across
+  freq: 600
+  level: null
+  decided: {}
+  skip: {}
+- id: v:bereuen
+  lemma: bereuen
+  pres:
+  - [bereue]
+  - [bereust]
+  - [bereut]
+  - [bereuen]
+  - [bereut]
+  - [bereuen]
+  past: [bereute]
+  pp: [bereut]
+  aux: [haben]
+  sep: false
+  imp:
+  - [bereu, bereue]
+  - [bereut]
+  - [bereuen Sie]
+  ru: каяться, раскаиваться
+  en: regret, rue
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:bergen
+  lemma: bergen
+  pres:
+  - [berge]
+  - [birgst]
+  - [birgt]
+  - [bergen]
+  - [bergt]
+  - [bergen]
+  past: [barg]
+  pp: [geborgen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [birg]
+  - [bergt]
+  - [bergen Sie]
+  ru: прятать
+  en: salvage, save
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:berichten
+  lemma: berichten
+  pres:
+  - [berichte]
+  - [berichtest]
+  - [berichtet]
+  - [berichten]
+  - [berichtet]
+  - [berichten]
+  past: [berichtete]
+  pp: [berichtet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [berichte]
+  - [berichtet]
+  - [berichten Sie]
+  ru: рассказывать, сообщать, докладывать
+  en: report, refer
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:beruhigen
+  lemma: beruhigen
+  pres:
+  - [beruhige]
+  - [beruhigst]
+  - [beruhigt]
+  - [beruhigen]
+  - [beruhigt]
+  - [beruhigen]
+  past: [beruhigte]
+  pp: [beruhigt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [beruhige]
+  - [beruhigt]
+  - []
+  ru: успокаивать
+  en: calm
+  freq: 800
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:berühren
+  lemma: berühren
+  pres:
+  - [berühre]
+  - [berührst]
+  - [berührt]
+  - [berühren]
+  - [berührt]
+  - [berühren]
+  past: [berührte]
+  pp: [berührt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [berühr, berühre]
+  - [berührt]
+  - [berühren Sie]
+  ru: трогать, касаться
+  en: touch
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:beschließen
+  lemma: beschließen
+  pres:
+  - [beschließe]
+  - [beschließt]
+  - [beschließt]
+  - [beschließen]
+  - [beschließt]
+  - [beschließen]
+  past: [beschloss]
+  pp: [beschlossen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [beschließe]
+  - [beschließt]
+  - [beschließen Sie]
+  ru: решать, постановлять
+  en: decide, determine
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:beschreiben
+  lemma: beschreiben
+  pres:
+  - [beschreibe]
+  - [beschreibst]
+  - [beschreibt]
+  - [beschreiben]
+  - [beschreibt]
+  - [beschreiben]
+  past: [beschrieb]
+  pp: [beschrieben]
+  aux: [haben]
+  sep: false
+  imp:
+  - [beschreibe, beschreib]
+  - [beschreibt]
+  - [beschreiben Sie]
+  ru: описать
+  en: write on something
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:beschweren
+  lemma: beschweren
+  pres:
+  - [beschwere]
+  - [beschwerst]
+  - [beschwert]
+  - [beschweren]
+  - [beschwert]
+  - [beschweren]
+  past: [beschwerte]
+  pp: [beschwert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [beschwere]
+  - [beschwert]
+  - [beschweren Sie]
+  ru: утяжелять
+  en: weight down
+  freq: 3000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:beschäftigen
+  lemma: beschäftigen
+  pres:
+  - [beschäftige]
+  - [beschäftigst]
+  - [beschäftigt]
+  - [beschäftigen]
+  - [beschäftigt]
+  - [beschäftigen]
+  past: [beschäftigte]
+  pp: [beschäftigt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [beschäftige]
+  - [beschäftigt]
+  - []
+  ru: занимать
+  en: absorb, occupy
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:beschützen
+  lemma: beschützen
+  pres:
+  - [beschütze]
+  - [beschützt]
+  - [beschützt]
+  - [beschützen]
+  - [beschützt]
+  - [beschützen]
+  past: [beschützte]
+  pp: [beschützt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [beschütze]
+  - [beschützt]
+  - [beschützen Sie]
+  ru: защищать
+  en: protect
+  freq: 1000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:besichtigen
+  lemma: besichtigen
+  pres:
+  - [besichtige]
+  - [besichtigst]
+  - [besichtigt]
+  - [besichtigen]
+  - [besichtigt]
+  - [besichtigen]
+  past: [besichtigte]
+  pp: [besichtigt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [besichtige]
+  - [besichtigt]
+  - [besichtigen Sie]
+  ru: осматривать
+  en: visit, view
+  freq: 12000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:besiegen
+  lemma: besiegen
+  pres:
+  - [besiege]
+  - [besiegst]
+  - [besiegt]
+  - [besiegen]
+  - [besiegt]
+  - [besiegen]
+  past: [besiegte]
+  pp: [besiegt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [besieg, besiege]
+  - [besiegt]
+  - [besiegen Sie]
+  ru: побеждать
+  en: beat, defeat
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:besitzen
+  lemma: besitzen
+  pres:
+  - [besitze]
+  - [besitzt]
+  - [besitzt]
+  - [besitzen]
+  - [besitzt]
+  - [besitzen]
+  past: [besaß]
+  pp: [besessen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [besitz, besitze]
+  - [besitzt]
+  - [besitzen Sie]
+  ru: владеть, иметь
+  en: own, possess
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:besorgen
+  lemma: besorgen
+  pres:
+  - [besorge]
+  - [besorgst]
+  - [besorgt]
+  - [besorgen]
+  - [besorgt]
+  - [besorgen]
+  past: [besorgte]
+  pp: [besorgt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [besorge, besorg]
+  - [besorgt]
+  - [besorgen Sie]
+  ru: доставать, покупать
+  en: get, obtain
+  freq: 800
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:besprechen
+  lemma: besprechen
+  pres:
+  - [bespreche]
+  - [besprichst]
+  - [bespricht]
+  - [besprechen]
+  - [besprecht]
+  - [besprechen]
+  past: [besprach]
+  pp: [besprochen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [besprich]
+  - [besprecht]
+  - [besprechen Sie]
+  ru: обсуждать
+  en: discuss
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:bestehen
+  lemma: bestehen
+  pres:
+  - [bestehe]
+  - [bestehst]
+  - [besteht]
+  - [bestehen]
+  - [besteht]
+  - [bestehen]
+  past: [bestand]
+  pp: [bestanden]
+  aux: [haben]
+  sep: false
+  imp:
+  - [besteh, bestehe]
+  - [besteht]
+  - [bestehen Sie]
+  ru: сдать (экзамен)
+  en: succeed, pass
+  freq: 900
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:bestellen
+  lemma: bestellen
+  pres:
+  - [bestelle]
+  - [bestellst]
+  - [bestellt]
+  - [bestellen]
+  - [bestellt]
+  - [bestellen]
+  past: [bestellte]
+  pp: [bestellt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [bestell, bestelle]
+  - [bestellt]
+  - [bestellen Sie]
+  ru: заказывать
+  en: order
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:bestrafen
+  lemma: bestrafen
+  pres:
+  - [bestrafe]
+  - [bestrafst]
+  - [bestraft]
+  - [bestrafen]
+  - [bestraft]
+  - [bestrafen]
+  past: [bestrafte]
+  pp: [bestraft]
+  aux: [haben]
+  sep: false
+  imp:
+  - [bestrafe, bestraf]
+  - [bestraft]
+  - [bestrafen Sie]
+  ru: наказывать
+  en: punish
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:bestreiten
+  lemma: bestreiten
+  pres:
+  - [bestreite]
+  - [bestreitest]
+  - [bestreitet]
+  - [bestreiten]
+  - [bestreitet]
+  - [bestreiten]
+  past: [bestritt]
+  pp: [bestritten]
+  aux: [haben]
+  sep: false
+  imp:
+  - [bestreite]
+  - [bestreitet]
+  - [bestreiten Sie]
+  ru: оспаривать, опровергать
+  en: deny
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:besuchen
+  lemma: besuchen
+  pres:
+  - [besuche]
+  - [besuchst]
+  - [besucht]
+  - [besuchen]
+  - [besucht]
+  - [besuchen]
+  past: [besuchte]
+  pp: [besucht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [besuch, besuche]
+  - [besucht]
+  - [besuchen Sie]
+  ru: посещать
+  en: visit
+  freq: 1000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:betonen
+  lemma: betonen
+  pres:
+  - [betone]
+  - [betonst]
+  - [betont]
+  - [betonen]
+  - [betont]
+  - [betonen]
+  past: [betonte]
+  pp: [betont]
+  aux: [haben]
+  sep: false
+  imp:
+  - [betone]
+  - [betont]
+  - [betonen Sie]
+  ru: подчёркивать, делать акцент
+  en: emphasize, emphasise
+  freq: 9000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:betrachten
+  lemma: betrachten
+  pres:
+  - [betrachte]
+  - [betrachtest]
+  - [betrachtet]
+  - [betrachten]
+  - [betrachtet]
+  - [betrachten]
+  past: [betrachtete]
+  pp: [betrachtet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [betrachte]
+  - [betrachtet]
+  - [betrachten Sie]
+  ru: смотреть на что-либо
+  en: look at, observe
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:betreten
+  lemma: betreten
+  pres:
+  - [betrete]
+  - [betrittst]
+  - [betritt]
+  - [betreten]
+  - [betretet]
+  - [betreten]
+  past: [betrat]
+  pp: [betreten]
+  aux: [haben]
+  sep: false
+  imp:
+  - [betritt]
+  - [betretet]
+  - [betreten Sie]
+  ru: входить, заходить
+  en: enter, step into
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:betreuen
+  lemma: betreuen
+  pres:
+  - [betreue]
+  - [betreust]
+  - [betreut]
+  - [betreuen]
+  - [betreut]
+  - [betreuen]
+  past: [betreute]
+  pp: [betreut]
+  aux: [haben]
+  sep: false
+  imp:
+  - [betreue]
+  - [betreut]
+  - [betreuen Sie]
+  ru: присматривать за
+  en: take care of
+  freq: 10000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:betrügen
+  lemma: betrügen
+  pres:
+  - [betrüge]
+  - [betrügst]
+  - [betrügt]
+  - [betrügen]
+  - [betrügt]
+  - [betrügen]
+  past: [betrog]
+  pp: [betrogen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [betrüge, betrüg]
+  - [betrügt]
+  - [betrügen Sie]
+  ru: изменить
+  en: cheat
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:bewegen
+  lemma: bewegen
+  sense: двигать
+  pres:
+  - [bewege]
+  - [bewegst]
+  - [bewegt]
+  - [bewegen]
+  - [bewegt]
+  - [bewegen]
+  past: [bewegte]
+  pp: [bewegt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [bewege, beweg]
+  - [bewegt]
+  - []
+  ru: двигать
+  en: move
+  freq: 700
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:bewegen:2
+  lemma: bewegen
+  sense: склонять
+  pres:
+  - [bewege]
+  - [bewegst]
+  - [bewegt]
+  - [bewegen]
+  - [bewegt]
+  - [bewegen]
+  past: [bewog]
+  pp: [bewogen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [bewege]
+  - [bewegt]
+  - []
+  ru: склонять
+  en: induce
+  freq: 700
+  level: null
+  decided: {}
+  skip: {}
+- id: v:beweisen
+  lemma: beweisen
+  pres:
+  - [beweise]
+  - [beweist]
+  - [beweist]
+  - [beweisen]
+  - [beweist]
+  - [beweisen]
+  past: [bewies]
+  pp: [bewiesen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [beweise, beweis]
+  - [beweist]
+  - [beweisen Sie]
+  ru: доказывать
+  en: prove
+  freq: 700
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:bewerben
+  lemma: bewerben
+  pres:
+  - [bewerbe]
+  - [bewirbst]
+  - [bewirbt]
+  - [bewerben]
+  - [bewerbt]
+  - [bewerben]
+  past: [bewarb]
+  pp: [beworben]
+  aux: [haben]
+  sep: false
+  imp:
+  - [bewirb]
+  - [bewerbt]
+  - [bewerben Sie]
+  ru: добиваться
+  en: apply
+  freq: 6000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:bewundern
+  lemma: bewundern
+  pres:
+  - [bewundere]
+  - [bewunderst]
+  - [bewundert]
+  - [bewundern]
+  - [bewundert]
+  - [bewundern]
+  past: [bewunderte]
+  pp: [bewundert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [bewundere]
+  - [bewundert]
+  - [bewundern Sie]
+  ru: восхищаться
+  en: admire, adore
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:bezahlen
+  lemma: bezahlen
+  pres:
+  - [bezahle]
+  - [bezahlst]
+  - [bezahlt]
+  - [bezahlen]
+  - [bezahlt]
+  - [bezahlen]
+  past: [bezahlte]
+  pp: [bezahlt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [bezahle]
+  - [bezahlt]
+  - [bezahlen Sie]
+  ru: платить
+  en: pay
+  freq: 500
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:bezeichnen
+  lemma: bezeichnen
+  pres:
+  - [bezeichne]
+  - [bezeichnest]
+  - [bezeichnet]
+  - [bezeichnen]
+  - [bezeichnet]
+  - [bezeichnen]
+  past: [bezeichnete]
+  pp: [bezeichnet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [bezeichne]
+  - [bezeichnet]
+  - [bezeichnen Sie]
+  ru: называть
+  en: denote, designate
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:bezweifeln
+  lemma: bezweifeln
+  pres:
+  - [bezweifle, bezweifele]
+  - [bezweifelst]
+  - [bezweifelt]
+  - [bezweifeln]
+  - [bezweifelt]
+  - [bezweifeln]
+  past: [bezweifelte]
+  pp: [bezweifelt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [bezweifle]
+  - [bezweifelt]
+  - [bezweifeln Sie]
+  ru: сомневаться
+  en: doubt
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:bieten
+  lemma: bieten
+  pres:
+  - [biete]
+  - [bietest, beutst]
+  - [bietet, beut]
+  - [bieten]
+  - [bietet]
+  - [bieten]
+  past: [bot]
+  pp: [geboten]
+  aux: [haben]
+  sep: false
+  imp:
+  - [biete, biet, beut]
+  - [bietet]
+  - [bieten Sie]
+  ru: предлагать
+  en: offer
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:bitten
+  lemma: bitten
+  pres:
+  - [bitte]
+  - [bittest]
+  - [bittet]
+  - [bitten]
+  - [bittet]
+  - [bitten]
+  past: [bat]
+  pp: [gebeten]
+  aux: [haben]
+  sep: false
+  imp:
+  - [bitte]
+  - [bittet]
+  - [bitten Sie]
+  ru: просить
+  en: ask, beg
+  freq: 200
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:bleiben
+  lemma: bleiben
+  pres:
+  - [bleibe]
+  - [bleibst]
+  - [bleibt]
+  - [bleiben]
+  - [bleibt]
+  - [bleiben]
+  past: [blieb]
+  pp: [geblieben]
+  aux: [sein]
+  sep: false
+  imp:
+  - [bleibe, bleib]
+  - [bleibt]
+  - [bleiben Sie]
+  ru: оставаться, остаться
+  en: stay
+  freq: 200
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:blinken
+  lemma: blinken
+  pres:
+  - [blinke]
+  - [blinkst]
+  - [blinkt]
+  - [blinken]
+  - [blinkt]
+  - [blinken]
+  past: [blinkte]
+  pp: [geblinkt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [blink, blinke]
+  - [blinkt]
+  - [blinken Sie]
+  ru: мерцание
+  en: flash
+  freq: 13000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:bluten
+  lemma: bluten
+  pres:
+  - [blute]
+  - [blutest]
+  - [blutet]
+  - [bluten]
+  - [blutet]
+  - [bluten]
+  past: [blutete]
+  pp: [geblutet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [blute]
+  - [blutet]
+  - [bluten Sie]
+  ru: кровоточить
+  en: bleed
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:bohren
+  lemma: bohren
+  pres:
+  - [bohre]
+  - [bohrst]
+  - [bohrt]
+  - [bohren]
+  - [bohrt]
+  - [bohren]
+  past: [bohrte]
+  pp: [gebohrt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [bohr]
+  - [bohrt]
+  - [bohren Sie]
+  ru: сверлить, буравить
+  en: bore, drill
+  freq: 6000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:borgen
+  lemma: borgen
+  pres:
+  - [borge]
+  - [borgst]
+  - [borgt]
+  - [borgen]
+  - [borgt]
+  - [borgen]
+  past: [borgte]
+  pp: [geborgt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [borge, borg]
+  - [borgt, borget]
+  - [borgen Sie]
+  ru: брать взаймы, брать на время, занимать
+  en: lend
+  freq: 6000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:boxen
+  lemma: boxen
+  pres:
+  - [boxe]
+  - [boxt]
+  - [boxt]
+  - [boxen]
+  - [boxt]
+  - [boxen]
+  past: [boxte]
+  pp: [geboxt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [boxe]
+  - [boxt]
+  - [boxen Sie]
+  ru: боксировать
+  en: box
+  freq: 5000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:braten
+  lemma: braten
+  pres:
+  - [brate]
+  - [brätst]
+  - [brät]
+  - [braten]
+  - [bratet]
+  - [braten]
+  past: [briet]
+  pp: [gebraten]
+  aux: [haben]
+  sep: false
+  imp:
+  - [brat, brate]
+  - [bratet]
+  - [braten Sie]
+  ru: жарить
+  en: fry, roast
+  freq: 5000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:brauchen
+  lemma: brauchen
+  pres:
+  - [brauche]
+  - [brauchst]
+  - [braucht]
+  - [brauchen]
+  - [braucht]
+  - [brauchen]
+  past: [brauchte]
+  pp: [gebraucht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [brauche, brauch]
+  - [braucht]
+  - [brauchen Sie]
+  ru: нуждаться
+  en: need
+  freq: 200
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:brechen
+  lemma: brechen
+  pres:
+  - [breche]
+  - [brichst]
+  - [bricht]
+  - [brechen]
+  - [brecht]
+  - [brechen]
+  past: [brach]
+  pp: [gebrochen]
+  aux: [sein, haben]
+  sep: false
+  imp:
+  - [brich]
+  - [brecht]
+  - [brechen Sie]
+  ru: сломить
+  en: break
+  freq: 800
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:bremsen
+  lemma: bremsen
+  pres:
+  - [bremse]
+  - [bremst]
+  - [bremst]
+  - [bremsen]
+  - [bremst]
+  - [bremsen]
+  past: [bremste]
+  pp: [gebremst]
+  aux: [haben]
+  sep: false
+  imp:
+  - [brems, bremse]
+  - [bremst]
+  - [bremsen Sie]
+  ru: тормозить, останавливать
+  en: brake
+  freq: 6000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:brennen
+  lemma: brennen
+  pres:
+  - [brenne]
+  - [brennst]
+  - [brennt]
+  - [brennen]
+  - [brennt]
+  - [brennen]
+  past: [brannte]
+  pp: [gebrannt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [brenne, brenn]
+  - [brennt]
+  - [brennen Sie]
+  ru: гореть
+  en: burn
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:bringen
+  lemma: bringen
+  pres:
+  - [bringe]
+  - [bringst]
+  - [bringt]
+  - [bringen]
+  - [bringt]
+  - [bringen]
+  past: [brachte]
+  pp: [gebracht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [bring, bringe]
+  - [bringt]
+  - [bringen Sie]
+  ru: приводить, приносить
+  en: bring, take
+  freq: 200
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:buchen
+  lemma: buchen
+  pres:
+  - [buche]
+  - [buchst]
+  - [bucht]
+  - [buchen]
+  - [bucht]
+  - [buchen]
+  past: [buchte]
+  pp: [gebucht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [buch, buche]
+  - [bucht]
+  - [buchen Sie]
+  ru: бронировать
+  en: book
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:buchstabieren
+  lemma: buchstabieren
+  pres:
+  - [buchstabiere]
+  - [buchstabierst]
+  - [buchstabiert]
+  - [buchstabieren]
+  - [buchstabiert]
+  - [buchstabieren]
+  past: [buchstabierte]
+  pp: [buchstabiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [buchstabiere, buchstabier]
+  - [buchstabiert]
+  - [buchstabieren Sie]
+  ru: произносить по буквам
+  en: spell
+  freq: 9000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:bügeln
+  lemma: bügeln
+  pres:
+  - [bügele, bügle]
+  - [bügelst]
+  - [bügelt]
+  - [bügeln]
+  - [bügelt]
+  - [bügeln]
+  past: [bügelte]
+  pp: [gebügelt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [bügle, bügele]
+  - [bügelt]
+  - [bügeln Sie]
+  ru: гладить
+  en: iron
+  freq: 11000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:bürsten
+  lemma: bürsten
+  pres:
+  - [bürste]
+  - [bürstest]
+  - [bürstet]
+  - [bürsten]
+  - [bürstet]
+  - [bürsten]
+  past: [bürstete]
+  pp: [gebürstet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [bürste]
+  - [bürstet]
+  - [bürsten Sie]
+  ru: чистить (щёткой)
+  en: brush
+  freq: 15000
+  level: A2
+  decided: {}
+  skip: {}

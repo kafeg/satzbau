@@ -217,7 +217,7 @@
   gen_sg: [Gebrauchtwagens]
   ru: подержанный автомобиль
   en: second-hand car
-  freq: 26000
+  freq: 25000
   level: A2
   decided: {}
   skip: {}
@@ -527,7 +527,7 @@
   gen_sg: [Gemüseladens]
   ru: овощной магазин
   en: greengrocery
-  freq: 49000
+  freq: 50000
   level: A1
   decided: {}
   skip: {}
@@ -683,7 +683,7 @@
   gen_sg: [Geschirrspülers]
   ru: посудомоечная машина
   en: dishwasher
-  freq: 26000
+  freq: 25000
   level: A1
   decided: {}
   skip: {}

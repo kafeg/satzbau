@@ -2006,7 +2006,7 @@
   gen_sg: [Staatsangehörigkeit]
   ru: гражданство
   en: citizenship, nationality
-  freq: 45000
+  freq: 46000
   level: B1
   decided: {}
   skip: {}
@@ -2913,7 +2913,7 @@
   gen_sg: [Südwestens]
   ru: юго-запад
   en: southwest, south-west
-  freq: 18000
+  freq: 19000
   level: A2
   decided: {}
   skip: {}

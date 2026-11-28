@@ -1,0 +1,2626 @@
+- id: v:abbiegen
+  lemma: abbiegen
+  pres:
+  - [biege ab]
+  - [biegst ab]
+  - [biegt ab]
+  - [biegen ab]
+  - [biegt ab]
+  - [biegen ab]
+  past: [bog ab]
+  pp: [abgebogen]
+  aux: [haben, sein]
+  sep: true
+  imp:
+  - [bieg ab, biege ab]
+  - [biegt ab]
+  - [biegen Sie ab]
+  ru: поворачивать
+  en: bend
+  freq: 8000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:abbuchen
+  lemma: abbuchen
+  pres:
+  - [buche ab]
+  - [buchst ab]
+  - [bucht ab]
+  - [buchen ab]
+  - [bucht ab]
+  - [buchen ab]
+  past: [buchte ab]
+  pp: [abgebucht]
+  aux: [haben]
+  sep: true
+  imp:
+  - [buch ab, buche ab]
+  - [bucht ab]
+  - [buchen Sie ab]
+  ru: списывать со счёта
+  en: debit
+  freq: 48000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:abdichten
+  lemma: abdichten
+  pres:
+  - [dichte ab]
+  - [dichtest ab]
+  - [dichtet ab]
+  - [dichten ab]
+  - [dichtet ab]
+  - [dichten ab]
+  past: [dichtete ab]
+  pp: [abgedichtet]
+  aux: [haben]
+  sep: true
+  imp:
+  - [dichte ab]
+  - [dichtet ab]
+  - [dichten Sie ab]
+  ru: уплотнять, делать непроницаемым
+  en: seal, waterproof
+  freq: 23000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:abfahren
+  lemma: abfahren
+  pres:
+  - [fahre ab]
+  - [fährst ab]
+  - [fährt ab]
+  - [fahren ab]
+  - [fahrt ab]
+  - [fahren ab]
+  past: [fuhr ab]
+  pp: [abgefahren]
+  aux: [sein, haben]
+  sep: true
+  imp:
+  - [fahre ab]
+  - [fahrt ab]
+  - [fahren Sie ab]
+  ru: отъезжать, отправляться
+  en: depart, leave
+  freq: 5000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:abfliegen
+  lemma: abfliegen
+  pres:
+  - [fliege ab]
+  - [fliegst ab]
+  - [fliegt ab]
+  - [fliegen ab]
+  - [fliegt ab]
+  - [fliegen ab]
+  past: [flog ab]
+  pp: [abgeflogen]
+  aux: [sein, haben]
+  sep: true
+  imp:
+  - [fliege ab, flieg ab]
+  - [fliegt ab]
+  - [fliegen Sie ab]
+  ru: вылетать
+  en: to take off, depart
+  freq: 18000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:abgeben
+  lemma: abgeben
+  pres:
+  - [gebe ab]
+  - [gibst ab]
+  - [gibt ab]
+  - [geben ab]
+  - [gebt ab]
+  - [geben ab]
+  past: [gab ab]
+  pp: [abgegeben]
+  aux: [haben]
+  sep: true
+  imp:
+  - [gib ab]
+  - [gebt ab]
+  - [geben Sie ab]
+  ru: сдавать, отдавать
+  en: concede, hand over
+  freq: 3000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:abhalten
+  lemma: abhalten
+  pres:
+  - [halte ab]
+  - [hältst ab]
+  - [hält ab]
+  - [halten ab]
+  - [haltet ab]
+  - [halten ab]
+  past: [hielt ab]
+  pp: [abgehalten]
+  aux: [haben]
+  sep: true
+  imp:
+  - [halte ab]
+  - [haltet ab]
+  - [halten Sie ab]
+  ru: задерживать, удерживать
+  en: prevent, detain
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:abheben
+  lemma: abheben
+  pres:
+  - [hebe ab]
+  - [hebst ab]
+  - [hebt ab]
+  - [heben ab]
+  - [hebt ab]
+  - [heben ab]
+  past: [hob ab]
+  pp: [abgehoben]
+  aux: [haben]
+  sep: true
+  imp:
+  - [heb ab, hebe ab]
+  - [hebt ab]
+  - [heben Sie ab]
+  ru: снимать (деньги)
+  en: withdraw
+  freq: 7000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:abholen
+  lemma: abholen
+  pres:
+  - [hole ab]
+  - [holst ab]
+  - [holt ab]
+  - [holen ab]
+  - [holt ab]
+  - [holen ab]
+  past: [holte ab]
+  pp: [abgeholt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [hole ab]
+  - [holt ab]
+  - [holen Sie ab]
+  ru: забирать
+  en: pick up, collect
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:abhängen
+  lemma: abhängen
+  sense: зависеть
+  pres:
+  - [hänge ab]
+  - [hängst ab]
+  - [hängt ab]
+  - [hängen ab]
+  - [hängt ab]
+  - [hängen ab]
+  past: [hing ab]
+  pp: [abgehangen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [häng ab, hänge ab]
+  - [hängt ab]
+  - [hängen Sie ab]
+  ru: зависеть
+  en: depend, correlate
+  freq: 5000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:abhängen:2
+  lemma: abhängen
+  sense: снимать
+  pres:
+  - [hänge ab]
+  - [hängst ab]
+  - [hängt ab]
+  - [hängen ab]
+  - [hängt ab]
+  - [hängen ab]
+  past: [hängte ab]
+  pp: [abgehängt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [häng ab, hänge ab]
+  - [hängt ab]
+  - [hängen Sie ab]
+  ru: снимать, снять
+  en: hang off
+  freq: 5000
+  level: null
+  decided: {}
+  skip: {}
+- id: v:ablegen
+  lemma: ablegen
+  pres:
+  - [lege ab]
+  - [legst ab]
+  - [legt ab]
+  - [legen ab]
+  - [legt ab]
+  - [legen ab]
+  past: [legte ab]
+  pp: [abgelegt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [lege ab]
+  - [legt ab]
+  - [legen Sie ab]
+  ru: сдавать
+  en: put down, lay down
+  freq: 4000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:ablehnen
+  lemma: ablehnen
+  pres:
+  - [lehne ab]
+  - [lehnst ab]
+  - [lehnt ab]
+  - [lehnen ab]
+  - [lehnt ab]
+  - [lehnen ab]
+  past: [lehnte ab]
+  pp: [abgelehnt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [lehne ab]
+  - [lehnt ab]
+  - [lehnen Sie ab]
+  ru: отклонять
+  en: refuse, decline
+  freq: 3000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:abmelden
+  lemma: abmelden
+  pres:
+  - [melde ab]
+  - [meldest ab]
+  - [meldet ab]
+  - [melden ab]
+  - [meldet ab]
+  - [melden ab]
+  past: [meldete ab]
+  pp: [abgemeldet]
+  aux: [haben]
+  sep: true
+  imp:
+  - [meld ab, melde ab]
+  - [meldet ab]
+  - [melden Sie ab]
+  ru: сообщать об отъезде, выписывать
+  en: give notice of
+  freq: 19000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:abnehmen
+  lemma: abnehmen
+  pres:
+  - [nehme ab]
+  - [nimmst ab]
+  - [nimmt ab]
+  - [nehmen ab]
+  - [nehmt ab]
+  - [nehmen ab]
+  past: [nahm ab]
+  pp: [abgenommen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [nimm ab]
+  - [nehmt ab]
+  - [nehmen Sie ab]
+  ru: худеть
+  en: lose
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:abonnieren
+  lemma: abonnieren
+  pres:
+  - [abonniere]
+  - [abonnierst]
+  - [abonniert]
+  - [abonnieren]
+  - [abonniert]
+  - [abonnieren]
+  past: [abonnierte]
+  pp: [abonniert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [abonniere, abonnier]
+  - [abonniert]
+  - [abonnieren Sie]
+  ru: подписываться, приобретать абонемент
+  en: subscribe
+  freq: 26000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:abrechnen
+  lemma: abrechnen
+  pres:
+  - [rechne ab]
+  - [rechnest ab]
+  - [rechnet ab]
+  - [rechnen ab]
+  - [rechnet ab]
+  - [rechnen ab]
+  past: [rechnete ab]
+  pp: [abgerechnet]
+  aux: [haben]
+  sep: true
+  imp:
+  - [rechne ab]
+  - [rechnet ab]
+  - [rechnen Sie ab]
+  ru: рассчитываться
+  en: deduct
+  freq: 12000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:abreisen
+  lemma: abreisen
+  pres:
+  - [reise ab]
+  - [reist ab]
+  - [reist ab]
+  - [reisen ab]
+  - [reist ab]
+  - [reisen ab]
+  past: [reiste ab]
+  pp: [abgereist]
+  aux: [sein]
+  sep: true
+  imp:
+  - [reise ab]
+  - [reist ab]
+  - [reisen Sie ab]
+  ru: уезжать
+  en: depart, leave
+  freq: 5000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:absagen
+  lemma: absagen
+  pres:
+  - [sage ab]
+  - [sagst ab]
+  - [sagt ab]
+  - [sagen ab]
+  - [sagt ab]
+  - [sagen ab]
+  past: [sagte ab]
+  pp: [abgesagt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [sage ab]
+  - [sagt ab]
+  - [sagen Sie ab]
+  ru: отменять
+  en: call off, decline
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:abschicken
+  lemma: abschicken
+  pres:
+  - [schicke ab]
+  - [schickst ab]
+  - [schickt ab]
+  - [schicken ab]
+  - [schickt ab]
+  - [schicken ab]
+  past: [schickte ab]
+  pp: [abgeschickt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [schick ab, schicke ab]
+  - [schickt ab, schicket ab]
+  - [schicken Sie ab]
+  ru: отправлять
+  en: send, dispatch
+  freq: 11000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:abschieben
+  lemma: abschieben
+  sense: выдворять
+  pres:
+  - [schiebe ab]
+  - [schiebst ab]
+  - [schiebt ab]
+  - [schieben ab]
+  - [schiebt ab]
+  - [schieben ab]
+  past: [schob ab]
+  pp: [abgeschoben]
+  aux: [haben]
+  sep: true
+  imp:
+  - [schiebe ab]
+  - [schiebt ab]
+  - [schieben Sie ab]
+  ru: выдворять (из страны)
+  en: deport
+  freq: 12000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:abschieben:2
+  lemma: abschieben
+  sense: убраться
+  pres:
+  - [schiebe ab]
+  - [schiebst ab]
+  - [schiebt ab]
+  - [schieben ab]
+  - [schiebt ab]
+  - [schieben ab]
+  past: [schob ab]
+  pp: [abgeschoben]
+  aux: [sein]
+  sep: true
+  imp:
+  - [schiebe ab]
+  - [schiebt ab]
+  - [schieben Sie ab]
+  ru: убраться
+  en: go away, push off
+  freq: 12000
+  level: null
+  decided: {}
+  skip: {}
+- id: v:abschleppen
+  lemma: abschleppen
+  pres:
+  - [schleppe ab]
+  - [schleppst ab]
+  - [schleppt ab]
+  - [schleppen ab]
+  - [schleppt ab]
+  - [schleppen ab]
+  past: [schleppte ab]
+  pp: [abgeschleppt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [schleppe ab]
+  - [schleppt ab]
+  - []
+  ru: оттаскивать, отбуксировать
+  en: tow
+  freq: 9000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:abschließen
+  lemma: abschließen
+  pres:
+  - [schließe ab]
+  - [schließt ab]
+  - [schließt ab]
+  - [schließen ab]
+  - [schließt ab]
+  - [schließen ab]
+  past: [schloss ab]
+  pp: [abgeschlossen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [schließ ab]
+  - [schließt ab]
+  - [schließen Sie ab]
+  ru: закончить
+  en: end, terminate
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:abschminken
+  lemma: abschminken
+  pres:
+  - [schminke ab]
+  - [schminkst ab]
+  - [schminkt ab]
+  - [schminken ab]
+  - [schminkt ab]
+  - [schminken ab]
+  past: [schminkte ab]
+  pp: [abgeschminkt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [schminke ab]
+  - [schminkt ab]
+  - []
+  ru: снимать грим, разгримировать
+  en: remove make up
+  freq: 24000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:abschreiben
+  lemma: abschreiben
+  pres:
+  - [schreibe ab]
+  - [schreibst ab]
+  - [schreibt ab]
+  - [schreiben ab]
+  - [schreibt ab]
+  - [schreiben ab]
+  past: [schrieb ab]
+  pp: [abgeschrieben]
+  aux: [haben]
+  sep: true
+  imp:
+  - [schreib ab, schreibe ab]
+  - [schreibt ab]
+  - [schreiben Sie ab]
+  ru: списывать
+  en: copy, plagiarize
+  freq: 10000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:abstellen
+  lemma: abstellen
+  pres:
+  - [stelle ab]
+  - [stellst ab]
+  - [stellt ab]
+  - [stellen ab]
+  - [stellt ab]
+  - [stellen ab]
+  past: [stellte ab]
+  pp: [abgestellt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [stell ab]
+  - [stellt ab]
+  - [stellen Sie ab]
+  ru: поставить
+  en: put down, set down
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:abstimmen
+  lemma: abstimmen
+  pres:
+  - [stimme ab]
+  - [stimmst ab]
+  - [stimmt ab]
+  - [stimmen ab]
+  - [stimmt ab]
+  - [stimmen ab]
+  past: [stimmte ab]
+  pp: [abgestimmt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [stimm ab]
+  - [stimmt ab]
+  - []
+  ru: голосовать, проводить голосование
+  en: vote
+  freq: 7000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:abstürzen
+  lemma: abstürzen
+  pres:
+  - [stürze ab]
+  - [stürzt ab]
+  - [stürzt ab]
+  - [stürzen ab]
+  - [stürzt ab]
+  - [stürzen ab]
+  past: [stürzte ab]
+  pp: [abgestürzt]
+  aux: [sein]
+  sep: true
+  imp:
+  - [stürz ab, stürze ab]
+  - [stürzt ab]
+  - [stürzen Sie ab]
+  ru: падать
+  en: crash, to fall
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:abtrocknen
+  lemma: abtrocknen
+  pres:
+  - [trockne ab]
+  - [trocknest ab]
+  - [trocknet ab]
+  - [trocknen ab]
+  - [trocknet ab]
+  - [trocknen ab]
+  past: [trocknete ab]
+  pp: [abgetrocknet]
+  aux: [haben, sein]
+  sep: true
+  imp:
+  - [trockne ab]
+  - [trocknet ab]
+  - [trocknen Sie ab]
+  ru: вытирать
+  en: dry, dry up
+  freq: 20000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:abwägen
+  lemma: abwägen
+  pres:
+  - [wäge ab]
+  - [wägst ab]
+  - [wägt ab]
+  - [wägen ab]
+  - [wägt ab]
+  - [wägen ab]
+  past: [wog ab, wägte ab]
+  pp: [abgewogen, abgewägt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [wäge ab]
+  - [wägt ab, wäget ab]
+  - [wägen Sie ab]
+  ru: взвешивать, сравнивать
+  en: weigh, weigh up
+  freq: 18000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:achten
+  lemma: achten
+  pres:
+  - [achte]
+  - [achtest]
+  - [achtet]
+  - [achten]
+  - [achtet]
+  - [achten]
+  past: [achtete]
+  pp: [geachtet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [achte]
+  - [achtet]
+  - [achten Sie]
+  ru: уважать
+  en: respect
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:aktualisieren
+  lemma: aktualisieren
+  pres:
+  - [aktualisiere]
+  - [aktualisierst]
+  - [aktualisiert]
+  - [aktualisieren]
+  - [aktualisiert]
+  - [aktualisieren]
+  past: [aktualisierte]
+  pp: [aktualisiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [aktualisiere, aktualisier]
+  - [aktualisiert]
+  - [aktualisieren Sie]
+  ru: делать актуальным, обновлять, осовременивать
+  en: update, refresh
+  freq: 17000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:akzeptieren
+  lemma: akzeptieren
+  pres:
+  - [akzeptiere]
+  - [akzeptierst]
+  - [akzeptiert]
+  - [akzeptieren]
+  - [akzeptiert]
+  - [akzeptieren]
+  past: [akzeptierte]
+  pp: [akzeptiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [akzeptier, akzeptiere]
+  - [akzeptiert]
+  - [akzeptieren Sie]
+  ru: принять, принимать
+  en: accept
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:alarmieren
+  lemma: alarmieren
+  pres:
+  - [alarmiere]
+  - [alarmierst]
+  - [alarmiert]
+  - [alarmieren]
+  - [alarmiert]
+  - [alarmieren]
+  past: [alarmierte]
+  pp: [alarmiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [alarmier, alarmiere]
+  - [alarmiert]
+  - [alarmieren Sie]
+  ru: поднимать  по тревоге, мобилизовать
+  en: alarm
+  freq: 8000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:amüsieren
+  lemma: amüsieren
+  pres:
+  - [amüsiere]
+  - [amüsierst]
+  - [amüsiert]
+  - [amüsieren]
+  - [amüsiert]
+  - [amüsieren]
+  past: [amüsierte]
+  pp: [amüsiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [amüsiere, amüsier]
+  - [amüsiert]
+  - [amüsieren Sie]
+  ru: развлекать
+  en: amuse, entertain
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:anbieten
+  lemma: anbieten
+  pres:
+  - [biete an]
+  - [bietest an]
+  - [bietet an]
+  - [bieten an]
+  - [bietet an]
+  - [bieten an]
+  past: [bot an]
+  pp: [angeboten]
+  aux: [haben]
+  sep: true
+  imp:
+  - [biet an, biete an]
+  - [bietet an]
+  - [bieten Sie an]
+  ru: предлагать
+  en: offer
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:anerkennen
+  lemma: anerkennen
+  pres:
+  - [erkenne an]
+  - [erkennst an]
+  - [erkennt an]
+  - [erkennen an]
+  - [erkennt an]
+  - [erkennen an]
+  past: [erkannte an, anerkannte]
+  pp: [anerkannt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [anerkenn, anerkenne, erkenn an, erkenne an]
+  - [anerkennt, erkennt an]
+  - [erkennen Sie an]
+  ru: признавать (документ)
+  en: acknowledge
+  freq: 7000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:anfangen
+  lemma: anfangen
+  pres:
+  - [fange an]
+  - [fängst an]
+  - [fängt an]
+  - [fangen an]
+  - [fangt an]
+  - [fangen an]
+  past: [fing an]
+  pp: [angefangen]
+  aux: [haben, sein]
+  sep: true
+  imp:
+  - [fang an, fange an]
+  - [fangt an]
+  - [fangen Sie an]
+  ru: начинать
+  en: begin, start
+  freq: 600
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:anfassen
+  lemma: anfassen
+  pres:
+  - [fasse an]
+  - [fasst an]
+  - [fasst an]
+  - [fassen an]
+  - [fasst an]
+  - [fassen an]
+  past: [fasste an]
+  pp: [angefasst]
+  aux: [haben]
+  sep: true
+  imp:
+  - [fasse an]
+  - [fasst an]
+  - [fassen Sie an]
+  ru: трогать, прикасаться
+  en: touch
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:anfeuern
+  lemma: anfeuern
+  pres:
+  - [feuere an]
+  - [feuerst an]
+  - [feuert an]
+  - [feuern an]
+  - [feuert an]
+  - [feuern an]
+  past: [feuerte an]
+  pp: [angefeuert]
+  aux: [haben]
+  sep: true
+  imp:
+  - [feuere an]
+  - [feuert an]
+  - [feuern Sie an]
+  ru: подбадривать
+  en: root for, cheer
+  freq: 17000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:angehen
+  lemma: angehen
+  pres:
+  - [gehe an]
+  - [gehst an]
+  - [geht an]
+  - [gehen an]
+  - [geht an]
+  - [gehen an]
+  past: [ging an]
+  pp: [angegangen]
+  aux: [sein, haben]
+  sep: true
+  imp:
+  - [geh an, gehe an]
+  - [geht an]
+  - [gehen Sie an]
+  ru: начинаться
+  en: come on
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:angeln
+  lemma: angeln
+  pres:
+  - [angele, angle, angel]
+  - [angelst]
+  - [angelt]
+  - [angeln]
+  - [angelt]
+  - [angeln]
+  past: [angelte]
+  pp: [geangelt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [angele, angle, angel]
+  - [angelt]
+  - [angeln Sie]
+  ru: удить, ловить на удочку
+  en: to fish, angle
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:angreifen
+  lemma: angreifen
+  pres:
+  - [greife an]
+  - [greifst an]
+  - [greift an]
+  - [greifen an]
+  - [greift an]
+  - [greifen an]
+  past: [griff an]
+  pp: [angegriffen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [greif an]
+  - [greift an]
+  - [greifen Sie an]
+  ru: нападать, атаковать
+  en: attack, affect
+  freq: 900
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:anhaben
+  lemma: anhaben
+  pres:
+  - [habe an]
+  - [hast an]
+  - [hat an]
+  - [haben an]
+  - [habt an]
+  - [haben an]
+  past: [hatte an]
+  pp: [angehabt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [hab an, habe an]
+  - [habt an]
+  - [haben Sie an]
+  ru: носить
+  en: wear, have on
+  freq: 5000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:anhalten
+  lemma: anhalten
+  pres:
+  - [halte an]
+  - [hältst an]
+  - [hält an]
+  - [halten an]
+  - [haltet an]
+  - [halten an]
+  past: [hielt an]
+  pp: [angehalten]
+  aux: [haben]
+  sep: true
+  imp:
+  - [halt an, halte an]
+  - [haltet an]
+  - [halten Sie an]
+  ru: остановиться
+  en: stop, hold on
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:anhören
+  lemma: anhören
+  pres:
+  - [höre an]
+  - [hörst an]
+  - [hört an]
+  - [hören an]
+  - [hört an]
+  - [hören an]
+  past: [hörte an]
+  pp: [angehört]
+  aux: [haben]
+  sep: true
+  imp:
+  - [hör an, höre an]
+  - [hört an]
+  - [hören Sie an]
+  ru: слушать, послушать
+  en: hear, listen to
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:ankommen
+  lemma: ankommen
+  pres:
+  - [komme an]
+  - [kommst an]
+  - [kommt an]
+  - [kommen an]
+  - [kommt an]
+  - [kommen an]
+  past: [kam an]
+  pp: [angekommen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [komm an, komme an]
+  - [kommt an]
+  - [kommen Sie an]
+  ru: прибывать, приезжать
+  en: arrive
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:anlassen
+  lemma: anlassen
+  pres:
+  - [lasse an]
+  - [lässt an]
+  - [lässt an]
+  - [lassen an]
+  - [lasst an]
+  - [lassen an]
+  past: [ließ an]
+  pp: [angelassen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [lass an, lasse an]
+  - [lasst an]
+  - [lassen Sie an]
+  ru: заводить (двигатель)
+  en: start up, switch on
+  freq: 10000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:anlegen
+  lemma: anlegen
+  pres:
+  - [lege an]
+  - [legst an]
+  - [legt an]
+  - [legen an]
+  - [legt an]
+  - [legen an]
+  past: [legte an]
+  pp: [angelegt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [leg an, lege an]
+  - [legt an]
+  - []
+  ru: вкладывать (деньги)
+  en: invest
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:anlügen
+  lemma: anlügen
+  pres:
+  - [lüge an]
+  - [lügst an]
+  - [lügt an]
+  - [lügen an]
+  - [lügt an]
+  - [lügen an]
+  past: [log an]
+  pp: [angelogen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [lüg an, lüge an]
+  - [lügt an]
+  - [lügen Sie an]
+  ru: лгать
+  en: to lie to
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:anmelden
+  lemma: anmelden
+  pres:
+  - [melde an]
+  - [meldest an]
+  - [meldet an]
+  - [melden an]
+  - [meldet an]
+  - [melden an]
+  past: [meldete an]
+  pp: [angemeldet]
+  aux: [haben]
+  sep: true
+  imp:
+  - [melde an]
+  - [meldet an]
+  - []
+  ru: регистрировать, прописывать
+  en: announce
+  freq: 5000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:annehmen
+  lemma: annehmen
+  pres:
+  - [nehme an]
+  - [nimmst an]
+  - [nimmt an]
+  - [nehmen an]
+  - [nehmt an]
+  - [nehmen an]
+  past: [nahm an]
+  pp: [angenommen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [nimm an]
+  - [nehmt an]
+  - [nehmen Sie an]
+  ru: принимать
+  en: receive, adopt
+  freq: 1000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:anprobieren
+  lemma: anprobieren
+  pres:
+  - [probiere an]
+  - [probierst an]
+  - [probiert an]
+  - [probieren an]
+  - [probiert an]
+  - [probieren an]
+  past: [probierte an]
+  pp: [anprobiert]
+  aux: [haben]
+  sep: true
+  imp:
+  - [probier an, probiere an]
+  - [probiert an]
+  - [probieren Sie an]
+  ru: примерять
+  en: try on
+  freq: 11000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:anrufen
+  lemma: anrufen
+  pres:
+  - [rufe an]
+  - [rufst an]
+  - [ruft an]
+  - [rufen an]
+  - [ruft an]
+  - [rufen an]
+  past: [rief an]
+  pp: [angerufen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [ruf an]
+  - [ruft an]
+  - [rufen Sie an]
+  ru: звонить (по телефону)
+  en: to ring, call
+  freq: 500
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:anschauen
+  lemma: anschauen
+  pres:
+  - [schaue an]
+  - [schaust an]
+  - [schaut an]
+  - [schauen an]
+  - [schaut an]
+  - [schauen an]
+  past: [schaute an]
+  pp: [angeschaut]
+  aux: [haben]
+  sep: true
+  imp:
+  - [schau an]
+  - [schaut an]
+  - []
+  ru: смотреть
+  en: look at, watch
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:anschließen
+  lemma: anschließen
+  pres:
+  - [schließe an]
+  - [schließt an]
+  - [schließt an]
+  - [schließen an]
+  - [schließt an]
+  - [schließen an]
+  past: [schloss an]
+  pp: [angeschlossen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [schließ an, schließe an]
+  - [schließt an]
+  - [schließen Sie an]
+  ru: присоединять, подключать
+  en: join a group, affiliate
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:anschnallen
+  lemma: anschnallen
+  pres:
+  - [schnalle an]
+  - [schnallst an]
+  - [schnallt an]
+  - [schnallen an]
+  - [schnallt an]
+  - [schnallen an]
+  past: [schnallte an]
+  pp: [angeschnallt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [schnalle an]
+  - [schnallt an]
+  - []
+  ru: пристёгивать
+  en: buckle on
+  freq: 9000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:ansehen
+  lemma: ansehen
+  pres:
+  - [sehe an]
+  - [siehst an]
+  - [sieht an]
+  - [sehen an]
+  - [seht an]
+  - [sehen an]
+  past: [sah an]
+  pp: [angesehen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [sieh an]
+  - [seht an]
+  - [sehen Sie an]
+  ru: смотреть, посмотреть
+  en: look at, watch
+  freq: 700
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:anstoßen
+  lemma: anstoßen
+  pres:
+  - [stoße an]
+  - [stößt an]
+  - [stößt an]
+  - [stoßen an]
+  - [stoßt an]
+  - [stoßen an]
+  past: [stieß an]
+  pp: [angestoßen]
+  aux: [haben, sein]
+  sep: true
+  imp:
+  - [stoße an, stoß an]
+  - [stoßt an]
+  - [stoßen Sie an]
+  ru: чокаться
+  en: clink glasses
+  freq: 7000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:antun
+  lemma: antun
+  pres:
+  - [tue an]
+  - [tust an]
+  - [tut an]
+  - [tun an]
+  - [tut an]
+  - [tun an]
+  past: [tat an]
+  pp: [angetan]
+  aux: [haben]
+  sep: true
+  imp:
+  - [tu an, tue an]
+  - [tut an]
+  - [tun Sie an]
+  ru: поступить, поступать
+  en: do, cause
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:antworten
+  lemma: antworten
+  pres:
+  - [antworte]
+  - [antwortest]
+  - [antwortet]
+  - [antworten]
+  - [antwortet]
+  - [antworten]
+  past: [antwortete]
+  pp: [geantwortet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [antworte]
+  - [antwortet]
+  - [antworten Sie]
+  ru: отвечать
+  en: answer
+  freq: 700
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:anzeigen
+  lemma: anzeigen
+  pres:
+  - [zeige an]
+  - [zeigst an]
+  - [zeigt an]
+  - [zeigen an]
+  - [zeigt an]
+  - [zeigen an]
+  past: [zeigte an]
+  pp: [angezeigt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [zeig an, zeige an]
+  - [zeigt an]
+  - [zeigen Sie an]
+  ru: показывать
+  en: report
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:anziehen
+  lemma: anziehen
+  pres:
+  - [ziehe an]
+  - [ziehst an]
+  - [zieht an]
+  - [ziehen an]
+  - [zieht an]
+  - [ziehen an]
+  past: [zog an]
+  pp: [angezogen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [zieh an, ziehe an]
+  - [zieht an]
+  - [ziehen Sie an]
+  ru: надевать
+  en: put on, attire
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:arbeiten
+  lemma: arbeiten
+  pres:
+  - [arbeite]
+  - [arbeitest]
+  - [arbeitet]
+  - [arbeiten]
+  - [arbeitet]
+  - [arbeiten]
+  past: [arbeitete]
+  pp: [gearbeitet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [arbeite]
+  - [arbeitet]
+  - [arbeiten Sie]
+  ru: работать
+  en: work
+  freq: 200
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:argumentieren
+  lemma: argumentieren
+  pres:
+  - [argumentiere]
+  - [argumentierst]
+  - [argumentiert]
+  - [argumentieren]
+  - [argumentiert]
+  - [argumentieren]
+  past: [argumentierte]
+  pp: [argumentiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [argumentiere, argumentier]
+  - [argumentiert]
+  - [argumentieren Sie]
+  ru: аргументировать, доказывать
+  en: argue
+  freq: 13000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:atmen
+  lemma: atmen
+  pres:
+  - [atme]
+  - [atmest]
+  - [atmet]
+  - [atmen]
+  - [atmet]
+  - [atmen]
+  past: [atmete]
+  pp: [geatmet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [atme]
+  - [atmet]
+  - [atmen Sie]
+  ru: дышать
+  en: breathe, respire
+  freq: 1000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:auffallen
+  lemma: auffallen
+  pres:
+  - [falle auf]
+  - [fällst auf]
+  - [fällt auf]
+  - [fallen auf]
+  - [fallt auf]
+  - [fallen auf]
+  past: [fiel auf]
+  pp: [aufgefallen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [fall auf, falle auf]
+  - [fallt auf, fallet auf]
+  - [fallen Sie auf]
+  ru: бросаться в глаза, выделяться
+  en: stand out, attract attention
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:auffüllen
+  lemma: auffüllen
+  pres:
+  - [fülle auf]
+  - [füllst auf]
+  - [füllt auf]
+  - [füllen auf]
+  - [füllt auf]
+  - [füllen auf]
+  past: [füllte auf]
+  pp: [aufgefüllt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [füll auf, fülle auf]
+  - [füllt auf]
+  - [füllen Sie auf]
+  ru: наполнять
+  en: refill, fill up
+  freq: 11000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:aufgeben
+  lemma: aufgeben
+  pres:
+  - [gebe auf]
+  - [gibst auf]
+  - [gibt auf]
+  - [geben auf]
+  - [gebt auf]
+  - [geben auf]
+  past: [gab auf]
+  pp: [aufgegeben]
+  aux: [haben]
+  sep: true
+  imp:
+  - [gib auf]
+  - [gebt auf]
+  - [geben Sie auf]
+  ru: сдаваться
+  en: give up, relinquish
+  freq: 1000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:aufgehen
+  lemma: aufgehen
+  pres:
+  - [gehe auf]
+  - [gehst auf]
+  - [geht auf]
+  - [gehen auf]
+  - [geht auf]
+  - [gehen auf]
+  past: [ging auf]
+  pp: [aufgegangen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [geh auf]
+  - [geht auf]
+  - [gehen Sie auf]
+  ru: восходить
+  en: rise
+  freq: 5000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:aufhalten
+  lemma: aufhalten
+  pres:
+  - [halte auf]
+  - [hältst auf]
+  - [hält auf]
+  - [halten auf]
+  - [haltet auf]
+  - [halten auf]
+  past: [hielt auf]
+  pp: [aufgehalten]
+  aux: [haben]
+  sep: true
+  imp:
+  - [halte auf]
+  - [haltet auf]
+  - [halten Sie auf]
+  ru: задерживать
+  en: balk, block
+  freq: 900
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:aufhören
+  lemma: aufhören
+  pres:
+  - [höre auf]
+  - [hörst auf]
+  - [hört auf]
+  - [hören auf]
+  - [hört auf]
+  - [hören auf]
+  past: [hörte auf]
+  pp: [aufgehört]
+  aux: [haben]
+  sep: true
+  imp:
+  - [hör auf, höre auf]
+  - [hört auf]
+  - [hören Sie auf]
+  ru: прекращать
+  en: cease, stop
+  freq: 600
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:aufladen
+  lemma: aufladen
+  pres:
+  - [lade auf]
+  - [lädst auf]
+  - [lädt auf]
+  - [laden auf]
+  - [ladet auf]
+  - [laden auf]
+  past: [lud auf]
+  pp: [aufgeladen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [lade auf]
+  - [ladet auf]
+  - [laden Sie auf]
+  ru: заряжать
+  en: charge, top up
+  freq: 8000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:aufmachen
+  lemma: aufmachen
+  pres:
+  - [mache auf]
+  - [machst auf]
+  - [macht auf]
+  - [machen auf]
+  - [macht auf]
+  - [machen auf]
+  past: [machte auf]
+  pp: [aufgemacht]
+  aux: [haben]
+  sep: true
+  imp:
+  - [mach auf]
+  - [macht auf]
+  - [machen Sie auf]
+  ru: открывать
+  en: open
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:aufnehmen
+  lemma: aufnehmen
+  pres:
+  - [nehme auf]
+  - [nimmst auf]
+  - [nimmt auf]
+  - [nehmen auf]
+  - [nehmt auf]
+  - [nehmen auf]
+  past: [nahm auf]
+  pp: [aufgenommen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [nimm auf]
+  - [nehmt auf]
+  - [nehmen Sie auf]
+  ru: поднимать, брать
+  en: pick up
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:aufpassen
+  lemma: aufpassen
+  pres:
+  - [passe auf]
+  - [passt auf]
+  - [passt auf]
+  - [passen auf]
+  - [passt auf]
+  - [passen auf]
+  past: [passte auf]
+  pp: [aufgepasst]
+  aux: [haben]
+  sep: true
+  imp:
+  - [pass auf]
+  - [passt auf]
+  - [passen Sie auf]
+  ru: присматривать, следить
+  en: pay attention
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:aufpumpen
+  lemma: aufpumpen
+  pres:
+  - [pumpe auf]
+  - [pumpst auf]
+  - [pumpt auf]
+  - [pumpen auf]
+  - [pumpt auf]
+  - [pumpen auf]
+  past: [pumpte auf]
+  pp: [aufgepumpt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [pump auf, pumpe auf]
+  - [pumpt auf]
+  - [pumpen Sie auf]
+  ru: накачивать, надувать
+  en: pump up
+  freq: 34000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:aufregen
+  lemma: aufregen
+  pres:
+  - [rege auf]
+  - [regst auf]
+  - [regt auf]
+  - [regen auf]
+  - [regt auf]
+  - [regen auf]
+  past: [regte auf]
+  pp: [aufgeregt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [reg auf, rege auf]
+  - [regt auf]
+  - []
+  ru: волновать, возбуждать, нервировать
+  en: excite
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:aufrunden
+  lemma: aufrunden
+  pres:
+  - [runde auf]
+  - [rundest auf]
+  - [rundet auf]
+  - [runden auf]
+  - [rundet auf]
+  - [runden auf]
+  past: [rundete auf]
+  pp: [aufgerundet]
+  aux: [haben]
+  sep: true
+  imp:
+  - [runde auf]
+  - [rundet auf]
+  - [runden Sie auf]
+  ru: матем.  округлять
+  en: round up, round off
+  freq: 44000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:aufräumen
+  lemma: aufräumen
+  pres:
+  - [räume auf]
+  - [räumst auf]
+  - [räumt auf]
+  - [räumen auf]
+  - [räumt auf]
+  - [räumen auf]
+  past: [räumte auf]
+  pp: [aufgeräumt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [räum auf, räume auf]
+  - [räumt auf]
+  - [räumen Sie auf]
+  ru: наводить порядок, убирать
+  en: tidy up, clean up
+  freq: 4000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:aufschreiben
+  lemma: aufschreiben
+  pres:
+  - [schreibe auf]
+  - [schreibst auf]
+  - [schreibt auf]
+  - [schreiben auf]
+  - [schreibt auf]
+  - [schreiben auf]
+  past: [schrieb auf]
+  pp: [aufgeschrieben]
+  aux: [haben]
+  sep: true
+  imp:
+  - [schreib auf]
+  - [schreibt auf]
+  - [schreiben Sie auf]
+  ru: записать
+  en: mark down, write down
+  freq: 5000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:aufsetzen
+  lemma: aufsetzen
+  pres:
+  - [setze auf]
+  - [setzt auf]
+  - [setzt auf]
+  - [setzen auf]
+  - [setzt auf]
+  - [setzen auf]
+  past: [setzte auf]
+  pp: [aufgesetzt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [setz auf, setze auf]
+  - [setzt auf]
+  - [setzen Sie auf]
+  ru: надевать, насаживать
+  en: don, put on
+  freq: 5000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:aufstehen
+  lemma: aufstehen
+  pres:
+  - [stehe auf]
+  - [stehst auf]
+  - [steht auf]
+  - [stehen auf]
+  - [steht auf]
+  - [stehen auf]
+  past: [stand auf]
+  pp: [aufgestanden]
+  aux: [sein, haben]
+  sep: true
+  imp:
+  - [steh auf, stehe auf]
+  - [steht auf]
+  - [stehen Sie auf]
+  ru: вставать
+  en: rise, get up
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:auftanken
+  lemma: auftanken
+  pres:
+  - [tanke auf]
+  - [tankst auf]
+  - [tankt auf]
+  - [tanken auf]
+  - [tankt auf]
+  - [tanken auf]
+  past: [tankte auf]
+  pp: [aufgetankt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [tank auf, tanke auf]
+  - [tankt auf]
+  - [tanken Sie auf]
+  ru: заправлять
+  en: refuel, gas
+  freq: 17000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:auftragen
+  lemma: auftragen
+  pres:
+  - [trage auf]
+  - [trägst auf]
+  - [trägt auf]
+  - [tragen auf]
+  - [tragt auf]
+  - [tragen auf]
+  past: [trug auf]
+  pp: [aufgetragen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [trag auf, trage auf]
+  - [tragt auf]
+  - [tragen Sie auf]
+  ru: наносить (крем)
+  en: to apply
+  freq: 7000
+  level: A2
+  decided: {en: 'llm:claude-opus-5-5:2026-11-28 — в словарях перевода нет'}
+  skip: {}
+- id: v:aufwachen
+  lemma: aufwachen
+  pres:
+  - [wache auf]
+  - [wachst auf]
+  - [wacht auf]
+  - [wachen auf]
+  - [wacht auf]
+  - [wachen auf]
+  past: [wachte auf]
+  pp: [aufgewacht]
+  aux: [sein]
+  sep: true
+  imp:
+  - [wach auf, wache auf]
+  - [wacht auf]
+  - [wachen Sie auf]
+  ru: просыпаться
+  en: wake up, awake
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:aufwachsen
+  lemma: aufwachsen
+  pres:
+  - [wachse auf]
+  - [wächst auf]
+  - [wächst auf]
+  - [wachsen auf]
+  - [wachst auf]
+  - [wachsen auf]
+  past: [wuchs auf]
+  pp: [aufgewachsen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [wachse auf]
+  - [wachst auf]
+  - [wachsen Sie auf]
+  ru: вырастать
+  en: grow up
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:aufwärmen
+  lemma: aufwärmen
+  pres:
+  - [wärme auf]
+  - [wärmst auf]
+  - [wärmt auf]
+  - [wärmen auf]
+  - [wärmt auf]
+  - [wärmen auf]
+  past: [wärmte auf]
+  pp: [aufgewärmt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [wärme auf]
+  - [wärmt auf]
+  - [wärmen Sie auf]
+  ru: подогревать, разогревать
+  en: warm up, heat up
+  freq: 8000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:ausbrechen
+  lemma: ausbrechen
+  pres:
+  - [breche aus]
+  - [brichst aus]
+  - [bricht aus]
+  - [brechen aus]
+  - [brecht aus]
+  - [brechen aus]
+  past: [brach aus]
+  pp: [ausgebrochen]
+  aux: [sein, haben]
+  sep: true
+  imp:
+  - [brich aus]
+  - [brecht aus]
+  - [brechen Sie aus]
+  ru: сбежать
+  en: break out, escape
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:ausdrucken
+  lemma: ausdrucken
+  pres:
+  - [drucke aus]
+  - [druckst aus]
+  - [druckt aus]
+  - [drucken aus]
+  - [druckt aus]
+  - [drucken aus]
+  past: [druckte aus]
+  pp: [ausgedruckt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [druck aus, drucke aus]
+  - [druckt aus]
+  - [drucken Sie aus]
+  ru: полигр. отпечатывать полностью, напечатать полностью
+  en: print
+  freq: 18000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:ausdrücken
+  lemma: ausdrücken
+  pres:
+  - [drücke aus]
+  - [drückst aus]
+  - [drückt aus]
+  - [drücken aus]
+  - [drückt aus]
+  - [drücken aus]
+  past: [drückte aus]
+  pp: [ausgedrückt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [drücke aus]
+  - [drückt aus]
+  - [drücken Sie aus]
+  ru: выражать
+  en: express
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:ausführen
+  lemma: ausführen
+  pres:
+  - [führe aus]
+  - [führst aus]
+  - [führt aus]
+  - [führen aus]
+  - [führt aus]
+  - [führen aus]
+  past: [führte aus]
+  pp: [ausgeführt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [führe aus, führ aus]
+  - [führt aus]
+  - [führen Sie aus]
+  ru: выполнить / выполнять
+  en: execute, undertake
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:ausfüllen
+  lemma: ausfüllen
+  pres:
+  - [fülle aus]
+  - [füllst aus]
+  - [füllt aus]
+  - [füllen aus]
+  - [füllt aus]
+  - [füllen aus]
+  past: [füllte aus]
+  pp: [ausgefüllt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [fülle aus]
+  - [füllt aus]
+  - [füllen Sie aus]
+  ru: заполнять (бланк)
+  en: fill in, fill out
+  freq: 6000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:ausgeben
+  lemma: ausgeben
+  pres:
+  - [gebe aus]
+  - [gibst aus]
+  - [gibt aus]
+  - [geben aus]
+  - [gebt aus]
+  - [geben aus]
+  past: [gab aus]
+  pp: [ausgegeben]
+  aux: [haben]
+  sep: true
+  imp:
+  - [gib aus]
+  - [gebt aus]
+  - [geben Sie aus]
+  ru: тратить
+  en: spend
+  freq: 3000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:ausgehen
+  lemma: ausgehen
+  pres:
+  - [gehe aus]
+  - [gehst aus]
+  - [geht aus]
+  - [gehen aus]
+  - [geht aus]
+  - [gehen aus]
+  past: [ging aus]
+  pp: [ausgegangen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [geh aus, gehe aus]
+  - [geht aus]
+  - [gehen Sie aus]
+  ru: выходить (в свет)
+  en: go out, go places
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:auskommen
+  lemma: auskommen
+  pres:
+  - [komme aus]
+  - [kommst aus]
+  - [kommt aus]
+  - [kommen aus]
+  - [kommt aus]
+  - [kommen aus]
+  past: [kam aus]
+  pp: [ausgekommen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [komme aus]
+  - [kommt aus]
+  - [kommen Sie aus]
+  ru: ладить
+  en: make do
+  freq: 7000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:ausleihen
+  lemma: ausleihen
+  pres:
+  - [leihe aus]
+  - [leihst aus]
+  - [leiht aus]
+  - [leihen aus]
+  - [leiht aus]
+  - [leihen aus]
+  past: [lieh aus]
+  pp: [ausgeliehen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [leih aus, leihe aus]
+  - [leiht aus]
+  - [leihen Sie aus]
+  ru: одолжить
+  en: lend, loan
+  freq: 5000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:ausmachen
+  lemma: ausmachen
+  pres:
+  - [mache aus]
+  - [machst aus]
+  - [macht aus]
+  - [machen aus]
+  - [macht aus]
+  - [machen aus]
+  past: [machte aus]
+  pp: [ausgemacht]
+  aux: [haben]
+  sep: true
+  imp:
+  - [mach aus]
+  - [macht aus]
+  - [machen Sie aus]
+  ru: выключать
+  en: switch off, put out
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:auspacken
+  lemma: auspacken
+  pres:
+  - [packe aus]
+  - [packst aus]
+  - [packt aus]
+  - [packen aus]
+  - [packt aus]
+  - [packen aus]
+  past: [packte aus]
+  pp: [ausgepackt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [pack aus]
+  - [packt aus]
+  - [packen Sie aus]
+  ru: распаковывать
+  en: to unwrap, unpack
+  freq: 6000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:ausreisen
+  lemma: ausreisen
+  pres:
+  - [reise aus]
+  - [reist aus]
+  - [reist aus]
+  - [reisen aus]
+  - [reist aus]
+  - [reisen aus]
+  past: [reiste aus]
+  pp: [ausgereist]
+  aux: [sein]
+  sep: true
+  imp:
+  - [reis aus, reise aus]
+  - [reist aus]
+  - [reisen Sie aus]
+  ru: выезжать (из страны)
+  en: to depart, to exit
+  freq: 31000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:ausruhen
+  lemma: ausruhen
+  pres:
+  - [ruhe aus]
+  - [ruhst aus]
+  - [ruht aus]
+  - [ruhen aus]
+  - [ruht aus]
+  - [ruhen aus]
+  past: [ruhte aus]
+  pp: [ausgeruht]
+  aux: [haben]
+  sep: true
+  imp:
+  - [ruh aus, ruhe aus]
+  - [ruht aus]
+  - []
+  ru: отдыхать
+  en: rest
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:ausschalten
+  lemma: ausschalten
+  pres:
+  - [schalte aus]
+  - [schaltest aus]
+  - [schaltet aus]
+  - [schalten aus]
+  - [schaltet aus]
+  - [schalten aus]
+  past: [schaltete aus]
+  pp: [ausgeschaltet]
+  aux: [haben]
+  sep: true
+  imp:
+  - [schalte aus, schalt aus]
+  - [schaltet aus]
+  - [schalten Sie aus]
+  ru: выключать
+  en: switch off, turn off
+  freq: 4000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:aussehen
+  lemma: aussehen
+  pres:
+  - [sehe aus]
+  - [siehst aus]
+  - [sieht aus]
+  - [sehen aus]
+  - [seht aus]
+  - [sehen aus]
+  past: [sah aus]
+  pp: [ausgesehen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [sieh aus]
+  - [seht aus]
+  - [sehen Sie aus]
+  ru: выглядеть
+  en: look, look like
+  freq: 600
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:aussprechen
+  lemma: aussprechen
+  pres:
+  - [spreche aus]
+  - [sprichst aus]
+  - [spricht aus]
+  - [sprechen aus]
+  - [sprecht aus]
+  - [sprechen aus]
+  past: [sprach aus]
+  pp: [ausgesprochen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [sprich aus]
+  - [sprecht aus]
+  - [sprechen Sie aus]
+  ru: произносить
+  en: pronounce
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:aussteigen
+  lemma: aussteigen
+  pres:
+  - [steige aus]
+  - [steigst aus]
+  - [steigt aus]
+  - [steigen aus]
+  - [steigt aus]
+  - [steigen aus]
+  past: [stieg aus]
+  pp: [ausgestiegen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [steig aus]
+  - [steigt aus]
+  - [steigen Sie aus]
+  ru: выходить
+  en: to get off, to alight from
+  freq: 3000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:aussterben
+  lemma: aussterben
+  pres:
+  - [sterbe aus]
+  - [stirbst aus]
+  - [stirbt aus]
+  - [sterben aus]
+  - [sterbt aus]
+  - [sterben aus]
+  past: [starb aus]
+  pp: [ausgestorben]
+  aux: [sein]
+  sep: true
+  imp:
+  - [stirb aus]
+  - [sterbt aus]
+  - [sterben Sie aus]
+  ru: вымирать
+  en: become extinct, die out
+  freq: 10000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:aussuchen
+  lemma: aussuchen
+  pres:
+  - [suche aus]
+  - [suchst aus]
+  - [sucht aus]
+  - [suchen aus]
+  - [sucht aus]
+  - [suchen aus]
+  past: [suchte aus]
+  pp: [ausgesucht]
+  aux: [haben]
+  sep: true
+  imp:
+  - [suche aus, such aus]
+  - [sucht aus]
+  - [suchen Sie aus]
+  ru: выбирать
+  en: choose, select
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:austauschen
+  lemma: austauschen
+  pres:
+  - [tausche aus]
+  - [tauschst aus, tauscht aus]
+  - [tauscht aus]
+  - [tauschen aus]
+  - [tauscht aus]
+  - [tauschen aus]
+  past: [tauschte aus]
+  pp: [ausgetauscht]
+  aux: [haben]
+  sep: true
+  imp:
+  - [tausch aus, tausche aus]
+  - [tauscht aus]
+  - [tauschen Sie aus]
+  ru: обменивать
+  en: exchange, swap
+  freq: 6000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:auswandern
+  lemma: auswandern
+  pres:
+  - [wandere aus]
+  - [wanderst aus]
+  - [wandert aus]
+  - [wandern aus]
+  - [wandert aus]
+  - [wandern aus]
+  past: [wanderte aus]
+  pp: [ausgewandert]
+  aux: [sein]
+  sep: true
+  imp:
+  - [wandere aus, wander aus]
+  - [wandert aus]
+  - [wandern Sie aus]
+  ru: эмигрировать
+  en: emigrate
+  freq: 19000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:ausziehen
+  lemma: ausziehen
+  pres:
+  - [ziehe aus]
+  - [ziehst aus]
+  - [zieht aus]
+  - [ziehen aus]
+  - [zieht aus]
+  - [ziehen aus]
+  past: [zog aus]
+  pp: [ausgezogen]
+  aux: [sein, haben]
+  sep: true
+  imp:
+  - [zieh aus, ziehe aus]
+  - [zieht aus]
+  - [ziehen Sie aus]
+  ru: снимать (одежду)
+  en: divest, doff
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:ähneln
+  lemma: ähneln
+  pres:
+  - [ähnele, ähnle]
+  - [ähnelst]
+  - [ähnelt]
+  - [ähneln]
+  - [ähnelt]
+  - [ähneln]
+  past: [ähnelte]
+  pp: [geähnelt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [ähnele, ähnle]
+  - [ähnelt]
+  - [ähneln Sie]
+  ru: быть похожим, походить
+  en: resemble, be similar
+  freq: 6000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:ändern
+  lemma: ändern
+  pres:
+  - [ändere]
+  - [änderst]
+  - [ändert]
+  - [ändern]
+  - [ändert]
+  - [ändern]
+  past: [änderte]
+  pp: [geändert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [ändere]
+  - [ändert]
+  - [ändern Sie]
+  ru: изменять, менять
+  en: change, alter
+  freq: 500
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:ärgern
+  lemma: ärgern
+  pres:
+  - [ärgere]
+  - [ärgerst]
+  - [ärgert]
+  - [ärgern]
+  - [ärgert]
+  - [ärgern]
+  past: [ärgerte]
+  pp: [geärgert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [ärgere]
+  - [ärgert]
+  - [ärgern Sie]
+  ru: сердить, раздражать
+  en: annoy, tease
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}

@@ -49,7 +49,7 @@
   gen_sg: [Fahrerin]
   ru: водительница
   en: driver
-  freq: 21000
+  freq: 20000
   level: A1
   decided: {ru: 'llm:claude-opus-5-5:2026-11-26 — в словарях перевода нет'}
   skip: {}

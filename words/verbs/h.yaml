@@ -1,0 +1,833 @@
+- id: v:haben
+  lemma: haben
+  pres:
+  - [habe]
+  - [hast]
+  - [hat]
+  - [haben]
+  - [habt]
+  - [haben]
+  past: [hatte]
+  pp: [gehabt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [habe, hab]
+  - [habt]
+  - [haben Sie]
+  ru: иметь
+  en: have, have got
+  freq: 100
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:haften
+  lemma: haften
+  sense: нести ответственность
+  pres:
+  - [hafte]
+  - [haftest]
+  - [haftet]
+  - [haften]
+  - [haftet]
+  - [haften]
+  past: [haftete]
+  pp: [gehaftet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [hafte, haft]
+  - [haftet]
+  - [haften Sie]
+  ru: нести ответственность
+  en: adhere
+  freq: 8000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:haften:2
+  lemma: haften
+  pres:
+  - [hafte]
+  - [haftest]
+  - [haftet]
+  - [haften]
+  - [haftet]
+  - [haften]
+  past: [haftete]
+  pp: [gehaftet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [hafte, haft]
+  - [haftet]
+  - [haften Sie]
+  ru: null
+  en: null
+  freq: 8000
+  level: null
+  decided: {}
+  skip: {}
+- id: v:hageln
+  lemma: hageln
+  pres:
+  - []
+  - []
+  - [hagelt]
+  - []
+  - []
+  - [hageln]
+  past: [hagelte]
+  pp: [gehagelt]
+  aux: [haben, sein]
+  sep: false
+  imp:
+  - []
+  - []
+  - []
+  ru: идёт град
+  en: hail
+  freq: 31000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:halbieren
+  lemma: halbieren
+  pres:
+  - [halbiere]
+  - [halbierst]
+  - [halbiert]
+  - [halbieren]
+  - [halbiert]
+  - [halbieren]
+  past: [halbierte]
+  pp: [halbiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [halbier, halbiere]
+  - [halbiert]
+  - []
+  ru: делить пополам
+  en: bisect, halve
+  freq: 21000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:halten
+  lemma: halten
+  pres:
+  - [halte]
+  - [hältst]
+  - [hält]
+  - [halten]
+  - [haltet]
+  - [halten]
+  past: [hielt]
+  pp: [gehalten]
+  aux: [haben]
+  sep: false
+  imp:
+  - [halt, halte]
+  - [haltet]
+  - [halten Sie]
+  ru: останавливаться
+  en: hold, keep
+  freq: 200
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:handeln
+  lemma: handeln
+  sense: действовать
+  pres:
+  - [handele, handle]
+  - [handelst]
+  - [handelt]
+  - [handeln]
+  - [handelt]
+  - [handeln]
+  past: [handelte]
+  pp: [gehandelt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [handle, handel]
+  - [handelt]
+  - [handeln Sie]
+  ru: действовать, поступать
+  en: do, act
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:handeln:2
+  lemma: handeln
+  pres:
+  - [handele, handle]
+  - [handelst]
+  - [handelt]
+  - [handeln]
+  - [handelt]
+  - [handeln]
+  past: [handelte]
+  pp: [gehandelt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [handle, handel]
+  - [handelt]
+  - [handeln Sie]
+  ru: null
+  en: null
+  freq: 2000
+  level: null
+  decided: {}
+  skip: {}
+- id: v:hassen
+  lemma: hassen
+  pres:
+  - [hasse]
+  - [hasst]
+  - [hasst]
+  - [hassen]
+  - [hasst]
+  - [hassen]
+  past: [hasste]
+  pp: [gehasst]
+  aux: [haben]
+  sep: false
+  imp:
+  - [hasse, hass]
+  - [hasst]
+  - [hassen Sie]
+  ru: ненавидеть
+  en: hate
+  freq: 600
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:heben
+  lemma: heben
+  pres:
+  - [hebe]
+  - [hebst]
+  - [hebt]
+  - [heben]
+  - [hebt]
+  - [heben]
+  past: [hob, hub]
+  pp: [gehoben]
+  aux: [haben]
+  sep: false
+  imp:
+  - [heb, hebe]
+  - [hebt]
+  - [heben Sie]
+  ru: поднимать
+  en: lift
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:heilen
+  lemma: heilen
+  pres:
+  - [heile]
+  - [heilst]
+  - [heilt]
+  - [heilen]
+  - [heilt]
+  - [heilen]
+  past: [heilte]
+  pp: [geheilt]
+  aux: [sein, haben]
+  sep: false
+  imp:
+  - [heile]
+  - [heilt]
+  - [heilen Sie]
+  ru: вылечивать
+  en: heal, cure
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:heiraten
+  lemma: heiraten
+  pres:
+  - [heirate]
+  - [heiratest]
+  - [heiratet]
+  - [heiraten]
+  - [heiratet]
+  - [heiraten]
+  past: [heiratete]
+  pp: [geheiratet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [heirate]
+  - [heiratet]
+  - [heiraten Sie]
+  ru: жениться, выходить замуж
+  en: marry, get married
+  freq: 600
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:heizen
+  lemma: heizen
+  pres:
+  - [heize]
+  - [heizt]
+  - [heizt]
+  - [heizen]
+  - [heizt]
+  - [heizen]
+  past: [heizte]
+  pp: [geheizt]
+  aux: [haben, sein]
+  sep: false
+  imp:
+  - [heiz, heize]
+  - [heizt]
+  - [heizen Sie]
+  ru: отапливать
+  en: heat
+  freq: 11000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:heißen
+  lemma: heißen
+  sense: называться
+  pres:
+  - [heiße]
+  - [heißt]
+  - [heißt]
+  - [heißen]
+  - [heißt]
+  - [heißen]
+  past: [hieß]
+  pp: [geheißen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [heiß, heiße]
+  - [heißt]
+  - [heißen Sie]
+  ru: называться, зваться
+  en: be called, be named
+  freq: 300
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:heißen:2
+  lemma: heißen
+  pres:
+  - [heiße]
+  - [heißt]
+  - [heißt]
+  - [heißen]
+  - [heißt]
+  - [heißen]
+  past: [heißte]
+  pp: [geheißt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [heiß, heiße]
+  - [heißt]
+  - [heißen Sie]
+  ru: null
+  en: null
+  freq: 300
+  level: null
+  decided: {}
+  skip: {}
+- id: v:helfen
+  lemma: helfen
+  pres:
+  - [helfe]
+  - [hilfst]
+  - [hilft]
+  - [helfen]
+  - [helft]
+  - [helfen]
+  past: [half]
+  pp: [geholfen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [hilf]
+  - [helft]
+  - [helfen Sie]
+  ru: помогать
+  en: help
+  freq: 200
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:herausfinden
+  lemma: herausfinden
+  pres:
+  - [finde heraus]
+  - [findest heraus]
+  - [findet heraus]
+  - [finden heraus]
+  - [findet heraus]
+  - [finden heraus]
+  past: [fand heraus]
+  pp: [herausgefunden]
+  aux: [haben]
+  sep: true
+  imp:
+  - [finde heraus]
+  - [findet heraus]
+  - [finden Sie heraus]
+  ru: выяснять
+  en: find out, discover
+  freq: 700
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:hereinkommen
+  lemma: hereinkommen
+  pres:
+  - [komme herein]
+  - [kommst herein]
+  - [kommt herein]
+  - [kommen herein]
+  - [kommt herein]
+  - [kommen herein]
+  past: [kam herein]
+  pp: [hereingekommen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [komm herein]
+  - [kommt herein]
+  - [kommen Sie herein]
+  ru: входить
+  en: come in
+  freq: 6000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:herkommen
+  lemma: herkommen
+  pres:
+  - [komme her]
+  - [kommst her]
+  - [kommt her]
+  - [kommen her]
+  - [kommt her]
+  - [kommen her]
+  past: [kam her]
+  pp: [hergekommen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [komm her, komme her]
+  - [kommt her]
+  - [kommen Sie her]
+  ru: приходить
+  en: come
+  freq: 1000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:herrschen
+  lemma: herrschen
+  pres:
+  - [herrsche]
+  - [herrschst, herrscht]
+  - [herrscht]
+  - [herrschen]
+  - [herrscht]
+  - [herrschen]
+  past: [herrschte]
+  pp: [geherrscht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [herrsche, herrsch]
+  - [herrscht]
+  - [herrschen Sie]
+  ru: господствовать, править
+  en: rule, reign
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:herstellen
+  lemma: herstellen
+  pres:
+  - [stelle her]
+  - [stellst her]
+  - [stellt her]
+  - [stellen her]
+  - [stellt her]
+  - [stellen her]
+  past: [stellte her]
+  pp: [hergestellt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [stell her]
+  - [stellt her]
+  - [stellen Sie her]
+  ru: производить, изготовлять
+  en: manufacture, produce
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:herunterladen
+  lemma: herunterladen
+  pres:
+  - [lade herunter]
+  - [lädst herunter]
+  - [lädt herunter]
+  - [laden herunter]
+  - [ladet herunter]
+  - [laden herunter]
+  past: [lud herunter]
+  pp: [heruntergeladen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [lade herunter]
+  - [ladet herunter]
+  - [laden Sie herunter]
+  ru: загружать, скачивать
+  en: download
+  freq: 17000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:hierbleiben
+  lemma: hierbleiben
+  pres:
+  - [bleibe hier]
+  - [bleibst hier]
+  - [bleibt hier]
+  - [bleiben hier]
+  - [bleibt hier]
+  - [bleiben hier]
+  past: [blieb hier]
+  pp: [hiergeblieben]
+  aux: [sein]
+  sep: true
+  imp:
+  - [bleib hier, bleibe hier]
+  - [bleibt hier]
+  - [bleiben Sie hier]
+  ru: оставаться здесь
+  en: stay
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:hingehen
+  lemma: hingehen
+  pres:
+  - [gehe hin]
+  - [gehst hin]
+  - [geht hin]
+  - [gehen hin]
+  - [geht hin]
+  - [gehen hin]
+  past: [ging hin]
+  pp: [hingegangen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [geh hin, gehe hin]
+  - [geht hin]
+  - [gehen Sie hin]
+  ru: пойти, идти
+  en: go
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:hinlegen
+  lemma: hinlegen
+  pres:
+  - [lege hin]
+  - [legst hin]
+  - [legt hin]
+  - [legen hin]
+  - [legt hin]
+  - [legen hin]
+  past: [legte hin]
+  pp: [hingelegt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [lege hin]
+  - [legt hin]
+  - []
+  ru: положить
+  en: lay down, put down
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:hinterlassen
+  lemma: hinterlassen
+  pres:
+  - [hinterlasse]
+  - [hinterlässt]
+  - [hinterlässt]
+  - [hinterlassen]
+  - [hinterlasst]
+  - [hinterlassen]
+  past: [hinterließ]
+  pp: [hinterlassen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [hinterlass, hinterlasse]
+  - [hinterlasst]
+  - [hinterlassen Sie]
+  ru: оставлять
+  en: leave leave behind
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:hinzufügen
+  lemma: hinzufügen
+  pres:
+  - [füge hinzu]
+  - [fügst hinzu]
+  - [fügt hinzu]
+  - [fügen hinzu]
+  - [fügt hinzu]
+  - [fügen hinzu]
+  past: [fügte hinzu]
+  pp: [hinzugefügt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [füg hinzu, füge hinzu]
+  - [fügt hinzu]
+  - [fügen Sie hinzu]
+  ru: добавлять
+  en: add
+  freq: 6000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:hochladen
+  lemma: hochladen
+  pres:
+  - [lade hoch]
+  - [lädst hoch]
+  - [lädt hoch]
+  - [laden hoch]
+  - [ladet hoch]
+  - [laden hoch]
+  past: [lud hoch]
+  pp: [hochgeladen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [lad hoch, lade hoch]
+  - [ladet hoch]
+  - [laden Sie hoch]
+  ru: закачивать, загружать
+  en: upload
+  freq: 13000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:hoffen
+  lemma: hoffen
+  pres:
+  - [hoffe]
+  - [hoffst]
+  - [hofft]
+  - [hoffen]
+  - [hofft]
+  - [hoffen]
+  past: [hoffte]
+  pp: [gehofft]
+  aux: [haben]
+  sep: false
+  imp:
+  - [hoff, hoffe]
+  - [hofft]
+  - [hoffen Sie]
+  ru: надеяться
+  en: hope, trust
+  freq: 400
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:holen
+  lemma: holen
+  pres:
+  - [hole]
+  - [holst]
+  - [holt]
+  - [holen]
+  - [holt]
+  - [holen]
+  past: [holte]
+  pp: [geholt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [hole, hol]
+  - [holt]
+  - [holen Sie]
+  ru: приносить
+  en: get, fetch
+  freq: 300
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:hupen
+  lemma: hupen
+  pres:
+  - [hupe]
+  - [hupst]
+  - [hupt]
+  - [hupen]
+  - [hupt]
+  - [hupen]
+  past: [hupte]
+  pp: [gehupt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [hupe]
+  - [hupt]
+  - [hupen Sie]
+  ru: сигналить
+  en: honk, hoot
+  freq: 5000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:husten
+  lemma: husten
+  pres:
+  - [huste]
+  - [hustest]
+  - [hustet]
+  - [husten]
+  - [hustet]
+  - [husten]
+  past: [hustete]
+  pp: [gehustet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [huste]
+  - [hustet]
+  - [husten Sie]
+  ru: кашлять
+  en: cough
+  freq: 3000
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:hämmern
+  lemma: hämmern
+  pres:
+  - [hämmere]
+  - [hämmerst]
+  - [hämmert]
+  - [hämmern]
+  - [hämmert]
+  - [hämmern]
+  past: [hämmerte]
+  pp: [gehämmert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [hämmere]
+  - [hämmert]
+  - [hämmern Sie]
+  ru: бить (молотком)
+  en: to hammer
+  freq: 8000
+  level: A2
+  decided: {}
+  skip: {}
+- id: v:hängen
+  lemma: hängen
+  sense: висеть
+  pres:
+  - [hänge]
+  - [hängst]
+  - [hängt]
+  - [hängen]
+  - [hängt]
+  - [hängen]
+  past: [hängte]
+  pp: [gehängt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [hänge, häng]
+  - [hängt]
+  - [hängen Sie]
+  ru: висеть, вешать
+  en: hang, pend
+  freq: 800
+  level: A1
+  decided: {}
+  skip: {}
+- id: v:hängen:2
+  lemma: hängen
+  sense: висеть
+  pres:
+  - [hänge]
+  - [hängst]
+  - [hängt]
+  - [hängen]
+  - [hängt]
+  - [hängen]
+  past: [hing]
+  pp: [gehangen]
+  aux: [haben, sein]
+  sep: false
+  imp:
+  - [hänge, häng]
+  - [hängt]
+  - [hängen Sie]
+  ru: висеть
+  en: hang
+  freq: 800
+  level: null
+  decided: {}
+  skip: {}
+- id: v:hören
+  lemma: hören
+  pres:
+  - [höre]
+  - [hörst]
+  - [hört]
+  - [hören]
+  - [hört]
+  - [hören]
+  past: [hörte]
+  pp: [gehört, hören]
+  aux: [haben]
+  sep: false
+  imp:
+  - [hör, höre]
+  - [hört]
+  - [hören Sie]
+  ru: слушать, слышать
+  en: hear
+  freq: 100
+  level: A1
+  decided: {}
+  skip: {}

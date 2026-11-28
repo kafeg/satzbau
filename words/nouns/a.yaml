@@ -1144,7 +1144,7 @@
   gen_sg: [Aufenthaltserlaubnis]
   ru: разрешение на пребывание, вид на жительство
   en: residence permit
-  freq: 48000
+  freq: 47000
   level: A2
   decided: {}
   skip: {}

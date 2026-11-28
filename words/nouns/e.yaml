@@ -391,7 +391,7 @@
   gen_sg: [Einwohnerzahl]
   ru: количество населения, число жителей
   en: number of inhabitants, population
-  freq: 42000
+  freq: 41000
   level: B1
   decided: {}
   skip: {}
@@ -458,7 +458,7 @@
   gen_sg: [Elfmeters]
   ru: пенальти, одиннадцатиметровый
   en: penalty kick
-  freq: 34000
+  freq: 33000
   level: B1
   decided: {}
   skip: {}
@@ -1025,7 +1025,7 @@
   gen_sg: [Europäerin]
   ru: европейка
   en: European
-  freq: null
+  freq: 50000
   level: A1
   decided: {}
   skip: {}
