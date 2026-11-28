@@ -797,7 +797,7 @@
   - [vergewissere]
   - [vergewissert]
   - [vergewissern Sie]
-  ru: подтверждать, заверять
+  ru: убеждаться
   en: make sure, check
   freq: 12000
   level: B1
@@ -2016,11 +2016,11 @@
   - [verschlechtere, verschlechter]
   - [verschlechtert]
   - [verschlechtern Sie]
-  ru: ухудшать
+  ru: ухудшаться, ухудшать
   en: make worse
   freq: 11000
   level: B1
-  decided: {}
+  decided: {ru: 'возвратное: учим sich verschlechtern (verb_facts.refl); словари дают только «ухудшать»; sich verschlechtern — «ухудшиться»'}
   skip: {}
 - id: v:verschließen
   lemma: verschließen
@@ -2434,7 +2434,7 @@
   en: be late
   freq: 8000
   level: A2
-  decided: {}
+  decided: {refl: 'перевод без -ся верен: sich verspäten — «опаздывать»'}
   skip: {}
 - id: v:verspüren
   lemma: verspüren
@@ -2639,7 +2639,7 @@
   - [verständig, verständige]
   - [verständigt]
   - [verständigen Sie]
-  ru: извещать, уведомлять
+  ru: договариваться, объясняться
   en: alert, warn
   freq: 8000
   level: B1
@@ -3237,11 +3237,11 @@
   - [veränder]
   - [verändert]
   - [verändern Sie]
-  ru: изменять, менять
+  ru: меняться, изменять
   en: change
   freq: 900
   level: A2
-  decided: {}
+  decided: {ru: 'возвратное: учим sich verändern (verb_facts.refl); словари дают только невозвратное «изменять, менять»; sich verändern — «меняться»'}
   skip: {}
 - id: v:verärgern
   lemma: verärgern
@@ -3467,7 +3467,7 @@
   - [bereite vor]
   - [bereitet vor]
   - [bereiten Sie vor]
-  ru: готовить, подготовить
+  ru: подготовиться, готовить
   en: prepare
   freq: 2000
   level: B1

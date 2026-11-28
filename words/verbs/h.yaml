@@ -1308,7 +1308,7 @@
   - [gib hin]
   - [gebt hin]
   - [geben Sie hin]
-  ru: отдавать, предоставлять
+  ru: отдаваться, предаваться
   en: hand over
   freq: 10000
   level: B1
@@ -1492,7 +1492,7 @@
   - [setz hin, setze hin]
   - [setzt hin]
   - [setzen Sie hin]
-  ru: сажать, ставить
+  ru: садиться, усаживаться
   en: sit down
   freq: 4000
   level: B1
@@ -1915,7 +1915,7 @@
   freq: 800
   level: A1
   decided: {level: 'A1 вместе с v:hängen:2: hängte — «вешать» (слабый), hing — «висеть» (сильный); Präsens общий, Perfekt разный (hat gehängt / hat gehangen); Tatoeba: hing, hingen 122, hängte 57'}
-  skip: {}
+  skip: {conj: 'формы Präsens те же, что у v:hängen:2 (hing «висеть»): спряжение — одной карточкой, у более частого значения (Tatoeba: hing, hingen 122, hängte 57)'}
 - id: v:hängen:2
   lemma: hängen
   sense: висеть

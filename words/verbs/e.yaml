@@ -545,8 +545,8 @@
   - [lass ein, lasse ein]
   - [lasst ein]
   - [lassen Sie ein]
-  ru: впускать
-  en: let in, admit
+  ru: пуститься, заняться
+  en: get involved in, engage with
   freq: 4000
   level: B1
   decided: {}
@@ -614,7 +614,7 @@
   - [mische ein, misch ein]
   - [mischt ein]
   - [mischen Sie ein]
-  ru: вмешивать
+  ru: вмешиваться
   en: interfere, meddle
   freq: 4000
   level: B1
@@ -913,7 +913,7 @@
   - [schließ ein, schließe ein]
   - [schließt ein]
   - [schließen Sie ein]
-  ru: запирать, закрывать на ключ
+  ru: запираться, запирать
   en: lock up
   freq: 4000
   level: B1
@@ -1718,7 +1718,7 @@
   - [entschuldige]
   - [entschuldigt]
   - [entschuldigen Sie]
-  ru: извиняться
+  ru: извинять (кого-либо), извиняться
   en: apologize, excuse
   freq: 400
   level: A2
@@ -1768,7 +1768,7 @@
   en: to recall, to remember
   freq: 17000
   level: B1
-  decided: {}
+  decided: {refl: 'перевод без -ся верен: sich entsinnen — «вспоминать»'}
   skip: {}
 - id: v:entspannen
   lemma: entspannen
@@ -2201,7 +2201,7 @@
   - [erfreu, erfreue]
   - [erfreut]
   - [erfreuen Sie]
-  ru: радовать, обрадовать
+  ru: радоваться, наслаждаться
   en: enjoy
   freq: 4000
   level: B1
@@ -2389,7 +2389,7 @@
   en: remember
   freq: 400
   level: A1
-  decided: {}
+  decided: {refl: 'перевод без -ся верен: sich erinnern — «помнить, вспоминать»'}
   skip: {}
 - id: v:erkennen
   lemma: erkennen
@@ -2822,7 +2822,7 @@
   - [ernähr, ernähre]
   - [ernährt]
   - [ernähren Sie]
-  ru: питать
+  ru: питаться
   en: feed
   freq: 5000
   level: B1
@@ -3468,7 +3468,7 @@
   - [erweise]
   - [erweist]
   - [erweisen Sie]
-  ru: доказывать
+  ru: оказываться, обнаруживаться
   en: prove
   freq: 4000
   level: B1

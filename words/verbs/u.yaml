@@ -61,7 +61,7 @@
   - [dreh um, drehe um]
   - [dreht um]
   - [drehen Sie um]
-  ru: перевернуть
+  ru: оборачиваться, поворачиваться
   en: turn, flip
   freq: 3000
   level: B1
@@ -650,7 +650,7 @@
   en: talk, chat
   freq: 2000
   level: A1
-  decided: {}
+  decided: {refl: 'перевод без -ся верен: sich unterhalten — «беседовать»'}
   skip: {}
 - id: v:unterhalten:2
   lemma: unterhalten
@@ -1065,13 +1065,13 @@
   - [unterzieh, unterziehe]
   - [unterzieht]
   - [unterziehen Sie]
-  ru: подвергать
+  ru: подвергаться, подвергать
   en: undergo
   freq: 9000
   level: B1
   decided: {ru: 'ruwikt: подвергать, sich ~ подвергаться (запись ruwikt без форм); enwikt unterzog — to subject, to undergo; «подтягивать» — zog unter'}
   skip: {}
-  sense: подвергать
+  sense: подвергаться
 - id: v:unterziehen:2
   lemma: unterziehen
   pres:

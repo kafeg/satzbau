@@ -500,7 +500,7 @@
   - [meld ab, melde ab]
   - [meldet ab]
   - [melden Sie ab]
-  ru: сообщать об отъезде, выписывать
+  ru: выписываться
   en: give notice of
   freq: 19000
   level: A2
@@ -1169,11 +1169,11 @@
   - [wende ab]
   - [wendet ab]
   - [wenden Sie ab]
-  ru: предотвратить, отвернуть
+  ru: отворачиваться, предотвращать
   en: avert, turn away
   freq: 7000
   level: B1
-  decided: {}
+  decided: {ru: 'возвратное: учим sich abwenden (verb_facts.refl); словари дают «отвернуть, предотвратить»; sich abwenden — «отвернуться»'}
   skip: {}
 - id: v:abwischen
   lemma: abwischen
@@ -1745,11 +1745,11 @@
   - [fühl an, fühle an]
   - [fühlt an]
   - [fühlen Sie an]
-  ru: ощупывать, чувствовать
+  ru: быть на ощупь
   en: feel, touch
   freq: 4000
   level: B1
-  decided: {}
+  decided: {ru: 'llm:claude-opus-5-5:2026-11-29 — словари дают «ощупывать»; sich anfühlen — «быть на ощупь» (enwikt: to feel (like))', refl: 'перевод без -ся верен: sich anfühlen — «быть на ощупь»'}
   skip: {}
 - id: v:angeben
   lemma: angeben
@@ -2458,11 +2458,11 @@
   - [schließe an, schließ an]
   - [schließt an]
   - [schließen Sie an]
-  ru: присоединять, подключать
+  ru: присоединяться, подключать
   en: join a group, affiliate
   freq: 4000
   level: A2
-  decided: {}
+  decided: {ru: 'возвратное: учим sich anschließen (verb_facts.refl); словари дают только невозвратное «присоединять»; sich anschließen — «присоединиться»'}
   skip: {}
 - id: v:anschnallen
   lemma: anschnallen
@@ -3401,7 +3401,7 @@
   - [führ auf, führe auf]
   - [führt auf]
   - [führen Sie auf]
-  ru: воздвигать, возводить
+  ru: вести себя, держаться
   en: misbehave
   freq: 5000
   level: B1
@@ -3723,11 +3723,11 @@
   - [löse auf]
   - [löst auf]
   - [lösen Sie auf]
-  ru: распускать, распутывать
+  ru: растворяться, распадаться
   en: dissolve, disperse
   freq: 5000
   level: B1
-  decided: {}
+  decided: {ru: 'возвратное: учим sich auflösen (verb_facts.refl); словари дают «распускать, растворять»; sich auflösen — «раствориться, распасться»'}
   skip: {}
 - id: v:aufmachen
   lemma: aufmachen
@@ -3861,7 +3861,7 @@
   - [reg auf, rege auf]
   - [regt auf]
   - [regen Sie auf]
-  ru: волновать, возбуждать, нервировать
+  ru: волноваться, возбуждаться
   en: excite
   freq: 2000
   level: A2
@@ -4712,7 +4712,7 @@
   - [kenn aus, kenne aus]
   - [kennt aus]
   - [kennen Sie aus]
-  ru: разбираться в чём-либо
+  ru: разбираться, ориентироваться
   en: experienced
   freq: 8000
   level: B1
@@ -5084,7 +5084,7 @@
   en: rest
   freq: 3000
   level: A2
-  decided: {}
+  decided: {refl: 'перевод без -ся верен: sich ausruhen — «отдыхать»'}
   skip: {}
 - id: v:ausrutschen
   lemma: ausrutschen
@@ -5701,11 +5701,11 @@
   - [zahl aus, zahle aus]
   - [zahlt aus]
   - [zahlen Sie aus]
-  ru: выплачивать, выдавать
+  ru: окупаться
   en: cash out, disburse
   freq: 8000
   level: B1
-  decided: {}
+  decided: {ru: 'llm:claude-opus-5-5:2026-11-29 — словари дают «выплачивать»; sich auszahlen — «окупиться» (enwikt: to pay off)'}
   skip: {}
 - id: v:auszeichnen
   lemma: auszeichnen
@@ -5839,8 +5839,8 @@
   - [ärgere]
   - [ärgert]
   - [ärgern Sie]
-  ru: сердить, раздражать
-  en: annoy, tease
+  ru: сердиться, злиться
+  en: be annoyed
   freq: 2000
   level: A1
   decided: {}

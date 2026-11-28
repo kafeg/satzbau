@@ -297,7 +297,7 @@
   en: thank
   freq: 3000
   level: A2
-  decided: {}
+  decided: {refl: 'перевод без -ся верен: sich bedanken — «благодарить»'}
   skip: {}
 - id: v:bedauern
   lemma: bedauern
@@ -569,7 +569,7 @@
   - [befass, befasse]
   - [befasst]
   - [befassen Sie]
-  ru: занимать
+  ru: заниматься
   en: be concerned, focus
   freq: 7000
   level: B1
@@ -800,7 +800,7 @@
   - [begib]
   - [begebt]
   - [begeben Sie]
-  ru: продавать, пускать в обращение
+  ru: отправляться
   en: happen, occur
   freq: 4000
   level: B1
@@ -1375,7 +1375,7 @@
   - [beklag, beklage]
   - [beklagt]
   - [beklagen Sie]
-  ru: жалеть
+  ru: жаловаться
   en: complain
   freq: 6000
   level: B1
@@ -1421,11 +1421,11 @@
   - [belauf, belaufe]
   - [belauft]
   - [belaufen Sie]
-  ru: обегать, обежать
+  ru: составлять (сумму)
   en: to walk on
   freq: 23000
   level: B1
-  decided: {}
+  decided: {ru: 'llm:claude-opus-5-5:2026-11-29 — словари дают «обегать»; sich belaufen auf — «составлять» (enwikt: to amount to)', refl: 'перевод без -ся верен: sich belaufen auf — «составлять»'}
   skip: {}
 - id: v:belegen
   lemma: belegen
@@ -3223,7 +3223,7 @@
   en: apply
   freq: 6000
   level: A2
-  decided: {}
+  decided: {refl: 'перевод без -ся верен: sich bewerben — «подавать заявление»'}
   skip: {}
 - id: v:bewerkstelligen
   lemma: bewerkstelligen

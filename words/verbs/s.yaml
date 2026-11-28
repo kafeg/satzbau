@@ -2030,7 +2030,7 @@
   en: long, crave
   freq: 5000
   level: B1
-  decided: {}
+  decided: {refl: 'перевод без -ся верен: sich sehnen — «тосковать»'}
   skip: {}
 - id: v:sein
   lemma: sein
@@ -2142,8 +2142,8 @@
   - [setz, setze]
   - [setzt]
   - [setzen Sie]
-  ru: садиться
-  en: sit down
+  ru: сажать (кого-либо), садиться
+  en: sit, seat
   freq: 300
   level: A1
   decided: {}
@@ -2445,7 +2445,7 @@
   en: sun
   freq: 2000
   level: B1
-  decided: {}
+  decided: {refl: 'перевод без -ся верен: sich sonnen — «греться на солнце»: возвратный, но проверка видит -ся только в конце'}
   skip: {}
 - id: v:sorgen
   lemma: sorgen

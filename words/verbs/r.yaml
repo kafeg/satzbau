@@ -1009,7 +1009,7 @@
   en: avenge, revenge
   freq: 3000
   level: B1
-  decided: {}
+  decided: {refl: 'перевод без -ся верен: sich rächen — «мстить»'}
   skip: {}
 - id: v:rüberkommen
   lemma: rüberkommen

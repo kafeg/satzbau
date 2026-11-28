@@ -72,7 +72,7 @@ def main():
     n = sentences.check_sentences(set(ids), errors)
     n_themes = themes.check_themes(by['nouns'], errors)
     n_hints = rules.check_rules([w for ws in by.values() for w in ws], errors, warnings)
-    check_refl(by['verbs'], warnings)
+    check_refl(by['verbs'], errors)
     for name, ws in by.items():
         lv = collections.Counter(w.get('level') for w in ws)
         print(f'{name}: {len(ws)} (A1 {lv["A1"]}, A2 {lv["A2"]}, B1 {lv["B1"]}, вне курса {lv[None]})')
@@ -94,7 +94,7 @@ REFL_RU = re.compile(r'(ся|сь)$|\bсебя\b')
 
 
 def check_refl(verbs, report):
-    """Глагол, у которого учим возвратное значение (verb_facts.refl: «sich freuen» на экране), переводится возвратным
+    """Ошибка: глагол, у которого учим возвратное значение (verb_facts.refl: «sich freuen» на экране), переводится возвратным
     («радоваться»); иначе — decided.refl с причиной (sich erinnern — «помнить»: sich перевода не меняет)."""
     tatoeba = (json.loads(x) for p in sorted(glob.glob(os.path.join(ROOT, 'sentences', 'tatoeba', '*.jsonl')))
                for x in open(p, encoding='utf-8'))

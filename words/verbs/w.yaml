@@ -569,7 +569,7 @@
   - [wehre, wehr]
   - [wehrt]
   - [wehren Sie]
-  ru: воспрещать, запрещать
+  ru: защищаться, обороняться
   en: defend
   freq: 4000
   level: B1
@@ -1363,7 +1363,7 @@
   skip: {}
 - id: v:winden
   lemma: winden
-  sense: вить
+  sense: виться
   pres:
   - [winde]
   - [windest]
@@ -1379,11 +1379,11 @@
   - [winde]
   - [windet]
   - [winden Sie]
-  ru: вить
+  ru: виться, извиваться
   en: wind
   freq: 2000
   level: B1
-  decided: {}
+  decided: {ru: 'ruwikt: виться, извиваться (запись ruwikt без форм); enwikt wand — to wind, to squirm, writhe'}
   skip: {}
 - id: v:winden:2
   lemma: winden

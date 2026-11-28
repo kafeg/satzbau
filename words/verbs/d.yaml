@@ -1150,7 +1150,7 @@
   en: to thou
   freq: 15000
   level: B1
-  decided: {}
+  decided: {refl: 'перевод без -ся верен: sich duzen — «обращаться на ты»: возвратный, но проверка видит -ся только в конце'}
   skip: {}
 - id: v:dürfen
   lemma: dürfen

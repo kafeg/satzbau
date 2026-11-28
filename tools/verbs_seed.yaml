@@ -82,7 +82,7 @@ A1:
   schmecken: иметь вкус, быть по вкусу
   beschweren: пожаловаться
   halten: держать, останавливаться
-  setzen: садиться
+  setzen: сажать кого-либо, садиться
   wiegen: весить, взвешивать
   fühlen: чувствовать себя, чувствовать
   # различающие переводы: у глаголов одного уровня первый перевод разный (docs/data-model.md, «Глагол: перевод»)
@@ -106,6 +106,8 @@ A1:
   hören: слышать, слушать
   meinen: иметь в виду, считать
   rechnen: вычислять, считать
+  # возвратные (verb_facts.refl): перевод — возвратным глаголом, как учим «sich …»
+  ärgern: сердиться, злиться
 A2:
   verschwinden: исчезать
   anschauen: рассматривать, смотреть
@@ -310,6 +312,10 @@ A2:
   versenden: рассылать, отправлять
   einnehmen: принять лекарство
   verzeihen: извинять, прощать
+  # возвратные (verb_facts.refl): перевод — возвратным глаголом, как учим «sich …»
+  abmelden: выписываться
+  aufregen: волноваться, возбуждаться
+  entschuldigen: извинять кого-либо, извиняться
 B1:
   bieten: предлагать
   gebären: родить
@@ -332,7 +338,7 @@ B1:
   auslachen: null
   zulassen: позволять
   loswerden: null
-  erweisen: null
+  erweisen: оказываться, обнаруживаться
   ansprechen: заговорить
   bestätigen: подтверждать
   aufbewahren: сохранять
@@ -341,8 +347,8 @@ B1:
   aushalten: терпеть
   auffordern: просить
   unterbrechen: перебивать, прерывать
-  ernähren: питать
-  auskennen: разбираться в чём-либо
+  ernähren: питаться
+  auskennen: разбираться, ориентироваться
   stechen: null
   weglaufen: убежать, убегать
   aufheben: поднять
@@ -356,7 +362,7 @@ B1:
   herauskommen: выходить
   wegwerfen: выбрасывать
   untergehen: заходить, садиться
-  begeben: null
+  begeben: отправляться
   betreffen: касаться
   adoptieren: null
   verbreiten: распространять
@@ -372,7 +378,7 @@ B1:
   bevorzugen: предпочитать
   umgeben: окружать
   übertreiben: преувеличивать
-  umdrehen: null
+  umdrehen: оборачиваться, поворачиваться
   auftauchen: null
   aufziehen: надвигаться
   anzünden: зажигать
@@ -392,7 +398,7 @@ B1:
   anstarren: уставиться
   verhindern: null
   wiedererkennen: null
-  hinsetzen: null
+  hinsetzen: садиться, усаживаться
   zittern: дрожать
   nähern: приближаться
   beschuldigen: обвинять
@@ -403,7 +409,7 @@ B1:
   klauen: стащить
   wenden: меняться
   zögern: колебаться
-  beklagen: жалеть
+  beklagen: жаловаться
   beabsichtigen: намереваться
   schmelzen: null
   zurücktreten: null
@@ -426,7 +432,7 @@ B1:
   schnarchen: храпеть
   blicken: null
   gelangen: добраться
-  fernhalten: держаться в стороне
+  fernhalten: сторониться, держаться в стороне
   abstreiten: null
   gebrauchen: null
   vorgehen: null
@@ -464,7 +470,7 @@ B1:
   nerven: null
   besteigen: null
   durchfallen: провалиться
-  einmischen: вмешивать
+  einmischen: вмешиваться
   reißen: null
   hereinlassen: впускать
   überfahren: null
@@ -539,11 +545,11 @@ B1:
   verachten: презирать
   auftreten: возникать
   zulegen: null
-  einlassen: null
+  einlassen: пуститься, заняться
   erwidern: null
   versterben: скончаться
   erhöhen: повышать
-  befassen: занимать
+  befassen: заниматься
   vornehmen: null
   schiefgehen: null
   vergiften: отравиться
@@ -557,7 +563,7 @@ B1:
   hinfallen: null
   ausdenken: выдумывать
   erraten: угадать
-  aufführen: null
+  aufführen: вести себя, держаться
   durchlesen: прочитать
   zustoßen: null
   erwachen: null
@@ -574,7 +580,7 @@ B1:
   ausschließen: исключать
   auflegen: null
   leiten: руководить
-  erfreuen: null
+  erfreuen: радоваться, наслаждаться
   heulen: null
   beziehen: получать
   betreiben: заниматься
@@ -596,7 +602,7 @@ B1:
   zusammenleben: жить совместно
   sperren: null
   beeinflussen: влиять, повлиять
-  einschließen: null
+  einschließen: запираться, запирать
   befürchten: бояться, опасаться
   ausrutschen: поскользнуться
   anfreunden: null
@@ -693,7 +699,7 @@ B1:
   ernten: пожинать
   aufbauen: построить
   entführen: похитить
-  vergewissern: null
+  vergewissern: убеждаться
   spuken: null
   wundern: удивлять
   vorbeifahren: проезжать мимо
@@ -795,7 +801,7 @@ B1:
   hacken: рубить, колоть
   durchkommen: null
   einfangen: null
-  verständigen: null
+  verständigen: договариваться, объясняться
   antreten: null
   besaufen: null
   fallenlassen: null
@@ -827,7 +833,7 @@ B1:
   freihalten: null
   necken: дразнить
   absehen: null
-  niederlassen: null
+  niederlassen: селиться, садиться
   einstürzen: null
   opfern: пожертвовать
   rauskommen: null
@@ -915,7 +921,7 @@ B1:
   herumlaufen: бегать
   ausrauben: null
   lecken: null
-  wehren: null
+  wehren: защищаться, обороняться
   hinuntergehen: null
   verlorengehen: null
   anrichten: null
@@ -977,7 +983,7 @@ B1:
   gönnen: null
   blockieren: null
   verweisen: null
-  fertigmachen: null
+  fertigmachen: подготавливаться
   erforschen: изучать
   ausstrecken: вытянуться
   jucken: null
@@ -1027,7 +1033,7 @@ B1:
   umkehren: null
   bereden: null
   wegwollen: null
-  hingeben: null
+  hingeben: отдаваться, предаваться
   abkühlen: null
   verschlagen: null
   vorsehen: null
@@ -1170,7 +1176,7 @@ B1:
   verdrießen: null
   weichen: null
   werben: null
-  winden: null
+  winden: виться, извиваться
   wringen: null
   wägen: null
   # оба ряда форм (saugte/sog) и слабое Präteritum с сильным Partizip II (mahlte — gemahlen) — тоже таблица
@@ -1183,4 +1189,6 @@ B1:
   schnauben: null
   spalten: null
   weben: null
+  # возвратные (verb_facts.refl): перевод — возвратным глаголом, как учим «sich …»
+  vorbereiten: подготовиться, готовить
 # gebären: B1 — ранг Tatoeba 119 — почти весь от «geboren» (ich bin geboren); спряжение gebären — B1

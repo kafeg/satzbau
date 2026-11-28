@@ -757,7 +757,7 @@
   en: pay, be worth it
   freq: 3000
   level: B1
-  decided: {}
+  decided: {refl: 'перевод без -ся верен: sich lohnen — «стоить (того)»'}
   skip: {}
 - id: v:losfahren
   lemma: losfahren
