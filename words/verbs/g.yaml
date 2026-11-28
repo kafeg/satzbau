@@ -1,3 +1,26 @@
+- id: v:garantieren
+  lemma: garantieren
+  pres:
+  - [garantiere]
+  - [garantierst]
+  - [garantiert]
+  - [garantieren]
+  - [garantiert]
+  - [garantieren]
+  past: [garantierte]
+  pp: [garantiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [garantiere, garantier]
+  - [garantiert]
+  - [garantieren Sie]
+  ru: гарантировать
+  en: guarantee
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:geben
   lemma: geben
   pres:
@@ -19,6 +42,29 @@
   en: give
   freq: 100
   level: A1
+  decided: {}
+  skip: {}
+- id: v:gebrauchen
+  lemma: gebrauchen
+  pres:
+  - [gebrauche]
+  - [gebrauchst]
+  - [gebraucht]
+  - [gebrauchen]
+  - [gebraucht]
+  - [gebrauchen]
+  past: [gebrauchte]
+  pp: [gebraucht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [gebrauche]
+  - [gebraucht]
+  - [gebrauchen Sie]
+  ru: пользоваться, употреблять
+  en: use
+  freq: 2000
+  level: B1
   decided: {}
   skip: {}
 - id: v:gebären
@@ -90,6 +136,52 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:gefrieren
+  lemma: gefrieren
+  pres:
+  - [gefriere]
+  - [gefrierst]
+  - [gefriert]
+  - [gefrieren]
+  - [gefriert]
+  - [gefrieren]
+  past: [gefror]
+  pp: [gefroren]
+  aux: [sein]
+  sep: false
+  imp:
+  - [gefrier, gefriere]
+  - [gefriert]
+  - [gefrieren Sie]
+  ru: замерзать
+  en: freeze
+  freq: 14000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:gegenüberstehen
+  lemma: gegenüberstehen
+  pres:
+  - [stehe gegenüber]
+  - [stehst gegenüber]
+  - [steht gegenüber]
+  - [stehen gegenüber]
+  - [steht gegenüber]
+  - [stehen gegenüber]
+  past: [stand gegenüber]
+  pp: [gegenübergestanden]
+  aux: [haben]
+  sep: true
+  imp:
+  - [steh gegenüber, stehe gegenüber]
+  - [steht gegenüber]
+  - [stehen Sie gegenüber]
+  ru: стоять против, противостоять
+  en: to face
+  freq: 13000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:gehen
   lemma: gehen
   pres:
@@ -113,6 +205,29 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:gehorchen
+  lemma: gehorchen
+  pres:
+  - [gehorche]
+  - [gehorchst]
+  - [gehorcht]
+  - [gehorchen]
+  - [gehorcht]
+  - [gehorchen]
+  past: [gehorchte]
+  pp: [gehorcht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [gehorche, gehorch]
+  - [gehorcht]
+  - [gehorchen Sie]
+  ru: слушаться
+  en: obey
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:gehören
   lemma: gehören
   pres:
@@ -134,6 +249,29 @@
   en: belong
   freq: 400
   level: A1
+  decided: {}
+  skip: {}
+- id: v:gelangen
+  lemma: gelangen
+  pres:
+  - [gelange]
+  - [gelangst]
+  - [gelangt]
+  - [gelangen]
+  - [gelangt]
+  - [gelangen]
+  past: [gelangte]
+  pp: [gelangt]
+  aux: [sein]
+  sep: false
+  imp:
+  - [gelang, gelange]
+  - [gelangt]
+  - [gelangen Sie]
+  ru: добраться
+  en: reach, attain
+  freq: 4000
+  level: B1
   decided: {}
   skip: {}
 - id: v:gelingen
@@ -205,6 +343,29 @@
   level: B1
   decided: {}
   skip: {}
+- id: v:genügen
+  lemma: genügen
+  pres:
+  - [genüge]
+  - [genügst]
+  - [genügt]
+  - [genügen]
+  - [genügt]
+  - [genügen]
+  past: [genügte]
+  pp: [genügt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [genüge, genüg]
+  - [genügt]
+  - [genügen Sie]
+  ru: хватать, быть достаточным
+  en: suffice
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:geraten
   lemma: geraten
   pres:
@@ -251,6 +412,52 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:gestatten
+  lemma: gestatten
+  pres:
+  - [gestatte]
+  - [gestattest]
+  - [gestattet]
+  - [gestatten]
+  - [gestattet]
+  - [gestatten]
+  past: [gestattete]
+  pp: [gestattet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [gestatte]
+  - [gestattet]
+  - [gestatten Sie]
+  ru: позволять, разрешать
+  en: permit, allow
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:gestehen
+  lemma: gestehen
+  pres:
+  - [gestehe]
+  - [gestehst]
+  - [gesteht]
+  - [gestehen]
+  - [gesteht]
+  - [gestehen]
+  past: [gestand]
+  pp: [gestanden]
+  aux: [haben]
+  sep: false
+  imp:
+  - [gestehe]
+  - [gesteht]
+  - [gestehen Sie]
+  ru: признавать
+  en: confess, admit
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:gewinnen
   lemma: gewinnen
   pres:
@@ -272,6 +479,29 @@
   en: win
   freq: 600
   level: A1
+  decided: {}
+  skip: {}
+- id: v:gewähren
+  lemma: gewähren
+  pres:
+  - [gewähre]
+  - [gewährst]
+  - [gewährt]
+  - [gewähren]
+  - [gewährt]
+  - [gewähren]
+  past: [gewährte]
+  pp: [gewährt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [gewähre]
+  - [gewährt]
+  - [gewähren Sie]
+  ru: предоставлять
+  en: grant
+  freq: 5000
+  level: B1
   decided: {}
   skip: {}
 - id: v:gewöhnen
@@ -343,6 +573,52 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:gleichen
+  lemma: gleichen
+  pres:
+  - [gleiche]
+  - [gleichst]
+  - [gleicht]
+  - [gleichen]
+  - [gleicht]
+  - [gleichen]
+  past: [glich]
+  pp: [geglichen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [gleiche]
+  - [gleicht]
+  - [gleichen Sie]
+  ru: устар. выравнивать, ровнять
+  en: closely resemble
+  freq: 400
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:glänzen
+  lemma: glänzen
+  pres:
+  - [glänze]
+  - [glänzt]
+  - [glänzt]
+  - [glänzen]
+  - [glänzt]
+  - [glänzen]
+  past: [glänzte]
+  pp: [geglänzt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [glänze, glänz]
+  - [glänzt]
+  - [glänzen Sie]
+  ru: блестеть
+  en: glare, glitter
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:glätten
   lemma: glätten
   pres:
@@ -363,6 +639,29 @@
   ru: диал. разглаживать, гладить
   en: smooth, unwrinkle
   freq: 17000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:graben
+  lemma: graben
+  pres:
+  - [grabe]
+  - [gräbst]
+  - [gräbt]
+  - [graben]
+  - [grabt]
+  - [graben]
+  past: [grub]
+  pp: [gegraben]
+  aux: [haben]
+  sep: false
+  imp:
+  - [grab, grabe]
+  - [grabt]
+  - [graben Sie]
+  ru: рыть, копать
+  en: dig
+  freq: 2000
   level: B1
   decided: {}
   skip: {}
@@ -387,6 +686,121 @@
   en: congratulate
   freq: 3000
   level: A1
+  decided: {}
+  skip: {}
+- id: v:greifen
+  lemma: greifen
+  pres:
+  - [greife]
+  - [greifst]
+  - [greift]
+  - [greifen]
+  - [greift]
+  - [greifen]
+  past: [griff]
+  pp: [gegriffen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [greife, greif]
+  - [greift]
+  - [greifen Sie]
+  ru: хватать
+  en: grab, seize
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:grenzen
+  lemma: grenzen
+  pres:
+  - [grenze]
+  - [grenzt]
+  - [grenzt]
+  - [grenzen]
+  - [grenzt]
+  - [grenzen]
+  past: [grenzte]
+  pp: [gegrenzt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [grenze]
+  - [grenzt]
+  - [grenzen Sie]
+  ru: граничить
+  en: abut
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:grillen
+  lemma: grillen
+  pres:
+  - [grille]
+  - [grillst]
+  - [grillt]
+  - [grillen]
+  - [grillt]
+  - [grillen]
+  past: [grillte]
+  pp: [gegrillt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [grille, grill]
+  - [grillt]
+  - [grillen Sie]
+  ru: поджаривать
+  en: barbecue, grill
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:großziehen
+  lemma: großziehen
+  pres:
+  - [ziehe groß]
+  - [ziehst groß]
+  - [zieht groß]
+  - [ziehen groß]
+  - [zieht groß]
+  - [ziehen groß]
+  past: [zog groß]
+  pp: [großgezogen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [zieh groß, ziehe groß]
+  - [zieht groß]
+  - [ziehen Sie groß]
+  ru: воспитывать, растить
+  en: educate, nurse
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:gründen
+  lemma: gründen
+  pres:
+  - [gründe]
+  - [gründest]
+  - [gründet]
+  - [gründen]
+  - [gründet]
+  - [gründen]
+  past: [gründete]
+  pp: [gegründet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [gründe, gründ]
+  - [gründet]
+  - [gründen Sie]
+  ru: основывать
+  en: found
+  freq: 2000
+  level: B1
   decided: {}
   skip: {}
 - id: v:grüßen
@@ -433,5 +847,97 @@
   en: look
   freq: 900
   level: A2
+  decided: {}
+  skip: {}
+- id: v:gutgehen
+  lemma: gutgehen
+  pres:
+  - []
+  - []
+  - [geht gut]
+  - []
+  - []
+  - [gehen gut]
+  past: [ging gut]
+  pp: [gutgegangen]
+  aux: [sein]
+  sep: true
+  imp:
+  - []
+  - []
+  - []
+  ru: быть в порядке
+  en: to go well, to be fine
+  freq: 12000
+  level: B1
+  decided: {ru: 'llm:claude-opus-5-5:2026-11-28 — в словарях перевода нет'}
+  skip: {}
+- id: v:guttun
+  lemma: guttun
+  pres:
+  - [tue gut]
+  - [tust gut]
+  - [tut gut]
+  - [tun gut]
+  - [tut gut]
+  - [tun gut]
+  past: [tat gut]
+  pp: [gutgetan]
+  aux: [haben]
+  sep: true
+  imp:
+  - [tu gut, tue gut]
+  - [tut gut]
+  - [tun Sie gut]
+  ru: делать ], ] пользу
+  en: do good
+  freq: 10000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:gähnen
+  lemma: gähnen
+  pres:
+  - [gähne]
+  - [gähnst]
+  - [gähnt]
+  - [gähnen]
+  - [gähnt]
+  - [gähnen]
+  past: [gähnte]
+  pp: [gegähnt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [gähne]
+  - [gähnt]
+  - [gähnen Sie]
+  ru: зевать
+  en: yawn
+  freq: 11000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:gönnen
+  lemma: gönnen
+  pres:
+  - [gönne]
+  - [gönnst]
+  - [gönnt]
+  - [gönnen]
+  - [gönnt]
+  - [gönnen]
+  past: [gönnte]
+  pp: [gegönnt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [gönne]
+  - [gönnt]
+  - [gönnen Sie]
+  ru: позволить себе
+  en: afford, allow
+  freq: 5000
+  level: B1
   decided: {}
   skip: {}

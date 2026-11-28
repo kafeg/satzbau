@@ -67,6 +67,144 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:nachgehen
+  lemma: nachgehen
+  pres:
+  - [gehe nach]
+  - [gehst nach]
+  - [geht nach]
+  - [gehen nach]
+  - [geht nach]
+  - [gehen nach]
+  past: [ging nach]
+  pp: [nachgegangen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [geh nach, gehe nach]
+  - [geht nach]
+  - [gehen Sie nach]
+  ru: отставать, следовать
+  en: follow
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:nachkommen
+  lemma: nachkommen
+  pres:
+  - [komme nach]
+  - [kommst nach]
+  - [kommt nach]
+  - [kommen nach]
+  - [kommt nach]
+  - [kommen nach]
+  past: [kam nach]
+  pp: [nachgekommen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [komm nach, komme nach]
+  - [kommt nach]
+  - [kommen Sie nach]
+  ru: следовать
+  en: come, come on
+  freq: 8000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:nachlassen
+  lemma: nachlassen
+  pres:
+  - [lasse nach]
+  - [lässt nach]
+  - [lässt nach]
+  - [lassen nach]
+  - [lasst nach]
+  - [lassen nach]
+  past: [ließ nach]
+  pp: [nachgelassen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [lasse nach]
+  - [lasst nach]
+  - [lassen Sie nach]
+  ru: ослабевать, спадать
+  en: abate, subside
+  freq: 10000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:nachmachen
+  lemma: nachmachen
+  pres:
+  - [mache nach]
+  - [machst nach]
+  - [macht nach]
+  - [machen nach]
+  - [macht nach]
+  - [machen nach]
+  past: [machte nach]
+  pp: [nachgemacht]
+  aux: [haben]
+  sep: true
+  imp:
+  - [mach nach, mache nach]
+  - [macht nach]
+  - [machen Sie nach]
+  ru: подражать, подделывать
+  en: imitate
+  freq: 12000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:nachschauen
+  lemma: nachschauen
+  pres:
+  - [schaue nach]
+  - [schaust nach]
+  - [schaut nach]
+  - [schauen nach]
+  - [schaut nach]
+  - [schauen nach]
+  past: [schaute nach]
+  pp: [nachgeschaut]
+  aux: [haben]
+  sep: true
+  imp:
+  - [schau nach, schaue nach]
+  - [schaut nach]
+  - [schauen Sie nach]
+  ru: смотреть, глядеть
+  en: check up
+  freq: 11000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:nachschlagen
+  lemma: nachschlagen
+  pres:
+  - [schlage nach]
+  - [schlägst nach]
+  - [schlägt nach]
+  - [schlagen nach]
+  - [schlagt nach]
+  - [schlagen nach]
+  past: [schlug nach]
+  pp: [nachgeschlagen]
+  aux: [haben, sein]
+  sep: true
+  imp:
+  - [schlag nach]
+  - [schlagt nach]
+  - [schlagen Sie nach]
+  ru: справляться, отыскивать
+  en: look up, consult
+  freq: 16000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:nachsehen
   lemma: nachsehen
   pres:
@@ -110,6 +248,52 @@
   ru: доказать, подтвердить
   en: prove
   freq: 11000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:nahestehen
+  lemma: nahestehen
+  pres:
+  - [stehe nahe]
+  - [stehst nahe]
+  - [steht nahe]
+  - [stehen nahe]
+  - [steht nahe]
+  - [stehen nahe]
+  past: [stand nahe]
+  pp: [nahegestanden]
+  aux: [haben, sein]
+  sep: true
+  imp:
+  - [steh nahe, stehe nahe]
+  - [steht nahe]
+  - [stehen Sie nahe]
+  ru: быть близким, быть близким другом
+  en: to be close to
+  freq: 15000
+  level: B1
+  decided: {en: 'llm:claude-opus-5-5:2026-11-28 — в словарях перевода нет'}
+  skip: {}
+- id: v:necken
+  lemma: necken
+  pres:
+  - [necke]
+  - [neckst]
+  - [neckt]
+  - [necken]
+  - [neckt]
+  - [necken]
+  past: [neckte]
+  pp: [geneckt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [necke]
+  - [neckt]
+  - [necken Sie]
+  ru: дразнить
+  en: tease, engage in banter
+  freq: 14000
   level: B1
   decided: {}
   skip: {}
@@ -182,6 +366,168 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:nerven
+  lemma: nerven
+  pres:
+  - [nerve]
+  - [nervst]
+  - [nervt]
+  - [nerven]
+  - [nervt]
+  - [nerven]
+  past: [nervte]
+  pp: [genervt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [nerve]
+  - [nervt]
+  - [nerven Sie]
+  ru: действовать на нервы, нервировать
+  en: bug, annoy
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:nicken
+  lemma: nicken
+  sense: кивать / кивнуть
+  pres:
+  - [nicke]
+  - [nickst]
+  - [nickt]
+  - [nicken]
+  - [nickt]
+  - [nicken]
+  past: [nickte]
+  pp: [genickt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [nick, nicke]
+  - [nickt]
+  - [nicken Sie]
+  ru: кивать / кивнуть
+  en: nod
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:nicken:2
+  lemma: nicken
+  pres:
+  - [nicke]
+  - [nickst]
+  - [nickt]
+  - [nicken]
+  - [nickt]
+  - [nicken]
+  past: [nickte]
+  pp: [genickt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [nick, nicke]
+  - [nickt]
+  - [nicken Sie]
+  ru: null
+  en: nap, nod
+  freq: 2000
+  level: null
+  decided: {}
+  skip: {}
+- id: v:nicken:3
+  lemma: nicken
+  pres:
+  - [nicke]
+  - [nickst]
+  - [nickt]
+  - [nicken]
+  - [nickt]
+  - [nicken]
+  past: [nickte]
+  pp: [genickt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [nick, nicke]
+  - [nickt]
+  - [nicken Sie]
+  ru: null
+  en: null
+  freq: 2000
+  level: null
+  decided: {}
+  skip: {}
+- id: v:niederlassen
+  lemma: niederlassen
+  pres:
+  - [lasse nieder]
+  - [lässt nieder]
+  - [lässt nieder]
+  - [lassen nieder]
+  - [lasst nieder]
+  - [lassen nieder]
+  past: [ließ nieder]
+  pp: [niedergelassen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [lass nieder, lasse nieder]
+  - [lasst nieder]
+  - [lassen Sie nieder]
+  ru: спускать, опускать
+  en: lower, let down
+  freq: 11000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:niederlegen
+  lemma: niederlegen
+  pres:
+  - [lege nieder]
+  - [legst nieder]
+  - [legt nieder]
+  - [legen nieder]
+  - [legt nieder]
+  - [legen nieder]
+  past: [legte nieder]
+  pp: [niedergelegt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [leg nieder, lege nieder]
+  - [legt nieder]
+  - [legen Sie nieder]
+  ru: класть, положить
+  en: lie down
+  freq: 15000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:niederschlagen
+  lemma: niederschlagen
+  pres:
+  - [schlage nieder]
+  - [schlägst nieder]
+  - [schlägt nieder]
+  - [schlagen nieder]
+  - [schlagt nieder]
+  - [schlagen nieder]
+  past: [schlug nieder]
+  pp: [niedergeschlagen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [schlag nieder, schlage nieder]
+  - [schlagt nieder]
+  - [schlagen Sie nieder]
+  ru: влиять, воздействовать
+  en: fall
+  freq: 10000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:nieseln
   lemma: nieseln
   pres:
@@ -203,6 +549,75 @@
   en: drizzle
   freq: null
   level: A2
+  decided: {}
+  skip: {}
+- id: v:niesen
+  lemma: niesen
+  pres:
+  - [niese]
+  - [niest]
+  - [niest]
+  - [niesen]
+  - [niest]
+  - [niesen]
+  past: [nieste]
+  pp: [geniest]
+  aux: [haben]
+  sep: false
+  imp:
+  - [niese, nies]
+  - [niest]
+  - [niesen Sie]
+  ru: чихать
+  en: sneeze
+  freq: 8000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:nippen
+  lemma: nippen
+  pres:
+  - [nippe]
+  - [nippst]
+  - [nippt]
+  - [nippen]
+  - [nippt]
+  - [nippen]
+  past: [nippte]
+  pp: [genippt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [nipp, nippe]
+  - [nippt]
+  - [nippen Sie]
+  ru: пить  маленькими глотками, сделать небольшой глоток
+  en: sip
+  freq: 25000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:notieren
+  lemma: notieren
+  pres:
+  - [notiere]
+  - [notierst]
+  - [notiert]
+  - [notieren]
+  - [notiert]
+  - [notieren]
+  past: [notierte]
+  pp: [notiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [notiere, notier]
+  - [notiert]
+  - [notieren Sie]
+  ru: отмечать
+  en: make a note, note down
+  freq: 6000
+  level: B1
   decided: {}
   skip: {}
 - id: v:nutzen
@@ -248,6 +663,52 @@
   ru: шить
   en: stitch, sew
   freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:nähern
+  lemma: nähern
+  pres:
+  - [nähere]
+  - [näherst]
+  - [nähert]
+  - [nähern]
+  - [nähert]
+  - [nähern]
+  past: [näherte]
+  pp: [genähert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [nähere]
+  - [nähert]
+  - [nähern Sie]
+  ru: приближаться
+  en: to approach
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:nützen
+  lemma: nützen
+  pres:
+  - [nütze]
+  - [nützt]
+  - [nützt]
+  - [nützen]
+  - [nützt]
+  - [nützen]
+  past: [nützte]
+  pp: [genützt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [nütze]
+  - [nützt]
+  - [nützen Sie]
+  ru: использовать
+  en: use
+  freq: 3000
   level: B1
   decided: {}
   skip: {}

@@ -21,6 +21,54 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:hacken
+  lemma: hacken
+  sense: рубить
+  pres:
+  - [hacke]
+  - [hackst]
+  - [hackt]
+  - [hacken]
+  - [hackt]
+  - [hacken]
+  past: [hackte]
+  pp: [gehackt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [hack, hacke]
+  - [hackt]
+  - [hacken Sie]
+  ru: рубить, колоть
+  en: hoe
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:hacken:2
+  lemma: hacken
+  sense: взламывать
+  pres:
+  - [hacke]
+  - [hackst]
+  - [hackt]
+  - [hacken]
+  - [hackt]
+  - [hacken]
+  past: [hackte]
+  pp: [gehackt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [hacke, hack]
+  - [hackt]
+  - [hacken Sie]
+  ru: взламывать
+  en: hack
+  freq: 4000
+  level: null
+  decided: {}
+  skip: {}
 - id: v:haften
   lemma: haften
   sense: нести ответственность
@@ -207,6 +255,29 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:hauen
+  lemma: hauen
+  pres:
+  - [haue]
+  - [haust]
+  - [haut]
+  - [hauen]
+  - [haut]
+  - [hauen]
+  past: [haute, hieb]
+  pp: [gehauen, gehaut]
+  aux: [haben]
+  sep: false
+  imp:
+  - [hau, haue]
+  - [haut]
+  - [hauen Sie]
+  ru: бить, ударять
+  en: hit, to beat
+  freq: 1000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:heben
   lemma: heben
   pres:
@@ -230,6 +301,29 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:hegen
+  lemma: hegen
+  pres:
+  - [hege]
+  - [hegst]
+  - [hegt]
+  - [hegen]
+  - [hegt]
+  - [hegen]
+  past: [hegte]
+  pp: [gehegt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [heg, hege]
+  - [hegt]
+  - [hegen Sie]
+  ru: оберегать, лелеять
+  en: cherish, preserve
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:heilen
   lemma: heilen
   pres:
@@ -250,6 +344,52 @@
   ru: вылечивать
   en: heal, cure
   freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:heimgehen
+  lemma: heimgehen
+  pres:
+  - [gehe heim]
+  - [gehst heim]
+  - [geht heim]
+  - [gehen heim]
+  - [geht heim]
+  - [gehen heim]
+  past: [ging heim]
+  pp: [heimgegangen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [gehe heim]
+  - [geht heim]
+  - [gehen Sie heim]
+  ru: возвращаться домой, разойтись по домам
+  en: to go home
+  freq: 10000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:heimkommen
+  lemma: heimkommen
+  pres:
+  - [komme heim]
+  - [kommst heim]
+  - [kommt heim]
+  - [kommen heim]
+  - [kommt heim]
+  - [kommen heim]
+  past: [kam heim]
+  pp: [heimgekommen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [komm heim, komme heim]
+  - [kommt heim]
+  - [kommen Sie heim]
+  ru: возвращаться домой
+  en: to come home
+  freq: 6000
   level: B1
   decided: {}
   skip: {}
@@ -369,6 +509,52 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:herankommen
+  lemma: herankommen
+  pres:
+  - [komme heran]
+  - [kommst heran]
+  - [kommt heran]
+  - [kommen heran]
+  - [kommt heran]
+  - [kommen heran]
+  past: [kam heran]
+  pp: [herangekommen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [komm heran]
+  - [kommt heran]
+  - [kommen Sie heran]
+  ru: подходить, приближаться
+  en: approach, come close
+  freq: 11000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:herausbekommen
+  lemma: herausbekommen
+  pres:
+  - [bekomme heraus]
+  - [bekommst heraus]
+  - [bekommt heraus]
+  - [bekommen heraus]
+  - [bekommt heraus]
+  - [bekommen heraus]
+  past: [bekam heraus]
+  pp: [herausbekommen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [bekomm heraus, bekomme heraus]
+  - [bekommt heraus]
+  - [bekommen Sie heraus]
+  ru: вытащить, извлечь
+  en: get something out, remove something
+  freq: 10000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:herausfinden
   lemma: herausfinden
   pres:
@@ -390,6 +576,144 @@
   en: find out, discover
   freq: 700
   level: A2
+  decided: {}
+  skip: {}
+- id: v:herausfordern
+  lemma: herausfordern
+  pres:
+  - [fordere heraus]
+  - [forderst heraus]
+  - [fordert heraus]
+  - [fordern heraus]
+  - [fordert heraus]
+  - [fordern heraus]
+  past: [forderte heraus]
+  pp: [herausgefordert]
+  aux: [haben]
+  sep: true
+  imp:
+  - [fordere heraus, forder heraus]
+  - [fordert heraus]
+  - [fordern Sie heraus]
+  ru: вызывать, бросить вызов
+  en: provoke
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:herausgeben
+  lemma: herausgeben
+  pres:
+  - [gebe heraus]
+  - [gibst heraus]
+  - [gibt heraus]
+  - [geben heraus]
+  - [gebt heraus]
+  - [geben heraus]
+  past: [gab heraus]
+  pp: [herausgegeben]
+  aux: [haben]
+  sep: true
+  imp:
+  - [gib heraus]
+  - [gebt heraus]
+  - [geben Sie heraus]
+  ru: издавать
+  en: publish, release
+  freq: 13000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:herauskommen
+  lemma: herauskommen
+  pres:
+  - [komme heraus]
+  - [kommst heraus]
+  - [kommt heraus]
+  - [kommen heraus]
+  - [kommt heraus]
+  - [kommen heraus]
+  past: [kam heraus]
+  pp: [herausgekommen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [komm heraus]
+  - [kommt heraus]
+  - [kommen Sie heraus]
+  ru: выходить
+  en: come out
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:herausnehmen
+  lemma: herausnehmen
+  pres:
+  - [nehme heraus]
+  - [nimmst heraus]
+  - [nimmt heraus]
+  - [nehmen heraus]
+  - [nehmt heraus]
+  - [nehmen heraus]
+  past: [nahm heraus]
+  pp: [herausgenommen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [nimm heraus]
+  - [nehmt heraus]
+  - [nehmen Sie heraus]
+  ru: вынимать
+  en: take out, unbag
+  freq: 17000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:herausstellen
+  lemma: herausstellen
+  pres:
+  - [stelle heraus]
+  - [stellst heraus]
+  - [stellt heraus]
+  - [stellen heraus]
+  - [stellt heraus]
+  - [stellen heraus]
+  past: [stellte heraus]
+  pp: [herausgestellt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [stell heraus, stelle heraus]
+  - [stellt heraus]
+  - [stellen Sie heraus]
+  ru: оказываться
+  en: come to light, turn out
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:herbringen
+  lemma: herbringen
+  pres:
+  - [bringe her]
+  - [bringst her]
+  - [bringt her]
+  - [bringen her]
+  - [bringt her]
+  - [bringen her]
+  past: [brachte her]
+  pp: [hergebracht]
+  aux: [haben]
+  sep: true
+  imp:
+  - [bring her, bringe her]
+  - [bringt her]
+  - [bringen Sie her]
+  ru: приносить, приводить
+  en: bring, get
+  freq: 3000
+  level: B1
   decided: {}
   skip: {}
 - id: v:hereinkommen
@@ -414,6 +738,52 @@
   freq: 6000
   level: A2
   decided: {}
+  skip: {}
+- id: v:hereinlassen
+  lemma: hereinlassen
+  pres:
+  - [lasse herein]
+  - [lässt herein]
+  - [lässt herein]
+  - [lassen herein]
+  - [lasst herein]
+  - [lassen herein]
+  past: [ließ herein]
+  pp: [hereingelassen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [lass herein, lasse herein]
+  - [lasst herein]
+  - [lassen Sie herein]
+  ru: впускать
+  en: let in
+  freq: 17000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:herhaben
+  lemma: herhaben
+  pres:
+  - [habe her]
+  - [hast her]
+  - [hat her]
+  - [haben her]
+  - [habt her]
+  - [haben her]
+  past: [hatte her]
+  pp: [hergehabt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [hab her, habe her]
+  - [habt her]
+  - [haben Sie her]
+  ru: взять, достать
+  en: to have got from
+  freq: 21000
+  level: B1
+  decided: {en: 'llm:claude-opus-5-5:2026-11-28 — в словарях перевода нет'}
   skip: {}
 - id: v:herkommen
   lemma: herkommen
@@ -484,6 +854,167 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:herumführen
+  lemma: herumführen
+  pres:
+  - [führe herum]
+  - [führst herum]
+  - [führt herum]
+  - [führen herum]
+  - [führt herum]
+  - [führen herum]
+  past: [führte herum]
+  pp: [herumgeführt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [führe herum, führ herum]
+  - [führt herum]
+  - [führen Sie herum]
+  ru: водить
+  en: to show around
+  freq: 16000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:herumkommandieren
+  lemma: herumkommandieren
+  pres:
+  - [kommandiere herum]
+  - [kommandierst herum]
+  - [kommandiert herum]
+  - [kommandieren herum]
+  - [kommandiert herum]
+  - [kommandieren herum]
+  past: [kommandierte herum]
+  pp: [herumkommandiert]
+  aux: [haben]
+  sep: true
+  imp:
+  - [kommandier herum]
+  - [kommandiert herum]
+  - [kommandieren Sie herum]
+  ru: неодобр. раздавать приказы, хозяйничать
+  en: boss around
+  freq: 18000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:herumlaufen
+  lemma: herumlaufen
+  pres:
+  - [laufe herum]
+  - [läufst herum]
+  - [läuft herum]
+  - [laufen herum]
+  - [lauft herum]
+  - [laufen herum]
+  past: [lief herum]
+  pp: [herumgelaufen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [lauf herum, laufe herum]
+  - [lauft herum]
+  - [laufen Sie herum]
+  ru: бегать
+  en: to wander
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:herumsitzen
+  lemma: herumsitzen
+  pres:
+  - [sitze herum]
+  - [sitzt herum]
+  - [sitzt herum]
+  - [sitzen herum]
+  - [sitzt herum]
+  - [sitzen herum]
+  past: [saß herum]
+  pp: [herumgesessen]
+  aux: [haben, sein]
+  sep: true
+  imp:
+  - [sitz herum, sitze herum]
+  - [sitzt herum]
+  - [sitzen Sie herum]
+  ru: сидеть
+  en: sit around
+  freq: 9000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:herumtreiben
+  lemma: herumtreiben
+  pres:
+  - [treibe herum]
+  - [treibst herum]
+  - [treibt herum]
+  - [treiben herum]
+  - [treibt herum]
+  - [treiben herum]
+  past: [trieb herum]
+  pp: [herumgetrieben]
+  aux: [haben]
+  sep: true
+  imp:
+  - [treib herum, treibe herum]
+  - [treibt herum]
+  - [treiben Sie herum]
+  ru: разг. шляться, шататься
+  en: run around, hang around
+  freq: 15000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:herunterfallen
+  lemma: herunterfallen
+  pres:
+  - [falle herunter]
+  - [fällst herunter]
+  - [fällt herunter]
+  - [fallen herunter]
+  - [fallt herunter]
+  - [fallen herunter]
+  past: [fiel herunter]
+  pp: [heruntergefallen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [fall herunter, falle herunter]
+  - [fallt herunter]
+  - [fallen Sie herunter]
+  ru: падать
+  en: fall
+  freq: 20000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:herunterkommen
+  lemma: herunterkommen
+  pres:
+  - [komme herunter]
+  - [kommst herunter]
+  - [kommt herunter]
+  - [kommen herunter]
+  - [kommt herunter]
+  - [kommen herunter]
+  past: [kam herunter]
+  pp: [heruntergekommen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [komm herunter]
+  - [kommt herunter]
+  - [kommen Sie herunter]
+  ru: спускаться
+  en: come down
+  freq: 17000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:herunterladen
   lemma: herunterladen
   pres:
@@ -505,6 +1036,75 @@
   en: download
   freq: 17000
   level: A2
+  decided: {}
+  skip: {}
+- id: v:hervorkommen
+  lemma: hervorkommen
+  pres:
+  - [komme hervor]
+  - [kommst hervor]
+  - [kommt hervor]
+  - [kommen hervor]
+  - [kommt hervor]
+  - [kommen hervor]
+  past: [kam hervor]
+  pp: [hervorgekommen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [komm hervor]
+  - [kommt hervor]
+  - [kommen Sie hervor]
+  ru: проявляться, выступать наружу
+  en: to come out
+  freq: 34000
+  level: B1
+  decided: {en: 'llm:claude-opus-5-5:2026-11-28 — в словарях перевода нет'}
+  skip: {}
+- id: v:hervorrufen
+  lemma: hervorrufen
+  pres:
+  - [rufe hervor]
+  - [rufst hervor]
+  - [ruft hervor]
+  - [rufen hervor]
+  - [ruft hervor]
+  - [rufen hervor]
+  past: [rief hervor]
+  pp: [hervorgerufen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [ruf hervor, rufe hervor]
+  - [ruft hervor]
+  - [rufen Sie hervor]
+  ru: вызывать
+  en: cause, elicit
+  freq: 10000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:heulen
+  lemma: heulen
+  pres:
+  - [heule]
+  - [heulst]
+  - [heult]
+  - [heulen]
+  - [heult]
+  - [heulen]
+  past: [heulte]
+  pp: [geheult]
+  aux: [haben]
+  sep: false
+  imp:
+  - [heule, heul]
+  - [heult]
+  - [heulen Sie]
+  ru: выть
+  en: hoot, howl
+  freq: 2000
+  level: B1
   decided: {}
   skip: {}
 - id: v:hierbleiben
@@ -530,6 +1130,190 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:hinaufgehen
+  lemma: hinaufgehen
+  pres:
+  - [gehe hinauf]
+  - [gehst hinauf]
+  - [geht hinauf]
+  - [gehen hinauf]
+  - [geht hinauf]
+  - [gehen hinauf]
+  past: [ging hinauf]
+  pp: [hinaufgegangen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [geh hinauf, gehe hinauf]
+  - [geht hinauf]
+  - [gehen Sie hinauf]
+  ru: подниматься
+  en: go up
+  freq: 30000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:hinausgehen
+  lemma: hinausgehen
+  pres:
+  - [gehe hinaus]
+  - [gehst hinaus]
+  - [geht hinaus]
+  - [gehen hinaus]
+  - [geht hinaus]
+  - [gehen hinaus]
+  past: [ging hinaus]
+  pp: [hinausgegangen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [geh hinaus, gehe hinaus]
+  - [geht hinaus]
+  - [gehen Sie hinaus]
+  ru: выходить
+  en: go out
+  freq: 12000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:hinbringen
+  lemma: hinbringen
+  pres:
+  - [bringe hin]
+  - [bringst hin]
+  - [bringt hin]
+  - [bringen hin]
+  - [bringt hin]
+  - [bringen hin]
+  past: [brachte hin]
+  pp: [hingebracht]
+  aux: [haben]
+  sep: true
+  imp:
+  - [bring hin, bringe hin]
+  - [bringt hin]
+  - [bringen Sie hin]
+  ru: относить, отвозить
+  en: to take there
+  freq: 5000
+  level: B1
+  decided: {en: 'llm:claude-opus-5-5:2026-11-28 — в словарях перевода нет'}
+  skip: {}
+- id: v:hindern
+  lemma: hindern
+  pres:
+  - [hindere]
+  - [hinderst]
+  - [hindert]
+  - [hindern]
+  - [hindert]
+  - [hindern]
+  past: [hinderte]
+  pp: [gehindert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [hindere, hinder]
+  - [hindert]
+  - [hindern Sie]
+  ru: мешать
+  en: prevent
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:hineingehen
+  lemma: hineingehen
+  pres:
+  - [gehe hinein]
+  - [gehst hinein]
+  - [geht hinein]
+  - [gehen hinein]
+  - [geht hinein]
+  - [gehen hinein]
+  past: [ging hinein]
+  pp: [hineingegangen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [geh hinein, gehe hinein]
+  - [geht hinein]
+  - [gehen Sie hinein]
+  ru: входить
+  en: enter, go into
+  freq: 10000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:hinfahren
+  lemma: hinfahren
+  pres:
+  - [fahre hin]
+  - [fährst hin]
+  - [fährt hin]
+  - [fahren hin]
+  - [fahrt hin]
+  - [fahren hin]
+  past: [fuhr hin]
+  pp: [hingefahren]
+  aux: [sein, haben]
+  sep: true
+  imp:
+  - [fahr hin]
+  - [fahrt hin]
+  - [fahren Sie hin]
+  ru: поехать
+  en: to drive there
+  freq: 4000
+  level: B1
+  decided: {en: 'llm:claude-opus-5-5:2026-11-28 — в словарях перевода нет'}
+  skip: {}
+- id: v:hinfallen
+  lemma: hinfallen
+  pres:
+  - [falle hin]
+  - [fällst hin]
+  - [fällt hin]
+  - [fallen hin]
+  - [fallt hin]
+  - [fallen hin]
+  past: [fiel hin]
+  pp: [hingefallen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [fall hin, falle hin]
+  - [fallt hin]
+  - [fallen Sie hin]
+  ru: падать, валиться
+  en: fall down
+  freq: 8000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:hingeben
+  lemma: hingeben
+  pres:
+  - [gebe hin]
+  - [gibst hin]
+  - [gibt hin]
+  - [geben hin]
+  - [gebt hin]
+  - [geben hin]
+  past: [gab hin]
+  pp: [hingegeben]
+  aux: [haben]
+  sep: true
+  imp:
+  - [gib hin]
+  - [gebt hin]
+  - [geben Sie hin]
+  ru: отдавать, предоставлять
+  en: hand over
+  freq: 10000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:hingehen
   lemma: hingehen
   pres:
@@ -551,6 +1335,75 @@
   en: go
   freq: 2000
   level: A1
+  decided: {}
+  skip: {}
+- id: v:hingehören
+  lemma: hingehören
+  pres:
+  - [gehöre hin]
+  - [gehörst hin]
+  - [gehört hin]
+  - [gehören hin]
+  - [gehört hin]
+  - [gehören hin]
+  past: [gehörte hin]
+  pp: [hingehört]
+  aux: [haben]
+  sep: true
+  imp:
+  - [gehör hin, gehöre hin]
+  - [gehört hin]
+  - [gehören Sie hin]
+  ru: принадлежать, относиться
+  en: to belong
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:hinkommen
+  lemma: hinkommen
+  pres:
+  - [komme hin]
+  - [kommst hin]
+  - [kommt hin]
+  - [kommen hin]
+  - [kommt hin]
+  - [kommen hin]
+  past: [kam hin]
+  pp: [hingekommen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [komm hin, komme hin]
+  - [kommt hin]
+  - [kommen Sie hin]
+  ru: приходить, попадать
+  en: reach
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:hinkriegen
+  lemma: hinkriegen
+  pres:
+  - [kriege hin]
+  - [kriegst hin]
+  - [kriegt hin]
+  - [kriegen hin]
+  - [kriegt hin]
+  - [kriegen hin]
+  past: [kriegte hin]
+  pp: [hingekriegt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [kriege hin, krieg hin]
+  - [kriegt hin]
+  - [kriegen Sie hin]
+  ru: разг. справиться, осуществить
+  en: to manage
+  freq: 5000
+  level: B1
   decided: {}
   skip: {}
 - id: v:hinlegen
@@ -576,6 +1429,145 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:hinnehmen
+  lemma: hinnehmen
+  pres:
+  - [nehme hin]
+  - [nimmst hin]
+  - [nimmt hin]
+  - [nehmen hin]
+  - [nehmt hin]
+  - [nehmen hin]
+  past: [nahm hin]
+  pp: [hingenommen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [nimm hin]
+  - [nehmt hin]
+  - [nehmen Sie hin]
+  ru: брать, взять
+  en: take
+  freq: 9000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:hinsehen
+  lemma: hinsehen
+  pres:
+  - [sehe hin]
+  - [siehst hin]
+  - [sieht hin]
+  - [sehen hin]
+  - [seht hin]
+  - [sehen hin]
+  past: [sah hin]
+  pp: [hingesehen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [sieh hin, siehe hin]
+  - [seht hin]
+  - [sehen Sie hin]
+  ru: смотреть
+  en: look
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:hinsetzen
+  lemma: hinsetzen
+  pres:
+  - [setze hin]
+  - [setzt hin]
+  - [setzt hin]
+  - [setzen hin]
+  - [setzt hin]
+  - [setzen hin]
+  past: [setzte hin]
+  pp: [hingesetzt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [setz hin, setze hin]
+  - [setzt hin]
+  - [setzen Sie hin]
+  ru: сажать, ставить
+  en: sit down
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:hinstellen
+  lemma: hinstellen
+  pres:
+  - [stelle hin]
+  - [stellst hin]
+  - [stellt hin]
+  - [stellen hin]
+  - [stellt hin]
+  - [stellen hin]
+  past: [stellte hin]
+  pp: [hingestellt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [stell hin, stelle hin]
+  - [stellt hin]
+  - [stellen Sie hin]
+  ru: поставить
+  en: put, put down
+  freq: 8000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:hintergehen
+  lemma: hintergehen
+  sense: обманывать
+  pres:
+  - [hintergehe]
+  - [hintergehst]
+  - [hintergeht]
+  - [hintergehen]
+  - [hintergeht]
+  - [hintergehen]
+  past: [hinterging]
+  pp: [hintergangen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [hintergeh, hintergehe]
+  - [hintergeht]
+  - [hintergehen Sie]
+  ru: обманывать
+  en: deceive, double-cross
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:hintergehen:2
+  lemma: hintergehen
+  pres:
+  - [gehe hinter]
+  - [gehst hinter]
+  - [geht hinter]
+  - [gehen hinter]
+  - [geht hinter]
+  - [gehen hinter]
+  past: [ging hinter]
+  pp: [hintergegangen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [geh hinter, gehe hinter]
+  - [geht hinter]
+  - [gehen Sie hinter]
+  ru: null
+  en: null
+  freq: 5000
+  level: null
+  decided: {}
+  skip: {}
 - id: v:hinterlassen
   lemma: hinterlassen
   pres:
@@ -599,6 +1591,99 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:hinuntergehen
+  lemma: hinuntergehen
+  pres:
+  - [gehe hinunter]
+  - [gehst hinunter]
+  - [geht hinunter]
+  - [gehen hinunter]
+  - [geht hinunter]
+  - [gehen hinunter]
+  past: [ging hinunter]
+  pp: [hinuntergegangen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [geh hinunter, gehe hinunter]
+  - [geht hinunter]
+  - [gehen Sie hinunter]
+  ru: сходить, спускаться
+  en: go down, walk down
+  freq: 30000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:hinweisen
+  lemma: hinweisen
+  pres:
+  - [weise hin]
+  - [weist hin]
+  - [weist hin]
+  - [weisen hin]
+  - [weist hin]
+  - [weisen hin]
+  past: [wies hin]
+  pp: [hingewiesen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [weise hin]
+  - [weist hin]
+  - [weisen Sie hin]
+  ru: напомнить кому-либо, указывать
+  en: point out, portend
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:hinziehen
+  lemma: hinziehen
+  sense: тащить
+  pres:
+  - [ziehe hin]
+  - [ziehst hin]
+  - [zieht hin]
+  - [ziehen hin]
+  - [zieht hin]
+  - [ziehen hin]
+  past: [zog hin]
+  pp: [hingezogen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [ziehe hin, zieh hin]
+  - [zieht hin]
+  - [ziehen Sie hin]
+  ru: тащить, тянуть
+  en: move in
+  freq: 8000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:hinziehen:2
+  lemma: hinziehen
+  pres:
+  - [ziehe hin]
+  - [ziehst hin]
+  - [zieht hin]
+  - [ziehen hin]
+  - [zieht hin]
+  - [ziehen hin]
+  past: [zog hin]
+  pp: [hingezogen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [ziehe hin, zieh hin]
+  - [zieht hin]
+  - [ziehen Sie hin]
+  ru: null
+  en: null
+  freq: 8000
+  level: null
+  decided: {}
+  skip: {}
 - id: v:hinzufügen
   lemma: hinzufügen
   pres:
@@ -620,6 +1705,52 @@
   en: add
   freq: 6000
   level: A2
+  decided: {}
+  skip: {}
+- id: v:hochgehen
+  lemma: hochgehen
+  pres:
+  - [gehe hoch]
+  - [gehst hoch]
+  - [geht hoch]
+  - [gehen hoch]
+  - [geht hoch]
+  - [gehen hoch]
+  past: [ging hoch]
+  pp: [hochgegangen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [geh hoch, gehe hoch]
+  - [geht hoch]
+  - [gehen Sie hoch]
+  ru: подниматься
+  en: climb up
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:hochheben
+  lemma: hochheben
+  pres:
+  - [hebe hoch]
+  - [hebst hoch]
+  - [hebt hoch]
+  - [heben hoch]
+  - [hebt hoch]
+  - [heben hoch]
+  past: [hob hoch]
+  pp: [hochgehoben]
+  aux: [haben]
+  sep: true
+  imp:
+  - [heb hoch, hebe hoch]
+  - [hebt hoch]
+  - [heben Sie hoch]
+  ru: поднимать
+  en: raise, lift
+  freq: 11000
+  level: B1
   decided: {}
   skip: {}
 - id: v:hochladen
@@ -829,5 +1960,28 @@
   en: hear
   freq: 100
   level: A1
+  decided: {}
+  skip: {}
+- id: v:hüten
+  lemma: hüten
+  pres:
+  - [hüte]
+  - [hütest]
+  - [hütet]
+  - [hüten]
+  - [hütet]
+  - [hüten]
+  past: [hütete]
+  pp: [gehütet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [hüte]
+  - [hütet]
+  - [hüten Sie]
+  ru: оберегать, охранять
+  en: herd, look after
+  freq: 6000
+  level: B1
   decided: {}
   skip: {}

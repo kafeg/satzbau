@@ -1,3 +1,26 @@
+- id: v:offenstehen
+  lemma: offenstehen
+  pres:
+  - [stehe offen]
+  - [stehst offen]
+  - [steht offen]
+  - [stehen offen]
+  - [steht offen]
+  - [stehen offen]
+  past: [stand offen]
+  pp: [offengestanden]
+  aux: [haben, sein]
+  sep: true
+  imp:
+  - [steh offen, stehe offen]
+  - [steht offen]
+  - [stehen Sie offen]
+  ru: быть открытым
+  en: to stay open
+  freq: 45000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:operieren
   lemma: operieren
   pres:
@@ -19,6 +42,75 @@
   en: operate
   freq: 3000
   level: A2
+  decided: {}
+  skip: {}
+- id: v:opfern
+  lemma: opfern
+  pres:
+  - [opfere]
+  - [opferst]
+  - [opfert]
+  - [opfern]
+  - [opfert]
+  - [opfern]
+  past: [opferte]
+  pp: [geopfert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [opfere]
+  - [opfert]
+  - [opfern Sie]
+  ru: пожертвовать
+  en: sacrifice
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:ordnen
+  lemma: ordnen
+  pres:
+  - [ordne]
+  - [ordnest]
+  - [ordnet]
+  - [ordnen]
+  - [ordnet]
+  - [ordnen]
+  past: [ordnete]
+  pp: [geordnet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [ordne]
+  - [ordnet]
+  - [ordnen Sie]
+  ru: упорядочивать, систематизировать
+  en: arrange, regulate
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:organisieren
+  lemma: organisieren
+  pres:
+  - [organisiere]
+  - [organisierst]
+  - [organisiert]
+  - [organisieren]
+  - [organisiert]
+  - [organisieren]
+  past: [organisierte]
+  pp: [organisiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [organisiere, organisier]
+  - [organisiert]
+  - [organisieren Sie]
+  ru: организовать
+  en: organize
+  freq: 4000
+  level: B1
   decided: {}
   skip: {}
 - id: v:öffnen

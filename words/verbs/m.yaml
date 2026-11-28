@@ -44,6 +44,76 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:mangeln
+  lemma: mangeln
+  sense: недоставать
+  pres:
+  - [mangle, mangele]
+  - [mangelst]
+  - [mangelt]
+  - [mangeln]
+  - [mangelt]
+  - [mangeln]
+  past: [mangelte]
+  pp: [gemangelt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [mangle, mangele]
+  - [mangelt]
+  - [mangeln Sie]
+  ru: недоставать, не хватать
+  en: to be lacking
+  freq: 7000
+  level: B1
+  decided: {en: 'llm:claude-opus-5-5:2026-11-28 — в словарях перевода нет'}
+  skip: {}
+- id: v:mangeln:2
+  lemma: mangeln
+  pres:
+  - [mangle, mangele]
+  - [mangelst]
+  - [mangelt]
+  - [mangeln]
+  - [mangelt]
+  - [mangeln]
+  past: [mangelte]
+  pp: [gemangelt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [mangle, mangele]
+  - [mangelt]
+  - [mangeln Sie]
+  ru: null
+  en: mangle
+  freq: 7000
+  level: null
+  decided: {}
+  skip: {}
+- id: v:markieren
+  lemma: markieren
+  pres:
+  - [markiere]
+  - [markierst]
+  - [markiert]
+  - [markieren]
+  - [markiert]
+  - [markieren]
+  past: [markierte]
+  pp: [markiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [markiere, markier]
+  - [markiert]
+  - [markieren Sie]
+  ru: отметить
+  en: mark, highlight
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:massieren
   lemma: massieren
   pres:
@@ -64,6 +134,29 @@
   ru: массировать, делать массаж
   en: massage
   freq: 8000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:meiden
+  lemma: meiden
+  pres:
+  - [meide]
+  - [meidest]
+  - [meidet]
+  - [meiden]
+  - [meidet]
+  - [meiden]
+  past: [mied]
+  pp: [gemieden]
+  aux: [haben]
+  sep: false
+  imp:
+  - [meide, meid]
+  - [meidet]
+  - [meiden Sie]
+  ru: избегать
+  en: avoid
+  freq: 6000
   level: B1
   decided: {}
   skip: {}
@@ -90,6 +183,29 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:meistern
+  lemma: meistern
+  pres:
+  - [meistere]
+  - [meisterst]
+  - [meistert]
+  - [meistern]
+  - [meistert]
+  - [meistern]
+  past: [meisterte]
+  pp: [gemeistert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [meistere]
+  - [meistert]
+  - [meistern Sie]
+  ru: овладевать, одолевать
+  en: master, overcome
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:melden
   lemma: melden
   pres:
@@ -111,6 +227,29 @@
   en: report
   freq: 900
   level: A1
+  decided: {}
+  skip: {}
+- id: v:melken
+  lemma: melken
+  pres:
+  - [melke]
+  - [melkst, milkst]
+  - [melkt, milkt]
+  - [melken]
+  - [melkt]
+  - [melken]
+  past: [melkte, molk]
+  pp: [gemolken, gemelkt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [melk, milk, melke]
+  - [melkt]
+  - [melken Sie]
+  ru: доить
+  en: milk
+  freq: 12000
+  level: B1
   decided: {}
   skip: {}
 - id: v:merken
@@ -157,6 +296,29 @@
   en: measure, gage
   freq: 1000
   level: A1
+  decided: {}
+  skip: {}
+- id: v:miauen
+  lemma: miauen
+  pres:
+  - [miaue]
+  - [miaust]
+  - [miaut]
+  - [miauen]
+  - [miaut]
+  - [miauen]
+  past: [miaute]
+  pp: [miaut]
+  aux: [haben]
+  sep: false
+  imp:
+  - [miaue, miau]
+  - [miaut]
+  - [miauen Sie]
+  ru: мяукать
+  en: meow, mew
+  freq: 9000
+  level: B1
   decided: {}
   skip: {}
 - id: v:mieten
@@ -206,6 +368,121 @@
   level: null
   decided: {}
   skip: {}
+- id: v:mischen
+  lemma: mischen
+  pres:
+  - [mische]
+  - [mischst, mischt]
+  - [mischt]
+  - [mischen]
+  - [mischt]
+  - [mischen]
+  past: [mischte]
+  pp: [gemischt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [misch]
+  - [mischt]
+  - [mischen Sie]
+  ru: мешать, смешивать
+  en: mix
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:missbrauchen
+  lemma: missbrauchen
+  pres:
+  - [missbrauche]
+  - [missbrauchst]
+  - [missbraucht]
+  - [missbrauchen]
+  - [missbraucht]
+  - [missbrauchen]
+  past: [missbrauchte]
+  pp: [missbraucht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [missbrauch, missbrauche]
+  - [missbraucht]
+  - [missbrauchen Sie]
+  ru: злоупотреблять
+  en: abuse
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:missfallen
+  lemma: missfallen
+  pres:
+  - [missfalle]
+  - [missfällst]
+  - [missfällt]
+  - [missfallen]
+  - [missfallt]
+  - [missfallen]
+  past: [missfiel]
+  pp: [missfallen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [missfall, missfalle]
+  - [missfallt]
+  - [missfallen Sie]
+  ru: не нравиться
+  en: displease
+  freq: 11000
+  level: B1
+  decided: {ru: 'llm:claude-opus-5-5:2026-11-28 — в словарях перевода нет'}
+  skip: {}
+- id: v:missverstehen
+  lemma: missverstehen
+  pres:
+  - [missverstehe]
+  - [missverstehst]
+  - [missversteht]
+  - [missverstehen]
+  - [missversteht]
+  - [missverstehen]
+  past: [missverstand]
+  pp: [missverstanden]
+  aux: [haben]
+  sep: false
+  imp:
+  - [missversteh, missverstehe]
+  - [missversteht]
+  - [missverstehen Sie]
+  ru: неправильно понять
+  en: misunderstand, misapprehend
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:mitbekommen
+  lemma: mitbekommen
+  pres:
+  - [bekomme mit]
+  - [bekommst mit]
+  - [bekommt mit]
+  - [bekommen mit]
+  - [bekommt mit]
+  - [bekommen mit]
+  past: [bekam mit]
+  pp: [mitbekommen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [bekomm mit, bekomme mit]
+  - [bekommt mit]
+  - [bekommen Sie mit]
+  ru: получать с собой, подслушивать
+  en: given
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:mitbringen
   lemma: mitbringen
   pres:
@@ -227,6 +504,75 @@
   en: to bring, bring along
   freq: 2000
   level: A1
+  decided: {}
+  skip: {}
+- id: v:mitfahren
+  lemma: mitfahren
+  pres:
+  - [fahre mit]
+  - [fährst mit]
+  - [fährt mit]
+  - [fahren mit]
+  - [fahrt mit]
+  - [fahren mit]
+  past: [fuhr mit]
+  pp: [mitgefahren]
+  aux: [sein]
+  sep: true
+  imp:
+  - [fahr mit, fahre mit]
+  - [fahrt mit]
+  - [fahren Sie mit]
+  ru: ехать вместе
+  en: to drive with
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:mitgehen
+  lemma: mitgehen
+  pres:
+  - [gehe mit]
+  - [gehst mit]
+  - [geht mit]
+  - [gehen mit]
+  - [geht mit]
+  - [gehen mit]
+  past: [ging mit]
+  pp: [mitgegangen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [geh mit, gehe mit]
+  - [geht mit]
+  - [gehen Sie mit]
+  ru: сопровождать, идти вместе
+  en: accompany, go along
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:mithalten
+  lemma: mithalten
+  pres:
+  - [halte mit]
+  - [hältst mit]
+  - [hält mit]
+  - [halten mit]
+  - [haltet mit]
+  - [halten mit]
+  past: [hielt mit]
+  pp: [mitgehalten]
+  aux: [haben]
+  sep: true
+  imp:
+  - [halte mit]
+  - [haltet mit]
+  - [halten Sie mit]
+  ru: участвовать
+  en: keep up with
+  freq: 8000
+  level: B1
   decided: {}
   skip: {}
 - id: v:mitkommen
@@ -342,6 +688,76 @@
   en: install, mount
   freq: 18000
   level: A2
+  decided: {}
+  skip: {}
+- id: v:motivieren
+  lemma: motivieren
+  pres:
+  - [motiviere]
+  - [motivierst]
+  - [motiviert]
+  - [motivieren]
+  - [motiviert]
+  - [motivieren]
+  past: [motivierte]
+  pp: [motiviert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [motiviere, motivier]
+  - [motiviert]
+  - [motivieren Sie]
+  ru: мотивировать
+  en: motivate
+  freq: 10000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:mähen
+  lemma: mähen
+  sense: косить
+  pres:
+  - [mähe]
+  - [mähst]
+  - [mäht]
+  - [mähen]
+  - [mäht]
+  - [mähen]
+  past: [mähte]
+  pp: [gemäht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [mähe, mäh]
+  - [mäht]
+  - [mähen Sie]
+  ru: косить, стричь
+  en: mow, reap
+  freq: 11000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:mähen:2
+  lemma: mähen
+  pres:
+  - [mähe]
+  - [mähst]
+  - [mäht]
+  - [mähen]
+  - [mäht]
+  - [mähen]
+  past: [mähte]
+  pp: [gemäht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [mähe, mäh]
+  - [mäht]
+  - [mähen Sie]
+  ru: null
+  en: bleat, baa
+  freq: 11000
+  level: null
   decided: {}
   skip: {}
 - id: v:mögen

@@ -69,6 +69,52 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:wahrnehmen
+  lemma: wahrnehmen
+  pres:
+  - [nehme wahr]
+  - [nimmst wahr]
+  - [nimmt wahr]
+  - [nehmen wahr]
+  - [nehmt wahr]
+  - [nehmen wahr]
+  past: [nahm wahr]
+  pp: [wahrgenommen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [nimm wahr]
+  - [nehmt wahr]
+  - [nehmen Sie wahr]
+  ru: воспринимать
+  en: realise, realize
+  freq: 8000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:wandeln
+  lemma: wandeln
+  pres:
+  - [wandle, wandele]
+  - [wandelst]
+  - [wandelt]
+  - [wandeln]
+  - [wandelt]
+  - [wandeln]
+  past: [wandelte]
+  pp: [gewandelt]
+  aux: [haben, sein]
+  sep: false
+  imp:
+  - [wandele, wandle]
+  - [wandelt]
+  - [wandeln Sie]
+  ru: бродить
+  en: stroll, wander
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:wandern
   lemma: wandern
   pres:
@@ -207,6 +253,29 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:wegbleiben
+  lemma: wegbleiben
+  pres:
+  - [bleibe weg]
+  - [bleibst weg]
+  - [bleibt weg]
+  - [bleiben weg]
+  - [bleibt weg]
+  - [bleiben weg]
+  past: [blieb weg]
+  pp: [weggeblieben]
+  aux: [sein]
+  sep: true
+  imp:
+  - [bleib weg, bleibe weg]
+  - [bleibt weg]
+  - [bleiben Sie weg]
+  ru: отсутствовать, не прийти
+  en: stay away
+  freq: 12000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:wegfahren
   lemma: wegfahren
   pres:
@@ -251,6 +320,236 @@
   en: leave, go away
   freq: 2000
   level: A2
+  decided: {}
+  skip: {}
+- id: v:weglassen
+  lemma: weglassen
+  pres:
+  - [lasse weg]
+  - [lässt weg]
+  - [lässt weg]
+  - [lassen weg]
+  - [lasst weg]
+  - [lassen weg]
+  past: [ließ weg]
+  pp: [weggelassen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [lass weg, lasse weg]
+  - [lasst weg]
+  - [lassen Sie weg]
+  ru: отпускать, опускать
+  en: leave out
+  freq: 12000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:weglaufen
+  lemma: weglaufen
+  pres:
+  - [laufe weg]
+  - [läufst weg]
+  - [läuft weg]
+  - [laufen weg]
+  - [lauft weg]
+  - [laufen weg]
+  past: [lief weg]
+  pp: [weggelaufen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [lauf weg, laufe weg]
+  - [lauft weg]
+  - [laufen Sie weg]
+  ru: убежать, убегать
+  en: run away
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:wegnehmen
+  lemma: wegnehmen
+  pres:
+  - [nehme weg]
+  - [nimmst weg]
+  - [nimmt weg]
+  - [nehmen weg]
+  - [nehmt weg]
+  - [nehmen weg]
+  past: [nahm weg]
+  pp: [weggenommen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [nimm weg]
+  - [nehmt weg]
+  - [nehmen Sie weg]
+  ru: забирать
+  en: take away
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:wegrennen
+  lemma: wegrennen
+  pres:
+  - [renne weg]
+  - [rennst weg]
+  - [rennt weg]
+  - [rennen weg]
+  - [rennt weg]
+  - [rennen weg]
+  past: [rannte weg]
+  pp: [weggerannt]
+  aux: [sein]
+  sep: true
+  imp:
+  - [renn weg, renne weg]
+  - [rennt weg]
+  - [rennen Sie weg]
+  ru: убежать
+  en: run off
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:wegräumen
+  lemma: wegräumen
+  pres:
+  - [räume weg]
+  - [räumst weg]
+  - [räumt weg]
+  - [räumen weg]
+  - [räumt weg]
+  - [räumen weg]
+  past: [räumte weg]
+  pp: [weggeräumt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [räum weg]
+  - [räumt weg]
+  - [räumen Sie weg]
+  ru: убирать
+  en: remove
+  freq: 12000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:wegschmeißen
+  lemma: wegschmeißen
+  pres:
+  - [schmeiße weg]
+  - [schmeißt weg]
+  - [schmeißt weg]
+  - [schmeißen weg]
+  - [schmeißt weg]
+  - [schmeißen weg]
+  past: [schmiss weg]
+  pp: [weggeschmissen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [schmeiß weg]
+  - [schmeißt weg]
+  - [schmeißen Sie weg]
+  ru: выбрасывать, отбрасывать
+  en: throw away
+  freq: 11000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:wegwerfen
+  lemma: wegwerfen
+  pres:
+  - [werfe weg]
+  - [wirfst weg]
+  - [wirft weg]
+  - [werfen weg]
+  - [werft weg]
+  - [werfen weg]
+  past: [warf weg]
+  pp: [weggeworfen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [wirf weg]
+  - [werft weg]
+  - [werfen Sie weg]
+  ru: выбрасывать
+  en: throw away
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:wegwollen
+  lemma: wegwollen
+  pres:
+  - [will weg]
+  - [willst weg]
+  - [will weg]
+  - [wollen weg]
+  - [wollt weg]
+  - [wollen weg]
+  past: [wollte weg]
+  pp: [weggewollt, wegwollen]
+  aux: [haben]
+  sep: true
+  imp:
+  - []
+  - []
+  - []
+  ru: хотеть  уйти
+  en: want to go, go away
+  freq: 42000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:wehen
+  lemma: wehen
+  pres:
+  - [wehe]
+  - [wehst]
+  - [weht]
+  - [wehen]
+  - [weht]
+  - [wehen]
+  past: [wehte]
+  pp: [geweht]
+  aux: [haben, sein]
+  sep: false
+  imp:
+  - [wehe]
+  - [weht]
+  - [wehen Sie]
+  ru: веять
+  en: blow
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:wehren
+  lemma: wehren
+  pres:
+  - [wehre]
+  - [wehrst]
+  - [wehrt]
+  - [wehren]
+  - [wehrt]
+  - [wehren]
+  past: [wehrte]
+  pp: [gewehrt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [wehre, wehr]
+  - [wehrt]
+  - [wehren Sie]
+  ru: воспрещать, запрещать
+  en: defend
+  freq: 4000
+  level: B1
   decided: {}
   skip: {}
 - id: v:wehtun
@@ -322,6 +621,144 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:weisen
+  lemma: weisen
+  pres:
+  - [weise]
+  - [weist]
+  - [weist]
+  - [weisen]
+  - [weist]
+  - [weisen]
+  past: [wies]
+  pp: [gewiesen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [weis]
+  - [weist]
+  - [weisen Sie]
+  ru: показывать, указывать
+  en: point
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:weiterarbeiten
+  lemma: weiterarbeiten
+  pres:
+  - [arbeite weiter]
+  - [arbeitest weiter]
+  - [arbeitet weiter]
+  - [arbeiten weiter]
+  - [arbeitet weiter]
+  - [arbeiten weiter]
+  past: [arbeitete weiter]
+  pp: [weitergearbeitet]
+  aux: [haben]
+  sep: true
+  imp:
+  - [arbeite weiter]
+  - [arbeitet weiter]
+  - [arbeiten Sie weiter]
+  ru: работать дальше, продолжать
+  en: to keep working
+  freq: 11000
+  level: B1
+  decided: {en: 'llm:claude-opus-5-5:2026-11-28 — в словарях перевода нет'}
+  skip: {}
+- id: v:weitergehen
+  lemma: weitergehen
+  pres:
+  - [gehe weiter]
+  - [gehst weiter]
+  - [geht weiter]
+  - [gehen weiter]
+  - [geht weiter]
+  - [gehen weiter]
+  past: [ging weiter]
+  pp: [weitergegangen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [geh weiter]
+  - [geht weiter]
+  - [gehen Sie weiter]
+  ru: продолжать идти, идти дальше
+  en: to proceed, progress
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:weiterleben
+  lemma: weiterleben
+  pres:
+  - [lebe weiter]
+  - [lebst weiter]
+  - [lebt weiter]
+  - [leben weiter]
+  - [lebt weiter]
+  - [leben weiter]
+  past: [lebte weiter]
+  pp: [weitergelebt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [leb weiter, lebe weiter]
+  - [lebt weiter]
+  - [leben Sie weiter]
+  ru: жить дальше, продолжать жить
+  en: to live on, to survive
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:weitermachen
+  lemma: weitermachen
+  pres:
+  - [mache weiter]
+  - [machst weiter]
+  - [macht weiter]
+  - [machen weiter]
+  - [macht weiter]
+  - [machen weiter]
+  past: [machte weiter]
+  pp: [weitergemacht]
+  aux: [haben]
+  sep: true
+  imp:
+  - [mach weiter, mache weiter]
+  - [macht weiter]
+  - [machen Sie weiter]
+  ru: продолжать делать
+  en: go on, keep going
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:wenden
+  lemma: wenden
+  pres:
+  - [wende]
+  - [wendest]
+  - [wendet]
+  - [wenden]
+  - [wendet]
+  - [wenden]
+  past: [wandte, wendete]
+  pp: [gewendet, gewandt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [wende]
+  - [wendet]
+  - [wenden Sie]
+  ru: меняться
+  en: turn
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:werden
   lemma: werden
   pres:
@@ -368,6 +805,29 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:wetten
+  lemma: wetten
+  pres:
+  - [wette]
+  - [wettest]
+  - [wettet]
+  - [wetten]
+  - [wettet]
+  - [wetten]
+  past: [wettete]
+  pp: [gewettet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [wette]
+  - [wettet]
+  - [wetten Sie]
+  ru: держать пари
+  en: bet
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:wickeln
   lemma: wickeln
   pres:
@@ -389,6 +849,29 @@
   en: change a baby, diaper
   freq: 6000
   level: A1
+  decided: {}
+  skip: {}
+- id: v:widerfahren
+  lemma: widerfahren
+  pres:
+  - []
+  - []
+  - [widerfährt]
+  - []
+  - []
+  - [widerfahren]
+  past: [widerfuhr]
+  pp: [widerfahren]
+  aux: [sein]
+  sep: false
+  imp:
+  - []
+  - []
+  - []
+  ru: случаться
+  en: befall, happen
+  freq: 7000
+  level: B1
   decided: {}
   skip: {}
 - id: v:widerlegen
@@ -435,6 +918,190 @@
   en: contradict, talk back
   freq: 5000
   level: A2
+  decided: {}
+  skip: {}
+- id: v:widerstehen
+  lemma: widerstehen
+  pres:
+  - [widerstehe]
+  - [widerstehst]
+  - [widersteht]
+  - [widerstehen]
+  - [widersteht]
+  - [widerstehen]
+  past: [widerstand]
+  pp: [widerstanden]
+  aux: [haben]
+  sep: false
+  imp:
+  - [widerstehe]
+  - [widersteht]
+  - [widerstehen Sie]
+  ru: устоять
+  en: resist
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:widmen
+  lemma: widmen
+  pres:
+  - [widme]
+  - [widmest]
+  - [widmet]
+  - [widmen]
+  - [widmet]
+  - [widmen]
+  past: [widmete]
+  pp: [gewidmet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [widme]
+  - [widmet]
+  - [widmen Sie]
+  ru: посвящать
+  en: dedicate
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:wiedererkennen
+  lemma: wiedererkennen
+  pres:
+  - [erkenne wieder]
+  - [erkennst wieder]
+  - [erkennt wieder]
+  - [erkennen wieder]
+  - [erkennt wieder]
+  - [erkennen wieder]
+  past: [erkannte wieder]
+  pp: [wiedererkannt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [erkenn wieder, erkenne wieder]
+  - [erkennt wieder]
+  - [erkennen Sie wieder]
+  ru: узнавать
+  en: recognize
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:wiederfinden
+  lemma: wiederfinden
+  pres:
+  - [finde wieder]
+  - [findest wieder]
+  - [findet wieder]
+  - [finden wieder]
+  - [findet wieder]
+  - [finden wieder]
+  past: [fand wieder]
+  pp: [wiedergefunden]
+  aux: [haben]
+  sep: true
+  imp:
+  - [finde wieder]
+  - [findet wieder]
+  - [finden Sie wieder]
+  ru: находить, обретать
+  en: find
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:wiedergeben
+  lemma: wiedergeben
+  pres:
+  - [gebe wieder]
+  - [gibst wieder]
+  - [gibt wieder]
+  - [geben wieder]
+  - [gebt wieder]
+  - [geben wieder]
+  past: [gab wieder]
+  pp: [wiedergegeben]
+  aux: [haben]
+  sep: true
+  imp:
+  - [gib wieder]
+  - [gebt wieder]
+  - [geben Sie wieder]
+  ru: возвращать, исполнять
+  en: give back, return
+  freq: 10000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:wiedergutmachen
+  lemma: wiedergutmachen
+  pres:
+  - [mache wieder gut]
+  - [machst wieder gut]
+  - [macht wieder gut]
+  - [machen wieder gut]
+  - [macht wieder gut]
+  - [machen wieder gut]
+  past: [machte wieder gut]
+  pp: [wiedergutgemacht]
+  aux: [haben]
+  sep: true
+  imp:
+  - [mach wieder gut, mache wieder gut]
+  - [macht wieder gut]
+  - [machen Sie wieder gut]
+  ru: возмещать
+  en: compensate
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:wiederhaben
+  lemma: wiederhaben
+  pres:
+  - [habe wieder]
+  - [hast wieder]
+  - [hat wieder]
+  - [haben wieder]
+  - [habt wieder]
+  - [haben wieder]
+  past: [hatte wieder]
+  pp: [wiedergehabt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [hab wieder, habe wieder]
+  - [habt wieder]
+  - [haben Sie wieder]
+  ru: получить обратно
+  en: have  back
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:wiederherstellen
+  lemma: wiederherstellen
+  pres:
+  - [stelle wieder her]
+  - [stellst wieder her]
+  - [stellt wieder her]
+  - [stellen wieder her]
+  - [stellt wieder her]
+  - [stellen wieder her]
+  past: [stellte wieder her]
+  pp: [wiederhergestellt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [stelle wieder her]
+  - [stellt wieder her]
+  - [stellen Sie wieder her]
+  ru: восстанавливать
+  en: recover, restore
+  freq: 7000
+  level: B1
   decided: {}
   skip: {}
 - id: v:wiederholen
@@ -577,6 +1244,29 @@
   level: null
   decided: {}
   skip: {}
+- id: v:wimmeln
+  lemma: wimmeln
+  pres:
+  - [wimmle, wimmele]
+  - [wimmelst]
+  - [wimmelt]
+  - [wimmeln]
+  - [wimmelt]
+  - [wimmeln]
+  past: [wimmelte]
+  pp: [gewimmelt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [wimmle, wimmele, wimmel]
+  - [wimmelt]
+  - [wimmeln Sie]
+  ru: кишеть
+  en: teem
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:wirken
   lemma: wirken
   pres:
@@ -598,6 +1288,29 @@
   en: operate, act
   freq: 1000
   level: A2
+  decided: {}
+  skip: {}
+- id: v:wischen
+  lemma: wischen
+  pres:
+  - [wische]
+  - [wischst, wischt]
+  - [wischt]
+  - [wischen]
+  - [wischt]
+  - [wischen]
+  past: [wischte]
+  pp: [gewischt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [wische, wisch]
+  - [wischt]
+  - [wischen Sie]
+  ru: стирать
+  en: wipe
+  freq: 7000
+  level: B1
   decided: {}
   skip: {}
 - id: v:wissen
@@ -669,6 +1382,29 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:wundern
+  lemma: wundern
+  pres:
+  - [wundere]
+  - [wunderst]
+  - [wundert]
+  - [wundern]
+  - [wundert]
+  - [wundern]
+  past: [wunderte]
+  pp: [gewundert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [wunder]
+  - [wundert]
+  - [wundern Sie]
+  ru: удивлять
+  en: surprise
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:wählen
   lemma: wählen
   pres:
@@ -690,6 +1426,52 @@
   en: choose, select
   freq: 1000
   level: A1
+  decided: {}
+  skip: {}
+- id: v:währen
+  lemma: währen
+  pres:
+  - [währe]
+  - [währst]
+  - [währt]
+  - [währen]
+  - [währt]
+  - [währen]
+  past: [währte]
+  pp: [gewährt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [währe]
+  - [währt]
+  - [währen Sie]
+  ru: длиться
+  en: last, take time
+  freq: 800
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:wärmen
+  lemma: wärmen
+  pres:
+  - [wärme]
+  - [wärmst]
+  - [wärmt]
+  - [wärmen]
+  - [wärmt]
+  - [wärmen]
+  past: [wärmte]
+  pp: [gewärmt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [wärm, wärme]
+  - [wärmt]
+  - [wärmen Sie]
+  ru: греть
+  en: to warm
+  freq: 6000
+  level: B1
   decided: {}
   skip: {}
 - id: v:wünschen

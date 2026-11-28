@@ -44,3 +44,50 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:jucken
+  lemma: jucken
+  sense: чесаться
+  pres:
+  - [jucke]
+  - [juckst]
+  - [juckt]
+  - [jucken]
+  - [juckt]
+  - [jucken]
+  past: [juckte]
+  pp: [gejuckt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [juck, jucke]
+  - [juckt]
+  - [jucken Sie]
+  ru: чесаться, зудеть
+  en: itch
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:jucken:2
+  lemma: jucken
+  pres:
+  - [jucke]
+  - [juckst]
+  - [juckt]
+  - [jucken]
+  - [juckt]
+  - [jucken]
+  past: [juckte]
+  pp: [gejuckt]
+  aux: [sein]
+  sep: false
+  imp:
+  - [juck, jucke]
+  - [juckt]
+  - [jucken Sie]
+  ru: null
+  en: null
+  freq: 6000
+  level: null
+  decided: {}
+  skip: {}

@@ -44,6 +44,52 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:fallenlassen
+  lemma: fallenlassen
+  pres:
+  - [lasse fallen]
+  - [lässt fallen]
+  - [lässt fallen]
+  - [lassen fallen]
+  - [lasst fallen]
+  - [lassen fallen]
+  past: [ließ fallen]
+  pp: [fallengelassen, fallenlassen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [lass fallen, lasse fallen]
+  - [lasst fallen]
+  - [lassen Sie fallen]
+  ru: отказаться, отказать в поддержке
+  en: to drop
+  freq: 9000
+  level: B1
+  decided: {en: 'llm:claude-opus-5-5:2026-11-28 — в словарях перевода нет'}
+  skip: {}
+- id: v:falten
+  lemma: falten
+  pres:
+  - [falte]
+  - [faltest]
+  - [faltet]
+  - [falten]
+  - [faltet]
+  - [falten]
+  past: [faltete]
+  pp: [gefaltet, gefalten]
+  aux: [haben]
+  sep: false
+  imp:
+  - [falte, falt]
+  - [faltet]
+  - [falten Sie]
+  ru: складывать, сгибать
+  en: fold
+  freq: 9000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:fangen
   lemma: fangen
   pres:
@@ -88,6 +134,29 @@
   en: seize, grasp
   freq: 900
   level: A2
+  decided: {}
+  skip: {}
+- id: v:faszinieren
+  lemma: faszinieren
+  pres:
+  - [fasziniere]
+  - [faszinierst]
+  - [fasziniert]
+  - [faszinieren]
+  - [fasziniert]
+  - [faszinieren]
+  past: [faszinierte]
+  pp: [fasziniert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [fasziniere, faszinier]
+  - [fasziniert]
+  - [faszinieren Sie]
+  ru: завораживать
+  en: fascinate
+  freq: 4000
+  level: B1
   decided: {}
   skip: {}
 - id: v:fegen
@@ -159,6 +228,29 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:fernhalten
+  lemma: fernhalten
+  pres:
+  - [halte fern]
+  - [hältst fern]
+  - [hält fern]
+  - [halten fern]
+  - [haltet fern]
+  - [halten fern]
+  past: [hielt fern]
+  pp: [ferngehalten]
+  aux: [haben]
+  sep: true
+  imp:
+  - [halte fern, halt fern]
+  - [haltet fern]
+  - [halten Sie fern]
+  ru: держаться в стороне
+  en: keep away, parry
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:fernsehen
   lemma: fernsehen
   pres:
@@ -180,6 +272,98 @@
   en: watch TV
   freq: 2000
   level: A1
+  decided: {}
+  skip: {}
+- id: v:fertigmachen
+  lemma: fertigmachen
+  pres:
+  - [mache fertig]
+  - [machst fertig]
+  - [macht fertig]
+  - [machen fertig]
+  - [macht fertig]
+  - [machen fertig]
+  past: [machte fertig]
+  pp: [fertiggemacht]
+  aux: [haben]
+  sep: true
+  imp:
+  - [mach fertig, mache fertig]
+  - [macht fertig]
+  - [machen Sie fertig]
+  ru: заканчивать / закончить, завершать / завершить
+  en: complete, finish
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:fertigstellen
+  lemma: fertigstellen
+  pres:
+  - [stelle fertig]
+  - [stellst fertig]
+  - [stellt fertig]
+  - [stellen fertig]
+  - [stellt fertig]
+  - [stellen fertig]
+  past: [stellte fertig]
+  pp: [fertiggestellt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [stell fertig, stelle fertig]
+  - [stellt fertig]
+  - [stellen Sie fertig]
+  ru: закончить
+  en: accomplish, complete
+  freq: 14000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:fesseln
+  lemma: fesseln
+  pres:
+  - [fessele, fessle]
+  - [fesselst]
+  - [fesselt]
+  - [fesseln]
+  - [fesselt]
+  - [fesseln]
+  past: [fesselte]
+  pp: [gefesselt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [fessle]
+  - [fesselt]
+  - [fesseln Sie]
+  ru: заковывать в кандалы, спутывать
+  en: chain, bind
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:festhalten
+  lemma: festhalten
+  pres:
+  - [halte fest]
+  - [hältst fest]
+  - [hält fest]
+  - [halten fest]
+  - [haltet fest]
+  - [halten fest]
+  past: [hielt fest]
+  pp: [festgehalten]
+  aux: [haben]
+  sep: true
+  imp:
+  - [halte fest, halt fest]
+  - [haltet fest]
+  - [halten Sie fest]
+  ru: держаться
+  en: hold tigthly, hold onto
+  freq: 2000
+  level: B1
   decided: {}
   skip: {}
 - id: v:festnehmen
@@ -205,6 +389,98 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:festsitzen
+  lemma: festsitzen
+  pres:
+  - [sitze fest]
+  - [sitzt fest]
+  - [sitzt fest]
+  - [sitzen fest]
+  - [sitzt fest]
+  - [sitzen fest]
+  past: [saß fest]
+  pp: [festgesessen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [sitz fest]
+  - [sitzt fest]
+  - [sitzen Sie fest]
+  ru: завязнуть, застрять
+  en: get stuck
+  freq: 10000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:feststecken
+  lemma: feststecken
+  pres:
+  - [stecke fest]
+  - [steckst fest]
+  - [steckt fest]
+  - [stecken fest]
+  - [steckt fest]
+  - [stecken fest]
+  past: [steckte fest]
+  pp: [festgesteckt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [steck fest, stecke fest]
+  - [steckt fest]
+  - [stecken Sie fest]
+  ru: прикалывать, прикреплять
+  en: be stuck, get stuck
+  freq: 14000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:feststellen
+  lemma: feststellen
+  pres:
+  - [stelle fest]
+  - [stellst fest]
+  - [stellt fest]
+  - [stellen fest]
+  - [stellt fest]
+  - [stellen fest]
+  past: [stellte fest]
+  pp: [festgestellt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [stell fest, stelle fest]
+  - [stellt fest]
+  - [stellen Sie fest]
+  ru: констатировать
+  en: determine, note
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:feuern
+  lemma: feuern
+  pres:
+  - [feuere]
+  - [feuerst]
+  - [feuert]
+  - [feuern]
+  - [feuert]
+  - [feuern]
+  past: [feuerte]
+  pp: [gefeuert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [feuere, feuer]
+  - [feuert]
+  - [feuern Sie]
+  ru: топить, растапливать
+  en: fire
+  freq: 700
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:finden
   lemma: finden
   pres:
@@ -226,6 +502,75 @@
   en: find
   freq: 200
   level: A1
+  decided: {}
+  skip: {}
+- id: v:fischen
+  lemma: fischen
+  pres:
+  - [fische]
+  - [fischst, fischt]
+  - [fischt]
+  - [fischen]
+  - [fischt]
+  - [fischen]
+  past: [fischte]
+  pp: [gefischt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [fische]
+  - [fischt]
+  - [fischen Sie]
+  ru: ловить
+  en: fish
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:flechten
+  lemma: flechten
+  pres:
+  - [flechte]
+  - [flichtst, flechtest]
+  - [flicht, flechtet]
+  - [flechten]
+  - [flechtet]
+  - [flechten]
+  past: [flocht, flechtete]
+  pp: [geflochten, geflechtet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [flicht, flechte]
+  - [flechtet]
+  - [flechten Sie]
+  ru: заплетать, плести
+  en: plait, weave
+  freq: 21000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:flicken
+  lemma: flicken
+  pres:
+  - [flicke]
+  - [flickst]
+  - [flickt]
+  - [flicken]
+  - [flickt]
+  - [flicken]
+  past: [flickte]
+  pp: [geflickt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [flicke]
+  - [flickt]
+  - [flicken Sie]
+  ru: штопать, латать
+  en: mend, patch
+  freq: 12000
+  level: B1
   decided: {}
   skip: {}
 - id: v:fliegen
@@ -274,6 +619,75 @@
   level: B1
   decided: {}
   skip: {}
+- id: v:fließen
+  lemma: fließen
+  pres:
+  - [fließe]
+  - [fließt]
+  - [fließt]
+  - [fließen]
+  - [fließt]
+  - [fließen]
+  past: [floss]
+  pp: [geflossen]
+  aux: [sein]
+  sep: false
+  imp:
+  - [fließ, fließe]
+  - [fließt]
+  - [fließen Sie]
+  ru: протекать, течь
+  en: flow
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:flirten
+  lemma: flirten
+  pres:
+  - [flirte]
+  - [flirtest]
+  - [flirtet]
+  - [flirten]
+  - [flirtet]
+  - [flirten]
+  past: [flirtete]
+  pp: [geflirtet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [flirt, flirte]
+  - [flirtet]
+  - [flirten Sie]
+  ru: флиртовать
+  en: coquet, flirt
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:fluchen
+  lemma: fluchen
+  pres:
+  - [fluche]
+  - [fluchst]
+  - [flucht]
+  - [fluchen]
+  - [flucht]
+  - [fluchen]
+  past: [fluchte]
+  pp: [geflucht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [fluche, fluch]
+  - [flucht]
+  - [fluchen Sie]
+  ru: ругаться
+  en: curse
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:flüchten
   lemma: flüchten
   pres:
@@ -297,6 +711,29 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:flüstern
+  lemma: flüstern
+  pres:
+  - [flüstere]
+  - [flüsterst]
+  - [flüstert]
+  - [flüstern]
+  - [flüstert]
+  - [flüstern]
+  past: [flüsterte]
+  pp: [geflüstert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [flüstere]
+  - [flüstert]
+  - [flüstern Sie]
+  ru: шептать
+  en: whisper, susurrate
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:folgen
   lemma: folgen
   pres:
@@ -318,6 +755,144 @@
   en: follow
   freq: 700
   level: A1
+  decided: {}
+  skip: {}
+- id: v:foltern
+  lemma: foltern
+  pres:
+  - [foltere]
+  - [folterst]
+  - [foltert]
+  - [foltern]
+  - [foltert]
+  - [foltern]
+  past: [folterte]
+  pp: [gefoltert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [foltere]
+  - [foltert]
+  - [foltern Sie]
+  ru: пытать
+  en: torture
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:fordern
+  lemma: fordern
+  pres:
+  - [fordere]
+  - [forderst]
+  - [fordert]
+  - [fordern]
+  - [fordert]
+  - [fordern]
+  past: [forderte]
+  pp: [gefordert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [fordere]
+  - [fordert]
+  - [fordern Sie]
+  ru: требовать, просить
+  en: demand
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:formulieren
+  lemma: formulieren
+  pres:
+  - [formuliere]
+  - [formulierst]
+  - [formuliert]
+  - [formulieren]
+  - [formuliert]
+  - [formulieren]
+  past: [formulierte]
+  pp: [formuliert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [formuliere, formulier]
+  - [formuliert]
+  - [formulieren Sie]
+  ru: формулировать
+  en: couch, put
+  freq: 9000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:fortfahren
+  lemma: fortfahren
+  pres:
+  - [fahre fort]
+  - [fährst fort]
+  - [fährt fort]
+  - [fahren fort]
+  - [fahrt fort]
+  - [fahren fort]
+  past: [fuhr fort]
+  pp: [fortgefahren]
+  aux: [sein, haben]
+  sep: true
+  imp:
+  - [fahre fort, fahr fort]
+  - [fahrt fort]
+  - [fahren Sie fort]
+  ru: продолжать
+  en: continue
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:fortgehen
+  lemma: fortgehen
+  pres:
+  - [gehe fort]
+  - [gehst fort]
+  - [geht fort]
+  - [gehen fort]
+  - [geht fort]
+  - [gehen fort]
+  past: [ging fort]
+  pp: [fortgegangen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [geh fort, gehe fort]
+  - [geht fort]
+  - [gehen Sie fort]
+  ru: уходить
+  en: leave
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:fortsetzen
+  lemma: fortsetzen
+  pres:
+  - [setze fort]
+  - [setzt fort]
+  - [setzt fort]
+  - [setzen fort]
+  - [setzt fort]
+  - [setzen fort]
+  past: [setzte fort]
+  pp: [fortgesetzt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [setze fort, setz fort]
+  - [setzt fort]
+  - [setzen Sie fort]
+  ru: продолжать / продолжить
+  en: continue, resume
+  freq: 6000
+  level: B1
   decided: {}
   skip: {}
 - id: v:fotografieren
@@ -387,6 +962,75 @@
   en: frank, stamp
   freq: null
   level: A2
+  decided: {}
+  skip: {}
+- id: v:freihalten
+  lemma: freihalten
+  pres:
+  - [halte frei]
+  - [hältst frei]
+  - [hält frei]
+  - [halten frei]
+  - [haltet frei]
+  - [halten frei]
+  past: [hielt frei]
+  pp: [freigehalten]
+  aux: [haben]
+  sep: true
+  imp:
+  - [halt frei, halte frei]
+  - [haltet frei]
+  - [halten Sie frei]
+  ru: платить, угощать
+  en: keep free, keep open
+  freq: 13000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:freilassen
+  lemma: freilassen
+  pres:
+  - [lasse frei]
+  - [lässt frei]
+  - [lässt frei]
+  - [lassen frei]
+  - [lasst frei]
+  - [lassen frei]
+  past: [ließ frei]
+  pp: [freigelassen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [lass frei, lasse frei]
+  - [lasst frei]
+  - [lassen Sie frei]
+  ru: освобождать
+  en: free, release
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:freinehmen
+  lemma: freinehmen
+  pres:
+  - [nehme frei]
+  - [nimmst frei]
+  - [nimmt frei]
+  - [nehmen frei]
+  - [nehmt frei]
+  - [nehmen frei]
+  past: [nahm frei]
+  pp: [freigenommen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [nimm frei]
+  - [nehmt frei]
+  - [nehmen Sie frei]
+  ru: взять выходной
+  en: to take off
+  freq: 12000
+  level: B1
   decided: {}
   skip: {}
 - id: v:fressen
@@ -481,6 +1125,29 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:funkeln
+  lemma: funkeln
+  pres:
+  - [funkle, funkele]
+  - [funkelst]
+  - [funkelt]
+  - [funkeln]
+  - [funkelt]
+  - [funkeln]
+  past: [funkelte]
+  pp: [gefunkelt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [funkle, funkele]
+  - [funkelt]
+  - [funkeln Sie]
+  ru: искриться, сверкать
+  en: twinkle, glitter
+  freq: 11000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:funktionieren
   lemma: funktionieren
   pres:
@@ -525,6 +1192,52 @@
   en: fell, chop down
   freq: 600
   level: A2
+  decided: {}
+  skip: {}
+- id: v:fälschen
+  lemma: fälschen
+  pres:
+  - [fälsche]
+  - [fälschst, fälscht]
+  - [fälscht]
+  - [fälschen]
+  - [fälscht]
+  - [fälschen]
+  past: [fälschte]
+  pp: [gefälscht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [fälsche]
+  - [fälscht]
+  - [fälschen Sie]
+  ru: подделывать, фальсифицировать
+  en: fake
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:färben
+  lemma: färben
+  pres:
+  - [färbe]
+  - [färbst]
+  - [färbt]
+  - [färben]
+  - [färbt]
+  - [färben]
+  past: [färbte]
+  pp: [gefärbt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [färbe]
+  - [färbt]
+  - [färben Sie]
+  ru: красить
+  en: dye, colour
+  freq: 8000
+  level: B1
   decided: {}
   skip: {}
 - id: v:föhnen

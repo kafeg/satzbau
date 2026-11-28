@@ -68,6 +68,29 @@
   level: null
   decided: {}
   skip: {}
+- id: v:rauben
+  lemma: rauben
+  pres:
+  - [raube]
+  - [raubst]
+  - [raubt]
+  - [rauben]
+  - [raubt]
+  - [rauben]
+  past: [raubte]
+  pp: [geraubt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [raube]
+  - [raubt]
+  - [rauben Sie]
+  ru: грабить
+  en: plunder, rob
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:rauchen
   lemma: rauchen
   pres:
@@ -89,6 +112,98 @@
   en: smoke
   freq: 2000
   level: A1
+  decided: {}
+  skip: {}
+- id: v:rausholen
+  lemma: rausholen
+  pres:
+  - [hole raus]
+  - [holst raus]
+  - [holt raus]
+  - [holen raus]
+  - [holt raus]
+  - [holen raus]
+  past: [holte raus]
+  pp: [rausgeholt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [hol raus]
+  - [holt raus]
+  - [holen Sie raus]
+  ru: вытаскивать
+  en: clipping of herausholen
+  freq: 3000
+  level: B1
+  decided: {ru: 'llm:claude-opus-5-5:2026-11-28 — в словарях перевода нет'}
+  skip: {}
+- id: v:rauskommen
+  lemma: rauskommen
+  pres:
+  - [komme raus]
+  - [kommst raus]
+  - [kommt raus]
+  - [kommen raus]
+  - [kommt raus]
+  - [kommen raus]
+  past: [kam raus]
+  pp: [rausgekommen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [komm raus]
+  - [kommt raus]
+  - [kommen Sie raus]
+  ru: выходить
+  en: to come out
+  freq: 2000
+  level: B1
+  decided: {ru: 'llm:claude-opus-5-5:2026-11-28 — в словарях перевода нет'}
+  skip: {}
+- id: v:rausschmeißen
+  lemma: rausschmeißen
+  pres:
+  - [schmeiße raus]
+  - [schmeißt raus]
+  - [schmeißt raus]
+  - [schmeißen raus]
+  - [schmeißt raus]
+  - [schmeißen raus]
+  past: [schmiss raus]
+  pp: [rausgeschmissen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [schmeiß raus]
+  - [schmeißt raus]
+  - [schmeißen Sie raus]
+  ru: выставить, выгнать
+  en: kick out, chuck out
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:reagieren
+  lemma: reagieren
+  pres:
+  - [reagiere]
+  - [reagierst]
+  - [reagiert]
+  - [reagieren]
+  - [reagiert]
+  - [reagieren]
+  past: [reagierte]
+  pp: [reagiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [reagiere, reagier]
+  - [reagiert]
+  - [reagieren Sie]
+  ru: реагировать
+  en: react
+  freq: 2000
+  level: B1
   decided: {}
   skip: {}
 - id: v:recherchieren
@@ -137,6 +252,29 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:rechtfertigen
+  lemma: rechtfertigen
+  pres:
+  - [rechtfertige]
+  - [rechtfertigst]
+  - [rechtfertigt]
+  - [rechtfertigen]
+  - [rechtfertigt]
+  - [rechtfertigen]
+  past: [rechtfertigte]
+  pp: [gerechtfertigt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [rechtfertig, rechtfertige]
+  - [rechtfertigt]
+  - [rechtfertigen Sie]
+  ru: оправдывать
+  en: justify
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:recyceln
   lemma: recyceln
   pres:
@@ -181,6 +319,52 @@
   en: speak, talk
   freq: 200
   level: A1
+  decided: {}
+  skip: {}
+- id: v:reduzieren
+  lemma: reduzieren
+  pres:
+  - [reduziere]
+  - [reduzierst]
+  - [reduziert]
+  - [reduzieren]
+  - [reduziert]
+  - [reduzieren]
+  past: [reduzierte]
+  pp: [reduziert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [reduziere, reduzier]
+  - [reduziert]
+  - [reduzieren Sie]
+  ru: снижать, уменьшать
+  en: reduce, decrease
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:regeln
+  lemma: regeln
+  pres:
+  - [regle, regele]
+  - [regelst]
+  - [regelt]
+  - [regeln]
+  - [regelt]
+  - [regeln]
+  past: [regelte]
+  pp: [geregelt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [regle, regele, regel]
+  - [regelt]
+  - [regeln Sie]
+  ru: регулировать, управлять
+  en: control, manage
+  freq: 2000
+  level: B1
   decided: {}
   skip: {}
 - id: v:regieren
@@ -229,6 +413,29 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:reiben
+  lemma: reiben
+  pres:
+  - [reibe]
+  - [reibst]
+  - [reibt]
+  - [reiben]
+  - [reibt]
+  - [reiben]
+  past: [rieb]
+  pp: [gerieben]
+  aux: [haben]
+  sep: false
+  imp:
+  - [reibe, reib]
+  - [reibt]
+  - [reiben Sie]
+  ru: тереть, натереть
+  en: rub, chafe
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:reichen
   lemma: reichen
   pres:
@@ -275,6 +482,29 @@
   level: B1
   decided: {}
   skip: {}
+- id: v:reinlassen
+  lemma: reinlassen
+  pres:
+  - [lasse rein]
+  - [lässt rein]
+  - [lässt rein]
+  - [lassen rein]
+  - [lasst rein]
+  - [lassen rein]
+  past: [ließ rein]
+  pp: [reingelassen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [lass rein, lasse rein]
+  - [lasst rein]
+  - [lassen Sie rein]
+  ru: впускать
+  en: let in
+  freq: 6000
+  level: B1
+  decided: {ru: 'llm:claude-opus-5-5:2026-11-28 — в словарях перевода нет'}
+  skip: {}
 - id: v:reisen
   lemma: reisen
   pres:
@@ -319,6 +549,52 @@
   en: ride, ride on horseback
   freq: 2000
   level: A2
+  decided: {}
+  skip: {}
+- id: v:reizen
+  lemma: reizen
+  pres:
+  - [reize]
+  - [reizt]
+  - [reizt]
+  - [reizen]
+  - [reizt]
+  - [reizen]
+  past: [reizte]
+  pp: [gereizt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [reize, reiz]
+  - [reizt]
+  - [reizen Sie]
+  ru: привлекать
+  en: tease, challenge
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:reißen
+  lemma: reißen
+  pres:
+  - [reiße]
+  - [reißt]
+  - [reißt]
+  - [reißen]
+  - [reißt]
+  - [reißen]
+  past: [riss]
+  pp: [gerissen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [reiße, reiß]
+  - [reißt]
+  - [reißen Sie]
+  ru: рвать, отрывать
+  en: tear, rip
+  freq: 2000
+  level: B1
   decided: {}
   skip: {}
 - id: v:reklamieren
@@ -482,6 +758,29 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:richten
+  lemma: richten
+  pres:
+  - [richte]
+  - [richtest]
+  - [richtet]
+  - [richten]
+  - [richtet]
+  - [richten]
+  past: [richtete]
+  pp: [gerichtet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [richte]
+  - [richtet]
+  - [richten Sie]
+  ru: судить, подправлять
+  en: straighten
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:riechen
   lemma: riechen
   pres:
@@ -503,6 +802,52 @@
   en: smell
   freq: 900
   level: A2
+  decided: {}
+  skip: {}
+- id: v:riskieren
+  lemma: riskieren
+  pres:
+  - [riskiere]
+  - [riskierst]
+  - [riskiert]
+  - [riskieren]
+  - [riskiert]
+  - [riskieren]
+  past: [riskierte]
+  pp: [riskiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [riskiere, riskier]
+  - [riskiert]
+  - [riskieren Sie]
+  ru: рисковать
+  en: risk, hazard
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:rollen
+  lemma: rollen
+  pres:
+  - [rolle]
+  - [rollst]
+  - [rollt]
+  - [rollen]
+  - [rollt]
+  - [rollen]
+  past: [rollte]
+  pp: [gerollt]
+  aux: [haben, sein]
+  sep: false
+  imp:
+  - [roll, rolle]
+  - [rollt]
+  - [rollen Sie]
+  ru: катиться
+  en: roll
+  freq: 2000
+  level: B1
   decided: {}
   skip: {}
 - id: v:rufen
@@ -528,6 +873,52 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:ruhen
+  lemma: ruhen
+  pres:
+  - [ruhe]
+  - [ruhst]
+  - [ruht]
+  - [ruhen]
+  - [ruht]
+  - [ruhen]
+  past: [ruhte]
+  pp: [geruht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [ruh]
+  - [ruht]
+  - [ruhen Sie]
+  ru: отдыхать
+  en: rest
+  freq: 800
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:ruinieren
+  lemma: ruinieren
+  pres:
+  - [ruiniere]
+  - [ruinierst]
+  - [ruiniert]
+  - [ruinieren]
+  - [ruiniert]
+  - [ruinieren]
+  past: [ruinierte]
+  pp: [ruiniert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [ruinier, ruiniere]
+  - [ruiniert]
+  - [ruinieren Sie]
+  ru: губить, разорять
+  en: ruin
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:runden
   lemma: runden
   pres:
@@ -549,5 +940,74 @@
   en: round
   freq: 4000
   level: A2
+  decided: {}
+  skip: {}
+- id: v:rächen
+  lemma: rächen
+  pres:
+  - [räche]
+  - [rächst]
+  - [rächt]
+  - [rächen]
+  - [rächt]
+  - [rächen]
+  past: [rächte]
+  pp: [gerächt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [räche, räch]
+  - [rächt]
+  - [rächen Sie]
+  ru: мстить
+  en: avenge, revenge
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:rüberkommen
+  lemma: rüberkommen
+  pres:
+  - [komme rüber]
+  - [kommst rüber]
+  - [kommt rüber]
+  - [kommen rüber]
+  - [kommt rüber]
+  - [kommen rüber]
+  past: [kam rüber]
+  pp: [rübergekommen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [komme rüber, komm rüber]
+  - [kommt rüber]
+  - [kommen Sie rüber]
+  ru: заходитьнсв, переходитьнсв
+  en: come over
+  freq: 8000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:rühren
+  lemma: rühren
+  pres:
+  - [rühre]
+  - [rührst]
+  - [rührt]
+  - [rühren]
+  - [rührt]
+  - [rühren]
+  past: [rührte]
+  pp: [gerührt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [rühre, rühr]
+  - [rührt]
+  - [rühren Sie]
+  ru: шевелить
+  en: move
+  freq: 2000
+  level: B1
   decided: {}
   skip: {}

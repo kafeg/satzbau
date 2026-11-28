@@ -90,6 +90,75 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:taufen
+  lemma: taufen
+  pres:
+  - [taufe]
+  - [taufst]
+  - [tauft]
+  - [taufen]
+  - [tauft]
+  - [taufen]
+  past: [taufte]
+  pp: [getauft]
+  aux: [haben]
+  sep: false
+  imp:
+  - [tauf, taufe]
+  - [tauft]
+  - [taufen Sie]
+  ru: крестить
+  en: baptize, christen
+  freq: 8000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:taugen
+  lemma: taugen
+  pres:
+  - [tauge]
+  - [taugst]
+  - [taugt]
+  - [taugen]
+  - [taugt]
+  - [taugen]
+  past: [taugte]
+  pp: [getaugt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [tauge]
+  - [taugt]
+  - [taugen Sie]
+  ru: годиться, быть годным
+  en: be good for
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:tauschen
+  lemma: tauschen
+  pres:
+  - [tausche]
+  - [tauschst, tauscht]
+  - [tauscht]
+  - [tauschen]
+  - [tauscht]
+  - [tauschen]
+  past: [tauschte]
+  pp: [getauscht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [tausche, tausch]
+  - [tauscht]
+  - [tauschen Sie]
+  ru: менять, обменивать
+  en: exchange
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:teilen
   lemma: teilen
   pres:
@@ -159,6 +228,29 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:testen
+  lemma: testen
+  pres:
+  - [teste]
+  - [testest]
+  - [testet]
+  - [testen]
+  - [testet]
+  - [testen]
+  past: [testete]
+  pp: [getestet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [teste]
+  - [testet]
+  - [testen Sie]
+  ru: тестировать, проверять
+  en: test, trial
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:tilgen
   lemma: tilgen
   pres:
@@ -205,6 +297,29 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:totschlagen
+  lemma: totschlagen
+  pres:
+  - [schlage tot]
+  - [schlägst tot]
+  - [schlägt tot]
+  - [schlagen tot]
+  - [schlagt tot]
+  - [schlagen tot]
+  past: [schlug tot]
+  pp: [totgeschlagen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [schlag tot, schlage tot]
+  - [schlagt tot]
+  - [schlagen Sie tot]
+  ru: забивать
+  en: beat to death
+  freq: 11000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:tragen
   lemma: tragen
   pres:
@@ -249,6 +364,29 @@
   en: train
   freq: 3000
   level: A1
+  decided: {}
+  skip: {}
+- id: v:transportieren
+  lemma: transportieren
+  pres:
+  - [transportiere]
+  - [transportierst]
+  - [transportiert]
+  - [transportieren]
+  - [transportiert]
+  - [transportieren]
+  past: [transportierte]
+  pp: [transportiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [transportiere, transportier]
+  - [transportiert]
+  - [transportieren Sie]
+  ru: транспортировать
+  en: transport, to move
+  freq: 5000
+  level: B1
   decided: {}
   skip: {}
 - id: v:trauen
@@ -389,6 +527,29 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:trocknen
+  lemma: trocknen
+  pres:
+  - [trockne]
+  - [trocknest]
+  - [trocknet]
+  - [trocknen]
+  - [trocknet]
+  - [trocknen]
+  past: [trocknete]
+  pp: [getrocknet]
+  aux: [haben, sein]
+  sep: false
+  imp:
+  - [trockne]
+  - [trocknet]
+  - [trocknen Sie]
+  ru: сушить
+  en: dry
+  freq: 8000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:träumen
   lemma: träumen
   pres:
@@ -480,6 +641,52 @@
   en: null
   freq: 100
   level: null
+  decided: {}
+  skip: {}
+- id: v:tätigen
+  lemma: tätigen
+  pres:
+  - [tätige]
+  - [tätigst]
+  - [tätigt]
+  - [tätigen]
+  - [tätigt]
+  - [tätigen]
+  past: [tätigte]
+  pp: [getätigt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [tätig, tätige]
+  - [tätigt]
+  - [tätigen Sie]
+  ru: совершать, осуществлять
+  en: to effect
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:täuschen
+  lemma: täuschen
+  pres:
+  - [täusche]
+  - [täuschst, täuscht]
+  - [täuscht]
+  - [täuschen]
+  - [täuscht]
+  - [täuschen]
+  past: [täuschte]
+  pp: [getäuscht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [täusche]
+  - [täuscht, täuschet]
+  - [täuschen Sie]
+  ru: ошибаться, заблуждаться
+  en: deceive, mislead
+  freq: 3000
+  level: B1
   decided: {}
   skip: {}
 - id: v:töten

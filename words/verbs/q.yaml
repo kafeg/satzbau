@@ -1,0 +1,23 @@
+- id: v:quälen
+  lemma: quälen
+  pres:
+  - [quäle]
+  - [quälst]
+  - [quält]
+  - [quälen]
+  - [quält]
+  - [quälen]
+  past: [quälte]
+  pp: [gequält]
+  aux: [haben]
+  sep: false
+  imp:
+  - [quäle]
+  - [quält]
+  - [quälen Sie]
+  ru: мучить
+  en: torture, harry
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}

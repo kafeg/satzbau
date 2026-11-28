@@ -44,6 +44,124 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:umdrehen
+  lemma: umdrehen
+  pres:
+  - [drehe um]
+  - [drehst um]
+  - [dreht um]
+  - [drehen um]
+  - [dreht um]
+  - [drehen um]
+  past: [drehte um]
+  pp: [umgedreht]
+  aux: [haben]
+  sep: true
+  imp:
+  - [dreh um, drehe um]
+  - [dreht um]
+  - [drehen Sie um]
+  ru: перевернуть
+  en: turn, flip
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:umfassen
+  lemma: umfassen
+  sense: охватывать
+  pres:
+  - [umfasse]
+  - [umfasst]
+  - [umfasst]
+  - [umfassen]
+  - [umfasst]
+  - [umfassen]
+  past: [umfasste]
+  pp: [umfasst]
+  aux: [haben]
+  sep: false
+  imp:
+  - [umfasse]
+  - [umfasst, umfasset]
+  - [umfassen Sie]
+  ru: охватывать
+  en: clasp, encompass
+  freq: 12000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:umfassen:2
+  lemma: umfassen
+  sense: перехватывать
+  pres:
+  - [fasse um]
+  - [fasst um]
+  - [fasst um]
+  - [fassen um]
+  - [fasst um]
+  - [fassen um]
+  past: [fasste um]
+  pp: [umgefasst]
+  aux: [haben]
+  sep: true
+  imp:
+  - [fasse um]
+  - [fasst um, fasset um]
+  - [fassen Sie um]
+  ru: перехватывать
+  en: change grip
+  freq: 12000
+  level: null
+  decided: {}
+  skip: {}
+- id: v:umgeben
+  lemma: umgeben
+  pres:
+  - [gebe um]
+  - [gibst um]
+  - [gibt um]
+  - [geben um]
+  - [gebt um]
+  - [geben um]
+  past: [gab um]
+  pp: [umgegeben]
+  aux: [haben]
+  sep: true
+  imp:
+  - [gib um]
+  - [gebt um]
+  - [geben Sie um]
+  ru: null
+  en: put on
+  freq: 4000
+  level: null
+  decided: {ru: 'изучаемая запись — неотделяемая umgeben «окружать» (umgibt): у обеих записей dewikt нет русской таблицы, импорт выбрал первую'}
+  skip: {}
+- id: v:umgeben:2
+  lemma: umgeben
+  pres:
+  - [umgebe]
+  - [umgibst]
+  - [umgibt]
+  - [umgeben]
+  - [umgebt]
+  - [umgeben]
+  past: [umgab]
+  pp: [umgeben]
+  aux: [haben]
+  sep: false
+  imp:
+  - [umgib]
+  - [umgebt]
+  - [umgeben Sie]
+  ru: окружать
+  en: surround
+  freq: 4000
+  level: B1
+  decided: {ru: 'изучаемая запись — неотделяемая umgeben «окружать» (umgibt): у обеих записей dewikt нет русской таблицы, импорт выбрал первую; перевод — ruwikt'}
+  skip: {}
+  sense: окружать
 - id: v:umgehen
   lemma: umgehen
   sense: избегать
@@ -92,6 +210,98 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:umhinkönnen
+  lemma: umhinkönnen
+  pres:
+  - [kann umhin]
+  - [kannst umhin]
+  - [kann umhin]
+  - [können umhin]
+  - [könnt umhin]
+  - [können umhin]
+  past: [konnte umhin]
+  pp: [umhingekonnt]
+  aux: [haben]
+  sep: true
+  imp:
+  - []
+  - []
+  - []
+  ru: не мочь не (сделать)
+  en: can't help
+  freq: null
+  level: B1
+  decided: {en: 'llm:claude-opus-5-5:2026-11-28 — в словарях перевода нет', ru: 'llm:claude-opus-5-5:2026-11-28 — в словарях перевода нет'}
+  skip: {}
+- id: v:umkehren
+  lemma: umkehren
+  pres:
+  - [kehre um]
+  - [kehrst um]
+  - [kehrt um]
+  - [kehren um]
+  - [kehrt um]
+  - [kehren um]
+  past: [kehrte um]
+  pp: [umgekehrt]
+  aux: [sein, haben]
+  sep: true
+  imp:
+  - [kehr um, kehre um]
+  - [kehrt um]
+  - [kehren Sie um]
+  ru: поворачивать обратно, пойти на попятную
+  en: return
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:umkommen
+  lemma: umkommen
+  pres:
+  - [komme um]
+  - [kommst um]
+  - [kommt um]
+  - [kommen um]
+  - [kommt um]
+  - [kommen um]
+  past: [kam um]
+  pp: [umgekommen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [komm um, komme um]
+  - [kommt um]
+  - [kommen Sie um]
+  ru: погибать
+  en: get killed, perish
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:umkreisen
+  lemma: umkreisen
+  pres:
+  - [umkreise]
+  - [umkreist]
+  - [umkreist]
+  - [umkreisen]
+  - [umkreist]
+  - [umkreisen]
+  past: [umkreiste]
+  pp: [umkreist]
+  aux: [haben]
+  sep: false
+  imp:
+  - [umkreis, umkreise]
+  - [umkreist]
+  - [umkreisen Sie]
+  ru: окружать, кружить
+  en: orbit
+  freq: 9000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:ummelden
   lemma: ummelden
   pres:
@@ -115,6 +325,98 @@
   level: A2
   decided: {en: 'llm:claude-opus-5-5:2026-11-28 — в словарях перевода нет'}
   skip: {}
+- id: v:umrühren
+  lemma: umrühren
+  pres:
+  - [rühre um]
+  - [rührst um]
+  - [rührt um]
+  - [rühren um]
+  - [rührt um]
+  - [rühren um]
+  past: [rührte um]
+  pp: [umgerührt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [rühr um, rühre um]
+  - [rührt um]
+  - [rühren Sie um]
+  ru: мешать, перемешивать
+  en: to stir, to stir up
+  freq: 28000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:umschauen
+  lemma: umschauen
+  pres:
+  - [schaue um]
+  - [schaust um]
+  - [schaut um]
+  - [schauen um]
+  - [schaut um]
+  - [schauen um]
+  past: [schaute um]
+  pp: [umgeschaut]
+  aux: [haben]
+  sep: true
+  imp:
+  - [schau um, schaue um]
+  - [schaut um]
+  - [schauen Sie um]
+  ru: оглядываться, осматриваться
+  en: look around
+  freq: 13000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:umsehen
+  lemma: umsehen
+  pres:
+  - [sehe um]
+  - [siehst um]
+  - [sieht um]
+  - [sehen um]
+  - [seht um]
+  - [sehen um]
+  past: [sah um]
+  pp: [umgesehen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [sieh um]
+  - [seht um]
+  - [sehen Sie um]
+  ru: осматриваться
+  en: look around
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:umsetzen
+  lemma: umsetzen
+  pres:
+  - [setze um]
+  - [setzt um]
+  - [setzt um]
+  - [setzen um]
+  - [setzt um]
+  - [setzen um]
+  past: [setzte um]
+  pp: [umgesetzt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [setze um]
+  - [setzt um]
+  - [setzen Sie um]
+  ru: переставить
+  en: transplant
+  freq: 8000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:umsteigen
   lemma: umsteigen
   pres:
@@ -136,6 +438,54 @@
   en: change, switch
   freq: 16000
   level: A1
+  decided: {}
+  skip: {}
+- id: v:umstellen
+  lemma: umstellen
+  sense: оцеплять
+  pres:
+  - [umstelle]
+  - [umstellst]
+  - [umstellt]
+  - [umstellen, stellen um]
+  - [umstellt, stellt um]
+  - [umstellen, stellen um]
+  past: [umstellte]
+  pp: [umstellt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [umstelle, umstell]
+  - [umstellt]
+  - [umstellen Sie, stellen Sie um]
+  ru: оцеплять
+  en: surround
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:umstellen:2
+  lemma: umstellen
+  sense: переставлять
+  pres:
+  - [stelle um]
+  - [stellst um]
+  - [stellt um]
+  - [umstellen, stellen um]
+  - [umstellt, stellt um]
+  - [umstellen, stellen um]
+  past: [stellte um]
+  pp: [umgestellt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [stell um, stelle um]
+  - [stellt um]
+  - [umstellen Sie, stellen Sie um]
+  ru: переставлять
+  en: relocate
+  freq: 7000
+  level: null
   decided: {}
   skip: {}
 - id: v:umtauschen
@@ -208,6 +558,75 @@
   level: null
   decided: {}
   skip: {}
+- id: v:unterbrechen
+  lemma: unterbrechen
+  pres:
+  - [unterbreche]
+  - [unterbrichst]
+  - [unterbricht]
+  - [unterbrechen]
+  - [unterbrecht]
+  - [unterbrechen]
+  past: [unterbrach]
+  pp: [unterbrochen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [unterbrich]
+  - [unterbrecht]
+  - [unterbrechen Sie]
+  ru: перебивать, прерывать
+  en: disrupt, disconnect
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:unterdrücken
+  lemma: unterdrücken
+  pres:
+  - [unterdrücke]
+  - [unterdrückst]
+  - [unterdrückt]
+  - [unterdrücken]
+  - [unterdrückt]
+  - [unterdrücken]
+  past: [unterdrückte]
+  pp: [unterdrückt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [unterdrücke]
+  - [unterdrückt]
+  - [unterdrücken Sie]
+  ru: угнетать
+  en: oppress
+  freq: 8000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:untergehen
+  lemma: untergehen
+  pres:
+  - [gehe unter]
+  - [gehst unter]
+  - [geht unter]
+  - [gehen unter]
+  - [geht unter]
+  - [gehen unter]
+  past: [ging unter]
+  pp: [untergegangen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [geh unter, gehe unter]
+  - [geht unter]
+  - [gehen Sie unter]
+  ru: заходить, садиться
+  en: sink
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:unterhalten
   lemma: unterhalten
   sense: развлекать
@@ -252,6 +671,99 @@
   ru: null
   en: hold underneath
   freq: 2000
+  level: null
+  decided: {}
+  skip: {}
+- id: v:unterkommen
+  lemma: unterkommen
+  pres:
+  - [komme unter]
+  - [kommst unter]
+  - [kommt unter]
+  - [kommen unter]
+  - [kommt unter]
+  - [kommen unter]
+  past: [kam unter]
+  pp: [untergekommen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [komm unter, komme unter]
+  - [kommt unter]
+  - [kommen Sie unter]
+  ru: устраиваться, находить приют
+  en: stay
+  freq: 13000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:unterlassen
+  lemma: unterlassen
+  pres:
+  - [unterlasse]
+  - [unterlässt]
+  - [unterlässt]
+  - [unterlassen]
+  - [unterlasst]
+  - [unterlassen]
+  past: [unterließ]
+  pp: [unterlassen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [unterlass]
+  - [unterlasst]
+  - [unterlassen Sie]
+  ru: не делать, не выполнять
+  en: to refrain from, abstain
+  freq: 13000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:unterlaufen
+  lemma: unterlaufen
+  sense: бежать подо что-л.
+  pres:
+  - [unterlaufe]
+  - [unterläufst]
+  - [unterläuft]
+  - [unterlaufen]
+  - [unterlauft]
+  - [unterlaufen]
+  past: [unterlief]
+  pp: [unterlaufen]
+  aux: [sein, haben]
+  sep: false
+  imp:
+  - [unterlauf, unterlaufe]
+  - [unterlauft]
+  - [unterlaufen Sie]
+  ru: бежать подо что-л., укрыться под чем-л.
+  en: to circumvent, to undermine
+  freq: 18000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:unterlaufen:2
+  lemma: unterlaufen
+  pres:
+  - [unterlaufe, laufe unter]
+  - [unterläufst, läufst unter]
+  - [läuft unter]
+  - [unterlaufen, laufen unter]
+  - [unterlauft, lauft unter]
+  - [laufen unter]
+  past: [lief unter]
+  pp: [untergelaufen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [unterlauf, unterlaufe, lauf unter, laufe unter]
+  - [unterlauft, lauft unter]
+  - [laufen Sie unter]
+  ru: null
+  en: null
+  freq: 18000
   level: null
   decided: {}
   skip: {}
@@ -371,6 +883,76 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:unterschätzen
+  lemma: unterschätzen
+  pres:
+  - [unterschätze]
+  - [unterschätzt]
+  - [unterschätzt]
+  - [unterschätzen]
+  - [unterschätzt]
+  - [unterschätzen]
+  past: [unterschätzte]
+  pp: [unterschätzt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [unterschätze, unterschätz]
+  - [unterschätzt]
+  - [unterschätzen Sie]
+  ru: недооценивать
+  en: underestimate, to underrate
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:unterstellen
+  lemma: unterstellen
+  sense: подчинять
+  pres:
+  - [unterstelle]
+  - [unterstellst]
+  - [unterstellt]
+  - [unterstellen]
+  - [unterstellt]
+  - [unterstellen]
+  past: [unterstellte]
+  pp: [unterstellt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [unterstelle, unterstell]
+  - [unterstellt]
+  - [unterstellen Sie]
+  ru: подчинять
+  en: subordinate
+  freq: 8000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:unterstellen:2
+  lemma: unterstellen
+  pres:
+  - [stelle unter]
+  - [stellst unter]
+  - [stellt unter]
+  - [stellen unter]
+  - [stellt unter]
+  - [stellen unter]
+  past: [stellte unter]
+  pp: [untergestellt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [stell unter, stelle unter]
+  - [stellt unter]
+  - [stellen Sie unter]
+  ru: null
+  en: take shelter
+  freq: 8000
+  level: null
+  decided: {}
+  skip: {}
 - id: v:unterstützen
   lemma: unterstützen
   sense: поддержать
@@ -441,6 +1023,99 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:unterzeichnen
+  lemma: unterzeichnen
+  pres:
+  - [unterzeichne]
+  - [unterzeichnest]
+  - [unterzeichnet]
+  - [unterzeichnen]
+  - [unterzeichnet]
+  - [unterzeichnen]
+  past: [unterzeichnete]
+  pp: [unterzeichnet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [unterzeichne]
+  - [unterzeichnet]
+  - [unterzeichnen Sie]
+  ru: подписывать
+  en: sign
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:unterziehen
+  lemma: unterziehen
+  sense: подтягивать
+  pres:
+  - [unterziehe]
+  - [unterziehst]
+  - [unterzieht]
+  - [unterziehen]
+  - [unterzieht]
+  - [unterziehen]
+  past: [unterzog]
+  pp: [unterzogen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [unterzieh, unterziehe]
+  - [unterzieht]
+  - [unterziehen Sie]
+  ru: подтягивать, подтаскивать
+  en: undergo
+  freq: 9000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:unterziehen:2
+  lemma: unterziehen
+  pres:
+  - [ziehe unter]
+  - [ziehst unter]
+  - [zieht unter]
+  - [ziehen unter]
+  - [zieht unter]
+  - [ziehen unter]
+  past: [zog unter]
+  pp: [untergezogen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [zieh unter, ziehe unter]
+  - [zieht unter]
+  - [ziehen Sie unter]
+  ru: null
+  en: fold in
+  freq: 9000
+  level: null
+  decided: {}
+  skip: {}
+- id: v:urteilen
+  lemma: urteilen
+  pres:
+  - [urteile]
+  - [urteilst]
+  - [urteilt]
+  - [urteilen]
+  - [urteilt]
+  - [urteilen]
+  past: [urteilte]
+  pp: [geurteilt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [urteil, urteile]
+  - [urteilt]
+  - [urteilen Sie]
+  ru: судить
+  en: judge
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:üben
   lemma: üben
   pres:
@@ -462,6 +1137,286 @@
   en: exercise, practice
   freq: 2000
   level: A2
+  decided: {}
+  skip: {}
+- id: v:überarbeiten
+  lemma: überarbeiten
+  pres:
+  - [überarbeite]
+  - [überarbeitest]
+  - [überarbeitet]
+  - [überarbeiten]
+  - [überarbeitet]
+  - [überarbeiten]
+  past: [überarbeitete]
+  pp: [überarbeitet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [überarbeite]
+  - [überarbeitet]
+  - [überarbeiten Sie]
+  ru: перерабатывать, sich ~ переутомляться
+  en: rework
+  freq: 9000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:überdenken
+  lemma: überdenken
+  pres:
+  - [überdenke]
+  - [überdenkst]
+  - [überdenkt]
+  - [überdenken]
+  - [überdenkt]
+  - [überdenken]
+  past: [überdachte]
+  pp: [überdacht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [überdenke]
+  - [überdenkt]
+  - [überdenken Sie]
+  ru: продумать, обдумать
+  en: reconsider, rethink
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:übereinstimmen
+  lemma: übereinstimmen
+  pres:
+  - [stimme überein]
+  - [stimmst überein]
+  - [stimmt überein]
+  - [stimmen überein]
+  - [stimmt überein]
+  - [stimmen überein]
+  past: [stimmte überein]
+  pp: [übereingestimmt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [stimm überein, stimme überein]
+  - [stimmt überein]
+  - [stimmen Sie überein]
+  ru: совпадать, соответствовать
+  en: agree
+  freq: 11000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:überfahren
+  lemma: überfahren
+  sense: переезжать
+  pres:
+  - [überfahre]
+  - [überfährst]
+  - [überfährt]
+  - [überfahren]
+  - [überfahrt]
+  - [überfahren]
+  past: [überfuhr]
+  pp: [überfahren]
+  aux: [haben]
+  sep: false
+  imp:
+  - [überfahre]
+  - [überfahrt]
+  - [überfahren Sie]
+  ru: переезжать, давить
+  en: run over, go through
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:überfahren:2
+  lemma: überfahren
+  pres:
+  - [fahre über]
+  - [fährst über]
+  - [fährt über]
+  - [fahren über]
+  - [fahrt über]
+  - [fahren über]
+  past: [fuhr über]
+  pp: [übergefahren]
+  aux: [sein, haben]
+  sep: true
+  imp:
+  - [fahre über]
+  - [fahrt über]
+  - [fahren Sie über]
+  ru: null
+  en: null
+  freq: 4000
+  level: null
+  decided: {}
+  skip: {}
+- id: v:überfallen
+  lemma: überfallen
+  sense: нападать
+  pres:
+  - [überfalle]
+  - [überfällst]
+  - [überfällt]
+  - [überfallen]
+  - [überfallt]
+  - [überfallen]
+  past: [überfiel]
+  pp: [überfallen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [überfall, überfalle]
+  - [überfallt]
+  - [überfallen Sie]
+  ru: нападать
+  en: invade, attack
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:überfallen:2
+  lemma: überfallen
+  pres:
+  - [falle über]
+  - [fällst über]
+  - [fällt über]
+  - [fallen über]
+  - [fallt über]
+  - [fallen über]
+  past: [fiel über]
+  pp: [übergefallen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [fall über]
+  - [fallt über]
+  - [fallen Sie über]
+  ru: null
+  en: null
+  freq: 3000
+  level: null
+  decided: {}
+  skip: {}
+- id: v:überfliegen
+  lemma: überfliegen
+  pres:
+  - [überfliege]
+  - [überfliegst]
+  - [überfliegt]
+  - [überfliegen]
+  - [überfliegt]
+  - [überfliegen]
+  past: [überflog]
+  pp: [überflogen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [überflieg]
+  - [überfliegt]
+  - [überfliegen Sie]
+  ru: перелетать
+  en: fly over
+  freq: 18000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:übergeben
+  lemma: übergeben
+  sense: вручать
+  pres:
+  - [übergebe]
+  - [übergibst]
+  - [übergibt]
+  - [übergeben]
+  - [übergebt]
+  - [übergeben]
+  past: [übergab]
+  pp: [übergeben]
+  aux: [haben]
+  sep: false
+  imp:
+  - [übergib]
+  - [übergebt]
+  - [übergeben Sie]
+  ru: вручать, передавать
+  en: hand over
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:übergeben:2
+  lemma: übergeben
+  pres:
+  - [gebe über]
+  - [gibst über]
+  - [gibt über]
+  - [geben über]
+  - [gebt über]
+  - [geben über]
+  past: [gab über]
+  pp: [übergegeben]
+  aux: [haben]
+  sep: true
+  imp:
+  - [gib über]
+  - [gebt über]
+  - [geben Sie über]
+  ru: null
+  en: cover, cover up
+  freq: 2000
+  level: null
+  decided: {}
+  skip: {}
+- id: v:übergehen
+  lemma: übergehen
+  sense: переходить
+  pres:
+  - [gehe über]
+  - [gehst über]
+  - [geht über]
+  - [gehen über]
+  - [geht über]
+  - [gehen über]
+  past: [ging über]
+  pp: [übergegangen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [geh über, gehe über]
+  - [geht über]
+  - [gehen Sie über]
+  ru: переходить
+  en: change, pass to
+  freq: 8000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:übergehen:2
+  lemma: übergehen
+  pres:
+  - [übergehe]
+  - [übergehst]
+  - [übergeht]
+  - [übergehen]
+  - [übergeht]
+  - [übergehen]
+  past: [überging]
+  pp: [übergangen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [übergehe, übergeh]
+  - [übergeht]
+  - [übergehen Sie]
+  ru: null
+  en: ignore, pass over
+  freq: 8000
+  level: null
   decided: {}
   skip: {}
 - id: v:überholen
@@ -766,6 +1721,99 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:überreichen
+  lemma: überreichen
+  pres:
+  - [überreiche]
+  - [überreichst]
+  - [überreicht]
+  - [überreichen]
+  - [überreicht]
+  - [überreichen]
+  past: [überreichte]
+  pp: [überreicht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [überreich, überreiche]
+  - [überreicht]
+  - [überreichen Sie]
+  ru: вручать
+  en: hand over, present
+  freq: 8000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:überschreiten
+  lemma: überschreiten
+  pres:
+  - [überschreite]
+  - [überschreitest]
+  - [überschreitet]
+  - [überschreiten]
+  - [überschreitet]
+  - [überschreiten]
+  past: [überschritt]
+  pp: [überschritten]
+  aux: [haben]
+  sep: false
+  imp:
+  - [überschreite]
+  - [überschreitet]
+  - [überschreiten Sie]
+  ru: неперех.  переступать, переходить
+  en: exceed
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:übersehen
+  lemma: übersehen
+  sense: обозревать
+  pres:
+  - [übersehe]
+  - [übersiehst]
+  - [übersieht]
+  - [übersehen]
+  - [überseht]
+  - [übersehen]
+  past: [übersah]
+  pp: [übersehen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [übersieh]
+  - [überseht]
+  - [übersehen Sie]
+  ru: обозревать, окидывать взглядом
+  en: overlook
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:übersehen:2
+  lemma: übersehen
+  pres:
+  - [sehe über]
+  - [siehst über]
+  - [sieht über]
+  - [sehen über]
+  - [seht über]
+  - [sehen über]
+  past: [sah über]
+  pp: [übergesehen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [sieh über]
+  - [seht über]
+  - [sehen Sie über]
+  ru: null
+  en: null
+  freq: 3000
+  level: null
+  decided: {}
+  skip: {}
 - id: v:übersetzen
   lemma: übersetzen
   sense: переводить
@@ -814,6 +1862,101 @@
   level: null
   decided: {}
   skip: {}
+- id: v:überstehen
+  lemma: überstehen
+  sense: выносить
+  pres:
+  - [überstehe]
+  - [überstehst]
+  - [übersteht]
+  - [überstehen]
+  - [übersteht]
+  - [überstehen]
+  past: [überstand]
+  pp: [überstanden]
+  aux: [haben]
+  sep: false
+  imp:
+  - [übersteh, überstehe]
+  - [übersteht]
+  - [überstehen Sie]
+  ru: выносить, вынести
+  en: get over, recover
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:überstehen:2
+  lemma: überstehen
+  sense: выступать
+  pres:
+  - [stehe über]
+  - [stehst über]
+  - [steht über]
+  - [stehen über]
+  - [steht über]
+  - [stehen über]
+  past: [stand über]
+  pp: [übergestanden]
+  aux: [haben, sein]
+  sep: true
+  imp:
+  - [steh über, stehe über]
+  - [steht über]
+  - [stehen Sie über]
+  ru: выступать
+  en: jut out, stick out
+  freq: 4000
+  level: null
+  decided: {}
+  skip: {}
+- id: v:übersteigen
+  lemma: übersteigen
+  sense: перелезать
+  pres:
+  - [übersteige]
+  - [übersteigst]
+  - [übersteigt]
+  - [übersteigen]
+  - [übersteigt]
+  - [übersteigen]
+  past: [überstieg]
+  pp: [überstiegen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [übersteig, übersteige]
+  - [übersteigt]
+  - [übersteigen Sie]
+  ru: перелезать, переливаться через край
+  en: exceed
+  freq: 11000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:übersteigen:2
+  lemma: übersteigen
+  pres:
+  - [steige über]
+  - [steigst über]
+  - [steigt über]
+  - [steigen über]
+  - [steigt über]
+  - [steigen über]
+  past: [stieg über]
+  pp: [übergestiegen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [steig über]
+  - [steigt über]
+  - [steigen Sie über]
+  ru: null
+  en: null
+  freq: 11000
+  level: null
+  decided: {}
+  skip: {}
 - id: v:übertragen
   lemma: übertragen
   pres:
@@ -834,6 +1977,52 @@
   ru: транслировать
   en: transfer
   freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:übertreffen
+  lemma: übertreffen
+  pres:
+  - [übertreffe]
+  - [übertriffst]
+  - [übertrifft]
+  - [übertreffen]
+  - [übertrefft]
+  - [übertreffen]
+  past: [übertraf]
+  pp: [übertroffen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [übertriff]
+  - [übertrefft]
+  - [übertreffen Sie]
+  ru: улучшать, увеличивать
+  en: surpass
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:übertreiben
+  lemma: übertreiben
+  pres:
+  - [übertreibe]
+  - [übertreibst]
+  - [übertreibt]
+  - [übertreiben]
+  - [übertreibt]
+  - [übertreiben]
+  past: [übertrieb]
+  pp: [übertrieben]
+  aux: [haben]
+  sep: false
+  imp:
+  - [übertreibe, übertreib]
+  - [übertreibt]
+  - [übertreiben Sie]
+  ru: преувеличивать
+  en: exaggerate, overstate
+  freq: 3000
   level: B1
   decided: {}
   skip: {}
@@ -860,6 +2049,29 @@
   level: B1
   decided: {}
   skip: {}
+- id: v:überwinden
+  lemma: überwinden
+  pres:
+  - [überwinde]
+  - [überwindest]
+  - [überwindet]
+  - [überwinden]
+  - [überwindet]
+  - [überwinden]
+  past: [überwand]
+  pp: [überwunden]
+  aux: [haben]
+  sep: false
+  imp:
+  - [überwinde]
+  - [überwindet]
+  - [überwinden Sie]
+  ru: преодолеть
+  en: overcome, get past
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:überzeugen
   lemma: überzeugen
   pres:
@@ -881,5 +2093,98 @@
   en: convince, persuade
   freq: 1000
   level: A2
+  decided: {}
+  skip: {}
+- id: v:überziehen
+  lemma: überziehen
+  sense: покрывать
+  pres:
+  - [ziehe über]
+  - [ziehst über]
+  - [zieht über]
+  - [ziehen über]
+  - [zieht über]
+  - [ziehen über]
+  past: [zog über]
+  pp: [übergezogen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [zieh über]
+  - [zieht über]
+  - [ziehen Sie über]
+  ru: покрывать
+  en: put on
+  freq: 9000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:überziehen:2
+  lemma: überziehen
+  pres:
+  - [überziehe]
+  - [überziehst]
+  - [überzieht]
+  - [überziehen]
+  - [überzieht]
+  - [überziehen]
+  past: [überzog]
+  pp: [überzogen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [überziehe]
+  - [überzieht]
+  - [überziehen Sie]
+  ru: null
+  en: cover, overlay
+  freq: 9000
+  level: null
+  decided: {}
+  skip: {}
+- id: v:übrigbleiben
+  lemma: übrigbleiben
+  pres:
+  - [bleibe übrig]
+  - [bleibst übrig]
+  - [bleibt übrig]
+  - [bleiben übrig]
+  - [bleibt übrig]
+  - [bleiben übrig]
+  past: [blieb übrig]
+  pp: [übriggeblieben]
+  aux: [sein]
+  sep: true
+  imp:
+  - [bleib übrig, bleibe übrig]
+  - [bleibt übrig]
+  - [bleiben Sie übrig]
+  ru: оставаться
+  en: to remain
+  freq: 22000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:übriglassen
+  lemma: übriglassen
+  pres:
+  - [lasse übrig]
+  - [lässt übrig]
+  - [lässt übrig]
+  - [lassen übrig]
+  - [lasst übrig]
+  - [lassen übrig]
+  past: [ließ übrig]
+  pp: [übriggelassen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [lass übrig, lasse übrig]
+  - [lasst übrig]
+  - [lassen Sie übrig]
+  ru: оставлять
+  en: leave left
+  freq: null
+  level: B1
   decided: {}
   skip: {}

@@ -21,6 +21,98 @@
   level: B1
   decided: {}
   skip: {}
+- id: v:eignen
+  lemma: eignen
+  pres:
+  - [eigne]
+  - [eignest]
+  - [eignet]
+  - [eignen]
+  - [eignet]
+  - [eignen]
+  past: [eignete]
+  pp: [geeignet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [eigne]
+  - [eignet]
+  - [eignen Sie]
+  ru: подходить
+  en: suit
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:eilen
+  lemma: eilen
+  pres:
+  - [eile]
+  - [eilst]
+  - [eilt]
+  - [eilen]
+  - [eilt]
+  - [eilen]
+  past: [eilte]
+  pp: [geeilt]
+  aux: [haben, sein]
+  sep: false
+  imp:
+  - [eile]
+  - [eilt]
+  - [eilen Sie]
+  ru: спешить
+  en: hurry
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:einatmen
+  lemma: einatmen
+  pres:
+  - [atme ein]
+  - [atmest ein]
+  - [atmet ein]
+  - [atmen ein]
+  - [atmet ein]
+  - [atmen ein]
+  past: [atmete ein]
+  pp: [eingeatmet]
+  aux: [haben]
+  sep: true
+  imp:
+  - [atme ein]
+  - [atmet ein]
+  - [atmen Sie ein]
+  ru: вдыхать, делать вдох
+  en: breath in
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:einbilden
+  lemma: einbilden
+  pres:
+  - [bilde ein]
+  - [bildest ein]
+  - [bildet ein]
+  - [bilden ein]
+  - [bildet ein]
+  - [bilden ein]
+  past: [bildete ein]
+  pp: [eingebildet]
+  aux: [haben]
+  sep: true
+  imp:
+  - [bilde ein]
+  - [bildet ein]
+  - [bilden Sie ein]
+  ru: sich ~ воображать, вообразить
+  en: imagine
+  freq: 9000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:einbrechen
   lemma: einbrechen
   pres:
@@ -42,6 +134,29 @@
   en: break in, burgle
   freq: 3000
   level: A2
+  decided: {}
+  skip: {}
+- id: v:einbringen
+  lemma: einbringen
+  pres:
+  - [bringe ein]
+  - [bringst ein]
+  - [bringt ein]
+  - [bringen ein]
+  - [bringt ein]
+  - [bringen ein]
+  past: [brachte ein]
+  pp: [eingebracht]
+  aux: [haben]
+  sep: true
+  imp:
+  - [bringe ein]
+  - [bringt ein]
+  - [bringen Sie ein]
+  ru: убирать, собирать
+  en: introduce
+  freq: 6000
+  level: B1
   decided: {}
   skip: {}
 - id: v:einbürgern
@@ -88,6 +203,52 @@
   en: intrude
   freq: 2000
   level: A2
+  decided: {}
+  skip: {}
+- id: v:einfangen
+  lemma: einfangen
+  pres:
+  - [fange ein]
+  - [fängst ein]
+  - [fängt ein]
+  - [fangen ein]
+  - [fangt ein]
+  - [fangen ein]
+  past: [fing ein]
+  pp: [eingefangen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [fang ein, fange ein]
+  - [fangt ein]
+  - [fangen Sie ein]
+  ru: поймать, улавливать
+  en: capture
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:einführen
+  lemma: einführen
+  pres:
+  - [führe ein]
+  - [führst ein]
+  - [führt ein]
+  - [führen ein]
+  - [führt ein]
+  - [führen ein]
+  past: [führte ein]
+  pp: [eingeführt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [führ ein, führe ein]
+  - [führt ein]
+  - [führen Sie ein]
+  ru: вводить
+  en: import
+  freq: 8000
+  level: B1
   decided: {}
   skip: {}
 - id: v:eingeben
@@ -183,6 +344,52 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:eingestehen
+  lemma: eingestehen
+  pres:
+  - [gestehe ein]
+  - [gestehst ein]
+  - [gesteht ein]
+  - [gestehen ein]
+  - [gesteht ein]
+  - [gestehen ein]
+  past: [gestand ein]
+  pp: [eingestanden]
+  aux: [haben]
+  sep: true
+  imp:
+  - [gesteh ein, gestehe ein]
+  - [gesteht ein]
+  - [gestehen Sie ein]
+  ru: признавать
+  en: confess, admit
+  freq: 10000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:eingießen
+  lemma: eingießen
+  pres:
+  - [gieße ein]
+  - [gießt ein]
+  - [gießt ein]
+  - [gießen ein]
+  - [gießt ein]
+  - [gießen ein]
+  past: [goss ein]
+  pp: [eingegossen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [gieß ein, gieße ein]
+  - [gießt ein]
+  - [gießen Sie ein]
+  ru: налить
+  en: pour
+  freq: 27000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:eingreifen
   lemma: eingreifen
   pres:
@@ -226,6 +433,29 @@
   ru: соблюдать
   en: comply with, maintain
   freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:einholen
+  lemma: einholen
+  pres:
+  - [hole ein]
+  - [holst ein]
+  - [holt ein]
+  - [holen ein]
+  - [holt ein]
+  - [holen ein]
+  past: [holte ein]
+  pp: [eingeholt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [hol ein, hole ein]
+  - [holt ein]
+  - [holen Sie ein]
+  ru: догонять
+  en: recover
+  freq: 5000
   level: B1
   decided: {}
   skip: {}
@@ -296,6 +526,98 @@
   en: invite
   freq: 1000
   level: A2
+  decided: {}
+  skip: {}
+- id: v:einlassen
+  lemma: einlassen
+  pres:
+  - [lasse ein]
+  - [lässt ein]
+  - [lässt ein]
+  - [lassen ein]
+  - [lasst ein]
+  - [lassen ein]
+  past: [ließ ein]
+  pp: [eingelassen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [lass ein, lasse ein]
+  - [lasst ein]
+  - [lassen Sie ein]
+  ru: впускать
+  en: let in, admit
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:einlaufen
+  lemma: einlaufen
+  pres:
+  - [laufe ein]
+  - [läufst ein]
+  - [läuft ein]
+  - [laufen ein]
+  - [lauft ein]
+  - [laufen ein]
+  past: [lief ein]
+  pp: [eingelaufen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [lauf ein, laufe ein]
+  - [lauft ein]
+  - [laufen Sie ein]
+  ru: поступать, входить в гавань
+  en: shrink
+  freq: 18000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:einlegen
+  lemma: einlegen
+  pres:
+  - [lege ein]
+  - [legst ein]
+  - [legt ein]
+  - [legen ein]
+  - [legt ein]
+  - [legen ein]
+  past: [legte ein]
+  pp: [eingelegt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [leg ein, lege ein]
+  - [legt ein]
+  - [legen Sie ein]
+  ru: вкладывать, вставлять
+  en: insert
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:einmischen
+  lemma: einmischen
+  pres:
+  - [mische ein]
+  - [mischst ein, mischt ein]
+  - [mischt ein]
+  - [mischen ein]
+  - [mischt ein]
+  - [mischen ein]
+  past: [mischte ein]
+  pp: [eingemischt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [mische ein, misch ein]
+  - [mischt ein]
+  - [mischen Sie ein]
+  ru: вмешивать
+  en: interfere, meddle
+  freq: 4000
+  level: B1
   decided: {}
   skip: {}
 - id: v:einnehmen
@@ -436,6 +758,29 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:einrichten
+  lemma: einrichten
+  pres:
+  - [richte ein]
+  - [richtest ein]
+  - [richtet ein]
+  - [richten ein]
+  - [richtet ein]
+  - [richten ein]
+  past: [richtete ein]
+  pp: [eingerichtet]
+  aux: [haben]
+  sep: true
+  imp:
+  - [richte ein]
+  - [richtet ein]
+  - [richten Sie ein]
+  ru: организовывать
+  en: set up, arrange
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:einräumen
   lemma: einräumen
   pres:
@@ -482,6 +827,29 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:einschenken
+  lemma: einschenken
+  pres:
+  - [schenke ein]
+  - [schenkst ein]
+  - [schenkt ein]
+  - [schenken ein]
+  - [schenkt ein]
+  - [schenken ein]
+  past: [schenkte ein]
+  pp: [eingeschenkt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [schenke ein, schenk ein]
+  - [schenkt ein]
+  - [schenken Sie ein]
+  ru: разливать, наливать
+  en: pour in
+  freq: 13000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:einschlafen
   lemma: einschlafen
   pres:
@@ -505,6 +873,52 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:einschlagen
+  lemma: einschlagen
+  pres:
+  - [schlage ein]
+  - [schlägst ein]
+  - [schlägt ein]
+  - [schlagen ein]
+  - [schlagt ein]
+  - [schlagen ein]
+  past: [schlug ein]
+  pp: [eingeschlagen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [schlag ein]
+  - [schlagt ein]
+  - [schlagen Sie ein]
+  ru: ударять
+  en: hit, thrash
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:einschließen
+  lemma: einschließen
+  pres:
+  - [schließe ein]
+  - [schließt ein]
+  - [schließt ein]
+  - [schließen ein]
+  - [schließt ein]
+  - [schließen ein]
+  past: [schloss ein]
+  pp: [eingeschlossen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [schließ ein, schließe ein]
+  - [schließt ein]
+  - [schließen Sie ein]
+  ru: запирать, закрывать на ключ
+  en: lock up
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:einschätzen
   lemma: einschätzen
   pres:
@@ -525,6 +939,98 @@
   ru: оценивать
   en: judge, evaluate
   freq: 8000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:einschüchtern
+  lemma: einschüchtern
+  pres:
+  - [schüchtere ein]
+  - [schüchterst ein]
+  - [schüchtert ein]
+  - [schüchtern ein]
+  - [schüchtert ein]
+  - [schüchtern ein]
+  past: [schüchterte ein]
+  pp: [eingeschüchtert]
+  aux: [haben]
+  sep: true
+  imp:
+  - [schüchter ein, schüchtere ein]
+  - [schüchtert ein]
+  - [schüchtern Sie ein]
+  ru: запугивать
+  en: intimidate, overawe
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:einsehen
+  lemma: einsehen
+  pres:
+  - [sehe ein]
+  - [siehst ein]
+  - [sieht ein]
+  - [sehen ein]
+  - [seht ein]
+  - [sehen ein]
+  past: [sah ein]
+  pp: [eingesehen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [sieh ein]
+  - [seht ein]
+  - [sehen Sie ein]
+  ru: просматривать, заглядывать
+  en: look into
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:einsetzen
+  lemma: einsetzen
+  pres:
+  - [setze ein]
+  - [setzt ein]
+  - [setzt ein]
+  - [setzen ein]
+  - [setzt ein]
+  - [setzen ein]
+  past: [setzte ein]
+  pp: [eingesetzt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [setze ein]
+  - [setzt ein]
+  - [setzen Sie ein]
+  ru: вставлять, всаживать
+  en: appoint
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:einsperren
+  lemma: einsperren
+  pres:
+  - [sperre ein]
+  - [sperrst ein]
+  - [sperrt ein]
+  - [sperren ein]
+  - [sperrt ein]
+  - [sperren ein]
+  past: [sperrte ein]
+  pp: [eingesperrt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [sperr ein, sperre ein]
+  - [sperrt ein]
+  - [sperren Sie ein]
+  ru: запирать
+  en: put away, bolt in
+  freq: 2000
   level: B1
   decided: {}
   skip: {}
@@ -572,6 +1078,75 @@
   en: employ, hire
   freq: 2000
   level: A2
+  decided: {}
+  skip: {}
+- id: v:einstürzen
+  lemma: einstürzen
+  pres:
+  - [stürze ein]
+  - [stürzt ein]
+  - [stürzt ein]
+  - [stürzen ein]
+  - [stürzt ein]
+  - [stürzen ein]
+  past: [stürzte ein]
+  pp: [eingestürzt]
+  aux: [sein, haben]
+  sep: true
+  imp:
+  - [stürze ein, stürz ein]
+  - [stürzt ein]
+  - [stürzen Sie ein]
+  ru: неперех. обрушиваться, обваливаться
+  en: collapse
+  freq: 13000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:eintragen
+  lemma: eintragen
+  pres:
+  - [trage ein]
+  - [trägst ein]
+  - [trägt ein]
+  - [tragen ein]
+  - [tragt ein]
+  - [tragen ein]
+  past: [trug ein]
+  pp: [eingetragen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [trage ein]
+  - [tragt ein]
+  - [tragen Sie ein]
+  ru: вносить, заносить
+  en: enter, inscribe
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:eintreffen
+  lemma: eintreffen
+  pres:
+  - [treffe ein]
+  - [triffst ein]
+  - [trifft ein]
+  - [treffen ein]
+  - [trefft ein]
+  - [treffen ein]
+  past: [traf ein]
+  pp: [eingetroffen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [triff ein]
+  - [trefft ein]
+  - [treffen Sie ein]
+  ru: прибывать
+  en: arrive
+  freq: 4000
+  level: B1
   decided: {}
   skip: {}
 - id: v:eintreten
@@ -666,6 +1241,29 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:einwilligen
+  lemma: einwilligen
+  pres:
+  - [willige ein]
+  - [willigst ein]
+  - [willigt ein]
+  - [willigen ein]
+  - [willigt ein]
+  - [willigen ein]
+  past: [willigte ein]
+  pp: [eingewilligt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [willige ein]
+  - [willigt ein]
+  - [willigen Sie ein]
+  ru: соглашаться
+  en: comply
+  freq: 12000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:einzahlen
   lemma: einzahlen
   pres:
@@ -710,6 +1308,29 @@
   en: penetrate
   freq: 3000
   level: A1
+  decided: {}
+  skip: {}
+- id: v:empfangen
+  lemma: empfangen
+  pres:
+  - [empfange]
+  - [empfängst]
+  - [empfängt]
+  - [empfangen]
+  - [empfangt]
+  - [empfangen]
+  past: [empfing]
+  pp: [empfangen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [empfange]
+  - [empfangt]
+  - [empfangen Sie]
+  ru: принимать, получать
+  en: receive
+  freq: 2000
+  level: B1
   decided: {}
   skip: {}
 - id: v:empfehlen
@@ -781,6 +1402,29 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:engagieren
+  lemma: engagieren
+  pres:
+  - [engagiere]
+  - [engagierst]
+  - [engagiert]
+  - [engagieren]
+  - [engagiert]
+  - [engagieren]
+  past: [engagierte]
+  pp: [engagiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [engagiere, engagier]
+  - [engagiert]
+  - [engagieren Sie]
+  ru: принимать  на работу, ангажировать
+  en: hire
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:entdecken
   lemma: entdecken
   pres:
@@ -850,6 +1494,52 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:entführen
+  lemma: entführen
+  pres:
+  - [entführe]
+  - [entführst]
+  - [entführt]
+  - [entführen]
+  - [entführt]
+  - [entführen]
+  past: [entführte]
+  pp: [entführt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [entführe]
+  - [entführt]
+  - [entführen Sie]
+  ru: похитить
+  en: kidnap, hijack
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:entgehen
+  lemma: entgehen
+  pres:
+  - [entgehe]
+  - [entgehst]
+  - [entgeht]
+  - [entgehen]
+  - [entgeht]
+  - [entgehen]
+  past: [entging]
+  pp: [entgangen]
+  aux: [sein]
+  sep: false
+  imp:
+  - [entgehe]
+  - [entgeht]
+  - [entgehen Sie]
+  ru: избегать
+  en: evade, elude
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:enthalten
   lemma: enthalten
   pres:
@@ -896,6 +1586,29 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:entlanggehen
+  lemma: entlanggehen
+  pres:
+  - [gehe entlang]
+  - [gehst entlang]
+  - [geht entlang]
+  - [gehen entlang]
+  - [geht entlang]
+  - [gehen entlang]
+  past: [ging entlang]
+  pp: [entlanggegangen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [geh entlang, gehe entlang]
+  - [geht entlang, gehet entlang]
+  - [gehen Sie entlang]
+  ru: идти вдоль
+  en: walk along
+  freq: 33000
+  level: B1
+  decided: {ru: 'llm:claude-opus-5-5:2026-11-28 — в словарях перевода нет'}
+  skip: {}
 - id: v:entlassen
   lemma: entlassen
   pres:
@@ -916,6 +1629,29 @@
   ru: увольнять
   en: dismiss, fire
   freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:entmutigen
+  lemma: entmutigen
+  pres:
+  - [entmutige]
+  - [entmutigst]
+  - [entmutigt]
+  - [entmutigen]
+  - [entmutigt]
+  - [entmutigen]
+  past: [entmutigte]
+  pp: [entmutigt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [entmutig, entmutige]
+  - [entmutigt]
+  - [entmutigen Sie]
+  ru: лишать
+  en: discourage
+  freq: 13000
   level: B1
   decided: {}
   skip: {}
@@ -1011,6 +1747,29 @@
   level: B1
   decided: {}
   skip: {}
+- id: v:entsinnen
+  lemma: entsinnen
+  pres:
+  - [entsinne]
+  - [entsinnst]
+  - [entsinnt]
+  - [entsinnen]
+  - [entsinnt]
+  - [entsinnen]
+  past: [entsann]
+  pp: [entsonnen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [entsinn, entsinne]
+  - [entsinnt]
+  - [entsinnen Sie]
+  ru: G  помнить
+  en: to recall, to remember
+  freq: 17000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:entspannen
   lemma: entspannen
   pres:
@@ -1031,6 +1790,52 @@
   ru: расслабляться
   en: relax
   freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:entsprechen
+  lemma: entsprechen
+  pres:
+  - [entspreche]
+  - [entsprichst]
+  - [entspricht]
+  - [entsprechen]
+  - [entsprecht]
+  - [entsprechen]
+  past: [entsprach]
+  pp: [entsprochen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [entsprich]
+  - [entsprecht]
+  - [entsprechen Sie]
+  ru: соответствовать
+  en: accord, correspond
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:entstehen
+  lemma: entstehen
+  pres:
+  - [entstehe]
+  - [entstehst]
+  - [entsteht]
+  - [entstehen]
+  - [entsteht]
+  - [entstehen]
+  past: [entstand]
+  pp: [entstanden]
+  aux: [sein]
+  sep: false
+  imp:
+  - [entstehe]
+  - [entsteht]
+  - [entstehen Sie]
+  ru: возникать
+  en: originate, arise
+  freq: 3000
   level: B1
   decided: {}
   skip: {}
@@ -1055,6 +1860,29 @@
   en: disappoint, falsify
   freq: 2000
   level: A2
+  decided: {}
+  skip: {}
+- id: v:entwerfen
+  lemma: entwerfen
+  pres:
+  - [entwerfe]
+  - [entwirfst]
+  - [entwirft]
+  - [entwerfen]
+  - [entwerft]
+  - [entwerfen]
+  past: [entwarf]
+  pp: [entworfen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [entwirf]
+  - [entwerft]
+  - [entwerfen Sie]
+  ru: разрабатывать, проектировать
+  en: design
+  freq: 4000
+  level: B1
   decided: {}
   skip: {}
 - id: v:entwerten
@@ -1100,6 +1928,167 @@
   ru: развивать, развиваться
   en: develop, devise
   freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:entziehen
+  lemma: entziehen
+  pres:
+  - [entziehe]
+  - [entziehst]
+  - [entzieht]
+  - [entziehen]
+  - [entzieht]
+  - [entziehen]
+  past: [entzog]
+  pp: [entzogen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [entziehe, entzieh]
+  - [entzieht]
+  - [entziehen Sie]
+  ru: лишать
+  en: extract
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:entzünden
+  lemma: entzünden
+  pres:
+  - [entzünde]
+  - [entzündest]
+  - [entzündet]
+  - [entzünden]
+  - [entzündet]
+  - [entzünden]
+  past: [entzündete]
+  pp: [entzündet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [entzünde, entzünd]
+  - [entzündet]
+  - [entzünden Sie]
+  ru: зажигать
+  en: ignite
+  freq: 10000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:erachten
+  lemma: erachten
+  pres:
+  - [erachte]
+  - [erachtest]
+  - [erachtet]
+  - [erachten]
+  - [erachtet]
+  - [erachten]
+  past: [erachtete]
+  pp: [erachtet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [erachte, eracht]
+  - [erachtet]
+  - [erachten Sie]
+  ru: считать
+  en: consider, deem
+  freq: 16000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:erbauen
+  lemma: erbauen
+  pres:
+  - [erbaue]
+  - [erbaust]
+  - [erbaut]
+  - [erbauen]
+  - [erbaut]
+  - [erbauen]
+  past: [erbaute]
+  pp: [erbaut]
+  aux: [haben]
+  sep: false
+  imp:
+  - [erbaue]
+  - [erbaut, erbauet]
+  - [erbauen Sie]
+  ru: строить
+  en: build, construct
+  freq: 10000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:erben
+  lemma: erben
+  pres:
+  - [erbe]
+  - [erbst]
+  - [erbt]
+  - [erben]
+  - [erbt]
+  - [erben]
+  past: [erbte]
+  pp: [geerbt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [erbe]
+  - [erbt]
+  - [erben Sie]
+  ru: наследовать
+  en: inherit
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:erblicken
+  lemma: erblicken
+  pres:
+  - [erblicke]
+  - [erblickst]
+  - [erblickt]
+  - [erblicken]
+  - [erblickt]
+  - [erblicken]
+  past: [erblickte]
+  pp: [erblickt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [erblick, erblicke]
+  - [erblickt]
+  - [erblicken Sie]
+  ru: увидеть
+  en: to sight, catch sight of
+  freq: 11000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:ereignen
+  lemma: ereignen
+  pres:
+  - [ereigne]
+  - [ereignest]
+  - [ereignet]
+  - [ereignen]
+  - [ereignet]
+  - [ereignen]
+  past: [ereignete]
+  pp: [ereignet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [ereigne]
+  - [ereignet]
+  - [ereignen Sie]
+  ru: случаться, происходить
+  en: happen, occur
+  freq: 11000
   level: B1
   decided: {}
   skip: {}
@@ -1149,6 +2138,75 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:erfordern
+  lemma: erfordern
+  pres:
+  - [erfordere, erforder, erfordre]
+  - [erforderst]
+  - [erfordert]
+  - [erfordern]
+  - [erfordert]
+  - [erfordern]
+  past: [erforderte]
+  pp: [erfordert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [erfordere, erforder, erfordre]
+  - [erfordert]
+  - [erfordern Sie]
+  ru: требовать
+  en: require
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:erforschen
+  lemma: erforschen
+  pres:
+  - [erforsche]
+  - [erforschst, erforscht]
+  - [erforscht]
+  - [erforschen]
+  - [erforscht]
+  - [erforschen]
+  past: [erforschte]
+  pp: [erforscht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [erforsche]
+  - [erforscht]
+  - [erforschen Sie]
+  ru: изучать
+  en: research
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:erfreuen
+  lemma: erfreuen
+  pres:
+  - [erfreue]
+  - [erfreust]
+  - [erfreut]
+  - [erfreuen]
+  - [erfreut]
+  - [erfreuen]
+  past: [erfreute]
+  pp: [erfreut]
+  aux: [haben]
+  sep: false
+  imp:
+  - [erfreu, erfreue]
+  - [erfreut]
+  - [erfreuen Sie]
+  ru: радовать, обрадовать
+  en: enjoy
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:erfüllen
   lemma: erfüllen
   pres:
@@ -1195,6 +2253,29 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:ergreifen
+  lemma: ergreifen
+  pres:
+  - [ergreife]
+  - [ergreifst]
+  - [ergreift]
+  - [ergreifen]
+  - [ergreift]
+  - [ergreifen]
+  past: [ergriff]
+  pp: [ergriffen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [ergreife]
+  - [ergreift]
+  - [ergreifen Sie]
+  ru: схватить
+  en: grab
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:erhalten
   lemma: erhalten
   pres:
@@ -1218,6 +2299,29 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:erheben
+  lemma: erheben
+  pres:
+  - [erhebe]
+  - [erhebst]
+  - [erhebt]
+  - [erheben]
+  - [erhebt]
+  - [erheben]
+  past: [erhob, erhub]
+  pp: [erhoben]
+  aux: [haben]
+  sep: false
+  imp:
+  - [erhebe]
+  - [erhebt]
+  - [erheben Sie]
+  ru: поднимать
+  en: lift, raise
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:erholen
   lemma: erholen
   pres:
@@ -1239,6 +2343,29 @@
   en: relax
   freq: 3000
   level: A2
+  decided: {}
+  skip: {}
+- id: v:erhöhen
+  lemma: erhöhen
+  pres:
+  - [erhöhe]
+  - [erhöhst]
+  - [erhöht]
+  - [erhöhen]
+  - [erhöht]
+  - [erhöhen]
+  past: [erhöhte]
+  pp: [erhöht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [erhöhe, erhöh]
+  - [erhöht]
+  - [erhöhen Sie]
+  ru: повышать
+  en: raise
+  freq: 3000
+  level: B1
   decided: {}
   skip: {}
 - id: v:erinnern
@@ -1333,6 +2460,29 @@
   level: B1
   decided: {}
   skip: {}
+- id: v:erkundigen
+  lemma: erkundigen
+  pres:
+  - [erkundige]
+  - [erkundigst]
+  - [erkundigt]
+  - [erkundigen]
+  - [erkundigt]
+  - [erkundigen]
+  past: [erkundigte]
+  pp: [erkundigt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [erkundige]
+  - [erkundigt]
+  - [erkundigen Sie]
+  ru: справляться
+  en: ask (, ask after
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:erkälten
   lemma: erkälten
   pres:
@@ -1354,6 +2504,29 @@
   en: catch a cold
   freq: 7000
   level: A2
+  decided: {}
+  skip: {}
+- id: v:erlangen
+  lemma: erlangen
+  pres:
+  - [erlange]
+  - [erlangst]
+  - [erlangt]
+  - [erlangen]
+  - [erlangt]
+  - [erlangen]
+  past: [erlangte]
+  pp: [erlangt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [erlange]
+  - [erlangt]
+  - [erlangen Sie]
+  ru: добиться
+  en: attain, achieve
+  freq: 6000
+  level: B1
   decided: {}
   skip: {}
 - id: v:erlauben
@@ -1425,6 +2598,282 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:erlegen
+  lemma: erlegen
+  pres:
+  - [erlege]
+  - [erlegst]
+  - [erlegt]
+  - [erlegen]
+  - [erlegt]
+  - [erlegen]
+  past: [erlegte]
+  pp: [erlegt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [erleg, erlege]
+  - [erlegt]
+  - [erlegen Sie]
+  ru: убивать, вносить
+  en: kill, shoot
+  freq: 11000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:erleiden
+  lemma: erleiden
+  pres:
+  - [erleide]
+  - [erleidest]
+  - [erleidet]
+  - [erleiden]
+  - [erleidet]
+  - [erleiden]
+  past: [erlitt]
+  pp: [erlitten]
+  aux: [haben]
+  sep: false
+  imp:
+  - [erleide]
+  - [erleidet]
+  - [erleiden Sie]
+  ru: терпеть, претерпевать
+  en: incur, suffer
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:erlernen
+  lemma: erlernen
+  pres:
+  - [erlerne]
+  - [erlernst]
+  - [erlernt]
+  - [erlernen]
+  - [erlernt]
+  - [erlernen]
+  past: [erlernte]
+  pp: [erlernt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [erlern, erlerne]
+  - [erlernt]
+  - [erlernen Sie]
+  ru: изучать
+  en: learn, acquire
+  freq: 12000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:erläutern
+  lemma: erläutern
+  pres:
+  - [erläutere]
+  - [erläuterst]
+  - [erläutert]
+  - [erläutern]
+  - [erläutert]
+  - [erläutern]
+  past: [erläuterte]
+  pp: [erläutert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [erläutere, erläuter]
+  - [erläutert]
+  - [erläutern Sie]
+  ru: объяснять
+  en: explain, elucidate
+  freq: 11000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:ermorden
+  lemma: ermorden
+  pres:
+  - [ermorde]
+  - [ermordest]
+  - [ermordet]
+  - [ermorden]
+  - [ermordet]
+  - [ermorden]
+  past: [ermordete]
+  pp: [ermordet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [ermorde]
+  - [ermordet]
+  - [ermorden Sie]
+  ru: убивать
+  en: assassinate, murder
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:ermutigen
+  lemma: ermutigen
+  pres:
+  - [ermutige]
+  - [ermutigst]
+  - [ermutigt]
+  - [ermutigen]
+  - [ermutigt]
+  - [ermutigen]
+  past: [ermutigte]
+  pp: [ermutigt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [ermutige, ermutig]
+  - [ermutigt]
+  - [ermutigen Sie]
+  ru: ободрять, воодушевлять
+  en: encourage, cheer
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:ermöglichen
+  lemma: ermöglichen
+  pres:
+  - [ermögliche]
+  - [ermöglichst]
+  - [ermöglicht]
+  - [ermöglichen]
+  - [ermöglicht]
+  - [ermöglichen]
+  past: [ermöglichte]
+  pp: [ermöglicht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [ermöglich, ermögliche]
+  - [ermöglicht]
+  - [ermöglichen Sie]
+  ru: делать возможным, сделать возможным
+  en: enable, make something possible
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:ernennen
+  lemma: ernennen
+  pres:
+  - [ernenne]
+  - [ernennst]
+  - [ernennt]
+  - [ernennen]
+  - [ernennt]
+  - [ernennen]
+  past: [ernannte]
+  pp: [ernannt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [ernenn, ernenne]
+  - [ernennt]
+  - [ernennen Sie]
+  ru: назначать
+  en: appoint, name
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:ernten
+  lemma: ernten
+  pres:
+  - [ernte]
+  - [erntest]
+  - [erntet]
+  - [ernten]
+  - [erntet]
+  - [ernten]
+  past: [erntete]
+  pp: [geerntet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [ernte, ernt]
+  - [erntet]
+  - [ernten Sie]
+  ru: пожинать
+  en: reap
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:ernähren
+  lemma: ernähren
+  pres:
+  - [ernähre]
+  - [ernährst]
+  - [ernährt]
+  - [ernähren]
+  - [ernährt]
+  - [ernähren]
+  past: [ernährte]
+  pp: [ernährt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [ernähr, ernähre]
+  - [ernährt]
+  - [ernähren Sie]
+  ru: питать
+  en: feed
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:erraten
+  lemma: erraten
+  pres:
+  - [errate]
+  - [errätst]
+  - [errät]
+  - [erraten]
+  - [erratet]
+  - [erraten]
+  past: [erriet]
+  pp: [erraten]
+  aux: [haben]
+  sep: false
+  imp:
+  - [errate]
+  - [erratet]
+  - [erraten Sie]
+  ru: угадать
+  en: guess right
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:erregen
+  lemma: erregen
+  pres:
+  - [errege]
+  - [erregst]
+  - [erregt]
+  - [erregen]
+  - [erregt]
+  - [erregen]
+  past: [erregte]
+  pp: [erregt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [errege, erreg]
+  - [erregt]
+  - [erregen Sie]
+  ru: возбуждать
+  en: arouse, thrill
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:erreichen
   lemma: erreichen
   pres:
@@ -1446,6 +2895,75 @@
   en: reach, acquire
   freq: 800
   level: A2
+  decided: {}
+  skip: {}
+- id: v:errichten
+  lemma: errichten
+  pres:
+  - [errichte]
+  - [errichtest]
+  - [errichtet]
+  - [errichten]
+  - [errichtet]
+  - [errichten]
+  past: [errichtete]
+  pp: [errichtet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [errichte]
+  - [errichtet]
+  - [errichten Sie]
+  ru: строить
+  en: build, put up
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:erröten
+  lemma: erröten
+  pres:
+  - [erröte]
+  - [errötest]
+  - [errötet]
+  - [erröten]
+  - [errötet]
+  - [erröten]
+  past: [errötete]
+  pp: [errötet]
+  aux: [sein]
+  sep: false
+  imp:
+  - [erröte]
+  - [errötet]
+  - [erröten Sie]
+  ru: краснеть
+  en: blush, flush
+  freq: 17000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:erschaffen
+  lemma: erschaffen
+  pres:
+  - [erschaffe]
+  - [erschaffst]
+  - [erschafft]
+  - [erschaffen]
+  - [erschafft]
+  - [erschaffen]
+  past: [erschuf]
+  pp: [erschaffen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [erschaff, erschaffe]
+  - [erschafft]
+  - [erschaffen Sie]
+  ru: создавать, сотворить
+  en: create
+  freq: 3000
+  level: B1
   decided: {}
   skip: {}
 - id: v:erscheinen
@@ -1494,6 +3012,169 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:erschlagen
+  lemma: erschlagen
+  pres:
+  - [erschlage]
+  - [erschlägst]
+  - [erschlägt]
+  - [erschlagen]
+  - [erschlagt]
+  - [erschlagen]
+  past: [erschlug]
+  pp: [erschlagen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [erschlag, erschlage]
+  - [erschlagt]
+  - [erschlagen Sie]
+  ru: убивать
+  en: slay
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:erschrecken
+  lemma: erschrecken
+  sense: напугать
+  pres:
+  - [erschrecke]
+  - [erschreckst]
+  - [erschreckt]
+  - [erschrecken]
+  - [erschreckt]
+  - [erschrecken]
+  past: [erschreckte]
+  pp: [erschreckt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [erschrecke, erschreck]
+  - [erschreckt]
+  - [erschrecken Sie]
+  ru: напугать, пугать
+  en: frighten, scare
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:erschrecken:2
+  lemma: erschrecken
+  sense: пугаться
+  pres:
+  - [erschrecke]
+  - [erschrickst]
+  - [erschrickt]
+  - [erschrecken]
+  - [erschreckt]
+  - [erschrecken]
+  past: [erschrak]
+  pp: [erschrocken]
+  aux: [sein]
+  sep: false
+  imp:
+  - [erschrick]
+  - [erschreckt]
+  - [erschrecken Sie]
+  ru: пугаться
+  en: startle
+  freq: 2000
+  level: null
+  decided: {}
+  skip: {}
+- id: v:erschrecken:3
+  lemma: erschrecken
+  pres:
+  - [erschrecke]
+  - [erschrickst, erschreckst]
+  - [erschrickt, erschreckt]
+  - [erschrecken]
+  - [erschreckt]
+  - [erschrecken]
+  past: [erschrak, erschreckte]
+  pp: [erschrocken, erschreckt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [erschrecke, erschrick]
+  - [erschreckt]
+  - [erschrecken Sie]
+  ru: null
+  en: be frightened, get scared
+  freq: 2000
+  level: null
+  decided: {}
+  skip: {}
+- id: v:erschöpfen
+  lemma: erschöpfen
+  pres:
+  - [erschöpfe]
+  - [erschöpfst]
+  - [erschöpft]
+  - [erschöpfen]
+  - [erschöpft]
+  - [erschöpfen]
+  past: [erschöpfte]
+  pp: [erschöpft]
+  aux: [haben]
+  sep: false
+  imp:
+  - [erschöpf, erschöpfe]
+  - [erschöpft]
+  - [erschöpfen Sie]
+  ru: утомиться
+  en: exhaust
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:ersetzen
+  lemma: ersetzen
+  pres:
+  - [ersetze]
+  - [ersetzt]
+  - [ersetzt]
+  - [ersetzen]
+  - [ersetzt]
+  - [ersetzen]
+  past: [ersetzte]
+  pp: [ersetzt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [ersetze]
+  - [ersetzt]
+  - [ersetzen Sie]
+  ru: заменять
+  en: replace, substitute
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:ersparen
+  lemma: ersparen
+  pres:
+  - [erspare]
+  - [ersparst]
+  - [erspart]
+  - [ersparen]
+  - [erspart]
+  - [ersparen]
+  past: [ersparte]
+  pp: [erspart]
+  aux: [haben]
+  sep: false
+  imp:
+  - [erspar, erspare]
+  - [erspart]
+  - [ersparen Sie]
+  ru: экономить, сэкономить
+  en: to save, save up
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:erstatten
   lemma: erstatten
   pres:
@@ -1514,6 +3195,121 @@
   ru: возмещать
   en: reimburse
   freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:erstaunen
+  lemma: erstaunen
+  pres:
+  - [erstaune]
+  - [erstaunst]
+  - [erstaunt]
+  - [erstaunen]
+  - [erstaunt]
+  - [erstaunen]
+  past: [erstaunte]
+  pp: [erstaunt]
+  aux: [haben, sein]
+  sep: false
+  imp:
+  - [erstaun, erstaune]
+  - [erstaunt]
+  - [erstaunen Sie]
+  ru: удивляться
+  en: astound, astonish
+  freq: 8000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:erstehen
+  lemma: erstehen
+  pres:
+  - [erstehe]
+  - [erstehst]
+  - [ersteht]
+  - [erstehen]
+  - [ersteht]
+  - [erstehen]
+  past: [erstand]
+  pp: [erstanden]
+  aux: [haben, sein]
+  sep: false
+  imp:
+  - [erstehe, ersteh]
+  - [ersteht]
+  - [erstehen Sie]
+  ru: приобретать, покупать
+  en: to buy
+  freq: 18000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:erstellen
+  lemma: erstellen
+  pres:
+  - [erstelle]
+  - [erstellst]
+  - [erstellt]
+  - [erstellen]
+  - [erstellt]
+  - [erstellen]
+  past: [erstellte]
+  pp: [erstellt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [erstelle]
+  - [erstellt]
+  - [erstellen Sie]
+  ru: творить, сотворить
+  en: create
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:ersticken
+  lemma: ersticken
+  pres:
+  - [ersticke]
+  - [erstickst]
+  - [erstickt]
+  - [ersticken]
+  - [erstickt]
+  - [ersticken]
+  past: [erstickte]
+  pp: [erstickt]
+  aux: [sein, haben]
+  sep: false
+  imp:
+  - [ersticke]
+  - [erstickt]
+  - [ersticken Sie]
+  ru: задыхаться
+  en: suffocate
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:erteilen
+  lemma: erteilen
+  pres:
+  - [erteile]
+  - [erteilst]
+  - [erteilt]
+  - [erteilen]
+  - [erteilt]
+  - [erteilen]
+  past: [erteilte]
+  pp: [erteilt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [erteil, erteile]
+  - [erteilt]
+  - [erteilen Sie]
+  ru: давать, отдавать
+  en: give, issue
+  freq: 4000
   level: B1
   decided: {}
   skip: {}
@@ -1540,6 +3336,75 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:ertrinken
+  lemma: ertrinken
+  pres:
+  - [ertrinke]
+  - [ertrinkst]
+  - [ertrinkt]
+  - [ertrinken]
+  - [ertrinkt]
+  - [ertrinken]
+  past: [ertrank]
+  pp: [ertrunken]
+  aux: [sein]
+  sep: false
+  imp:
+  - [ertrinke, ertrink]
+  - [ertrinkt]
+  - [ertrinken Sie]
+  ru: утонуть
+  en: drown
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:erwachen
+  lemma: erwachen
+  pres:
+  - [erwache]
+  - [erwachst]
+  - [erwacht]
+  - [erwachen]
+  - [erwacht]
+  - [erwachen]
+  past: [erwachte]
+  pp: [erwacht]
+  aux: [sein]
+  sep: false
+  imp:
+  - [erwache]
+  - [erwacht]
+  - [erwachen Sie]
+  ru: просыпаться
+  en: awake, wake up
+  freq: 5000
+  level: B1
+  decided: {ihr: строка dewikt «erwachet» — устаревшая форма; erwacht — enwikt и LanguageTool}
+  skip: {}
+- id: v:erwachsen
+  lemma: erwachsen
+  pres:
+  - [erwachse]
+  - [erwächst]
+  - [erwächst]
+  - [erwachsen]
+  - [erwachst]
+  - [erwachsen]
+  past: [erwuchs]
+  pp: [erwachsen]
+  aux: [sein]
+  sep: false
+  imp:
+  - [erwachse]
+  - [erwachst]
+  - [erwachsen Sie]
+  ru: происходить, проистекать
+  en: arise
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:erwarten
   lemma: erwarten
   pres:
@@ -1561,6 +3426,121 @@
   en: await, expect
   freq: 600
   level: A1
+  decided: {}
+  skip: {}
+- id: v:erwecken
+  lemma: erwecken
+  pres:
+  - [erwecke]
+  - [erweckst]
+  - [erweckt]
+  - [erwecken]
+  - [erweckt]
+  - [erwecken]
+  past: [erweckte]
+  pp: [erweckt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [erweck, erwecke]
+  - [erweckt]
+  - [erwecken Sie]
+  ru: будить, перен. возбуждать
+  en: arouse, awaken
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:erweisen
+  lemma: erweisen
+  pres:
+  - [erweise]
+  - [erweist]
+  - [erweist]
+  - [erweisen]
+  - [erweist]
+  - [erweisen]
+  past: [erwies]
+  pp: [erwiesen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [erweise]
+  - [erweist]
+  - [erweisen Sie]
+  ru: доказывать
+  en: prove
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:erweitern
+  lemma: erweitern
+  pres:
+  - [erweitere]
+  - [erweiterst]
+  - [erweitert]
+  - [erweitern]
+  - [erweitert]
+  - [erweitern]
+  past: [erweiterte]
+  pp: [erweitert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [erweitere]
+  - [erweitert]
+  - [erweitern Sie]
+  ru: расширять
+  en: enlarge, widen
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:erwerben
+  lemma: erwerben
+  pres:
+  - [erwerbe]
+  - [erwirbst]
+  - [erwirbt]
+  - [erwerben]
+  - [erwerbt]
+  - [erwerben]
+  past: [erwarb]
+  pp: [erworben]
+  aux: [haben]
+  sep: false
+  imp:
+  - [erwirb]
+  - [erwerbt, erwerbet]
+  - [erwerben Sie]
+  ru: получать
+  en: acquire
+  freq: 8000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:erwidern
+  lemma: erwidern
+  pres:
+  - [erwidere]
+  - [erwiderst]
+  - [erwidert]
+  - [erwidern]
+  - [erwidert]
+  - [erwidern]
+  past: [erwiderte]
+  pp: [erwidert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [erwidere]
+  - [erwidert]
+  - [erwidern Sie]
+  ru: отвечать
+  en: reply
+  freq: 7000
+  level: B1
   decided: {}
   skip: {}
 - id: v:erwischen
@@ -1586,6 +3566,29 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:erwägen
+  lemma: erwägen
+  pres:
+  - [erwäge]
+  - [erwägst]
+  - [erwägt]
+  - [erwägen]
+  - [erwägt]
+  - [erwägen]
+  past: [erwog]
+  pp: [erwogen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [erwäg, erwäge]
+  - [erwägt]
+  - [erwägen Sie]
+  ru: взвешивать, принимать во внимание
+  en: consider
+  freq: 9000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:erwähnen
   lemma: erwähnen
   pres:
@@ -1609,6 +3612,29 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:erzeugen
+  lemma: erzeugen
+  pres:
+  - [erzeuge]
+  - [erzeugst]
+  - [erzeugt]
+  - [erzeugen]
+  - [erzeugt]
+  - [erzeugen]
+  past: [erzeugte]
+  pp: [erzeugt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [erzeug, erzeuge]
+  - [erzeugt]
+  - [erzeugen Sie]
+  ru: производить
+  en: generate, produce
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:erziehen
   lemma: erziehen
   pres:
@@ -1630,6 +3656,29 @@
   en: educate, raise
   freq: 5000
   level: A2
+  decided: {}
+  skip: {}
+- id: v:erzielen
+  lemma: erzielen
+  pres:
+  - [erziele]
+  - [erzielst]
+  - [erzielt]
+  - [erzielen]
+  - [erzielt]
+  - [erzielen]
+  past: [erzielte]
+  pp: [erzielt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [erziele]
+  - [erzielt]
+  - [erzielen Sie]
+  ru: достигать
+  en: achieve, obtain
+  freq: 8000
+  level: B1
   decided: {}
   skip: {}
 - id: v:erzählen

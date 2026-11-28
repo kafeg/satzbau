@@ -21,6 +21,98 @@
   level: B1
   decided: {}
   skip: {}
+- id: v:kapieren
+  lemma: kapieren
+  pres:
+  - [kapiere]
+  - [kapierst]
+  - [kapiert]
+  - [kapieren]
+  - [kapiert]
+  - [kapieren]
+  past: [kapierte]
+  pp: [kapiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [kapiere, kapier]
+  - [kapiert]
+  - [kapieren Sie]
+  ru: понимать
+  en: get, grasp
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:kaputtgehen
+  lemma: kaputtgehen
+  pres:
+  - [gehe kaputt]
+  - [gehst kaputt]
+  - [geht kaputt]
+  - [gehen kaputt]
+  - [geht kaputt]
+  - [gehen kaputt]
+  past: [ging kaputt]
+  pp: [kaputtgegangen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [geh kaputt, gehe kaputt]
+  - [geht kaputt]
+  - [gehen Sie kaputt]
+  ru: ломаться
+  en: break down
+  freq: 14000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:kaputtmachen
+  lemma: kaputtmachen
+  pres:
+  - [mache kaputt]
+  - [machst kaputt]
+  - [macht kaputt]
+  - [machen kaputt]
+  - [macht kaputt]
+  - [machen kaputt]
+  past: [machte kaputt]
+  pp: [kaputtgemacht]
+  aux: [haben]
+  sep: true
+  imp:
+  - [mach kaputt, mache kaputt]
+  - [macht kaputt]
+  - [machen Sie kaputt]
+  ru: ломать
+  en: break, smash
+  freq: 8000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:kauen
+  lemma: kauen
+  pres:
+  - [kaue]
+  - [kaust]
+  - [kaut]
+  - [kauen]
+  - [kaut]
+  - [kauen]
+  past: [kaute]
+  pp: [gekaut]
+  aux: [haben]
+  sep: false
+  imp:
+  - [kaue, kau]
+  - [kaut, kauet]
+  - [kauen Sie]
+  ru: жевать
+  en: chew
+  freq: 8000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:kaufen
   lemma: kaufen
   pres:
@@ -90,6 +182,121 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:klagen
+  lemma: klagen
+  pres:
+  - [klage]
+  - [klagst]
+  - [klagt]
+  - [klagen]
+  - [klagt]
+  - [klagen]
+  past: [klagte]
+  pp: [geklagt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [klag, klage]
+  - [klagt]
+  - [klagen Sie]
+  ru: жаловаться
+  en: wail, lament whinge
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:klappen
+  lemma: klappen
+  pres:
+  - [klappe]
+  - [klappst]
+  - [klappt]
+  - [klappen]
+  - [klappt]
+  - [klappen]
+  past: [klappte]
+  pp: [geklappt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [klappe]
+  - [klappt]
+  - [klappen Sie]
+  ru: ладиться
+  en: work, work out
+  freq: 900
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:klarkommen
+  lemma: klarkommen
+  pres:
+  - [komme klar]
+  - [kommst klar]
+  - [kommt klar]
+  - [kommen klar]
+  - [kommt klar]
+  - [kommen klar]
+  past: [kam klar]
+  pp: [klargekommen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [komm klar, komme klar]
+  - [kommt klar]
+  - [kommen Sie klar]
+  ru: справляться
+  en: tolerate, put up with
+  freq: 5000
+  level: B1
+  decided: {ru: 'llm:claude-opus-5-5:2026-11-28 — в словарях перевода нет'}
+  skip: {}
+- id: v:klatschen
+  lemma: klatschen
+  pres:
+  - [klatsche]
+  - [klatschst, klatscht]
+  - [klatscht]
+  - [klatschen]
+  - [klatscht]
+  - [klatschen]
+  past: [klatschte]
+  pp: [geklatscht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [klatsch, klatsche]
+  - [klatscht, klatschet]
+  - [klatschen Sie]
+  ru: хлопнуть
+  en: clap, slap
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:klauen
+  lemma: klauen
+  pres:
+  - [klaue]
+  - [klaust]
+  - [klaut]
+  - [klauen]
+  - [klaut]
+  - [klauen]
+  past: [klaute]
+  pp: [geklaut]
+  aux: [haben]
+  sep: false
+  imp:
+  - [klaue, klau]
+  - [klaut]
+  - [klauen Sie]
+  ru: стащить
+  en: rip sth. off, shoplift
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:kleben
   lemma: kleben
   pres:
@@ -111,6 +318,29 @@
   en: glue, paste
   freq: 5000
   level: A1
+  decided: {}
+  skip: {}
+- id: v:kleiden
+  lemma: kleiden
+  pres:
+  - [kleide]
+  - [kleidest]
+  - [kleidet]
+  - [kleiden]
+  - [kleidet]
+  - [kleiden]
+  past: [kleidete]
+  pp: [gekleidet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [kleide]
+  - [kleidet]
+  - [kleiden Sie]
+  ru: одевать
+  en: dress
+  freq: 2000
+  level: B1
   decided: {}
   skip: {}
 - id: v:klettern
@@ -251,6 +481,52 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:knacken
+  lemma: knacken
+  pres:
+  - [knacke]
+  - [knackst]
+  - [knackt]
+  - [knacken]
+  - [knackt]
+  - [knacken]
+  past: [knackte]
+  pp: [geknackt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [knack, knacke]
+  - [knackt]
+  - [knacken Sie]
+  ru: трещать, хрустеть
+  en: crack
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:kneifen
+  lemma: kneifen
+  pres:
+  - [kneife]
+  - [kneifst]
+  - [kneift]
+  - [kneifen]
+  - [kneift]
+  - [kneifen]
+  past: [kniff]
+  pp: [gekniffen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [kneife, kneif]
+  - [kneift]
+  - [kneifen Sie]
+  ru: ущипнуть
+  en: nip, pinch
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:kochen
   lemma: kochen
   pres:
@@ -297,6 +573,52 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:kommentieren
+  lemma: kommentieren
+  pres:
+  - [kommentiere]
+  - [kommentierst]
+  - [kommentiert]
+  - [kommentieren]
+  - [kommentiert]
+  - [kommentieren]
+  past: [kommentierte]
+  pp: [kommentiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [kommentiere, kommentier]
+  - [kommentiert]
+  - [kommentieren Sie]
+  ru: комментировать
+  en: annotate, comment
+  freq: 15000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:kommunizieren
+  lemma: kommunizieren
+  pres:
+  - [kommuniziere]
+  - [kommunizierst]
+  - [kommuniziert]
+  - [kommunizieren]
+  - [kommuniziert]
+  - [kommunizieren]
+  past: [kommunizierte]
+  pp: [kommuniziert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [kommuniziere, kommunizier]
+  - [kommuniziert]
+  - [kommunizieren Sie]
+  ru: сообщать, соединять
+  en: communicate
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:komponieren
   lemma: komponieren
   pres:
@@ -318,6 +640,52 @@
   en: compose
   freq: 12000
   level: A1
+  decided: {}
+  skip: {}
+- id: v:konsultieren
+  lemma: konsultieren
+  pres:
+  - [konsultiere]
+  - [konsultierst]
+  - [konsultiert]
+  - [konsultieren]
+  - [konsultiert]
+  - [konsultieren]
+  past: [konsultierte]
+  pp: [konsultiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [konsultiere, konsultier]
+  - [konsultiert]
+  - [konsultieren Sie]
+  ru: консультироваться, советоваться
+  en: consult
+  freq: 16000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:kontaktieren
+  lemma: kontaktieren
+  pres:
+  - [kontaktiere]
+  - [kontaktierst]
+  - [kontaktiert]
+  - [kontaktieren]
+  - [kontaktiert]
+  - [kontaktieren]
+  past: [kontaktierte]
+  pp: [kontaktiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [kontaktiere, kontaktier]
+  - [kontaktiert]
+  - [kontaktieren Sie]
+  ru: сконтактировать
+  en: contact
+  freq: 3000
+  level: B1
   decided: {}
   skip: {}
 - id: v:kontrollieren
@@ -460,6 +828,52 @@
   level: null
   decided: {}
   skip: {}
+- id: v:kratzen
+  lemma: kratzen
+  pres:
+  - [kratze]
+  - [kratzt]
+  - [kratzt]
+  - [kratzen]
+  - [kratzt]
+  - [kratzen]
+  past: [kratzte]
+  pp: [gekratzt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [kratz]
+  - [kratzt]
+  - [kratzen Sie]
+  ru: царапать
+  en: scratch
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:kriechen
+  lemma: kriechen
+  pres:
+  - [krieche]
+  - [kriechst]
+  - [kriecht]
+  - [kriechen]
+  - [kriecht]
+  - [kriechen]
+  past: [kroch]
+  pp: [gekrochen]
+  aux: [sein, haben]
+  sep: false
+  imp:
+  - [kriech, krieche]
+  - [kriecht]
+  - [kriechen Sie]
+  ru: ползти
+  en: creep, crawl
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:kriegen
   lemma: kriegen
   pres:
@@ -481,6 +895,29 @@
   en: come down with, have
   freq: 300
   level: A2
+  decided: {}
+  skip: {}
+- id: v:kritisieren
+  lemma: kritisieren
+  pres:
+  - [kritisiere]
+  - [kritisierst]
+  - [kritisiert]
+  - [kritisieren]
+  - [kritisiert]
+  - [kritisieren]
+  past: [kritisierte]
+  pp: [kritisiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [kritisiere, kritisier]
+  - [kritisiert]
+  - [kritisieren Sie]
+  ru: критиковать
+  en: criticize
+  freq: 7000
+  level: B1
   decided: {}
   skip: {}
 - id: v:kämmen

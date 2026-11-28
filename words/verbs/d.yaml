@@ -1,3 +1,95 @@
+- id: v:dabeihaben
+  lemma: dabeihaben
+  pres:
+  - [habe dabei]
+  - [hast dabei]
+  - [hat dabei]
+  - [haben dabei]
+  - [habt dabei]
+  - [haben dabei]
+  past: [hatte dabei]
+  pp: [dabeigehabt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [hab dabei, habe dabei]
+  - [habt dabei]
+  - [haben Sie dabei]
+  ru: иметь при себе
+  en: have with
+  freq: 12000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:dableiben
+  lemma: dableiben
+  pres:
+  - [bleibe da]
+  - [bleibst da]
+  - [bleibt da]
+  - [bleiben da]
+  - [bleibt da]
+  - [bleiben da]
+  past: [blieb da]
+  pp: [dageblieben]
+  aux: [sein]
+  sep: true
+  imp:
+  - [bleibe da, bleib da]
+  - [bleibt da]
+  - [bleiben Sie da]
+  ru: оставаться, оставаться после уроков
+  en: to stay there
+  freq: 14000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:dahinterkommen
+  lemma: dahinterkommen
+  pres:
+  - [komme dahinter]
+  - [kommst dahinter]
+  - [kommt dahinter]
+  - [kommen dahinter]
+  - [kommt dahinter]
+  - [kommen dahinter]
+  past: [kam dahinter]
+  pp: [dahintergekommen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [komm dahinter]
+  - [kommt dahinter]
+  - [kommen Sie dahinter]
+  ru: разг. разузнать, в чём дело
+  en: to find out, discover
+  freq: 19000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:dalassen
+  lemma: dalassen
+  pres:
+  - [lasse da]
+  - [lässt da]
+  - [lässt da]
+  - [lassen da]
+  - [lasst da]
+  - [lassen da]
+  past: [ließ da]
+  pp: [dagelassen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [lass da, lasse da]
+  - [lasst da]
+  - [lassen Sie da]
+  ru: оставить
+  en: leave there, leave behind
+  freq: 10000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:danken
   lemma: danken
   pres:
@@ -19,6 +111,75 @@
   en: thank
   freq: 200
   level: A1
+  decided: {}
+  skip: {}
+- id: v:darstellen
+  lemma: darstellen
+  pres:
+  - [stelle dar]
+  - [stellst dar]
+  - [stellt dar]
+  - [stellen dar]
+  - [stellt dar]
+  - [stellen dar]
+  past: [stellte dar]
+  pp: [dargestellt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [stell dar, stelle dar]
+  - [stellt dar]
+  - [stellen Sie dar]
+  ru: представлять, изображать
+  en: represent, depict
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:dasitzen
+  lemma: dasitzen
+  pres:
+  - [sitze da]
+  - [sitzt da]
+  - [sitzt da]
+  - [sitzen da]
+  - [sitzt da]
+  - [sitzen da]
+  past: [saß da]
+  pp: [dagesessen]
+  aux: [haben, sein]
+  sep: true
+  imp:
+  - [sitz da]
+  - [sitzt da]
+  - [sitzen Sie da]
+  ru: сидеть сложа руки
+  en: sit there
+  freq: 12000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:dastehen
+  lemma: dastehen
+  pres:
+  - [stehe da]
+  - [stehst da]
+  - [steht da]
+  - [stehen da]
+  - [steht da]
+  - [stehen da]
+  past: [stand da]
+  pp: [dagestanden]
+  aux: [haben, sein]
+  sep: true
+  imp:
+  - [steh da]
+  - [steht da]
+  - [stehen Sie da]
+  ru: стоять
+  en: to stand there
+  freq: 7000
+  level: B1
   decided: {}
   skip: {}
 - id: v:dauern
@@ -44,6 +205,98 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:davonkommen
+  lemma: davonkommen
+  pres:
+  - [komme davon]
+  - [kommst davon]
+  - [kommt davon]
+  - [kommen davon]
+  - [kommt davon]
+  - [kommen davon]
+  past: [kam davon]
+  pp: [davongekommen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [komm davon]
+  - [kommt davon]
+  - [kommen Sie davon]
+  ru: отделаться
+  en: get away, escape
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:davonlaufen
+  lemma: davonlaufen
+  pres:
+  - [laufe davon]
+  - [läufst davon]
+  - [läuft davon]
+  - [laufen davon]
+  - [lauft davon]
+  - [laufen davon]
+  past: [lief davon]
+  pp: [davongelaufen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [lauf davon, laufe davon]
+  - [lauft davon]
+  - [laufen Sie davon]
+  ru: убегать, быстро развиваться
+  en: run away
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:dazugeben
+  lemma: dazugeben
+  pres:
+  - [gebe dazu]
+  - [gibst dazu]
+  - [gibt dazu]
+  - [geben dazu]
+  - [gebt dazu]
+  - [geben dazu]
+  past: [gab dazu]
+  pp: [dazugegeben]
+  aux: [haben]
+  sep: true
+  imp:
+  - [gib dazu]
+  - [gebt dazu, gebet dazu]
+  - [geben Sie dazu]
+  ru: добавлять, додавать
+  en: to add
+  freq: 29000
+  level: B1
+  decided: {en: 'llm:claude-opus-5-5:2026-11-28 — в словарях перевода нет'}
+  skip: {}
+- id: v:decken
+  lemma: decken
+  pres:
+  - [decke]
+  - [deckst]
+  - [deckt]
+  - [decken]
+  - [deckt]
+  - [decken]
+  past: [deckte]
+  pp: [gedeckt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [decke, deck]
+  - [deckt]
+  - [decken Sie]
+  ru: накрывать
+  en: lay
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:dehnen
   lemma: dehnen
   pres:
@@ -63,6 +316,29 @@
   - [dehnen Sie]
   ru: растягивать
   en: stretch, extend
+  freq: 12000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:dekorieren
+  lemma: dekorieren
+  pres:
+  - [dekoriere]
+  - [dekorierst]
+  - [dekoriert]
+  - [dekorieren]
+  - [dekoriert]
+  - [dekorieren]
+  past: [dekorierte]
+  pp: [dekoriert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [dekorier, dekoriere]
+  - [dekoriert]
+  - [dekorieren Sie]
+  ru: украшать
+  en: decorate
   freq: 12000
   level: B1
   decided: {}
@@ -113,6 +389,29 @@
   level: B1
   decided: {}
   skip: {}
+- id: v:demütigen
+  lemma: demütigen
+  pres:
+  - [demütige]
+  - [demütigst]
+  - [demütigt]
+  - [demütigen]
+  - [demütigt]
+  - [demütigen]
+  past: [demütigte]
+  pp: [gedemütigt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [demütige]
+  - [demütigt]
+  - [demütigen Sie]
+  ru: унижать
+  en: abase, demote
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:denken
   lemma: denken
   pres:
@@ -134,6 +433,52 @@
   en: think
   freq: 100
   level: A1
+  decided: {}
+  skip: {}
+- id: v:deprimieren
+  lemma: deprimieren
+  pres:
+  - [deprimiere]
+  - [deprimierst]
+  - [deprimiert]
+  - [deprimieren]
+  - [deprimiert]
+  - [deprimieren]
+  past: [deprimierte]
+  pp: [deprimiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [deprimiere, deprimier]
+  - [deprimiert]
+  - [deprimieren Sie]
+  ru: удручать, угнетать
+  en: to depress
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:dienen
+  lemma: dienen
+  pres:
+  - [diene]
+  - [dienst]
+  - [dient]
+  - [dienen]
+  - [dient]
+  - [dienen]
+  past: [diente]
+  pp: [gedient]
+  aux: [haben]
+  sep: false
+  imp:
+  - [diene]
+  - [dient]
+  - [dienen Sie]
+  ru: служить
+  en: serve
+  freq: 2000
+  level: B1
   decided: {}
   skip: {}
 - id: v:diskutieren
@@ -205,6 +550,29 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:drohen
+  lemma: drohen
+  pres:
+  - [drohe]
+  - [drohst]
+  - [droht]
+  - [drohen]
+  - [droht]
+  - [drohen]
+  past: [drohte]
+  pp: [gedroht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [droh, drohe]
+  - [droht]
+  - [drohen Sie]
+  ru: угрожать, грозить
+  en: threaten
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:drucken
   lemma: drucken
   pres:
@@ -228,6 +596,29 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:drängen
+  lemma: drängen
+  pres:
+  - [dränge]
+  - [drängst]
+  - [drängt]
+  - [drängen]
+  - [drängt]
+  - [drängen]
+  past: [drängte]
+  pp: [gedrängt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [dränge]
+  - [drängt, dränget]
+  - [drängen Sie]
+  ru: тащить
+  en: push, urge
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:drücken
   lemma: drücken
   pres:
@@ -249,6 +640,331 @@
   en: push, shake
   freq: 2000
   level: A2
+  decided: {}
+  skip: {}
+- id: v:duften
+  lemma: duften
+  pres:
+  - [dufte]
+  - [duftest]
+  - [duftet]
+  - [duften]
+  - [duftet]
+  - [duften]
+  past: [duftete]
+  pp: [geduftet]
+  aux: [haben]
+  sep: false
+  imp:
+  - [dufte, duft]
+  - [duftet]
+  - [duften Sie]
+  ru: пахнуть
+  en: smell pleasantly
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:durchdrehen
+  lemma: durchdrehen
+  pres:
+  - [drehe durch]
+  - [drehst durch]
+  - [dreht durch]
+  - [drehen durch]
+  - [dreht durch]
+  - [drehen durch]
+  past: [drehte durch]
+  pp: [durchgedreht]
+  aux: [sein, haben]
+  sep: true
+  imp:
+  - [dreh durch, drehe durch]
+  - [dreht durch]
+  - [drehen Sie durch]
+  ru: прокручивать, пропускать через мясорубку
+  en: mince
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:durchfallen
+  lemma: durchfallen
+  sense: провалиться
+  pres:
+  - [falle durch]
+  - [fällst durch]
+  - [fällt durch]
+  - [fallen durch]
+  - [fallt durch]
+  - [fallen durch]
+  past: [fiel durch]
+  pp: [durchgefallen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [falle durch]
+  - [fallt durch]
+  - [fallen Sie durch]
+  ru: провалиться
+  en: fail, flop
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:durchfallen:2
+  lemma: durchfallen
+  pres:
+  - [durchfalle]
+  - [durchfällst]
+  - [durchfällt]
+  - [durchfallen]
+  - [durchfallt]
+  - [durchfallen]
+  past: [durchfiel]
+  pp: [durchfallen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [durchfalle]
+  - [durchfallt]
+  - [durchfallen Sie]
+  ru: null
+  en: fall through
+  freq: 7000
+  level: null
+  decided: {}
+  skip: {}
+- id: v:durchführen
+  lemma: durchführen
+  pres:
+  - [führe durch]
+  - [führst durch]
+  - [führt durch]
+  - [führen durch]
+  - [führt durch]
+  - [führen durch]
+  past: [führte durch]
+  pp: [durchgeführt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [führ durch, führe durch]
+  - [führt durch]
+  - [führen Sie durch]
+  ru: проводить, прокладывать
+  en: carry out, execute
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:durchgehen
+  lemma: durchgehen
+  sense: проходить
+  pres:
+  - [gehe durch]
+  - [gehst durch]
+  - [geht durch]
+  - [gehen durch]
+  - [geht durch]
+  - [gehen durch]
+  past: [ging durch]
+  pp: [durchgegangen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [geh durch]
+  - [geht durch]
+  - [gehen Sie durch]
+  ru: проходить, проникать
+  en: pass, go through
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:durchgehen:2
+  lemma: durchgehen
+  pres:
+  - [durchgehe]
+  - [durchgehst]
+  - [durchgeht]
+  - [durchgehen]
+  - [durchgeht]
+  - [durchgehen]
+  past: [durchging]
+  pp: [durchgangen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [durchgehe]
+  - [durchgeht]
+  - [durchgehen Sie]
+  ru: null
+  en: null
+  freq: 3000
+  level: null
+  decided: {}
+  skip: {}
+- id: v:durchhalten
+  lemma: durchhalten
+  pres:
+  - [halte durch]
+  - [hältst durch]
+  - [hält durch]
+  - [halten durch]
+  - [haltet durch]
+  - [halten durch]
+  past: [hielt durch]
+  pp: [durchgehalten]
+  aux: [haben]
+  sep: true
+  imp:
+  - [halte durch]
+  - [haltet durch]
+  - [halten Sie durch]
+  ru: продержаться, выстоять
+  en: persevere, hang on
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:durchkommen
+  lemma: durchkommen
+  pres:
+  - [komme durch]
+  - [kommst durch]
+  - [kommt durch]
+  - [kommen durch]
+  - [kommt durch]
+  - [kommen durch]
+  past: [kam durch]
+  pp: [durchgekommen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [komm durch, komme durch]
+  - [kommt durch]
+  - [kommen Sie durch]
+  ru: проходить, проезжать
+  en: get through, pass through
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:durchlesen
+  lemma: durchlesen
+  pres:
+  - [lese durch]
+  - [liest durch]
+  - [liest durch]
+  - [lesen durch]
+  - [lest durch]
+  - [lesen durch]
+  past: [las durch]
+  pp: [durchgelesen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [lies durch]
+  - [lest durch]
+  - [lesen Sie durch]
+  ru: прочитать
+  en: to read through
+  freq: 15000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:durchmachen
+  lemma: durchmachen
+  pres:
+  - [mache durch]
+  - [machst durch]
+  - [macht durch]
+  - [machen durch]
+  - [macht durch]
+  - [machen durch]
+  past: [machte durch]
+  pp: [durchgemacht]
+  aux: [haben]
+  sep: true
+  imp:
+  - [mach durch, mache durch]
+  - [macht durch]
+  - [machen Sie durch]
+  ru: пройти, испытывать
+  en: undergo, go through
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:durchqueren
+  lemma: durchqueren
+  pres:
+  - [durchquere]
+  - [durchquerst]
+  - [durchquert]
+  - [durchqueren]
+  - [durchquert]
+  - [durchqueren]
+  past: [durchquerte]
+  pp: [durchquert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [durchquer, durchquere]
+  - [durchquert]
+  - [durchqueren Sie]
+  ru: пересекать
+  en: traverse, cross
+  freq: 10000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:durchschneiden
+  lemma: durchschneiden
+  sense: прорезать
+  pres:
+  - [durchschneide]
+  - [durchschneidest]
+  - [durchschneidet]
+  - [durchschneiden]
+  - [durchschneidet]
+  - [durchschneiden]
+  past: [durchschnitt]
+  pp: [durchschnitten]
+  aux: [haben]
+  sep: false
+  imp:
+  - [durchschneid, durchschneide]
+  - [durchschneidet]
+  - [durchschneiden Sie]
+  ru: прорезать, перерезать
+  en: to cut through
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:durchschneiden:2
+  lemma: durchschneiden
+  pres:
+  - [schneide durch]
+  - [schneidest durch]
+  - [schneidet durch]
+  - [schneiden durch]
+  - [schneidet durch]
+  - [schneiden durch]
+  past: [schnitt durch]
+  pp: [durchgeschnitten]
+  aux: [haben]
+  sep: true
+  imp:
+  - [schneid durch, schneide durch]
+  - [schneidet durch]
+  - [schneiden Sie durch]
+  ru: null
+  en: cut through
+  freq: 6000
+  level: null
   decided: {}
   skip: {}
 - id: v:durchsetzen
@@ -296,6 +1012,29 @@
   en: null
   freq: 7000
   level: null
+  decided: {}
+  skip: {}
+- id: v:durchsuchen
+  lemma: durchsuchen
+  pres:
+  - [durchsuche]
+  - [durchsuchst]
+  - [durchsucht]
+  - [durchsuchen]
+  - [durchsucht]
+  - [durchsuchen]
+  past: [durchsuchte]
+  pp: [durchsucht]
+  aux: [haben]
+  sep: false
+  imp:
+  - [durchsuche]
+  - [durchsucht]
+  - [durchsuchen Sie]
+  ru: обыскивать
+  en: search
+  freq: 2000
+  level: B1
   decided: {}
   skip: {}
 - id: v:duschen

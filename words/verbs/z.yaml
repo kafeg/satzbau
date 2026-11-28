@@ -113,6 +113,29 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:zerreißen
+  lemma: zerreißen
+  pres:
+  - [zerreiße]
+  - [zerreißt]
+  - [zerreißt]
+  - [zerreißen]
+  - [zerreißt]
+  - [zerreißen]
+  past: [zerriss]
+  pp: [zerrissen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [zerreiß, zerreiße]
+  - [zerreißt]
+  - [zerreißen Sie]
+  ru: порвать, разрывать
+  en: tear up, rip up
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:zerstören
   lemma: zerstören
   pres:
@@ -159,6 +182,52 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:zitieren
+  lemma: zitieren
+  pres:
+  - [zitiere]
+  - [zitierst]
+  - [zitiert]
+  - [zitieren]
+  - [zitiert]
+  - [zitieren]
+  past: [zitierte]
+  pp: [zitiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [zitier, zitiere]
+  - [zitiert]
+  - [zitieren Sie]
+  ru: цитировать
+  en: cite, quote
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:zittern
+  lemma: zittern
+  pres:
+  - [zittere]
+  - [zitterst]
+  - [zittert]
+  - [zittern]
+  - [zittert]
+  - [zittern]
+  past: [zitterte]
+  pp: [gezittert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [zittere]
+  - [zittert]
+  - [zittern Sie]
+  ru: дрожать
+  en: tremble, shiver
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:zubereiten
   lemma: zubereiten
   pres:
@@ -179,6 +248,144 @@
   ru: готовить
   en: prepare
   freq: 8000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:zubinden
+  lemma: zubinden
+  pres:
+  - [binde zu]
+  - [bindest zu]
+  - [bindet zu]
+  - [binden zu]
+  - [bindet zu]
+  - [binden zu]
+  past: [band zu]
+  pp: [zugebunden]
+  aux: [haben]
+  sep: true
+  imp:
+  - [binde zu, bind zu]
+  - [bindet zu]
+  - [binden Sie zu]
+  ru: завязывать
+  en: to tie up
+  freq: 31000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:zubringen
+  lemma: zubringen
+  pres:
+  - [bringe zu]
+  - [bringst zu]
+  - [bringt zu]
+  - [bringen zu]
+  - [bringt zu]
+  - [bringen zu]
+  past: [brachte zu]
+  pp: [zugebracht]
+  aux: [haben]
+  sep: true
+  imp:
+  - [bring zu]
+  - [bringt zu]
+  - [bringen Sie zu]
+  ru: приносить, подносить
+  en: bring
+  freq: 19000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:zucken
+  lemma: zucken
+  pres:
+  - [zucke]
+  - [zuckst]
+  - [zuckt]
+  - [zucken]
+  - [zuckt]
+  - [zucken]
+  past: [zuckte]
+  pp: [gezuckt]
+  aux: [haben, sein]
+  sep: false
+  imp:
+  - [zucke]
+  - [zuckt, zucket]
+  - [zucken Sie]
+  ru: вздрогнуть, вздрагивать
+  en: twitch, wince
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:zuflüstern
+  lemma: zuflüstern
+  pres:
+  - [flüstere zu]
+  - [flüsterst zu]
+  - [flüstert zu]
+  - [flüstern zu]
+  - [flüstert zu]
+  - [flüstern zu]
+  past: [flüsterte zu]
+  pp: [zugeflüstert]
+  aux: [haben]
+  sep: true
+  imp:
+  - [flüstere zu]
+  - [flüstert zu]
+  - [flüstern Sie zu]
+  ru: нашёптывать, наушничать
+  en: whisper to
+  freq: 22000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:zufriedenstellen
+  lemma: zufriedenstellen
+  pres:
+  - [stelle zufrieden]
+  - [stellst zufrieden]
+  - [stellt zufrieden]
+  - [stellen zufrieden]
+  - [stellt zufrieden]
+  - [stellen zufrieden]
+  past: [stellte zufrieden]
+  pp: [zufriedengestellt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [stelle zufrieden]
+  - [stellt zufrieden]
+  - [stellen Sie zufrieden]
+  ru: удовлетворять
+  en: to satisfy, content
+  freq: 13000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:zufrieren
+  lemma: zufrieren
+  pres:
+  - [friere zu]
+  - [frierst zu]
+  - [friert zu]
+  - [frieren zu]
+  - [friert zu]
+  - [frieren zu]
+  past: [fror zu]
+  pp: [zugefroren]
+  aux: [sein]
+  sep: true
+  imp:
+  - [frier zu, friere zu]
+  - [friert zu]
+  - [frieren Sie zu]
+  ru: замерзать
+  en: freeze over, freeze up
+  freq: 28000
   level: B1
   decided: {}
   skip: {}
@@ -205,6 +412,29 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:zugehen
+  lemma: zugehen
+  pres:
+  - [gehe zu]
+  - [gehst zu]
+  - [geht zu]
+  - [gehen zu]
+  - [geht zu]
+  - [gehen zu]
+  past: [ging zu]
+  pp: [zugegangen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [geh zu, gehe zu]
+  - [geht zu]
+  - [gehen Sie zu]
+  ru: направляться, идти по направлению
+  en: approach
+  freq: 9000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:zuhören
   lemma: zuhören
   pres:
@@ -226,6 +456,75 @@
   en: listen, hear
   freq: 2000
   level: A1
+  decided: {}
+  skip: {}
+- id: v:zukommen
+  lemma: zukommen
+  pres:
+  - [komme zu]
+  - [kommst zu]
+  - [kommt zu]
+  - [kommen zu]
+  - [kommt zu]
+  - [kommen zu]
+  past: [kam zu]
+  pp: [zugekommen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [komm zu]
+  - [kommt zu]
+  - [kommen Sie zu]
+  ru: подходить
+  en: approach
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:zulassen
+  lemma: zulassen
+  pres:
+  - [lasse zu]
+  - [lässt zu]
+  - [lässt zu]
+  - [lassen zu]
+  - [lasst zu]
+  - [lassen zu]
+  past: [ließ zu]
+  pp: [zugelassen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [lasse zu]
+  - [lasst zu]
+  - [lassen Sie zu]
+  ru: позволять
+  en: tolerate something
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:zulegen
+  lemma: zulegen
+  pres:
+  - [lege zu]
+  - [legst zu]
+  - [legt zu]
+  - [legen zu]
+  - [legt zu]
+  - [legen zu]
+  past: [legte zu]
+  pp: [zugelegt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [leg zu, lege zu]
+  - [legt zu]
+  - [legen Sie zu]
+  ru: добавлять, прибавлять
+  en: add, gain
+  freq: 9000
+  level: B1
   decided: {}
   skip: {}
 - id: v:zumachen
@@ -297,6 +596,121 @@
   level: B1
   decided: {}
   skip: {}
+- id: v:zurechtkommen
+  lemma: zurechtkommen
+  pres:
+  - [komme zurecht]
+  - [kommst zurecht]
+  - [kommt zurecht]
+  - [kommen zurecht]
+  - [kommt zurecht]
+  - [kommen zurecht]
+  past: [kam zurecht]
+  pp: [zurechtgekommen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [komme zurecht]
+  - [kommt zurecht]
+  - [kommen Sie zurecht]
+  ru: справляться
+  en: get along, cope
+  freq: 8000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:zurückbekommen
+  lemma: zurückbekommen
+  pres:
+  - [bekomme zurück]
+  - [bekommst zurück]
+  - [bekommt zurück]
+  - [bekommen zurück]
+  - [bekommt zurück]
+  - [bekommen zurück]
+  past: [bekam zurück]
+  pp: [zurückbekommen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [bekomm zurück, bekomme zurück]
+  - [bekommt zurück]
+  - [bekommen Sie zurück]
+  ru: получить обратно
+  en: get back, to retrieve
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:zurückbleiben
+  lemma: zurückbleiben
+  pres:
+  - [bleibe zurück]
+  - [bleibst zurück]
+  - [bleibt zurück]
+  - [bleiben zurück]
+  - [bleibt zurück]
+  - [bleiben zurück]
+  past: [blieb zurück]
+  pp: [zurückgeblieben]
+  aux: [sein]
+  sep: true
+  imp:
+  - [bleib zurück, bleibe zurück]
+  - [bleibt zurück]
+  - [bleiben Sie zurück]
+  ru: отставать
+  en: stay behind
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:zurückbringen
+  lemma: zurückbringen
+  pres:
+  - [bringe zurück]
+  - [bringst zurück]
+  - [bringt zurück]
+  - [bringen zurück]
+  - [bringt zurück]
+  - [bringen zurück]
+  past: [brachte zurück]
+  pp: [zurückgebracht]
+  aux: [haben]
+  sep: true
+  imp:
+  - [bring zurück, bringe zurück]
+  - [bringt zurück]
+  - [bringen Sie zurück]
+  ru: приносить обратно, возвращать
+  en: bring back
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:zurückfahren
+  lemma: zurückfahren
+  pres:
+  - [fahre zurück]
+  - [fährst zurück]
+  - [fährt zurück]
+  - [fahren zurück]
+  - [fahrt zurück]
+  - [fahren zurück]
+  past: [fuhr zurück]
+  pp: [zurückgefahren]
+  aux: [sein, haben]
+  sep: true
+  imp:
+  - [fahre zurück, fahr zurück]
+  - [fahrt zurück]
+  - [fahren Sie zurück]
+  ru: ехать обратно
+  en: drive back
+  freq: 8000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:zurückgeben
   lemma: zurückgeben
   pres:
@@ -341,6 +755,29 @@
   en: return, go back
   freq: 4000
   level: A2
+  decided: {}
+  skip: {}
+- id: v:zurückhalten
+  lemma: zurückhalten
+  pres:
+  - [halte zurück]
+  - [hältst zurück]
+  - [hält zurück]
+  - [halten zurück]
+  - [haltet zurück]
+  - [halten zurück]
+  past: [hielt zurück]
+  pp: [zurückgehalten]
+  aux: [haben]
+  sep: true
+  imp:
+  - [halte zurück]
+  - [haltet zurück]
+  - [halten Sie zurück]
+  ru: удерживать, сдерживать
+  en: keep, restrain
+  freq: 5000
+  level: B1
   decided: {}
   skip: {}
 - id: v:zurückkehren
@@ -389,6 +826,75 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:zurücklassen
+  lemma: zurücklassen
+  pres:
+  - [lasse zurück]
+  - [lässt zurück]
+  - [lässt zurück]
+  - [lassen zurück]
+  - [lasst zurück]
+  - [lassen zurück]
+  past: [ließ zurück]
+  pp: [zurückgelassen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [lass zurück, lasse zurück]
+  - [lasst zurück]
+  - [lassen Sie zurück]
+  ru: оставлять
+  en: leave behind, maroon
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:zurücklegen
+  lemma: zurücklegen
+  pres:
+  - [lege zurück]
+  - [legst zurück]
+  - [legt zurück]
+  - [legen zurück]
+  - [legt zurück]
+  - [legen zurück]
+  past: [legte zurück]
+  pp: [zurückgelegt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [leg zurück, lege zurück]
+  - [legt zurück]
+  - [legen Sie zurück]
+  ru: класть обратно, откладывать
+  en: cover
+  freq: 11000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:zurücknehmen
+  lemma: zurücknehmen
+  pres:
+  - [nehme zurück]
+  - [nimmst zurück]
+  - [nimmt zurück]
+  - [nehmen zurück]
+  - [nehmt zurück]
+  - [nehmen zurück]
+  past: [nahm zurück]
+  pp: [zurückgenommen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [nimm zurück]
+  - [nehmt zurück]
+  - [nehmen Sie zurück]
+  ru: брать  обратно, отводить
+  en: take back
+  freq: 8000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:zurückrufen
   lemma: zurückrufen
   pres:
@@ -410,6 +916,98 @@
   en: call back
   freq: 4000
   level: A2
+  decided: {}
+  skip: {}
+- id: v:zurückschreiben
+  lemma: zurückschreiben
+  pres:
+  - [schreibe zurück]
+  - [schreibst zurück]
+  - [schreibt zurück]
+  - [schreiben zurück]
+  - [schreibt zurück]
+  - [schreiben zurück]
+  past: [schrieb zurück]
+  pp: [zurückgeschrieben]
+  aux: [haben]
+  sep: true
+  imp:
+  - [schreibe zurück]
+  - [schreibt zurück]
+  - [schreiben Sie zurück]
+  ru: ответить письменно
+  en: write back, text back
+  freq: 28000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:zurückstellen
+  lemma: zurückstellen
+  pres:
+  - [stelle zurück]
+  - [stellst zurück]
+  - [stellt zurück]
+  - [stellen zurück]
+  - [stellt zurück]
+  - [stellen zurück]
+  past: [stellte zurück]
+  pp: [zurückgestellt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [stell zurück, stelle zurück]
+  - [stellt zurück]
+  - [stellen Sie zurück]
+  ru: ставить обратно, отставлять
+  en: put back, replace
+  freq: 19000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:zurücktreten
+  lemma: zurücktreten
+  pres:
+  - [trete zurück]
+  - [trittst zurück]
+  - [tritt zurück]
+  - [treten zurück]
+  - [tretet zurück]
+  - [treten zurück]
+  past: [trat zurück]
+  pp: [zurückgetreten]
+  aux: [sein]
+  sep: true
+  imp:
+  - [tritt zurück]
+  - [tretet zurück]
+  - [treten Sie zurück]
+  ru: отступать, отходить
+  en: step back
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:zurückwollen
+  lemma: zurückwollen
+  pres:
+  - [will zurück]
+  - [willst zurück]
+  - [will zurück]
+  - [wollen zurück]
+  - [wollt zurück]
+  - [wollen zurück]
+  past: [wollte zurück]
+  pp: [zurückgewollt, zurückwollen]
+  aux: [haben]
+  sep: true
+  imp:
+  - []
+  - []
+  - []
+  ru: хотеть вернуться обратно, хотеть отойти
+  en: get back, go back
+  freq: 25000
+  level: B1
   decided: {}
   skip: {}
 - id: v:zurückzahlen
@@ -435,6 +1033,52 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:zurückziehen
+  lemma: zurückziehen
+  pres:
+  - [ziehe zurück]
+  - [ziehst zurück]
+  - [zieht zurück]
+  - [ziehen zurück]
+  - [zieht zurück]
+  - [ziehen zurück]
+  past: [zog zurück]
+  pp: [zurückgezogen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [ziehe zurück]
+  - [zieht zurück]
+  - [ziehen Sie zurück]
+  ru: перех. оттаскивать, тянуть назад
+  en: pull back, withdraw
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:zusagen
+  lemma: zusagen
+  pres:
+  - [sage zu]
+  - [sagst zu]
+  - [sagt zu]
+  - [sagen zu]
+  - [sagt zu]
+  - [sagen zu]
+  past: [sagte zu]
+  pp: [zugesagt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [sag zu]
+  - [sagt zu]
+  - [sagen Sie zu]
+  ru: понравиться
+  en: please
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:zusammenarbeiten
   lemma: zusammenarbeiten
   pres:
@@ -458,6 +1102,144 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:zusammenbauen
+  lemma: zusammenbauen
+  pres:
+  - [baue zusammen]
+  - [baust zusammen]
+  - [baut zusammen]
+  - [bauen zusammen]
+  - [baut zusammen]
+  - [bauen zusammen]
+  past: [baute zusammen]
+  pp: [zusammengebaut]
+  aux: [haben]
+  sep: true
+  imp:
+  - [bau zusammen, baue zusammen]
+  - [baut zusammen]
+  - [bauen Sie zusammen]
+  ru: собирать, монтировать
+  en: assemble
+  freq: 15000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:zusammenbrechen
+  lemma: zusammenbrechen
+  pres:
+  - [breche zusammen]
+  - [brichst zusammen]
+  - [bricht zusammen]
+  - [brechen zusammen]
+  - [brecht zusammen]
+  - [brechen zusammen]
+  past: [brach zusammen]
+  pp: [zusammengebrochen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [brich zusammen]
+  - [brecht zusammen]
+  - [brechen Sie zusammen]
+  ru: обрушиваться, рушиться
+  en: collapse
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:zusammenkommen
+  lemma: zusammenkommen
+  pres:
+  - [komme zusammen]
+  - [kommst zusammen]
+  - [kommt zusammen]
+  - [kommen zusammen]
+  - [kommt zusammen]
+  - [kommen zusammen]
+  past: [kam zusammen]
+  pp: [zusammengekommen]
+  aux: [sein]
+  sep: true
+  imp:
+  - [komme zusammen]
+  - [kommt zusammen]
+  - [kommen Sie zusammen]
+  ru: собираться
+  en: gather, meet
+  freq: 8000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:zusammenleben
+  lemma: zusammenleben
+  pres:
+  - [lebe zusammen]
+  - [lebst zusammen]
+  - [lebt zusammen]
+  - [leben zusammen]
+  - [lebt zusammen]
+  - [leben zusammen]
+  past: [lebte zusammen]
+  pp: [zusammengelebt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [leb zusammen, lebe zusammen]
+  - [lebt zusammen]
+  - [leben Sie zusammen]
+  ru: жить совместно
+  en: live together
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:zusammenpassen
+  lemma: zusammenpassen
+  pres:
+  - [passe zusammen]
+  - [passt zusammen]
+  - [passt zusammen]
+  - [passen zusammen]
+  - [passt zusammen]
+  - [passen zusammen]
+  past: [passte zusammen]
+  pp: [zusammengepasst]
+  aux: [haben]
+  sep: true
+  imp:
+  - [pass zusammen, passe zusammen]
+  - [passt zusammen]
+  - [passen Sie zusammen]
+  ru: сочетаться
+  en: to fit together
+  freq: 13000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:zusammenwohnen
+  lemma: zusammenwohnen
+  pres:
+  - [wohne zusammen]
+  - [wohnst zusammen]
+  - [wohnt zusammen]
+  - [wohnen zusammen]
+  - [wohnt zusammen]
+  - [wohnen zusammen]
+  past: [wohnte zusammen]
+  pp: [zusammengewohnt]
+  aux: [haben]
+  sep: true
+  imp:
+  - [wohn zusammen, wohne zusammen]
+  - [wohnt zusammen]
+  - [wohnen Sie zusammen]
+  ru: жить вместе
+  en: live together
+  freq: 18000
+  level: B1
+  decided: {ru: 'llm:claude-opus-5-5:2026-11-28 — в словарях перевода нет'}
+  skip: {}
 - id: v:zuschauen
   lemma: zuschauen
   pres:
@@ -478,6 +1260,52 @@
   ru: смотреть (со стороны)
   en: watch
   freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:zuschlagen
+  lemma: zuschlagen
+  pres:
+  - [schlage zu]
+  - [schlägst zu]
+  - [schlägt zu]
+  - [schlagen zu]
+  - [schlagt zu]
+  - [schlagen zu]
+  past: [schlug zu]
+  pp: [zugeschlagen]
+  aux: [haben, sein]
+  sep: true
+  imp:
+  - [schlage zu, schlag zu]
+  - [schlagt zu]
+  - [schlagen Sie zu]
+  ru: захлопывать, заколачивать
+  en: to strike, slam
+  freq: 4000
+  level: B1
+  decided: {en: 'llm:claude-opus-5-5:2026-11-28 — в словарях перевода нет'}
+  skip: {}
+- id: v:zuschreiben
+  lemma: zuschreiben
+  pres:
+  - [schreibe zu]
+  - [schreibst zu]
+  - [schreibt zu]
+  - [schreiben zu]
+  - [schreibt zu]
+  - [schreiben zu]
+  past: [schrieb zu]
+  pp: [zugeschrieben]
+  aux: [haben]
+  sep: true
+  imp:
+  - [schreibe zu, schreib zu]
+  - [schreibt zu]
+  - [schreiben Sie zu]
+  ru: разг. приписать, сделать приписку
+  en: ascribe, attribute
+  freq: 14000
   level: B1
   decided: {}
   skip: {}
@@ -550,6 +1378,167 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:zustoßen
+  lemma: zustoßen
+  pres:
+  - [stoße zu]
+  - [stößt zu]
+  - [stößt zu]
+  - [stoßen zu]
+  - [stoßt zu]
+  - [stoßen zu]
+  past: [stieß zu]
+  pp: [zugestoßen]
+  aux: [haben, sein]
+  sep: true
+  imp:
+  - [stoß zu, stoße zu]
+  - [stoßt zu]
+  - [stoßen Sie zu]
+  ru: захлопнуть
+  en: attack, stab
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:zutragen
+  lemma: zutragen
+  pres:
+  - [trage zu]
+  - [trägst zu]
+  - [trägt zu]
+  - [tragen zu]
+  - [tragt zu]
+  - [tragen zu]
+  past: [trug zu]
+  pp: [zugetragen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [trag zu, trage zu]
+  - [tragt zu]
+  - [tragen Sie zu]
+  ru: приносить, подносить
+  en: befall
+  freq: 16000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:zuwerfen
+  lemma: zuwerfen
+  pres:
+  - [werfe zu]
+  - [wirfst zu]
+  - [wirft zu]
+  - [werfen zu]
+  - [werft zu]
+  - [werfen zu]
+  past: [warf zu]
+  pp: [zugeworfen]
+  aux: [haben]
+  sep: true
+  imp:
+  - [wirf zu]
+  - [werft zu]
+  - [werfen Sie zu]
+  ru: бросать
+  en: to throw
+  freq: 15000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:zuwinken
+  lemma: zuwinken
+  pres:
+  - [winke zu]
+  - [winkst zu]
+  - [winkt zu]
+  - [winken zu]
+  - [winkt zu]
+  - [winken zu]
+  past: [winkte zu]
+  pp: [zugewinkt, zugewunken]
+  aux: [haben]
+  sep: true
+  imp:
+  - [wink zu, winke zu]
+  - [winkt zu]
+  - [winken Sie zu]
+  ru: кивать, махать
+  en: beckon, wave to
+  freq: 23000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:zuziehen
+  lemma: zuziehen
+  pres:
+  - [ziehe zu]
+  - [ziehst zu]
+  - [zieht zu]
+  - [ziehen zu]
+  - [zieht zu]
+  - [ziehen zu]
+  past: [zog zu]
+  pp: [zugezogen]
+  aux: [haben, sein]
+  sep: true
+  imp:
+  - [zieh zu, ziehe zu]
+  - [zieht zu]
+  - [ziehen Sie zu]
+  ru: тащить, тянуть
+  en: close
+  freq: 13000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:zuzwinkern
+  lemma: zuzwinkern
+  pres:
+  - [zwinkere zu]
+  - [zwinkerst zu]
+  - [zwinkert zu]
+  - [zwinkern zu]
+  - [zwinkert zu]
+  - [zwinkern zu]
+  past: [zwinkerte zu]
+  pp: [zugezwinkert]
+  aux: [haben]
+  sep: true
+  imp:
+  - [zwinkere zu, zwinker zu]
+  - [zwinkert zu]
+  - [zwinkern Sie zu]
+  ru: подмигивать
+  en: to wink at
+  freq: 36000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:zweifeln
+  lemma: zweifeln
+  pres:
+  - [zweifele, zweifle]
+  - [zweifelst]
+  - [zweifelt]
+  - [zweifeln]
+  - [zweifelt]
+  - [zweifeln]
+  past: [zweifelte]
+  pp: [gezweifelt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [zweifle]
+  - [zweifelt]
+  - [zweifeln Sie]
+  ru: сомневаться
+  en: doubt
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:zwingen
   lemma: zwingen
   pres:
@@ -594,6 +1583,29 @@
   en: count
   freq: 900
   level: A1
+  decided: {}
+  skip: {}
+- id: v:zögern
+  lemma: zögern
+  pres:
+  - [zögere]
+  - [zögerst]
+  - [zögert]
+  - [zögern]
+  - [zögert]
+  - [zögern]
+  past: [zögerte]
+  pp: [gezögert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [zögere]
+  - [zögert]
+  - [zögern Sie]
+  ru: колебаться
+  en: hesitate
+  freq: 4000
+  level: B1
   decided: {}
   skip: {}
 - id: v:züchten

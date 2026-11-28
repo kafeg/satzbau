@@ -90,6 +90,29 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:pfeifen
+  lemma: pfeifen
+  pres:
+  - [pfeife]
+  - [pfeifst]
+  - [pfeift]
+  - [pfeifen]
+  - [pfeift]
+  - [pfeifen]
+  past: [pfiff]
+  pp: [gepfiffen]
+  aux: [haben]
+  sep: false
+  imp:
+  - [pfeif, pfeife]
+  - [pfeift, pfeifet]
+  - [pfeifen Sie]
+  ru: свистеть
+  en: whistle
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:pflanzen
   lemma: pflanzen
   pres:
@@ -136,6 +159,52 @@
   level: A1
   decided: {}
   skip: {}
+- id: v:pflücken
+  lemma: pflücken
+  pres:
+  - [pflücke]
+  - [pflückst]
+  - [pflückt]
+  - [pflücken]
+  - [pflückt]
+  - [pflücken]
+  past: [pflückte]
+  pp: [gepflückt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [pflücke, pflück]
+  - [pflückt]
+  - [pflücken Sie]
+  ru: собирать
+  en: pluck, pick
+  freq: 9000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:picknicken
+  lemma: picknicken
+  pres:
+  - [picknicke]
+  - [picknickst]
+  - [picknickt]
+  - [picknicken]
+  - [picknickt]
+  - [picknicken]
+  past: [picknickte]
+  pp: [gepicknickt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [picknick, picknicke]
+  - [picknickt]
+  - [picknicken Sie]
+  ru: устраивать пикник
+  en: to picnic
+  freq: 10000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:planen
   lemma: planen
   pres:
@@ -157,6 +226,53 @@
   en: plan, contrive
   freq: 700
   level: A2
+  decided: {}
+  skip: {}
+- id: v:platzen
+  lemma: platzen
+  sense: лопаться
+  pres:
+  - [platze]
+  - [platzt]
+  - [platzt]
+  - [platzen]
+  - [platzt]
+  - [platzen]
+  past: [platzte]
+  pp: [geplatzt]
+  aux: [sein]
+  sep: false
+  imp:
+  - [platze, platz]
+  - [platzt]
+  - [platzen Sie]
+  ru: лопаться, лопнуть
+  en: burst
+  freq: 900
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:platzen:2
+  lemma: platzen
+  pres:
+  - [platze]
+  - [platzt]
+  - [platzt]
+  - [platzen]
+  - [platzt]
+  - [platzen]
+  past: [platzte]
+  pp: [geplatzt]
+  aux: [haben]
+  sep: false
+  imp:
+  - [platze, platz]
+  - [platzt]
+  - [platzen Sie]
+  ru: null
+  en: null
+  freq: 900
+  level: null
   decided: {}
   skip: {}
 - id: v:probieren
@@ -182,6 +298,52 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:produzieren
+  lemma: produzieren
+  pres:
+  - [produziere]
+  - [produzierst]
+  - [produziert]
+  - [produzieren]
+  - [produziert]
+  - [produzieren]
+  past: [produzierte]
+  pp: [produziert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [produzier, produziere]
+  - [produziert]
+  - [produzieren Sie]
+  ru: производить
+  en: produce, to make
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:programmieren
+  lemma: programmieren
+  pres:
+  - [programmiere]
+  - [programmierst]
+  - [programmiert]
+  - [programmieren]
+  - [programmiert]
+  - [programmieren]
+  past: [programmierte]
+  pp: [programmiert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [programmiere, programmier]
+  - [programmiert]
+  - [programmieren Sie]
+  ru: программировать
+  en: code, program
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:protestieren
   lemma: protestieren
   pres:
@@ -203,6 +365,29 @@
   en: protest
   freq: 7000
   level: A2
+  decided: {}
+  skip: {}
+- id: v:provozieren
+  lemma: provozieren
+  pres:
+  - [provoziere]
+  - [provozierst]
+  - [provoziert]
+  - [provozieren]
+  - [provoziert]
+  - [provozieren]
+  past: [provozierte]
+  pp: [provoziert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [provoziere, provozier]
+  - [provoziert]
+  - [provozieren Sie]
+  ru: провоцировать
+  en: provoke
+  freq: 5000
+  level: B1
   decided: {}
   skip: {}
 - id: v:prüfen

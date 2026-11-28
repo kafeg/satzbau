@@ -1,3 +1,26 @@
+- id: v:identifizieren
+  lemma: identifizieren
+  pres:
+  - [identifiziere]
+  - [identifizierst]
+  - [identifiziert]
+  - [identifizieren]
+  - [identifiziert]
+  - [identifizieren]
+  past: [identifizierte]
+  pp: [identifiziert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [identifiziere, identifizier]
+  - [identifiziert]
+  - [identifizieren Sie]
+  ru: идентифицировать, опознавать
+  en: identify
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:ignorieren
   lemma: ignorieren
   pres:
@@ -44,6 +67,29 @@
   level: A2
   decided: {}
   skip: {}
+- id: v:infizieren
+  lemma: infizieren
+  pres:
+  - [infiziere]
+  - [infizierst]
+  - [infiziert]
+  - [infizieren]
+  - [infiziert]
+  - [infizieren]
+  past: [infizierte]
+  pp: [infiziert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [infiziere, infizier]
+  - [infiziert]
+  - [infizieren Sie]
+  ru: заражать
+  en: to infect
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
 - id: v:informieren
   lemma: informieren
   pres:
@@ -64,6 +110,52 @@
   ru: информировать, сообщать, докладывать
   en: inform, let know
   freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:innehalten
+  lemma: innehalten
+  pres:
+  - [halte inne]
+  - [hältst inne]
+  - [hält inne]
+  - [halten inne]
+  - [haltet inne]
+  - [halten inne]
+  past: [hielt inne]
+  pp: [innegehalten]
+  aux: [haben]
+  sep: true
+  imp:
+  - [halt inne, halte inne]
+  - [haltet inne]
+  - [halten Sie inne]
+  ru: остановиться, замереть
+  en: pause
+  freq: 23000
+  level: B1
+  decided: {}
+  skip: {}
+- id: v:inspirieren
+  lemma: inspirieren
+  pres:
+  - [inspiriere]
+  - [inspirierst]
+  - [inspiriert]
+  - [inspirieren]
+  - [inspiriert]
+  - [inspirieren]
+  past: [inspirierte]
+  pp: [inspiriert]
+  aux: [haben]
+  sep: false
+  imp:
+  - [inspiriere, inspirier]
+  - [inspiriert]
+  - [inspirieren Sie]
+  ru: вдохновлять
+  en: inspire
+  freq: 5000
   level: B1
   decided: {}
   skip: {}
