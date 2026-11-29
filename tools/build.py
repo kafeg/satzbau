@@ -149,6 +149,8 @@ def main():
                 sys.exit(f'тема {t["id"]}: {ref}, такого слова нет (сначала verify.py)')
             db.execute('INSERT INTO theme_words VALUES (?,?,?)', (t['id'], i, ref))
     n, morphs, gaps, exs = 0, {}, {}, {}
+    # порог простоты фразы пропуска по уровню слова (clozes.limits)
+    limit = clozes.limits(w for _, w in course.values())
     tatoeba = []
     for s in sentences():
         n += 1
@@ -161,7 +163,7 @@ def main():
                 key = (w['id'], field)
                 if g is None:
                     continue
-                rk = clozes.rank(s, freq, w['id'])
+                rk = clozes.rank(s, freq, w['id'], limit.get(w.get('level')))
                 if key not in gaps or rk < gaps[key][0]:
                     gaps[key] = (rk, n, g)
             # пример по полю — так же, строка таблицы examples.EXAMPLES

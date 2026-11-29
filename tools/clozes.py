@@ -161,10 +161,22 @@ GAPS = {'gender': ('noun', gender_gap), 'plural': ('noun', plural_gap), **{f'pre
 RARE = 60000
 
 
-def rank(s, freq=None, word=None):
-    """Чем меньше, тем лучше: русский перевод человека, любой русский, проще, Tatoeba, короче. freq — id слова → freq."""
+def limits(words):
+    """Уровень → порог простоты: частотность, чаще которой три четверти слов этого уровня (A1 ≈ 8000)."""
+    by = {}
+    for w in words:
+        if w.get('freq') and w.get('level'):
+            by.setdefault(w['level'], []).append(w['freq'])
+    return {lv: sorted(xs)[3 * len(xs) // 4] for lv, xs in by.items()}
+
+
+def rank(s, freq=None, word=None, limit=None):
+    """Чем меньше, тем лучше: есть русский; простота по уровню слова — самое редкое другое существительное или глагол
+    в пределах limit, до двух limit, дальше (мягко: на ступень, а не запрет); перевод человека; проще; Tatoeba; короче.
+    freq — id слова → freq; limit — порог уровня спрашиваемого слова (limits), без него — ступени нет."""
     ru = s.get('ru')
     freq = freq or {}
     hard = max((freq.get(t[4]) or RARE for t in s['tok'] if t[2] in ('NOUN', 'VERB') and t[4] != word), default=0)
-    return (not (ru and str(s.get('ru_by', '')).startswith('tatoeba:')), not ru, hard,
+    over = 0 if limit is None or hard <= limit else 1 if hard <= 2 * limit else 2
+    return (not ru, over, not (ru and str(s.get('ru_by', '')).startswith('tatoeba:')), hard,
             not str(s.get('id', '')).startswith('t:'), len(s['tok']))

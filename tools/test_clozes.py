@@ -80,6 +80,18 @@ class Gap(unittest.TestCase):
         self.assertLess(clozes.rank(human), clozes.rank(llm_ru))
         self.assertLess(clozes.rank(llm_ru), clozes.rank(en_only))
 
+    def test_simple_for_level_before_human_translation(self):
+        # Weg (A1): простая фраза с переводом LLM лучше перевода человека с редким словом — по порогу уровня, мягко
+        freq = {'v:enden': 2000, 'n:Eidechsenschwanz': None}
+        simple = s(ART, NOUN, ('endete', 'enden', 'VERB', '', 'v:enden'), END, ru_by='llm:x')
+        lizard = s(ART, NOUN, ('windet', 'winden', 'VERB', '', 'v:winden'), END)
+        self.assertLess(clozes.rank(simple, freq, 'n:Lampe', 8000), clozes.rank(lizard, freq, 'n:Lampe', 8000))
+        # внутри ступени — по-прежнему перевод человека: 9000 и 12000 при пороге 8000 — одна ступень
+        near_human = s(ART, NOUN, ('ging', 'gehen', 'VERB', '', 'v:a'), END)
+        near_llm = s(ART, NOUN, ('ging', 'gehen', 'VERB', '', 'v:b'), END, ru_by='llm:x')
+        self.assertLess(clozes.rank(near_human, {'v:a': 12000}, 'n:Lampe', 8000), clozes.rank(near_llm, {'v:b': 9000}, 'n:Lampe', 8000))
+        self.assertEqual(clozes.limits([{'freq': f, 'level': 'A1'} for f in (1000, 2000, 3000, 8000)]), {'A1': 8000})
+
     def test_human_translation_first(self):
         short_llm = s(ART, NOUN, END, ru_by='llm:x')
         long_human = s(ART, NOUN, ('ging', 'gehen', 'VERB', '', None), ('aus', 'aus', 'ADP', '', None), END)
