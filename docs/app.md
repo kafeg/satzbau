@@ -42,6 +42,10 @@ core/    чистые функции: ни React, ни браузера    → t
 одинаковый результат на одном коде, `npm run check` локально и в CI. Красная — сайт не меняется.
 **Упал сторож — чини причину по его сообщению, не глуши.** Правило меняется только вместе с этим документом.
 
+| сторож | что ловит |
+|---|---|
+| `tsc` (`tsconfig.json`): `strict`, `noUncheckedIndexedAccess`, `noUnusedLocals`, `noUnusedParameters`, `noFallthroughCasesInSwitch`, `noImplicitReturns`, `verbatimModuleSyntax` | типы, неиспользуемое, `case` без `break`, ветка без `return`; `import type` для типов |
+
 `src/arch.test.ts` — правила слоёв и швов (сообщение каждого говорит, куда положить код):
 | правило | зачем |
 |---|---|
