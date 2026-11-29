@@ -69,7 +69,7 @@
 - id: n:Land
   lemma: Land
   gender: [n]
-  plural: [Länder, Lande]
+  plural: [Länder]
   gen_sg: [Lands, Landes]
   ru: страна
   en: land, earth
@@ -390,7 +390,7 @@
 - id: n:Leihwagen
   lemma: Leihwagen
   gender: [m]
-  plural: [Leihwagen, Leihwägen]
+  plural: [Leihwagen]
   gen_sg: [Leihwagens]
   ru: автомобиль, взятый напрокат
   en: rental car

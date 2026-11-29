@@ -16,7 +16,7 @@ import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import srcs  # noqa: E402
-from hints import PERSONS, TRUTH, applies, field, holds, plural_type  # noqa: E402
+from hints import PERSONS, TRUTH, applies, field, holds, plural_type, stem_ends  # noqa: E402
 
 ROOT = srcs.ROOT
 # «Determinativkompositum aus … und X»: X — последняя часть; служебные слова разбора — не она
@@ -92,7 +92,7 @@ def main():
         for rule in rs:
             name, claim = field(rule)
             if 'person' in rule['when']:
-                forms = pres[rule['when']['person']].values()
+                forms = [x for v, x in pres[rule['when']['person']].items() if stem_ends(v, rule['when'].get('stem'))]
                 n, ok = len(forms), sum(holds('pres', claim, x) for x in forms)
             elif 'head' in rule['when']:
                 known = [(TRUTH[name](w), values[name][h]) for w, h in compounds

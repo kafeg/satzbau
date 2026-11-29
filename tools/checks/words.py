@@ -55,8 +55,26 @@ def own_dewikt(w, ev):
     return de[i] if i < len(de) else None
 
 
-def main_first(xs, de, others, seen, votes=None):
+def corpus_first(xs, corpus, other):
+    """Основная форма по корпусу (FrequencyWords, выписка corpus — только однозначные формы): чаще любой другой в 5 раз
+    и не меньше 20 раз (fragst 5723 — frägst 14). Нет счёта у формы (омоним) или форма есть ещё в другой клетке слова
+    (other: лемма и формы других клеток — Kilo, fischt у du и ihr, Karnevals у Genitiv) — корпус их не различает,
+    тогда никакая."""
+    if not corpus or len(xs) < 2 or any(x not in corpus or x in other for x in xs):
+        return None
+    (n, x), (m, _) = sorted(((corpus.get(x, 0), x) for x in xs), reverse=True)[:2]
+    return x if n >= 20 and n >= 5 * m else None
+
+
+def marked(ev, de, field):
+    """Помеченные формы клетки (plural; у глагола 1s…3p, past): {форма: причина} — своя запись dewikt и записи-формы enwikt
+    (srcs.dewikt_marks, srcs.enwikt_marks). Без decided в запись не идут."""
+    return {**(ev.get('enwikt_marks') or {}).get(field, {}), **((de or {}).get('marks') or {})}
+
+
+def main_first(xs, de, others, seen, votes=None, corpus=None, other=()):
     """Основная форма — первой (docs/data-model.md, «Основная форма»), правило одно для всех полей:
+    0. корпус её явно предпочитает (corpus_first);
     1. во фразах Tatoeba от двух раз и чаще других (если votes дан — только среди значений с двумя голосами:
        «er ist verhaftet», Zustandspassiv, не должен поднять sein из одного источника);
     2. больше голосов (если votes дан: у глагола четыре источника, у LanguageTool и ruwikt порядок —
@@ -69,7 +87,8 @@ def main_first(xs, de, others, seen, votes=None):
     def phrases(x):
         n = seen.get(x, 0)
         return n if n >= 2 and (votes is None or votes(x) >= 2) else 0
-    return sorted(xs, key=lambda x: (-phrases(x), -(votes(x) if votes else 0), -firsts(x),
+    top = corpus_first(xs, corpus, other)
+    return sorted(xs, key=lambda x: (x != top, -phrases(x), -(votes(x) if votes else 0), -firsts(x),
                                      de.index(x) if x in de else len(de)))
 
 
@@ -96,9 +115,22 @@ def check_word(w, ev, spec, err, warn, seen=None):
             want = spec.order(w, ev, field, xs, seen)
             if want is not None and want != xs:
                 err(f'{field}-order', w, f'основная форма первой: {want} (docs/data-model.md, «Основная форма»)')
+    check_marked(w, ev, spec, vals, err)
     spec.own(w, ev, err, warn)
     check_translations(w, ev, err)
     check_freq(w, ev, err)
+
+
+def check_marked(w, ev, spec, vals, err):
+    """Форма с пометой (другое значение, региональная, устаревшая) — только с decided клетки."""
+    de = own_dewikt(w, ev)
+    for cell in spec.MARKED:
+        if cell in w['decided']:
+            continue
+        m = marked(ev, de, cell)
+        for x in vals.get(cell) or []:
+            if x in m:
+                err('form-marked', w, f'{cell} {x}: {m[x]} — без decided в запись не идёт (docs/data-model.md, «Пометы форм»)')
 
 
 def check_head(w, keys, opt, pos, err):

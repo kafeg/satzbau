@@ -119,7 +119,7 @@ def applies(rule, word, name=None):
     person — правило о лице подсказки name (pres:2s)."""
     w, lemma = rule['when'], word['lemma']
     if 'person' in w:
-        return name == f'pres:{w["person"]}'
+        return name == f'pres:{w["person"]}' and stem_ends(lemma, w.get('stem'))
     if 'gender' in w and TRUTH['gender'](word) not in w['gender']:
         return False
     if 'suffix' in w:
@@ -127,6 +127,14 @@ def applies(rule, word, name=None):
     if 'list' in w:
         return lemma in w['list']
     return 'gender' in w and 'head' not in w
+
+
+def stem_ends(lemma, letters):
+    """Основа глагола (инфинитив без -en, -n) кончается одной из букв; без условия — верно: heißen → heiß."""
+    if not letters:
+        return True
+    stem = lemma[:-2] if lemma.endswith('en') else lemma[:-1]
+    return stem.endswith(tuple(letters))
 
 
 def head_of(lemma, name, value, heads):
@@ -148,6 +156,8 @@ def text(rule):
         return HEAD_TEXT[f]
     shown = ARTICLE[v] if f == 'gender' else v
     cond = f'-{w["suffix"]}' if 'suffix' in w else PERSON_TEXT[w['person']] if 'person' in w else rule.get('title', '')
+    if 'stem' in w:
+        cond = f'основа на {", ".join(w["stem"])}: {cond}'
     if 'gender' in w:
         art = ', '.join(ARTICLE[g] for g in w['gender'])
         cond = f'{cond} ({art})' if cond else art

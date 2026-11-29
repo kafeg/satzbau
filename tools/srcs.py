@@ -126,6 +126,79 @@ def freq_ranks(form_lemmas):
     return {l: i + 1 for i, (l, _) in enumerate(sorted(counts.items(), key=lambda kv: (-round(kv[1], 6), kv[0])))}
 
 
+def freq_counts():
+    """Форма (lower) → сколько раз в FrequencyWords: корпус для порядка форм (words.corpus_first)."""
+    out = {}
+    with open(raw('de_full.txt'), encoding='utf-8') as f:
+        for line in f:
+            w, _, n = line.rstrip('\n').rpartition(' ')
+            if w and n.isdigit():
+                out[w] = out.get(w, 0) + int(n)
+    return out
+
+
+# Пометы форм (docs/data-model.md, «Пометы форм»): форма другого значения, региональная или устаревшая в запись без
+# decided не идёт. dewikt пишет это у значений («Plural 2») и в примечаниях, enwikt — тегами записей-форм.
+MARK_TAGS = {'archaic', 'obsolete', 'dated', 'dialectal', 'regional', 'nonstandard'}
+_REGIONAL = re.compile(r'Süddeutschland|süddeutsch|norddeutsch|Österreich|österreichisch|Schweiz|schweizerisch|'
+                       r'landschaftlich|regional|Dialekt|mundartlich')
+_OLD = re.compile(r'veraltet|nicht korrekt')
+_PLURAL_K = re.compile(r'\bPlural (\d)\b')
+
+
+def dewikt_marks(r, forms, plural):
+    """Пометы форм записи dewikt: {форма: причина}. forms — формы записи; plural — это формы множественного по
+    порядку таблицы («Plural 2» — вторая). Значение с «Plural k» (k ≥ 2), которого нет у первого значения, — форма k
+    другого значения (Mannen у Mann). Предложение примечания с формой (по имени, «Plural k», «s-Plural», «-wägen»)
+    и словом о регионе или устаревании — региональная или устаревшая; с «(Bedeutung» — другого значения. Форма после
+    артикля в примечании — это слово в ед. ч. («die Spachtel»), не форма; форма, равная лемме, по имени — сама лемма
+    («benutzen wird eher in Deutschland verwendet»)."""
+    out = {}
+    def put(x, why):
+        out.setdefault(x, why)
+    senses = r.get('senses') or []
+    if plural and senses:
+        first = set(_PLURAL_K.findall(' '.join(senses[0].get('raw_tags') or [])))
+        for s in senses[1:]:
+            for k in _PLURAL_K.findall(' '.join(s.get('raw_tags') or [])):
+                if k != '1' and k not in first and int(k) <= len(forms):
+                    put(forms[int(k) - 1], f'dewikt: Plural {k} — значение {s.get("sense_index")}')
+    for note in r.get('notes') or []:
+        for sent in re.split(r'(?<=[.;])\s+', note):
+            why = ('другое значение' if '(Bedeutung' in sent else 'региональная' if _REGIONAL.search(sent)
+                   else 'устаревшая' if _OLD.search(sent) else None)
+            if not why:
+                continue
+            named = {x for x in forms if x != r['word'] and re.search(rf'(?<![\w-])(?<!der )(?<!die )(?<!das ){re.escape(x)}(?![\w-])', sent)}
+            if plural:
+                named |= {forms[int(k) - 1] for k in _PLURAL_K.findall(sent) if 0 < int(k) <= len(forms)}
+                named |= {x for x in forms if 's-Plural' in sent and x == r['word'] + 's'}
+                named |= {x for suf in re.findall(r'(?<![\w-])-(\w{3,})', sent) for x in forms if x.endswith(suf)}
+            for x in forms:
+                if x in named:
+                    put(x, f'dewikt: {why}')
+    return out
+
+
+def enwikt_marks(r):
+    """Запись-форма enwikt с пометой: [(лемма, клетка, форма, причина)] — клетка plural, у глагола лицо Präsens (2s) или
+    past. Клетка — по тегам значения: «sollt» archaic только у du, у ihr — нет; Schiffe archaic — дательный ед. ч."""
+    out = []
+    for s in r.get('senses') or []:
+        t = set(s.get('tags') or [])
+        why = t & MARK_TAGS
+        person = next((_PERSON[k] for k in _PERSON if k in t), None)
+        number = 's' if 'singular' in t else 'p' if 'plural' in t else None
+        if r.get('pos') == 'verb':
+            field = f'{person}{number}' if 'present' in t and person and number else 'past' if 'preterite' in t else None
+        else:
+            field = 'plural' if 'plural' in t and 'singular' not in t else None
+        for fo in s.get('form_of') or [] if why and field else []:
+            if fo.get('word'):
+                out.append((fo['word'], field, r['word'], 'enwikt: ' + ', '.join(sorted(why))))
+    return out
+
+
 def bucket(rank):
     """Ранг вверх до сотни в первой тысяче, до тысячи дальше, до 50 000; ниже — None."""
     if not rank or rank > 50000:

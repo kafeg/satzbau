@@ -8,6 +8,7 @@ import os, sys, unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import import_sentences as S, morph, srcs  # noqa: E402
 from checks import verbs, words  # noqa: E402
+from verb_facts import verb_facts  # noqa: E402
 
 
 def form(x, *tags, table=True):
@@ -72,6 +73,98 @@ class MainFirst(unittest.TestCase):
 
     def test_single_phrase_does_not_count(self):
         self.assertEqual(words.main_first(['fahr', 'fahre'], ['fahr', 'fahre'], [], {'fahre': 1}, lambda x: 1), ['fahr', 'fahre'])
+
+
+    def test_corpus_decides_main_form(self):
+        # fragst 5723 — frägst 14 в корпусе: основная fragst, хоть фразы и голоса не различают
+        corpus = {'fragst': 5723, 'frägst': 14}
+        self.assertEqual(words.main_first(['frägst', 'fragst'], ['frägst', 'fragst'], [], {}, lambda x: 2, corpus, {'fragen'}),
+                         ['fragst', 'frägst'])
+        # слабый перевес (меньше чем в 5 раз) — решают фразы и голоса
+        self.assertIsNone(words.corpus_first(['Balkons', 'Balkone'], {'Balkons': 30, 'Balkone': 10}, {'Balkon'}))
+        # форма, равная лемме или форме другой клетки, в корпусе неотличима: Kilo, fischt у du и ihr
+        self.assertIsNone(words.corpus_first(['Kilo', 'Kilos'], {'Kilo': 900, 'Kilos': 10}, {'Kilo'}))
+        self.assertIsNone(words.corpus_first(['fischt', 'fischst'], {'fischt': 900, 'fischst': 10}, {'fischt', 'fische'}))
+        # у омонима счёта в выписке нет (Schale — ещё и слово Schale): корпус молчит
+        self.assertIsNone(words.corpus_first(['Schals', 'Schale'], {'Schals': 30}, {'Schal'}))
+
+
+class Marks(unittest.TestCase):
+    """Пометы форм (docs/data-model.md, «Пометы форм»): другое значение, региональная, устаревшая."""
+    def test_dewikt_note_regional(self):
+        r = {'word': 'fragen', 'notes': ['Die in der rechtsstehenden Tabelle an zweiter Stelle genannten Formen der '
+                                         'Vokaländerung (frägst, frug, früge und so weiter) werden nur landschaftlich gebraucht.']}
+        self.assertEqual(srcs.dewikt_marks(r, ['frage', 'fragst', 'frägst', 'fragt', 'frägt', 'fragte', 'frug'], False),
+                         {'frägst': 'dewikt: региональная', 'frug': 'dewikt: региональная'})
+
+    def test_dewikt_plural_of_another_sense(self):
+        senses = [{'sense_index': '1'}, {'sense_index': '5', 'raw_tags': ['Plural 2']}]
+        self.assertEqual(srcs.dewikt_marks({'word': 'Mann', 'senses': senses}, ['Männer', 'Mannen'], True),
+                         {'Mannen': 'dewikt: Plural 2 — значение 5'})
+        # «Plural 1» у первого значения и «Plural 2» у других — вторая форма чужая (Zins: Zinsen, Zinse)
+        senses = [{'sense_index': '1', 'raw_tags': ['im Plural 1']}, {'sense_index': '2', 'raw_tags': ['Plural 2']}]
+        self.assertEqual(list(srcs.dewikt_marks({'word': 'Zins', 'senses': senses}, ['Zinsen', 'Zinse'], True)), ['Zinse'])
+
+    def test_dewikt_note_plural_k_and_suffix(self):
+        r = {'word': 'Kinderwagen', 'notes': ['Der Plural 2 wird in Süddeutschland und Österreich verwendet.']}
+        self.assertEqual(list(srcs.dewikt_marks(r, ['Kinderwagen', 'Kinderwägen'], True)), ['Kinderwägen'])
+        r = {'word': 'Abschleppwagen', 'notes': ['Der Plural -wägen kommt in Süddeutschland und Österreich vor.']}
+        self.assertEqual(list(srcs.dewikt_marks(r, ['Abschleppwagen', 'Abschleppwägen'], True)), ['Abschleppwägen'])
+        r = {'word': 'Mädchen', 'notes': ['Der s-Plural ist veraltet oder umgangssprachlich.']}
+        self.assertEqual(list(srcs.dewikt_marks(r, ['Mädchen', 'Mädchens'], True)), ['Mädchens'])
+
+    def test_word_after_article_is_not_a_form(self):
+        # «die Spachtel» — слово женского рода в ед. ч., не форма мн. ч. Spachtel
+        r = {'word': 'Spachtel', 'notes': ['In Österreich wird ausschließlich das weibliche Genus die Spachtel verwendet.']}
+        self.assertEqual(srcs.dewikt_marks(r, ['Spachtel', 'Spachteln'], True), {})
+
+    def test_note_without_region_or_age(self):
+        r = {'word': 'Schal', 'notes': ['Der Plural 2 wird seltener verwendet.']}
+        self.assertEqual(srcs.dewikt_marks(r, ['Schals', 'Schale'], True), {})
+
+    def test_enwikt_form_of(self):
+        r = {'word': 'frägt', 'pos': 'verb', 'senses': [{'tags': ['colloquial', 'form-of', 'present', 'regional', 'singular', 'third-person'],
+                                                         'form_of': [{'word': 'fragen'}]}]}
+        self.assertEqual(srcs.enwikt_marks(r), [('fragen', '3s', 'frägt', 'enwikt: regional')])
+        # archaic «du sollt» — только у du: ihr sollt остаётся; Schiffe archaic — дательный ед. ч., не множественное
+        r = {'word': 'sollt', 'pos': 'verb', 'senses': [{'tags': ['archaic', 'form-of', 'present', 'second-person', 'singular'],
+                                                         'form_of': [{'word': 'sollen'}]}]}
+        self.assertEqual(srcs.enwikt_marks(r), [('sollen', '2s', 'sollt', 'enwikt: archaic')])
+        r = {'word': 'Schiffe', 'pos': 'noun', 'senses': [{'tags': ['archaic', 'dative', 'form-of', 'plural', 'singular'],
+                                                           'form_of': [{'word': 'Schiff'}]}]}
+        self.assertEqual(srcs.enwikt_marks(r), [])
+        r = {'word': 'Krägen', 'pos': 'noun', 'senses': [{'tags': ['form-of', 'plural'], 'form_of': [{'word': 'Kragen'}]}]}
+        self.assertEqual(srcs.enwikt_marks(r), [])
+
+    def test_marked_form_is_an_error_without_decided(self):
+        ev = {'enwikt_marks': {'2s': {'frägst': 'enwikt: regional'}}}
+        w = {'id': 'v:fragen', 'decided': {}}
+        errs = []
+        words.check_marked(w, ev, verbs, {'2s': ['fragst', 'frägst']}, lambda k, w, m: errs.append(k))
+        self.assertEqual(errs, ['form-marked'])
+        errs.clear()
+        words.check_marked(dict(w, decided={'2s': 'так учит курс'}), ev, verbs, {'2s': ['fragst', 'frägst']}, lambda k, w, m: errs.append(k))
+        self.assertEqual(errs, [])
+
+
+class Asked(unittest.TestCase):
+    """Безличные: о каких лицах спрашиваем (verb_facts.asked)."""
+    @staticmethod
+    def phrase(person, number):
+        return {'tok': [['x', 'stimmen', 'VERB', f'Mood=Ind|Number={number}|Person={person}|Tense=Pres|VerbForm=Fin', 'v:stimmen']]}
+
+    def asked(self, third, stray):
+        w = {'pres': [['stimme'], ['stimmst'], ['stimmt'], ['stimmen'], ['stimmt'], ['stimmen']]}
+        ss = [self.phrase('3', 'Sing')] * third + [self.phrase('2', 'Plur')] * stray
+        return verb_facts(ss, {'v:stimmen': w})['v:stimmen']['asked']
+
+    def test_two_stray_phrases_do_not_make_all_persons(self):
+        # stimmen: 39 фраз «das stimmt», две — «Für wen stimmt ihr?» (голосовать)
+        self.assertEqual(self.asked(39, 2), ['3s'])
+
+    def test_real_use_with_other_persons_keeps_all(self):
+        self.assertIsNone(self.asked(39, 3))
+        self.assertIsNone(self.asked(20, 2))
 
 
 class Sie(unittest.TestCase):

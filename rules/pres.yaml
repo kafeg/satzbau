@@ -19,6 +19,14 @@
     - {src: de-wp-personalendung, at: Beispiel einer Personalendung im Deutschen, find: "2. Person Singular, Beispiel: „du spiel-st“; die Personalendung ist: „-st“"}
     - {src: en-wp-conj, at: "Regular ''-en'' verbs (weak verbs) (''lieben'', to love)", find: "|Präsens||''lieb'''e'''''||''lieb'''st'''''||''lieb'''t'''''||''lieb'''en'''''||''lieb'''t'''''||''lieb'''en'''''"}
 
+# подправило du: основа на s, ß, z, x (heißen, lesen, sitzen, mixen) — du = er, окончание -t (du heißt, du liest)
+- id: pres-2s-sibilant
+  when: {person: 2s, stem: [s, ß, z, x]}
+  then: {pres: -t}
+  sources:
+    - {src: en-wp-conj, at: "Regular ''-en'' verbs (weak verbs) (''lieben'', to love)", find: "For verbs whose roots end in a sibilant sound (s, ß, z, ss, x), the -st ending is changed to -t."}
+    - {src: de-wp-konj, at: Personalformen, find: "du st'''ö'''ßt"}
+
 - id: pres-3s
   when: {person: 3s}
   then: {pres: -t}

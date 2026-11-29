@@ -1666,7 +1666,7 @@
   - [beneiden]
   - [beneidet]
   - [beneiden]
-  past: [beneidete, benied]
+  past: [beneidete]
   pp: [beneidet, benieden]
   aux: [haben]
   sep: false
@@ -3459,8 +3459,8 @@
   lemma: bieten
   pres:
   - [biete]
-  - [bietest, beutst]
-  - [bietet, beut]
+  - [bietest]
+  - [bietet]
   - [bieten]
   - [bietet]
   - [bieten]

@@ -18,6 +18,8 @@ FORM_SOURCES = words.WIKT + ('ltdict',)
 AUX_SOURCES = ('dewikt', 'enwikt')
 # поле → источники (docs/data-model.md, «Подтверждение»); Imperativ Sie и sep — в own
 VOICES = {**{f: FORM_SOURCES for f in PERSONS + ('past', 'pp') + IMP[:2]}, 'aux': AUX_SOURCES}
+# клетки с пометами (words.marked): форма с пометой без decided в запись не идёт (frägst, frug, beutst)
+MARKED = PERSONS + ('past',)
 
 
 def fields(w):
@@ -55,7 +57,8 @@ def order(w, ev, field, xs, seen):
     src = AUX_SOURCES if field == 'aux' else FORM_SOURCES
     return words.main_first(xs, de.get(field, []), [[e.get(field, []) for e in ev.get('enwikt', [])]],
                             seen.get(w['id'], {}).get(field, {}),
-                      lambda x: words.votes(ev, field, x, src))
+                            lambda x: words.votes(ev, field, x, src), corpus=ev.get('corpus') if field in MARKED else None,
+                            other={x for k, v in fields(w).items() if k != field for x in v} if 'pres' in w else ())
 
 
 def phrase_forms(ws):

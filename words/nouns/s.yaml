@@ -1175,7 +1175,7 @@
 - id: n:Seminar
   lemma: Seminar
   gender: [n]
-  plural: [Seminare, Seminarien]
+  plural: [Seminare]
   gen_sg: [Seminars, Seminares]
   ru: семинар
   en: seminar
@@ -1991,7 +1991,7 @@
 - id: n:Staat
   lemma: Staat
   gender: [m]
-  plural: [Staaten, Stäte, Staat, Staate]
+  plural: [Staaten, Stäte, Staat]
   gen_sg: [Staats, Staates]
   ru: государство
   en: state
@@ -2502,7 +2502,7 @@
 - id: n:Stock
   lemma: Stock
   gender: [m]
-  plural: [Stöcke, Stöcker]
+  plural: [Stöcke]
   gen_sg: [Stocks, Stockes]
   ru: этаж
   en: stick, walking stick

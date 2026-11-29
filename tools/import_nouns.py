@@ -12,15 +12,6 @@ import lexicon, srcs  # noqa: E402
 from checks import nouns, words  # noqa: E402
 
 
-def align(entry, cands):
-    """Запись другого источника, которая описывает то же значение: род и множественное."""
-    def score(c):
-        return (len(set(c['gender']) & set(entry['gender'])) * 2
-                + len(set(c['plural']) & set(entry['plural'])))
-    best = max(cands, key=score, default=None)
-    return best if best and (len(cands) == 1 or score(best) > 0) else None
-
-
 def heads(lemmas):
     """Возможные основные слова сложных слов: все окончания лемм от трёх букв, с большой буквы."""
     return {t[0].upper() + t[1:] for w in lemmas for i in range(1, len(w) - 2) for t in [w[i:].lstrip('-')] if t}
@@ -33,7 +24,7 @@ class Noun(lexicon.Pos):
     columns = {'compound': 'text', 'gender': 'json', 'plural': 'json', 'gen_sg': 'json', 'number': 'text'}
     defaults = {'number': 'sg'}
     keep = ('gender', 'plural')
-    dewikt_keys = ('gender', 'plural', 'gen_sg', 'number', 'ru', 'en', 'de_gloss')
+    dewikt_keys = ('gender', 'plural', 'gen_sg', 'number', 'ru', 'en', 'de_gloss', 'marks')
 
     def seed(self):
         return lexicon.v1('content/build/nouns.json')
@@ -92,19 +83,22 @@ class Noun(lexicon.Pos):
         return None
 
     def match(self, e, cands, line=None):
-        al = align(e, cands)
+        al = nouns.align(e, cands)
         return [al] if al else []
 
     def taught_score(self, e, info, ruwikt):
         # перевод отбора против переводов самой записи, потом род отбора (die Kiwi, das Trikot),
         # выровненная запись ruwikt — последней
         mine = {srcs.norm(x) for x in srcs.ru_items(info.get('ru') or '')}
-        al = align(e, ruwikt)
+        al = nouns.align(e, ruwikt)
         return (len(mine & {srcs.norm(x) for v in e['ru'].values() for x in v}), info.get('g') in e['gender'],
                 len(mine & {srcs.norm(x) for x in (al['ru'] if al else [])}))
 
     def head(self, line):
         return {'compound': line['head']} if line.get('head') else {}
+
+    def marks(self, r, e):
+        return srcs.dewikt_marks(r, e['plural'], True)
 
     def fields(self, rid, e, lemma, line, ctx):
         v = nouns.VOICES
@@ -112,8 +106,8 @@ class Noun(lexicon.Pos):
         own = {**line, **{s: ctx['other'][s].get(lemma, []) for s in ('enwikt', 'ruwikt')}}
         out = {'gender': lexicon.ordered(e['gender'], own, 'gender', v['gender']),
                # основная форма первой — то же правило и те же фразы, что у проверки
-               'plural': words.main_first(e['plural'], e['plural'], [[x['plural'] for x in own[s]] for s in ('enwikt', 'ruwikt')],
-                                          ctx['seen'].get(rid, {})),
+               'plural': words.main_first(nouns.plural_forms(e, line), e['plural'], [[x['plural'] for x in own[s]] for s in ('enwikt', 'ruwikt')],
+                                          ctx['seen'].get(rid, {}), corpus=line.get('corpus'), other={lemma, *e['gen_sg']}),
                'gen_sg': lexicon.ordered(e['gen_sg'], own, 'gen_sg', v['gen_sg'])}
         if e['number'] == 'pl':
             out['number'] = 'pl'

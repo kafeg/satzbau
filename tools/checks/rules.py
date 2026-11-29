@@ -29,7 +29,7 @@ def check_rules(words, errors, warnings):
         f, v = next(iter(then.items()), (None, None))
         when = r.get('when', {})
         main, extra = set(when) & WHEN, set(when) - WHEN
-        if extra - {'gender'} or len(main) > 1 or not when or ('gender' in when and ('head' in main or f == 'gender')):
+        if extra - {'gender', 'stem'} or len(main) > 1 or not when or ('gender' in when and ('head' in main or f == 'gender')):
             errors['rule-schema'].append(f'{rid}: условие {when} — одно из {sorted(WHEN)}; gender — само или с suffix/list, не для рода')
         elif 'gender' in when and (not isinstance(when['gender'], list) or not when['gender'] or set(when['gender']) - set(hints.ARTICLE)):
             errors['rule-schema'].append(f'{rid}: gender {when["gender"]} — непустой список из {sorted(hints.ARTICLE)}')
@@ -39,6 +39,8 @@ def check_rules(words, errors, warnings):
             errors['rule-schema'].append(f'{rid}: «как у последней части» — только с условием head')
         if ('person' in when) != (f == 'pres') or 'person' in when and when['person'] not in hints.PERSONS:
             errors['rule-schema'].append(f'{rid}: окончание Präsens (pres) — только с условием person из {hints.PERSONS}')
+        if 'stem' in when and ('person' not in when or not isinstance(when['stem'], list) or not when['stem']):
+            errors['rule-schema'].append(f'{rid}: stem — непустой список букв, только с person')
         if 'list' in r.get('when', {}) and not r.get('title'):
             errors['rule-schema'].append(f'{rid}: у списка нужен title')
         srcs_ = r.get('sources', [])

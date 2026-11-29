@@ -12,7 +12,7 @@
 - id: n:Wagen
   lemma: Wagen
   gender: [m]
-  plural: [Wagen, Wägen]
+  plural: [Wagen]
   gen_sg: [Wagens]
   ru: вагон, машина
   en: cart, wain
@@ -265,7 +265,7 @@
 - id: n:Wasser
   lemma: Wasser
   gender: [n]
-  plural: [Wasser, Wässer]
+  plural: [Wasser]
   gen_sg: [Wassers]
   ru: вода
   en: water

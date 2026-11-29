@@ -89,8 +89,9 @@
 десятыми через запятую, тоже вниз: «99,9%» у шести исключений из 13 472, «100%» — только без исключений (`percent`,
 `core/rules.ts`, тест рядом).
 
-Окончания Präsens — доля по основной форме лица всех глаголов `dewikt` (≈14 тысяч): ich -e 98%, du -st 94% (основа на
-s, ß, z: du heißt), er -t 99,5%, wir -en 83% (на -eln, -ern: wir wandern), ihr -t 99,9%, sie -en 83%. Источники —
+Окончания Präsens — доля по основной форме лица всех глаголов `dewikt` (≈14 тысяч): ich -e 98%, du -st 94%, у основы на
+s, ß, z, x — du -t 100% (подправило `pres-2s-sibilant`: du heißt, du liest; en.wikipedia «German conjugation» пишет
+его правилом, de.wikipedia — пример «du stößt»), er -t 99,5%, wir -en 83% (на -eln, -ern: wir wandern), ihr -t 99,9%, sie -en 83%. Источники —
 de.wikipedia «Deutsche Konjugation» и «Personalendung», en.wikipedia «German conjugation». «wir, sie → как инфинитив»
 на словаре точнее (99,7%, мешают только sein и подобные), но ни один из этих источников и de.wikipedia «Infinitiv»,
 «Präsens», en.wikipedia «German verbs» так не говорит — правилом не взято. Тот же факт у самого слова экран спряжения
@@ -126,7 +127,9 @@ de.wikipedia «Deutsche Konjugation» и «Personalendung», en.wikipedia «Germ
 множественного и выбор подсказки на настоящих словах: род (Zeitung, Kinderzimmer, Auge, Kuchen,
 Montag, Norden, Wein; Bier — исключение), множественное (Zeitung, Mädchen, Lampe, Lehrerin,
 Kinderzimmer, Tisch, Charakter; исключения Hand, Käse, Garten, Rucksack, Mann; без правила Regal), окончания Präsens
-(lernen, fahren, aufstehen; исключения heißen, wandern; у sein и können подсказки нет).
+(lernen, fahren, aufstehen; основа на s, ß, z, x — одно подправило у heißen, lesen, sitzen, mixen, reisen и у всех таких
+глаголов базы; исключение wandern; у sein и können подсказки нет).
+Условие `stem` (буквы конца основы) — только вместе с `person`: подправило лица.
 
 `tools/check_sources.py` (нужна сеть, не в CI; при правке `rules/`): открывает каждую страницу,
 находит раздел `at` и строку `find`.

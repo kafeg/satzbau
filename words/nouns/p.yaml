@@ -168,7 +168,7 @@
 - id: n:Park
   lemma: Park
   gender: [m]
-  plural: [Parks, Parke, Pärke]
+  plural: [Parks, Parke]
   gen_sg: [Parks, Parkes]
   ru: парк
   en: park

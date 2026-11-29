@@ -14,9 +14,37 @@ OPT = {'sense', 'number', 'compound'}
 FORM_SOURCES = words.WIKT
 # поле → источники, чьи голоса его подтверждают (docs/data-model.md, «Подтверждение»)
 VOICES = {f: FORM_SOURCES for f in ('gender', 'plural', 'gen_sg')}
+# клетки с пометами (words.marked): форма с пометой без decided в запись не идёт
+MARKED = ('plural',)
 
 
 own_dewikt = words.own_dewikt
+
+
+def align(entry, cands):
+    """Запись другого источника, которая описывает то же значение: род и множественное."""
+    def score(c):
+        return (len(set(c['gender']) & set(entry['gender'])) * 2
+                + len(set(c['plural']) & set(entry['plural'])))
+    best = max(cands, key=score, default=None)
+    return best if best and (len(cands) == 1 or score(best) > 0) else None
+
+
+def two_sources(e, ev):
+    """Формы мн. ч., которые дают два источника из трёх: запись dewikt e и записи enwikt и ruwikt того же значения.
+    У dewikt таблица без множественного — «только ед. ч.» (empty): формальные формы других не добавляются."""
+    if not e['plural'] and e['gen_sg']:
+        return []
+    lists = [e['plural']] + [a['plural'] if (a := align(e, ev.get(s, []))) else [] for s in ('enwikt', 'ruwikt')]
+    n = collections.Counter(x for xs in lists for x in set(xs))
+    return [x for x in dict.fromkeys(x for xs in lists for x in xs) if n[x] >= 2]
+
+
+def plural_forms(e, ev):
+    """Формы мн. ч. записи (docs/data-model.md, «Существительное»): формы dewikt и те, что дают два источника
+    (Kaufleute у Kaufmann), без форм с пометой (Mannen, Wägen — words.marked)."""
+    m = words.marked(ev, e, 'plural')
+    return [x for x in dict.fromkeys(e['plural'] + two_sources(e, ev)) if x not in m]
 
 
 def phrase_plurals():
@@ -64,9 +92,15 @@ def order(w, ev, field, xs, seen):
     de = own_dewikt(w, ev)
     others = [[e['plural'] for e in ev.get(src, [])] for src in ('enwikt', 'ruwikt')]
     # у трёх Викисловарей первой стоит основная: решает, кто ставит её первой, голоса не нужны
-    return words.main_first(xs, de['plural'] if de else [], others, seen.get(w['id'], {}))
+    return words.main_first(xs, de['plural'] if de else [], others, seen.get(w['id'], {}), corpus=ev.get('corpus'),
+                            other={w['lemma'], *w.get('gen_sg', [])})
 
 
 def own(w, ev, err, warn):
+    de = own_dewikt(w, ev)
+    if de and w.get('number') != 'pl' and 'plural' not in w['decided']:
+        m = words.marked(ev, de, 'plural')
+        if miss := [x for x in two_sources(de, ev) if x not in w['plural'] and x not in m]:
+            err('plural-missing', w, f'{miss}: форму дают два источника, в записи её нет')
     if w.get('compound') != ev.get('head') or (ev.get('head') and not w['lemma'].lower().endswith(ev['head'].lower())):
         err('compound', w, f'основное слово {w.get("compound")} ≠ выписке {ev.get("head")}')

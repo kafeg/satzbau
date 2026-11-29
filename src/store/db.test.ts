@@ -242,7 +242,9 @@ test('пример к спряжению — с этим лицом в Präsens;
 test('подсказка окончаний: у слабых и сильных — по лицу, у неправильных нет', () => {
   expect(data.hint('v:lernen', 'pres:3s')).toMatchObject({ text: 'er/sie/es → -t', ok: true })
   expect(data.hint('v:fahren', 'pres:2s')).toMatchObject({ text: 'du → -st', ok: true })
-  expect(data.hint('v:heißen', 'pres:2s')).toMatchObject({ ok: false })
+  // основа на s, ß, z, x: du = er, -t — подправило, одно у всех: heißt и liest не расходятся
+  expect(data.hint('v:heißen', 'pres:2s')).toMatchObject({ text: 'основа на s, ß, z, x: du → -t', ok: true })
+  expect(data.hint('v:lesen', 'pres:2s')).toMatchObject({ text: 'основа на s, ß, z, x: du → -t', ok: true })
   for (const v of ['v:sein', 'v:haben', 'v:können', 'v:wissen', 'v:werden', 'v:tun']) expect(data.hint(v, 'pres:2s'), v).toBeNull()
   // неправильные по ядру — те же, что без подсказки в базе
   for (const w of courseVerbs()) expect(!!data.hint(w.id, 'pres:1s') || verbClass(w).cls === 'irregular' || !w.pres[0]!.length, w.id).toBe(true)

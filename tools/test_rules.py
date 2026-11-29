@@ -9,6 +9,7 @@ from unittest import mock
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import hints  # noqa: E402
 from checks import rules as check  # noqa: E402
+from checks.words import load_words  # noqa: E402
 
 REAL = hints.load()
 
@@ -219,10 +220,26 @@ class PresentChoice(unittest.TestCase):
         self.assertTrue(self.hint('aufstehen', ['stehe auf', 'stehst auf', 'steht auf', 'stehen auf', 'steht auf', 'stehen auf'],
                                   'stand auf', 'aufgestanden', '2s')['ok'])
 
+    def test_sibilant_stem_is_one_rule(self):
+        # основа на s, ß, z, x: du = er, окончание -t — подправило, одно у всех (liest и heißt не расходятся)
+        for lemma, f, past in (('heißen', 'heißt', 'hieß'), ('lesen', 'liest', 'las'), ('sitzen', 'sitzt', 'saß'),
+                               ('mixen', 'mixt', 'mixte'), ('reisen', 'reist', 'reiste')):
+            self.assertEqual(self.hint(lemma, [lemma[:-1], f, f, lemma, f, lemma], past, 'ge' + f, '2s'),
+                             {'rule': 'pres-2s-sibilant', 'ok': True, 'head': None}, lemma)
+
+    def test_sibilant_stems_in_the_base_share_one_flag(self):
+        # все глаголы базы с du = er на -t и основой на s, ß, z, x: одна подсказка и один флаг
+        rules, stats, heads, _ = REAL
+        seen = set()
+        for w in load_words('verbs'):
+            p = w['pres']
+            if w.get('level') and p[1] and p[1][0] == p[2][0] and p[1][0].split()[0].endswith('t') and hints.stem_ends(w['lemma'], 'sßzx'):
+                h = hints.hint(w, 'pres:2s', rules, stats, heads)
+                if h:
+                    seen.add((h['rule'], h['ok']))
+        self.assertEqual(seen, {('pres-2s-sibilant', True)})
+
     def test_exception_is_named(self):
-        # основа на -ß: du heißt — без -s
-        self.assertEqual(self.hint('heißen', ['heiße', 'heißt', 'heißt', 'heißen', 'heißt', 'heißen'], 'hieß', 'geheißen', '2s'),
-                         {'rule': 'pres-2s', 'ok': False, 'head': None})
         self.assertFalse(self.hint('wandern', ['wandere', 'wanderst', 'wandert', 'wandern', 'wandert', 'wandern'],
                                    'wanderte', 'gewandert', '1p')['ok'])
 

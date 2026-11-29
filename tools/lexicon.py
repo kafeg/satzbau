@@ -100,6 +100,10 @@ class Pos:
         """Поля записи между lemma и sense (у существительного — compound)."""
         return {}
 
+    def marks(self, r, e):
+        """Пометы форм записи dewikt r с извлечёнными формами e: {форма: причина} (srcs.dewikt_marks)."""
+        return {}
+
     def fields(self, rid, e, lemma, line, ctx):
         """Поля-факты записи в порядке схемы."""
         raise NotImplementedError
@@ -180,13 +184,20 @@ def scan_dewikt(pos, wanted, forms, names):
             continue
         e, tail = pos.facts(r, 'dewikt')
         e.update(translations(r), de_gloss=glosses(r, 3, pos.glosses_skip_form_of), **tail)
+        if m := pos.marks(r, e):
+            e['marks'] = m
         entries[r['word']].append(e)
     return {w: pos.prefer(es) for w, es in entries.items()}
 
 
-def scan_other(pos, kind, wanted):
+def scan_other(pos, kind, wanted, marks):
+    """Записи источника kind о наших леммах; у enwikt ещё пометы записей-форм: marks[лемма][поле][форма] = причина."""
     out = collections.defaultdict(list)
     for r in srcs.jsonl(srcs.raw(WIKT[kind])):
+        if kind == 'enwikt' and r.get('pos') == pos.wikt and is_form_of(r):
+            for lemma, field, x, why in srcs.enwikt_marks(r):
+                if lemma in wanted and field in pos.check.MARKED:
+                    marks[lemma].setdefault(field, {})[x] = why
         if not pos.other(r, wanted):
             continue
         e, tail = pos.facts(r, kind)
@@ -297,11 +308,16 @@ def build(pos):
     dew = scan_dewikt(pos, wanted, forms, form_names())
     print(f'dewikt: записей {sum(map(len, dew.values()))} у {len(dew)} лемм', flush=True)
     rk = write_forms(forms)
-    other = {k: scan_other(pos, k, wanted) for k in ('enwikt', 'ruwikt')}
+    marks = collections.defaultdict(dict)
+    other = {k: scan_other(pos, k, wanted, marks) for k in ('enwikt', 'ruwikt')}
     other.update(pos.extra(lemmas))
     other = {k: other[k] for k in pos.sources}
     print(', '.join(f'{k}: {len(v)} лемм' for k, v in other.items()), flush=True)
     fd = srcs.freedict()
+    counts = srcs.freq_counts()
+    owners = collections.defaultdict(set)
+    for x, ls in forms.items():
+        owners[x.lower()] |= {lemma for lemma, _ in ls}
     have = wordcheck.load_words(pos.name)
     ctx = {'other': {k: other[k] for k in ('enwikt', 'ruwikt')}, 'seen': pos.check.seen(have)}
     records, lines, missing, notes = [], [], [], []
@@ -318,15 +334,31 @@ def build(pos):
             if extra.get('note'):
                 notes.append(extra.pop('note'))
         line = {'lemma': lemma,
-                'dewikt': [{k: e[k] for k in pos.dewikt_keys} if pos.dewikt_keys else e for e in es]
+                'dewikt': [{k: e[k] for k in pos.dewikt_keys if k in e} if pos.dewikt_keys else e for e in es]
                 if dew.get(lemma) or extra.get('head') else [],
                 **own_l, 'freedict': freedict(fd, lemma), 'rank': rk.get(lemma.lower())}
         line.update(extra)
+        if lemma in marks:
+            line['enwikt_marks'] = {k: dict(sorted(v.items())) for k, v in sorted(marks[lemma].items())}
+        if c := corpus(pos, line, counts, owners):
+            line['corpus'] = c
         t = max(range(len(es)), key=lambda i: (pos.taught_score(es[i], S[lemma], other['ruwikt'].get(lemma, [])), -i))
         for i, e in enumerate(es):
             records.append(record(pos, i, e, lemma, len(es), S[lemma], i == t, line, ctx))
         lines.append(line)
     return records, lines, missing, notes
+
+
+def corpus(pos, line, counts, owners):
+    """Счёт в корпусе (FrequencyWords, в нём всё строчными) у форм клеток pos.check.MARKED, где у источников больше
+    одной формы: по нему основная форма (words.corpus_first). Только однозначные формы — по таблице форм dewikt они
+    только этой леммы (schale — ещё и Schale, schal; «ball an» — Ball): у омонима счёт ничего не говорит."""
+    out = {}
+    for cell in pos.check.MARKED:
+        xs = {x for src in ('dewikt',) + pos.sources for e in line.get(src, []) for x in e.get(cell, [])}
+        if len(xs) > 1:
+            out.update({x: counts.get(k, 0) for x in xs if owners.get(k := x.split()[0].lower()) == {line['lemma']}})
+    return dict(sorted(out.items()))
 
 
 def record(pos, i, e, lemma, n, info, taught, line, ctx):

@@ -11,7 +11,7 @@ import os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lexicon, srcs  # noqa: E402
-from checks import verbs  # noqa: E402
+from checks import verbs, words  # noqa: E402
 from srcs import IMP, PERSONS  # noqa: E402
 
 SLOTS = PERSONS + ('past', 'pp', 'aux') + IMP
@@ -64,10 +64,17 @@ class Verb(lexicon.Pos):
         return {'ltdict': {l: [dict(flat(lt[l]), sep=lt[l]['sep'], weak=lt[l]['weak'], mod=lt[l]['mod'])]
                            for l in lemmas if l in lt}}
 
+    def marks(self, r, e):
+        return srcs.dewikt_marks(r, [x for k in verbs.MARKED for x in e[k]], False)
+
     def fields(self, rid, e, lemma, line, ctx):
-        w = {'id': rid}
+        # формы клеток без помет; порядок — потом: правилу нужен весь набор клеток (форма в двух клетках — fischt)
+        xs = {k: [x for x in lexicon.dewikt_or(e, line, k) if x not in (words.marked(line, e, k) if k in verbs.MARKED else {})]
+              for k in PERSONS + ('past', 'pp', 'aux', 'du', 'ihr')}
+        w = {'id': rid, 'lemma': lemma, 'pres': [xs[p] for p in PERSONS], 'imp': [xs['du'], xs['ihr'], []],
+             'past': xs['past'], 'pp': xs['pp'], 'aux': xs['aux']}
         def get(k):
-            return verbs.order(w, line, k, lexicon.dewikt_or(e, line, k), ctx['seen'])
+            return verbs.order(w, line, k, xs[k], ctx['seen'])
         pres = [get(p) for p in PERSONS]
         du, ihr = get('du'), get('ihr')
         return {'pres': pres, 'past': get('past'), 'pp': get('pp'), 'aux': get('aux'),

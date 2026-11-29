@@ -166,7 +166,7 @@
 - id: n:Abschleppwagen
   lemma: Abschleppwagen
   gender: [m]
-  plural: [Abschleppwagen, Abschleppwägen]
+  plural: [Abschleppwagen]
   gen_sg: [Abschleppwagens]
   ru: эвакуатор
   en: tow truck, breakdown lorry
@@ -523,7 +523,7 @@
 - id: n:Alternative:2
   lemma: Alternative
   gender: [f]
-  plural: [Alternative]
+  plural: [Alternativen, Alternative]
   gen_sg: [Alternativer]
   ru: null
   en: null
@@ -534,7 +534,7 @@
 - id: n:Alternative:3
   lemma: Alternative
   gender: [m]
-  plural: []
+  plural: [Alternativen]
   gen_sg: []
   ru: null
   en: alternative

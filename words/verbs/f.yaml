@@ -945,12 +945,12 @@
   lemma: fragen
   pres:
   - [frage]
-  - [fragst, frägst]
-  - [fragt, frägt]
+  - [fragst]
+  - [fragt]
   - [fragen]
   - [fragt]
   - [fragen]
-  past: [fragte, frug]
+  past: [fragte]
   pp: [gefragt]
   aux: [haben]
   sep: false

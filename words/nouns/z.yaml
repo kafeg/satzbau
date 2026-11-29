@@ -399,7 +399,7 @@
 - id: n:Zins
   lemma: Zins
   gender: [m]
-  plural: [Zinsen, Zinse]
+  plural: [Zinsen]
   gen_sg: [Zinses]
   ru: процент
   en: interest

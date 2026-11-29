@@ -136,7 +136,7 @@
 - id: n:Gast:2
   lemma: Gast
   gender: [m]
-  plural: [Gasten]
+  plural: [Gäste, Gasten]
   gen_sg: [Gastes, Gasts]
   ru: null
   en: null
@@ -213,7 +213,7 @@
 - id: n:Gebrauchtwagen
   lemma: Gebrauchtwagen
   gender: [m]
-  plural: [Gebrauchtwagen, Gebrauchtwägen]
+  plural: [Gebrauchtwagen]
   gen_sg: [Gebrauchtwagens]
   ru: подержанный автомобиль
   en: second-hand car
@@ -789,7 +789,7 @@
 - id: n:Gesicht
   lemma: Gesicht
   gender: [n]
-  plural: [Gesichter, Gesichte]
+  plural: [Gesichter]
   gen_sg: [Gesichts, Gesichtes]
   ru: лицо
   en: face
@@ -800,7 +800,7 @@
 - id: n:Gesichtscreme
   lemma: Gesichtscreme
   gender: [f]
-  plural: [Gesichtscremes, Gesichtscremen]
+  plural: [Gesichtscremes]
   gen_sg: [Gesichtscreme]
   ru: крем для лица
   en: face cream

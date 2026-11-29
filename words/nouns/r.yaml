@@ -254,7 +254,7 @@
 - id: n:Regal
   lemma: Regal
   gender: [n]
-  plural: [Regale, Regalien]
+  plural: [Regale]
   gen_sg: [Regals, Regales]
   ru: полка
   en: rack, shelf
@@ -707,7 +707,7 @@
 - id: n:Riss:2
   lemma: Riss
   gender: [f]
-  plural: []
+  plural: [Risse]
   gen_sg: []
   ru: null
   en: null
@@ -798,7 +798,7 @@
 - id: n:Rolle:2
   lemma: Rolle
   gender: [m]
-  plural: [Rolle]
+  plural: [Rollen, Rolle]
   gen_sg: [Rolle]
   ru: null
   en: null

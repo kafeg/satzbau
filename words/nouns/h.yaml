@@ -190,7 +190,7 @@
 - id: n:Hammer:2
   lemma: Hammer
   gender: [m]
-  plural: [Hammer]
+  plural: [Hammer, Hämmer]
   gen_sg: [Hammers]
   ru: null
   en: Hamm inhabitant
@@ -258,7 +258,7 @@
 - id: n:Handcreme
   lemma: Handcreme
   gender: [f]
-  plural: [Handcremes, Handcremen]
+  plural: [Handcremes]
   gen_sg: [Handcreme]
   ru: крем для рук
   en: hand cream

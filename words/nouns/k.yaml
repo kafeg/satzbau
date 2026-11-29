@@ -224,13 +224,14 @@
 - id: n:Kaufmann
   lemma: Kaufmann
   gender: [m]
-  plural: [Kaufmänner]
+  plural: [Kaufleute, Kaufmänner]
   gen_sg: [Kaufmannes, Kaufmanns]
   ru: торговец, коммерсант
   en: merchant, businessman
   freq: 10000
   level: A1
-  decided: {}
+  decided: {plural: 'основная Kaufleute — по корпусу: kaufleute 141, kaufmänner 2 (FrequencyWords); dewikt: «Pluralwort Kaufleute als zusätzlicher, nicht geschlechtsspezifischer Plural». Правило корпуса
+      её не видит: kaufleute — ещё и своя запись Kaufleute'}
   skip: {}
 - id: n:Kaution
   lemma: Kaution
@@ -456,7 +457,7 @@
 - id: n:Kinderwagen
   lemma: Kinderwagen
   gender: [m]
-  plural: [Kinderwagen, Kinderwägen]
+  plural: [Kinderwagen]
   gen_sg: [Kinderwagens]
   ru: коляска
   en: perambulator, pram
@@ -1043,7 +1044,7 @@
 - id: n:Kragen
   lemma: Kragen
   gender: [m]
-  plural: [Kragen, Krägen]
+  plural: [Kragen]
   gen_sg: [Kragens]
   ru: воротник
   en: collar
@@ -1087,7 +1088,7 @@
 - id: n:Krankenwagen
   lemma: Krankenwagen
   gender: [m]
-  plural: [Krankenwagen, Krankenwägen]
+  plural: [Krankenwagen]
   gen_sg: [Krankenwagens]
   ru: санитарный автомобиль, санитарный вагон
   en: ambulance

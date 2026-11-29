@@ -232,7 +232,7 @@
 - id: n:Verlag
   lemma: Verlag
   gender: [m]
-  plural: [Verlage, Verläge]
+  plural: [Verlage]
   gen_sg: [Verlages, Verlags]
   ru: издательство, книгоиздательство
   en: publishing company

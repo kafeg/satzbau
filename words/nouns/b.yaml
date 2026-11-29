@@ -1710,7 +1710,7 @@
 - id: n:Bus:2
   lemma: Bus
   gender: [m, f]
-  plural: [Buses]
+  plural: [Busse, Buses]
   gen_sg: [Buses, Bus]
   ru: null
   en: null

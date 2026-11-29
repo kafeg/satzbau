@@ -454,7 +454,7 @@
 - id: n:Neuwagen
   lemma: Neuwagen
   gender: [m]
-  plural: [Neuwagen, Neuwägen]
+  plural: [Neuwagen]
   gen_sg: [Neuwagens]
   ru: новый автомобиль
   en: new car
@@ -509,7 +509,7 @@
 - id: n:Nikolaus
   lemma: Nikolaus
   gender: [m]
-  plural: [Nikolause, Nikoläuse]
+  plural: [Nikolause]
   gen_sg: [Nikolaus, Nikolauses]
   ru: Николай
   en: Saint Nicholas

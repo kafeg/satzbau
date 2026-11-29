@@ -113,7 +113,7 @@
 - id: n:Mann
   lemma: Mann
   gender: [m]
-  plural: [Männer, Mannen]
+  plural: [Männer]
   gen_sg: [Mannes, Manns]
   ru: мужчина
   en: man
@@ -1336,7 +1336,7 @@
 - id: n:Mädchen
   lemma: Mädchen
   gender: [n]
-  plural: [Mädchen, Mädchens]
+  plural: [Mädchen]
   gen_sg: [Mädchens]
   ru: девочка
   en: girl
@@ -1358,7 +1358,7 @@
 - id: n:Möbel
   lemma: Möbel
   gender: [n]
-  plural: [Möbel, Möbeln]
+  plural: [Möbel]
   gen_sg: [Möbels]
   ru: мебель
   en: furniture
