@@ -31,16 +31,11 @@ type Props = {
   updated: string | null
 }
 
-// состав урока, который начнёт кнопка: «урок: 12 повторов · 3 новых»
+// состав урока, который начнёт кнопка: «13 повторов · 2 новых» — единственное число на главной (долг повторов не
+// показываем: большие числа пугали учеников, а урок их и так разбирает)
 export function lessonOf(n: { due: number; fresh: number }): string {
   const parts = [n.due > 0 && `${n.due} ${plural(n.due, ['повтор', 'повтора', 'повторов'])}`, n.fresh > 0 && `${n.fresh} ${plural(n.fresh, ['новое', 'новых', 'новых'])}`]
-  return `урок: ${parts.filter(Boolean).join(' · ')}`
-}
-
-// итог дня — строками под составом урока: повторов больше, чем входит в урок, — сколько уроков они займут
-export function dayOf(due: number, inLesson: number, fresh: number): string[] {
-  const n = Math.ceil(due / Math.max(1, inLesson))
-  return [due > inLesson ? `повторы ≈ ${n} ${plural(n, ['урок', 'урока', 'уроков'])}` : `к повтору ${due}`, `новых сегодня ещё ${fresh}`]
+  return parts.filter(Boolean).join(' · ')
 }
 
 export function Brand() {
@@ -81,13 +76,7 @@ export function Home({ level, theme, themed, ov, size, each, onPick, onProgress,
           <span>
             <span className="cta-title">Заниматься</span>
             <span className="cta-sub">{lessonOf(next)}</span>
-            {dayOf(due, next.due, fresh).map((t) => (
-              <span key={t} className="cta-day">
-                {t}
-              </span>
-            ))}
           </span>
-          {due > 0 && <span className="badge">{due}</span>}
         </button>
       ) : more > 0 ? (
         <button className="cta" onClick={() => onStart(more)}>
@@ -133,7 +122,7 @@ export function Home({ level, theme, themed, ov, size, each, onPick, onProgress,
                     <span className="t">{ex.title}</span>
                     <span className="s">{sub}</span>
                   </span>
-                  {d > 0 ? <span className="badge on">{d}</span> : <span />}
+                  <span />
                   <span className="chev" aria-hidden>
                     ›
                   </span>

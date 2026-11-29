@@ -104,7 +104,7 @@ function Lesson({ p }: { p: Prefs }) {
   }
   return (
     <Group title="Занятие">
-      <Row t="Новых в день" s="на все упражнения вместе">
+      <Row t="Новых в день" s="предел; в урок — 1–3 из 10, по числу повторов">
         <Seg label="Новых в день" xs={SPEC.perDay.xs} on={p.perDay} set={(x) => setPref('perDay', x)} />
       </Row>
       <Row t="Карточек в уроке">

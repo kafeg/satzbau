@@ -17,7 +17,7 @@ import { FAHREN } from '../core/test-words.ts'
 import { type Data, open } from '../store/db.ts'
 import { Board } from './answer/Board.tsx'
 import { VIEWS } from './exercises/index.ts'
-import { Home, dayOf } from './Home.tsx'
+import { Home } from './Home.tsx'
 import { Pick } from './Pick.tsx'
 import { Progress } from './Progress.tsx'
 import { Result } from './Result.tsx'
@@ -32,7 +32,7 @@ beforeAll(async () => {
 const num = (html: string, re: RegExp) => Number(re.exec(html)?.[1])
 const noop = () => {}
 
-test('«Что учим» и «Прогресс» считают одни и те же слова, вместе с глаголами; повторы — как бейдж главной', () => {
+test('«Что учим» и «Прогресс» считают одни и те же слова, вместе с глаголами; повторы — как в обзоре главной', () => {
   const now = Date.now()
   // ошибки по роду три дня назад: пять слов A1 и пять A2 — повторы на любом уровне
   const started = (['A1', 'A2'] as const).flatMap((l) => data.nouns.filter((w) => w.level === l && gender.fits(w)).slice(0, 5))
@@ -55,9 +55,10 @@ test('«Что учим» и «Прогресс» считают одни и т�
       const inPick = num(pick, new RegExp(`${title} <span class="sub">· (\\d+)</span>`))
       expect(inPick, `${level} ${title}`).toBe(onHome)
       if (!theme) expect(num(pick, new RegExp(`${level}</span><span class="s">(\\d+) `))).toBe(onHome)
-      // бейдж «Все темы» — те же повторы, что у главной
-      if (!theme) expect(num(home, /<span class="badge">(\d+)/)).toBe(10)
-      if (!theme) expect(num(pick, /Все темы <span class="sub">· \d+<\/span><\/span><span class="badge[^"]*">(\d+)/)).toBe(num(home, /<span class="badge">(\d+)/))
+      // бейдж «Все темы» — те же повторы, что в обзоре главной; на главной чисел долга нет
+      if (!theme) expect(ov.due).toHaveLength(10)
+      if (!theme) expect(num(pick, /Все темы <span class="sub">· \d+<\/span><\/span><span class="badge[^"]*">(\d+)/)).toBe(ov.due.length)
+      expect(home).not.toContain('class="badge')
     }
   }
   // глаголы входят: слов больше, чем существительных
@@ -65,17 +66,14 @@ test('«Что учим» и «Прогресс» считают одни и т�
   expect(a1.untouched + a1.learning).toBeGreaterThan(pool(data.nouns, 'A1').length)
 })
 
-test('главная: в кнопке — состав ближайшего урока, итог за день — строками ниже', () => {
+test('главная: на кнопке и в строках — только состав ближайшего урока, без долга и лимита дня', () => {
   const ov = overview(pool(data.words, 'A1'), data.words, EXERCISES, empty(), Date.now(), 30)
   for (const size of [10, 15, 20]) {
     const html = renderToStaticMarkup(<Home level="A1" theme="t" themed={false} ov={ov} size={size} each={[]} onPick={noop} onProgress={noop} onSettings={noop} dot={false} onStart={noop} updated={null} />)
-    expect(html).toContain(`урок: ${size} новых`)
-    expect(html).toContain('<span class="cta-day">к повтору 0</span><span class="cta-day">новых сегодня ещё 30</span>')
+    expect(html).toContain(`<span class="cta-sub">${size} новых</span>`)
+    expect(html).not.toContain('к повтору')
+    expect(html).not.toContain('новых сегодня')
   }
-  // повторов больше урока — сколько уроков они займут
-  expect(dayOf(8, 8, 20)).toEqual(['к повтору 8', 'новых сегодня ещё 20'])
-  expect(dayOf(355, 12, 30)).toEqual(['повторы ≈ 30 уроков', 'новых сегодня ещё 30'])
-  expect(dayOf(20, 10, 0)).toEqual(['повторы ≈ 2 урока', 'новых сегодня ещё 0'])
 })
 
 test('итог урока: у ошибки спряжения — лицо и верная форма', () => {

@@ -454,14 +454,6 @@ button.exr:not(:disabled):active {
   color: var(--text-2);
 }
 
-/* итог за день под составом урока — по строке на число, мельче и тише */
-.cta-day {
-  display: block;
-  margin-top: 2px;
-  font-size: var(--fs-caption);
-  color: var(--on-inverse-2);
-  opacity: 0.8;
-}
 
 .badge {
   flex: none;
@@ -1339,10 +1331,6 @@ main.themes > * + * {
   font-weight: 400;
 }
 
-.cta .badge {
-  background: var(--surface);
-  color: var(--inverse);
-}
 
 .where {
   margin: 0;
@@ -1360,10 +1348,6 @@ main.themes > * + * {
 
 
 
-.badge.on {
-  background: var(--accent);
-  color: var(--accent-ink);
-}
 
 
 /* ---------- подсказка правила ---------- */
