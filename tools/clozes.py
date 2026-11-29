@@ -26,6 +26,10 @@ etwas!» — без подлежащего, а «Lesen Sie weiter!», «Fahren w
 форме Präsens этого глагола — иначе он выдал бы ответ. У отделяемого пропуска нет: на кнопках форма целиком
 («stehst auf»), а в пропуск встала бы только её первая часть («Er ___ um 7 Uhr auf.»).
 
+haben, sein, werden — только в своём значении (helper): во фразе нет Partizip II и Infinitiv другого глагола. «Ich habe
+zugenommen», «Du wirst duschen», «Er ist gefahren» спрашивали бы вспомогательный глагол, а на карточке — «иметь»,
+«становиться», «быть». То же правило у примера (tools/examples.py).
+
 Порядок: сначала русский перевод человека, потом любой русский; потом проще — самое редкое слово фразы
 (сущ. и глаголы, по freq слов базы, слово не из базы — редкое; спрашиваемое слово не считается); потом Tatoeba, потом короче.
 """
@@ -96,6 +100,20 @@ def _feat(morph, name):
     return next((x.split('=', 1)[1] for x in morph.split('|') if x.startswith(name + '=')), None)
 
 
+def feats(morph):
+    """Признаки токена словарём: {'Mood': 'Ind', …}."""
+    return dict(x.split('=', 1) for x in morph.split('|') if '=' in x)
+
+
+# глаголы, которые бывают вспомогательными: во фразе с Partizip II или Infinitiv они — не в значении с карточки
+HELPERS = {'haben', 'sein', 'werden'}
+
+
+def helper(word, tok):
+    """У haben, sein, werden во фразе Partizip II или Infinitiv другого глагола: вспомогательное употребление."""
+    return word['lemma'] in HELPERS and any(_feat(t[3], 'VerbForm') in ('Part', 'Inf') and t[4] != word['id'] for t in tok)
+
+
 def _same_case(a, b):
     """Падеж у обоих токенов совпадает (или у одного не размечен)."""
     x, y = _feat(a, 'Case'), _feat(b, 'Case')
@@ -113,7 +131,7 @@ def pres_gap(p):
     def gap(word, s, verbs=frozenset()):
         """Номер токена-пропуска во фразе s для формы Präsens лица p глагола word или None."""
         tok = s['tok']
-        if word.get('sep') or len(tok) < 3:
+        if word.get('sep') or len(tok) < 3 or helper(word, tok):
             return None
         i = _once(word, tok)
         if i is None:

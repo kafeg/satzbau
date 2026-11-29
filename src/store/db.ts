@@ -13,10 +13,9 @@ export type Data = {
   nouns: Noun[]
   // темы по порядку, слова темы — в порядке показа
   themes: Theme[]
-  // сначала фразы с переводом человека, среди них — самая короткая; токен слова с признаками morph («Number=Sing»):
-  // для рода — в единственном (во множественном род не виден), для множественного — во множественном, для спряжения —
-  // лицо в Präsens; part — отделяемая приставка глагола: её токен после глагола выделяется тоже
-  example(wordId: string, morph: string[], part?: string): Example | null
+  // пример в разборе по полю (tools/examples.py, выбран при сборке): sg — слово в ед. ч. (к роду: с артиклем рода
+  // перед словом, если есть такая фраза), pl — во мн. ч., pres:2s — Präsens этим лицом; у отделяемого — и приставка
+  example(wordId: string, field: string): Example | null
   // фраза для подачи «во фразе» по полю слова (tools/clozes.py) или null
   cloze(wordId: string, field: string): Cloze | null
   // подсказка правила по полю слова (Exercise.field: 'gender', 'plural'): самое надёжное подходящее правило или исключение
@@ -114,21 +113,14 @@ export function open(db: Database): Data {
         sources: JSON.parse(r.sources as string) as Hint['sources'],
       }
     },
-    example(wordId, morph, part) {
-      const like = morph.map(() => ' AND m.morph LIKE ?').join('')
-      // с приставкой — только фраза, где она стоит после глагола отдельным токеном
-      const prt = part ? ' AND p.i IS NOT NULL' : ''
-      // личная форма глагола: не Imperativ, который разметка путает с Präsens («Steht auf, Brüder!»), — без «!» и не
-      // глаголом первым в утверждении (как фраза для пропуска, tools/clozes.py)
-      const imp = morph.includes('VerbForm=Fin') ? " AND s.de NOT LIKE '%!' AND NOT (t.i = 0 AND s.de NOT LIKE '%?')" : ''
-      const [r] = rows(db, `SELECT s.n, s.de, s.ru, s.ru_by, s.en, s.en_by, t.i, t.text, max(p.i) AS pi FROM tokens t
-        JOIN sentences s ON s.n = t.sentence JOIN morphs m ON m.n = t.morph
-        LEFT JOIN tokens p ON p.sentence = t.sentence AND p.i > t.i AND p.text = ?
-        WHERE t.word_id = ?${like}${prt}${imp} GROUP BY s.n, t.i
-        ORDER BY s.ru_by LIKE 'tatoeba:%' DESC, s.len, s.n LIMIT 1`, [part ?? '', wordId, ...morph.map((x) => `%${x}%`)])
+    example(wordId, field) {
+      const [r] = rows(db, `SELECT s.n, s.de, s.ru, s.en, e.i, t.text, e.also, p.text AS ptext FROM examples e
+        JOIN sentences s ON s.n = e.sentence JOIN tokens t ON t.sentence = s.n AND t.i = e.i
+        LEFT JOIN tokens p ON p.sentence = s.n AND p.i = e.also
+        WHERE e.word_id = ? AND e.field = ?`, [wordId, field])
       if (!r) return null
       const n = r.n as number
-      const also = r.pi === null ? undefined : { text: part!, nth: nth(n, r.pi as number, part!) }
+      const also = r.also === null ? undefined : { text: r.ptext as string, nth: nth(n, r.also as number, r.ptext as string) }
       return { de: r.de as string, tr: (r.ru as string | null) ?? (r.en as string), word: r.text as string, nth: nth(n, r.i as number, r.text as string), also }
     },
     cloze(wordId, field) {

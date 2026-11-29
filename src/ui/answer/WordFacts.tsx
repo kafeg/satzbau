@@ -28,7 +28,7 @@ export function WordFacts({ view, field, word, got, q, how, data, phrase }: Prop
           </div>
         )
       )}
-      {!phrase && <Example data={data} wordId={word.id} morph={f.morph} part={f.part} mark={f.mark} />}
+      {!phrase && <Example data={data} wordId={word.id} field={f.example} mark={f.mark} />}
     </div>
   )
 }

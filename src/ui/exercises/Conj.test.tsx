@@ -17,7 +17,7 @@ test('ошибка: чья это форма и какая верная; мет�
   expect(f.note?.text).toBe('fahrt — это ihr. У du: fährst')
   expect(f.label).toBe('сильный глагол: a → ä у du и er')
   expect(hit(FAHREN, [{ p: '2s', f: 'fahrt' }], '2s')).toEqual([1])
-  expect(f.morph).toContain('Person=2')
+  expect(f.example).toBe('pres:2s')
   expect(conj.facts(SEIN, [{ p: '2p', f: 'sind' }], '2p', 'word')).toMatchObject({ note: { text: 'sind — это wir и sie. У ihr: seid' }, label: 'неправильный глагол: формы учат наизусть' })
   expect(conj.facts(LERNEN, [{ p: '3s', f: 'lernt' }], '3s', 'word').label).toBeUndefined()
 })
@@ -38,10 +38,10 @@ test('без ошибки: у отделяемого — куда уходит �
 test('все лица: выделены неверные строки, лицо разбора — от lesson.results; все верны — ничего не выделено', () => {
   const bad: A[] = [{ p: '2s', f: 'fahrt' }, { p: '2p', f: 'fährt' }]
   expect(hit(FAHREN, bad, '2s')).toEqual([1, 4])
-  expect(conj.facts(FAHREN, bad, '2s', 'word').morph).toContain('Person=2')
+  expect(conj.facts(FAHREN, bad, '2s', 'word').example).toBe('pres:2s')
   const all: A[] = PERSONS.map((p, k) => ({ p, f: FAHREN.pres[k]![0]! }))
   expect(hit(FAHREN, all, '1s')).toEqual([])
-  expect(conj.facts(FAHREN, all, '1s', 'word').morph).toContain('Person=1')
+  expect(conj.facts(FAHREN, all, '1s', 'word').example).toBe('pres:1s')
 })
 
 test('у возвратного — слово и озвучка с местоимением, кнопки без него', () => {

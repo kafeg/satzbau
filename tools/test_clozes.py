@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Тесты фразы для пропуска рода, множественного и Präsens по лицу (tools/clozes.py).
+"""Тесты фразы для пропуска рода, множественного и Präsens по лицу (tools/clozes.py) и примера в разборе (tools/examples.py).
 
   python3 -I tools/test_clozes.py
 """
 import os, sys, unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import clozes  # noqa: E402
+import clozes, examples  # noqa: E402
 
 LAMPE = {'id': 'n:Lampe', 'lemma': 'Lampe', 'gender': ['f']}
 TISCH = {'id': 'n:Tisch', 'lemma': 'Tisch', 'gender': ['m']}
@@ -255,6 +255,66 @@ class PresGap(unittest.TestCase):
                    pres=[['stehe auf'], ['stehst auf'], ['steht auf'], ['stehen auf'], ['steht auf'], ['stehen auf']])
         tok = s(pron('Er', '3'), ('steht', 'aufstehen', 'VERB', FIN.format(p='3', n='Sing'), 'v:aufstehen'), ('auf', 'auf', 'ADP', '', None), END)
         self.assertIsNone(self.gap('3s', auf, tok))
+
+
+def fin(text, lemma, p, ref, upos='VERB'):
+    return (text, lemma, upos, f'Mood=Ind|Number={"Sing" if p[1] == "s" else "Plur"}|Person={p[0]}|Tense=Pres|VerbForm=Fin', ref)
+
+
+HABEN = {'id': 'v:haben', 'lemma': 'haben', 'pres': [['habe'], ['hast'], ['hat'], ['haben'], ['habt'], ['haben']]}
+ICH = ('Ich', 'ich', 'PRON', 'Case=Nom|Number=Sing|Person=1', None)
+
+
+class Helper(unittest.TestCase):
+    """haben, sein, werden — только в своём значении: и у фразы для пропуска, и у примера."""
+    def test_perfect_is_not_haben(self):
+        zu = ('zugenommen', 'zunehmen', 'VERB', 'VerbForm=Part', None)
+        phrase = dict(s(ICH, fin('habe', 'haben', '1s', 'v:haben', 'AUX'), zu, END), de='Ich habe zugenommen.')
+        self.assertIsNone(clozes.GAPS['pres:1s'][1](HABEN, phrase))
+        self.assertIsNone(examples.EXAMPLES['pres:1s'][1](HABEN, phrase, set()))
+
+    def test_future_is_not_werden(self):
+        werden = {'id': 'v:werden', 'lemma': 'werden', 'pres': [['werde'], ['wirst'], ['wird'], ['werden'], ['werdet'], ['werden']]}
+        du = ('du', 'du', 'PRON', 'Case=Nom|Number=Sing|Person=2', None)
+        phrase = dict(s(('Du', 'du', 'PRON', '', None), fin('wirst', 'werden', '2s', 'v:werden', 'AUX'),
+                        ('duschen', 'duschen', 'VERB', 'VerbForm=Inf', None), END), de='Du wirst duschen.')
+        self.assertIsNone(examples.EXAMPLES['pres:2s'][1](werden, phrase, set()))
+        self.assertIsNotNone(clozes.GAPS['pres:2s'][1](werden, s(fin('Wirst', 'werden', '2s', 'v:werden'), du, ('müde', 'müde', 'ADJ', '', None), ('?', '--', 'PUNCT', '', None))))
+
+    def test_own_meaning_stays(self):
+        hunger = ('Hunger', 'Hunger', 'NOUN', 'Number=Sing', None)
+        phrase = dict(s(ICH, fin('habe', 'haben', '1s', 'v:haben'), hunger, END), de='Ich habe Hunger.')
+        self.assertEqual(examples.EXAMPLES['pres:1s'][1](HABEN, phrase, set())[0], 1)
+
+
+class Example(unittest.TestCase):
+    """Пример существительного: к роду — с артиклем рода перед словом; токен — не глагол в начале фразы."""
+    def test_article_of_the_gender_first(self):
+        find = examples.EXAMPLES['sg'][1]
+        eine = ('eine', 'ein', 'DET', 'Number=Sing', None)
+        der = ('der', 'der', 'DET', 'Case=Dat|Number=Sing', None)
+        mit = ('mit', 'mit', 'ADP', '', None)
+        good = find(LAMPE, s(ICH, ('kaufe', 'kaufen', 'VERB', '', None), eine, NOUN, END), set())
+        bare = find(LAMPE, s(NOUN, ('brennt', 'brennen', 'VERB', '', None), END), set())
+        dat = find(LAMPE, s(mit, der, NOUN, END), set())
+        self.assertEqual([good[2], bare[2], dat[2]], [False, True, True])
+        self.assertLess(examples.rank(s(ICH, eine, NOUN, ('kaufe', 'kaufen', 'VERB', '', None), END, END, END), good[2]),
+                        examples.rank(s(NOUN, END), bare[2]))
+
+    def test_verb_at_the_start_is_not_the_noun(self):
+        # «Bitte beruhige dich.» — Bitte привязано к die Bitte, а это глагол
+        bitte = {'id': 'n:Bitte', 'lemma': 'Bitte', 'gender': ['f']}
+        tok = ('Bitte', 'Bitte', 'NOUN', 'Number=Sing', 'n:Bitte')
+        self.assertIsNone(examples.EXAMPLES['sg'][1](bitte, s(tok, ('beruhige', 'beruhigen', 'VERB', '', None), END), {'bitte'}))
+        self.assertIsNotNone(examples.EXAMPLES['sg'][1](bitte, s(('Eine', 'ein', 'DET', '', None), tok, END), {'bitte'}))
+
+    def test_separable_needs_the_particle(self):
+        auf = {'id': 'v:aufstehen', 'lemma': 'aufstehen', 'sep': True, 'pres': [['stehe auf'], ['stehst auf'], ['steht auf'], ['stehen auf'], ['steht auf'], ['stehen auf']]}
+        er = ('Er', 'er', 'PRON', '', None)
+        p = ('auf', 'auf', 'ADP', '', None)
+        found = examples.EXAMPLES['pres:3s'][1](auf, dict(s(er, fin('steht', 'stehen', '3s', 'v:aufstehen'), ('früh', 'früh', 'ADV', '', None), p, END), de='Er steht früh auf.'), set())
+        self.assertEqual(found[:2], (1, 3))
+        self.assertIsNone(examples.EXAMPLES['pres:3s'][1](auf, dict(s(er, fin('steht', 'stehen', '3s', 'v:aufstehen'), END), de='Er steht.'), set()))
 
 
 if __name__ == '__main__':

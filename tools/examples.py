@@ -1,0 +1,80 @@
+"""Пример к слову в разборе ответа (docs/app.md, «Экран ответа»): фраза, где слово стоит в нужной форме.
+
+Выбирается при сборке, как фраза для пропуска (tools/clozes.py): таблица EXAMPLES — «поле → часть речи, как найти
+токен слова и что предпочесть». Поля: sg и pl — существительное в ед. и мн. ч. (разбор рода и множественного),
+pres:2s — глагол в Präsens этим лицом.
+
+- Существительное: токен этой записи с Number=Sing или Plur. С заглавной в начале фразы или после знака — только если
+  это не форма глагола: «Bitte beruhige dich.», «Rauchen ist ungesund.», «Grüße deine Eltern.» — глагол, а не Bitte,
+  Rauch, Grüße (тот же фильтр, что у фразы для пропуска). В ед. ч. (пример к роду) первыми — фразы, где прямо перед
+  словом артикль этого рода в той форме, что его выдаёт: der, ein, kein у m; die, eine, keine у f; das, ein, kein у n.
+  «Ich will Geld», «Ein Jahr Garantie» у das Jahr, «der Frau» (дательный) род не показывают.
+- Глагол: токен этой записи в Präsens с этим лицом, не Imperativ (без «!» и не глаголом первым в утверждении: «Steht
+  auf, Brüder!»); у отделяемого — с приставкой после глагола отдельным токеном. У haben, sein, werden — только в своём
+  значении: во фразе нет Partizip II и Infinitiv другого глагола («Ich habe zugenommen», «Du wirst duschen» —
+  вспомогательные; clozes.helper).
+
+Порядок: есть русский перевод (английский — только когда русского нет ни у одной фразы), предпочтение поля (артикль
+рода), перевод человека, короче, раньше в базе.
+"""
+import clozes
+
+GENDER_ART = {'m': {'der', 'ein', 'kein'}, 'f': {'die', 'eine', 'keine'}, 'n': {'das', 'ein', 'kein'}}
+
+
+def shows_gender(word, tok, i):
+    """Прямо перед словом артикль его рода в форме, которая род выдаёт (der Tisch, eine Lampe, kein Haus)."""
+    return i > 0 and len(word['gender']) == 1 and tok[i - 1][0].lower() in GENDER_ART[word['gender'][0]]
+
+
+def noun(number):
+    def find(word, s, verbs):
+        """(номер токена, номер приставки, предпочтение: меньше — лучше) или None."""
+        tok = s['tok']
+        for i, (text, _, _, morph, ref) in enumerate(tok):
+            if ref != word['id'] or f'Number={number}' not in morph:
+                continue
+            if (i == 0 or tok[i - 1][2] == 'PUNCT') and text.lower() in verbs:
+                return None
+            return i, None, (not shows_gender(word, tok, i)) if number == 'Sing' else 0
+        return None
+    return find
+
+
+def pres(p):
+    person, number = p[0], 'Sing' if p[1] == 's' else 'Plur'
+    def find(word, s, verbs):
+        tok = s['tok']
+        if s['de'].endswith('!') or clozes.helper(word, tok):
+            return None
+        part = particle(word)
+        for i, (_, _, _, morph, ref) in enumerate(tok):
+            f = clozes.feats(morph)
+            if ref != word['id'] or (f.get('Mood'), f.get('Tense'), f.get('VerbForm'), f.get('Person'), f.get('Number')) != \
+                    ('Ind', 'Pres', 'Fin', person, number):
+                continue
+            if i == 0 and not s['de'].endswith('?'):
+                return None
+            also = next((k for k in range(len(tok) - 1, i, -1) if tok[k][0] == part), None) if part else None
+            if part and also is None:
+                return None
+            return i, also, 0
+        return None
+    return find
+
+
+def particle(word):
+    """Отделяемая приставка глагола (stehe auf → auf), иначе None."""
+    third = (word.get('pres') or [[], [], []])[2]
+    part = third[0].split(' ', 1)[1] if word.get('sep') and third and ' ' in third[0] else None
+    # из двух слов (kennen lernen) — без требования приставки, как раньше у примера
+    return part if part and ' ' not in part else None
+
+
+# поле → (часть речи, как найти)
+EXAMPLES = {'sg': ('noun', noun('Sing')), 'pl': ('noun', noun('Plur')), **{f'pres:{p}': ('verb', pres(p)) for p in clozes.PERSONS}}
+
+
+def rank(s, pref):
+    """Чем меньше, тем лучше: есть русский перевод, предпочтение поля, перевод человека, короче."""
+    return (not s.get('ru'), pref, not str(s.get('ru_by', '')).startswith('tatoeba:'), len(s['tok']))

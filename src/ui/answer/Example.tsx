@@ -4,11 +4,10 @@ import { useMemo } from 'react'
 import { around } from '../../core/text.ts'
 import type { Data } from '../../store/db.ts'
 
-type Props = { data: Data; wordId: string; morph: string[]; part?: string; mark: string }
+type Props = { data: Data; wordId: string; field: string; mark: string }
 
-export function Example({ data, wordId, morph, part, mark }: Props) {
-  const key = morph.join('|')
-  const ex = useMemo(() => data.example(wordId, key.split('|'), part), [data, wordId, key, part])
+export function Example({ data, wordId, field, mark }: Props) {
+  const ex = useMemo(() => data.example(wordId, field), [data, wordId, field])
   if (!ex) return null
   const [a, w, c] = around(ex.de, ex.word, ex.nth)
   // приставка ищется после слова: её номер считался от начала фразы

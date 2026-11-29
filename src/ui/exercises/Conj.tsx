@@ -72,9 +72,6 @@ function label(w: Verb): string | undefined {
   return c.cls === 'mixed' ? 'смешанный глагол' : undefined
 }
 
-// признаки токена примера: эта форма лица в Präsens
-const morph = (p: Person) => ['Mood=Ind', `Number=${p[1] === 's' ? 'Sing' : 'Plur'}`, `Person=${p[0]}`, 'Tense=Pres', 'VerbForm=Fin']
-
 const spoken = (w: Verb, p: Person) => `${SHORT[p]} ${full(w, p, main(w, p))}`
 
 export const conj: View<A, Verb> = {
@@ -88,7 +85,6 @@ export const conj: View<A, Verb> = {
   facts: (w, got, q) => {
     const ps = persons(w)
     const p = (q as Person | undefined) ?? got[0]?.p ?? ps[0]!
-    const part = particle(w)
     return {
       forms: (
         <FormsTable
@@ -101,8 +97,7 @@ export const conj: View<A, Verb> = {
       label: label(w),
       // у неправильного правила окончаний нет: подсказки в базе тоже нет (tools/hints.py)
       rule: { own: <Form w={w} p={p} f={main(w, p)} />, part: () => null, why: '' },
-      morph: morph(p),
-      part: part && !part.includes(' ') ? part : undefined,
+      example: `pres:${p}`,
       mark: 'v',
     }
   },

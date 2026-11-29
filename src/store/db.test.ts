@@ -16,6 +16,8 @@ import { empty } from '../core/srs.ts'
 import { type Data, open } from './db.ts'
 import { DEFAULTS } from '../core/settings.ts'
 
+// доля примеров рода с артиклем рода перед словом не ниже (замер — docs/ex-gender.md)
+const MIN_ARTICLE = 0.75
 let data: Data
 let db: import('sql.js').Database
 
@@ -62,7 +64,7 @@ test('в каждом примере подсвечивается именно �
   const miss: string[] = []
   let n = 0
   for (const w of data.nouns) {
-    const ex = data.example(w.id, ['Number=Sing'])
+    const ex = data.example(w.id, 'sg')
     if (!ex) continue
     n++
     if (around(ex.de, ex.word, ex.nth)[1] !== ex.word) miss.push(`${w.id}: ${ex.de}`)
@@ -76,7 +78,7 @@ test('множественное: почти все формы в пяти ти�
   expect(fit.length).toBeGreaterThan(1900)
   let n = 0
   for (const w of fit) {
-    const ex = data.example(w.id, ['Number=Plur'])
+    const ex = data.example(w.id, 'pl')
     if (!ex) continue
     n++
     expect(around(ex.de, ex.word, ex.nth)[1]).toBe(ex.word)
@@ -84,8 +86,42 @@ test('множественное: почти все формы в пяти ти�
   expect(n).toBeGreaterThan(500)
 })
 
+// артикль перед словом примера, который выдаёт род (tools/examples.py)
+const SHOWS: Record<string, string[]> = { m: ['der', 'ein', 'kein'], f: ['die', 'eine', 'keine'], n: ['das', 'ein', 'kein'] }
+const before = (de: string, word: string, nth: number) => around(de, word, nth)[0].trim().split(/\s+/).at(-1)?.toLowerCase() ?? ''
+
+test('пример к роду — чаще всего с артиклем рода перед словом', () => {
+  const ws = data.nouns.filter((w) => gender.fits(w) && w.gender.length === 1)
+  const shown = ws.map((w) => [w, data.example(w.id, 'sg')] as const).filter(([, e]) => e)
+  const good = shown.filter(([w, e]) => SHOWS[w.gender[0]!]!.includes(before(e!.de, e!.word, e!.nth)))
+  // было 23,9 %: «Ein Jahr Garantie», «Ich will Geld»
+  expect(good.length / shown.length).toBeGreaterThan(MIN_ARTICLE)
+})
+
+test('пример существительного — не глагол в начале фразы: «Bitte beruhige dich» не пример к die Bitte', () => {
+  const verbs = new Set(courseVerbs().flatMap((v) => [v.lemma, ...v.pres.flat(), ...v.imp.flat(), ...v.past, ...v.pp].map((x) => x.split(' ')[0]!.toLowerCase())))
+  const bad: string[] = []
+  for (const w of data.nouns)
+    for (const f of ['sg', 'pl']) {
+      const e = data.example(w.id, f)
+      const head = e && around(e.de, e.word, e.nth)[0].trim()
+      if (e && (head === '' || /[.,!?;:–]$/.test(head!)) && verbs.has(e.word.toLowerCase())) bad.push(`${w.id}: ${e.de}`)
+    }
+  expect(bad).toEqual([])
+})
+
+test('haben, sein, werden: пример и фраза для пропуска — в своём значении, без Partizip II и Infinitiv', () => {
+  const q = (table: string) =>
+    db.exec(`SELECT x.word_id, s.de FROM ${table} x JOIN sentences s ON s.n = x.sentence JOIN tokens t ON t.sentence = s.n
+      JOIN morphs m ON m.n = t.morph WHERE x.word_id IN ('v:haben', 'v:sein', 'v:werden')
+      AND (m.morph LIKE '%VerbForm=Part%' OR m.morph LIKE '%VerbForm=Inf%') AND coalesce(t.word_id, '') <> x.word_id`)[0]?.values ?? []
+  expect(q('examples')).toEqual([])
+  expect(q('clozes')).toEqual([])
+  expect(data.example('v:werden', 'pres:2s')).not.toBeNull()
+})
+
 test('пример к роду — со словом в единственном числе: Lampe — не «Lampen»', () => {
-  expect(data.example('n:Lampe', ['Number=Sing'])?.word).toBe('Lampe')
+  expect(data.example('n:Lampe', 'sg')?.word).toBe('Lampe')
 })
 
 test('фраза для пропуска: в начале артикль рода, дальше слово, пропуск и слово находятся в тексте', () => {
@@ -225,16 +261,16 @@ test('фраза для пропуска по лицу: пропуск — фо�
 })
 
 test('пример к спряжению — с этим лицом в Präsens; у отделяемого выделена приставка', () => {
-  const ex = data.example('v:fahren', ['Mood=Ind', 'Number=Sing', 'Person=2', 'Tense=Pres', 'VerbForm=Fin'])
+  const ex = data.example('v:fahren', 'pres:2s')
   expect(ex?.word.toLowerCase()).toBe('fährst')
-  const auf = data.example('v:aufstehen', ['Mood=Ind', 'Number=Sing', 'Person=3', 'Tense=Pres', 'VerbForm=Fin'], 'auf')
+  const auf = data.example('v:aufstehen', 'pres:3s')
   expect(auf?.word.toLowerCase()).toBe('steht')
   expect(auf?.also?.text).toBe('auf')
   expect(around(auf!.de, 'auf', auf!.also!.nth)[1]).toBe('auf')
   // не Imperativ, который разметка путает с Präsens («Steht auf, Brüder!»)
   for (const w of courseVerbs().filter((x) => x.level === 'A1'))
     for (const p of PERSONS) {
-      const e = data.example(w.id, ['Mood=Ind', `Number=${p[1] === 's' ? 'Sing' : 'Plur'}`, `Person=${p[0]}`, 'Tense=Pres', 'VerbForm=Fin'])
+      const e = data.example(w.id, `pres:${p}`)
       if (e) expect(e.de.endsWith('!'), `${w.id} ${p}: ${e.de}`).toBe(false)
     }
 })

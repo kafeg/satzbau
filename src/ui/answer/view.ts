@@ -12,9 +12,8 @@ import type { RuleView } from './Rule.tsx'
 export type Note = { text: string; kind: 'answer' | 'form' }
 
 // разбор слова: формы, заметка, метка над правилом (класс глагола), как показать правило (null — не показывать:
-// правило судит о другой форме, чем показана), морфология для примера (признаки токена: Number=Sing; у глагола —
-// лицо и время), отделяемая приставка примера, цвет слова в примере
-export type Facts = { forms: ReactNode; note?: Note; label?: string; rule: RuleView | null; morph: string[]; part?: string; mark: string }
+// правило судит о другой форме, чем показана), поле примера (data.example: sg, pl, pres:2s), цвет слова в примере
+export type Facts = { forms: ReactNode; note?: Note; label?: string; rule: RuleView | null; example: string; mark: string }
 
 // q — вопрос показа карточки (Card.q, у спряжения — лицо); у упражнений без него — undefined
 export type View<A = never, W extends Word = Word> = {

@@ -22,7 +22,7 @@ export const gender: View<G, Noun> = {
     const [g, ...also] = w.gender
     return {
       forms: <NounForms word={w} also={also.map((x) => ARTICLE[x]).join(', ')} />,
-      morph: ['Number=Sing'],
+      example: 'sg',
       mark: `g-${g}`,
       rule: {
         own: <Art g={g!} />,

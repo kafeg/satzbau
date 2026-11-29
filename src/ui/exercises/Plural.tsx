@@ -73,7 +73,7 @@ export const plural: View<Pl, Noun> = {
       return {
         forms: <NounForms word={w} />,
         note: given && !ok ? { text: 'множественного у этого слова нет', kind: 'form' } : undefined,
-        morph: ['Number=Sing'],
+        example: 'sg',
         mark: `g-${w.gender[0]}`,
         rule: null,
       }
@@ -81,7 +81,7 @@ export const plural: View<Pl, Noun> = {
     return {
       forms: <NounForms word={w} pl={<Form form={f} p={p} />} also={w.plural.filter((x) => x !== f).join(', ')} />,
       note: given && !ok ? note(w, given) : undefined,
-      morph: ['Number=Plur'],
+      example: 'pl',
       mark: 'g-pl',
       // правило судит о первой форме слова: при другой показанной форме («также») оно бы ей противоречило
       rule: f !== w.plural[0] ? null : {

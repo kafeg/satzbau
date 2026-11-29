@@ -10,7 +10,7 @@ import glob, gzip, json, os, re, shutil, sqlite3, sys
 import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import clozes, hints, lexicon  # noqa: E402
+import clozes, examples, hints, lexicon  # noqa: E402
 from checks.verbs import verb_class  # noqa: E402
 from verb_facts import verb_facts  # noqa: E402
 
@@ -47,6 +47,9 @@ CREATE TABLE hints (word_id TEXT NOT NULL, field TEXT NOT NULL, rule_id TEXT NOT
 -- фраза для подачи «во фразе» (tools/clozes.py): поле слова, фраза, номер токена-пропуска
 CREATE TABLE clozes (word_id TEXT NOT NULL, field TEXT NOT NULL, sentence INTEGER NOT NULL, gap INTEGER NOT NULL,
   PRIMARY KEY (word_id, field)) WITHOUT ROWID;
+-- пример в разборе (tools/examples.py): поле (sg, pl, pres:2s), фраза, токен слова и отделяемой приставки
+CREATE TABLE examples (word_id TEXT NOT NULL, field TEXT NOT NULL, sentence INTEGER NOT NULL, i INTEGER NOT NULL,
+  also INTEGER, PRIMARY KEY (word_id, field)) WITHOUT ROWID;
 ''' % ', '.join(HEAD + [f'{c} {"INTEGER" if k == "bool" else "TEXT"}' for c, k in COLUMNS.items()] + TAIL)
 
 
@@ -145,7 +148,7 @@ def main():
             if ref not in ids:
                 sys.exit(f'тема {t["id"]}: {ref}, такого слова нет (сначала verify.py)')
             db.execute('INSERT INTO theme_words VALUES (?,?,?)', (t['id'], i, ref))
-    n, morphs, gaps = 0, {}, {}
+    n, morphs, gaps, exs = 0, {}, {}, {}
     tatoeba = []
     for s in sentences():
         n += 1
@@ -161,6 +164,14 @@ def main():
                 rk = clozes.rank(s, freq, w['id'])
                 if key not in gaps or rk < gaps[key][0]:
                     gaps[key] = (rk, n, g)
+            # пример по полю — так же, строка таблицы examples.EXAMPLES
+            for field, (part, find) in examples.EXAMPLES.items():
+                e = find(w, s, verbs) if part == pos else None
+                if e is None:
+                    continue
+                er, key = examples.rank(s, e[2]), (w['id'], field)
+                if key not in exs or er < exs[key][0]:
+                    exs[key] = (er, n, e[0], e[1])
         db.execute('INSERT INTO sentences VALUES (?,?,?,?,?,?,?,?)', (
             n, s['id'], s['de'], s.get('ru'), s.get('ru_by'), s.get('en'), s.get('en_by'), len(s['tok'])))
         for i, (text, lemma, upos, morph, ref) in enumerate(s['tok']):
@@ -174,6 +185,7 @@ def main():
                    [(int(f['refl']), json.dumps(f['asked']) if f['asked'] else None, i) for i, f in facts.items()])
     db.executemany('INSERT INTO morphs VALUES (?,?,?)', [(m, u, x) for (u, x), m in morphs.items()])
     db.executemany('INSERT INTO clozes VALUES (?,?,?,?)', [(i, f, n_, g) for (i, f), (_, n_, g) in sorted(gaps.items())])
+    db.executemany('INSERT INTO examples VALUES (?,?,?,?,?)', [(i, f, n_, t, a) for (i, f), (_, n_, t, a) in sorted(exs.items())])
     db.commit()
     db.execute('VACUUM')
     db.close()
@@ -182,7 +194,7 @@ def main():
     with open(OUT, 'rb') as f, open(OUT + '.gz', 'wb') as raw, \
             gzip.GzipFile(fileobj=raw, mode='wb', compresslevel=9, mtime=0) as g:
         shutil.copyfileobj(f, g)
-    print(f'{os.path.relpath(OUT, ROOT)}: слов {len(ids)}, подсказок {n_hints}, фраз {n}, для пропуска {", ".join(f"{f} {sum(k[1] == f for k in gaps)}" for f in clozes.GAPS)}, возвратных {sum(f['refl'] for f in facts.values())}, безличных {sum(bool(f['asked']) for f in facts.values())}, '
+    print(f'{os.path.relpath(OUT, ROOT)}: слов {len(ids)}, подсказок {n_hints}, фраз {n}, для пропуска {", ".join(f"{f} {sum(k[1] == f for k in gaps)}" for f in clozes.GAPS)}, примеров {len(exs)}, возвратных {sum(f['refl'] for f in facts.values())}, безличных {sum(bool(f['asked']) for f in facts.values())}, '
           f'{os.path.getsize(OUT) / 1e6:.1f} МБ, сжатая {os.path.getsize(OUT + ".gz") / 1e6:.1f} МБ')
 
 

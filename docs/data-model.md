@@ -530,6 +530,7 @@ SQLite, собирается `tools/build.py` из текста, в git не х�
 | `rules` | id, field, value, text, n, ok (доля на словаре), sources — `docs/rules.md` |
 | `hints` | word_id, field, rule_id, ok (верно ли правило для слова), head — подсказка по полю слова |
 | `clozes` | word_id, field, sentence, gap — фраза для подачи «во фразе» (`docs/app.md`, «Подача») |
+| `examples` | word_id, field (sg, pl, pres:2s), sentence, i, also — пример в разборе (`tools/examples.py`, `docs/app.md`, «Экран ответа») |
 
 Рядом пишется сжатая копия `build/satzbau.sqlite.gz` — её и качает приложение (22,6 МБ → 8,9 МБ: 3857 слов, 55 879 фраз)
 и распаковывает `DecompressionStream`. Читает базу один модуль `src/store/db.ts` через sql.js:
