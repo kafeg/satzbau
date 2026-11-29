@@ -58,9 +58,8 @@ export function useUpdate(home: boolean) {
     return () => clearInterval(t)
   }, [auto, check])
 
-  useEffect(() => {
-    if (!home) setUpdated(false)
-  }, [home])
+  // ушёл с главной — строки больше нет: состояние правится при рендере, без лишнего прохода эффекта
+  if (updated && !home) setUpdated(false)
 
   const apply = async () => {
     if (state.k !== 'ready') return

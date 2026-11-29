@@ -26,4 +26,5 @@ export type Exercise<A = never, W extends Word = Noun> = {
 }
 
 // реестру тип ответа и часть речи не важны: их знают модуль и экран упражнения (род — Noun, спряжение — Verb)
-export type AnyExercise = Exercise<any, Word>
+// unknown, а не any: методы контракта записаны сокращённо (бивариантно), и упражнение любого ответа кладётся сюда
+export type AnyExercise = Exercise<unknown, Word>

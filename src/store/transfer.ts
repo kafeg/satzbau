@@ -27,7 +27,7 @@ const isAnswer = (a: unknown): a is Answer => {
 export async function parse(file: File): Promise<Answer[]> {
   let dump: { format?: unknown; app?: unknown; answers?: unknown }
   try {
-    dump = JSON.parse(await file.text())
+    dump = JSON.parse(await file.text()) as typeof dump
   } catch {
     throw new Error('это не файл прогресса satzbau')
   }

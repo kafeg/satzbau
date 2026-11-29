@@ -1,5 +1,5 @@
 // Слова для тестов ядра.
-import type { Gender, Level, Noun, Verb } from './types.ts'
+import type { Gender, Noun, Verb } from './types.ts'
 
 export const noun = (lemma: string, gender: Gender[] = ['m'], extra: Partial<Noun> = {}): Noun => ({
   id: `n:${lemma}`,
@@ -9,7 +9,7 @@ export const noun = (lemma: string, gender: Gender[] = ['m'], extra: Partial<Nou
   plural: [],
   number: 'sg',
   ru: null,
-  level: 'A1' as Level,
+  level: 'A1',
   freq: null,
   skip: {},
   ...extra,
@@ -29,7 +29,7 @@ export const verb = (lemma: string, pres: string[], past: string, pp: string, ex
   refl: false,
   asked: null,
   ru: null,
-  level: 'A1' as Level,
+  level: 'A1',
   freq: null,
   skip: {},
   ...extra,

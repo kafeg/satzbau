@@ -12,6 +12,8 @@ type Props = {
   themes: Theme[]
   level: Level
   mem: Memory
+  // когда открыт экран (App: at)
+  now: number
   // настройка «новых в день»: обзору она нужна, здесь из него берутся только числа слов
   perDay: number
   theme: string
@@ -20,8 +22,7 @@ type Props = {
   onBack: () => void
 }
 
-export function Pick({ nouns, themes, level, mem, perDay, theme, onLevel, onPick, onBack }: Props) {
-  const now = Date.now()
+export function Pick({ nouns, themes, level, now, mem, perDay, theme, onLevel, onPick, onBack }: Props) {
   // слова, у которых есть хоть одно упражнение, — как на главной
   const words = (l: Level, t?: Theme) => overview(pool(nouns, l, t), EXERCISES, mem, now, perDay)
   const count = (o: ReturnType<typeof words>) => o.words.learned + o.words.learning + o.words.untouched

@@ -32,7 +32,7 @@ export async function installed(): Promise<Remote | null> {
   if (!on()) return null
   try {
     const r = await (await caches.open(META)).match(url('__current'))
-    return r ? await r.json() : null
+    return r ? ((await r.json()) as Remote) : null
   } catch {
     return null
   }
@@ -42,7 +42,7 @@ export async function installed(): Promise<Remote | null> {
 export async function check(): Promise<Remote> {
   const r = await fetch(url('version.json'), { cache: 'no-store' })
   if (!r.ok) throw new Error(`version.json: ${r.status}`)
-  return r.json()
+  return (await r.json()) as Remote
 }
 
 // что придётся качать: файлы, которых с тем же хешем нет в поставленной версии
@@ -66,7 +66,7 @@ async function load(f: File, stop: AbortSignal, more: (n: number) => void): Prom
     const res = await fetch(`${url(f.path)}?v=${f.hash}`, { cache: 'no-store', signal: ctl.signal })
     if (!res.ok) throw new Error(`${f.path}: ${res.status}`)
     const parts: Uint8Array<ArrayBuffer>[] = []
-    const reader = res.body!.getReader() as ReadableStreamDefaultReader<Uint8Array<ArrayBuffer>>
+    const reader = res.body!.getReader()
     for (;;) {
       const { done, value } = await reader.read()
       if (done) break

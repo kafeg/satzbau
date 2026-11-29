@@ -13,14 +13,17 @@ type Rec = {
   start(): void
   stop(): void
   abort?(): void
-  onresult: ((e: any) => void) | null
-  onerror: ((e: any) => void) | null
+  onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string; confidence: number }> & { isFinal: boolean }> }) => void) | null
+  onerror: ((e: { error: string; message?: string }) => void) | null
   onend: (() => void) | null
   onstart: (() => void) | null
 }
 
-const SR: (new () => Rec) | undefined = (window as any).SpeechRecognition ?? (window as any).webkitSpeechRecognition
-const standalone = matchMedia('(display-mode: standalone)').matches || (navigator as any).standalone === true
+// нестандартные поля: распознавание (Chrome, Safari — с префиксом), PWA с иконки на iOS, аудиосессия Safari
+const win = window as unknown as { SpeechRecognition?: new () => Rec; webkitSpeechRecognition?: new () => Rec }
+const nav = navigator as unknown as { standalone?: boolean; audioSession?: { type: string } }
+const SR = win.SpeechRecognition ?? win.webkitSpeechRecognition
+const standalone = matchMedia('(display-mode: standalone)').matches || nav.standalone === true
 
 export function Probe({ onBack }: { onBack: () => void }) {
   const [log, setLog] = useState<string[]>([])
@@ -36,7 +39,7 @@ export function Probe({ onBack }: { onBack: () => void }) {
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([])
   const [voice, setVoice] = useState('')
   // Safari 16.4+: navigator.audioSession — с type 'playback' звук может играть и в беззвучном режиме
-  const session = (navigator as any).audioSession as { type: string } | undefined
+  const session = nav.audioSession
   const [playback, setPlayback] = useState(session?.type === 'playback')
   const rec = useRef<Rec | null>(null)
   const add = (s: string) => setLog((xs) => [`${new Date().toLocaleTimeString()} ${s}`, ...xs].slice(0, 30))
@@ -92,7 +95,8 @@ export function Probe({ onBack }: { onBack: () => void }) {
       }
       r.onresult = (e) => {
         const res = e.results[e.results.length - 1]
-        const alts = Array.from(res as ArrayLike<{ transcript: string; confidence: number }>).map((a) => `${a.transcript} (${Math.round(a.confidence * 100)}%)`)
+        if (!res) return
+        const alts = Array.from(res).map((a) => `${a.transcript} (${Math.round(a.confidence * 100)}%)`)
         setHeard(alts.join(' · '))
         if (res.isFinal) add(`распознано: ${alts.join(' · ')}`)
       }

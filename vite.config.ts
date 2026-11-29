@@ -9,7 +9,7 @@ import { hash, manifest } from './release.ts'
 // при обновлении не качается заново (docs/app.md, «Обновление»)
 const SRC = 'build/satzbau.sqlite.gz'
 // 0.2.N: 0.2 — из package.json, N — число коммитов (docs/data-model.md, «Версия»)
-const MINOR = JSON.parse(readFileSync('package.json', 'utf8')).version.split('.').slice(0, 2).join('.')
+const MINOR = (JSON.parse(readFileSync('package.json', 'utf8')) as { version: string }).version.split('.').slice(0, 2).join('.')
 const VERSION = `${MINOR}.${execSync('git rev-list --count HEAD').toString().trim()}`
 
 function db(name: string): Plugin {

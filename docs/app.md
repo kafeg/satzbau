@@ -45,6 +45,13 @@ core/    чистые функции: ни React, ни браузера    → t
 | сторож | что ловит |
 |---|---|
 | `tsc` (`tsconfig.json`): `strict`, `noUncheckedIndexedAccess`, `noUnusedLocals`, `noUnusedParameters`, `noFallthroughCasesInSwitch`, `noImplicitReturns`, `verbatimModuleSyntax` | типы, неиспользуемое, `case` без `break`, ветка без `return`; `import type` для типов |
+| ESLint (`eslint.config.js`): typescript-eslint `recommendedTypeChecked`, `switch-exhaustiveness-check`, `eslint-plugin-react-hooks` `recommended-latest`; 0 предупреждений | обещание без `await` или `void` (`no-floating-promises`, `no-misused-promises`), `any` наружу, лишнее `as`; новый вариант union без ветки; правила хуков, зависимости эффектов, часы и случайность в рендере (`purity`), `ref` в рендере, `setState` в эффекте |
+
+`any` в коде нет: данные снаружи (JSON, строки sql.js) приводятся к своему типу на границе (`as Noun['gender']`),
+реестры — `Exercise<unknown, Word>`, `View<unknown, Word>` (методы контракта бивариантны). Исключение линтера —
+строкой `eslint-disable-next-line <правило> -- причина` у места; лишнее исключение — ошибка. Сейчас одно:
+`new Function` в `src/sw.test.ts` (service worker — скрипт, не модуль). В тестах выключены `unbound-method` и
+`require-await` (подделки браузерных API).
 
 `src/arch.test.ts` — правила слоёв и швов (сообщение каждого говорит, куда положить код):
 | правило | зачем |
@@ -60,7 +67,7 @@ core/    чистые функции: ни React, ни браузера    → t
 | `dependencies` — закрытый список: `react`, `react-dom`, `sql.js`, `ts-fsrs` | новая зависимость — решение с причиной здесь; модели выдумывают имена пакетов |
 | настройки — ниже, «Настройки» | одна точка правды |
 
-Комментарии правила не проверяют: в пояснении `id` и `fetch` можно упоминать. Каждое правило проверено на
+Комментарии правила не проверяют: в пояснении `id` и `fetch` можно упоминать; `Noun['gender']` — поле слова, не `id`. Каждое правило проверено на
 подложенном нарушении. **Добавить упражнение** так, чтобы сторожа прошли: модуль `core/exercises/<id>.ts` и экран
 `ui/exercises/<Id>.tsx` реализуют контракты, строка в двух реестрах, ничего в общих частях.
 

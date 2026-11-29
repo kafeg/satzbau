@@ -2,7 +2,7 @@
 // База только читается: sql.js держит её в памяти, офлайн — в кэше поставленной версии (store/offline.ts).
 import initSqlJs, { type Database, type SqlValue } from 'sql.js'
 import wasmUrl from 'sql.js/dist/sql-wasm.wasm?url'
-import type { Cloze, Example, Hint, Level, Noun, Theme, Word } from '../core/types.ts'
+import type { Cloze, Example, Hint, Level, Noun, Theme, Verb, Word } from '../core/types.ts'
 import { cached } from './offline.ts'
 
 export type Data = {
@@ -69,7 +69,7 @@ export function open(db: Database): Data {
     (rows(db, 'SELECT count(*) AS c FROM tokens WHERE sentence = ? AND i < ? AND text = ?', [sentence, i, text])[0]?.c as number) ?? 0
   const meta = Object.fromEntries(rows(db, 'SELECT key, value FROM meta').map((r) => [r.key, r.value])) as Record<string, string>
   // одна строка words → слово своей части речи; поля части речи — JSON-колонки (tools/build.py)
-  const json = (v: SqlValue | undefined) => JSON.parse(v as string)
+  const json = (v: SqlValue | undefined) => JSON.parse(v as string) as unknown
   const words: Word[] = rows(db, `SELECT * FROM words WHERE level IS NOT NULL`).map((r) => {
     const base = {
       id: r.id as string,
@@ -77,13 +77,13 @@ export function open(db: Database): Data {
       ru: r.ru as string | null,
       level: r.level as Level,
       freq: r.freq as number | null,
-      skip: json(r.skip),
+      skip: json(r.skip) as Word['skip'],
     }
     switch (r.pos) {
       case 'noun':
-        return { ...base, pos: 'noun', gender: json(r.gender), plural: json(r.plural), number: r.number as Noun['number'] }
+        return { ...base, pos: 'noun', gender: json(r.gender) as Noun['gender'], plural: json(r.plural) as Noun['plural'], number: r.number as Noun['number'] }
       case 'verb':
-        return { ...base, pos: 'verb', pres: json(r.pres), past: json(r.past), pp: json(r.pp), aux: json(r.aux), sep: r.sep === 1, imp: json(r.imp), refl: r.refl === 1, asked: r.asked ? json(r.asked) : null }
+        return { ...base, pos: 'verb', pres: json(r.pres) as Verb['pres'], past: json(r.past) as Verb['past'], pp: json(r.pp) as Verb['pp'], aux: json(r.aux) as Verb['aux'], sep: r.sep === 1, imp: json(r.imp) as Verb['imp'], refl: r.refl === 1, asked: r.asked ? (json(r.asked) as Verb['asked']) : null }
       default:
         // новая часть речи в базе без своего типа в Word — ошибка сразу, а не слово не той формы
         throw new Error(`words: неизвестная часть речи ${String(r.pos)} у ${base.id}`)
@@ -111,7 +111,7 @@ export function open(db: Database): Data {
         n: r.n as number,
         ok: r.ok === 1,
         head: r.head as string | null,
-        sources: JSON.parse(r.sources as string),
+        sources: JSON.parse(r.sources as string) as Hint['sources'],
       }
     },
     example(wordId, morph, part) {

@@ -17,7 +17,7 @@ const OLD: Partial<Record<keyof Prefs, [string, (v: string) => unknown]>> = {
 
 function read(): Prefs {
   try {
-    const x = JSON.parse(localStorage.getItem(KEY) ?? '{}') ?? {}
+    const x = (JSON.parse(localStorage.getItem(KEY) ?? '{}') ?? {}) as Record<string, unknown>
     for (const [k, [old, f]] of Object.entries(OLD)) {
       const v = localStorage.getItem(old)
       if (!(k in x) && v !== null) x[k] = f(v)

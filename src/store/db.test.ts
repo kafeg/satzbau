@@ -172,7 +172,7 @@ test('класс глагола в ядре — тот же, что verb_class �
   for (const w of courseVerbs()) {
     const c = verbClass(w)
     const ts = [c.cls, ...(c.vowel ? ['vowel'] : [])].sort().join(' ')
-    if (ts !== py.get(w.id)) off.push(`${w.id}: ${ts} ≠ ${py.get(w.id)}`)
+    if (ts !== py.get(w.id)) off.push(`${w.id}: ${ts} ≠ ${String(py.get(w.id))}`)
   }
   expect(courseVerbs().length).toBeGreaterThan(1500)
   expect(off).toEqual([])

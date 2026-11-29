@@ -87,8 +87,8 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
   // в разборе: у одной карточки — она сама, у раскладки из слов — только ошибочные; ответы и вопрос — из results
   const shown = given ? given.res.filter((r) => step.cards.length === 1 || !r.ok) : []
   const pick = (i: number) => onAnswer([options[i]!.a])
-  const mine = given ? (given.as[0] as never) : null
-  const at = (a: never) => options.findIndex((o) => card.ex.key(o.a) === card.ex.key(a))
+  const mine = given ? given.as[0] : null
+  const at = (a: unknown) => options.findIndex((o) => card.ex.key(o.a) === card.ex.key(a))
   const board = step.how === 'board' ? view.board : undefined
   const keep = KEEP[step.how]
 

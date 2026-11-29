@@ -147,9 +147,9 @@ export function results(s: Step, as: unknown[]): Result[] {
   const qs = questions(s)
   return s.cards.map((card) => {
     const mine = qs.map((x, k) => [x, as[k]] as const).filter(([x]) => x.card === card)
-    const bad = mine.filter(([, a]) => !card.ex.check(card.word, a as never))
+    const bad = mine.filter(([, a]) => !card.ex.check(card.word, a))
     const ok = bad.length === 0
-    const given = mine.length === 1 ? card.ex.key(mine[0]![1] as never) : bad.map(([, a]) => card.ex.key(a as never)).join(SEP)
+    const given = mine.length === 1 ? card.ex.key(mine[0]![1]) : bad.map(([, a]) => card.ex.key(a)).join(SEP)
     const show = ok ? mine : bad
     return { card, ok, given, got: show.map(([, a]) => a), q: show[0]![0].q }
   })

@@ -32,7 +32,9 @@ export function App() {
   // сколько базы скачано при первой загрузке (экран Loading)
   const [loaded, setLoaded] = useState<{ got: number; total: number | null }>({ got: 0, total: null })
   // #probe — проверка голоса (временно): так её можно открыть и ссылкой в Safari
-  const [screen, setScreen] = useState<Screen>(location.hash === '#probe' ? { k: 'probe' } : { k: 'home' })
+  // at — когда открыт экран: «сейчас» для «пора повторить», пересчитывается при каждом переходе (рендер часы не трогает)
+  const [{ screen, at }, setView] = useState<{ screen: Screen; at: number }>(() => ({ screen: location.hash === '#probe' ? { k: 'probe' } : { k: 'home' }, at: Date.now() }))
+  const setScreen = useCallback((s: Screen) => setView({ screen: s, at: Date.now() }), [])
   const [answers, setAnswers] = useState<Answer[]>([])
   const [mem, setMem] = useState<Memory | null>(null)
   const [stored, setStored] = useState(true)
@@ -70,11 +72,10 @@ export function App() {
     const lv = new Map(data?.words.map((w) => [w.id, w.level]))
     return (id: string) => [of.get(id), lv.get(id)].filter(Boolean).join(' · ')
   }, [data])
-  // screen в зависимостях: «пора» пересчитывается при каждом возврате на главную
-  const ov = useMemo(() => overview(words, EXERCISES, mem ?? empty(), Date.now(), p.perDay), [words, mem, screen, p.perDay])
+  const ov = useMemo(() => overview(words, EXERCISES, mem ?? empty(), at, p.perDay), [words, mem, at, p.perDay])
   const each = useMemo(
-    () => EXERCISES.map((ex) => [ex, overview(words, [ex], mem ?? empty(), Date.now(), p.perDay)] as [AnyExercise, Overview]),
-    [words, mem, screen, p.perDay],
+    () => EXERCISES.map((ex) => [ex, overview(words, [ex], mem ?? empty(), at, p.perDay)] as [AnyExercise, Overview]),
+    [words, mem, at, p.perDay],
   )
 
   // подачи урока: для «во фразе» нужна фраза с пропуском по полю упражнения (docs/app.md, «Подача»)
@@ -143,6 +144,7 @@ export function App() {
         nouns={data.nouns}
         themes={data.themes}
         level={level}
+        now={at}
         mem={mem}
         perDay={p.perDay}
         theme={theme ? topic : ''}
@@ -173,7 +175,7 @@ export function App() {
       <Result
         lesson={screen.lesson}
         mem={mem}
-        now={Date.now()}
+        now={at}
         onMore={() => {
           const exs = EXERCISES.filter((ex) => !screen.only || ex.id === screen.only)
           const cards = build(overview(words, exs, mem, Date.now(), p.perDay), p.size, Math.random)
@@ -209,7 +211,7 @@ export function App() {
           onCheck={update.check}
           onUpdate={update.apply}
           onExport={() => download(answers)}
-          onImport={restore}
+          onImport={(f) => void restore(f)}
           onReset={() => void reset()}
           onProbe={() => setScreen({ k: 'probe' })}
           onBack={() => setScreen({ k: 'home' })}

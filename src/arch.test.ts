@@ -89,7 +89,8 @@ test('конкретное упражнение импортирует толь�
 
 test('в общем коде нет веток по id упражнения', () => {
   const ids = EXERCISES.map((e) => e.id)
-  const re = new RegExp(`['"\`](${ids.join('|')})['"\`]`)
+  // Noun['gender'], w['plural'] — поле слова (оно бывает тёзкой упражнения), а не ветка по id
+  const re = new RegExp(`(?<!\\[\\s*)['"\`](${ids.join('|')})['"\`](?!\\s*\\])`)
   const bad = ALL.filter((f) => !/^src\/(core|ui)\/exercises\//.test(f)).flatMap((f) => {
     const m = re.exec(code(f))
     return m ? [`${f}: ${m[0]}`] : []

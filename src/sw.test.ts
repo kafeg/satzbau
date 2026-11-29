@@ -32,11 +32,15 @@ function worker(boxes: Record<string, Record<string, string>>, net: (u: string) 
   }
   const on: Record<string, (e: unknown) => void> = {}
   const self = { registration: { scope: SCOPE }, addEventListener: (t: string, f: (e: unknown) => void) => (on[t] = f), skipWaiting: () => {}, clients: { claim: async () => {} } }
-  new Function('self', 'caches', 'fetch', readFileSync('public/sw.js', 'utf8'))(self, caches, fetch)
-  return async (url: string, o: Partial<Req> = {}): Promise<string | 'мимо'> => {
-    let answer: Promise<Response> | null = null
-    on.fetch!({ request: { url, method: 'GET', cache: 'default', mode: 'cors', ...o }, respondWith: (p: Promise<Response>) => (answer = p) })
-    return answer ? (await answer as Response).text() : 'мимо'
+  // sw.js — классический скрипт без модулей: исполняем его текст с заглушками вместо self, caches и fetch
+  // eslint-disable-next-line @typescript-eslint/no-implied-eval -- так и задумано: файл, а не модуль
+  const run = new Function('self', 'caches', 'fetch', readFileSync('public/sw.js', 'utf8')) as (...a: unknown[]) => void
+  run(self, caches, fetch)
+  // ответ — текст файла или 'мимо' (обработчик не ответил: запрос идёт в сеть сам)
+  return async (url: string, o: Partial<Req> = {}): Promise<string> => {
+    const got: { answer?: Promise<Response> } = {}
+    on.fetch!({ request: { url, method: 'GET', cache: 'default', mode: 'cors', ...o }, respondWith: (p: Promise<Response>) => (got.answer = p) })
+    return got.answer ? (await got.answer).text() : 'мимо'
   }
 }
 

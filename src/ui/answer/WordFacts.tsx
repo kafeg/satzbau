@@ -8,7 +8,7 @@ import { Rule } from './Rule.tsx'
 
 // field — поле подсказки карточки (lesson.fieldOf: «gender», «pres:2s»); got и q — ответы и вопрос разбора
 // (lesson.results); phrase — фраза задания на экране
-type Props = { view: View<any, any>; field: string; word: Word; got: unknown[]; q?: string; data: Data; phrase: boolean }
+type Props = { view: View<unknown, Word>; field: string; word: Word; got: unknown[]; q?: string; data: Data; phrase: boolean }
 
 export function WordFacts({ view, field, word, got, q, data, phrase }: Props) {
   const f = view.facts(word, got, q)
