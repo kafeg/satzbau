@@ -1,0 +1,16 @@
+{
+  "path": [
+    "src",
+    "tools"
+  ],
+  "format": [
+    "typescript",
+    "tsx",
+    "python"
+  ],
+  "minTokens": 50,
+  "exitCode": 1,
+  "reporters": [
+    "ai"
+  ]
+}

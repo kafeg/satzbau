@@ -4,7 +4,6 @@ import type { Noun, Word } from '../types.ts'
 import type { Exercise } from './exercise.ts'
 
 export type Ending = 'e' | 'er' | 'en' | 's' | ''
-export const ENDINGS: Ending[] = ['e', 'er', 'en', 's', '']
 export const LABEL: Record<Ending, string> = { e: '-e', er: '-er', en: '-(e)n', s: '-s', '': '—' }
 
 // ответ: тип формы; end: null — «kein Pl.», множественного у слова нет

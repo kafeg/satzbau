@@ -66,10 +66,9 @@ def plural_gap(word, s, verbs=frozenset()):
     if not forms or len(tok) < 3:
         return None
     main = forms[0]
-    mine = [i for i, t in enumerate(tok) if t[4] == word['id']]
-    if len(mine) != 1:
+    i = _once(word, tok)
+    if i is None:
         return None
-    i = mine[0]
     text, _, upos, morph, _ = tok[i]
     if upos != 'NOUN' or 'Number=Plur' not in morph or text != main:
         return None
@@ -85,6 +84,12 @@ def plural_gap(word, s, verbs=frozenset()):
     if any(t[0].lower().endswith(ends) for k, t in enumerate(tok) if k != i):
         return None
     return i
+
+
+def _once(word, tok):
+    """Номер токена слова, если оно во фразе ровно один раз, иначе None: второй раз выдал бы ответ."""
+    mine = [i for i, t in enumerate(tok) if t[4] == word['id']]
+    return mine[0] if len(mine) == 1 else None
 
 
 def _feat(morph, name):
@@ -110,10 +115,9 @@ def pres_gap(p):
         tok = s['tok']
         if word.get('sep') or len(tok) < 3:
             return None
-        mine = [i for i, t in enumerate(tok) if t[4] == word['id']]
-        if len(mine) != 1:
+        i = _once(word, tok)
+        if i is None:
             return None
-        i = mine[0]
         text, _, upos, morph, _ = tok[i]
         if upos not in ('VERB', 'AUX') or _feat(morph, 'Mood') != 'Ind' or _feat(morph, 'Tense') != 'Pres' \
                 or _feat(morph, 'VerbForm') != 'Fin' or (_feat(morph, 'Person'), _feat(morph, 'Number')) != (p[0], 'Sing' if p[1] == 's' else 'Plur'):
