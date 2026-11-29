@@ -33,6 +33,8 @@ export function arrange<T>(xs: T[], mix: number | undefined): T[] {
 export const fieldOf = (c: Card) => (c.q ? `${c.ex.field}:${c.q}` : c.ex.field)
 // раскладка собирается, когда в уроке столько повторов упражнения с подачей board
 export const BOARD = 6
+// доля новых в уроке: каждая FRESH-я карточка — 2 из 10, 3 из 15, 4 из 20
+export const FRESH = 5
 
 export type Overview = {
   due: Card[]
@@ -112,7 +114,10 @@ export function build(o: Overview, size: number, rnd: () => number, extra = 0): 
     out.push(c)
     return true
   }
-  for (const c of o.due) take(c)
+  // новым — пятая часть урока и при большом долге, пока не исчерпан лимит дня: иначе при редких заходах новых не будет
+  // никогда (docs/app.md, «Урок», п. 3); места, которые новые не заняли, добирают повторы
+  const room = size - Math.min(Math.ceil(size / FRESH), o.left, o.fresh.length)
+  for (const c of o.due) if (out.length < room) take(c)
   let left = o.left
   let more = extra
   for (const c of o.fresh) {
@@ -121,6 +126,7 @@ export function build(o: Overview, size: number, rnd: () => number, extra = 0): 
       if (take(c)) left--
     } else if (more > 0 && take(c)) more--
   }
+  for (const c of o.due) take(c)
   for (let i = out.length - 1; i > 0; i--) {
     const j = Math.floor(rnd() * (i + 1))
     ;[out[i], out[j]] = [out[j]!, out[i]!]

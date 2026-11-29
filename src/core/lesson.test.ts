@@ -2,7 +2,7 @@ import { beforeAll, expect, test } from 'vitest'
 import type { AnyExercise } from './exercises/exercise.ts'
 import { conj } from './exercises/conj.ts'
 import { gender } from './exercises/gender.ts'
-import { BOARD, type Step, build, fieldOf, freshToday, overview, questions, results, steps, upcoming } from './lesson.ts'
+import { BOARD, FRESH, type Step, build, fieldOf, freshToday, overview, questions, results, steps, upcoming } from './lesson.ts'
 import { answer, count, next, start } from './run.ts'
 import { DEFAULTS } from './settings.ts'
 import { init, replay } from './srs.ts'
@@ -28,6 +28,24 @@ test('сначала пора повторить, потом новые по п�
   expect(ids).toContain('W09')
   expect(ids).not.toContain('W10')
   expect(build(o, DEFAULTS.size, keep).filter((c) => c.fresh)).toHaveLength(8)
+})
+
+test('большой долг: новым — пятая часть урока, пока есть лимит дня; без лимита — только повторы', () => {
+  // 30 к повтору, 10 новых в пуле
+  const m = replay(Array.from({ length: 30 }, (_, i) => a(i, 0)))
+  const o = overview(words, words, [gender], m, T0 + DAY, DEFAULTS.perDay)
+  expect(o.due).toHaveLength(30)
+  for (const [size, fresh] of [[10, 2], [15, 3], [20, 4]] as const) {
+    expect(size / FRESH).toBe(fresh)
+    expect(upcoming(o, size, 0)).toEqual({ due: size - fresh, fresh })
+  }
+  // повторы — самые просроченные первыми
+  const old = replay([...Array.from({ length: 29 }, (_, i) => a(i, 0, T0 + DAY)), a(29, 0)])
+  expect(build(overview(words, words, [gender], old, T0 + 3 * DAY, DEFAULTS.perDay), 10, keep).map((c) => c.word.lemma)).toContain('W29')
+  // лимит дня исчерпан — новые не занимают места
+  expect(upcoming(overview(words, words, [gender], m, T0 + DAY, 0), 10, 0)).toEqual({ due: 10, fresh: 0 })
+  // новых нет в пуле — места добирают повторы
+  expect(upcoming(overview(words.slice(0, 30), words, [gender], m, T0 + DAY, DEFAULTS.perDay), 10, 0)).toEqual({ due: 10, fresh: 0 })
 })
 
 test('лимит новых в день; сверх лимита — только «ещё»', () => {

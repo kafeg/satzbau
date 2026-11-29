@@ -37,6 +37,12 @@ export function lessonOf(n: { due: number; fresh: number }): string {
   return `урок: ${parts.filter(Boolean).join(' · ')}`
 }
 
+// итог дня — строками под составом урока: повторов больше, чем входит в урок, — сколько уроков они займут
+export function dayOf(due: number, inLesson: number, fresh: number): string[] {
+  const n = Math.ceil(due / Math.max(1, inLesson))
+  return [due > inLesson ? `повторы ≈ ${n} ${plural(n, ['урок', 'урока', 'уроков'])}` : `к повтору ${due}`, `новых сегодня ещё ${fresh}`]
+}
+
 export function Brand() {
   return (
     <span className="brand">
@@ -75,9 +81,11 @@ export function Home({ level, theme, themed, ov, size, each, onPick, onProgress,
           <span>
             <span className="cta-title">Заниматься</span>
             <span className="cta-sub">{lessonOf(next)}</span>
-            <span className="cta-day">
-              к повтору {due} · новых сегодня ещё {fresh}
-            </span>
+            {dayOf(due, next.due, fresh).map((t) => (
+              <span key={t} className="cta-day">
+                {t}
+              </span>
+            ))}
           </span>
           {due > 0 && <span className="badge">{due}</span>}
         </button>

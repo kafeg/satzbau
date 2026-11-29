@@ -454,7 +454,7 @@ button.exr:not(:disabled):active {
   color: var(--text-2);
 }
 
-/* итог за день под составом урока — мельче и тише */
+/* итог за день под составом урока — по строке на число, мельче и тише */
 .cta-day {
   display: block;
   margin-top: 2px;

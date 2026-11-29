@@ -17,7 +17,7 @@ import { FAHREN } from '../core/test-words.ts'
 import { type Data, open } from '../store/db.ts'
 import { Board } from './answer/Board.tsx'
 import { VIEWS } from './exercises/index.ts'
-import { Home } from './Home.tsx'
+import { Home, dayOf } from './Home.tsx'
 import { Pick } from './Pick.tsx'
 import { Progress } from './Progress.tsx'
 import { Result } from './Result.tsx'
@@ -65,13 +65,17 @@ test('«Что учим» и «Прогресс» считают одни и т�
   expect(a1.untouched + a1.learning).toBeGreaterThan(pool(data.nouns, 'A1').length)
 })
 
-test('главная: в кнопке — состав ближайшего урока, итог за день — второй строкой', () => {
+test('главная: в кнопке — состав ближайшего урока, итог за день — строками ниже', () => {
   const ov = overview(pool(data.words, 'A1'), data.words, EXERCISES, empty(), Date.now(), 30)
   for (const size of [10, 15, 20]) {
     const html = renderToStaticMarkup(<Home level="A1" theme="t" themed={false} ov={ov} size={size} each={[]} onPick={noop} onProgress={noop} onSettings={noop} dot={false} onStart={noop} updated={null} />)
     expect(html).toContain(`урок: ${size} новых`)
-    expect(html).toContain('к повтору 0 · новых сегодня ещё 30')
+    expect(html).toContain('<span class="cta-day">к повтору 0</span><span class="cta-day">новых сегодня ещё 30</span>')
   }
+  // повторов больше урока — сколько уроков они займут
+  expect(dayOf(8, 8, 20)).toEqual(['к повтору 8', 'новых сегодня ещё 20'])
+  expect(dayOf(355, 12, 30)).toEqual(['повторы ≈ 30 уроков', 'новых сегодня ещё 30'])
+  expect(dayOf(20, 10, 0)).toEqual(['повторы ≈ 2 урока', 'новых сегодня ещё 0'])
 })
 
 test('итог урока: у ошибки спряжения — лицо и верная форма', () => {

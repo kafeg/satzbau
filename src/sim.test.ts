@@ -25,7 +25,7 @@ const DAYS = 120
 // ответ ученика на строку шага: верный или первый неверный вариант (у глагола с одной формой на все лица — верный)
 function reply({ card: c, q }: Question, ok: boolean, how: How): unknown {
   const w = c.word
-  if (c.ex.id === 'gender' && w.pos === 'noun') return ok ? w.gender[0]! : ORDER.find((x) => !w.gender.includes(x))!
+  if (c.ex.id === 'gender' && w.pos === 'noun') return ok ? w.gender[0]! : (ORDER.find((x) => !w.gender.includes(x)) ?? w.gender[0]!)
   if (c.ex.id === 'plural' && w.pos === 'noun') return typesFor(w.lemma).find((t) => plRight(w, t, how) === ok) ?? typesFor(w.lemma)[0]
   if (c.ex.id === 'conj' && w.pos === 'verb') {
     const mine = w.pres[at(q as Person)]!
