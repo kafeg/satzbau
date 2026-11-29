@@ -48,6 +48,7 @@ core/    чистые функции: ни React, ни браузера    → t
 | ESLint (`eslint.config.js`): typescript-eslint `recommendedTypeChecked`, `switch-exhaustiveness-check`, `eslint-plugin-react-hooks` `recommended-latest`; 0 предупреждений | обещание без `await` или `void` (`no-floating-promises`, `no-misused-promises`), `any` наружу, лишнее `as`; новый вариант union без ветки; правила хуков, зависимости эффектов, часы и случайность в рендере (`purity`), `ref` в рендере, `setState` в эффекте |
 | knip (`knip.json`) | мёртвые файлы и экспорты, неиспользуемые и **незаявленные** зависимости (импорт пакета, которого нет в `package.json`); экспорт, нужный только своему файлу или тесту, — не мёртвый; `public/sw.js` — точка входа |
 | jscpd (`.jscpd.json`) | копия кода от 50 токенов в `src/` (ts, tsx, с тестами) и `tools/` (py); любая — ошибка. Общее — функцией в модуль, который берут оба (`_once` в `tools/clozes.py`). CSS не проверяем |
+| ruff (`ruff.toml`, только в CI и руками: `uvx ruff@0.17.6 check`) | Python в `tools/`: неиспользуемое и неопределённое (`F`), ловушки (`B`: замыкание на переменной цикла — значение привязывается умолчанием `def f(x, v=v)`, изменяемое умолчание); набор правил явный — у ruff он меняется с версией |
 
 `any` в коде нет: данные снаружи (JSON, строки sql.js) приводятся к своему типу на границе (`as Noun['gender']`),
 реестры — `Exercise<unknown, Word>`, `View<unknown, Word>` (методы контракта бивариантны). Исключение линтера —

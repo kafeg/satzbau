@@ -5,7 +5,7 @@
 
 Нужен только PyYAML: источники из data/raw не читаются, поэтому скрипт работает и в CI.
 """
-import collections, glob, gzip, json, os, re, shutil, sqlite3, sys
+import glob, gzip, json, os, re, shutil, sqlite3, sys
 
 import yaml
 

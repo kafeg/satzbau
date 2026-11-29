@@ -10,13 +10,13 @@
                          множественного.
 Нужны data/raw (tools/fetch.py). Выписки в git: verify.py и build.py работают по ним без сети.
 """
-import collections, glob, json, os, re, sys
+import glob, json, os, re, sys
 
 import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import srcs  # noqa: E402
-from hints import FIELDS, PERSONS, TRUTH, applies, field, holds, plural_type  # noqa: E402
+from hints import PERSONS, TRUTH, applies, field, holds, plural_type  # noqa: E402
 
 ROOT = srcs.ROOT
 # «Determinativkompositum aus … und X»: X — последняя часть; служебные слова разбора — не она

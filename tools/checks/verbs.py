@@ -67,7 +67,7 @@ def phrase_forms(ws):
         for line in open(p, encoding='utf-8'):
             tok = json.loads(line)['tok']
             aux = {t[1] for t in tok if t[2] == 'AUX' and t[1] in ('haben', 'sein') and 'VerbForm=Fin' in t[3]}
-            for i, (text, lemma, upos, morph, ref) in enumerate(tok):
+            for i, (text, _lemma, _upos, morph, ref) in enumerate(tok):
                 w = ws.get(ref) if ref else None
                 if not w:
                     continue

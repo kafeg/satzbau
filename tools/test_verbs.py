@@ -280,7 +280,7 @@ class Homonyms(unittest.TestCase):
         for lemma, (past, aux, ru, en) in old.items():
             out = []
             verbs.sense_pair({'level': 'A1', 'decided': {}, 'past': past, 'aux': aux, 'ru': ru, 'en': en},
-                             ev[lemma], lambda k, w, m: out.append(k))
+                             ev[lemma], lambda k, w, m, out=out: out.append(k))
             self.assertIn('ru-sense', out, lemma)
         # schleifen проверка не видит: у dewikt «точить» стоит в записи schleifte рядом с en drag — ошибка его
         # таблицы перевода; исправлено решением (decided), см. docs/data-model.md, «Глагол: омонимы»

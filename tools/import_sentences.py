@@ -143,7 +143,7 @@ def select(de, tr, forms, ranks, words):
     for key, xs in per.items():
         if key[1] != 'v':
             chosen |= {sid for _, _, sid in sorted(xs)[:PER_WORD]}
-    for key, by in verbs.items():
+    for by in verbs.values():
         chosen |= round_robin(by)
     return chosen, per
 

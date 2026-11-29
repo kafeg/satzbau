@@ -328,7 +328,7 @@ def ltdict_verbs():
         # ab|bekommen → abbekommen без ge — это Partizip основы, не второй глагол
         base_pp = V[lemma[len(sep):]]['pp'] if sep and lemma[len(sep):] in V else []
         both = bool(sep) and any(not x.startswith(sep + 'ge') and x[len(sep):] not in base_pp for x in v['pp'])
-        def main(k):
+        def main(k, v=v, sep=sep, both=both):  # значения этого шага цикла
             if not sep:
                 return list(v['p'].get(k, []))
             neb = v['p'].get(k + 'n', [])

@@ -80,7 +80,7 @@ class Noun(lexicon.Pos):
             head = lemma[i].upper() + lemma[i + 1:]
             if head in dew:
                 pre = lemma[:i]
-                def fix(x):
+                def fix(x, pre=pre):  # приставка этого шага цикла
                     return pre + (x if pre.endswith('-') else x[0].lower() + x[1:])
                 def tr(e):
                     return dict(e, plural=[fix(x) for x in e['plural']], gen_sg=[fix(x) for x in e['gen_sg']],
