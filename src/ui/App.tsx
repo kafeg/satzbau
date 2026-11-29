@@ -16,11 +16,11 @@ import { Loading } from './Loading.tsx'
 import { TabBar } from './Nav.tsx'
 import { Pick } from './Pick.tsx'
 import { Probe } from './Probe.tsx'
-import { setPref, usePrefs } from './prefs.ts'
+import { prefs, setPref, usePrefs } from './prefs.ts'
 import { Progress } from './Progress.tsx'
 import { Result } from './Result.tsx'
 import { Settings } from './Settings.tsx'
-import { useUpdate } from './update.ts'
+import { due, useUpdate } from './update.ts'
 
 // only — урок одного упражнения; без него — все вперемешку
 type Screen = { k: 'home' } | { k: 'pick' } | { k: 'progress' } | { k: 'settings' } | { k: 'probe' } | { k: 'lesson'; lesson: L; only?: string } | { k: 'result'; lesson: L; only?: string }
@@ -51,7 +51,10 @@ export function App() {
     })
     const progress = (got: number, total: number | null) => setLoaded({ got, total })
     // первое открытие ставит версию на устройство (офлайн), потом база — уже из неё
-    const db = first(progress).then(() => load(progress))
+    // после неудачной первой установки — не чаще раза в сутки: она стоит ~10 МБ (docs/app.md, «Обновление»)
+    const db = first(progress, due(true, prefs().failed, Date.now()))
+      .then((r) => r === 'failed' && setPref('failed', Date.now()))
+      .then(() => load(progress))
     Promise.all([db, init().then(() => saved)]).then(([d, xs]) => {
       setData(d)
       setAnswers(xs)
@@ -123,7 +126,15 @@ export function App() {
   if (error) return <main className="home"><h1>der Satzbau</h1><p className="sub">Не удалось открыть базу: {error}</p></main>
   if (!data || !mem) return <Loading got={loaded.got} total={loaded.total} />
   if (update.state.k === 'installing')
-    return <Loading got={update.state.got} total={update.state.total} what="Обновляю" note="Прогресс не трогается — он хранится отдельно." />
+    return (
+      <Loading
+        got={update.state.got}
+        total={update.state.total}
+        what="Обновляю"
+        note="Прогресс не трогается — он хранится отдельно."
+        onCancel={update.cancel}
+      />
+    )
 
   if (screen.k === 'pick')
     return (

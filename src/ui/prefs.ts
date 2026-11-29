@@ -33,8 +33,9 @@ const subs = new Set<() => void>()
 
 export const prefs = (): Prefs => (now ??= read())
 
+// пишется поверх свежего чтения: другая вкладка могла поменять другие настройки
 export function setPref<K extends keyof Prefs>(k: K, v: Prefs[K]) {
-  now = { ...prefs(), [k]: v }
+  now = { ...read(), [k]: v }
   try {
     localStorage.setItem(KEY, JSON.stringify(now))
   } catch {
@@ -42,6 +43,14 @@ export function setPref<K extends keyof Prefs>(k: K, v: Prefs[K]) {
   }
   subs.forEach((f) => f())
 }
+
+// другая вкладка записала настройки — эта берёт их сразу
+if (typeof window !== 'undefined')
+  window.addEventListener('storage', (e) => {
+    if (e.key !== KEY) return
+    now = read()
+    subs.forEach((f) => f())
+  })
 
 export function onPrefs(f: () => void): () => void {
   subs.add(f)

@@ -16,7 +16,7 @@ import type { Answer, How, Level } from './core/types.ts'
 import { type Person, at, presForms } from './core/verb.ts'
 import { type Data, open } from './store/db.ts'
 import { parse } from './store/transfer.ts'
-import { DEFAULTS } from './core/settings.ts'
+import { DEFAULTS, type Prefs } from './core/settings.ts'
 
 const DAY = 86_400_000
 const DAYS = 120
@@ -33,7 +33,8 @@ function reply({ card: c, q }: Question, ok: boolean): unknown {
   throw new Error(`нет ответа для ${c.ex.id}`)
 }
 
-function simulate(data: Data, exercises: AnyExercise[] = EXERCISES) {
+// set — настройки занятия, как их передаёт приложение
+function simulate(data: Data, exercises: AnyExercise[] = EXERCISES, set: Pick<Prefs, 'perDay' | 'size' | 'vary'> = DEFAULTS) {
   // детерминированная случайность
   let seed = 42
   const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2 ** 31) / 2 ** 31)
@@ -70,7 +71,7 @@ function simulate(data: Data, exercises: AnyExercise[] = EXERCISES) {
     const skip = (d >= 60 && d <= 66) || rnd() < 0.1
     if (d === 75) level = 'A2'
     const words = pool(data.words, level)
-    const ov0 = overview(words, exercises, mem, day0, DEFAULTS.perDay)
+    const ov0 = overview(words, exercises, mem, day0, set.perDay)
     const row: Record<string, number | string | boolean> = { d, level, skip, due: ov0.due.length, fresh: freshToday(ov0), lessons: 0, cards: 0, ok: 0, word: 0, phrase: 0, board: 0, boardSteps: 0, retries: 0, extra: 0 }
     if (!skip) {
       let t = day0
@@ -78,19 +79,19 @@ function simulate(data: Data, exercises: AnyExercise[] = EXERCISES) {
         const only = k === 0 && d % 5 === 0 ? 'gender' : k === 0 && d % 5 === 2 ? 'conj' : undefined
         const exs = only ? exercises.filter((e) => e.id === only) : exercises
         if (exs.length === 0) break
-        const ov = overview(words, exs, mem, t, DEFAULTS.perDay)
+        const ov = overview(words, exs, mem, t, set.perDay)
         let extra = 0
-        let cards = build(ov, DEFAULTS.size, rnd)
+        let cards = build(ov, set.size, rnd)
         if (cards.length === 0 && ov.fresh.length > 0 && rnd() < 0.3 && (row.extra as number) === 0) {
           extra = 10
-          cards = build(ov, DEFAULTS.size, rnd, extra)
+          cards = build(ov, set.size, rnd, extra)
           row.extra = cards.length
         }
         if (cards.length === 0) break
         // одно слово — один раз за урок
         const ids = cards.map((c) => c.word.id)
         if (new Set(ids).size !== ids.length) issues.push(`d${d}: слово дважды в уроке`)
-        const ss = steps(cards, mem, can, DEFAULTS.vary, rnd)
+        const ss = steps(cards, mem, can, set.vary, rnd)
         for (const s of ss) {
           const [c] = s.cards
           if (s.cards.some((x) => x.fresh) && s.how !== 'word') issues.push(`d${d}: новое не основной подачей (${s.how})`)
@@ -133,7 +134,7 @@ function simulate(data: Data, exercises: AnyExercise[] = EXERCISES) {
         t += 60_000
       }
     }
-    const end = overview(words, exercises, mem, day0 + 4 * 3600_000, DEFAULTS.perDay)
+    const end = overview(words, exercises, mem, day0 + 4 * 3600_000, set.perDay)
     Object.assign(row, { learned: end.words.learned, learning: end.words.learning, untouched: end.words.untouched, dueLeft: end.due.length })
     days.push(row)
   }
@@ -181,4 +182,20 @@ test('глаголы в базе не меняют уроки упражнени
   const withVerbs = simulate(open(db), nouns).journal
   db.run("DELETE FROM words WHERE pos = 'verb'")
   expect(simulate(open(db), nouns).journal).toEqual(withVerbs)
+}, 600_000)
+
+test('ученик 120 дней с другими настройками: без подач в повторах, 20 карточек в уроке, 30 новых в день', async () => {
+  await init()
+  SQL ??= await initSqlJs()
+  const { journal, issues, days } = simulate(open(base()), EXERCISES, { perDay: 30, size: 20, vary: [] })
+  expect(issues).toEqual([])
+  expect(journal.every((a) => a.how === 'word')).toBe(true)
+  // новых в день — до 30 (сверх — только «ещё 10 новых»), урок — до 20 карточек и бывает больше 10
+  expect(Math.max(...days.map((d) => d.fresh as number))).toBe(30)
+  expect(Math.max(...days.map((d) => (d.cards as number) / Math.max(1, d.lessons as number)))).toBeGreaterThan(10)
+  const first = new Map<string, number>()
+  for (const a of journal) first.set(`${a.ex} ${a.word}`, Math.min(first.get(`${a.ex} ${a.word}`) ?? Infinity, a.t))
+  const perDay = new Map<string, number>()
+  for (const t of first.values()) perDay.set(new Date(t).toDateString(), (perDay.get(new Date(t).toDateString()) ?? 0) + 1)
+  expect(Math.max(...perDay.values())).toBeLessThanOrEqual(30 + 10)
 }, 600_000)

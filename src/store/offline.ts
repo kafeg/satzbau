@@ -1,91 +1,148 @@
 // Версия приложения на устройстве (docs/app.md, «Обновление»): единственное место с Cache API и service worker.
-// Версия — набор файлов из version.json (путь, размер, хеш) в кэше `satzbau-<версия>`; какая стоит — `__current`
-// в `satzbau-meta`. Качает только install — по кнопке или при первом открытии; public/sw.js отдаёт из кэша.
+// Версия — файлы из version.json (путь, размер, хеш) в кэше `satzbau-<версия>`; какая стоит — `__current` в
+// `satzbau-meta`. Качает только install — по кнопке или при первом открытии; public/sw.js отдаёт из кэша.
 const BASE = import.meta.env.BASE_URL
 const META = 'satzbau-meta'
-const on = !import.meta.env.DEV && typeof caches !== 'undefined'
+const PREFIX = 'satzbau-'
+// без байтов дольше — обрыв: обновление не висит вечно
+const STALL = 30_000
+const on = () => !import.meta.env.DEV && typeof caches !== 'undefined'
 
 export type File = { path: string; size: number; hash: string }
 export type Remote = { version: string; files: File[] }
 export type Progress = (got: number, total: number) => void
 
 const url = (path: string) => new URL(BASE + path, location.origin).href
-const box = (v: string) => `satzbau-${v}`
+const box = (v: string) => `${PREFIX}${v}`
+// свои кэши: версии satzbau и прошлый workbox этого же адреса; кэши других приложений домена не трогаем
+const mine = (k: string) => k.startsWith(PREFIX) || (k.startsWith('workbox-') && k.endsWith(new URL(BASE, location.origin).href))
 
-export function register() {
-  if (on && 'serviceWorker' in navigator) navigator.serviceWorker.register(`${BASE}sw.js`, { scope: BASE }).catch(() => {})
+// SHA-256, первые 16 знаков — как в version.json (vite.config.ts)
+export async function hash(b: ArrayBuffer): Promise<string> {
+  const d = new Uint8Array(await crypto.subtle.digest('SHA-256', b))
+  return [...d].map((x) => x.toString(16).padStart(2, '0')).join('').slice(0, 16)
 }
 
-async function installed(): Promise<Remote | null> {
-  if (!on) return null
-  const r = await (await caches.open(META)).match(url('__current'))
-  return r ? r.json() : null
+export function register() {
+  if (on() && 'serviceWorker' in navigator) navigator.serviceWorker.register(`${BASE}sw.js`, { scope: BASE }).catch(() => {})
+}
+
+// хранилище может отказать (данные сайта запрещены, приватный режим) — тогда версии нет, приложение работает из сети
+export async function installed(): Promise<Remote | null> {
+  if (!on()) return null
+  try {
+    const r = await (await caches.open(META)).match(url('__current'))
+    return r ? await r.json() : null
+  } catch {
+    return null
+  }
 }
 
 // версия на сервере: один маленький файл мимо всех кэшей
 export async function check(): Promise<Remote> {
-  const r = await fetch(`${BASE}version.json`, { cache: 'no-store' })
+  const r = await fetch(url('version.json'), { cache: 'no-store' })
   if (!r.ok) throw new Error(`version.json: ${r.status}`)
   return r.json()
 }
 
 // что придётся качать: файлы, которых с тем же хешем нет в поставленной версии
-async function plan(remote: Remote): Promise<{ from: Cache | null; todo: Set<string>; total: number }> {
+async function plan(remote: Remote): Promise<{ old: Remote | null; todo: Set<string>; total: number }> {
   const old = await installed()
   const same = new Map(old?.files.map((f) => [f.path, f.hash]))
-  const from = old ? await caches.open(box(old.version)) : null
   const todo = new Set(remote.files.filter((f) => same.get(f.path) !== f.hash).map((f) => f.path))
-  return { from, todo, total: remote.files.filter((f) => todo.has(f.path)).reduce((n, f) => n + f.size, 0) }
+  return { old, todo, total: remote.files.filter((f) => todo.has(f.path)).reduce((n, f) => n + f.size, 0) }
 }
 
 export const size = async (remote: Remote): Promise<number> => (await plan(remote)).total
 
-// ставит версию: качает изменённые файлы (no-store — мимо service worker и HTTP-кэша), прочие берёт из старой; потом
-// делает её текущей и удаляет старые кэши. Журнал (IndexedDB) — другое хранилище: его это не трогает.
-export async function install(remote: Remote, progress: Progress): Promise<void> {
-  const { from, todo, total } = await plan(remote)
-  const c = await caches.open(box(remote.version))
-  let got = 0
-  progress(0, total)
-  for (const f of remote.files) {
-    const u = url(f.path)
-    const old = !todo.has(f.path) && from ? await from.match(u) : undefined
-    if (old) {
-      await c.put(u, old)
-      continue
-    }
-    const res = await fetch(u, { cache: 'no-store' })
+// файл целиком; нет байтов STALL мс или отмена — обрыв. ?v=хеш — мимо кэша CDN: иначе он мог бы отдать прошлый файл
+async function load(f: File, stop: AbortSignal, more: (n: number) => void): Promise<ArrayBuffer> {
+  const ctl = new AbortController()
+  const abort = () => ctl.abort()
+  if (stop.aborted) abort()
+  stop.addEventListener('abort', abort)
+  let timer = setTimeout(abort, STALL)
+  try {
+    const res = await fetch(`${url(f.path)}?v=${f.hash}`, { cache: 'no-store', signal: ctl.signal })
     if (!res.ok) throw new Error(`${f.path}: ${res.status}`)
     const parts: Uint8Array<ArrayBuffer>[] = []
     const reader = res.body!.getReader() as ReadableStreamDefaultReader<Uint8Array<ArrayBuffer>>
     for (;;) {
       const { done, value } = await reader.read()
       if (done) break
+      clearTimeout(timer)
+      timer = setTimeout(abort, STALL)
       parts.push(value)
-      got += value.length
-      progress(Math.min(got, total), total)
+      more(value.length)
     }
-    await c.put(u, new Response(new Blob(parts), { headers: { 'Content-Type': res.headers.get('Content-Type') ?? '' } }))
+    return await new Blob(parts).arrayBuffer()
+  } finally {
+    clearTimeout(timer)
+    stop.removeEventListener('abort', abort)
   }
-  await (await caches.open(META)).put(url('__current'), new Response(JSON.stringify(remote)))
-  for (const k of await caches.keys()) if (k !== META && k !== box(remote.version)) await caches.delete(k)
 }
 
-// первое открытие: своей версии на устройстве нет — ставим ту, что сейчас открыта (с прогрессом на экране загрузки)
-export async function first(progress: Progress): Promise<void> {
-  register()
-  if (!on || (await installed())) return
+// Ставит версию: качает изменённые файлы и сверяет каждый с version.json (размер и хеш), прочие берёт из старой; потом
+// делает её текущей и удаляет свои старые кэши. Сбой или отмена — недокачанная версия удаляется, текущая остаётся.
+// Журнал (IndexedDB) — другое хранилище: его это не трогает.
+export async function install(remote: Remote, progress: Progress, stop: AbortSignal = new AbortController().signal): Promise<void> {
+  const { old, todo, total } = await plan(remote)
+  if (old?.version === remote.version) return
+  const name = box(remote.version)
   try {
-    const remote = await check()
-    if (remote.version === __VERSION__) await install(remote, progress)
+    const from = old ? await caches.open(box(old.version)) : null
+    const c = await caches.open(name)
+    let got = 0
+    progress(0, total)
+    for (const f of remote.files) {
+      const u = url(f.path)
+      const kept = !todo.has(f.path) && from ? await from.match(u) : undefined
+      if (kept) {
+        await c.put(u, kept)
+        continue
+      }
+      const body = await load(f, stop, (n) => progress((got = Math.min(got + n, total)), total))
+      if (body.byteLength !== f.size || (await hash(body)) !== f.hash) throw new Error(`${f.path} не совпал с version.json`)
+      await c.put(u, new Response(body, { headers: { 'Content-Type': type(f.path) } }))
+    }
+    await (await caches.open(META)).put(url('__current'), new Response(JSON.stringify(remote)))
+  } catch (e) {
+    await caches.delete(name).catch(() => {})
+    throw e
+  }
+  for (const k of await caches.keys()) if (mine(k) && k !== META && k !== name) await caches.delete(k)
+}
+
+const TYPES: Record<string, string> = { html: 'text/html', js: 'text/javascript', css: 'text/css', wasm: 'application/wasm', json: 'application/json', webmanifest: 'application/manifest+json', svg: 'image/svg+xml', png: 'image/png', gz: 'application/gzip' }
+const type = (path: string) => TYPES[path.split('.').pop()!] ?? 'application/octet-stream'
+
+// Первое открытие: своей версии на устройстве нет — ставим ту, что на сервере (с прогрессом на экране загрузки).
+// may — можно ли пробовать: после неудачной установки — не чаще раза в сутки (решает ui по настройке failed).
+// 'failed' — установка началась и сорвалась (трафик уже потрачен); нет сети — 'skip', попробуем при следующем открытии.
+export async function first(progress: Progress, may: boolean): Promise<'ok' | 'skip' | 'failed'> {
+  register()
+  if (!on() || !may || (await installed())) return 'skip'
+  let remote: Remote
+  try {
+    remote = await check()
   } catch {
-    // без сети или сервер отдал другое — работает из сети, поставится при следующем открытии
+    return 'skip'
+  }
+  try {
+    await install(remote, progress)
+    return 'ok'
+  } catch {
+    return 'failed'
   }
 }
 
 // файл поставленной версии, если он есть: база читается отсюда, а не второй раз из сети
 export async function cached(path: string): Promise<Response | undefined> {
-  if (!on) return undefined
   const v = await installed()
-  return v ? (await caches.open(box(v.version))).match(url(path)) : undefined
+  if (!v) return undefined
+  try {
+    return await (await caches.open(box(v.version))).match(url(path))
+  } catch {
+    return undefined
+  }
 }

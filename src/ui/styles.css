@@ -36,8 +36,9 @@
   --pl-bg: light-dark(#fbf0c4, #40340d);
   --pl-fg: light-dark(#6e5500, #f3d671);
 
-  /* панель ответа; --ok и --bad — сплошная кнопка «Дальше» с белым текстом и рамки кнопок */
-  --ok: light-dark(#2e9e57, #2f9b57);
+  /* панель ответа; --ok и --bad — сплошная кнопка «Дальше» и рамки кнопок; текст на сплошных — --on-solid,
+     контраст с ним не ниже 4,5 : 1 в обеих темах */
+  --ok: light-dark(#23824a, #23824a);
   --ok-bg: light-dark(#e9f7ee, #132a1c);
   --ok-line: light-dark(#b7e2c4, #24513a);
   --ok-fg: light-dark(#1d6e3b, #86e0a6);
@@ -46,6 +47,7 @@
   --bad-line: light-dark(#f3c2bd, #6a2e28);
   --bad-fg: light-dark(#9b2a1f, #ffa59a);
 
+  --on-solid: #ffffff;
   --press: light-dark(#ebe9e1, #2b2b31);
   --press-inverse: light-dark(#2a2a31, #d4d2c9);
   --off: 0.45;
@@ -1161,7 +1163,7 @@ button.exr:not(:disabled):active {
   min-height: 52px;
   border: 0;
   border-radius: var(--r-m);
-  color: #fff;
+  color: var(--on-solid);
   font-weight: 600;
 }
 
@@ -1438,7 +1440,7 @@ main.themes > * + * {
 }
 
 .sheet .go:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--on-solid);
   outline-offset: -5px;
 }
 
@@ -1479,6 +1481,10 @@ main.load {
 
 main.load > * {
   margin: 0;
+}
+
+main.load .btn2 {
+  align-self: flex-start;
 }
 
 main.load .sub b {
@@ -1708,7 +1714,7 @@ button.srow:active {
 .btn2.danger {
   border-color: var(--bad);
   background: var(--bad);
-  color: #fff;
+  color: var(--on-solid);
 }
 
 .srow.notice {
@@ -1765,7 +1771,7 @@ button.srow:active {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--on-solid);
   box-shadow: 0 1px 2px rgb(0 0 0 / 25%);
   transition: left 0.15s;
 }

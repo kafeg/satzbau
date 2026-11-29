@@ -39,3 +39,12 @@ test('старые ключи уровня, темы, подсказки и ве
   store.set('satzbau.version', '0.2.229')
   expect((await load()).prefs()).toMatchObject({ level: 'A2', topic: 'essen', said: true, version: '0.2.229' })
 })
+
+test('две вкладки: запись одной не затирает то, что записала другая', async () => {
+  const { prefs, setPref } = await load()
+  prefs()
+  // другая вкладка поменяла тему после того, как эта прочитала настройки
+  store.set('satzbau.prefs', JSON.stringify({ scheme: 'dark' }))
+  setPref('perDay', 30)
+  expect(JSON.parse(store.get('satzbau.prefs')!)).toMatchObject({ scheme: 'dark', perDay: 30 })
+})

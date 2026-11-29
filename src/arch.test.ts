@@ -33,15 +33,26 @@ test('SQL — только в store/db.ts, IndexedDB — только в store/j
   expect([...sql, ...idb, ...sw]).toEqual([])
 })
 
-// docs/app.md, «Настройки»: одна точка правды — описание core/settings.ts, хранилище ui/prefs.ts
-test('настройки: localStorage — только в ui/prefs.ts, значения по умолчанию — только в core/settings.ts', () => {
-  const all = [...files('src/core'), ...files('src/store'), ...files('src/ui'), 'src/main.tsx']
+// docs/app.md, «Настройки»: одна точка правды — описание core/settings.ts, хранилище ui/prefs.ts. Весь src/**, кроме тестов.
+// Литералы-повторы (`?? 10`, `useState(20)`) так не поймать — их ловит ревью.
+test('настройки: localStorage — только ui/prefs.ts; значения по умолчанию и разбор — только через описание', () => {
+  const all = files('src')
   const text = (f: string) => readFileSync(f, 'utf8')
   const ls = all.filter((f) => /\b(localStorage|sessionStorage)\b/.test(text(f)) && !f.endsWith('ui/prefs.ts'))
-  // значения по умолчанию и разбор хранилища берёт только ui/prefs.ts; остальные — prefs()/usePrefs() или параметр
-  const defs = all.filter((f) => /\bDEFAULTS\b/.test(text(f)) && !f.endsWith('core/settings.ts'))
-  const prefsOnly = all.filter((f) => /import \{[^}]*\bparse\b[^}]*\} from '[^']*core\/settings/.test(text(f)) && !f.endsWith('ui/prefs.ts'))
-  expect({ ls, defs, prefsOnly }).toEqual({ ls: [], defs: [], prefsOnly: [] })
+  // значение по умолчанию из описания берёт только оно само: ни DEFAULTS, ни SPEC.x.def снаружи
+  const defs = all.filter((f) => /\bDEFAULTS\b|\.def\b/.test(text(f)) && !f.endsWith('core/settings.ts'))
+  // из описания снаружи — только списки значений и типы; parse — только хранилищу
+  const bad = all.flatMap((f) =>
+    f.endsWith('core/settings.ts')
+      ? []
+      : [...text(f).matchAll(/import\s+(type\s+)?(\*\s+as\s+\w+|\{([^}]*)\})\s+from\s+'[^']*\/settings(\.ts)?'/g)].flatMap((m) => {
+          if (m[1]) return []
+          if (m[2]!.startsWith('*')) return [`${f}: import *`]
+          const ok = ['SPEC', 'SCHEMES', 'VARIES', ...(f.endsWith('ui/prefs.ts') ? ['parse'] : [])]
+          return m[3]!.split(',').map((x) => x.trim()).filter((x) => x && !x.startsWith('type ') && !ok.includes(x)).map((x) => `${f}: ${x}`)
+        }),
+  )
+  expect({ ls, defs, bad }).toEqual({ ls: [], defs: [], bad: [] })
 })
 
 test('настройки: ядро получает их параметрами без своих значений по умолчанию', async () => {

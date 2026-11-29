@@ -10,11 +10,10 @@ import { Dot } from './Nav.tsx'
 import type { Update } from './update.ts'
 
 const SCHEME: Record<Scheme, string> = { auto: 'авто', light: 'светлая', dark: 'тёмная' }
-// что сказать о проверке; ready и installing — свои строки
+// что сказать о проверке; ready и installing — свои строки, failed — своя причина
 const CHECK: Partial<Record<Update['k'], string>> = {
   checking: 'проверяю…',
   latest: 'это последняя версия',
-  failed: 'не удалось: нет сети?',
 }
 // подсказки клавиш — только там, где есть мышь и клавиатура
 const desktop = matchMedia('(hover: hover) and (pointer: fine)').matches
@@ -234,7 +233,7 @@ function About({ attribution, update, onCheck, onUpdate, p }: Pick<Props, 'attri
           onClick={onUpdate}
         />
       )}
-      <Go t="Проверить обновления" s={CHECK[update.k]} onClick={onCheck} />
+      <Go t="Проверить обновления" s={update.k === 'failed' ? update.why : CHECK[update.k]} onClick={onCheck} />
       <Row t="Проверять обновления" s="раз в сутки узнавать, есть ли новая версия; скачивание — только по кнопке">
         <Switch label="Проверять обновления" on={p.autoCheck} set={(on) => setPref('autoCheck', on)} />
       </Row>

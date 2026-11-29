@@ -3,14 +3,19 @@
 // ядро получает параметрами. Новая настройка добавляется только сюда.
 import { type How, LEVELS, type Level } from './types.ts'
 
-type Spec<T> = { def: T; ok: (v: unknown) => boolean }
+// read — сохранённое значение, если оно допустимо (неизвестное — undefined, тогда по умолчанию)
+type Spec<T> = { def: T; read: (v: unknown) => T | undefined }
 
-const one = <T extends string | number>(def: T, xs: readonly T[]) => ({ def, xs, ok: (v: unknown) => xs.includes(v as T) })
-const flag = (def: boolean): Spec<boolean> => ({ def, ok: (v) => typeof v === 'boolean' })
-const text = (def: string): Spec<string> => ({ def, ok: (v) => typeof v === 'string' })
-const time = (def: number): Spec<number> => ({ def, ok: (v) => typeof v === 'number' && Number.isFinite(v) })
-// подмножество списка: из хранилища берутся только известные значения
-const some = <T extends string>(def: readonly T[], xs: readonly T[]) => ({ def, xs, ok: (v: unknown) => Array.isArray(v) && v.every((x) => xs.includes(x)) })
+const one = <T extends string | number>(def: T, xs: readonly T[]) => ({ def, xs, read: (v: unknown) => (xs.includes(v as T) ? (v as T) : undefined) })
+const flag = (def: boolean): Spec<boolean> => ({ def, read: (v) => (typeof v === 'boolean' ? v : undefined) })
+const text = (def: string): Spec<string> => ({ def, read: (v) => (typeof v === 'string' ? v : undefined) })
+const time = (def: number): Spec<number> => ({ def, read: (v) => (typeof v === 'number' && Number.isFinite(v) ? v : undefined) })
+// подмножество списка: неизвестные элементы отбрасываются, остальные остаются
+const some = <T extends string>(def: readonly T[], xs: readonly T[]) => ({
+  def,
+  xs,
+  read: (v: unknown) => (Array.isArray(v) ? xs.filter((x) => v.includes(x)) : undefined),
+})
 
 export const SCHEMES = ['auto', 'light', 'dark'] as const
 export type Scheme = (typeof SCHEMES)[number]
@@ -33,18 +38,23 @@ export const SPEC = {
   // что учим — выбирается на главной
   level: one<Level>('A1', LEVELS),
   topic: text(''),
-  // состояние: подсказку про беззвучный режим уже показали; версия прошлого запуска; время последней проверки обновлений
+  // состояние: подсказку про беззвучный режим уже показали; версия прошлого запуска; время последней проверки обновлений;
+  // когда первая установка версии на устройство не удалась (повтор — не чаще раза в сутки)
   said: flag(false),
   version: text(''),
   checked: time(0),
+  failed: time(0),
 }
 
 export type Prefs = { -readonly [K in keyof typeof SPEC]: (typeof SPEC)[K]['def'] extends readonly (infer U)[] ? U[] : (typeof SPEC)[K]['def'] }
 
-export const DEFAULTS = Object.fromEntries(Object.entries(SPEC).map(([k, s]) => [k, s.def])) as Prefs
+// списки копируются: настройки не делят массив с описанием
+const own = <T,>(v: T): T => (Array.isArray(v) ? ([...v] as T) : v)
+
+export const DEFAULTS = Object.fromEntries(Object.entries(SPEC).map(([k, s]) => [k, own(s.def)])) as Prefs
 
 // сохранённое → настройки: неизвестное или битое значение — по умолчанию, лишние ключи — мимо
 export function parse(raw: unknown): Prefs {
   const x = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {}
-  return Object.fromEntries(Object.entries(SPEC).map(([k, s]) => [k, s.ok(x[k]) ? x[k] : s.def])) as Prefs
+  return Object.fromEntries(Object.entries(SPEC).map(([k, s]) => [k, own((s.read as (v: unknown) => unknown)(x[k]) ?? s.def)])) as Prefs
 }

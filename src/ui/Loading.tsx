@@ -3,9 +3,10 @@
 import { mb } from '../core/text.ts'
 import { Art } from './answer/Art.tsx'
 
-type Props = { got: number; total: number | null; what?: string; note?: string }
+// onCancel — обновление можно отменить: текущая версия остаётся
+type Props = { got: number; total: number | null; what?: string; note?: string; onCancel?: () => void }
 
-export function Loading({ got, total, what = 'Загружаю базу', note = 'Один раз: потом приложение работает без сети.' }: Props) {
+export function Loading({ got, total, what = 'Загружаю базу', note = 'Один раз: потом приложение работает без сети.', onCancel }: Props) {
   const pct = total ? Math.min(100, Math.round((got / total) * 100)) : null
   return (
     <main className="home load">
@@ -19,6 +20,11 @@ export function Loading({ got, total, what = 'Загружаю базу', note =
         <i style={pct === null ? undefined : { width: `${pct}%` }} />
       </div>
       <p className="sub">{note}</p>
+      {onCancel && (
+        <button className="btn2" onClick={onCancel}>
+          Отмена
+        </button>
+      )}
     </main>
   )
 }
