@@ -61,4 +61,5 @@ export const conj: Exercise<Conj, Verb> = {
   ask,
   asks: persons,
   order,
+  mix: true,
 }

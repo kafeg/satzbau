@@ -347,20 +347,6 @@ button.exr:not(:disabled):active {
   color: var(--text-2);
 }
 
-.mini {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s4);
-  margin-bottom: 0;
-  font-size: var(--fs-sub);
-  color: var(--text-2);
-}
-
-.mini b {
-  color: var(--text);
-  font-variant-numeric: tabular-nums;
-}
-
 .btnrow {
   display: flex;
   flex-wrap: wrap;

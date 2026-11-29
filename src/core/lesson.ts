@@ -6,8 +6,28 @@ import { type How, LEVELS, type Word } from './types.ts'
 
 // q — вопрос показа (у спряжения — лицо, Exercise.ask), у рода и множественного его нет
 export type Card = { ex: AnyExercise; word: Word; fresh: boolean; q?: string }
-// шаг урока: подача и её карточки — у раскладки из слов (род) их несколько, у остальных одна
-export type Step = { how: How; cards: Card[]; retry: boolean }
+// шаг урока: подача и её карточки — у раскладки из слов (род) их несколько, у остальных одна; mix ∈ [0, 1) — порядок
+// вариантов на этот показ у упражнения с Exercise.mix (arrange), выбран при сборке шагов и при перерисовке не меняется
+export type Step = { how: How; cards: Card[]; retry: boolean; mix?: number }
+
+// варианты в порядке показа: у шага с mix — перестановка, детерминированная по mix; без него — как есть
+export function arrange<T>(xs: T[], mix: number | undefined): T[] {
+  if (mix === undefined) return xs
+  const out = [...xs]
+  // mulberry32 от mix: целочисленный, без потери точности; место — по старшим битам
+  let a = Math.floor(mix * 2 ** 32) >>> 0
+  const next = () => {
+    a = (a + 0x6d2b79f5) | 0
+    let t = Math.imul(a ^ (a >>> 15), 1 | a)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 2 ** 32
+  }
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(next() * (i + 1))
+    ;[out[i], out[j]] = [out[j]!, out[i]!]
+  }
+  return out
+}
 
 // поле фразы и подсказки карточки: с вопросом показа — «pres:2s»
 export const fieldOf = (c: Card) => (c.q ? `${c.ex.field}:${c.q}` : c.ex.field)
@@ -140,7 +160,7 @@ export function steps(cards: Card[], m: Memory, can: (how: How, c: Card) => bool
       card = { ...c, q }
     }
     if (how !== main && !can(how, card)) how = main!
-    out.push({ how, cards: [card], retry: false })
+    out.push({ how, cards: [card], retry: false, ...(c.ex.mix ? { mix: rnd() } : {}) })
   }
   return out
 }

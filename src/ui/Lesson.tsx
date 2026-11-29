@@ -1,7 +1,7 @@
 // Рамка урока (docs/app.md): полоса, счётчик, метка, панель ответа, «Дальше», Enter и Escape.
 // Вопрос рисует подача из общих частей ui/answer; упражнение даёт им только данные (VIEWS).
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { type Result, type Step, fieldOf, questions, results } from '../core/lesson.ts'
+import { type Result, type Step, arrange, fieldOf, questions, results } from '../core/lesson.ts'
 import type { How } from '../core/types.ts'
 import { type Lesson as L, answer, count, current, next } from '../core/run.ts'
 import type { Answer } from '../core/types.ts'
@@ -83,7 +83,8 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
   const tag = <span className={`tag ${isNew ? 'new' : ''}`}>{label}</span>
   // строки шага: у раскладки из слов — карточки, у «все лица» — вопросы одной карточки; у остальных — одна
   const qs = questions(step)
-  const optionsOf = (k: number) => view.options(qs[k]!.card.word, qs[k]!.q)
+  // порядок вариантов на этот показ (Step.mix): у спряжения место кнопки иначе выдавало бы лицо
+  const optionsOf = (k: number) => arrange(view.options(qs[k]!.card.word, qs[k]!.q), step.mix)
   const options = optionsOf(0)
   // в разборе: у одной карточки — она сама, у раскладки из слов — только ошибочные; ответы и вопрос — из results
   const shown = given ? given.res.filter((r) => step.cards.length === 1 || !r.ok) : []

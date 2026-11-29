@@ -9,7 +9,7 @@ import type { AnyExercise } from './core/exercises/exercise.ts'
 import { EXERCISES } from './core/exercises/index.ts'
 import { ORDER } from './core/exercises/gender.ts'
 import { right as plRight, typesFor, plural as plEx } from './core/exercises/plural.ts'
-import { type Card, type Question, type Step, build, fieldOf, freshToday, overview, questions, results, steps } from './core/lesson.ts'
+import { type Card, type Question, type Step, arrange, build, fieldOf, freshToday, overview, questions, results, steps } from './core/lesson.ts'
 import { pool } from './core/pool.ts'
 import { answer, cards as lessonCards, count, current, done, next, start } from './core/run.ts'
 import { type Memory, apply, dueIn, empty, init, replay } from './core/srs.ts'
@@ -61,6 +61,9 @@ function simulate(data: Data, exercises: AnyExercise[] = EXERCISES, set: Pick<Pr
   // подачи по упражнениям: ex how → число строк журнала
   const hows = new Map<string, number>()
 
+  // ученик, который угадывает по месту кнопки: у спряжения жмёт то место, где верный ответ этого лица был в прошлый раз
+  const place = new Map<string, number>()
+  const byPlace = { hit: 0, n: 0 }
   let mem: Memory = empty()
   const journal: Answer[] = []
   const issues: string[] = []
@@ -110,6 +113,17 @@ function simulate(data: Data, exercises: AnyExercise[] = EXERCISES, set: Pick<Pr
         while (!done(l)) {
           const s: Step = current(l)!
           const qs = questions(s)
+          const [one] = s.cards
+          if (s.how !== 'board' && one!.ex.id === 'conj' && one!.word.pos === 'verb' && one!.q) {
+            const w = one!.word
+            const q = one!.q
+            const spot = arrange(presForms(w), s.mix).findIndex((f) => w.pres[at(q as Person)]!.includes(f))
+            if (place.has(q)) {
+              byPlace.n++
+              if (place.get(q) === spot) byPlace.hit++
+            }
+            place.set(q, spot)
+          }
           // ошибается ученик по карточке: у «все лица» — в одной строке
           const cardOk = new Map(s.cards.map((c) => [c, rnd() < pOk(c, s.how, -(dueIn(mem, c.ex.id, c.word.id, t) ?? 0))]))
           const wrongRow = new Map(s.cards.map((c) => [c, qs.findIndex((x) => x.card === c) + Math.floor(rnd() * qs.filter((x) => x.card === c).length)]))
@@ -143,7 +157,7 @@ function simulate(data: Data, exercises: AnyExercise[] = EXERCISES, set: Pick<Pr
     days.push(row)
   }
 
-  return { journal, issues, mem, days, hows }
+  return { journal, issues, mem, days, hows, byPlace }
 }
 
 let SQL: Awaited<ReturnType<typeof initSqlJs>>
@@ -152,7 +166,10 @@ const base = (): Database => new SQL.Database(gunzipSync(readFileSync('build/sat
 test('ученик 120 дней', async () => {
   await init()
   SQL = await initSqlJs()
-  const { journal, issues, mem, hows } = simulate(open(base()))
+  const { journal, issues, mem, hows, byPlace } = simulate(open(base()))
+  // по месту кнопки спряжения не угадать: при постоянном порядке (по лицам) это почти всегда верно
+  expect(byPlace.n).toBeGreaterThan(500)
+  expect(byPlace.hit / byPlace.n).toBeLessThan(0.45)
   // доли подач по упражнениям — для docs/app.md, «Подача»
   for (const ex of EXERCISES) {
     const mine = [...hows].filter(([k]) => k.startsWith(`${ex.id} `))

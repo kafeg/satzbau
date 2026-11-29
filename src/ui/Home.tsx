@@ -1,4 +1,5 @@
-// Главная — «Занятие»: что учим (уровень и тема одной кнопкой), смешанный урок и упражнения по отдельности.
+// Главная — «Занятие»: что учим (уровень и тема одной кнопкой), смешанный урок и упражнения по отдельности. Числа
+// прогресса (выучено, в работе, не начато) — только на вкладке «Прогресс».
 import type { AnyExercise } from '../core/exercises/exercise.ts'
 import { exercise } from '../core/exercises/index.ts'
 import { type Overview, freshToday, upcoming } from '../core/lesson.ts'
@@ -47,7 +48,6 @@ export function Brand() {
 export function Home({ level, theme, themed, ov, size, each, onPick, onProgress, onSettings, dot, onStart, updated }: Props) {
   const due = ov.due.length
   const fresh = freshToday(ov)
-  const { learned, learning, untouched } = ov.words
   const more = Math.min(EXTRA, ov.fresh.length)
   const next = upcoming(ov, size, 0)
 
@@ -137,17 +137,6 @@ export function Home({ level, theme, themed, ov, size, each, onPick, onProgress,
       </div>
       ))}
 
-      <p className="mini">
-        <span>
-          <b>{learned}</b> выучено
-        </span>
-        <span>
-          <b>{learning}</b> в работе
-        </span>
-        <span>
-          <b>{untouched}</b> не начато
-        </span>
-      </p>
       {updated && <p className="updated">Обновлено до {updated}</p>}
     </main>
   )

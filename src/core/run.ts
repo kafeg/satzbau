@@ -18,7 +18,8 @@ export function answer(l: Lesson, oks: boolean[], qs: (string | undefined)[] = [
   if (!step || step.retry) return l
   const wrong = step.cards.map((c, k) => (qs[k] === undefined ? c : { ...c, q: qs[k] })).filter((_, k) => !oks[k])
   if (wrong.length === 0) return l
-  const back = wrong.map((card): Step => ({ how: card.ex.hows[0]!, cards: [card], retry: true }))
+  // повтор ошибки — с другим порядком вариантов: место верной кнопки с первого показа не подсказывает
+  const back = wrong.map((card): Step => ({ how: card.ex.hows[0]!, cards: [card], retry: true, ...(step.mix === undefined ? {} : { mix: (step.mix * 7 + 0.5) % 1 }) }))
   return { ...l, steps: [...l.steps, ...back], wrong: [...l.wrong, ...wrong] }
 }
 

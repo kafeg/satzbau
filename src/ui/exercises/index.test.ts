@@ -1,6 +1,8 @@
 import { expect, test } from 'vitest'
 import { EXERCISES } from '../../core/exercises/index.ts'
-import { AUFSTEHEN, BACKEN, FAHREN, noun } from '../../core/test-words.ts'
+import { arrange, steps } from '../../core/lesson.ts'
+import { empty } from '../../core/srs.ts'
+import { AUFSTEHEN, BACKEN, FAHREN, LERNEN, noun } from '../../core/test-words.ts'
 import { VIEWS } from './index.ts'
 
 test('у каждого упражнения есть экран, и лишних экранов нет', () => {
@@ -31,4 +33,35 @@ test('у раскладки из одной карточки (все лица) �
       expect(v.board!.title, e.id).toBeNull()
     }
   }
+})
+
+// место верной кнопки по вопросу показа на многих показах одного слова (вопрос → номера мест)
+function places(e: (typeof EXERCISES)[number], w: Parameters<(typeof EXERCISES)[number]['check']>[0]) {
+  const out = new Map<string, number[]>()
+  for (let k = 0; k < 60; k++) {
+    let seed = k + 1
+    const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2 ** 31) / 2 ** 31)
+    const [s] = steps([{ ex: e, word: w, fresh: false }], empty(), () => false, [], rnd)
+    const q = s!.cards[0]!.q ?? ''
+    const opts = arrange(VIEWS[e.id]!.options(w, q), s!.mix)
+    const at = opts.findIndex((o) => e.check(w, o.a, s!.how))
+    out.set(q, [...(out.get(q) ?? []), at])
+  }
+  return out
+}
+
+test('у упражнения с вопросом показа место верной кнопки не определяется вопросом: «du — всегда вторая» не работает', () => {
+  for (const e of EXERCISES.filter((x) => x.ask)) {
+    // варианты — формы самого слова: перемешиваются на каждый показ
+    expect(e.mix, e.id).toBe(true)
+    for (const w of [FAHREN, LERNEN].filter((x) => e.fits(x)))
+      for (const [q, at] of places(e, w)) if (at.length >= 5) expect(new Set(at).size, `${e.id} ${w.lemma} ${q}`).toBeGreaterThan(1)
+  }
+})
+
+test('порядок вариантов показа не меняется при перерисовке и у рода и множественного постоянный', () => {
+  const opts = VIEWS.conj!.options(FAHREN, '2s')
+  expect(arrange(opts, 0.37).map((o) => o.label)).toEqual(arrange(opts, 0.37).map((o) => o.label))
+  expect(arrange(opts, 0.37).map((o) => o.label).sort()).toEqual(opts.map((o) => o.label).sort())
+  for (const e of EXERCISES.filter((x) => !x.ask)) expect(e.mix, e.id).toBeFalsy()
 })

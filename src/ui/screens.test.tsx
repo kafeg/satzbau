@@ -19,6 +19,7 @@ import { Board } from './answer/Board.tsx'
 import { VIEWS } from './exercises/index.ts'
 import { Home } from './Home.tsx'
 import { Pick } from './Pick.tsx'
+import { Progress } from './Progress.tsx'
 import { Result } from './Result.tsx'
 
 let data: Data
@@ -31,7 +32,7 @@ beforeAll(async () => {
 const num = (html: string, re: RegExp) => Number(re.exec(html)?.[1])
 const noop = () => {}
 
-test('«Что учим» и главная считают одни и те же слова, вместе с глаголами, и одни повторы', () => {
+test('«Что учим» и «Прогресс» считают одни и те же слова, вместе с глаголами; повторы — как бейдж главной', () => {
   const now = Date.now()
   // ошибки по роду три дня назад: пять слов A1 и пять A2 — повторы на любом уровне
   const started = (['A1', 'A2'] as const).flatMap((l) => data.nouns.filter((w) => w.level === l && gender.fits(w)).slice(0, 5))
@@ -43,7 +44,10 @@ test('«Что учим» и главная считают одни и те же
       const home = renderToStaticMarkup(
         <Home level={level} theme="t" themed={!!theme} ov={ov} size={DEFAULTS.size} each={each} onPick={noop} onProgress={noop} onSettings={noop} dot={false} onStart={noop} updated={null} />,
       )
-      const onHome = ['выучено', 'в работе', 'не начато'].reduce((n, k) => n + num(home, new RegExp(`<b>(\\d+)</b> ${k}`)), 0)
+      // числа слов — на вкладке «Прогресс», с того же обзора, что главная
+      const progress = renderToStaticMarkup(<Progress level={level} theme="t" ov={ov} each={each} stored onBack={noop} />)
+      const onHome = ['выучено', 'в работе', 'не начато'].reduce((n, k) => n + num(progress, new RegExp(`<b>(\\d+)</b><span>${k}</span>`)), 0)
+      expect(home).not.toContain('не начато')
       const pick = renderToStaticMarkup(
         <Pick words={data.words} themes={data.themes} level={level} now={now} mem={mem} perDay={DEFAULTS.perDay} theme="" onLevel={noop} onPick={noop} onBack={noop} />,
       )
