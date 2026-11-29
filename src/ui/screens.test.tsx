@@ -15,6 +15,7 @@ import { DEFAULTS } from '../core/settings.ts'
 import { empty, init, replay } from '../core/srs.ts'
 import { FAHREN } from '../core/test-words.ts'
 import { type Data, open } from '../store/db.ts'
+import { Board } from './answer/Board.tsx'
 import { VIEWS } from './exercises/index.ts'
 import { Home } from './Home.tsx'
 import { Pick } from './Pick.tsx'
@@ -85,4 +86,10 @@ test('раскладка рода: у каждой строки — перево
   }
   const band = nouns.find((w) => w.lemma === 'Band')!
   expect(board.sub(band)).toBe(band.ru)
+  // строка раскладки рисует его мелко под словом
+  const html = renderToStaticMarkup(
+    <Board tag={null} head={null} rows={[band.lemma]} subs={[board.sub(band)]} place={board.place} options={VIEWS.gender!.options(band)}
+      right={() => true} done={false} keep={false} said="" onAnswer={noop} />,
+  )
+  expect(html).toContain(`<span class="bw">Band<small class="bsub">${band.ru}</small></span>`)
 })

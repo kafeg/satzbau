@@ -1991,7 +1991,7 @@
 - id: n:Staat
   lemma: Staat
   gender: [m]
-  plural: [Staaten, Stäte, Staat]
+  plural: [Staaten]
   gen_sg: [Staats, Staates]
   ru: государство
   en: state

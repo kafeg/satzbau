@@ -3,11 +3,11 @@
 
   python3 -I tools/test_verbs.py
 """
-import os, sys, unittest
+import copy, os, sys, unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import import_sentences as S, morph, srcs  # noqa: E402
-from checks import verbs, words  # noqa: E402
+from checks import nouns, verbs, words  # noqa: E402
 from verb_facts import verb_facts  # noqa: E402
 
 
@@ -113,6 +113,15 @@ class Marks(unittest.TestCase):
         r = {'word': 'Mädchen', 'notes': ['Der s-Plural ist veraltet oder umgangssprachlich.']}
         self.assertEqual(list(srcs.dewikt_marks(r, ['Mädchen', 'Mädchens'], True)), ['Mädchens'])
 
+    def test_number_with_a_dot_does_not_end_the_sentence(self):
+        r = {'word': 'Staat', 'notes': ['Die starke Form Stäte, die Form Staat und die bis ins 18. Jahrhundert gebräuchliche '
+                                        'Form Staate sind veraltet und heute gänzlich ungebräuchlich.']}
+        self.assertEqual(sorted(srcs.dewikt_marks(r, ['Staaten', 'Stäte', 'Staat', 'Staate'], True)), ['Staat', 'Staate', 'Stäte'])
+        # лемма по имени без «Form» — это само слово: «benutzen wird … in Deutschland verwendet»
+        r = {'word': 'benutzen', 'notes': ['In der Schriftsprache wird benutzen eher in Deutschland verwendet, während benützen '
+                                           'in Österreich und der Schweiz mehr Verwendung findet.']}
+        self.assertEqual(srcs.dewikt_marks(r, ['benutzen', 'benutzt'], False), {})
+
     def test_word_after_article_is_not_a_form(self):
         # «die Spachtel» — слово женского рода в ед. ч., не форма мн. ч. Spachtel
         r = {'word': 'Spachtel', 'notes': ['In Österreich wird ausschließlich das weibliche Genus die Spachtel verwendet.']}
@@ -145,6 +154,36 @@ class Marks(unittest.TestCase):
         errs.clear()
         words.check_marked(dict(w, decided={'2s': 'так учит курс'}), ev, verbs, {'2s': ['fragst', 'frägst']}, lambda k, w, m: errs.append(k))
         self.assertEqual(errs, [])
+
+
+class RealWords(unittest.TestCase):
+    """Общая проверка слова (check_word, ею идёт verify) на настоящих записях: помета и форма двух источников."""
+    @staticmethod
+    def kinds(pos, lemma, change):
+        spec = {'verbs': verbs, 'nouns': nouns}[pos]
+        w = copy.deepcopy(next(x for x in words.load_words(pos) if x['id'] == f'{pos[0]}:{lemma}'))
+        change(w)
+        errs = []
+        words.check_word(w, words.load_evidence(pos)[lemma], spec, lambda k, w, m: errs.append(k), lambda *a: None)
+        return errs
+
+    def test_marked_form_in_a_real_record(self):
+        self.assertEqual(self.kinds('verbs', 'fragen', lambda w: None), [])
+        self.assertIn('form-marked', self.kinds('verbs', 'fragen', lambda w: w['pres'][1].append('frägst')))
+        self.assertIn('form-marked', self.kinds('nouns', 'Mann', lambda w: w['plural'].append('Mannen')))
+
+    def test_form_of_two_sources_must_be_there(self):
+        def drop(w):
+            w['plural'].remove('Kaufleute')
+            w['decided'] = {}
+        self.assertIn('plural-missing', self.kinds('nouns', 'Kaufmann', drop))
+
+    def test_two_sources_of_the_same_sense(self):
+        e = {'gender': ['m'], 'plural': ['Kaufmänner'], 'gen_sg': ['Kaufmanns']}
+        ev = {'enwikt': [{'gender': ['m'], 'plural': ['Kaufmänner', 'Kaufleute']}], 'ruwikt': [{'gender': ['m'], 'plural': ['Kaufleute']}]}
+        self.assertEqual(nouns.two_sources(e, ev), ['Kaufmänner', 'Kaufleute'])
+        # dewikt: только ед. ч. — формальные формы других не добавляются
+        self.assertEqual(nouns.two_sources(dict(e, plural=[]), ev), [])
 
 
 class Asked(unittest.TestCase):

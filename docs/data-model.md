@@ -412,15 +412,16 @@ Vertrauen, Aussehen). Ранг влияет только на порядок н�
   изучаемую запись леммы; у остальных её записей перевод — лишь из таблицы перевода самой записи.
 
 ### Пометы форм
-Форма другого значения, региональная или устаревшая в `plural`, `pres` и `past` без `decided` не идёт: засчитать
+Форма другого значения, региональная или устаревшая в `plural`, `pres`, `past` и Imperativ du, ihr без `decided` не идёт: засчитать
 «Mannen» за «Männer», «frägst» за «fragst» — учить не тому. Пометы — в выписке, их кладёт импорт (`srcs.dewikt_marks`,
 `srcs.enwikt_marks`), проверяет `verify.py` (`form-marked`), одно правило — `words.marked`:
 - `dewikt`, значения: значение с «Plural k» (k ≥ 2), которого нет у первого, — форма k другого значения (Mannen —
   «дружинники», Gesichte — «видения», Wässer, Zinse); в выписке — `marks` у записи `dewikt`;
 - `dewikt`, примечания: предложение с формой (по имени, «Plural k», «s-Plural», «-wägen») и словом о регионе
   (Süddeutschland, Österreich, Schweiz, landschaftlich, Dialekt…) или устаревании (veraltet, nicht korrekt) — Kinderwägen,
-  Krägen, Möbeln, Mädchens, beutst, frug; с «(Bedeutung N)» — другое значение (Lande). Форма после артикля («die
-  Spachtel») и форма, равная лемме, по имени не считаются: это само слово. «selten», «umgangssprachlich» — не пометы;
+  Krägen, Möbeln, Mädchens, beutst, frug, Stäte; с «(Bedeutung N)» — другое значение (Lande). Форма после артикля
+  («die Spachtel») — само слово; форма, равная лемме, — только после «Form», «Plural» («die Form Staat … veraltet»).
+  Точка после числа («bis ins 18. Jahrhundert») предложение не кончает. «selten», «umgangssprachlich» — не пометы;
 - `enwikt`: запись-форма с тегом archaic, obsolete, dated, dialectal, regional, nonstandard — по клетке из тегов
   (frägst, frägt — regional у du и er; «sollt» archaic только у du); в выписке — `enwikt_marks`.
 Тесты — `tools/test_verbs.py`, `Marks`.
@@ -549,7 +550,7 @@ SQLite, собирается `tools/build.py` из текста, в git не х�
 - схема каждого файла; id уникальны, формат id верный (существительные и глаголы);
 - у каждого слова есть выписка; каждое поле-факт подтверждено по таблице выше или есть `decided`;
 - основная форма множественного первой (см. «Основная форма»), если у `plural` нет `decided`;
-- нет форм с пометой (см. «Пометы форм») в `plural`, `pres`, `past` без `decided`; есть форма мн. ч. двух источников;
+- нет форм с пометой (см. «Пометы форм») в `plural`, `pres`, `past`, Imperativ без `decided`; есть форма мн. ч. двух источников;
 - `decided` и `skip` — с непустой причиной;
 - токены ссылаются на существующие id или `null`/`"?"`; у фразы есть ru или en, у каждого
   перевода есть `*_by`.

@@ -3469,7 +3469,7 @@
   aux: [haben]
   sep: false
   imp:
-  - [biete, biet, beut]
+  - [biete, biet]
   - [bietet]
   - [bieten Sie]
   ru: предлагать

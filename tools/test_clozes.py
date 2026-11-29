@@ -297,7 +297,12 @@ class Example(unittest.TestCase):
         good = find(LAMPE, s(ICH, ('kaufe', 'kaufen', 'VERB', '', None), eine, NOUN, END), set())
         bare = find(LAMPE, s(NOUN, ('brennt', 'brennen', 'VERB', '', None), END), set())
         dat = find(LAMPE, s(mit, der, NOUN, END), set())
-        self.assertEqual([good[2], bare[2], dat[2]], [False, True, True])
+        self.assertEqual([good[2], bare[2], dat[2]], [0, 2, 2])
+        # ein у das Jahr род виден, но der и das не различает — после однозначного артикля
+        jahr = {'id': 'n:Jahr', 'lemma': 'Jahr', 'gender': ['n']}
+        tok = ('Jahr', 'Jahr', 'NOUN', 'Number=Sing', 'n:Jahr')
+        self.assertEqual([find(jahr, s(('Ein', 'ein', 'DET', '', None), tok, END), set())[2],
+                          find(jahr, s(('Das', 'der', 'DET', '', None), tok, END), set())[2]], [1, 0])
         self.assertLess(examples.rank(s(ICH, eine, NOUN, ('kaufe', 'kaufen', 'VERB', '', None), END, END, END), good[2]),
                         examples.rank(s(NOUN, END), bare[2]))
 

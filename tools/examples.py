@@ -7,8 +7,8 @@ pres:2s — глагол в Präsens этим лицом.
 - Существительное: токен этой записи с Number=Sing или Plur. С заглавной в начале фразы или после знака — только если
   это не форма глагола: «Bitte beruhige dich.», «Rauchen ist ungesund.», «Grüße deine Eltern.» — глагол, а не Bitte,
   Rauch, Grüße (тот же фильтр, что у фразы для пропуска). В ед. ч. (пример к роду) первыми — фразы, где прямо перед
-  словом артикль этого рода в той форме, что его выдаёт: der, ein, kein у m; die, eine, keine у f; das, ein, kein у n.
-  «Ich will Geld», «Ein Jahr Garantie» у das Jahr, «der Frau» (дательный) род не показывают.
+  словом артикль этого рода, который род выдаёт однозначно: der у m, das у n, die, eine, keine у f; потом ein, kein у m
+  и n (der и das они не различают: «Ein Jahr Garantie»). «Ich will Geld», «der Frau» (дательный) род не показывают.
 - Глагол: токен этой записи в Präsens с этим лицом, не Imperativ (без «!» и не глаголом первым в утверждении: «Steht
   auf, Brüder!»); у отделяемого — с приставкой после глагола отдельным токеном. У haben, sein, werden — только в своём
   значении: во фразе нет Partizip II и Infinitiv другого глагола («Ich habe zugenommen», «Du wirst duschen» —
@@ -19,12 +19,18 @@ pres:2s — глагол в Präsens этим лицом.
 """
 import clozes
 
-GENDER_ART = {'m': {'der', 'ein', 'kein'}, 'f': {'die', 'eine', 'keine'}, 'n': {'das', 'ein', 'kein'}}
+# артикль рода прямо перед словом: однозначный (der у m, das у n, die, eine, keine у f) и ein, kein — у m и n одинаковый
+GENDER_ART = {'m': {'der'}, 'f': {'die', 'eine', 'keine'}, 'n': {'das'}}
+EIN = {'ein', 'kein'}
 
 
 def shows_gender(word, tok, i):
-    """Прямо перед словом артикль его рода в форме, которая род выдаёт (der Tisch, eine Lampe, kein Haus)."""
-    return i > 0 and len(word['gender']) == 1 and tok[i - 1][0].lower() in GENDER_ART[word['gender'][0]]
+    """Насколько артикль перед словом выдаёт род: 0 — однозначно (der Tisch, eine Lampe, das Haus), 1 — ein, kein у m и n
+    (род виден, но der и das не различает: «Ein Jahr Garantie»), 2 — артикля рода нет."""
+    if i == 0 or len(word['gender']) != 1:
+        return 2
+    a, g = tok[i - 1][0].lower(), word['gender'][0]
+    return 0 if a in GENDER_ART[g] else 1 if g != 'f' and a in EIN else 2
 
 
 def noun(number):
@@ -36,7 +42,7 @@ def noun(number):
                 continue
             if (i == 0 or tok[i - 1][2] == 'PUNCT') and text.lower() in verbs:
                 return None
-            return i, None, (not shows_gender(word, tok, i)) if number == 'Sing' else 0
+            return i, None, shows_gender(word, tok, i) if number == 'Sing' else 0
         return None
     return find
 

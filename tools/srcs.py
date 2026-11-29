@@ -152,7 +152,7 @@ def dewikt_marks(r, forms, plural):
     другого значения (Mannen у Mann). Предложение примечания с формой (по имени, «Plural k», «s-Plural», «-wägen»)
     и словом о регионе или устаревании — региональная или устаревшая; с «(Bedeutung» — другого значения. Форма после
     артикля в примечании — это слово в ед. ч. («die Spachtel»), не форма; форма, равная лемме, по имени — сама лемма
-    («benutzen wird eher in Deutschland verwendet»)."""
+    («benutzen wird eher in Deutschland verwendet»), если перед ней нет «Form», «Plural» («die Form Staat … veraltet»)."""
     out = {}
     def put(x, why):
         out.setdefault(x, why)
@@ -164,12 +164,14 @@ def dewikt_marks(r, forms, plural):
                 if k != '1' and k not in first and int(k) <= len(forms):
                     put(forms[int(k) - 1], f'dewikt: Plural {k} — значение {s.get("sense_index")}')
     for note in r.get('notes') or []:
-        for sent in re.split(r'(?<=[.;])\s+', note):
+        # предложение кончается точкой не после цифры: «bis ins 18. Jahrhundert» — то же предложение
+        for sent in re.split(r'(?<=[^\d][.;])\s+', note):
             why = ('другое значение' if '(Bedeutung' in sent else 'региональная' if _REGIONAL.search(sent)
                    else 'устаревшая' if _OLD.search(sent) else None)
             if not why:
                 continue
-            named = {x for x in forms if x != r['word'] and re.search(rf'(?<![\w-])(?<!der )(?<!die )(?<!das ){re.escape(x)}(?![\w-])', sent)}
+            named = {x for x in forms if re.search(rf'(?<![\w-])(?<!der )(?<!die )(?<!das ){re.escape(x)}(?![\w-])', sent)
+                     and (x != r['word'] or re.search(rf'\b(?:Form|Plural|Pluralform) {re.escape(x)}(?![\w-])', sent))}
             if plural:
                 named |= {forms[int(k) - 1] for k in _PLURAL_K.findall(sent) if 0 < int(k) <= len(forms)}
                 named |= {x for x in forms if 's-Plural' in sent and x == r['word'] + 's'}
@@ -181,8 +183,8 @@ def dewikt_marks(r, forms, plural):
 
 
 def enwikt_marks(r):
-    """Запись-форма enwikt с пометой: [(лемма, клетка, форма, причина)] — клетка plural, у глагола лицо Präsens (2s) или
-    past. Клетка — по тегам значения: «sollt» archaic только у du, у ihr — нет; Schiffe archaic — дательный ед. ч."""
+    """Запись-форма enwikt с пометой: [(лемма, клетка, форма, причина)] — клетка plural, у глагола лицо Präsens (2s),
+    past или Imperativ du, ihr. Клетка — по тегам значения: «sollt» archaic только у du, у ihr — нет; Schiffe archaic — дательный ед. ч."""
     out = []
     for s in r.get('senses') or []:
         t = set(s.get('tags') or [])
@@ -190,7 +192,8 @@ def enwikt_marks(r):
         person = next((_PERSON[k] for k in _PERSON if k in t), None)
         number = 's' if 'singular' in t else 'p' if 'plural' in t else None
         if r.get('pos') == 'verb':
-            field = f'{person}{number}' if 'present' in t and person and number else 'past' if 'preterite' in t else None
+            field = ('du' if number == 's' else 'ihr') if 'imperative' in t and number else \
+                f'{person}{number}' if 'present' in t and person and number else 'past' if 'preterite' in t else None
         else:
             field = 'plural' if 'plural' in t and 'singular' not in t else None
         for fo in s.get('form_of') or [] if why and field else []:

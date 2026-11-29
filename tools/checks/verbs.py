@@ -18,8 +18,8 @@ FORM_SOURCES = words.WIKT + ('ltdict',)
 AUX_SOURCES = ('dewikt', 'enwikt')
 # поле → источники (docs/data-model.md, «Подтверждение»); Imperativ Sie и sep — в own
 VOICES = {**{f: FORM_SOURCES for f in PERSONS + ('past', 'pp') + IMP[:2]}, 'aux': AUX_SOURCES}
-# клетки с пометами (words.marked): форма с пометой без decided в запись не идёт (frägst, frug, beutst)
-MARKED = PERSONS + ('past',)
+# клетки с пометами (words.marked): форма с пометой без decided в запись не идёт (frägst, frug, beutst, Imperativ beut)
+MARKED = PERSONS + ('past', 'du', 'ihr')
 
 
 def fields(w):

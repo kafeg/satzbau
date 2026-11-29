@@ -16,8 +16,9 @@ import { empty } from '../core/srs.ts'
 import { type Data, open } from './db.ts'
 import { DEFAULTS } from '../core/settings.ts'
 
-// доля примеров рода с артиклем рода перед словом не ниже (замер — docs/ex-gender.md)
-const MIN_ARTICLE = 0.75
+// доля примеров рода с артиклем рода перед словом не ниже (замер — docs/ex-gender.md): однозначным (der, das, die, eine,
+// keine) и вместе с ein, kein у m и n
+const MIN_ARTICLE = { one: 0.65, any: 0.75 }
 let data: Data
 let db: import('sql.js').Database
 
@@ -86,16 +87,20 @@ test('множественное: почти все формы в пяти ти�
   expect(n).toBeGreaterThan(500)
 })
 
-// артикль перед словом примера, который выдаёт род (tools/examples.py)
-const SHOWS: Record<string, string[]> = { m: ['der', 'ein', 'kein'], f: ['die', 'eine', 'keine'], n: ['das', 'ein', 'kein'] }
+// артикль перед словом примера, который выдаёт род (tools/examples.py): однозначно и ein, kein у m и n
+const SHOWS: Record<string, string[]> = { m: ['der'], f: ['die', 'eine', 'keine'], n: ['das'] }
+const EIN: Record<string, string[]> = { m: ['ein', 'kein'], f: [], n: ['ein', 'kein'] }
 const before = (de: string, word: string, nth: number) => around(de, word, nth)[0].trim().split(/\s+/).at(-1)?.toLowerCase() ?? ''
 
 test('пример к роду — чаще всего с артиклем рода перед словом', () => {
   const ws = data.nouns.filter((w) => gender.fits(w) && w.gender.length === 1)
   const shown = ws.map((w) => [w, data.example(w.id, 'sg')] as const).filter(([, e]) => e)
-  const good = shown.filter(([w, e]) => SHOWS[w.gender[0]!]!.includes(before(e!.de, e!.word, e!.nth)))
-  // было 23,9 %: «Ein Jahr Garantie», «Ich will Geld»
-  expect(good.length / shown.length).toBeGreaterThan(MIN_ARTICLE)
+  const art = ([w, e]: (typeof shown)[number]) => before(e!.de, e!.word, e!.nth) && [SHOWS, EIN].findIndex((x) => x[w.gender[0]!]!.includes(before(e!.de, e!.word, e!.nth)))
+  const one = shown.filter((x) => art(x) === 0).length
+  const any = shown.filter((x) => art(x) === 0 || art(x) === 1).length
+  // было 37,6 % вместе с ein, kein: «Ich will Geld», «Ein Jahr Garantie»
+  expect(one / shown.length).toBeGreaterThan(MIN_ARTICLE.one)
+  expect(any / shown.length).toBeGreaterThan(MIN_ARTICLE.any)
 })
 
 test('пример существительного — не глагол в начале фразы: «Bitte beruhige dich» не пример к die Bitte', () => {
