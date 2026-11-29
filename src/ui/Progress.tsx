@@ -1,5 +1,5 @@
 // «Прогресс»: только цифры — по выбранному и по упражнениям. Перенос, версия и источники — в «Настройках».
-import type { AnyExercise } from '../core/exercises/index.ts'
+import type { AnyExercise } from '../core/exercises/exercise.ts'
 import type { Overview } from '../core/lesson.ts'
 import { plural } from '../core/text.ts'
 import type { Level } from '../core/types.ts'

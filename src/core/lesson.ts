@@ -1,5 +1,5 @@
 // Сборка урока (docs/app.md, «Урок»): сначала пора повторить, потом новые по порядку пула.
-import type { AnyExercise } from './exercises/index.ts'
+import type { AnyExercise } from './exercises/exercise.ts'
 import { type Memory, dueIn, last, learned, reps, seen, startedTodayAll } from './srs.ts'
 import { type How, LEVELS, type Word } from './types.ts'
 

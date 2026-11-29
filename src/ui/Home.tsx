@@ -1,5 +1,6 @@
 // Главная — «Занятие»: что учим (уровень и тема одной кнопкой), смешанный урок и упражнения по отдельности.
-import { type AnyExercise, exercise } from '../core/exercises/index.ts'
+import type { AnyExercise } from '../core/exercises/exercise.ts'
+import { exercise } from '../core/exercises/index.ts'
 import { type Overview, freshToday } from '../core/lesson.ts'
 import type { Level, Word } from '../core/types.ts'
 import { Dot, GearIcon, ProgressIcon } from './Nav.tsx'

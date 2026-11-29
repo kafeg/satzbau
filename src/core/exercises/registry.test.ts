@@ -1,7 +1,8 @@
 // Шов шага 14: упражнение другой части речи кладётся в общий реестр (проверяет tsc в npm run check).
 import { expect, test } from 'vitest'
 import type { Verb, Word } from '../types.ts'
-import { EXERCISES, type AnyExercise, type Exercise } from './index.ts'
+import type { AnyExercise, Exercise } from './exercise.ts'
+import { EXERCISES } from './index.ts'
 
 const conj: Exercise<string, Verb> = {
   id: 'conj-test',

@@ -1,7 +1,7 @@
 // Упражнение «Множественное число» (docs/ex-plural.md): тип формы — окончание и умлаут.
 import { NO_PLURAL } from '../text.ts'
 import type { Noun, Word } from '../types.ts'
-import type { Exercise } from './index.ts'
+import type { Exercise } from './exercise.ts'
 
 export type Ending = 'e' | 'er' | 'en' | 's' | ''
 export const ENDINGS: Ending[] = ['e', 'er', 'en', 's', '']

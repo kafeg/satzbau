@@ -1,6 +1,6 @@
 // Упражнение «Род» (docs/ex-gender.md).
 import type { Gender, Noun, Word } from '../types.ts'
-import type { Exercise } from './index.ts'
+import type { Exercise } from './exercise.ts'
 
 export const ORDER: Gender[] = ['m', 'f', 'n']
 

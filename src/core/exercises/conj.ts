@@ -2,7 +2,7 @@
 import { type Last } from '../srs.ts'
 import type { Verb, Word } from '../types.ts'
 import { type Person, at, infinitive, isPerson, persons, verbClass } from '../verb.ts'
-import type { Exercise } from './index.ts'
+import type { Exercise } from './exercise.ts'
 
 // ответ: лицо и выбранная форма
 export type Conj = { p: Person; f: string }

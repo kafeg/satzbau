@@ -2,7 +2,7 @@
 // Всегда в этом порядке и одинаково при верном и неверном ответе; пример не показываем, если фраза уже на экране.
 import type { Word } from '../../core/types.ts'
 import type { Data } from '../../store/db.ts'
-import type { View } from '../exercises/index.ts'
+import type { View } from './view.ts'
 import { Example } from './Example.tsx'
 import { Rule } from './Rule.tsx'
 

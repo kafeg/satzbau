@@ -1,6 +1,7 @@
 // Экраны и переходы. Состояние: база (только чтение), журнал и пересчитанные из него повторы.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { type AnyExercise, EXERCISES } from '../core/exercises/index.ts'
+import type { AnyExercise } from '../core/exercises/exercise.ts'
+import { EXERCISES } from '../core/exercises/index.ts'
 import { type Card, type Overview, build, fieldOf, overview, steps } from '../core/lesson.ts'
 import { pool } from '../core/pool.ts'
 import { type Lesson as L, start } from '../core/run.ts'

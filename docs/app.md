@@ -51,7 +51,8 @@ src/
     rules.ts          сила правила по доле на словаре
     text.ts           выделение слова во фразе, «через 3 дня», формы слова для озвучки
     exercises/
-      index.ts        реестр упражнений
+      exercise.ts     контракт упражнения: Exercise, AnyExercise
+      index.ts        реестр упражнений: только собирает
       gender.ts       род
       plural.ts       множественное
       conj.ts         спряжение в Präsens
@@ -64,12 +65,13 @@ src/
     App.tsx           экраны и переходы, журнал → повторы
     Home.tsx Pick.tsx Progress.tsx Settings.tsx Nav.tsx Lesson.tsx Result.tsx Probe.tsx Loading.tsx
     answer/           общие части экрана ответа: WordPrompt PhrasePrompt Choices Board
-                      AnswerPanel WordFacts NounForms FormsTable Rule Example Art Say
+                      AnswerPanel WordFacts NounForms FormsTable Rule Example Art Say;
+                      view.ts — контракт экрана упражнения (View, Facts, Note)
     speech.ts         озвучка: единственное место со speechSynthesis
     prefs.ts          хранилище настроек (localStorage) и usePrefs
     look.ts           тема и подсказки клавиш — атрибутами на <html>, theme-color
     update.ts         обновление: проверка, установка по кнопке, «Обновлено до …»
-    exercises/        index.ts — реестр; Gender.tsx Plural.tsx Conj.tsx: данные упражнения для общих частей
+    exercises/        index.ts — реестр (только собирает); Gender.tsx Plural.tsx Conj.tsx: данные упражнения для общих частей
     styles.css
   main.tsx
 public/sw.js        service worker: одинаков во всех версиях, ничего не качает сам
@@ -195,7 +197,7 @@ type Exercise<A, W extends Word = Noun> = {
 - **Правило** — `Rule` (бывший `HintLine`): сверху мелко, что это (исключение, сложное слово), ниже само
   правило крупно — «условие → следствие» с воздухом между частями; сила и доля («часто · 71%») — мелко
   справа внизу, по нажатию раскрываются источники. Значение слова («die», «без окончания») рисует упражнение.
-- Упражнение (`View`, `ui/exercises/index.ts`) даёт: `options(слово, вопрос)`, `art(слово, ответ)` — что над словом,
+- Упражнение (`View`, контракт — `ui/answer/view.ts`, реестр — `ui/exercises/index.ts`) даёт: `options(слово, вопрос)`, `art(слово, ответ)` — что над словом,
   `ask(слово, вопрос)` — строка вопроса, `phrase` — цвет ответа в пропуске и подсказка слова (если у упражнения есть
   подача `phrase`), `board` — заголовок (null — карточка слова), метка, место ответа, подпись строки и её текст для
   озвучки по слову и вопросу строки (если есть `board`; что у подачи есть данные экрана, проверяет тест

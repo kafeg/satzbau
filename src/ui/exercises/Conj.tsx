@@ -5,7 +5,7 @@ import { type Conj as A, right } from '../../core/exercises/conj.ts'
 import type { Verb } from '../../core/types.ts'
 import { PERSONS, type Person, PRONOUN, at, infinitive, lemmaOf, persons, presForms, stem, verbClass, vowelChange, withPronoun } from '../../core/verb.ts'
 import { FormsTable } from '../answer/FormsTable.tsx'
-import type { Note, View } from './index.ts'
+import type { Note, View } from '../answer/view.ts'
 
 // лицо в вопросе, заметке и озвучке: коротко; «sie/Sie» — чтобы не спутать с «sie» 3 л. ед. ч.
 const ASK: Record<Person, string> = { '1s': 'ich', '2s': 'du', '3s': 'er', '1p': 'wir', '2p': 'ihr', '3p': 'sie/Sie' }

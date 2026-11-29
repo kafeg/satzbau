@@ -4,7 +4,7 @@ import { LABEL, type Parse, type Pl, parse, right, typeLabel, typesFor } from '.
 import { spoken } from '../../core/text.ts'
 import { ARTICLE, type Noun } from '../../core/types.ts'
 import { NounForms } from '../answer/NounForms.tsx'
-import type { Note, View } from './index.ts'
+import type { Note, View } from '../answer/view.ts'
 
 // тип на кнопке: знак умлаута крупнее и цветом — мелкие две точки над чёрточкой читались как прочерк
 function Type({ p }: { p: Pl }) {

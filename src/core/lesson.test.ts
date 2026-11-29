@@ -1,5 +1,5 @@
 import { beforeAll, expect, test } from 'vitest'
-import type { AnyExercise } from './exercises/index.ts'
+import type { AnyExercise } from './exercises/exercise.ts'
 import { conj } from './exercises/conj.ts'
 import { gender } from './exercises/gender.ts'
 import { BOARD, type Step, build, fieldOf, freshToday, overview, questions, results, steps } from './lesson.ts'

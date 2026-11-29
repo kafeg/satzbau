@@ -5,7 +5,7 @@ import { spoken } from '../../core/text.ts'
 import { ARTICLE, type Gender as G, type Noun } from '../../core/types.ts'
 import { Art } from '../answer/Art.tsx'
 import { NounForms, NounSg } from '../answer/NounForms.tsx'
-import type { View } from './index.ts'
+import type { View } from '../answer/view.ts'
 
 // над словом и в пропуске фразы: выбранный, если он тоже верен (у слова с двумя родами), иначе верный
 const art = (w: Noun, given: G | null) => (given === null ? null : right(w, given) ? given : w.gender[0]!)
