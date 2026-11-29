@@ -265,7 +265,7 @@
   skip: {}
 - id: n:Taxi
   lemma: Taxi
-  gender: [n, m]
+  gender: [n]
   plural: [Taxis, Taxen]
   gen_sg: [Taxis]
   ru: такси
@@ -387,7 +387,7 @@
   skip: {}
 - id: n:Teller
   lemma: Teller
-  gender: [m, n]
+  gender: [m]
   plural: [Teller]
   gen_sg: [Tellers]
   ru: тарелка
@@ -530,7 +530,7 @@
   skip: {}
 - id: n:Thermometer
   lemma: Thermometer
-  gender: [m, n]
+  gender: [n]
   plural: [Thermometer]
   gen_sg: [Thermometers]
   ru: термометр, градусник
@@ -863,7 +863,7 @@
 - id: n:Tram
   lemma: Tram
   sense: трамвай
-  gender: [f, n]
+  gender: [f]
   plural: [Trams]
   gen_sg: [Tram, Trams]
   ru: трамвай

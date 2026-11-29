@@ -24,7 +24,7 @@ class Noun(lexicon.Pos):
     columns = {'compound': 'text', 'gender': 'json', 'plural': 'json', 'gen_sg': 'json', 'number': 'text'}
     defaults = {'number': 'sg'}
     keep = ('gender', 'plural')
-    dewikt_keys = ('gender', 'plural', 'gen_sg', 'number', 'ru', 'en', 'de_gloss', 'marks')
+    dewikt_keys = ('gender', 'plural', 'gen_sg', 'number', 'ru', 'en', 'de_gloss', 'marks', 'gender_marks')
 
     def seed(self):
         return lexicon.v1('content/build/nouns.json')
@@ -52,6 +52,8 @@ class Noun(lexicon.Pos):
             f['pos'] = r.get('pos') if r.get('pos') != 'abbrev' else 'noun'
             f['number'] = 'pl' if not f['gender'] and f['plural'] and not any(
                 'singular' in (x.get('tags') or []) for x in r.get('forms', [])) else 'sg'
+            if m := srcs.dewikt_gender_marks(r, f['gender']):
+                return f, {'gender_marks': m}
         elif kind == 'enwikt':
             f['gender'] = srcs.enwikt_gender(r) or f['gender']
         return f, {}
@@ -104,7 +106,7 @@ class Noun(lexicon.Pos):
         v = nouns.VOICES
         # голоса самой леммы: у сложного слова по основному (Busführerschein ← Führerschein) их нет — порядок dewikt
         own = {**line, **{s: ctx['other'][s].get(lemma, []) for s in ('enwikt', 'ruwikt')}}
-        out = {'gender': lexicon.ordered(e['gender'], own, 'gender', v['gender']),
+        out = {'gender': lexicon.ordered(nouns.genders(e), own, 'gender', v['gender']),
                # основная форма первой — то же правило и те же фразы, что у проверки
                'plural': words.main_first(nouns.plural_forms(e, line), e['plural'], [[x['plural'] for x in own[s]] for s in ('enwikt', 'ruwikt')],
                                           ctx['seen'].get(rid, {}), corpus=line.get('corpus'), other={lemma, *e['gen_sg']}),

@@ -258,7 +258,7 @@
 - id: n:Keks
   lemma: Keks
   sense: печенье
-  gender: [m, n]
+  gender: [m]
   plural: [Kekse, Keks]
   gen_sg: [Kekses, Keks]
   ru: печенье
@@ -390,7 +390,7 @@
   skip: {}
 - id: n:Kilo
   lemma: Kilo
-  gender: [n, m]
+  gender: [n]
   plural: [Kilo, Kilos]
   gen_sg: [Kilos]
   ru: кило

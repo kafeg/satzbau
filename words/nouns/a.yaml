@@ -299,7 +299,7 @@
 - id: n:Achtel
   lemma: Achtel
   sense: восьмая
-  gender: [n, m]
+  gender: [n]
   plural: [Achtel]
   gen_sg: [Achtels]
   ru: восьмая

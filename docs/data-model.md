@@ -424,6 +424,12 @@ Vertrauen, Aussehen). Ранг влияет только на порядок н�
   Точка после числа («bis ins 18. Jahrhundert») предложение не кончает. «selten», «umgangssprachlich» — не пометы;
 - `enwikt`: запись-форма с тегом archaic, obsolete, dated, dialectal, regional, nonstandard — по клетке из тегов
   (frägst, frägt — regional у du и er; «sollt» archaic только у du); в выписке — `enwikt_marks`.
+- **Род** — то же правило для `gender`: региональный род без `decided` не идёт (der Butter, das Monat, der Radio,
+  das Teller). Помета — `gender_marks` у записи `dewikt` (`srcs.dewikt_gender_marks`): в предложении примечания со
+  словом о регионе (Österreich, bairisch, landschaftlich…) род, названный словом (Maskulinum, sächlich, weiblich…) или
+  артиклем с леммой («der Radio»), региональный, если он там один или назван после региона; род в части предложения со
+  словом о норме (gemeindeutsch, Standard…, hochsprachlich, überwiegt) — нет. Без пометы оба рода верны (der/das Liter,
+  Ketchup, Laptop); «selten» — не помета (das Link).
 Тесты — `tools/test_verbs.py`, `Marks`.
 
 ### Основная форма
@@ -550,7 +556,7 @@ SQLite, собирается `tools/build.py` из текста, в git не х�
 - схема каждого файла; id уникальны, формат id верный (существительные и глаголы);
 - у каждого слова есть выписка; каждое поле-факт подтверждено по таблице выше или есть `decided`;
 - основная форма множественного первой (см. «Основная форма»), если у `plural` нет `decided`;
-- нет форм с пометой (см. «Пометы форм») в `plural`, `pres`, `past`, Imperativ без `decided`; есть форма мн. ч. двух источников;
+- нет форм с пометой (см. «Пометы форм») в `gender`, `plural`, `pres`, `past`, Imperativ без `decided`; есть форма мн. ч. двух источников;
 - `decided` и `skip` — с непустой причиной;
 - токены ссылаются на существующие id или `null`/`"?"`; у фразы есть ru или en, у каждого
   перевода есть `*_by`.

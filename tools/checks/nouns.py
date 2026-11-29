@@ -15,7 +15,7 @@ FORM_SOURCES = words.WIKT
 # поле → источники, чьи голоса его подтверждают (docs/data-model.md, «Подтверждение»)
 VOICES = {f: FORM_SOURCES for f in ('gender', 'plural', 'gen_sg')}
 # клетки с пометами (words.marked): форма с пометой без decided в запись не идёт
-MARKED = ('plural',)
+MARKED = ('plural', 'gender')
 
 
 own_dewikt = words.own_dewikt
@@ -38,6 +38,11 @@ def two_sources(e, ev):
     lists = [e['plural']] + [a['plural'] if (a := align(e, ev.get(s, []))) else [] for s in ('enwikt', 'ruwikt')]
     n = collections.Counter(x for xs in lists for x in set(xs))
     return [x for x in dict.fromkeys(x for xs in lists for x in xs) if n[x] >= 2]
+
+
+def genders(e):
+    """Рода записи dewikt без регионального (Butter: die, не der — srcs.dewikt_gender_marks)."""
+    return [g for g in e['gender'] if g not in (e.get('gender_marks') or {})]
 
 
 def plural_forms(e, ev):

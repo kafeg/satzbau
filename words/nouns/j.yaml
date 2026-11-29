@@ -56,7 +56,7 @@
   skip: {}
 - id: n:Joghurt
   lemma: Joghurt
-  gender: [m, f, n]
+  gender: [m]
   plural: [Joghurts]
   gen_sg: [Joghurts, Joghurt]
   ru: йогурт

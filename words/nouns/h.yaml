@@ -334,7 +334,7 @@
   skip: {}
 - id: n:Hantel
   lemma: Hantel
-  gender: [f, n]
+  gender: [f]
   plural: [Hanteln]
   gen_sg: [Hantel, Hantels]
   ru: гантель

@@ -390,7 +390,7 @@
 - id: n:Gehalt:2
   lemma: Gehalt
   sense: зарплата
-  gender: [m, n]
+  gender: [n]
   plural: [Gehälter]
   gen_sg: [Gehaltes, Gehalts]
   ru: зарплата

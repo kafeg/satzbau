@@ -507,7 +507,7 @@
 - id: n:Viertel
   lemma: Viertel
   sense: четверть
-  gender: [n, m]
+  gender: [n]
   plural: [Viertel]
   gen_sg: [Viertels]
   ru: четверть
@@ -562,7 +562,7 @@
   skip: {}
 - id: n:Vokabel
   lemma: Vokabel
-  gender: [f, n]
+  gender: [f]
   plural: [Vokabeln, Vokabel]
   gen_sg: [Vokabels, Vokabel]
   ru: вокабула

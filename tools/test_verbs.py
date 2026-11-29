@@ -97,6 +97,26 @@ class Marks(unittest.TestCase):
         self.assertEqual(srcs.dewikt_marks(r, ['frage', 'fragst', 'frägst', 'fragt', 'frägt', 'fragte', 'frug'], False),
                          {'frägst': 'dewikt: региональная', 'frug': 'dewikt: региональная'})
 
+    def test_dewikt_gender_regional(self):
+        # род после региона или один в предложении о регионе — региональный; род у нормы — нет
+        r = {'word': 'Butter', 'notes': ['Das Wort ist gemeindeutsch ein Femininum, in Österreich, der Schweiz und Teilen '
+                                         'Süddeutschlands vor allem spontansprachlich und mundartlich auch ein Maskulinum. '
+                                         'Im Mittelhessischen und im Alemannischen ist es regional mundartlich auch ein Neutrum.']}
+        self.assertEqual(sorted(srcs.dewikt_gender_marks(r, ['f', 'm', 'n'])), ['m', 'n'])
+        r = {'word': 'Kilo', 'notes': ['Das maskuline Genus ist in Österreich in der Umgangssprache in Verwendung.']}
+        self.assertEqual(list(srcs.dewikt_gender_marks(r, ['m', 'n'])), ['m'])
+        r = {'word': 'Thermometer', 'notes': ['Neben dem neutralen Genus (das Thermometer) ist bairisch, österreichisch, '
+                                              'schwäbisch und schweizerisch auch der männliche Artikel (der Thermometer) gebräuchlich.']}
+        self.assertEqual(list(srcs.dewikt_gender_marks(r, ['m', 'n'])), ['m'])
+        r = {'word': 'Meter', 'notes': ['In Deutschland und der Schweiz hochsprachlich „der Meter“, fachsprachlich und regional '
+                                        'auch „das Meter“.']}
+        self.assertEqual(list(srcs.dewikt_gender_marks(r, ['m', 'n'])), ['n'])
+        # без слова о регионе («selten») — оба рода; помечены все — не помечен ни один
+        r = {'word': 'Link', 'notes': ['Neben dem männlichen Genus kommt auch selten das sächliche (Neutrum) vor.']}
+        self.assertEqual(srcs.dewikt_gender_marks(r, ['m', 'n']), {})
+        r = {'word': 'X', 'notes': ['In Österreich sind das maskuline und das neutrale Genus üblich.']}
+        self.assertEqual(srcs.dewikt_gender_marks(r, ['m', 'n']), {})
+
     def test_dewikt_plural_of_another_sense(self):
         senses = [{'sense_index': '1'}, {'sense_index': '5', 'raw_tags': ['Plural 2']}]
         self.assertEqual(srcs.dewikt_marks({'word': 'Mann', 'senses': senses}, ['Männer', 'Mannen'], True),

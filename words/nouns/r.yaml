@@ -11,7 +11,7 @@
   skip: {}
 - id: n:Radiergummi
   lemma: Radiergummi
-  gender: [m, n]
+  gender: [m]
   plural: [Radiergummis]
   gen_sg: [Radiergummis]
   ru: ластик
@@ -22,7 +22,7 @@
   skip: {}
 - id: n:Radio
   lemma: Radio
-  gender: [n, m]
+  gender: [n]
   plural: [Radios]
   gen_sg: [Radios]
   ru: радио

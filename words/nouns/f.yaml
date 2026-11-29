@@ -973,7 +973,7 @@
 - id: n:Foto
   lemma: Foto
   sense: фото
-  gender: [n, f]
+  gender: [n]
   plural: [Fotos]
   gen_sg: [Fotos, Foto]
   ru: фото

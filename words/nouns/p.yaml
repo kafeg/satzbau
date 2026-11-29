@@ -366,7 +366,7 @@
   skip: {}
 - id: n:Pfand
   lemma: Pfand
-  gender: [m, n]
+  gender: [n]
   plural: [Pfänder]
   gen_sg: [Pfands, Pfandes]
   ru: залог, заклад
@@ -1249,7 +1249,7 @@
   skip: {}
 - id: n:Pyjama
   lemma: Pyjama
-  gender: [m, n]
+  gender: [m]
   plural: [Pyjamas]
   gen_sg: [Pyjamas]
   ru: пижама

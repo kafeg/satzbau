@@ -277,7 +277,7 @@
   skip: {}
 - id: n:Zentimeter
   lemma: Zentimeter
-  gender: [m, n]
+  gender: [m]
   plural: [Zentimeter]
   gen_sg: [Zentimeters]
   ru: сантиметр
@@ -741,7 +741,7 @@
   skip: {}
 - id: n:Zwiebel
   lemma: Zwiebel
-  gender: [f, m]
+  gender: [f]
   plural: [Zwiebeln]
   gen_sg: [Zwiebel, Zwiebels]
   ru: лук

@@ -1571,7 +1571,7 @@
   skip: {}
 - id: n:Spachtel
   lemma: Spachtel
-  gender: [m, f]
+  gender: [m]
   plural: [Spachtel, Spachteln]
   gen_sg: [Spachtels, Spachtel]
   ru: шпатель

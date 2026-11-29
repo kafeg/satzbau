@@ -1811,7 +1811,7 @@
 - id: n:Butter
   lemma: Butter
   sense: сливочное масло
-  gender: [f, m, n]
+  gender: [f]
   plural: []
   gen_sg: [Butter, Butters]
   ru: сливочное масло

@@ -68,7 +68,10 @@ def corpus_first(xs, corpus, other):
 
 def marked(ev, de, field):
     """Помеченные формы клетки (plural; у глагола 1s…3p, past): {форма: причина} — своя запись dewikt и записи-формы enwikt
-    (srcs.dewikt_marks, srcs.enwikt_marks). Без decided в запись не идут."""
+    (srcs.dewikt_marks, srcs.enwikt_marks); у gender — региональный род (srcs.dewikt_gender_marks). Без decided в запись не
+    идут."""
+    if field == 'gender':
+        return (de or {}).get('gender_marks') or {}
     return {**(ev.get('enwikt_marks') or {}).get(field, {}), **((de or {}).get('marks') or {})}
 
 

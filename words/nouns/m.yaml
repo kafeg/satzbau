@@ -645,7 +645,7 @@
   skip: {}
 - id: n:Meter
   lemma: Meter
-  gender: [m, n]
+  gender: [m]
   plural: [Meter]
   gen_sg: [Meters]
   ru: метр
@@ -778,7 +778,7 @@
   skip: {}
 - id: n:Millimeter
   lemma: Millimeter
-  gender: [m, n]
+  gender: [m]
   plural: [Millimeter]
   gen_sg: [Millimeters]
   ru: миллиметр
@@ -1033,7 +1033,7 @@
   skip: {}
 - id: n:Monat
   lemma: Monat
-  gender: [m, n]
+  gender: [m]
   plural: [Monate]
   gen_sg: [Monates, Monats]
   ru: месяц

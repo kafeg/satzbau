@@ -146,6 +146,37 @@ _OLD = re.compile(r'veraltet|nicht korrekt')
 _PLURAL_K = re.compile(r'\bPlural (\d)\b')
 
 
+# регион у рода — шире, чем у форм: в примечаниях о роде регион чаще назван землёй или диалектом
+_GENDER_REGION = re.compile(_REGIONAL.pattern + r'|bairisch|Bayern|schwäbisch|[Aa]lemannisch|hessisch|Wien|österreich')
+_GENDER_STD = re.compile(r'gemeindeutsch|[Ss]tandard|hochsprachlich|überwieg')
+_GENDER_WORDS = {'m': r'Maskulin\w*|maskulin\w*|männlich\w*', 'f': r'Feminin\w*|feminin\w*|weiblich\w*',
+                 'n': r'Neutrum|neutral\w*|sächlich\w*'}
+_ART = {'m': 'der', 'f': 'die', 'n': 'das'}
+
+
+def dewikt_gender_marks(r, genders):
+    """Региональный род записи dewikt по примечаниям: {род: причина}. Род назван словом (Maskulinum, sächlich, weiblich…)
+    или артиклем с леммой («der Radio»). В предложении со словом о регионе (Österreich, bairisch, landschaftlich…) род
+    региональный, если он там один («Das maskuline Genus ist in Österreich …») или назван после региона («gemeindeutsch
+    ein Femininum, in Österreich … auch ein Maskulinum»); род в части предложения (до запятой) со словом о норме
+    (gemeindeutsch, Standard…, hochsprachlich, überwiegt) — не региональный. Помечены все рода — не помечен ни один."""
+    out = {}
+    lemma = re.escape(r['word'])
+    for note in r.get('notes') or []:
+        for sent in re.split(r'(?<=[^\d][.;])\s+', note):
+            k = _GENDER_REGION.search(sent)
+            if not k:
+                continue
+            at = {g: ps for g in genders
+                  if (ps := [m.start() for m in re.finditer(rf'\b(?:{_GENDER_WORDS[g]})\b|\b{_ART[g]}\s+„?{lemma}\b', sent)])}
+            std = {g for g, ps in at.items() for c in re.finditer(r'[^,]+', sent)
+                   if _GENDER_STD.search(c.group()) and any(c.start() <= p < c.end() for p in ps)}
+            for g, ps in at.items():
+                if g not in std and (len(at) == 1 or max(ps) > k.start()):
+                    out.setdefault(g, 'dewikt: региональный род')
+    return {} if set(out) >= set(genders) else out
+
+
 def dewikt_marks(r, forms, plural):
     """Пометы форм записи dewikt: {форма: причина}. forms — формы записи; plural — это формы множественного по
     порядку таблицы («Plural 2» — вторая). Значение с «Plural k» (k ≥ 2), которого нет у первого значения, — форма k

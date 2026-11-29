@@ -519,7 +519,7 @@
   skip: {}
 - id: n:Drittel
   lemma: Drittel
-  gender: [n, m]
+  gender: [n]
   plural: [Drittel]
   gen_sg: [Drittels]
   ru: треть
