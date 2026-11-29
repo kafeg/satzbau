@@ -1,7 +1,10 @@
-// Слои docs/app.md: core — чистое ядро, store — браузер, ui — экраны.
+// Сторожа архитектуры (docs/app.md, «Слои», «Сторожа»): правило — что нельзя, куда положить и где об этом написано.
+// Упало — чини причину по сообщению; правило меняется только вместе с docs/app.md.
 import { readdirSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { dirname, join, normalize } from 'node:path'
 import { expect, test } from 'vitest'
+import { EXERCISES } from './core/exercises/index.ts'
+import { SPEC } from './core/settings.ts'
 
 function files(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
@@ -9,14 +12,29 @@ function files(dir: string): string[] {
   )
 }
 
-const imports = (f: string) => [...readFileSync(f, 'utf8').matchAll(/from '([^']+)'/g)].map((m) => m[1]!)
+const text = (f: string) => readFileSync(f, 'utf8')
+// код без комментариев: правила про код, а не про пояснения к нему
+const code = (f: string) => text(f).replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/.*$/gm, '$1')
+// from '…', import '…', import('…'): статические, побочные и динамические, включая import type
+const imports = (f: string) => [...text(f).matchAll(/(?:\bfrom|\bimport)\s*\(?\s*'([^']+)'/g)].map((m) => m[1]!)
+// относительный импорт → путь файла от корня (src/ui/answer/view.ts); пакеты — как есть
+const resolve = (f: string, i: string) => (i.startsWith('.') ? normalize(join(dirname(f), i)) : i)
+const deps = (f: string) => imports(f).map((i) => resolve(f, i))
+
+const ALL = files('src')
+const under = (dir: string) => ALL.filter((f) => f.startsWith(dir))
 
 test('ядро не знает ни экранов, ни браузера', () => {
   const bad = files('src/core').flatMap((f) =>
     imports(f).filter((i) => /\/(store|ui)\//.test(i) || /^(react|sql\.js)/.test(i)).map((i) => `${f}: ${i}`),
   )
-  const browser = files('src/core').filter((f) => /\b(window|document|indexedDB|localStorage|navigator)\b/.test(readFileSync(f, 'utf8')))
+  const browser = files('src/core').filter((f) => /\b(window|document|indexedDB|localStorage|navigator)\b/.test(text(f)))
   expect([...bad, ...browser]).toEqual([])
+})
+
+test('ядро без часов и случайности: время и случайность — параметром (тесты и прогон ученика детерминированы)', () => {
+  const bad = under('src/core').filter((f) => /\bDate\.now\(|\bnew Date\(\)|\bMath\.random\b/.test(code(f)))
+  expect(bad, 'Date.now(), new Date(), Math.random — в ui/, ядру — параметром now / rnd').toEqual([])
 })
 
 test('хранилище не знает экранов', () => {
@@ -24,25 +42,89 @@ test('хранилище не знает экранов', () => {
   expect(bad).toEqual([])
 })
 
-test('SQL — только в store/db.ts, IndexedDB — только в store/journal.ts, кэш версии — только в store/offline.ts', () => {
-  const all = [...files('src/core'), ...files('src/store'), ...files('src/ui')]
-  const sql = all.filter((f) => imports(f).some((i) => /^sql\.js/.test(i)) && !f.endsWith('store/db.ts'))
-  const idb = all.filter((f) => /\bindexedDB\b/.test(readFileSync(f, 'utf8')) && !f.endsWith('store/journal.ts'))
-  // версия на устройстве: Cache API и service worker — только store/offline.ts (docs/app.md, «Обновление»)
-  const sw = all.filter((f) => /\b(caches|serviceWorker)\b/.test(readFileSync(f, 'utf8')) && !f.endsWith('store/offline.ts'))
-  expect([...sql, ...idb, ...sw]).toEqual([])
+// одно место для каждого API браузера (docs/app.md, «Слои», «Озвучка», «Обновление»)
+const OWNERS: [string, RegExp, (f: string) => boolean][] = [
+  ['SQL (sql.js) — только store/db.ts', /from 'sql\.js/, (f) => f === 'src/store/db.ts'],
+  ['IndexedDB — только store/journal.ts', /\bindexedDB\b/, (f) => f === 'src/store/journal.ts'],
+  ['Cache API и service worker — только store/offline.ts', /\b(caches|serviceWorker)\b/, (f) => f === 'src/store/offline.ts'],
+  ['сеть (fetch) — только store/', /\bfetch\(/, (f) => f.startsWith('src/store/')],
+  ['озвучка (speechSynthesis) — только ui/speech.ts', /\bspeechSynthesis\b|\bSpeechSynthesisUtterance\b/, (f) => f === 'src/ui/speech.ts'],
+]
+
+test.each(OWNERS)('%s', (_, re, ok) => {
+  expect(ALL.filter((f) => re.test(code(f)) && !ok(f))).toEqual([])
+})
+
+const isExercise = (f: string) => /^src\/(core|ui)\/exercises\/(?!index\.ts$)[^/]+$/.test(f) && !f.endsWith('/exercise.ts')
+const CONTRACTS = ['src/core/exercises/exercise.ts', 'src/ui/answer/view.ts']
+
+test('общие части экрана (ui/answer/) не знают упражнений, реестров и экранов', () => {
+  const bad = under('src/ui/answer/').flatMap((f) =>
+    deps(f)
+      .filter((d) => /^src\/(ui|core)\/exercises\//.test(d) || /^src\/ui\/[A-Z]\w*\.tsx$/.test(d))
+      .filter((d) => !CONTRACTS.includes(d))
+      .map((d) => `${f} → ${d}`),
+  )
+  expect(bad, 'данные упражнения приходят через View (ui/answer/view.ts) от Lesson — docs/app.md, «Экран ответа»').toEqual([])
+})
+
+test('упражнение не знает других упражнений и реестров; экран упражнения берёт из ядра только своё', () => {
+  const bad = ALL.filter(isExercise).flatMap((f) => {
+    const own = `src/core/exercises/${f.split('/').pop()!.replace(/\.tsx?$/, '').toLowerCase()}.ts`
+    return deps(f)
+      .filter((d) => /^src\/(core|ui)\/exercises\//.test(d) && !CONTRACTS.includes(d) && !(f.startsWith('src/ui/') && d === own))
+      .map((d) => `${f} → ${d}`)
+  })
+  expect(bad, 'общее для нескольких упражнений — в core/ (verb.ts, text.ts) или ui/answer/ — docs/app.md, «Упражнение»').toEqual([])
+})
+
+test('конкретное упражнение импортирует только его реестр (и экран — своё ядро)', () => {
+  const bad = ALL.filter((f) => !isExercise(f)).flatMap((f) =>
+    deps(f)
+      .filter((d) => isExercise(d) && !(f === `src/${d.split('/')[1]}/exercises/index.ts`))
+      .map((d) => `${f} → ${d}`),
+  )
+  expect(bad, 'сборщик урока и экраны берут упражнение из реестра по id — EXERCISES, viewOf').toEqual([])
+})
+
+test('в общем коде нет веток по id упражнения', () => {
+  const ids = EXERCISES.map((e) => e.id)
+  const re = new RegExp(`['"\`](${ids.join('|')})['"\`]`)
+  const bad = ALL.filter((f) => !/^src\/(core|ui)\/exercises\//.test(f)).flatMap((f) => {
+    const m = re.exec(code(f))
+    return m ? [`${f}: ${m[0]}`] : []
+  })
+  expect(bad, 'что отличает упражнение — полем Exercise или View, а не if (id === …) — docs/app.md, «Упражнение»').toEqual([])
+})
+
+test('нет циклов импорта (и по import type)', () => {
+  const graph = new Map(ALL.map((f) => [f, deps(f).filter((d) => ALL.includes(d))]))
+  const cycles: string[] = []
+  const state = new Map<string, 'open' | 'done'>()
+  const walk = (f: string, path: string[]) => {
+    if (state.get(f) === 'done') return
+    if (state.get(f) === 'open') return void cycles.push([...path.slice(path.indexOf(f)), f].join(' → '))
+    state.set(f, 'open')
+    for (const d of graph.get(f)!) walk(d, [...path, f])
+    state.set(f, 'done')
+  }
+  for (const f of ALL) walk(f, [])
+  expect(cycles, 'общий тип или функцию — в отдельный модуль, который импортируют оба (как exercise.ts, view.ts)').toEqual([])
+})
+
+test('зависимости приложения — закрытый список: новая — решением, а не попутно', () => {
+  const pkg = JSON.parse(text('package.json')) as { dependencies: Record<string, string> }
+  // меняя список, допиши причину в docs/app.md, «Сторожа»; пакет проверь: есть ли он на npm и тот ли это
+  expect(Object.keys(pkg.dependencies).sort()).toEqual(['react', 'react-dom', 'sql.js', 'ts-fsrs'])
 })
 
 // docs/app.md, «Настройки»: одна точка правды — описание core/settings.ts, хранилище ui/prefs.ts. Весь src/**, кроме тестов.
-// Литералы-повторы (`?? 10`, `useState(20)`) так не поймать — их ловит ревью.
 test('настройки: localStorage — только ui/prefs.ts; значения по умолчанию и разбор — только через описание', () => {
-  const all = files('src')
-  const text = (f: string) => readFileSync(f, 'utf8')
-  const ls = all.filter((f) => /\b(localStorage|sessionStorage)\b/.test(text(f)) && !f.endsWith('ui/prefs.ts'))
+  const ls = ALL.filter((f) => /\b(localStorage|sessionStorage)\b/.test(text(f)) && !f.endsWith('ui/prefs.ts'))
   // значение по умолчанию из описания берёт только оно само: ни DEFAULTS, ни SPEC.x.def снаружи
-  const defs = all.filter((f) => /\bDEFAULTS\b|\.def\b/.test(text(f)) && !f.endsWith('core/settings.ts'))
+  const defs = ALL.filter((f) => /\bDEFAULTS\b|\.def\b/.test(text(f)) && !f.endsWith('core/settings.ts'))
   // из описания снаружи — только списки значений и типы; parse — только хранилищу
-  const bad = all.flatMap((f) =>
+  const bad = ALL.flatMap((f) =>
     f.endsWith('core/settings.ts')
       ? []
       : [...text(f).matchAll(/import\s+(type\s+)?(\*\s+as\s+\w+|\{([^}]*)\})\s+from\s+'[^']*\/settings(\.ts)?'/g)].flatMap((m) => {
@@ -53,6 +135,23 @@ test('настройки: localStorage — только ui/prefs.ts; значе�
         }),
   )
   expect({ ls, defs, bad }).toEqual({ ls: [], defs: [], bad: [] })
+})
+
+// Очевидные повторы умолчаний литералом: имя настройки и её значение в одной строке после ?? || = : или ( —
+// `p.size ?? 10`, `const SIZE = 10`, `perDay: 20`, `const [size, setSize] = useState(10)`. Без имени в строке
+// (`useState(20)` под другим именем) не видно — это ловит ревью. level, topic, vary — значения предметные (A1, phrase),
+// их литералы законны; флаги true/false — слишком общие.
+test('настройки: значение не повторяется литералом рядом с именем настройки', () => {
+  const keys = ['perDay', 'size', 'scheme'] as const
+  const bad = ALL.filter((f) => f !== 'src/core/settings.ts').flatMap((f) =>
+    keys.flatMap((k) => {
+      const names = [k, k.replace(/[A-Z]/g, (c) => `_${c}`).toUpperCase()]
+      const vals = SPEC[k].xs.map((v) => (typeof v === 'number' ? `${v}\\b` : `'${v}'`))
+      const re = new RegExp(`(?<![-\\w])(${names.join('|')})(?![-\\w])[^\\n]*?(\\?\\?|\\|\\||=|:|\\()\\s*(${vals.join('|')})`)
+      return code(f).split('\n').filter((l) => re.test(l)).map((l) => `${f}: ${l.trim()}`)
+    }),
+  )
+  expect(bad, 'значение — из prefs() / usePrefs() или параметром; по умолчанию — только SPEC в core/settings.ts').toEqual([])
 })
 
 test('настройки: ядро получает их параметрами без своих значений по умолчанию', async () => {
