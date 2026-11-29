@@ -2,7 +2,7 @@
 // не слова: неправильные формы на экран не выводятся никогда.
 import { LABEL, type Parse, type Pl, parse, right, typeLabel, typesFor } from '../../core/exercises/plural.ts'
 import { spoken } from '../../core/text.ts'
-import { ARTICLE, type Noun } from '../../core/types.ts'
+import { ARTICLE, type How, type Noun } from '../../core/types.ts'
 import { NounForms } from '../answer/NounForms.tsx'
 import type { Note, View } from '../answer/view.ts'
 
@@ -27,8 +27,8 @@ function shown(w: Noun, a: Pl | null): [string, Parse] {
 }
 
 // форма в разборе: при верном ответе — совпавшая с ним, иначе первая; null — множественного нет
-function form(w: Noun, given: Pl | null): [string, Parse] | null {
-  return w.plural.length === 0 ? null : shown(w, given !== null && right(w, given) ? given : null)
+function form(w: Noun, given: Pl | null, how: How): [string, Parse] | null {
+  return w.plural.length === 0 ? null : shown(w, given !== null && right(w, given, how) ? given : null)
 }
 
 // форма с выделенными изменёнными буквами: умлаут и окончание
@@ -65,10 +65,10 @@ export const plural: View<Pl, Noun> = {
   ask: () => 'die …?',
   // в пропуске — форма из фразы цветом множественного; какое слово — под фразой: в пропуске его нет
   phrase: { fill: () => 'pl', cue: (w) => `${ARTICLE[w.gender[0]!]} ${w.lemma}` },
-  facts: (w, got) => {
+  facts: (w, got, _q, h) => {
     const given = got[0] ?? null
-    const ok = given !== null && right(w, given)
-    const pl = form(w, given)
+    const ok = given !== null && right(w, given, h)
+    const pl = form(w, given, h)
     if (!pl)
       return {
         forms: <NounForms word={w} />,
@@ -97,6 +97,7 @@ export const plural: View<Pl, Noun> = {
       },
     }
   },
-  said: (w, given) => spoken(w, form(w, given)?.[0]),
+  // озвучка — после ответа любой подачей; во фразе звучит сама фраза (Lesson), здесь — основная
+  said: (w, given) => spoken(w, form(w, given, 'word')?.[0]),
   summary: (w) => <NounForms word={w} />,
 }

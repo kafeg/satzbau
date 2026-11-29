@@ -17,7 +17,7 @@ export const gender: View<G, Noun> = {
   art,
   ask: () => null,
   phrase: { fill: (w, given) => art(w, given)!, cue: () => null },
-  board: { title: 'Разложи по артиклям', tag: (n) => `${n} слов`, place: 'before', row: (w) => w.lemma, said: (w) => `${ARTICLE[w.gender[0]!]} ${w.lemma}` },
+  board: { title: 'Разложи по артиклям', tag: (n) => `${n} слов`, place: 'before', row: (w) => w.lemma, sub: (w) => w.ru, said: (w) => `${ARTICLE[w.gender[0]!]} ${w.lemma}` },
   facts: (w) => {
     const [g, ...also] = w.gender
     return {

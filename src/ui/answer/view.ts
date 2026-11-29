@@ -1,7 +1,7 @@
 // Контракт экрана упражнения для общих частей (docs/app.md, «Экран ответа»): что общим частям нужно от упражнения.
 // Реализуют ui/exercises/<Id>.tsx, собирает реестр ui/exercises/index.ts; общие части знают только этот файл.
 import type { ReactNode } from 'react'
-import type { Word } from '../../core/types.ts'
+import type { How, Word } from '../../core/types.ts'
 import type { Tone } from './Art.tsx'
 import type { Place } from './Board.tsx'
 import type { Option } from './Choices.tsx'
@@ -30,13 +30,14 @@ export type View<A = never, W extends Word = Word> = {
   // спрашиваем, под фразой («der Hund»), если его не видно во фразе
   phrase?: { fill(w: W, given: A): Tone; cue(w: W): string | null }
   // раскладка, если она есть у упражнения: заголовок (null — карточка слова), метка «повтор · 6 слов», где ответ
-  // относительно строки, подпись строки и её текст для озвучки — по слову и вопросу строки
-  board?: { title: string | null; tag(n: number): string; place: Place; row(w: W, q?: string): string; said(w: W, q?: string): string }
+  // относительно строки, подпись строки, мелкая строка под ней (перевод: омонимы Band, See, Leiter) и текст для озвучки
+  board?: { title: string | null; tag(n: number): string; place: Place; row(w: W, q?: string): string; sub(w: W): string | null; said(w: W, q?: string): string }
   // got и q — ответы и вопрос разбора карточки из lesson.results (у «все лица» — неверные строки и первое неверное лицо,
   // а если все верны — все и первое)
-  facts(w: W, got: A[], q?: string): Facts
+  // how — подача: во фразе верен только ответ о форме из пропуска (Exercise.check)
+  facts(w: W, got: A[], q: string | undefined, how: How): Facts
   // те же формы, что в facts, простым текстом для озвучки: «der Tisch, die Tische», «du fährst»
   said(w: W, given: A | null): string
-  // слово в итоге урока (перевод под ним дописывает итог)
-  summary(w: W): ReactNode
+  // слово в итоге урока (перевод под ним дописывает итог); q — вопрос ошибки (у спряжения — лицо: «du fährst»)
+  summary(w: W, q?: string): ReactNode
 }

@@ -61,11 +61,11 @@ test('у безличного — только лица из фраз (Verb.aske
 })
 
 test('проверка — по форме лица: оба варианта засчитываются, форма другого лица — нет', () => {
-  expect(conj.check(BACKEN, { p: '2s', f: 'backst' })).toBe(true)
-  expect(conj.check(BACKEN, { p: '2s', f: 'bäckst' })).toBe(true)
-  expect(conj.check(FAHREN, { p: '2s', f: 'fahrt' })).toBe(false)
+  expect(conj.check(BACKEN, { p: '2s', f: 'backst' }, 'word')).toBe(true)
+  expect(conj.check(BACKEN, { p: '2s', f: 'bäckst' }, 'word')).toBe(true)
+  expect(conj.check(FAHREN, { p: '2s', f: 'fahrt' }, 'word')).toBe(false)
   // wir и sie одной формой: верна для обоих
-  expect(conj.check(FAHREN, { p: '3p', f: 'fahren' })).toBe(true)
+  expect(conj.check(FAHREN, { p: '3p', f: 'fahren' }, 'word')).toBe(true)
   expect(conj.key({ p: '2s', f: 'fährst' })).toBe('2s:fährst')
 })
 

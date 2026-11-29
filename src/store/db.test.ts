@@ -197,7 +197,7 @@ test('спряжение: все глаголы курса с формами; в
 })
 
 test('порядок новых спряжения: частые сильные — в первых уроках, а не после всех слабых', () => {
-  const fresh = overview(pool(data.words, 'A1'), [conj], empty(), Date.now(), DEFAULTS.perDay).fresh.map((c) => c.word.lemma)
+  const fresh = overview(pool(data.words, 'A1'), data.words, [conj], empty(), Date.now(), DEFAULTS.perDay).fresh.map((c) => c.word.lemma)
   expect(fresh.slice(0, 2)).toEqual(['sein', 'haben'])
   expect(fresh.indexOf('fahren')).toBeLessThan(45)
   expect(fresh.indexOf('essen')).toBeLessThan(75)

@@ -9,8 +9,11 @@ export function level(share: number): Level {
   return 'редко'
 }
 
-// 0.874 → «87%», 0.996 → «99.6%»: десятые — только когда целые прячут разницу с 100%
+// 0.874 → «87%», 0.996 → «99,6%», 0.99955 → «99,9%» (docs/rules.md): вниз, «100%» — только у 100%;
+// десятые — только когда целые прячут разницу с 100%; запятая, как в русском
 export function percent(share: number): string {
   const p = share * 100
-  return p >= 99 && p < 100 ? `${p.toFixed(1)}%` : `${Math.floor(p)}%`
+  if (p >= 100) return '100%'
+  const t = p >= 99 ? Math.floor(p * 10) / 10 : Math.floor(p)
+  return `${String(t).replace('.', ',')}%`
 }

@@ -10,7 +10,8 @@ export type Exercise<A = never, W extends Word = Noun> = {
   // часть речи: раздел главной
   pos: W['pos']
   fits(w: Word): w is W
-  check(w: W, a: A): boolean
+  // how — подача: во фразе с пропуском верен только ответ о форме, что стоит в пропуске (у множественного — plural[0])
+  check(w: W, a: A, how: How): boolean
   key(a: A): string
   // подачи (docs/app.md, «Подача»), первая — основная
   hows: How[]

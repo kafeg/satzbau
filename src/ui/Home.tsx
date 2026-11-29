@@ -1,7 +1,8 @@
 // Главная — «Занятие»: что учим (уровень и тема одной кнопкой), смешанный урок и упражнения по отдельности.
 import type { AnyExercise } from '../core/exercises/exercise.ts'
 import { exercise } from '../core/exercises/index.ts'
-import { type Overview, freshToday } from '../core/lesson.ts'
+import { type Overview, freshToday, upcoming } from '../core/lesson.ts'
+import { plural } from '../core/text.ts'
 import type { Level, Word } from '../core/types.ts'
 import { Dot, GearIcon, ProgressIcon } from './Nav.tsx'
 
@@ -15,6 +16,8 @@ type Props = {
   // выбрана тема: она отбирает только существительные — у других разделов подпись «без темы»
   themed: boolean
   ov: Overview
+  // настройка «Карточек в уроке»: по ней — состав ближайшего урока в подписи
+  size: number
   // по упражнению отдельно: строки под «Заниматься»
   each: [AnyExercise, Overview][]
   onPick: () => void
@@ -27,6 +30,12 @@ type Props = {
   updated: string | null
 }
 
+// состав урока, который начнёт кнопка: «урок: 12 повторов · 3 новых»
+export function lessonOf(n: { due: number; fresh: number }): string {
+  const parts = [n.due > 0 && `${n.due} ${plural(n.due, ['повтор', 'повтора', 'повторов'])}`, n.fresh > 0 && `${n.fresh} ${plural(n.fresh, ['новое', 'новых', 'новых'])}`]
+  return `урок: ${parts.filter(Boolean).join(' · ')}`
+}
+
 export function Brand() {
   return (
     <span className="brand">
@@ -35,11 +44,12 @@ export function Brand() {
   )
 }
 
-export function Home({ level, theme, themed, ov, each, onPick, onProgress, onSettings, dot, onStart, updated }: Props) {
+export function Home({ level, theme, themed, ov, size, each, onPick, onProgress, onSettings, dot, onStart, updated }: Props) {
   const due = ov.due.length
   const fresh = freshToday(ov)
   const { learned, learning, untouched } = ov.words
   const more = Math.min(EXTRA, ov.fresh.length)
+  const next = upcoming(ov, size, 0)
 
   return (
     <main className="home with-bar">
@@ -64,8 +74,9 @@ export function Home({ level, theme, themed, ov, each, onPick, onProgress, onSet
         <button className="cta" onClick={() => onStart(0)}>
           <span>
             <span className="cta-title">Заниматься</span>
-            <span className="cta-sub">
-              {due} к повтору · {fresh} новых
+            <span className="cta-sub">{lessonOf(next)}</span>
+            <span className="cta-day">
+              к повтору {due} · новых сегодня ещё {fresh}
             </span>
           </span>
           {due > 0 && <span className="badge">{due}</span>}
@@ -101,7 +112,7 @@ export function Home({ level, theme, themed, ov, each, onPick, onProgress, onSet
             const empty = d + f + extra === 0
             const sub =
               d + f > 0
-                ? `${d} к повтору · ${f} новых`
+                ? lessonOf(upcoming(o, size, 0))
                 : extra > 0
                   ? `на сегодня всё · взять ещё ${extra} новых`
                   : ex.after && o.words.untouched > 0

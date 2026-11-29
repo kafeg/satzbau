@@ -38,3 +38,15 @@ export function cards(l: Lesson): Card[] {
 export function firstTry(l: Lesson): number {
   return cards(l).length - l.wrong.length
 }
+
+// Счётчик урока — по карточкам, как настройка «Карточек в уроке» и итог (docs/app.md, «Подача»): from–to — карточки
+// шага (у раскладки из шести слов — шесть), total — карточек в уроке; потом повторы ошибок по одной. share — полоса
+export type Count = { from: number; to: number; total: number; retry: boolean; share: number }
+export function count(l: Lesson): Count {
+  const size = (ss: Step[]) => ss.reduce((n, s) => n + s.cards.length, 0)
+  const base = l.steps.filter((s) => !s.retry).length
+  const share = size(l.steps.slice(0, l.i)) / Math.max(1, size(l.steps))
+  if (l.i >= base) return { from: l.i - base + 1, to: l.i - base + 1, total: l.steps.length - base, retry: true, share }
+  const before = size(l.steps.slice(0, l.i))
+  return { from: before + 1, to: before + (l.steps[l.i]?.cards.length ?? 1), total: cards(l).length, retry: false, share }
+}

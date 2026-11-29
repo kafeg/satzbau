@@ -35,6 +35,8 @@ type Props = {
   tag: ReactNode
   head: ReactNode
   rows: string[]
+  // мелкая строка под подписью строки (перевод), null — нет
+  subs: (string | null)[]
   place: Place
   options: Option[]
   // верен ли вариант i для строки k
@@ -47,7 +49,7 @@ type Props = {
   onAnswer: (picks: number[]) => void
 }
 
-export function Board({ tag, head, rows, place, options, right, done, keep, said, onAnswer }: Props) {
+export function Board({ tag, head, rows, subs, place, options, right, done, keep, said, onAnswer }: Props) {
   const [picks, setPicks] = useState<(number | null)[]>(() => rows.map(() => null))
   const [sel, setSel] = useState(0)
   const cur = done ? -1 : sel
@@ -72,6 +74,7 @@ export function Board({ tag, head, rows, place, options, right, done, keep, said
     const good = options.findIndex((_, i) => right(k, i))
     const bad = done && p !== null && !right(k, p)
     const cls = k === cur ? 'cur' : p === null ? 'empty' : bad ? 'bad' : done ? 'ok' : 'got'
+    const sub = subs[k] ? <small className="bsub">{subs[k]}</small> : null
     let col: ReactNode = label
     let rest: ReactNode = p === null ? gap : answer(p)
     const wide = bad && twoFloors(place, labels[p]!, labels[good]!)
@@ -79,7 +82,7 @@ export function Board({ tag, head, rows, place, options, right, done, keep, said
     if (place === 'before') {
       // артикль: верный в колонке, твой зачёркнут левее
       col = p === null ? gap : bad ? <><s className="strike">{options[p]!.label}</s>{answer(good)}</> : answer(p)
-      rest = label
+      rest = <span className="bw">{label}{sub}</span>
     } else if (bad) {
       // форма: твой в колонке, верный правее; длинная — под ним
       rest = <><s className="strike">{options[p]!.label}</s><span className="fix">{options[good]!.label}</span></>

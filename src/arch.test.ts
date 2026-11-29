@@ -158,5 +158,5 @@ test('настройки: значение не повторяется лите�
 test('настройки: ядро получает их параметрами без своих значений по умолчанию', async () => {
   const { overview, build, steps } = await import('./core/lesson.ts')
   // Function.length — число параметров до первого со значением по умолчанию
-  expect([overview.length, build.length, steps.length]).toEqual([5, 3, 5])
+  expect([overview.length, build.length, steps.length]).toEqual([6, 3, 5])
 })

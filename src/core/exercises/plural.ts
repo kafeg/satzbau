@@ -1,6 +1,6 @@
 // Упражнение «Множественное число» (docs/ex-plural.md): тип формы — окончание и умлаут.
 import { NO_PLURAL } from '../text.ts'
-import type { Noun, Word } from '../types.ts'
+import type { How, Noun, Word } from '../types.ts'
 import type { Exercise } from './exercise.ts'
 
 export type Ending = 'e' | 'er' | 'en' | 's' | ''
@@ -71,9 +71,12 @@ export function parse(lemma: string, form: string): Parse | null {
   return null
 }
 
-export function right(w: Noun, a: Pl): boolean {
+// формы, тип которых засчитывается: во фразе с пропуском — только форма пропуска plural[0] (tools/clozes.py), иначе любая
+export const counted = (w: Noun, how: How) => (how === 'phrase' ? w.plural.slice(0, 1) : w.plural)
+
+export function right(w: Noun, a: Pl, how: How): boolean {
   if (a.end === null || w.plural.length === 0) return a.end === null && w.plural.length === 0
-  return w.plural.some((f) => {
+  return counted(w, how).some((f) => {
     const p = parse(w.lemma, f)
     return p !== null && p.end === a.end && p.uml === a.uml
   })

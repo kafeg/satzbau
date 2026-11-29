@@ -35,20 +35,28 @@ test('слово без множественного спрашивается, �
   const obst = noun('Obst', ['n'], { plural: [] })
   const tisch = noun('Tisch', ['m'], { plural: ['Tische'] })
   expect(plural.fits(obst)).toBe(true)
-  expect(right(obst, SINGULAR)).toBe(true)
-  expect(right(obst, { uml: false, end: 'e' })).toBe(false)
-  expect(right(tisch, SINGULAR)).toBe(false)
+  expect(right(obst, SINGULAR, 'word')).toBe(true)
+  expect(right(obst, { uml: false, end: 'e' }, 'word')).toBe(false)
+  expect(right(tisch, SINGULAR, 'word')).toBe(false)
   expect(typesFor('Tisch').at(-1)).toEqual(SINGULAR)
   expect(plural.key(SINGULAR)).toBe('none')
 })
 
 test('засчитывается тип любой формы из списка', () => {
   const konto = noun('Konto', ['n'], { plural: ['Kontos', 'Konten'] })
-  expect(right(konto, { uml: false, end: 's' })).toBe(true)
-  expect(right(konto, { uml: false, end: 'en' })).toBe(false) // Konten — не по типу -(e)n от Konto
+  expect(right(konto, { uml: false, end: 's' }, 'word')).toBe(true)
+  expect(right(konto, { uml: false, end: 'en' }, 'word')).toBe(false) // Konten — не по типу -(e)n от Konto
   const zahn = noun('Zahn', ['m'], { plural: ['Zähne'] })
-  expect(right(zahn, { uml: true, end: 'e' })).toBe(true)
-  expect(right(zahn, { uml: false, end: 'e' })).toBe(false)
+  expect(right(zahn, { uml: true, end: 'e' }, 'word')).toBe(true)
+  expect(right(zahn, { uml: false, end: 'e' }, 'word')).toBe(false)
+})
+
+test('во фразе с пропуском засчитывается только тип формы из пропуска (plural[0]), в основной подаче — любой', () => {
+  const stock = noun('Stock', ['m'], { plural: ['Stöcke', 'Stocks'] })
+  expect(right(stock, { uml: false, end: 's' }, 'word')).toBe(true)
+  expect(right(stock, { uml: false, end: 's' }, 'phrase')).toBe(false)
+  expect(right(stock, { uml: true, end: 'e' }, 'phrase')).toBe(true)
+  expect(plural.check(stock, { uml: false, end: 's' }, 'phrase')).toBe(false)
 })
 
 test('умлаут возможен только при a, o, u в основе', () => {

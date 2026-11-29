@@ -1,17 +1,17 @@
 // Карточка слова в разборе: формы → карточка объяснения (простыми словами, метка класса, потом правило) → пример.
 // Всегда в этом порядке и одинаково при верном и неверном ответе; пример не показываем, если фраза уже на экране.
-import type { Word } from '../../core/types.ts'
+import type { How, Word } from '../../core/types.ts'
 import type { Data } from '../../store/db.ts'
 import type { View } from './view.ts'
 import { Example } from './Example.tsx'
 import { Rule } from './Rule.tsx'
 
 // field — поле подсказки карточки (lesson.fieldOf: «gender», «pres:2s»); got и q — ответы и вопрос разбора
-// (lesson.results); phrase — фраза задания на экране
-type Props = { view: View<unknown, Word>; field: string; word: Word; got: unknown[]; q?: string; data: Data; phrase: boolean }
+// (lesson.results); how — подача шага; phrase — фраза задания на экране
+type Props = { view: View<unknown, Word>; field: string; word: Word; got: unknown[]; q?: string; how: How; data: Data; phrase: boolean }
 
-export function WordFacts({ view, field, word, got, q, data, phrase }: Props) {
-  const f = view.facts(word, got, q)
+export function WordFacts({ view, field, word, got, q, how, data, phrase }: Props) {
+  const f = view.facts(word, got, q, how)
   const hint = f.rule ? data.hint(word.id, field) : null
   // одно объяснение — одна карточка: сначала простыми словами, под ним метка и правило
   const lead = f.note?.text ?? null

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { type Result, type Step, fieldOf, questions, results } from '../core/lesson.ts'
 import type { How } from '../core/types.ts'
-import { type Lesson as L, answer, current, next } from '../core/run.ts'
+import { type Lesson as L, answer, count, current, next } from '../core/run.ts'
 import type { Answer } from '../core/types.ts'
 import type { Data } from '../store/db.ts'
 import { AnswerPanel } from './answer/AnswerPanel.tsx'
@@ -15,10 +15,11 @@ import { WordFacts } from './answer/WordFacts.tsx'
 import { WordPrompt } from './answer/WordPrompt.tsx'
 import { viewOf } from './exercises/index.ts'
 
-// «3 / 10» по основным шагам, потом «повтор 1 / 2» по вернувшимся ошибкам
-function count(l: L): string {
-  const base = l.steps.filter((s) => !s.retry).length
-  return l.i < base ? `${l.i + 1} / ${base}` : `повтор ${l.i - base + 1} / ${l.steps.length - base}`
+// «3 / 15» по карточкам, у раскладки «3–8 / 15»; потом «повтор 1 / 2» по вернувшимся ошибкам
+function counter(l: L): string {
+  const c = count(l)
+  const at = c.from === c.to ? `${c.from}` : `${c.from}–${c.to}`
+  return `${c.retry ? 'повтор ' : ''}${at} / ${c.total}`
 }
 
 // Один признак подачи на весь экран ответа: несут ли кнопки ответ после ответа. Несут («ты», «верно»: основная,
@@ -99,9 +100,9 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
           ×
         </button>
         <div className="progress" aria-hidden>
-          <i style={{ width: `${(lesson.i / lesson.steps.length) * 100}%` }} />
+          <i style={{ width: `${count(lesson).share * 100}%` }} />
         </div>
-        <span className="count">{count(lesson)}</span>
+        <span className="count">{counter(lesson)}</span>
       </header>
 
       {board ? (
@@ -120,9 +121,10 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
             )
           }
           rows={qs.map((x) => board.row(x.card.word, x.q))}
+          subs={qs.map((x) => board.sub(x.card.word))}
           place={board.place}
           options={options}
-          right={(k, i) => qs[k]!.card.ex.check(qs[k]!.card.word, optionsOf(k)[i]!.a)}
+          right={(k, i) => qs[k]!.card.ex.check(qs[k]!.card.word, optionsOf(k)[i]!.a, step.how)}
           done={!!given}
           keep={keep}
           said={qs.map((x) => board.said(x.card.word, x.q)).join(', ')}
@@ -146,7 +148,7 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
               options={options}
               chosen={mine === null ? null : at(mine)}
               // верный ответ засчитан — это нажатая; иначе первая подходящая (у слова с двумя родами верен любой)
-              right={mine === null ? null : given!.res[0]!.ok ? at(mine) : options.findIndex((o) => card.ex.check(card.word, o.a))}
+              right={mine === null ? null : given!.res[0]!.ok ? at(mine) : options.findIndex((o) => card.ex.check(card.word, o.a, step.how))}
               onPick={pick}
             />
           )}
@@ -165,6 +167,7 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
               word={r.card.word}
               got={r.got}
               q={r.q}
+              how={step.how}
               data={data}
               phrase={!!cloze}
             />

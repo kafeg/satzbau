@@ -22,11 +22,21 @@ export type Overview = {
   words: { learned: number; learning: number; untouched: number }
 }
 
-// perDay — новых в день на все упражнения вместе (настройка, как «новых карточек в день» у Anki)
-export function overview(pool: Word[], exs: AnyExercise[], m: Memory, now: number, perDay: number): Overview {
+// pool — слова выбора (уровень и тема): новые и числа слов; all — все слова базы: повторы идут из всех начатых
+// карточек на любом уровне и в любой теме (docs/app.md, «Урок», п. 2). perDay — новых в день на все упражнения вместе
+// (настройка, как «новых карточек в день» у Anki)
+export function overview(pool: Word[], all: Word[], exs: AnyExercise[], m: Memory, now: number, perDay: number): Overview {
   const due: [number, Card][] = []
   const queues = new Map<AnyExercise, Card[]>(exs.map((ex) => [ex, []]))
   const words = { learned: 0, learning: 0, untouched: 0 }
+  const inPool = new Set(pool.map((w) => w.id))
+  for (const word of all) {
+    if (inPool.has(word.id)) continue
+    for (const ex of exs) {
+      const d = ex.fits(word) ? dueIn(m, ex.id, word.id, now) : null
+      if (d !== null && d <= 0) due.push([d, { ex, word, fresh: false }])
+    }
+  }
   for (const word of pool) {
     const mine = exs.filter((ex) => ex.fits(word))
     if (mine.length === 0) continue
@@ -63,6 +73,13 @@ export function overview(pool: Word[], exs: AnyExercise[], m: Memory, now: numbe
 // Сколько новых войдёт в уроки сегодня: общий лимит на все упражнения.
 export function freshToday(o: Overview): number {
   return Math.min(o.fresh.length, o.left)
+}
+
+// состав ближайшего урока: столько повторов и новых соберёт build с теми же настройками (подпись на главной)
+export function upcoming(o: Overview, size: number, extra: number): { due: number; fresh: number } {
+  const cs = build(o, size, () => 0, extra)
+  const fresh = cs.filter((c) => c.fresh).length
+  return { due: cs.length - fresh, fresh }
 }
 
 // size — карточек в уроке (настройка); extra > 0 — «ещё N новых» сверх дневного лимита, когда повторять нечего.
@@ -147,7 +164,7 @@ export function results(s: Step, as: unknown[]): Result[] {
   const qs = questions(s)
   return s.cards.map((card) => {
     const mine = qs.map((x, k) => [x, as[k]] as const).filter(([x]) => x.card === card)
-    const bad = mine.filter(([, a]) => !card.ex.check(card.word, a))
+    const bad = mine.filter(([, a]) => !card.ex.check(card.word, a, s.how))
     const ok = bad.length === 0
     const given = mine.length === 1 ? card.ex.key(mine[0]![1]) : bad.map(([, a]) => card.ex.key(a)).join(SEP)
     const show = ok ? mine : bad

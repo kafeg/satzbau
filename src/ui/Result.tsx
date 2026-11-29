@@ -25,7 +25,7 @@ export function Result({ lesson, mem, now, onMore, onHome }: Props) {
               return (
                 <li key={`${c.ex.id} ${c.word.id}`} className="mistake">
                   <span className="what">
-                    <span>{viewOf(c.ex.id).summary(c.word)}</span>
+                    <span>{viewOf(c.ex.id).summary(c.word, c.q)}</span>
                     {c.word.ru && <span className="sub">{c.word.ru}</span>}
                   </span>
                   <span className="when">{when(days(c))}</span>

@@ -5,10 +5,11 @@ import { overview } from '../core/lesson.ts'
 import { pool } from '../core/pool.ts'
 import type { Memory } from '../core/srs.ts'
 import { plural } from '../core/text.ts'
-import { LEVELS, type Level, type Noun, type Theme } from '../core/types.ts'
+import { LEVELS, type Level, type Theme, type Word } from '../core/types.ts'
 
 type Props = {
-  nouns: Noun[]
+  // все слова базы, как у главной: числа слов те же, что там (вместе с глаголами)
+  words: Word[]
   themes: Theme[]
   level: Level
   mem: Memory
@@ -22,9 +23,13 @@ type Props = {
   onBack: () => void
 }
 
-export function Pick({ nouns, themes, level, now, mem, perDay, theme, onLevel, onPick, onBack }: Props) {
-  // слова, у которых есть хоть одно упражнение, — как на главной
-  const words = (l: Level, t?: Theme) => overview(pool(nouns, l, t), EXERCISES, mem, now, perDay)
+export function Pick({ words: all, themes, level, now, mem, perDay, theme, onLevel, onPick, onBack }: Props) {
+  // слова, у которых есть хоть одно упражнение, — как на главной; повторы у «Все темы» — все, как бейдж главной,
+  // у темы — только в её словах
+  const words = (l: Level, t?: Theme) => {
+    const mine = pool(all, l, t)
+    return overview(mine, t ? mine : all, EXERCISES, mem, now, perDay)
+  }
   const count = (o: ReturnType<typeof words>) => o.words.learned + o.words.learning + o.words.untouched
   const levels = LEVELS.map((l) => [l, words(l)] as const)
   const at = LEVELS.indexOf(level)

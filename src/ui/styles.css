@@ -468,6 +468,15 @@ button.exr:not(:disabled):active {
   color: var(--text-2);
 }
 
+/* итог за день под составом урока — мельче и тише */
+.cta-day {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--fs-caption);
+  color: var(--on-inverse-2);
+  opacity: 0.8;
+}
+
 .badge {
   flex: none;
   min-width: 28px;
@@ -771,6 +780,21 @@ button.exr:not(:disabled):active {
 .brow > .v {
   flex-wrap: wrap;
   column-gap: 8px;
+}
+
+/* слово строки и перевод под ним мелко: омонимы раскладки (Band, See, Leiter) однозначны */
+.brow .bw {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brow .bsub {
+  font: 400 var(--fs-caption) / 1.2 var(--sans);
+  color: var(--text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* пустое место — светлая полоска, текущее — тёмная */

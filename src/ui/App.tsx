@@ -72,10 +72,11 @@ export function App() {
     const lv = new Map(data?.words.map((w) => [w.id, w.level]))
     return (id: string) => [of.get(id), lv.get(id)].filter(Boolean).join(' · ')
   }, [data])
-  const ov = useMemo(() => overview(words, EXERCISES, mem ?? empty(), at, p.perDay), [words, mem, at, p.perDay])
+  const all = useMemo(() => data?.words ?? [], [data])
+  const ov = useMemo(() => overview(words, all, EXERCISES, mem ?? empty(), at, p.perDay), [words, all, mem, at, p.perDay])
   const each = useMemo(
-    () => EXERCISES.map((ex) => [ex, overview(words, [ex], mem ?? empty(), at, p.perDay)] as [AnyExercise, Overview]),
-    [words, mem, at, p.perDay],
+    () => EXERCISES.map((ex) => [ex, overview(words, all, [ex], mem ?? empty(), at, p.perDay)] as [AnyExercise, Overview]),
+    [words, all, mem, at, p.perDay],
   )
 
   // подачи урока: для «во фразе» нужна фраза с пропуском по полю упражнения (docs/app.md, «Подача»)
@@ -141,7 +142,7 @@ export function App() {
   if (screen.k === 'pick')
     return (
       <Pick
-        nouns={data.nouns}
+        words={data.words}
         themes={data.themes}
         level={level}
         now={at}
@@ -178,7 +179,7 @@ export function App() {
         now={at}
         onMore={() => {
           const exs = EXERCISES.filter((ex) => !screen.only || ex.id === screen.only)
-          const cards = build(overview(words, exs, mem, Date.now(), p.perDay), p.size, Math.random)
+          const cards = build(overview(words, all, exs, mem, Date.now(), p.perDay), p.size, Math.random)
           setScreen(cards.length > 0 ? { k: 'lesson', lesson: lessonOf(cards), only: screen.only } : { k: 'home' })
         }}
         onHome={() => setScreen({ k: 'home' })}
@@ -227,6 +228,7 @@ export function App() {
         theme={title}
         themed={!!theme}
         ov={ov}
+        size={p.size}
         each={each}
         onPick={() => setScreen({ k: 'pick' })}
         onProgress={() => setScreen({ k: 'progress' })}

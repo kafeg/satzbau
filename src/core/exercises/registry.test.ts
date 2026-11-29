@@ -20,5 +20,5 @@ test('глагольное упражнение кладётся в реестр
   const fahren: Verb = { id: 'v:fahren', pos: 'verb', lemma: 'fahren', pres: [['fahre'], ['fährst'], ['fährt'], ['fahren'], ['fahrt'], ['fahren']],
     past: ['fuhr'], pp: ['gefahren'], aux: ['sein'], sep: false, imp: [['fahr'], ['fahrt'], ['fahren Sie']], refl: false, asked: null, ru: 'ехать', level: 'A1', freq: null, skip: {} }
   expect(all.filter((e) => e.fits(fahren)).map((e) => e.id)).toEqual(['conj', 'conj-test'])
-  expect(conj.check(fahren, 'fährst')).toBe(true)
+  expect(conj.check(fahren, 'fährst', 'word')).toBe(true)
 })

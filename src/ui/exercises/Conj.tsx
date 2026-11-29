@@ -84,7 +84,7 @@ export const conj: View<A, Verb> = {
   ask: (_, q) => (q ? `${ASK[q as Person]} …?` : null),
   // в пропуске — форма из фразы; какой глагол — под фразой
   phrase: { fill: () => 'v', cue: lemmaOf },
-  board: { title: null, tag: () => 'все лица', place: 'after', row: (_, q) => PRONOUN[q as Person], said: (w, q) => spoken(w, q as Person) },
+  board: { title: null, tag: () => 'все лица', place: 'after', row: (_, q) => PRONOUN[q as Person], sub: () => null, said: (w, q) => spoken(w, q as Person) },
   facts: (w, got, q) => {
     const ps = persons(w)
     const p = (q as Person | undefined) ?? got[0]?.p ?? ps[0]!
@@ -107,5 +107,6 @@ export const conj: View<A, Verb> = {
     }
   },
   said: (w, given) => spoken(w, given?.p ?? persons(w)[0]!),
-  summary: (w) => <span className="mono">{lemmaOf(w)}</span>,
+  // ошибка — с лицом и верной формой: «du fährst»
+  summary: (w, q) => <span className="mono">{q ? spoken(w, q as Person) : lemmaOf(w)}</span>,
 }

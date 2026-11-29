@@ -43,3 +43,19 @@ test('выучено — интервал от трёх недель', () => {
   expect(learned(m, 'gender', 'n:Tisch')).toBe(true)
   expect(xs.length).toBeGreaterThan(1)
 })
+
+test('ошибка у карточки с историей — повтор через 1–2 дня, не в тот же день (docs/app.md, «Повторы»)', () => {
+  // верно, верно, через 16 дней — неверно: FSRS даёт устойчивость ≈ 2 дня
+  let t = T0
+  const xs: Answer[] = []
+  for (const ok of [1, 1] as const) {
+    xs.push(a('n:Tisch', ok, t))
+    t += (dueIn(replay(xs), 'gender', 'n:Tisch', t) ?? 1) * DAY
+  }
+  const after = (gap: number) => dueIn(replay([...xs, a('n:Tisch', 0, t + gap * DAY)]), 'gender', 'n:Tisch', t + gap * DAY)
+  expect([after(0), after(4)]).toEqual([2, 2])
+  // первая ошибка — завтра
+  expect(dueIn(replay([a('n:Bett', 0)]), 'gender', 'n:Bett', T0)).toBe(1)
+  for (const g of [0, 1, 4, 10, 30]) expect(after(g)).toBeGreaterThanOrEqual(1)
+  for (const g of [0, 1, 4, 10, 30]) expect(after(g)).toBeLessThanOrEqual(2)
+})
