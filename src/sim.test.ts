@@ -8,8 +8,8 @@ import { expect, test } from 'vitest'
 import type { AnyExercise } from './core/exercises/exercise.ts'
 import { EXERCISES } from './core/exercises/index.ts'
 import { ORDER } from './core/exercises/gender.ts'
-import { chooses, right as plRight, typesFor, plural as plEx } from './core/exercises/plural.ts'
-import { type Card, type Question, type Step, arrange, build, fieldOf, freshToday, mainOf, overview, questions, results, steps, varyOf } from './core/lesson.ts'
+import { right as plRight, typesFor, plural as plEx } from './core/exercises/plural.ts'
+import { type Card, type Question, type Step, arrange, build, fieldOf, freshToday, overview, questions, results, steps, varyOf } from './core/lesson.ts'
 import { pool } from './core/pool.ts'
 import { answer, cards as lessonCards, count, current, done, next, start } from './core/run.ts'
 import { type Memory, apply, dueIn, empty, init, replay } from './core/srs.ts'
@@ -48,7 +48,7 @@ function simulate(data: Data, exercises: AnyExercise[] = EXERCISES, set: Pick<Pr
 
   // у каждого слова для каждого упражнения правильный ответ есть среди вариантов
   for (const w of data.nouns) {
-    if (plEx.fits(w) && chooses(w)) expect(typesFor(w.lemma).some((t) => plRight(w, t, 'word')), w.lemma).toBe(true)
+    if (plEx.fits(w)) expect(typesFor(w.lemma).some((t) => plRight(w, t, 'word')), w.lemma).toBe(true)
   }
 
   // ученик: сколько раз верно ответил по карточке
@@ -108,7 +108,7 @@ function simulate(data: Data, exercises: AnyExercise[] = EXERCISES, set: Pick<Pr
         if (ov.due.length >= 2 * set.size && cards.length !== set.size) issues.push(`d${d}: урок ${cards.length} при настройке ${set.size}`)
         for (const s of ss) {
           const [c] = s.cards
-          if (s.cards.some((x) => x.fresh) && s.how !== mainOf(c!)) issues.push(`d${d}: новое не основной подачей (${s.how})`)
+          if (s.cards.some((x) => x.fresh) && s.how !== c!.ex.hows[0]) issues.push(`d${d}: новое не основной подачей (${s.how})`)
           if (askOf(s.how) === 'phrase' && !data.cloze(c!.word.id, fieldOf(c!))) issues.push(`d${d}: phrase без фразы`)
           if (c!.ex.id === 'conj' && !c!.q) issues.push(`d${d}: у спряжения нет лица`)
           const words6 = s.cards.length === 6 && s.cards.every((x) => x.ex.id === 'gender')
@@ -136,7 +136,7 @@ function simulate(data: Data, exercises: AnyExercise[] = EXERCISES, set: Pick<Pr
           const wrongRow = new Map(s.cards.map((c) => [c, qs.findIndex((x) => x.card === c) + Math.floor(rnd() * qs.filter((x) => x.card === c).length)]))
           const as = qs.map((x, k) => reply(x, cardOk.get(x.card)! || wrongRow.get(x.card) !== k, s.how))
           const res = results(s, as)
-          if (s.retry && s.how !== mainOf(s.cards[0]!)) issues.push(`d${d}: повтор ошибки не основной подачей`)
+          if (s.retry && s.how !== s.cards[0]!.ex.hows[0]) issues.push(`d${d}: повтор ошибки не основной подачей`)
           if (s.retry && s.cards[0]!.ex.id === 'conj' && !s.cards[0]!.q) issues.push(`d${d}: повтор спряжения без лица`)
           if (!s.retry) {
             row[s.how] = (row[s.how] as number) + s.cards.length
@@ -186,8 +186,8 @@ test('ученик 120 дней', async () => {
   expect(journal.some((a) => a.ex === 'conj' && a.how === 'board')).toBe(true)
   expect(journal.some((a) => a.ex === 'conj' && a.how === 'phrase')).toBe(true)
   for (const ex of ['plural', 'conj']) for (const how of ['word+write', 'phrase+write', 'word+speak', 'phrase+speak']) expect(journal.some((a) => a.ex === ex && a.how === how), `${ex} ${how}`).toBe(true)
-  // Museum → Museen: только письмом, и новое тоже
-  expect(journal.filter((a) => a.ex === 'plural' && a.word === 'n:Museum').every((a) => texted(a.how!))).toBe(true)
+  // Museum → Museen: форма вне типов, во «Множественном» не спрашивается
+  expect(journal.some((a) => a.ex === 'plural' && a.word === 'n:Museum')).toBe(false)
   // после ошибки спряжения следующий ответ карточки — то же лицо
   const byCard = new Map<string, Answer[]>()
   for (const a of journal.filter((x) => x.ex === 'conj')) byCard.set(a.word, [...(byCard.get(a.word) ?? []), a])
@@ -220,8 +220,8 @@ test('ученик 120 дней с другими настройками: без
   SQL ??= await initSqlJs()
   const { journal, issues, days } = simulate(open(base()), EXERCISES, { perDay: 30, size: 20, vary: [], write: false, speak: false })
   expect(issues).toEqual([])
-  // без подач в повторах — только основная: кнопками, у формы вне типов (Museum) — письмом
-  expect(journal.every((a) => a.how === 'word' || (a.ex === 'plural' && a.how === 'word+write'))).toBe(true)
+  // без подач в повторах — только основная, кнопками
+  expect(journal.every((a) => a.how === 'word')).toBe(true)
   // новых в день — до 30 (сверх — только «ещё 10 новых»), урок — до 20 карточек и бывает больше 10
   expect(Math.max(...days.map((d) => d.fresh as number))).toBe(30)
   expect(Math.max(...days.map((d) => (d.cards as number) / Math.max(1, d.lessons as number)))).toBeGreaterThan(10)

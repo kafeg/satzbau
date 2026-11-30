@@ -23,16 +23,12 @@ test('пять типов окончаний и умлаут', () => {
   expect(t('Ergebnis', 'Ergebnisse')).toBe('e')
 })
 
-test('формы вне пяти типов не разбираются: слово спрашивается только письмом', () => {
+test('формы вне восьми типов не разбираются: слово не спрашивается — основная подача кнопками', () => {
   expect(t('Museum', 'Museen')).toBeNull()
   expect(t('Firma', 'Firmen')).toBeNull()
   expect(t('Werkstatt', 'Werkstätten')).toBeNull()
-  const museum = noun('Museum', ['n'], { plural: ['Museen'] })
-  expect(plural.fits(museum)).toBe(true)
-  expect(plural.chooses!(museum)).toBe(false)
-  expect(plural.chooses!(noun('Tisch', ['m'], { plural: ['Tische'] }))).toBe(true)
-  expect(plural.check(museum, plural.read!(museum, 'museen', undefined, 'word+write'), 'word+write')).toBe(true)
-  expect(plural.check(museum, plural.read!(museum, 'Museums', undefined, 'word+write'), 'word+write')).toBe(false)
+  expect(plural.fits(noun('Museum', ['n'], { plural: ['Museen'] }))).toBe(false)
+  expect(plural.fits(noun('Tisch', ['m'], { plural: ['Tische'] }))).toBe(true)
 })
 
 test('письмом: написанное читается в тип, проверка — по самой форме; во фразе — только plural[0]', () => {

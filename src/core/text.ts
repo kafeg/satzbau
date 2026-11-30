@@ -9,17 +9,18 @@ export const plain = (s: string) =>
   s.trim().replace(/\s+/g, ' ').toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
 export const same = (a: string, b: string) => plain(a) === plain(b)
 
-// Ответ голосом: распознанное без знаков препинания и кавычек — «Du fährst.» → «Du fährst»
-export const bare = (s: string) => s.replace(/[.,!?;:„“”"«»()]/g, ' ').replace(/\s+/g, ' ').trim()
+// Ответ голосом: распознанное без знаков — препинания, кавычек, тире, многоточия, % («Du fährst.» → «Du fährst»);
+// дефис внутри слова остаётся (E-Mail)
+export const bare = (s: string) =>
+  s.replace(/[^\p{L}\p{N}\s-]|(?<![\p{L}\p{N}])-|-(?![\p{L}\p{N}])/gu, ' ').replace(/\s+/g, ' ').trim()
 
-// во фразе сказана вся фраза — слово на месте пропуска; иначе — сказанное целиком (одна форма или что-то другое)
+// во фразе сказана вся фраза — слово на месте пропуска: слов столько же, сколько во фразе, соседние не сверяем
+// (распознавание путает wir и wie, пишет 4 вместо vier, а спрашиваем форму); иначе — сказанное целиком
 export function gapOf(de: string, gap: { text: string; nth: number }, said: string): string {
   const words = (x: string) => bare(x).split(' ').filter(Boolean)
   const at = words(around(de, gap.text, gap.nth)[0]).length
-  const want = words(de)
   const got = words(said)
-  const whole = got.length === want.length && got.every((w, i) => i === at || same(w, want[i]!))
-  return whole ? got[at]! : bare(said)
+  return got.length > 1 && got.length === words(de).length ? got[at]! : bare(said)
 }
 
 // буквы верного, которых в написанном нет (по общей подпоследовательности, без регистра): их подчёркиваем

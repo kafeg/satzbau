@@ -63,8 +63,9 @@ export const plural: View<Pl, Noun> = {
   options: (w) => typesFor(w.lemma).map((t) => ({ a: t, label: typeLabel(t), show: <Type p={t} /> })),
   art: (w) => w.gender[0]!,
   ask: () => 'die …?',
-  // в пропуске — форма из фразы цветом множественного; какое слово — под фразой: в пропуске его нет
-  phrase: { fill: () => 'pl', cue: (w) => `${ARTICLE[w.gender[0]!]} ${w.lemma}` },
+  // в пропуске — форма из фразы цветом множественного; под фразой — какое слово и что нужно мн. ч.: перевод бывает
+  // в ед. ч. («революционное время»), а письмом и голосом типов на кнопках не видно
+  phrase: { fill: () => 'pl', cue: (w) => `${ARTICLE[w.gender[0]!]} ${w.lemma}, мн. ч.` },
   facts: (w, got, _q, h) => {
     const given = got[0] ?? null
     const ok = given !== null && right(w, given, h)

@@ -19,8 +19,6 @@ export type Exercise<A = never, W extends Word = Noun> = {
   written?(w: W, q: string | undefined, how: How): string[]
   // написанное как ответ упражнения: по нему check и разбор («fahrt» у du — форма ihr)
   read?(w: W, text: string, q: string | undefined, how: How): A
-  // можно ли ответить кнопками у этого слова (нет — у Museum: форма вне типов); основная у него — первая подача письмом
-  chooses?(w: W): boolean
   // поле слова, о котором спрашиваем: по нему подсказка правила и фраза для пропуска (с вопросом показа — pres:2s)
   field: string
   // вопрос показа (Card.q; у спряжения — лицо): last — последний ответ карточки, r ∈ [0, 1) — случайность,

@@ -9,7 +9,9 @@
       глагола разметка путает Imperativ без «!» с Präsens («… steig an der nächsten Station um.» к er steigt um) —
       решить, не брать ли Imperativ и у существительного
 - [ ] Формы без помет в источниках, но редкие: melken — milkst, milkt (`dewikt` и `enwikt` без помет; основная melkst по
-      порядку dewikt, корпус мал: melkst 11, milkst 0); Milch — Milchen, Milche только «fachsprachlich» (не помета региона или возраста)
+      порядку dewikt, корпус мал: melkst 11, milkst 0); Milch — Milchen, Milche только «fachsprachlich» (не помета региона или возраста). Так же у ~40 несчитаемых A1:
+      Musik — Musiken, Polizei — Polizeien (все три словаря) — «kein Pl.» и написанное ед. ч. там ошибка; нужен признак
+      из источника (например, мн. ч. нет во фразах Tatoeba), а не правка руками
 - [ ] Глаголы, перевод проверить глазами: scheinen «светить» (казаться нет в словарях); B1 — значение уровня, как у A1 и A2
 - [ ] Различающий перевод у B1 и существительных (`verify`, предупреждение ru-same: 110 групп глаголов B1, 71 —
       существительных; у существительных часть — пары по роду: Kollege, Kollegin «коллега»)

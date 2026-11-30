@@ -1,6 +1,6 @@
 // Сборка урока (docs/app.md, «Урок»): сначала пора повторить, потом новые по порядку пула.
 import type { AnyExercise } from './exercises/exercise.ts'
-import { type Memory, dueIn, last, learned, reps, seen, startedTodayAll } from './srs.ts'
+import { type Memory, dueIn, last, learned, seen, startedTodayAll } from './srs.ts'
 import type { Prefs, Vary } from './settings.ts'
 import { type How, LEVELS, type Word, askOf, speaks, texted, writes } from './types.ts'
 
@@ -139,31 +139,24 @@ export function build(o: Overview, size: number, rnd: () => number, extra = 0): 
   return out
 }
 
-// ответить этой подачей у карточки можно: письмом и голосом — если есть верная форма (у «kein Pl.» нет), кнопками —
-// если упражнение их даёт этому слову (у Museum нет). Микрофон и распознавание заранее не проверяем: не сработали —
-// это видно на самой карточке
-export function answerable(how: How, c: Card): boolean {
-  return texted(how) ? (c.ex.written?.(c.word, c.q, how).length ?? 0) > 0 : (c.ex.chooses?.(c.word) ?? true)
-}
+// ответить этой подачей у карточки можно: письмом и голосом — если есть верная форма (у «kein Pl.» нет). Микрофон и
+// распознавание заранее не проверяем: не сработали — это видно на самой карточке
+export const answerable = (how: How, c: Card) => !texted(how) || (c.ex.written?.(c.word, c.q, how).length ?? 0) > 0
 
-// основная подача карточки — первая в Exercise.hows, которой можно ответить у этого слова (у Museum — письмом)
-export function mainOf(c: Card): How {
-  return c.ex.hows.find((h) => askOf(h) !== 'phrase' && answerable(h, c)) ?? c.ex.hows[0]!
-}
-
-// подача в круге повторов, только если включены (vary) и её вопрос, и её ответ; основная — всегда
+// подача среди возможных в повторах, только если включены (vary) и её вопрос, и её ответ; основная — всегда
 const varied = (h: How, vary: readonly Vary[]) =>
   (askOf(h) === 'word' || vary.includes(askOf(h) as Vary)) && (!writes(h) || vary.includes('write')) && (!speaks(h) || vary.includes('speak'))
 
 // настройки подач одним списком для steps: vary, письмо и голос — свои ключи (docs/app.md, «Подача»)
 export const varyOf = (p: Pick<Prefs, 'vary' | 'write' | 'speak'>): Vary[] => [...p.vary, ...(p.write ? ['write' as const] : []), ...(p.speak ? ['speak' as const] : [])]
 
-// Подачи урока (docs/app.md, «Подача»): новые — основной; BOARD и больше повторов упражнения с раскладкой из слов —
-// BOARD из них одной раскладкой. У остальных повторов подача по кругу: основная — каждый третий (по числу прошлых
-// ответов), в другие разы — другие подачи по кругу в порядке Exercise.hows (раскладка из одной карточки — Exercise.asks —
-// среди них); нет данных для подачи (can: фраза для phrase; answerable: есть что писать) — основная. Вопрос показа (Exercise.ask, случайность —
-// rnd) выбирается тут же: у «во фразе» — среди тех, для которых есть фраза. vary — какие подачи кроме основной разрешены
-// в повторах (настройка): выключенной нет в круге, круг идёт по оставшимся.
+// Подачи урока (docs/app.md, «Подача»): новые и повтор ошибки — основной (первая в Exercise.hows); BOARD и больше
+// повторов упражнения с раскладкой из слов — BOARD из них одной раскладкой. У остальных повторов подача случайная на
+// каждый показ (rnd): основная — с долей MAIN, иначе любая из остальных включённых (vary — настройка) поровну, раскладка
+// из одной карточки (Exercise.asks) среди них. Случайно, а не по счёту ответов: доли не зависят от того, как часто FSRS
+// показывает карточку. Нет данных для подачи (can: фраза для phrase; answerable: есть что писать) — основная. Вопрос
+// показа (Exercise.ask) выбирается тут же: у «во фразе» — среди тех, для которых есть фраза.
+export const MAIN = 1 / 3
 export function steps(cards: Card[], m: Memory, can: (how: How, c: Card) => boolean, vary: readonly Vary[], rnd: () => number): Step[] {
   const boards = new Map<AnyExercise, Step>()
   for (const ex of new Set(cards.map((c) => c.ex))) {
@@ -177,12 +170,10 @@ export function steps(cards: Card[], m: Memory, can: (how: How, c: Card) => bool
       if (board.cards[0] === c) out.push(board)
       continue
     }
-    const main = mainOf(c)
+    const main = c.ex.hows[0]!
     const others = c.fresh ? [] : c.ex.hows.filter((h) => h !== main && varied(h, vary) && (h !== 'board' || !!c.ex.asks) && answerable(h, c))
-    const r = reps(m, c.ex.id, c.word.id)
-    // основная — каждый третий ответ; между ними — другие по кругу: k — сколько раз до этого была не основная
-    const k = r - Math.floor(r / 3) - 1
-    let how = others.length === 0 || r % 3 === 0 ? main : others[k % others.length]!
+    const y = others.length === 0 ? 0 : rnd()
+    let how = y < MAIN ? main : others[Math.min(others.length - 1, Math.floor(((y - MAIN) / (1 - MAIN)) * others.length))]!
     let card = c
     if (c.ex.ask) {
       const prev = last(m, c.ex.id, c.word.id)

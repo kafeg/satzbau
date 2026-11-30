@@ -6,8 +6,8 @@ import type { Exercise } from './exercise.ts'
 export type Ending = 'e' | 'er' | 'en' | 's' | ''
 export const LABEL: Record<Ending, string> = { e: '-e', er: '-er', en: '-(e)n', s: '-s', '': '—' }
 
-// ответ: тип формы; end: null — «kein Pl.», множественного у слова нет. form — ответ письмом: написанное (тип — его,
-// если оно разбирается; Museen и опечатка не разбираются — end: null), проверяется по самой форме
+// ответ: тип формы; end: null — «kein Pl.», множественного у слова нет. form — ответ письмом или голосом: написанное
+// (тип — его, если оно разбирается; опечатка не разбирается — end: null), проверяется по самой форме
 export type Pl = { uml: boolean; end: Ending | null; form?: string }
 // форма разобрана: где умлаут (индекс буквы или -1) и сколько букв окончания в конце
 export type Parse = { uml: boolean; end: Ending; at: number; tail: number }
@@ -75,9 +75,6 @@ export function parse(lemma: string, form: string): Parse | null {
 // формы, тип которых засчитывается: во фразе с пропуском — только форма пропуска plural[0] (tools/clozes.py), иначе любая
 export const counted = (w: Noun, how: How) => (askOf(how) === 'phrase' ? w.plural.slice(0, 1) : w.plural)
 
-// кнопками ответить можно, если тип первой формы — один из восьми, или множественного нет (Museum → Museen — только письмом)
-export const chooses = (w: Noun) => w.plural.length === 0 || parse(w.lemma, w.plural[0]!) !== null
-
 // написанное — ответ: совпало с формой слова — эта форма и её тип; иначе — как написано. Голосом артикль можно сказать:
 // «die Bücher» → Bücher
 export function read(w: Noun, text: string, how: How = 'word+write'): Pl {
@@ -100,15 +97,17 @@ export const plural: Exercise<Pl> = {
   id: 'plural',
   title: 'Множественное число',
   after: 'gender',
-  // форма вне восьми типов (Museum → Museen) — только письмом: кнопки — типы, а не слова; слово без
-  // множественного (plural: [] подтверждён словарём) — только кнопками, ответ «kein Pl.»: писать нечего
+  // форма вне восьми типов (Museum → Museen) не спрашивается: основная подача — кнопки, а кнопки — типы; письмо и
+  // голос — только в повторах. Слово без множественного (plural: [] подтверждён словарём) — только кнопками, ответ
+  // «kein Pl.»: писать нечего
   pos: 'noun',
-  fits: (w: Word): w is Noun => w.pos === 'noun' && w.number === 'sg' && w.gender.length > 0 && !('plural' in w.skip),
+  fits: (w: Word): w is Noun =>
+    w.pos === 'noun' &&
+    w.number === 'sg' && w.gender.length > 0 && !('plural' in w.skip) && (w.plural.length === 0 || parse(w.lemma, w.plural[0]!) !== null),
   check: right,
   key: (a) => (a.end === null ? 'none' : `${a.uml ? 'uml+' : ''}${a.end || '0'}`),
   hows: ['word', 'phrase', 'word+write', 'phrase+write', 'word+speak', 'phrase+speak'],
   written: (w, _q, how) => counted(w, how),
   read: (w, text, _q, how) => read(w, text, how),
-  chooses,
   field: 'plural',
 }
