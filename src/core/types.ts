@@ -2,9 +2,13 @@
 export type Gender = 'm' | 'f' | 'n'
 export const ARTICLE: Record<Gender, string> = { m: 'der', f: 'die', n: 'das' }
 export type Level = 'A1' | 'A2' | 'B1'
-// подача — как спрашиваем карточку (docs/app.md, «Подача»): основная, во фразе, раскладкой
-export type How = 'word' | 'phrase' | 'board'
-export const HOWS: How[] = ['word', 'phrase', 'board']
+// подача — пара «вопрос сверху + ответ снизу» (docs/app.md, «Подача»): вопрос — карточка слова, фраза с пропуском,
+// раскладка; ответ — кнопки (без суффикса) или письмом (+write). Какие пары у упражнения — только его Exercise.hows
+export type Ask = 'word' | 'phrase' | 'board'
+export type How = Ask | 'word+write' | 'phrase+write'
+export const HOWS: How[] = ['word', 'phrase', 'board', 'word+write', 'phrase+write']
+export const askOf = (h: How): Ask => h.split('+')[0] as Ask
+export const writes = (h: How): boolean => h.endsWith('+write')
 
 // подача записи журнала: раскладка до общего компонента писалась как 'sort'; неизвестная — основная (нет поля)
 export function howOf(x: unknown): How | undefined {
@@ -93,6 +97,6 @@ export type Answer = {
   word: string
   ok: 0 | 1
   given: string
-  // подача; нет поля — основная (так записаны ответы до подач)
+  // подача: 'phrase', 'word+write'; нет поля — основная (так записаны ответы до подач)
   how?: How
 }

@@ -1,11 +1,13 @@
 // Рамка урока (docs/app.md): полоса, счётчик, метка, панель ответа, «Дальше», Enter и Escape.
 // Вопрос рисует подача из общих частей ui/answer; упражнение даёт им только данные (VIEWS).
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { type Result, type Step, arrange, fieldOf, questions, results } from '../core/lesson.ts'
-import type { How } from '../core/types.ts'
+import { type How, askOf, writes } from '../core/types.ts'
 import { type Lesson as L, answer, count, current, next } from '../core/run.ts'
+import { same } from '../core/text.ts'
 import type { Answer } from '../core/types.ts'
 import type { Data } from '../store/db.ts'
+import { AnswerInput } from './answer/AnswerInput.tsx'
 import { AnswerPanel } from './answer/AnswerPanel.tsx'
 import { Board } from './answer/Board.tsx'
 import { Choices } from './answer/Choices.tsx'
@@ -23,9 +25,9 @@ function counter(l: L): string {
 }
 
 // Один признак подачи на весь экран ответа: несут ли кнопки ответ после ответа. Несут («ты», «верно»: основная,
-// во фразе) — панель разбора под ними; не несут (раскладка: гаснут все) — кнопки уходят, панель встаёт на их место
+// во фразе; поле письма — тоже) — панель разбора под ними; не несут (раскладка: гаснут все) — кнопки уходят, панель встаёт на их место
 // и берёт остаток экрана, «Дальше» всегда внизу — и без ошибок (docs/app.md, «Экран ответа»)
-const KEEP: Record<How, boolean> = { word: true, phrase: true, board: false }
+const KEEP: Record<How, boolean> = { word: true, phrase: true, board: false, 'word+write': true, 'phrase+write': true }
 
 function tagOf(step: Step): [string, boolean] {
   if (step.retry) return ['ещё раз', false]
@@ -40,6 +42,9 @@ type Props = { data: Data; lesson: L; where: (wordId: string) => string; onRecor
 export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }: Props) {
   const [lesson, setLesson] = useState(first)
   const [given, setGiven] = useState<Given | null>(null)
+  // письмом: написанное и поле — одно на весь урок (AnswerInput, «Дальше» ставит в него курсор)
+  const [typed, setTyped] = useState('')
+  const field = useRef<HTMLInputElement>(null)
   const step = current(lesson)
 
   const onAnswer = useCallback(
@@ -47,6 +52,8 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
       if (given || !step) return
       const res = results(step, as)
       setGiven({ as, res })
+      // клавиатура уходит: разбор виден целиком
+      field.current?.blur()
       setLesson(answer(lesson, res.map((r) => r.ok), res.map((r) => r.q)))
       if (step.retry) return
       const t = Date.now()
@@ -59,8 +66,11 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
     if (!given) return
     const l = next(lesson)
     setGiven(null)
-    if (l.i >= l.steps.length) onDone(l)
-    else setLesson(l)
+    setTyped('')
+    if (l.i >= l.steps.length) return onDone(l)
+    setLesson(l)
+    // курсор — в том же нажатии: иначе iPhone не откроет клавиатуру
+    if (writes(l.steps[l.i]!.how)) field.current?.focus()
   }, [given, lesson, onDone])
 
   useEffect(() => {
@@ -76,7 +86,7 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
   }, [given, go, onClose])
 
   const card = step?.cards[0]
-  const cloze = useMemo(() => (card && step?.how === 'phrase' ? data.cloze(card.word.id, fieldOf(card)) : null), [data, card, step?.how])
+  const cloze = useMemo(() => (card && step && askOf(step.how) === 'phrase' ? data.cloze(card.word.id, fieldOf(card)) : null), [data, card, step])
   if (!step || !card) return null
   const view = viewOf(card.ex.id)
   const [label, isNew] = tagOf(step)
@@ -89,7 +99,12 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
   // в разборе: у одной карточки — она сама, у раскладки из слов — только ошибочные; ответы и вопрос — из results
   const shown = given ? given.res.filter((r) => step.cards.length === 1 || !r.ok) : []
   const pick = (i: number) => onAnswer([options[i]!.a])
-  const mine = given ? given.as[0] : null
+  const write = writes(step.how)
+  // ответ карточки: кнопкой — как есть, письмом — написанное, прочитанное упражнением (Exercise.read)
+  const mine = given ? (write ? given.res[0]!.got[0] : given.as[0]) : null
+  // письмом: верное написание для показа — совпавшее с написанным, иначе первое (Exercise.written)
+  const forms = write ? card.ex.written!(card.word, card.q, step.how) : []
+  const done = given && write ? { ok: given.res[0]!.ok, right: forms.find((f) => same(typed, f)) ?? (given.res[0]!.ok ? typed.trim() : forms[0]!) } : null
   const at = (a: unknown) => options.findIndex((o) => card.ex.key(o.a) === card.ex.key(a))
   const board = step.how === 'board' ? view.board : undefined
   const keep = KEEP[step.how]
@@ -143,7 +158,9 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
             {/* «послушать» — одна, в углу карточки и только после ответа: фраза с ответом или показанные формы */}
             {given && <Say text={cloze ? cloze.de : view.said(card.word, mine)} />}
           </section>
-          {(!given || keep) && (
+          {write ? (
+            <AnswerInput text={typed} onText={setTyped} onCheck={() => onAnswer([typed])} done={done} field={field} />
+          ) : (!given || keep) && (
             <Choices
               key={lesson.i}
               options={options}

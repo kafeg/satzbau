@@ -1,7 +1,7 @@
 // Настройки и сохранённое состояние приложения — одно описание, одна точка правды (docs/app.md, «Настройки»):
 // ключ, значение по умолчанию, допустимые значения. Значения по умолчанию есть только здесь; хранит их ui/prefs.ts,
 // ядро получает параметрами. Новая настройка добавляется только сюда.
-import { type How, LEVELS, type Level } from './types.ts'
+import { LEVELS, type Level } from './types.ts'
 
 // read — сохранённое значение, если оно допустимо (неизвестное — undefined, тогда по умолчанию)
 type Spec<T> = { def: T; read: (v: unknown) => T | undefined }
@@ -19,14 +19,17 @@ const some = <T extends string>(def: readonly T[], xs: readonly T[]) => ({
 
 export const SCHEMES = ['auto', 'light', 'dark'] as const
 export type Scheme = (typeof SCHEMES)[number]
-// подачи в повторах, которые можно выключить; основная — всегда
-export const VARIES = ['phrase', 'board'] as const satisfies readonly How[]
+// что в подачах повторов можно выключить: вопрос фразой, раскладкой (vary) и ответ письмом (write); основная — всегда
+export const VARIES = ['phrase', 'board'] as const
+export type Vary = (typeof VARIES)[number] | 'write'
 
 export const SPEC = {
   // занятие
   perDay: one(20, [10, 20, 30]),
   size: one(10, [10, 15, 20]),
-  vary: some<How>(VARIES, VARIES),
+  vary: some<Vary>(VARIES, VARIES),
+  // письмо — своим ключом: настройки хранятся целиком, и в сохранённом vary его нет — в списке оно читалось бы выключенным
+  write: flag(true),
   // звук: кнопка «послушать», голос по имени ('' — лучший немецкий на устройстве, ui/speech.ts)
   say: flag(true),
   voice: text(''),

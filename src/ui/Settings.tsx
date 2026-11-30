@@ -1,8 +1,7 @@
 // «Настройки» (docs/app.md, «Настройки»): то, что ставят редко, и всё про данные на устройстве. Значения — ui/prefs.ts;
 // ядро получает их параметрами. На компьютере — две колонки.
 import { type ReactNode, useEffect, useRef, useState } from 'react'
-import type { How } from '../core/types.ts'
-import { SCHEMES, SPEC, type Scheme } from '../core/settings.ts'
+import { SCHEMES, SPEC, type Scheme, VARIES } from '../core/settings.ts'
 import { type Prefs, prefs, setPref, usePrefs } from './prefs.ts'
 import { current, onVoices, speaks, voices } from './speech.ts'
 import { mb } from '../core/text.ts'
@@ -98,7 +97,7 @@ function useVoices(): SpeechSynthesisVoice[] {
 }
 
 function Lesson({ p }: { p: Prefs }) {
-  const vary = (h: How, on: boolean) => {
+  const vary = (h: (typeof VARIES)[number], on: boolean) => {
     const now = prefs().vary.filter((x) => x !== h)
     setPref('vary', on ? [...now, h] : now)
   }
@@ -115,6 +114,9 @@ function Lesson({ p }: { p: Prefs }) {
       </Row>
       <Row t="Повтор несколькими сразу" s="артикли шести слов одной карточкой, у глагола — все лица">
         <Switch label="Повтор несколькими сразу" on={p.vary.includes('board')} set={(on) => vary('board', on)} />
+      </Row>
+      <Row t="Повтор письмом" s="написать форму самому: «du …?» — fährst">
+        <Switch label="Повтор письмом" on={p.write} set={(on) => setPref('write', on)} />
       </Row>
     </Group>
   )

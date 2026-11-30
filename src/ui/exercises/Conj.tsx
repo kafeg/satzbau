@@ -54,7 +54,9 @@ function note(w: Verb, got: A[]): Note | undefined {
     // чья форма — по всем лицам с формой, и у безличного (regne — это ich), хоть его и не спрашиваем
     const owners = PERSONS.filter((x) => w.pres[at(x)]!.includes(f)).map((x) => SHORT[x])
     const why = inserted(w, p)
-    return { text: `${f} — это ${owners.join(' и ')}. У ${ASK[p]}: ${main(w, p)}${why ? ` — ${why}` : ''}`, kind: 'answer' }
+    // написанное — ничья форма (fahrst): только какая верная
+    const whose = owners.length > 0 ? `${f} — это ${owners.join(' и ')}. ` : ''
+    return { text: `${whose}У ${ASK[p]}: ${main(w, p)}${why ? ` — ${why}` : ''}`, kind: 'answer' }
   }
   if (bad.length > 1) return { text: bad.map((a) => `${ASK[a.p]} — ${main(w, a.p)}`).join(', '), kind: 'answer' }
   if (w.sep) return { text: 'отделяемая приставка: в предложении уходит в конец', kind: 'form' }
@@ -99,6 +101,7 @@ export const conj: View<A, Verb> = {
       rule: { own: <Form w={w} p={p} f={main(w, p)} />, part: () => null, why: '' },
       example: `pres:${p}`,
       mark: 'v',
+      last: true,
     }
   },
   said: (w, given) => spoken(w, given?.p ?? persons(w)[0]!),

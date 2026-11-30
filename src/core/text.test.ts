@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { noun } from './test-words.ts'
-import { around, spoken, when } from './text.ts'
+import { around, misses, same, spoken, when } from './text.ts'
 
 test('пример делится на слово целиком, по номеру вхождения', () => {
   expect(around('Die Bank und die Bankkarte.', 'Bank', 0)).toEqual(['Die ', 'Bank', ' und die Bankkarte.'])
@@ -20,4 +20,21 @@ test('формы для озвучки: с множественным и без,
   const joghurt = noun('Joghurt', ['m', 'n'], { plural: ['Joghurts', 'Joghurt'] })
   expect(spoken(joghurt)).toBe('der Joghurt, die Joghurts')
   expect(spoken(joghurt, 'Joghurt')).toBe('der Joghurt, die Joghurt')
+})
+
+test('письмо: без регистра и лишних пробелов, ae = ä, ss = ß; обе стороны к одному виду', () => {
+  expect(same('faehrst', 'fährst')).toBe(true)
+  expect(same('  BUECHER ', 'Bücher')).toBe(true)
+  expect(same('heisst', 'heißt')).toBe(true)
+  expect(same('stehst   auf', 'stehst auf')).toBe(true)
+  expect(same('neue', 'neue')).toBe(true)
+  expect(same('fahrst', 'fährst')).toBe(false)
+  expect(same('Bucher', 'Bücher')).toBe(false)
+})
+
+test('письмо: подчёркнуты буквы верного, которых нет в написанном', () => {
+  expect(misses('fahrst', 'fährst')).toEqual([1])
+  expect(misses('fahrt', 'fährst')).toEqual([1, 4])
+  expect(misses('Museums', 'Museen')).toEqual([4, 5])
+  expect(misses('Bücher', 'Bücher')).toEqual([])
 })

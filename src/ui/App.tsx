@@ -6,7 +6,7 @@ import { type Card, type Overview, build, fieldOf, overview, steps } from '../co
 import { pool } from '../core/pool.ts'
 import { type Lesson as L, start } from '../core/run.ts'
 import { type Memory, apply, empty, init, replay } from '../core/srs.ts'
-import type { Answer, How } from '../core/types.ts'
+import { type Answer, type How, askOf } from '../core/types.ts'
 import { type Data, load } from '../store/db.ts'
 import * as journal from '../store/journal.ts'
 import { first } from '../store/offline.ts'
@@ -80,8 +80,8 @@ export function App() {
   )
 
   // подачи урока: для «во фразе» нужна фраза с пропуском по полю упражнения (docs/app.md, «Подача»)
-  const can = (how: How, c: Card) => how !== 'phrase' || !!data?.cloze(c.word.id, fieldOf(c))
-  const lessonOf = (cards: Card[]) => start(steps(cards, mem ?? empty(), can, p.vary, Math.random))
+  const can = (how: How, c: Card) => askOf(how) !== 'phrase' || !!data?.cloze(c.word.id, fieldOf(c))
+  const lessonOf = (cards: Card[]) => start(steps(cards, mem ?? empty(), can, p.write ? [...p.vary, 'write'] : p.vary, Math.random))
 
   const begin = (extra: number, only?: string) => {
     const cards = build(each.find(([ex]) => ex.id === only)?.[1] ?? ov, p.size, Math.random, extra)

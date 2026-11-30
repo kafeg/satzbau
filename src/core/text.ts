@@ -3,6 +3,32 @@ import { ARTICLE, type Noun } from './types.ts'
 // подпись «множественного нет»: кнопка множественного, строка форм в разборе и в итоге — у всех упражнений
 export const NO_PLURAL = 'kein Pl.'
 
+// Ответ письмом (docs/app.md, AnswerInput): без регистра, пробелов по краям и двойных; ae, oe, ue = ä, ö, ü и ss = ß.
+// Обе стороны приводятся к одному виду и сравниваются целиком: «neue» не становится «neü», опечатка — не то же.
+export const plain = (s: string) =>
+  s.trim().replace(/\s+/g, ' ').toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+export const same = (a: string, b: string) => plain(a) === plain(b)
+
+// буквы верного, которых в написанном нет (по общей подпоследовательности, без регистра): их подчёркиваем
+export function misses(text: string, right: string): number[] {
+  const a = [...text.trim().toLowerCase()]
+  const b = [...right.toLowerCase()]
+  const t = Array.from({ length: a.length + 1 }, () => new Array<number>(b.length + 1).fill(0))
+  for (let i = a.length - 1; i >= 0; i--)
+    for (let j = b.length - 1; j >= 0; j--) t[i]![j] = a[i] === b[j] ? t[i + 1]![j + 1]! + 1 : Math.max(t[i + 1]![j]!, t[i]![j + 1]!)
+  const out: number[] = []
+  let i = 0
+  let j = 0
+  while (j < b.length) {
+    if (i < a.length && a[i] === b[j]) {
+      i++
+      j++
+    } else if (i < a.length && t[i + 1]![j]! >= t[i]![j + 1]!) i++
+    else out.push(j++)
+  }
+  return out
+}
+
 // Фраза примера на три части вокруг nth-го вхождения слова целиком (не внутри другого слова).
 export function around(de: string, word: string, nth: number): [string, string, string] {
   const esc = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')

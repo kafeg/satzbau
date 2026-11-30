@@ -1,13 +1,14 @@
 // Упражнение «Множественное число» (docs/ex-plural.md): тип формы — окончание и умлаут.
-import { NO_PLURAL } from '../text.ts'
-import type { How, Noun, Word } from '../types.ts'
+import { NO_PLURAL, same } from '../text.ts'
+import { type How, askOf, type Noun, type Word } from '../types.ts'
 import type { Exercise } from './exercise.ts'
 
 export type Ending = 'e' | 'er' | 'en' | 's' | ''
 export const LABEL: Record<Ending, string> = { e: '-e', er: '-er', en: '-(e)n', s: '-s', '': '—' }
 
-// ответ: тип формы; end: null — «kein Pl.», множественного у слова нет
-export type Pl = { uml: boolean; end: Ending | null }
+// ответ: тип формы; end: null — «kein Pl.», множественного у слова нет. form — ответ письмом: написанное (тип — его,
+// если оно разбирается; Museen и опечатка не разбираются — end: null), проверяется по самой форме
+export type Pl = { uml: boolean; end: Ending | null; form?: string }
 // форма разобрана: где умлаут (индекс буквы или -1) и сколько букв окончания в конце
 export type Parse = { uml: boolean; end: Ending; at: number; tail: number }
 
@@ -72,9 +73,20 @@ export function parse(lemma: string, form: string): Parse | null {
 }
 
 // формы, тип которых засчитывается: во фразе с пропуском — только форма пропуска plural[0] (tools/clozes.py), иначе любая
-export const counted = (w: Noun, how: How) => (how === 'phrase' ? w.plural.slice(0, 1) : w.plural)
+export const counted = (w: Noun, how: How) => (askOf(how) === 'phrase' ? w.plural.slice(0, 1) : w.plural)
+
+// кнопками ответить можно, если тип первой формы — один из восьми, или множественного нет (Museum → Museen — только письмом)
+export const chooses = (w: Noun) => w.plural.length === 0 || parse(w.lemma, w.plural[0]!) !== null
+
+// написанное — ответ: совпало с формой слова — эта форма и её тип; иначе — как написано
+export function read(w: Noun, text: string): Pl {
+  const f = w.plural.find((x) => same(text, x)) ?? text.trim()
+  const p = parse(w.lemma, f)
+  return { uml: p?.uml ?? false, end: p?.end ?? null, form: f }
+}
 
 export function right(w: Noun, a: Pl, how: How): boolean {
+  if (a.form !== undefined) return counted(w, how).some((f) => same(a.form!, f))
   if (a.end === null || w.plural.length === 0) return a.end === null && w.plural.length === 0
   return counted(w, how).some((f) => {
     const p = parse(w.lemma, f)
@@ -86,14 +98,15 @@ export const plural: Exercise<Pl> = {
   id: 'plural',
   title: 'Множественное число',
   after: 'gender',
-  // форма вне восьми типов (Museum → Museen) не спрашивается: кнопки — типы, а не слова; слово без
-  // множественного (plural: [] подтверждён словарём) спрашивается — ответ «kein Pl.»
+  // форма вне восьми типов (Museum → Museen) — только письмом: кнопки — типы, а не слова; слово без
+  // множественного (plural: [] подтверждён словарём) — только кнопками, ответ «kein Pl.»: писать нечего
   pos: 'noun',
-  fits: (w: Word): w is Noun =>
-    w.pos === 'noun' &&
-    w.number === 'sg' && w.gender.length > 0 && !('plural' in w.skip) && (w.plural.length === 0 || parse(w.lemma, w.plural[0]!) !== null),
+  fits: (w: Word): w is Noun => w.pos === 'noun' && w.number === 'sg' && w.gender.length > 0 && !('plural' in w.skip),
   check: right,
   key: (a) => (a.end === null ? 'none' : `${a.uml ? 'uml+' : ''}${a.end || '0'}`),
-  hows: ['word', 'phrase'],
+  hows: ['word', 'phrase', 'word+write', 'phrase+write'],
+  written: (w, _q, how) => counted(w, how),
+  read: (w, text) => read(w, text),
+  chooses,
   field: 'plural',
 }

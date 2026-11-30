@@ -3,7 +3,7 @@ import { DEFAULTS, SPEC, parse } from './settings.ts'
 
 test('значения по умолчанию — из описания: 20 новых, 10 карточек, все подачи, «послушать», тема авто, автопроверка выкл.', () => {
   expect(DEFAULTS).toEqual({
-    perDay: 20, size: 10, vary: ['phrase', 'board'], say: true, voice: '', scheme: 'auto', keys: true, autoCheck: false,
+    perDay: 20, size: 10, vary: ['phrase', 'board'], write: true, say: true, voice: '', scheme: 'auto', keys: true, autoCheck: false,
     level: 'A1', topic: '', said: false, version: '', checked: 0, failed: 0,
   })
   expect(parse(undefined)).toEqual(DEFAULTS)

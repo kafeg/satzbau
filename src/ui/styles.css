@@ -1887,3 +1887,125 @@ button.srow:active {
   font-size: var(--fs-caption);
   color: var(--text-2);
 }
+
+/* ответ письмом (AnswerInput): поле, под ним ä ö ü ß и «Проверить»; после проверки — как у кнопок: «ты» красным,
+   «верно» зелёной пунктирной рамкой, недостающие буквы подчёркнуты */
+.answer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+.field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 56px;
+  padding: 0 var(--s4);
+  border: 2px solid var(--line-strong);
+  border-radius: var(--r-m);
+  background: var(--surface);
+  font: 600 var(--fs-mono-l) var(--mono);
+}
+
+.field:focus-within {
+  border-color: var(--text);
+}
+
+.field input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+.field input::placeholder {
+  color: var(--text-2);
+  font: 400 var(--fs-card) var(--sans);
+}
+
+.field .txt {
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.field .cap {
+  margin-left: auto;
+  font: 600 11px var(--sans);
+  letter-spacing: 0.02em;
+}
+
+.field.ok {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+  color: var(--ok-fg);
+}
+
+.field.bad {
+  border-color: var(--bad);
+  background: var(--bad-bg);
+  color: var(--bad-fg);
+}
+
+.field.bad input {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.field.right {
+  border: 2px dashed var(--ok);
+  color: var(--ok-fg);
+}
+
+.field b {
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tools {
+  display: flex;
+  gap: var(--s2);
+  align-items: center;
+}
+
+.tools .k {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-s);
+  background: var(--surface);
+  color: var(--text);
+  font: 600 19px var(--mono);
+  box-shadow: var(--shadow-1);
+}
+
+.tools .check {
+  margin-left: auto;
+  min-height: 44px;
+  padding: 0 var(--s4);
+  border: 0;
+  border-radius: var(--r-m);
+  background: var(--inverse);
+  color: var(--on-inverse);
+  font-weight: 600;
+}
+
+.tools .check:disabled {
+  opacity: var(--off);
+}
+
+/* формы последними (Facts.last): таблица лиц — справка под примером, тише */
+.forms.last .ftab {
+  font-size: 15px;
+}
+
+.forms.last .ftab td {
+  padding: 2px 4px;
+}

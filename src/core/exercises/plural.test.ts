@@ -23,12 +23,27 @@ test('пять типов окончаний и умлаут', () => {
   expect(t('Ergebnis', 'Ergebnisse')).toBe('e')
 })
 
-test('формы вне пяти типов не разбираются, и слово не спрашивается', () => {
+test('формы вне пяти типов не разбираются: слово спрашивается только письмом', () => {
   expect(t('Museum', 'Museen')).toBeNull()
   expect(t('Firma', 'Firmen')).toBeNull()
   expect(t('Werkstatt', 'Werkstätten')).toBeNull()
-  expect(plural.fits(noun('Museum', ['n'], { plural: ['Museen'] }))).toBe(false)
-  expect(plural.fits(noun('Tisch', ['m'], { plural: ['Tische'] }))).toBe(true)
+  const museum = noun('Museum', ['n'], { plural: ['Museen'] })
+  expect(plural.fits(museum)).toBe(true)
+  expect(plural.chooses!(museum)).toBe(false)
+  expect(plural.chooses!(noun('Tisch', ['m'], { plural: ['Tische'] }))).toBe(true)
+  expect(plural.check(museum, plural.read!(museum, 'museen', undefined, 'word+write'), 'word+write')).toBe(true)
+  expect(plural.check(museum, plural.read!(museum, 'Museums', undefined, 'word+write'), 'word+write')).toBe(false)
+})
+
+test('письмом: написанное читается в тип, проверка — по самой форме; во фразе — только plural[0]', () => {
+  const buch = noun('Buch', ['n'], { plural: ['Bücher'] })
+  expect(plural.read!(buch, 'buecher', undefined, 'word+write')).toEqual({ uml: true, end: 'er', form: 'Bücher' })
+  expect(plural.read!(buch, 'Bucher', undefined, 'word+write')).toEqual({ uml: false, end: 'er', form: 'Bucher' })
+  expect(plural.check(buch, plural.read!(buch, 'Bucher', undefined, 'word+write'), 'word+write')).toBe(false)
+  const mann = noun('Mann', ['m'], { plural: ['Männer', 'Mannen'] })
+  expect(plural.check(mann, plural.read!(mann, 'Mannen', undefined, 'word+write'), 'word+write')).toBe(true)
+  expect(plural.check(mann, plural.read!(mann, 'Mannen', undefined, 'phrase+write'), 'phrase+write')).toBe(false)
+  expect(plural.written!(noun('Obst', ['n'], { plural: [] }), undefined, 'word+write')).toEqual([])
 })
 
 test('слово без множественного спрашивается, ответ — «kein Pl.»', () => {

@@ -19,15 +19,16 @@ function Type({ p }: { p: Pl }) {
   )
 }
 
-// форма, по которой показываем разбор: та, что совпала с ответом, иначе первая
-function shown(w: Noun, a: Pl | null): [string, Parse] {
-  const forms = w.plural.map((f) => [f, parse(w.lemma, f)] as const).filter((x): x is [string, Parse] => x[1] !== null)
-  const hit = a && forms.find(([, p]) => p.end === a.end && p.uml === a.uml)
+// форма, по которой показываем разбор: та, что совпала с ответом (письмом — сама написанная), иначе первая;
+// у формы вне типов (Museen) разбора нет — null
+function shown(w: Noun, a: Pl | null): [string, Parse | null] {
+  const forms = w.plural.map((f): [string, Parse | null] => [f, parse(w.lemma, f)])
+  const hit = a && forms.find(([f, p]) => (a.form !== undefined ? f === a.form : p !== null && p.end === a.end && p.uml === a.uml))
   return hit ?? forms[0]!
 }
 
 // форма в разборе: при верном ответе — совпавшая с ним, иначе первая; null — множественного нет
-function form(w: Noun, given: Pl | null, how: How): [string, Parse] | null {
+function form(w: Noun, given: Pl | null, how: How): [string, Parse | null] | null {
   return w.plural.length === 0 ? null : shown(w, given !== null && right(w, given, how) ? given : null)
 }
 
@@ -50,9 +51,8 @@ function how(lemma: string, p: Parse): string {
 }
 
 // при ошибке — как образована верная форма (верная кнопка отмечена «верно»); если окончание угадано — чего не хватило
-function note(w: Noun, a: Pl): Note {
-  const [, p] = shown(w, null)
-  if (a.end === null) return { text: `множественное есть: ${how(w.lemma, p)}`, kind: 'form' }
+function note(w: Noun, a: Pl, p: Parse): Note {
+  if (a.end === null) return { text: a.form !== undefined ? how(w.lemma, p) : `множественное есть: ${how(w.lemma, p)}`, kind: 'form' }
   if (p.end !== a.end) return { text: how(w.lemma, p), kind: 'form' }
   return { text: p.uml ? 'окончание угадал, не хватило умлаута' : 'окончание угадал, умлаут здесь не нужен', kind: 'answer' }
 }
@@ -78,9 +78,12 @@ export const plural: View<Pl, Noun> = {
         rule: null,
       }
     const [f, p] = pl
+    const also = w.plural.filter((x) => x !== f).join(', ')
+    // форма вне восьми типов (Museen): формы и пример, без объяснения типа и правила
+    if (!p) return { forms: <NounForms word={w} pl={<span className="mono">{f}</span>} also={also} />, example: 'pl', mark: 'g-pl', rule: null }
     return {
-      forms: <NounForms word={w} pl={<Form form={f} p={p} />} also={w.plural.filter((x) => x !== f).join(', ')} />,
-      note: given && !ok ? note(w, given) : undefined,
+      forms: <NounForms word={w} pl={<Form form={f} p={p} />} also={also} />,
+      note: given && !ok ? note(w, given, p) : undefined,
       example: 'pl',
       mark: 'g-pl',
       // правило судит о первой форме слова: при другой показанной форме («также») оно бы ей противоречило

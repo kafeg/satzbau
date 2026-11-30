@@ -1,7 +1,8 @@
 // Упражнение «Спряжение в Präsens» (docs/ex-conj.md): карточка — глагол, лицо выбирается на каждый показ.
 import { type Last } from '../srs.ts'
+import { same } from '../text.ts'
 import type { Verb, Word } from '../types.ts'
-import { type Person, at, infinitive, isPerson, persons, verbClass } from '../verb.ts'
+import { PERSONS, type Person, at, infinitive, isPerson, persons, presForms, verbClass, withPronoun } from '../verb.ts'
 import type { Exercise } from './exercise.ts'
 
 // ответ: лицо и выбранная форма
@@ -49,6 +50,15 @@ export function order(w: Verb): number {
   return band * 10 + (c.cls === 'irregular' ? 2 : c.vowel ? 4 : 3)
 }
 
+// написанное — форма: у возвратного и с местоимением этого лица (freust dich); совпало с формой глагола — она
+// (сначала спрошенного лица), иначе — как написано: тогда check неверен, а разбор скажет, чья это форма, если она чья-то
+export function read(w: Verb, text: string, q: string | undefined): Conj {
+  const p = q as Person
+  const forms = [p, ...PERSONS.filter((x) => x !== p)].flatMap((x) => w.pres[at(x)]!.map((f) => [x, f] as const))
+  const hit = forms.find(([x, f]) => same(text, f) || (w.refl && x === p && same(text, withPronoun(f, x))))
+  return { p, f: hit?.[1] ?? text.trim() }
+}
+
 export const conj: Exercise<Conj, Verb> = {
   id: 'conj',
   title: 'Спряжение в Präsens',
@@ -56,7 +66,10 @@ export const conj: Exercise<Conj, Verb> = {
   fits: (w: Word): w is Verb => w.pos === 'verb' && persons(w).length > 0 && !('conj' in w.skip),
   check: right,
   key: (a) => `${a.p}:${a.f}`,
-  hows: ['word', 'phrase', 'board'],
+  hows: ['word', 'phrase', 'board', 'word+write', 'phrase+write'],
+  // без вопроса показа (лицо ещё не выбрано) — все формы: есть ли что писать
+  written: (w, q) => (q ? w.pres[at(q as Person)]! : presForms(w)),
+  read,
   field: 'pres',
   ask,
   asks: persons,

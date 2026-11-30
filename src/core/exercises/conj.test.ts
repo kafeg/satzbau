@@ -82,3 +82,17 @@ test('упражнение берёт только глаголы', () => {
   expect(conj.fits(FAHREN)).toBe(true)
   expect(conj.fits({ ...FAHREN, skip: { conj: 'причина' } })).toBe(false)
 })
+
+test('письмом: написанное — форма лица; ae = ä; чужая форма — её лицо; у возвратного можно с местоимением', () => {
+  expect(conj.check(FAHREN, conj.read!(FAHREN, 'faehrst', '2s', 'word+write'), 'word+write')).toBe(true)
+  expect(conj.read!(FAHREN, 'faehrst', '2s', 'word+write')).toEqual({ p: '2s', f: 'fährst' })
+  expect(conj.read!(FAHREN, 'fahrt', '2s', 'word+write')).toEqual({ p: '2s', f: 'fahrt' })
+  expect(conj.check(FAHREN, conj.read!(FAHREN, 'fahrst', '2s', 'word+write'), 'word+write')).toBe(false)
+  expect(conj.check(BACKEN, conj.read!(BACKEN, 'bäckst', '2s', 'word+write'), 'word+write')).toBe(true)
+  expect(conj.check(AUFSTEHEN, conj.read!(AUFSTEHEN, 'stehst  auf', '2s', 'word+write'), 'word+write')).toBe(true)
+  const freuen = { ...verb('freuen', ['freue', 'freust', 'freut', 'freuen', 'freut', 'freuen'], 'freute', 'gefreut'), refl: true }
+  expect(conj.check(freuen, conj.read!(freuen, 'freust dich', '2s', 'word+write'), 'word+write')).toBe(true)
+  expect(conj.check(freuen, conj.read!(freuen, 'freust', '2s', 'word+write'), 'word+write')).toBe(true)
+  expect(conj.check(freuen, conj.read!(freuen, 'freust mich', '2s', 'word+write'), 'word+write')).toBe(false)
+  expect(conj.written!(FAHREN, '2s', 'word+write')).toEqual(['fährst'])
+})

@@ -1,5 +1,6 @@
-// Карточка слова в разборе: формы → карточка объяснения (простыми словами, метка класса, потом правило) → пример.
-// Всегда в этом порядке и одинаково при верном и неверном ответе; пример не показываем, если фраза уже на экране.
+// Карточка слова в разборе: формы → карточка объяснения (простыми словами, метка класса, потом правило) → пример;
+// у упражнения с Facts.last формы — последними. Одинаково при верном и неверном ответе; пример не показываем, если
+// фраза уже на экране.
 import type { How, Word } from '../../core/types.ts'
 import type { Data } from '../../store/db.ts'
 import type { View } from './view.ts'
@@ -15,9 +16,10 @@ export function WordFacts({ view, field, word, got, q, how, data, phrase }: Prop
   const hint = f.rule ? data.hint(word.id, field) : null
   // одно объяснение — одна карточка: сначала простыми словами, под ним метка и правило
   const lead = f.note?.text ?? null
+  const forms = <div className={`full forms ${f.last ? 'last' : ''}`}>{f.forms}</div>
   return (
     <div className="wf">
-      <div className="full forms">{f.forms}</div>
+      {!f.last && forms}
       {hint && f.rule ? (
         <Rule hint={hint} view={f.rule} lead={lead} label={f.label} />
       ) : (
@@ -29,6 +31,7 @@ export function WordFacts({ view, field, word, got, q, how, data, phrase }: Prop
         )
       )}
       {!phrase && <Example data={data} wordId={word.id} field={f.example} mark={f.mark} />}
+      {f.last && forms}
     </div>
   )
 }

@@ -1,6 +1,6 @@
 // Ход урока: шаг — одна или несколько карточек (docs/app.md, «Подача»). Ошибочная карточка с первого
 // раза возвращается в конец урока одна, основной подачей, один раз.
-import type { Card, Step } from './lesson.ts'
+import { type Card, type Step, mainOf } from './lesson.ts'
 
 export type Lesson = { steps: Step[]; i: number; wrong: Card[] }
 
@@ -19,7 +19,7 @@ export function answer(l: Lesson, oks: boolean[], qs: (string | undefined)[] = [
   const wrong = step.cards.map((c, k) => (qs[k] === undefined ? c : { ...c, q: qs[k] })).filter((_, k) => !oks[k])
   if (wrong.length === 0) return l
   // повтор ошибки — с другим порядком вариантов: место верной кнопки с первого показа не подсказывает
-  const back = wrong.map((card): Step => ({ how: card.ex.hows[0]!, cards: [card], retry: true, ...(step.mix === undefined ? {} : { mix: (step.mix * 7 + 0.5) % 1 }) }))
+  const back = wrong.map((card): Step => ({ how: mainOf(card), cards: [card], retry: true, ...(step.mix === undefined ? {} : { mix: (step.mix * 7 + 0.5) % 1 }) }))
   return { ...l, steps: [...l.steps, ...back], wrong: [...l.wrong, ...wrong] }
 }
 

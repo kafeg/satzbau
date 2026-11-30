@@ -2,9 +2,10 @@ import { beforeAll, expect, test } from 'vitest'
 import type { AnyExercise } from './exercises/exercise.ts'
 import { conj } from './exercises/conj.ts'
 import { gender } from './exercises/gender.ts'
-import { BOARD, type Step, build, fieldOf, freshToday, overview, questions, results, steps, upcoming } from './lesson.ts'
+import { plural as plEx } from './exercises/plural.ts'
+import { BOARD, type Step, build, fieldOf, freshToday, mainOf, overview, questions, results, steps, upcoming } from './lesson.ts'
 import { answer, count, next, start } from './run.ts'
-import { DEFAULTS } from './settings.ts'
+import { DEFAULTS, type Vary } from './settings.ts'
 import { init, replay } from './srs.ts'
 import { AUFSTEHEN, FAHREN, GEHEN, HABEN, KOENNEN, LERNEN, SEIN, noun } from './test-words.ts'
 import type { Answer, Noun } from './types.ts'
@@ -272,4 +273,36 @@ test('«Карточек в уроке» и «Новых в день» меня�
     const cs = build(overview(words, words, [gender], m, T0 + DAY, perDay), size, Math.random)
     expect(at(perDay, size)).toEqual({ due: cs.filter((c) => !c.fresh).length, fresh: cs.filter((c) => c.fresh).length })
   }
+})
+
+test('круг повторов идёт по всем подачам hows: после фразы и раскладки — письмом; письмо выключено — его нет', () => {
+  const at = (n: number, vary: Vary[] = [...DEFAULTS.vary, 'write']) => {
+    const m = replay(verbs.flatMap((w) => Array.from({ length: n }, (_, i) => va(w, 1, '1s:x', T0 + i * DAY))))
+    return steps(build(overview(verbs, verbs, [conj], m, T0 + 400 * DAY, DEFAULTS.perDay), DEFAULTS.size, keep), m, all, vary, Math.random).map((s) => s.how)
+  }
+  expect(new Set(at(4))).toEqual(new Set(['word+write']))
+  expect(new Set(at(5))).toEqual(new Set(['phrase+write']))
+  expect(new Set(at(7))).toEqual(new Set(['phrase']))
+  expect(at(4, ['phrase', 'board']).every((h) => !h.includes('write'))).toBe(true)
+})
+
+test('основная — первая подача, которой можно ответить: у Museum (форма вне типов) — письмом, и повтор ошибки тоже', () => {
+  const museum = noun('Museum', ['n'], { plural: ['Museen'] })
+  const m = replay([{ t: T0, ex: 'gender', word: museum.id, ok: 1, given: 'n' }])
+  const [c] = build(overview([museum], [museum], [plEx], m, T0 + DAY, DEFAULTS.perDay), DEFAULTS.size, keep)
+  expect(mainOf(c!)).toBe('word+write')
+  const [s] = steps([c!], m, all, [], Math.random)
+  expect(s!.how).toBe('word+write')
+  const [r] = results(s!, ['Museums'])
+  expect(r).toMatchObject({ ok: false, given: 'Museums' })
+  expect(answer(start([s!]), [false]).steps[1]!.how).toBe('word+write')
+  expect(results(s!, [' museen '])[0]).toMatchObject({ ok: true, given: 'museen' })
+})
+
+test('письмом в журнал — написанное, с лицом: «2s:fahrst»', () => {
+  const m = replay([va(FAHREN, 1, '2s:fährst')])
+  const [c] = build(overview([FAHREN], [FAHREN], [conj], m, T0 + 30 * DAY, DEFAULTS.perDay), DEFAULTS.size, keep)
+  const s: Step = { how: 'word+write', cards: [{ ...c!, q: '2s' }], retry: false }
+  expect(results(s, ['fahrst'])[0]).toMatchObject({ ok: false, given: '2s:fahrst', q: '2s' })
+  expect(results(s, ['faehrst'])[0]).toMatchObject({ ok: true, given: '2s:faehrst' })
 })
