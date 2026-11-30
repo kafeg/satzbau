@@ -118,6 +118,9 @@ function Lesson({ p }: { p: Prefs }) {
       <Row t="Повтор письмом" s="написать форму самому: «du …?» — fährst">
         <Switch label="Повтор письмом" on={p.write} set={(on) => setPref('write', on)} />
       </Row>
+      <Row t="Повтор голосом" s="сказать форму вслух: «du …?» — fährst">
+        <Switch label="Повтор голосом" on={p.speak} set={(on) => setPref('speak', on)} />
+      </Row>
     </Group>
   )
 }

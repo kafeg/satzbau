@@ -1,6 +1,6 @@
 // Упражнение «Множественное число» (docs/ex-plural.md): тип формы — окончание и умлаут.
 import { NO_PLURAL, same } from '../text.ts'
-import { type How, askOf, type Noun, type Word } from '../types.ts'
+import { type How, askOf, type Noun, speaks, type Word } from '../types.ts'
 import type { Exercise } from './exercise.ts'
 
 export type Ending = 'e' | 'er' | 'en' | 's' | ''
@@ -78,9 +78,11 @@ export const counted = (w: Noun, how: How) => (askOf(how) === 'phrase' ? w.plura
 // кнопками ответить можно, если тип первой формы — один из восьми, или множественного нет (Museum → Museen — только письмом)
 export const chooses = (w: Noun) => w.plural.length === 0 || parse(w.lemma, w.plural[0]!) !== null
 
-// написанное — ответ: совпало с формой слова — эта форма и её тип; иначе — как написано
-export function read(w: Noun, text: string): Pl {
-  const f = w.plural.find((x) => same(text, x)) ?? text.trim()
+// написанное — ответ: совпало с формой слова — эта форма и её тип; иначе — как написано. Голосом артикль можно сказать:
+// «die Bücher» → Bücher
+export function read(w: Noun, text: string, how: How = 'word+write'): Pl {
+  const said = speaks(how) ? text.trim().replace(/^die\s+/i, '') : text
+  const f = w.plural.find((x) => same(said, x)) ?? said.trim()
   const p = parse(w.lemma, f)
   return { uml: p?.uml ?? false, end: p?.end ?? null, form: f }
 }
@@ -104,9 +106,9 @@ export const plural: Exercise<Pl> = {
   fits: (w: Word): w is Noun => w.pos === 'noun' && w.number === 'sg' && w.gender.length > 0 && !('plural' in w.skip),
   check: right,
   key: (a) => (a.end === null ? 'none' : `${a.uml ? 'uml+' : ''}${a.end || '0'}`),
-  hows: ['word', 'phrase', 'word+write', 'phrase+write'],
+  hows: ['word', 'phrase', 'word+write', 'phrase+write', 'word+speak', 'phrase+speak'],
   written: (w, _q, how) => counted(w, how),
-  read: (w, text) => read(w, text),
+  read: (w, text, _q, how) => read(w, text, how),
   chooses,
   field: 'plural',
 }

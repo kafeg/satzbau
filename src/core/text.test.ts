@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { noun } from './test-words.ts'
-import { around, misses, same, spoken, when } from './text.ts'
+import { around, bare, gapOf, misses, same, spoken, when } from './text.ts'
 
 test('пример делится на слово целиком, по номеру вхождения', () => {
   expect(around('Die Bank und die Bankkarte.', 'Bank', 0)).toEqual(['Die ', 'Bank', ' und die Bankkarte.'])
@@ -37,4 +37,14 @@ test('письмо: подчёркнуты буквы верного, котор
   expect(misses('fahrt', 'fährst')).toEqual([1, 4])
   expect(misses('Museums', 'Museen')).toEqual([4, 5])
   expect(misses('Bücher', 'Bücher')).toEqual([])
+})
+
+test('голосом: без знаков; во фразе — слово на месте пропуска, если сказана вся фраза', () => {
+  expect(bare('Du fährst.')).toBe('Du fährst')
+  expect(bare('„Fahre, fährst!“')).toBe('Fahre fährst')
+  const gap = { text: 'lernst', nth: 0 }
+  expect(gapOf('Was lernst du?', gap, 'was lernst du')).toBe('lernst')
+  expect(gapOf('Was lernst du?', gap, 'Was lernt du?')).toBe('lernt')
+  expect(gapOf('Was lernst du?', gap, 'lernst')).toBe('lernst')
+  expect(gapOf('Was lernst du?', gap, 'Wo lernst du')).toBe('Wo lernst du')
 })

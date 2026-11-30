@@ -96,3 +96,14 @@ test('письмом: написанное — форма лица; ae = ä; ч�
   expect(conj.check(freuen, conj.read!(freuen, 'freust mich', '2s', 'word+write'), 'word+write')).toBe(false)
   expect(conj.written!(FAHREN, '2s', 'word+write')).toEqual(['fährst'])
 })
+
+test('голосом: местоимение вопроса можно сказать — в начале или в конце; чужое местоимение — не убирается', () => {
+  const say = (t: string, q = '2s') => conj.read!(FAHREN, t, q, 'word+speak')
+  expect(say('Du fährst')).toEqual({ p: '2s', f: 'fährst' })
+  expect(say('fährst du')).toEqual({ p: '2s', f: 'fährst' })
+  expect(conj.check(FAHREN, say('ich fährst'), 'word+speak')).toBe(false)
+  expect(conj.check(FAHREN, say('Fahre fährst'), 'word+speak')).toBe(false)
+  expect(say('sie fahren', '3p')).toEqual({ p: '3p', f: 'fahren' })
+  // письмом местоимение не убирается: «du fährst» полем — не форма
+  expect(conj.check(FAHREN, conj.read!(FAHREN, 'du fährst', '2s', 'word+write'), 'word+write')).toBe(false)
+})

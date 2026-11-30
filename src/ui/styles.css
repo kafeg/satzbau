@@ -2009,3 +2009,132 @@ button.srow:active {
 .forms.last .ftab td {
   padding: 2px 4px;
 }
+
+/* ответ голосом (AnswerVoice): сказанное — в поле (по ходу — серым), микрофон по центру внизу, под ним — что с
+   микрофоном, ниже — «ответить письмом»; после проверки — как у письма, под ним «услышал: «…»» */
+.field.bad .txt {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.heardbox .ph {
+  color: var(--text-2);
+  font: 400 var(--fs-sub) var(--sans);
+}
+
+.heardbox.speaking {
+  color: var(--text-2);
+  font-style: italic;
+}
+
+/* внизу экрана — под большой палец */
+.speak {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: auto;
+  padding-bottom: var(--s4);
+}
+
+.speak .mic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-1);
+}
+
+.speak .mic svg,
+.swap svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.speak .mic svg {
+  width: 34px;
+  height: 34px;
+}
+
+/* слушает — сплошной красный, вокруг кольца */
+.speak .mic.on {
+  border-color: var(--bad);
+  background: var(--bad);
+  color: var(--on-solid);
+  box-shadow: 0 0 0 10px var(--bad-bg);
+}
+
+/* состояние и подсказка — место постоянной высоты: микрофон не прыгает */
+.speak .foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 56px;
+  padding-top: var(--s2);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: var(--fs-sub);
+  color: var(--text-2);
+}
+
+.status::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+.status.ok::before {
+  background: var(--ok);
+}
+
+.status.on,
+.status.bad {
+  color: var(--bad-fg);
+}
+
+.status.on::before,
+.status.bad::before {
+  background: var(--bad);
+}
+
+.speak .hint {
+  margin-top: 4px;
+  font-size: var(--fs-caption);
+  color: var(--text-2);
+  text-align: center;
+}
+
+.swap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: var(--s3);
+  padding: 9px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: 500 15px var(--sans);
+  box-shadow: var(--shadow-1);
+}
+
+.swap svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.8;
+}

@@ -1,7 +1,7 @@
 // Упражнение «Спряжение в Präsens» (docs/ex-conj.md): карточка — глагол, лицо выбирается на каждый показ.
 import { type Last } from '../srs.ts'
 import { same } from '../text.ts'
-import type { Verb, Word } from '../types.ts'
+import { type How, speaks, type Verb, type Word } from '../types.ts'
 import { PERSONS, type Person, at, infinitive, isPerson, persons, presForms, verbClass, withPronoun } from '../verb.ts'
 import type { Exercise } from './exercise.ts'
 
@@ -52,8 +52,19 @@ export function order(w: Verb): number {
 
 // написанное — форма: у возвратного и с местоимением этого лица (freust dich); совпало с формой глагола — она
 // (сначала спрошенного лица), иначе — как написано: тогда check неверен, а разбор скажет, чья это форма, если она чья-то
-export function read(w: Verb, text: string, q: string | undefined): Conj {
+// голосом местоимение вопроса можно сказать: «Du fährst» → fährst (в начале или в конце, sie/Sie — любое)
+const SUBJECT: Record<Person, string[]> = { '1s': ['ich'], '2s': ['du'], '3s': ['er', 'sie', 'es', 'man'], '1p': ['wir'], '2p': ['ihr'], '3p': ['sie'] }
+function unsay(text: string, p: Person): string {
+  const ws = text.trim().split(/\s+/)
+  const own = (x: string | undefined) => !!x && SUBJECT[p].includes(x.toLowerCase())
+  if (ws.length > 1 && own(ws[0])) ws.shift()
+  else if (ws.length > 1 && own(ws[ws.length - 1])) ws.pop()
+  return ws.join(' ')
+}
+
+export function read(w: Verb, said: string, q: string | undefined, how: How = 'word+write'): Conj {
   const p = q as Person
+  const text = speaks(how) ? unsay(said, p) : said
   const forms = [p, ...PERSONS.filter((x) => x !== p)].flatMap((x) => w.pres[at(x)]!.map((f) => [x, f] as const))
   const hit = forms.find(([x, f]) => same(text, f) || (w.refl && x === p && same(text, withPronoun(f, x))))
   return { p, f: hit?.[1] ?? text.trim() }
@@ -66,7 +77,7 @@ export const conj: Exercise<Conj, Verb> = {
   fits: (w: Word): w is Verb => w.pos === 'verb' && persons(w).length > 0 && !('conj' in w.skip),
   check: right,
   key: (a) => `${a.p}:${a.f}`,
-  hows: ['word', 'phrase', 'board', 'word+write', 'phrase+write'],
+  hows: ['word', 'phrase', 'board', 'word+write', 'phrase+write', 'word+speak', 'phrase+speak'],
   // без вопроса показа (лицо ещё не выбрано) — все формы: есть ли что писать
   written: (w, q) => (q ? w.pres[at(q as Person)]! : presForms(w)),
   read,

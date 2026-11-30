@@ -1,8 +1,8 @@
 // Сборка урока (docs/app.md, «Урок»): сначала пора повторить, потом новые по порядку пула.
 import type { AnyExercise } from './exercises/exercise.ts'
 import { type Memory, dueIn, last, learned, reps, seen, startedTodayAll } from './srs.ts'
-import type { Vary } from './settings.ts'
-import { type How, LEVELS, type Word, askOf, writes } from './types.ts'
+import type { Prefs, Vary } from './settings.ts'
+import { type How, LEVELS, type Word, askOf, speaks, texted, writes } from './types.ts'
 
 
 // q — вопрос показа (у спряжения — лицо, Exercise.ask), у рода и множественного его нет
@@ -139,10 +139,11 @@ export function build(o: Overview, size: number, rnd: () => number, extra = 0): 
   return out
 }
 
-// ответить этой подачей у карточки можно: письмом — если есть что писать (у «kein Pl.» нечего), кнопками — если
-// упражнение их даёт этому слову (у Museum нет)
+// ответить этой подачей у карточки можно: письмом и голосом — если есть верная форма (у «kein Pl.» нет), кнопками —
+// если упражнение их даёт этому слову (у Museum нет). Микрофон и распознавание заранее не проверяем: не сработали —
+// это видно на самой карточке
 export function answerable(how: How, c: Card): boolean {
-  return writes(how) ? (c.ex.written?.(c.word, c.q, how).length ?? 0) > 0 : (c.ex.chooses?.(c.word) ?? true)
+  return texted(how) ? (c.ex.written?.(c.word, c.q, how).length ?? 0) > 0 : (c.ex.chooses?.(c.word) ?? true)
 }
 
 // основная подача карточки — первая в Exercise.hows, которой можно ответить у этого слова (у Museum — письмом)
@@ -151,7 +152,11 @@ export function mainOf(c: Card): How {
 }
 
 // подача в круге повторов, только если включены (vary) и её вопрос, и её ответ; основная — всегда
-const varied = (h: How, vary: readonly Vary[]) => (askOf(h) === 'word' || vary.includes(askOf(h) as Vary)) && (!writes(h) || vary.includes('write'))
+const varied = (h: How, vary: readonly Vary[]) =>
+  (askOf(h) === 'word' || vary.includes(askOf(h) as Vary)) && (!writes(h) || vary.includes('write')) && (!speaks(h) || vary.includes('speak'))
+
+// настройки подач одним списком для steps: vary, письмо и голос — свои ключи (docs/app.md, «Подача»)
+export const varyOf = (p: Pick<Prefs, 'vary' | 'write' | 'speak'>): Vary[] => [...p.vary, ...(p.write ? ['write' as const] : []), ...(p.speak ? ['speak' as const] : [])]
 
 // Подачи урока (docs/app.md, «Подача»): новые — основной; BOARD и больше повторов упражнения с раскладкой из слов —
 // BOARD из них одной раскладкой. У остальных повторов подача по кругу: основная — каждый третий (по числу прошлых
@@ -208,9 +213,9 @@ export function questions(s: Step): Question[] {
 export const SEP = ','
 export type Result = { card: Card; ok: boolean; given: string; got: unknown[]; q?: string }
 export function results(s: Step, as: unknown[]): Result[] {
-  // письмом — одна карточка, одна строка: написанное читает упражнение (Exercise.read), проверяет его же check;
-  // в журнал — написанное, с вопросом показа: «2s:fahrst»
-  if (writes(s.how)) {
+  // письмом и голосом — одна карточка, одна строка: написанное или распознанное читает упражнение (Exercise.read),
+  // проверяет его же check; в журнал — оно, с вопросом показа: «2s:fahrst»
+  if (texted(s.how)) {
     const [card] = s.cards as [Card]
     const text = String(as[0]).trim()
     const a = card.ex.read!(card.word, text, card.q, s.how)

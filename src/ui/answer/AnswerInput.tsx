@@ -16,9 +16,15 @@ type Props = {
   field: RefObject<HTMLInputElement | null>
 }
 
-function Marked({ text, right }: { text: string; right: string }) {
+// верное после ошибки — зелёной пунктирной рамкой «верно», буквы, которых не хватало, подчёркнуты (и у голоса — AnswerVoice)
+export function Right({ text, right }: { text: string; right: string }) {
   const miss = new Set(misses(text, right))
-  return <>{[...right].map((ch, i) => (miss.has(i) ? <b key={i}>{ch}</b> : ch))}</>
+  return (
+    <div className="field right mono">
+      <span className="txt">{[...right].map((ch, i) => (miss.has(i) ? <b key={i}>{ch}</b> : ch))}</span>
+      <span className="cap">верно</span>
+    </div>
+  )
 }
 
 export function AnswerInput({ text, onText, onCheck, done, field }: Props) {
@@ -59,14 +65,7 @@ export function AnswerInput({ text, onText, onCheck, done, field }: Props) {
         />
         {done && !done.ok && <span className="cap">ты</span>}
       </label>
-      {done && !done.ok && (
-        <div className="field right mono">
-          <span className="txt">
-            <Marked text={text} right={done.right} />
-          </span>
-          <span className="cap">верно</span>
-        </div>
-      )}
+      {done && !done.ok && <Right text={text} right={done.right} />}
       {!done && (
         <div className="tools">
           {KEYS.map((k) => (

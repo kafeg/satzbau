@@ -87,3 +87,9 @@ test('варианты: восемь типов, умлаутные — толь
   expect(typesFor('Kind')).toHaveLength(6)
   expect(typesFor('Kind').some((t) => t.uml)).toBe(false)
 })
+
+test('голосом: артикль можно сказать — «die Bücher»', () => {
+  const buch = noun('Buch', ['n'], { plural: ['Bücher'] })
+  expect(plural.check(buch, plural.read!(buch, 'die Bücher', undefined, 'word+speak'), 'word+speak')).toBe(true)
+  expect(plural.check(buch, plural.read!(buch, 'die Bücher', undefined, 'word+write'), 'word+write')).toBe(false)
+})

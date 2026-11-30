@@ -3,8 +3,8 @@ import type { AnyExercise } from './exercises/exercise.ts'
 import { conj } from './exercises/conj.ts'
 import { gender } from './exercises/gender.ts'
 import { plural as plEx } from './exercises/plural.ts'
-import { BOARD, type Step, build, fieldOf, freshToday, mainOf, overview, questions, results, steps, upcoming } from './lesson.ts'
-import { answer, count, next, start } from './run.ts'
+import { BOARD, type Step, build, fieldOf, freshToday, mainOf, overview, questions, results, steps, upcoming, varyOf } from './lesson.ts'
+import { answer, count, next, start, swap } from './run.ts'
 import { DEFAULTS, type Vary } from './settings.ts'
 import { init, replay } from './srs.ts'
 import { AUFSTEHEN, FAHREN, GEHEN, HABEN, KOENNEN, LERNEN, SEIN, noun } from './test-words.ts'
@@ -305,4 +305,21 @@ test('письмом в журнал — написанное, с лицом: «
   const s: Step = { how: 'word+write', cards: [{ ...c!, q: '2s' }], retry: false }
   expect(results(s, ['fahrst'])[0]).toMatchObject({ ok: false, given: '2s:fahrst', q: '2s' })
   expect(results(s, ['faehrst'])[0]).toMatchObject({ ok: true, given: '2s:faehrst' })
+})
+
+test('голосом: подачи в круге, выключаются своим ключом; «ответить письмом» меняет подачу шага до ответа', () => {
+  const at = (n: number, vary: Vary[]) => {
+    const m = replay(verbs.flatMap((w) => Array.from({ length: n }, (_, i) => va(w, 1, '1s:x', T0 + i * DAY))))
+    return steps(build(overview(verbs, verbs, [conj], m, T0 + 400 * DAY, DEFAULTS.perDay), DEFAULTS.size, keep), m, all, vary, Math.random).map((s) => s.how)
+  }
+  const on = varyOf(DEFAULTS)
+  expect(on).toEqual(['phrase', 'board', 'write', 'speak'])
+  expect(new Set(at(7, on))).toEqual(new Set(['word+speak']))
+  expect(new Set(at(8, on))).toEqual(new Set(['phrase+speak']))
+  expect(at(7, varyOf({ ...DEFAULTS, speak: false })).some((h) => h.includes('speak'))).toBe(false)
+  const s: Step = { how: 'word+speak', cards: [{ ex: conj, word: FAHREN, fresh: false, q: '2s' }], retry: false }
+  expect(results(s, ['Du fährst'])[0]).toMatchObject({ ok: true, given: '2s:Du fährst' })
+  const l = swap(start([s]))
+  expect(l.steps[0]!.how).toBe('word+write')
+  expect(swap(l)).toBe(l)
 })

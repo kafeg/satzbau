@@ -21,7 +21,7 @@ export const SCHEMES = ['auto', 'light', 'dark'] as const
 export type Scheme = (typeof SCHEMES)[number]
 // что в подачах повторов можно выключить: вопрос фразой, раскладкой (vary) и ответ письмом (write); основная — всегда
 export const VARIES = ['phrase', 'board'] as const
-export type Vary = (typeof VARIES)[number] | 'write'
+export type Vary = (typeof VARIES)[number] | 'write' | 'speak'
 
 export const SPEC = {
   // занятие
@@ -30,6 +30,8 @@ export const SPEC = {
   vary: some<Vary>(VARIES, VARIES),
   // письмо — своим ключом: настройки хранятся целиком, и в сохранённом vary его нет — в списке оно читалось бы выключенным
   write: flag(true),
+  // голос — так же, своим ключом (say занят кнопкой «послушать»)
+  speak: flag(true),
   // звук: кнопка «послушать», голос по имени ('' — лучший немецкий на устройстве, ui/speech.ts)
   say: flag(true),
   voice: text(''),

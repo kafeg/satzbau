@@ -9,11 +9,11 @@ import type { AnyExercise } from './core/exercises/exercise.ts'
 import { EXERCISES } from './core/exercises/index.ts'
 import { ORDER } from './core/exercises/gender.ts'
 import { chooses, right as plRight, typesFor, plural as plEx } from './core/exercises/plural.ts'
-import { type Card, type Question, type Step, arrange, build, fieldOf, freshToday, mainOf, overview, questions, results, steps } from './core/lesson.ts'
+import { type Card, type Question, type Step, arrange, build, fieldOf, freshToday, mainOf, overview, questions, results, steps, varyOf } from './core/lesson.ts'
 import { pool } from './core/pool.ts'
 import { answer, cards as lessonCards, count, current, done, next, start } from './core/run.ts'
 import { type Memory, apply, dueIn, empty, init, replay } from './core/srs.ts'
-import { type Answer, type How, type Level, type Theme, askOf, writes } from './core/types.ts'
+import { type Answer, type How, type Level, type Theme, askOf, texted } from './core/types.ts'
 import { type Person, at, presForms } from './core/verb.ts'
 import { type Data, open } from './store/db.ts'
 import { parse } from './store/transfer.ts'
@@ -26,7 +26,7 @@ const DAYS = 120
 // письмом — верное написание или оно без последней буквы
 function reply({ card: c, q }: Question, ok: boolean, how: How): unknown {
   const w = c.word
-  if (writes(how)) {
+  if (texted(how)) {
     const f = c.ex.written!(w, q, how)[0]!
     return ok ? f : f.slice(0, -1)
   }
@@ -40,7 +40,7 @@ function reply({ card: c, q }: Question, ok: boolean, how: How): unknown {
 }
 
 // set — настройки занятия, как их передаёт приложение; topic — выбранная тема в день d (нет — все темы)
-function simulate(data: Data, exercises: AnyExercise[] = EXERCISES, set: Pick<Prefs, 'perDay' | 'size' | 'vary' | 'write'> = DEFAULTS, topic: (d: number) => Theme | undefined = () => undefined) {
+function simulate(data: Data, exercises: AnyExercise[] = EXERCISES, set: Pick<Prefs, 'perDay' | 'size' | 'vary' | 'write' | 'speak'> = DEFAULTS, topic: (d: number) => Theme | undefined = () => undefined) {
   // детерминированная случайность
   let seed = 42
   const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2 ** 31) / 2 ** 31)
@@ -60,8 +60,8 @@ function simulate(data: Data, exercises: AnyExercise[] = EXERCISES, set: Pick<Pr
     let p = s === 0 ? first : 0.95 - 0.4 * 0.6 ** s
     if (overdue > 7) p -= 0.1
     if (askOf(how) === 'phrase') p += 0.03
-    // написать труднее, чем узнать среди кнопок
-    if (writes(how)) p -= 0.1
+    // написать или сказать труднее, чем узнать среди кнопок
+    if (texted(how)) p -= 0.1
     return Math.max(0.05, Math.min(0.98, p))
   }
   const can = (how: How, c: Card) => askOf(how) !== 'phrase' || !!data.cloze(c.word.id, fieldOf(c))
@@ -83,7 +83,7 @@ function simulate(data: Data, exercises: AnyExercise[] = EXERCISES, set: Pick<Pr
     if (d === 75) level = 'A2'
     const words = pool(data.words, level, topic(d))
     const ov0 = overview(words, data.words, exercises, mem, day0, set.perDay)
-    const row: Record<string, number | string | boolean> = { d, level, skip, due: ov0.due.length, fresh: freshToday(ov0), lessons: 0, cards: 0, ok: 0, word: 0, phrase: 0, board: 0, 'word+write': 0, 'phrase+write': 0, boardSteps: 0, retries: 0, extra: 0 }
+    const row: Record<string, number | string | boolean> = { d, level, skip, due: ov0.due.length, fresh: freshToday(ov0), lessons: 0, cards: 0, ok: 0, word: 0, phrase: 0, board: 0, 'word+write': 0, 'phrase+write': 0, 'word+speak': 0, 'phrase+speak': 0, boardSteps: 0, retries: 0, extra: 0 }
     if (!skip) {
       let t = day0
       for (let k = 0; k < 8; k++) {
@@ -102,7 +102,7 @@ function simulate(data: Data, exercises: AnyExercise[] = EXERCISES, set: Pick<Pr
         // одно слово — один раз за урок
         const ids = cards.map((c) => c.word.id)
         if (new Set(ids).size !== ids.length) issues.push(`d${d}: слово дважды в уроке`)
-        const ss = steps(cards, mem, can, set.write ? [...set.vary, 'write'] : set.vary, rnd)
+        const ss = steps(cards, mem, can, varyOf(set), rnd)
         // счётчик урока — по карточкам: знаменатель — карточки урока, при большом долге — настройка «Карточек в уроке»
         if (count(start(ss)).total !== cards.length) issues.push(`d${d}: знаменатель счётчика ${count(start(ss)).total} при ${cards.length} карточках`)
         if (ov.due.length >= 2 * set.size && cards.length !== set.size) issues.push(`d${d}: урок ${cards.length} при настройке ${set.size}`)
@@ -185,9 +185,9 @@ test('ученик 120 дней', async () => {
   }
   expect(journal.some((a) => a.ex === 'conj' && a.how === 'board')).toBe(true)
   expect(journal.some((a) => a.ex === 'conj' && a.how === 'phrase')).toBe(true)
-  for (const ex of ['plural', 'conj']) for (const how of ['word+write', 'phrase+write']) expect(journal.some((a) => a.ex === ex && a.how === how), `${ex} ${how}`).toBe(true)
+  for (const ex of ['plural', 'conj']) for (const how of ['word+write', 'phrase+write', 'word+speak', 'phrase+speak']) expect(journal.some((a) => a.ex === ex && a.how === how), `${ex} ${how}`).toBe(true)
   // Museum → Museen: только письмом, и новое тоже
-  expect(journal.filter((a) => a.ex === 'plural' && a.word === 'n:Museum').every((a) => writes(a.how!))).toBe(true)
+  expect(journal.filter((a) => a.ex === 'plural' && a.word === 'n:Museum').every((a) => texted(a.how!))).toBe(true)
   // после ошибки спряжения следующий ответ карточки — то же лицо
   const byCard = new Map<string, Answer[]>()
   for (const a of journal.filter((x) => x.ex === 'conj')) byCard.set(a.word, [...(byCard.get(a.word) ?? []), a])
@@ -218,7 +218,7 @@ test('глаголы в базе не меняют уроки упражнени
 test('ученик 120 дней с другими настройками: без подач в повторах, 20 карточек в уроке, 30 новых в день', async () => {
   await init()
   SQL ??= await initSqlJs()
-  const { journal, issues, days } = simulate(open(base()), EXERCISES, { perDay: 30, size: 20, vary: [], write: false })
+  const { journal, issues, days } = simulate(open(base()), EXERCISES, { perDay: 30, size: 20, vary: [], write: false, speak: false })
   expect(issues).toEqual([])
   // без подач в повторах — только основная: кнопками, у формы вне типов (Museum) — письмом
   expect(journal.every((a) => a.how === 'word' || (a.ex === 'plural' && a.how === 'word+write'))).toBe(true)

@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { AnyExercise } from '../core/exercises/exercise.ts'
 import { EXERCISES } from '../core/exercises/index.ts'
-import { type Card, type Overview, build, fieldOf, overview, steps } from '../core/lesson.ts'
+import { type Card, type Overview, build, fieldOf, overview, steps, varyOf } from '../core/lesson.ts'
 import { pool } from '../core/pool.ts'
 import { type Lesson as L, start } from '../core/run.ts'
 import { type Memory, apply, empty, init, replay } from '../core/srs.ts'
@@ -81,7 +81,7 @@ export function App() {
 
   // подачи урока: для «во фразе» нужна фраза с пропуском по полю упражнения (docs/app.md, «Подача»)
   const can = (how: How, c: Card) => askOf(how) !== 'phrase' || !!data?.cloze(c.word.id, fieldOf(c))
-  const lessonOf = (cards: Card[]) => start(steps(cards, mem ?? empty(), can, p.write ? [...p.vary, 'write'] : p.vary, Math.random))
+  const lessonOf = (cards: Card[]) => start(steps(cards, mem ?? empty(), can, varyOf(p), Math.random))
 
   const begin = (extra: number, only?: string) => {
     const cards = build(each.find(([ex]) => ex.id === only)?.[1] ?? ov, p.size, Math.random, extra)
