@@ -53,12 +53,6 @@ class Gap(unittest.TestCase):
         un = ('Unglück', 'Unglück', 'NOUN', 'Case=Nom|Gender=Neut|Number=Sing', None)
         self.assertIsNone(clozes.gender_gap(glueck, s(das, g, ('suchen', 'suchen', 'VERB', '', None), das, un, END)))
 
-    def test_harsh_phrase_only_for_harsh_word(self):
-        tot = s(ART, NOUN, ('hat', 'haben', 'AUX', '', None), ('getötet', 'töten', 'VERB', '', None), END)
-        self.assertTrue(clozes.harsh(LAMPE, tot))
-        self.assertFalse(clozes.harsh({'id': 'v:töten', 'lemma': 'töten'}, tot))
-        self.assertFalse(clozes.harsh(LAMPE, s(ART, NOUN, END)))
-
     def test_pronoun_with_gender_gives_gender_away(self):
         # «Der Schreibtisch ist meiner.» — meiner мужского рода
         meiner = ('meiner', 'meiner', 'PRON', 'Case=Nom|Gender=Masc|Number=Sing|Poss=Yes', None)
@@ -179,9 +173,6 @@ class PluralGap(unittest.TestCase):
         die = ('Die', 'der', 'DET', 'Case=Nom|Definite=Def|Number=Plur|PronType=Art', None)
         self.assertEqual(clozes.plural_gap(fenster, s(die, f, ('sind', 'sein', 'AUX', '', None), ('offen', 'offen', 'ADJ', '', None), END)), 1)
         self.assertEqual(clozes.plural_gap(fenster, s(ICH, HABE, ZWEI, f, END)), 3)
-        # «Teure Essen …» — одного прилагательного мало: читается как ед. ч.
-        teure = ('Teure', 'teuer', 'ADJ', 'Case=Nom|Number=Plur', None)
-        self.assertIsNone(clozes.plural_gap(fenster, s(teure, f, ('sind', 'sein', 'AUX', '', None), END)))
 
     def test_plural_word_before_must_agree_in_case(self):
         # «Überall hier fahren alle Ski.» — alle подлежащее (Nom), Ski — дополнение (Acc): мн. ч. у Ski не видно

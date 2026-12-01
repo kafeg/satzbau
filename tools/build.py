@@ -158,8 +158,6 @@ def main():
             tatoeba.append(s)
         # пропуск по полю: каждое слово курса во фразе × строка таблицы clozes.GAPS своей части речи
         for pos, w in {t[4]: course[t[4]] for t in s['tok'] if t[4] in course}.values():
-            if clozes.harsh(w, s):
-                continue
             for field, (part, gap) in clozes.GAPS.items():
                 g = gap(w, s, verbs) if part == pos else None
                 key = (w['id'], field)

@@ -16,8 +16,8 @@
 «Gefahren bin ich.» — глагол, а не множественное. Артикль единственного числа прямо перед формой («ein Häfen») —
 ошибка фразы или разметки. Форма равна единственному числу (Fenster, Ski) — множественное видно только по
 разметке, а она ошибается («Fenster oder Gang?»): берём, только если прямо перед формой числительное или
-артикль во множественном того же падежа («die Fenster», «drei Lehrer»; в «fahren alle Ski» alle — подлежащее: падеж
-другой). Прилагательного мало: «Teure Essen» читается как ед. ч.
+артикль, прилагательное во множественном того же падежа («die Fenster», «drei Lehrer»; в «fahren alle Ski» alle —
+подлежащее: падеж другой).
 
 Präsens по лицу: пропуск — токен этой записи в Präsens с этим лицом (по разметке, и форма — из pres записи), а лицо
 видно по местоимению-подлежащему прямо перед или после пропуска: ich, du, er/es/man, wir, ihr, Sie не в начале
@@ -31,30 +31,13 @@ haben, sein, werden — только в своём значении (helper): в
 zugenommen», «Du wirst duschen», «Er ist gefahren» спрашивали бы вспомогательный глагол, а на карточке — «иметь»,
 «становиться», «быть». То же правило у примера (tools/examples.py).
 
-Фразы о насилии и сексе (HARSH — по лемме или токену) не берём ни для пропуска, ни для примера — тренажёр для всех;
-если само слово из этой темы (töten, Mörder) — берём: иначе у него не будет фраз.
-
 Порядок: сначала русский перевод человека, потом любой русский; потом проще — самое редкое слово фразы
 (сущ. и глаголы, по freq слов базы, слово не из базы — редкое; спрашиваемое слово не считается); потом Tatoeba, потом короче.
 """
-import re
-
 ART = {'m': 'Der', 'f': 'Die', 'n': 'Das'}
 GIVES = {'er', 'ihn', 'ihm', 'sie', 'es', 'sein', 'seine', 'seinen', 'seinem', 'seiner', 'seines',
          'ihr', 'ihre', 'ihren', 'ihrem', 'ihrer', 'ihres', 'dessen', 'deren'}
 RELATIVE = {'der', 'die', 'das', 'dem', 'den', 'des'}
-
-
-# насилие и секс — по началу или части слова (getötet, Selbstmord); не vergleichen (leiche), не verschossen (влюблён)
-HARSH = re.compile(r'(?<![a-zäöüß])(sex|leiche)|belästig|vergewaltig|töt|mord|(?<!v)erschieß|(?<!v)erschoss|umbring|umgebracht|'
-                   r'erstech|erstoch|erwürg|folter')
-
-
-def harsh(word, s):
-    """Фраза s о насилии или сексе, а слово word не из этой темы: такую фразу не показываем."""
-    if HARSH.search(word['lemma'].lower()):
-        return False
-    return any(HARSH.search(x.lower()) for t in s['tok'] for x in (t[0], t[1] or ''))
 
 
 def gender_gap(word, s, verbs=frozenset()):
@@ -104,7 +87,7 @@ def plural_gap(word, s, verbs=frozenset()):
     if before and before[2] == 'DET' and 'Number=Sing' in before[3]:
         return None
     if text == word['lemma'] and not (before and (before[2] == 'NUM' or (
-            before[2] == 'DET' and 'Number=Plur' in before[3] and _same_case(before[3], morph)))):
+            before[2] in ('DET', 'ADJ') and 'Number=Plur' in before[3] and _same_case(before[3], morph)))):
         return None
     ends = tuple(f.lower() for f in forms)
     if any(t[0].lower().endswith(ends) for k, t in enumerate(tok) if k != i):
