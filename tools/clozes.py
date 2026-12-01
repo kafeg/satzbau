@@ -6,8 +6,7 @@
 Род: слово стоит первым с определённым артиклем в единственном числе. Тогда артикль равен роду,
 и проверка однозначна без разметки падежа: «Der Frau» (дательный) и «Die Tische» (множественное)
 отсекаются сами. Фраза не должна выдавать род: без er, sie, es, sein, ihr, без местоимений с родом
-в разметке (meiner, keiner, относительные der, die, das), без того же слова ещё раз и без существительного, которое
-кончается этим словом (Glück → das Unglück, Platz → der Marktplatz).
+в разметке (meiner, keiner, относительные der, die, das) и без того же слова ещё раз.
 
 Множественное: пропуск — само слово во множественном (Number=Plur) ровно в основной форме (plural[0]): по ней
 разбор и правило; дательное «Kindern» и вторая форма («Praktiken» у Praxis) не подходят. Фраза не должна выдавать
@@ -48,13 +47,9 @@ def gender_gap(word, s, verbs=frozenset()):
     art, noun = tok[0], tok[1]
     if art[0] != ART[word['gender'][0]] or noun[4] != word['id'] or noun[0] != word['lemma'] or 'Number=Plur' in noun[3]:
         return None
-    lemma = word['lemma'].lower()
     for text, _, upos, morph, ref in tok[2:]:
         low = text.lower()
         if low in GIVES or ref == word['id'] or text == word['lemma'] or (upos == 'PRON' and (low in RELATIVE or 'Gender=' in morph)):
-            return None
-        # слово с той же основой выдаёт род: «das Unglück», «der Marktplatz», «die Sprechstunde»
-        if upos == 'NOUN' and low.endswith(lemma):
             return None
     return 0
 

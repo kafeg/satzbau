@@ -45,14 +45,6 @@ class Gap(unittest.TestCase):
     def test_word_again_gives_gender_away(self):
         self.assertIsNone(clozes.gender_gap(LAMPE, s(ART, NOUN, ('und', 'und', 'CCONJ', '', None), ART, NOUN, END)))
 
-    def test_same_stem_gives_gender_away(self):
-        # «Das Glück suchen wir, das Unglück sucht uns.» — das Unglück выдаёт род
-        glueck = {'id': 'n:Glück', 'lemma': 'Glück', 'gender': ['n']}
-        das = ('Das', 'der', 'DET', 'Case=Acc|Gender=Neut|Number=Sing', None)
-        g = ('Glück', 'Glück', 'NOUN', 'Case=Acc|Gender=Neut|Number=Sing', 'n:Glück')
-        un = ('Unglück', 'Unglück', 'NOUN', 'Case=Nom|Gender=Neut|Number=Sing', None)
-        self.assertIsNone(clozes.gender_gap(glueck, s(das, g, ('suchen', 'suchen', 'VERB', '', None), das, un, END)))
-
     def test_pronoun_with_gender_gives_gender_away(self):
         # «Der Schreibtisch ist meiner.» — meiner мужского рода
         meiner = ('meiner', 'meiner', 'PRON', 'Case=Nom|Gender=Masc|Number=Sing|Poss=Yes', None)

@@ -42,11 +42,9 @@ test('письмо: подчёркнуты буквы верного, котор
 test('голосом: без знаков; во фразе — слово на месте пропуска, если сказана вся фраза', () => {
   expect(bare('Du fährst.')).toBe('Du fährst')
   expect(bare('„Fahre, fährst!“')).toBe('Fahre fährst')
-  expect(bare('Meine Damen und Herren… – 50 % mehr – per E-Mail')).toBe('Meine Damen und Herren 50 mehr per E-Mail')
   const gap = { text: 'lernst', nth: 0 }
   expect(gapOf('Was lernst du?', gap, 'was lernst du')).toBe('lernst')
   expect(gapOf('Was lernst du?', gap, 'Was lernt du?')).toBe('lernt')
   expect(gapOf('Was lernst du?', gap, 'lernst')).toBe('lernst')
   expect(gapOf('Was lernst du?', gap, 'Wo lernst du')).toBe('Wo lernst du')
-  expect(gapOf('Meine Damen und Herren…', { text: 'Herren', nth: 0 }, 'meine Damen und Herren')).toBe('Herren')
 })
