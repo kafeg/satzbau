@@ -14,13 +14,14 @@ export const same = (a: string, b: string) => plain(a) === plain(b)
 export const bare = (s: string) =>
   s.replace(/[^\p{L}\p{N}\s-]|(?<![\p{L}\p{N}])-|-(?![\p{L}\p{N}])/gu, ' ').replace(/\s+/g, ' ').trim()
 
-// во фразе сказана вся фраза — слово на месте пропуска: слов столько же, сколько во фразе, соседние не сверяем
-// (распознавание путает wir и wie, пишет 4 вместо vier, а спрашиваем форму); иначе — сказанное целиком
+// во фразе сказана вся фраза — слово на месте пропуска; иначе — сказанное целиком (одна форма или что-то другое)
 export function gapOf(de: string, gap: { text: string; nth: number }, said: string): string {
   const words = (x: string) => bare(x).split(' ').filter(Boolean)
   const at = words(around(de, gap.text, gap.nth)[0]).length
+  const want = words(de)
   const got = words(said)
-  return got.length > 1 && got.length === words(de).length ? got[at]! : bare(said)
+  const whole = got.length === want.length && got.every((w, i) => i === at || same(w, want[i]!))
+  return whole ? got[at]! : bare(said)
 }
 
 // буквы верного, которых в написанном нет (по общей подпоследовательности, без регистра): их подчёркиваем

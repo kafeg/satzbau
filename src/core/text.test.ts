@@ -39,7 +39,7 @@ test('письмо: подчёркнуты буквы верного, котор
   expect(misses('Bücher', 'Bücher')).toEqual([])
 })
 
-test('голосом: без знаков; во фразе — слово на месте пропуска, если слов столько же, сколько во фразе', () => {
+test('голосом: без знаков; во фразе — слово на месте пропуска, если сказана вся фраза', () => {
   expect(bare('Du fährst.')).toBe('Du fährst')
   expect(bare('„Fahre, fährst!“')).toBe('Fahre fährst')
   expect(bare('Meine Damen und Herren… – 50 % mehr – per E-Mail')).toBe('Meine Damen und Herren 50 mehr per E-Mail')
@@ -47,9 +47,6 @@ test('голосом: без знаков; во фразе — слово на �
   expect(gapOf('Was lernst du?', gap, 'was lernst du')).toBe('lernst')
   expect(gapOf('Was lernst du?', gap, 'Was lernt du?')).toBe('lernt')
   expect(gapOf('Was lernst du?', gap, 'lernst')).toBe('lernst')
-  // соседние слова распознавание путает (wie вместо wir, 4 вместо vier) — спрашиваем форму
-  expect(gapOf('Was lernst du?', gap, 'Wo lernst du')).toBe('lernst')
-  expect(gapOf('Wir sind vier Männer.', { text: 'Männer', nth: 0 }, 'wie sind 4 Männer')).toBe('Männer')
+  expect(gapOf('Was lernst du?', gap, 'Wo lernst du')).toBe('Wo lernst du')
   expect(gapOf('Meine Damen und Herren…', { text: 'Herren', nth: 0 }, 'meine Damen und Herren')).toBe('Herren')
-  expect(gapOf('Was lernst du?', gap, 'du lernst')).toBe('du lernst')
 })
