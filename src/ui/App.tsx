@@ -21,7 +21,10 @@ import { prefs, setPref, usePrefs } from './prefs.ts'
 import { Progress } from './Progress.tsx'
 import { Result } from './Result.tsx'
 import { Settings } from './Settings.tsx'
+import { useGerman } from './speech.ts'
 import { due, useUpdate } from './update.ts'
+
+const GATE = EXERCISES.filter((e) => e.entry)
 
 // only — урок одного упражнения; без него — все вперемешку
 type Screen = { k: 'home' } | { k: 'pick' } | { k: 'progress' } | { k: 'settings' } | { k: 'probe' } | { k: 'lesson'; lesson: L; only?: string } | { k: 'result'; lesson: L; only?: string }
@@ -59,6 +62,8 @@ export function App() {
       .then((r) => r === 'failed' && setPref('failed', Date.now()))
       .then(() => load(progress))
     Promise.all([db, init().then(() => saved)]).then(([d, xs]) => {
+      // упражнениям, у которых варианты — другие слова базы
+      for (const ex of EXERCISES) ex.use?.(d.words, d.themes)
       setData(d)
       setAnswers(xs)
       setMem(replay(xs))
@@ -74,13 +79,17 @@ export function App() {
   }, [data])
   const all = useMemo(() => data?.words ?? [], [data])
   const ov = useMemo(() => overview(words, all, EXERCISES, mem ?? empty(), at, p.perDay), [words, all, mem, at, p.perDay])
+  // урок одного упражнения: вход — тот же, что у всех вместе
   const each = useMemo(
-    () => EXERCISES.map((ex) => [ex, overview(words, all, [ex], mem ?? empty(), at, p.perDay)] as [AnyExercise, Overview]),
+    () => EXERCISES.map((ex) => [ex, overview(words, all, [ex], mem ?? empty(), at, p.perDay, GATE)] as [AnyExercise, Overview]),
     [words, all, mem, at, p.perDay],
   )
 
-  // подачи урока: для «во фразе» нужна фраза с пропуском по полю упражнения (docs/app.md, «Подача»)
-  const can = (how: How, c: Card) => askOf(how) !== 'phrase' || !!data?.cloze(c.word.id, fieldOf(c))
+  // подачи урока (docs/app.md, «Подача»): для «во фразе» нужна фраза с пропуском по полю упражнения, на слух — немецкий
+  // голос и включённое «послушать»
+  const german = useGerman()
+  const can = (how: How, c: Card) =>
+    askOf(how) === 'phrase' ? !!data?.cloze(c.word.id, fieldOf(c)) : askOf(how) === 'listen' ? german && p.say : true
   const lessonOf = (cards: Card[]) => start(steps(cards, mem ?? empty(), can, varyOf(p), Math.random))
 
   const begin = (extra: number, only?: string) => {
@@ -179,7 +188,7 @@ export function App() {
         now={at}
         onMore={() => {
           const exs = EXERCISES.filter((ex) => !screen.only || ex.id === screen.only)
-          const cards = build(overview(words, all, exs, mem, Date.now(), p.perDay), p.size, Math.random)
+          const cards = build(overview(words, all, exs, mem, Date.now(), p.perDay, GATE), p.size, Math.random)
           setScreen(cards.length > 0 ? { k: 'lesson', lesson: lessonOf(cards), only: screen.only } : { k: 'home' })
         }}
         onHome={() => setScreen({ k: 'home' })}

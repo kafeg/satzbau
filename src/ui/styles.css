@@ -935,6 +935,27 @@ button.exr:not(:disabled):active {
   color: var(--text-2);
 }
 
+/* вопрос переводом (у «Слов»): русский текст — обычным шрифтом */
+.lemma.meaning {
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+/* на слух: слова на экране нет, «ещё раз» — снова */
+.again {
+  min-height: 48px;
+  padding: 0 var(--s5);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  font-weight: 600;
+}
+
+/* варианты — русский текст (переводы у «Слов»): обычным шрифтом */
+.choice.plain {
+  font-size: var(--fs-card);
+}
+
 
 /* кнопки ответа: ровно --cols в ряд (Choices.layout), неполный последний ряд — по центру */
 .choices {
@@ -1175,6 +1196,17 @@ button.exr:not(:disabled):active {
 
 .bad .go {
   background: var(--bad);
+}
+
+/* знакомство: панель без вердикта — пример и «Дальше» */
+.sheet.meet {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.meet .go {
+  color: var(--accent-ink);
+  background: var(--accent);
 }
 
 .example {

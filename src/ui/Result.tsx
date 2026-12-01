@@ -1,5 +1,5 @@
 import type { Lesson } from '../core/run.ts'
-import { cards as all, firstTry } from '../core/run.ts'
+import { cards as all, asked, firstTry, fresh } from '../core/run.ts'
 import { type Memory, dueIn } from '../core/srs.ts'
 import { when } from '../core/text.ts'
 import { viewOf } from './exercises/index.ts'
@@ -14,9 +14,25 @@ export function Result({ lesson, mem, now, onMore, onHome }: Props) {
   return (
     <main className="home result">
       <h1>Урок готов</h1>
-      <p className="score">
-        <b>{firstTry(lesson)}</b> из {cards.length} <span className="sub">с первого раза</span>
-      </p>
+      {/* знакомства — не вопросы: в счёте их нет; урок из одних знакомств — без счёта */}
+      {asked(lesson).length > 0 && (
+        <p className="score">
+          <b>{firstTry(lesson)}</b> из {asked(lesson).length} <span className="sub">с первого раза</span>
+        </p>
+      )}
+      {fresh(lesson).length > 0 && (
+        <div>
+          <div className="section">Новые слова</div>
+          <p className="met">
+            {fresh(lesson).map((c, i) => (
+              <span key={c.word.id}>
+                {i > 0 && ', '}
+                {viewOf(c.ex.id).summary(c.word, c.q)}
+              </span>
+            ))}
+          </p>
+        </div>
+      )}
       {lesson.wrong.length > 0 && (
         <div>
           <div className="section">Ошибки</div>

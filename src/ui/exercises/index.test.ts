@@ -63,5 +63,6 @@ test('порядок вариантов показа не меняется пр�
   const opts = VIEWS.conj!.options(FAHREN, '2s')
   expect(arrange(opts, 0.37).map((o) => o.label)).toEqual(arrange(opts, 0.37).map((o) => o.label))
   expect(arrange(opts, 0.37).map((o) => o.label).sort()).toEqual(opts.map((o) => o.label).sort())
-  for (const e of EXERCISES.filter((x) => !x.ask)) expect(e.mix, e.id).toBeFalsy()
+  // у «Слов» варианты — другие слова базы (Exercise.use): их набор и порядок — на каждый показ
+  for (const e of EXERCISES.filter((x) => !x.ask && !x.use)) expect(e.mix, e.id).toBeFalsy()
 })

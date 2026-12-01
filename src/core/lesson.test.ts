@@ -1,8 +1,9 @@
 import { beforeAll, expect, test } from 'vitest'
 import type { AnyExercise } from './exercises/exercise.ts'
 import { conj } from './exercises/conj.ts'
-import { gender } from './exercises/gender.ts'
+import { gender as genderEx } from './exercises/gender.ts'
 import { plural as plEx } from './exercises/plural.ts'
+import { words as wordsEx } from './exercises/words.ts'
 import { BOARD, MAIN, type Step, build, fieldOf, freshToday, overview, questions, results, steps, upcoming, varyOf } from './lesson.ts'
 import { answer, count, next, start, swap } from './run.ts'
 import { DEFAULTS, type Vary } from './settings.ts'
@@ -15,7 +16,9 @@ const DAY = 86_400_000
 const words = Array.from({ length: 40 }, (_, i) => noun(`W${String(i).padStart(2, '0')}`))
 const keep = () => 0.99 // перемешивание без перестановок: порядок виден в тестах
 const a = (i: number, ok: 0 | 1, t = T0, ex = 'gender'): Answer => ({ t, ex, word: words[i]!.id, ok, given: 'm' })
-const plural: AnyExercise = { id: 'plural', title: 'мн. ч.', pos: 'noun', after: 'gender', fits: (w): w is Noun => w.pos === 'noun', check: () => true, key: String, hows: ['word'], field: 'plural' }
+// род — вход: на нём проверяются новые (лесенка, лимит, порядок); мн. ч. — упражнение за входом
+const gender: AnyExercise = { ...genderEx, entry: true }
+const plural: AnyExercise = { id: 'plural', title: 'мн. ч.', pos: 'noun', fits: (w): w is Noun => w.pos === 'noun', check: () => true, key: String, hows: ['word'], field: 'plural' }
 
 beforeAll(init)
 
@@ -65,10 +68,20 @@ test('лимит новых в день; сверх лимита — тольк�
   expect(freshToday(overview(words, words, [gender], replay(xs), T0 + DAY, DEFAULTS.perDay))).toBe(DEFAULTS.perDay)
 })
 
-test('after: новая карточка — только когда у слова начато первое упражнение', () => {
-  const o = overview(words.slice(0, 3), words.slice(0, 3), [gender, plural], replay([a(1, 1)]), T0, DEFAULTS.perDay)
-  expect(o.fresh.filter((c) => c.ex.id === 'plural').map((c) => c.word.lemma)).toEqual(['W01'])
+test('вход: новые — только у него; у другого упражнения карточка слова, прошедшего вход, — сразу повтор', () => {
+  const o = overview(words.slice(0, 3), words.slice(0, 3), [gender, plural], replay([a(1, 0)]), T0 + 60_000, DEFAULTS.perDay)
+  expect(o.fresh.map((c) => `${c.ex.id} ${c.word.lemma}`)).toEqual(['gender W00', 'gender W02'])
+  expect(o.due.map((c) => `${c.ex.id} ${c.word.lemma} ${c.fresh}`)).toEqual(['plural W01 false'])
+  // урок одного упражнения — с тем же входом
+  const one = overview(words.slice(0, 3), words.slice(0, 3), [plural], replay([a(1, 0)]), T0 + 60_000, DEFAULTS.perDay, [gender])
+  expect([one.fresh.length, one.due.length]).toEqual([0, 1])
+  expect(overview(words.slice(0, 3), words.slice(0, 3), [plural], replay([]), T0, DEFAULTS.perDay, [gender]).due).toEqual([])
+  // первый показ — основной подачей, как новое
+  const ss = steps(o.due, replay([a(1, 0)]), () => true, DEFAULTS.vary, () => 0.99)
+  expect(ss[0]!.how).toBe('word')
 })
+
+
 
 test('одно слово — один раз за урок', () => {
   const m = replay([a(0, 0), a(0, 0, T0, 'plural')])
@@ -81,12 +94,10 @@ test('слова, которым упражнение не подходит, н�
   expect(overview([pl], [pl], [gender], replay([]), T0, DEFAULTS.perDay).fresh).toEqual([])
 })
 
-test('лимит новых — общий на все упражнения', () => {
+test('лимит новых — у входа: первые ответы других упражнений его не тратят', () => {
   const xs = Array.from({ length: DEFAULTS.perDay / 2 }, (_, i) => a(i, 1))
   const ys = Array.from({ length: DEFAULTS.perDay / 2 }, (_, i) => a(i, 1, T0, 'plural'))
-  const o = overview(words, words, [gender, plural], replay([...xs, ...ys]), T0 + 60_000, DEFAULTS.perDay)
-  expect(o.left).toBe(0)
-  expect(build(o, DEFAULTS.size, keep).filter((c) => c.fresh)).toEqual([])
+  expect(overview(words, words, [gender, plural], replay([...xs, ...ys]), T0 + 60_000, DEFAULTS.perDay).left).toBe(DEFAULTS.perDay / 2)
 })
 
 const all = () => true
@@ -135,10 +146,11 @@ test('упражнение без board раскладкой не спрашив
 const verbs = [FAHREN, LERNEN, GEHEN, KOENNEN, HABEN, SEIN]
 const va = (w: (typeof verbs)[number], ok: 0 | 1, given: string, t = T0): Answer => ({ t, ex: 'conj', word: w.id, ok, given })
 
-test('новые глаголы — в порядке упражнения; очереди упражнений сливаются по очереди', () => {
-  const o = overview([...verbs, ...words.slice(0, 3)], [...verbs, ...words.slice(0, 3)], [gender, conj], replay([]), T0, DEFAULTS.perDay)
-  expect(o.fresh.filter((c) => c.ex === conj).map((c) => c.word.lemma)).toEqual(['sein', 'haben', 'können', 'lernen', 'gehen', 'fahren'])
-  expect(o.fresh.slice(0, 4).map((c) => c.ex.id)).toEqual(['gender', 'conj', 'gender', 'conj'])
+test('новые «Слов»: глаголы — в своём порядке (Exercise.order), части речи — по очереди', () => {
+  // пул — существительные, потом глаголы (core/pool.ts)
+  const ws = [...words.slice(0, 3), ...verbs].map((w) => ({ ...w, ru: `ru ${w.lemma}` }))
+  const o = overview(ws, ws, [wordsEx], replay([]), T0, DEFAULTS.perDay)
+  expect(o.fresh.map((c) => c.word.lemma)).toEqual(['W00', 'sein', 'W01', 'haben', 'W02', 'können', 'lernen', 'gehen', 'fahren'])
 })
 
 test('лицо выбирается при сборке шагов, детерминированно; после ошибки — то же', () => {
@@ -295,7 +307,7 @@ test('новое и повтор ошибки — основной подаче�
   expect(plEx.fits(noun('Museum', ['n'], { plural: ['Museen'] }))).toBe(false)
   const buch = noun('Buch', ['n'], { plural: ['Bücher'] })
   const m = replay([{ t: T0, ex: 'gender', word: buch.id, ok: 1, given: 'n' }])
-  const [c] = build(overview([buch], [buch], [plEx], m, T0 + DAY, DEFAULTS.perDay), DEFAULTS.size, keep)
+  const [c] = build(overview([buch], [buch], [plEx], m, T0 + DAY, DEFAULTS.perDay, [gender]), DEFAULTS.size, keep)
   const [s] = steps([c!], m, all, varyOf(DEFAULTS), () => 0.99)
   expect(s!.how).toBe('word')
   const w: Step = { how: 'word+write', cards: [{ ...c!, fresh: false }], retry: false }

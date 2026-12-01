@@ -1,15 +1,17 @@
 // Главная — «Занятие»: что учим (уровень и тема одной кнопкой), смешанный урок и упражнения по отдельности. Числа
 // прогресса (выучено, в работе, не начато) — только на вкладке «Прогресс».
 import type { AnyExercise } from '../core/exercises/exercise.ts'
-import { exercise } from '../core/exercises/index.ts'
 import { type Overview, freshToday, upcoming } from '../core/lesson.ts'
 import { plural } from '../core/text.ts'
-import type { Level, Word } from '../core/types.ts'
+import type { Level } from '../core/types.ts'
 import { Dot, GearIcon, ProgressIcon } from './Nav.tsx'
 
 export const EXTRA = 10
-// раздел главной по части речи упражнения (Exercise.pos)
-const SECTION: Record<Word['pos'], string> = { noun: 'Существительные', verb: 'Глаголы' }
+// раздел главной по части речи упражнения (Exercise.pos); «Основы» — вход: слова, потом алфавит
+const SECTION: Record<AnyExercise['pos'], string> = { base: 'Основы', noun: 'Существительные', verb: 'Глаголы' }
+
+// строка упражнения видна, когда у него есть карточки: у входа — всегда, у остальных — с первым словом, прошедшим вход
+const shown = ([ex, o]: [AnyExercise, Overview]) => !!ex.entry || o.due.length + o.fresh.length + o.words.learned + o.words.learning > 0
 
 type Props = {
   level: Level
@@ -94,14 +96,14 @@ export function Home({ level, theme, themed, ov, size, each, onPick, onProgress,
         </div>
       )}
 
-      {[...new Set(each.map(([ex]) => ex.pos))].map((pos) => (
+      {[...new Set(each.filter(shown).map(([ex]) => ex.pos))].map((pos) => (
       <div key={pos}>
         <div className="section">
           {SECTION[pos]}
-          {themed && pos !== 'noun' && <span className="sub"> · без темы</span>}
+          {themed && pos === 'verb' && <span className="sub"> · без темы</span>}
         </div>
         <ul className="exl">
-          {each.filter(([ex]) => ex.pos === pos).map(([ex, o]) => {
+          {each.filter((x) => shown(x) && x[0].pos === pos).map(([ex, o]) => {
             const d = o.due.length
             const f = freshToday(o)
             // на сегодня всё, но новые есть — та же «ещё N новых», что у большой кнопки, только для этого упражнения
@@ -112,9 +114,7 @@ export function Home({ level, theme, themed, ov, size, each, onPick, onProgress,
                 ? lessonOf(upcoming(o, size, 0))
                 : extra > 0
                   ? `на сегодня всё · взять ещё ${extra} новых`
-                  : ex.after && o.words.untouched > 0
-                    ? `новые открываются после «${exercise(ex.after)?.title}»`
-                    : 'повторять пока нечего'
+                  : 'повторять пока нечего'
             return (
               <li key={ex.id}>
                 <button className="exr" disabled={empty} onClick={() => onStart(extra, ex.id)}>

@@ -7,6 +7,7 @@ import { conj } from '../core/exercises/conj.ts'
 import { gender } from '../core/exercises/gender.ts'
 import { EXERCISES } from '../core/exercises/index.ts'
 import { parse, plural, typeLabel } from '../core/exercises/plural.ts'
+import { words } from '../core/exercises/words.ts'
 import { pool } from '../core/pool.ts'
 import { around } from '../core/text.ts'
 import { LEVELS, type Verb } from '../core/types.ts'
@@ -237,8 +238,8 @@ test('спряжение: все глаголы курса с формами; в
   expect(persons(verb('v:fahren'))).toHaveLength(6)
 })
 
-test('порядок новых спряжения: частые сильные — в первых уроках, а не после всех слабых', () => {
-  const fresh = overview(pool(data.words, 'A1'), data.words, [conj], empty(), Date.now(), DEFAULTS.perDay).fresh.map((c) => c.word.lemma)
+test('порядок новых глаголов у «Слов»: частые сильные — в первых уроках, а не после всех слабых', () => {
+  const fresh = overview(pool(data.words, 'A1'), data.words, [words], empty(), Date.now(), DEFAULTS.perDay).fresh.filter((c) => c.word.pos === 'verb').map((c) => c.word.lemma)
   expect(fresh.slice(0, 2)).toEqual(['sein', 'haben'])
   expect(fresh.indexOf('fahren')).toBeLessThan(45)
   expect(fresh.indexOf('essen')).toBeLessThan(75)

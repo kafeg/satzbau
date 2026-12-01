@@ -46,7 +46,7 @@ export function AnswerInput({ text, onText, onCheck, done, field }: Props) {
           ref={field}
           className="mono"
           value={done?.ok ? done.right : text}
-          placeholder="напиши форму"
+          placeholder="напиши по-немецки"
           aria-label="Ответ"
           autoFocus
           autoComplete="off"

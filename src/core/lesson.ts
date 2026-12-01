@@ -1,9 +1,8 @@
 // Сборка урока (docs/app.md, «Урок»): сначала пора повторить, потом новые по порядку пула.
-import type { AnyExercise } from './exercises/exercise.ts'
-import { type Memory, dueIn, last, learned, seen, startedTodayAll } from './srs.ts'
-import type { Prefs, Vary } from './settings.ts'
+import { type AnyExercise, quiz } from './exercises/exercise.ts'
+import { type Memory, dueIn, last, learned, seen, startedToday } from './srs.ts'
+import { type Prefs, VARIES, type Vary } from './settings.ts'
 import { type How, LEVELS, type Word, askOf, speaks, texted, writes } from './types.ts'
-
 
 // q — вопрос показа (у спряжения — лицо, Exercise.ask), у рода и множественного его нет
 export type Card = { ex: AnyExercise; word: Word; fresh: boolean; q?: string }
@@ -50,37 +49,42 @@ export type Overview = {
 }
 
 // pool — слова выбора (уровень и тема): новые и числа слов; all — все слова базы: повторы идут из всех начатых
-// карточек на любом уровне и в любой теме (docs/app.md, «Урок», п. 2). perDay — новых в день на все упражнения вместе
-// (настройка, как «новых карточек в день» у Anki)
-export function overview(pool: Word[], all: Word[], exs: AnyExercise[], m: Memory, now: number, perDay: number): Overview {
+// карточек на любом уровне и в любой теме (docs/app.md, «Урок», п. 2). perDay — новых в день (настройка, как «новых
+// карточек в день» у Anki). gate — входы (docs/app.md, «Вход»): новые карточки только у них; у другого упражнения
+// карточка слова, прошедшего вход, впервые — повтор со сроком «сейчас»
+export function overview(pool: Word[], all: Word[], exs: AnyExercise[], m: Memory, now: number, perDay: number, gate = exs.filter((e) => e.entry)): Overview {
   const due: [number, Card][] = []
-  const queues = new Map<AnyExercise, Card[]>(exs.map((ex) => [ex, []]))
+  // очередь новых — у входа по части речи: части речи идут по очереди
+  const queues = new Map<string, Card[]>()
   const words = { learned: 0, learning: 0, untouched: 0 }
   const inPool = new Set(pool.map((w) => w.id))
+  const passed = (w: Word) => gate.some((g) => seen(m, g.id, w.id))
   for (const word of all) {
-    if (inPool.has(word.id)) continue
-    for (const ex of exs) {
-      const d = ex.fits(word) ? dueIn(m, ex.id, word.id, now) : null
+    const mine = exs.filter((ex) => ex.fits(word))
+    if (mine.length === 0) continue
+    const here = inPool.has(word.id)
+    if (here) {
+      const asked = mine.filter((ex) => seen(m, ex.id, word.id))
+      if (asked.length === 0) words.untouched++
+      else if (asked.length === mine.length && mine.every((ex) => learned(m, ex.id, word.id))) words.learned++
+      else words.learning++
+    }
+    for (const ex of mine) {
+      const d = dueIn(m, ex.id, word.id, now) ?? (!ex.entry && passed(word) ? 0 : null)
       if (d !== null && d <= 0) due.push([d, { ex, word, fresh: false }])
     }
   }
-  for (const word of pool) {
-    const mine = exs.filter((ex) => ex.fits(word))
-    if (mine.length === 0) continue
-    const asked = mine.filter((ex) => seen(m, ex.id, word.id))
-    if (asked.length === 0) words.untouched++
-    else if (asked.length === mine.length && mine.every((ex) => learned(m, ex.id, word.id))) words.learned++
-    else words.learning++
-    for (const ex of mine) {
-      const d = dueIn(m, ex.id, word.id, now)
-      if (d === null) {
-        if (!ex.after || seen(m, ex.after, word.id)) queues.get(ex)!.push({ ex, word, fresh: true })
-      } else if (d <= 0) due.push([d, { ex, word, fresh: false }])
-    }
-  }
+  for (const word of pool)
+    for (const ex of exs)
+      if (ex.entry && ex.fits(word) && !seen(m, ex.id, word.id)) {
+        const k = `${ex.id} ${word.pos}`
+        if (!queues.has(k)) queues.set(k, [])
+        queues.get(k)!.push({ ex, word, fresh: true })
+      }
   due.sort((a, b) => a[0] - b[0])
-  // очередь новых у упражнения — порядок пула или свой (Exercise.order) внутри уровня; очереди сливаются по очереди упражнений
-  for (const [ex, q] of queues) {
+  // очередь новых — порядок пула или свой (Exercise.order) внутри уровня; очереди сливаются по очереди
+  for (const q of queues.values()) {
+    const ex = q[0]!.ex
     const lv = (c: Card) => LEVELS.indexOf(c.word.level)
     if (ex.order) q.sort((a, b) => lv(a) - lv(b) || ex.order!(a.word) - ex.order!(b.word))
   }
@@ -93,7 +97,7 @@ export function overview(pool: Word[], all: Word[], exs: AnyExercise[], m: Memor
         more = true
       }
   }
-  const left = Math.max(0, perDay - startedTodayAll(m, now))
+  const left = Math.max(0, perDay - gate.reduce((n, g) => n + startedToday(m, g.id, now), 0))
   return { due: due.map(([, c]) => c), fresh, left, words }
 }
 
@@ -143,14 +147,16 @@ export function build(o: Overview, size: number, rnd: () => number, extra = 0): 
 // распознавание заранее не проверяем: не сработали — это видно на самой карточке
 export const answerable = (how: How, c: Card) => !texted(how) || (c.ex.written?.(c.word, c.q, how).length ?? 0) > 0
 
-// подача среди возможных в повторах, только если включены (vary) и её вопрос, и её ответ; основная — всегда
+// подача среди возможных в повторах, только если включены (vary) и её вопрос, и её ответ; что выключить нельзя — всегда
+const optional = (a: string) => (VARIES as readonly string[]).includes(a)
 const varied = (h: How, vary: readonly Vary[]) =>
-  (askOf(h) === 'word' || vary.includes(askOf(h) as Vary)) && (!writes(h) || vary.includes('write')) && (!speaks(h) || vary.includes('speak'))
+  (!optional(askOf(h)) || vary.includes(askOf(h) as Vary)) && (!writes(h) || vary.includes('write')) && (!speaks(h) || vary.includes('speak'))
 
 // настройки подач одним списком для steps: vary, письмо и голос — свои ключи (docs/app.md, «Подача»)
 export const varyOf = (p: Pick<Prefs, 'vary' | 'write' | 'speak'>): Vary[] => [...p.vary, ...(p.write ? ['write' as const] : []), ...(p.speak ? ['speak' as const] : [])]
 
-// Подачи урока (docs/app.md, «Подача»): новые и повтор ошибки — основной (первая в Exercise.hows); BOARD и больше
+// Подачи урока (docs/app.md, «Подача»): новые — основной (первая в Exercise.hows), первый показ карточки, повтор
+// ошибки — основной с вопросом (quiz: у входа знакомство только у новой); BOARD и больше
 // повторов упражнения с раскладкой из слов — BOARD из них одной раскладкой. У остальных повторов подача случайная на
 // каждый показ (rnd): основная — с долей MAIN, иначе любая из остальных включённых (vary — настройка) поровну, раскладка
 // из одной карточки (Exercise.asks) среди них. Случайно, а не по счёту ответов: доли не зависят от того, как часто FSRS
@@ -160,7 +166,7 @@ export const MAIN = 1 / 3
 export function steps(cards: Card[], m: Memory, can: (how: How, c: Card) => boolean, vary: readonly Vary[], rnd: () => number): Step[] {
   const boards = new Map<AnyExercise, Step>()
   for (const ex of new Set(cards.map((c) => c.ex))) {
-    const due = cards.filter((c) => c.ex === ex && !c.fresh)
+    const due = cards.filter((c) => c.ex === ex && !c.fresh && seen(m, ex.id, c.word.id))
     if (vary.includes('board') && ex.hows.includes('board') && !ex.asks && due.length >= BOARD) boards.set(ex, { how: 'board', cards: due.slice(0, BOARD), retry: false })
   }
   const out: Step[] = []
@@ -170,8 +176,9 @@ export function steps(cards: Card[], m: Memory, can: (how: How, c: Card) => bool
       if (board.cards[0] === c) out.push(board)
       continue
     }
-    const main = c.ex.hows[0]!
-    const others = c.fresh ? [] : c.ex.hows.filter((h) => h !== main && varied(h, vary) && (h !== 'board' || !!c.ex.asks) && answerable(h, c))
+    const main = c.fresh ? c.ex.hows[0]! : quiz(c.ex)
+    const first = c.fresh || !seen(m, c.ex.id, c.word.id)
+    const others = first ? [] : c.ex.hows.filter((h) => h !== main && askOf(h) !== 'intro' && varied(h, vary) && (h !== 'board' || !!c.ex.asks) && answerable(h, c))
     const y = others.length === 0 ? 0 : rnd()
     let how = y < MAIN ? main : others[Math.min(others.length - 1, Math.floor(((y - MAIN) / (1 - MAIN)) * others.length))]!
     let card = c
@@ -204,6 +211,8 @@ export function questions(s: Step): Question[] {
 export const SEP = ','
 export type Result = { card: Card; ok: boolean; given: string; got: unknown[]; q?: string }
 export function results(s: Step, as: unknown[]): Result[] {
+  // знакомство: «Дальше» — ответ «ещё не знаю», как ошибка (ok: 0); карточка возвращается в конец урока вопросом
+  if (askOf(s.how) === 'intro') return s.cards.map((card) => ({ card, ok: false, given: '', got: [] }))
   // письмом и голосом — одна карточка, одна строка: написанное или распознанное читает упражнение (Exercise.read),
   // проверяет его же check; в журнал — оно, с вопросом показа: «2s:fahrst»
   if (texted(s.how)) {

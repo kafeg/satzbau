@@ -96,7 +96,6 @@ export function right(w: Noun, a: Pl, how: How): boolean {
 export const plural: Exercise<Pl> = {
   id: 'plural',
   title: 'Множественное число',
-  after: 'gender',
   // форма вне восьми типов (Museum → Museen) не спрашивается: основная подача — кнопки, а кнопки — типы; письмо и
   // голос — только в повторах. Слово без множественного (plural: [] подтверждён словарём) — только кнопками, ответ
   // «kein Pl.»: писать нечего

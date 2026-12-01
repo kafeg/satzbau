@@ -12,7 +12,9 @@ import { AnswerPanel } from './answer/AnswerPanel.tsx'
 import { AnswerVoice } from './answer/AnswerVoice.tsx'
 import { Board } from './answer/Board.tsx'
 import { Choices } from './answer/Choices.tsx'
+import { Example } from './answer/Example.tsx'
 import { PhrasePrompt } from './answer/PhrasePrompt.tsx'
+import { ListenPrompt, RuPrompt } from './answer/Prompts.tsx'
 import { Say, SayTip } from './answer/Say.tsx'
 import { WordFacts } from './answer/WordFacts.tsx'
 import { WordPrompt } from './answer/WordPrompt.tsx'
@@ -29,10 +31,15 @@ function counter(l: L): string {
 // Один признак подачи на весь экран ответа: несут ли кнопки ответ после ответа. Несут («ты», «верно»: основная,
 // во фразе; поле письма — тоже) — панель разбора под ними; не несут (раскладка: гаснут все) — кнопки уходят, панель встаёт на их место
 // и берёт остаток экрана, «Дальше» всегда внизу — и без ошибок (docs/app.md, «Экран ответа»)
-const KEEP: Record<How, boolean> = { word: true, phrase: true, board: false, 'word+write': true, 'phrase+write': true, 'word+speak': true, 'phrase+speak': true }
+const KEEP: Record<How, boolean> = {
+  word: true, phrase: true, board: false, ru: true, listen: true, intro: true,
+  'word+write': true, 'phrase+write': true, 'word+speak': true, 'phrase+speak': true, 'ru+write': true, 'ru+speak': true,
+}
 
 function tagOf(step: Step): [string, boolean] {
-  if (step.retry) return ['ещё раз', false]
+  if (askOf(step.how) === 'intro') return ['новое слово', true]
+  // вопрос после знакомства: слову ещё ни разу не отвечали
+  if (step.retry) return step.cards[0]!.fresh ? ['новое', true] : ['ещё раз', false]
   if (step.how === 'board') return [`повтор · ${viewOf(step.cards[0]!.ex.id).board!.tag(step.cards.length)}`, false]
   return step.cards[0]!.fresh ? ['новое', true] : ['повтор', false]
 }
@@ -68,6 +75,18 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
     [given, step, lesson, onRecord],
   )
 
+  // знакомство: «Дальше» — ответ (lesson.results), карточка уходит в конец урока вопросом, панели разбора нет
+  const meet = useCallback(() => {
+    if (!step) return
+    const res = results(step, [])
+    const t = Date.now()
+    for (const r of res) onRecord({ t, ex: r.card.ex.id, word: r.card.word.id, ok: 0, given: r.given, how: step.how })
+    const l = next(answer(lesson, res.map((r) => r.ok)))
+    setLesson(l)
+    if (writes(l.steps[l.i]!.how)) field.current?.focus()
+  }, [step, lesson, onRecord])
+  const intro = !!step && askOf(step.how) === 'intro'
+
   const go = useCallback(() => {
     if (!given) return
     const l = next(lesson)
@@ -83,14 +102,15 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return
-      if ((e.key === 'Enter' || e.key === ' ') && given) {
+      if ((e.key === 'Enter' || e.key === ' ') && (given || intro)) {
         e.preventDefault()
-        go()
+        if (given) go()
+        else meet()
       } else if (e.key === 'Escape') onClose()
     }
     window.addEventListener('keydown', key)
     return () => window.removeEventListener('keydown', key)
-  }, [given, go, onClose])
+  }, [given, intro, go, meet, onClose])
 
   const card = step?.cards[0]
   const cloze = useMemo(() => (card && step && askOf(step.how) === 'phrase' ? data.cloze(card.word.id, fieldOf(card)) : null), [data, card, step])
@@ -101,7 +121,7 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
   // строки шага: у раскладки из слов — карточки, у «все лица» — вопросы одной карточки; у остальных — одна
   const qs = questions(step)
   // порядок вариантов на этот показ (Step.mix): у спряжения место кнопки иначе выдавало бы лицо
-  const optionsOf = (k: number) => arrange(view.options(qs[k]!.card.word, qs[k]!.q), step.mix)
+  const optionsOf = (k: number) => arrange(view.options(qs[k]!.card.word, qs[k]!.q, step.how, step.mix), step.mix)
   const options = optionsOf(0)
   // в разборе: у одной карточки — она сама, у раскладки из слов — только ошибочные; ответы и вопрос — из results
   const shown = given ? given.res.filter((r) => step.cards.length === 1 || !r.ok) : []
@@ -125,6 +145,21 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
   const at = (a: unknown) => options.findIndex((o) => card.ex.key(o.a) === card.ex.key(a))
   const board = step.how === 'board' ? view.board : undefined
   const keep = KEEP[step.how]
+  const ask = askOf(step.how)
+  const w = card.word
+  // знакомство — слово с переводом целиком; в вопросе перевод — только если он не ответ (View.gloss)
+  const prompt = intro ? (
+    <WordPrompt lemma={view.title(w)} ru={w.ru} art={view.art(w, null)} ask={null} />
+  ) : cloze ? (
+    <PhrasePrompt cloze={cloze} fill={mine === null ? null : view.phrase!.fill(w, mine)} cue={view.phrase!.cue(w)} />
+  ) : ask === 'ru' ? (
+    <RuPrompt ru={w.ru ?? ''} />
+  ) : ask === 'listen' && !given ? (
+    <ListenPrompt key={lesson.i} text={view.said(w, null)} />
+  ) : (
+    <WordPrompt lemma={view.title(w)} ru={given || !view.gloss ? w.ru : view.gloss(w)} art={view.art(w, mine)} ask={view.ask(w, card.q)} strong={!!card.q} />
+  )
+  const facts = intro ? view.facts(w, [], card.q, step.how) : null
 
   return (
     <div className={`lesson ${board ? 'boarding' : ''}`}>
@@ -167,15 +202,15 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
         <>
           <section className="word">
             {tag}
-            {cloze ? (
-              <PhrasePrompt cloze={cloze} fill={mine === null ? null : view.phrase!.fill(card.word, mine)} cue={view.phrase!.cue(card.word)} />
-            ) : (
-              <WordPrompt lemma={view.title(card.word)} ru={card.word.ru} art={view.art(card.word, mine)} ask={view.ask(card.word, card.q)} strong={!!card.q} />
-            )}
-            {/* «послушать» — одна, в углу карточки и только после ответа: фраза с ответом или показанные формы */}
-            {given && <Say text={cloze ? cloze.de : view.said(card.word, mine)} />}
+            {prompt}
+            {/* «послушать» — одна, в углу карточки и только после ответа (у знакомства — сразу): фраза с ответом или формы */}
+            {(given || intro) && <Say text={cloze ? cloze.de : view.said(w, mine)} />}
           </section>
-          {write ? (
+          {intro ? (
+            <AnswerPanel ok={null} onNext={meet}>
+              <Example data={data} wordId={w.id} field={facts!.example} mark={facts!.mark} />
+            </AnswerPanel>
+          ) : write ? (
             <AnswerInput text={typed} onText={setTyped} onCheck={() => onAnswer([typed])} done={done} field={field} />
           ) : voice ? (
             // «ответить письмом» — та же карточка подачей письмом (run.swap); в журнал — подача, которой ответили

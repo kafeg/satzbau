@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
-import { AUFSTEHEN, BACKEN, FAHREN, GEHEN, HABEN, KOENNEN, LERNEN, SEIN, verb } from '../test-words.ts'
+import { AUFSTEHEN, BACKEN, FAHREN, SEIN, verb } from '../test-words.ts'
 import { PERSONS } from '../verb.ts'
-import { ask, conj, order, personOf, weight } from './conj.ts'
+import { ask, conj, personOf, weight } from './conj.ts'
 
 // повтор (ответ уже был, верный): все лица по весам
 const AGAIN = { ok: 1 as const, given: '1s:x' }
@@ -67,15 +67,6 @@ test('проверка — по форме лица: оба варианта з�
   // wir и sie одной формой: верна для обоих
   expect(conj.check(FAHREN, { p: '3p', f: 'fahren' }, 'word')).toBe(true)
   expect(conj.key({ p: '2s', f: 'fährst' })).toBe('2s:fährst')
-})
-
-test('порядок новых: внутри полосы частотности sein, haben, неправильные, слабые и без смены гласной, со сменой гласной', () => {
-  const f = (w: typeof FAHREN, freq: number) => ({ ...w, freq })
-  const ws = [f(FAHREN, 100), f(LERNEN, 100), f(GEHEN, 100), f(KOENNEN, 100), f(HABEN, 100), f(SEIN, 100)]
-  expect([...ws].sort((a, b) => order(a) - order(b)).map((w) => w.lemma)).toEqual(['sein', 'haben', 'können', 'lernen', 'gehen', 'fahren'])
-  // класс — внутри полосы, а не по всему списку: частый сильный раньше редкого слабого
-  expect(order(f(FAHREN, 200))).toBeLessThan(order(f(LERNEN, 300)))
-  expect(order(f(KOENNEN, 300))).toBeGreaterThan(order(f(FAHREN, 200)))
 })
 
 test('упражнение берёт только глаголы', () => {

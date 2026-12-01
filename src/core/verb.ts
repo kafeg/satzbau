@@ -97,3 +97,14 @@ export function withPronoun(form: string, p: Person): string {
   const [v, ...rest] = form.split(' ')
   return [v, REFLEXIVE[p], ...rest].join(' ')
 }
+
+// порядок новых глаголов у «Слов» (docs/ex-words.md, «Какие слова»): полосами частотности — freq в данных округлён
+// до сотни, полоса — сотня рангов; внутри полосы sein, haben, неправильные → слабые и все без смены гласной → со сменой гласной. Класс задаёт порядок внутри
+// полосы, а не всего списка: иначе частые fahren, essen, sprechen шли бы после всех слабых (≈ месяц уроков)
+export function order(w: Verb): number {
+  const band = Math.floor((w.freq ?? 1e6) / 100)
+  if (w.lemma === 'sein') return band * 10
+  if (w.lemma === 'haben') return band * 10 + 1
+  const c = verbClass(w)
+  return band * 10 + (c.cls === 'irregular' ? 2 : c.vowel ? 4 : 3)
+}

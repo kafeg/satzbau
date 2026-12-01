@@ -3,8 +3,9 @@
 import { type CSSProperties, type ReactNode, useEffect } from 'react'
 import { fitLen } from './fit.ts'
 
-// tone — класс ответа в строке раскладки (Board); show — как нарисовать подпись, если не текстом
-export type Option = { label: string; tone?: string; show?: ReactNode }
+// tone — класс ответа в строке раскладки (Board); show — как нарисовать подпись, если не текстом; plain — русский текст,
+// а не форма: обычным шрифтом, не моноширинным
+export type Option = { label: string; tone?: string; show?: ReactNode; plain?: boolean }
 
 // Столбцы — одно правило для всех упражнений, по самому длинному варианту: до 8 знаков — 3, до 12 — 2,
 // длиннее — 1; четыре варианта — 2×2, а не 3 + 1. small — в три столбца не влезает крупный шрифт (> 6 знаков).
@@ -39,7 +40,7 @@ export function Choices({ options, chosen, right, onPick }: Props) {
         const cap = !done || ok ? null : i === chosen ? 'ты' : i === right ? 'верно' : null
         return (
           // фокус не остаётся на кнопке: иначе Enter и пробел в раскладке повторяли бы ответ в следующую строку
-          <button key={i} className={`choice mono ${cls}`} disabled={done} onClick={(e) => (e.currentTarget.blur(), onPick(i))}>
+          <button key={i} className={`choice ${o.plain ? 'plain' : 'mono'} ${cls}`} disabled={done} onClick={(e) => (e.currentTarget.blur(), onPick(i))}>
             <span>{o.show ?? o.label}</span>
             {cap && <span className="cap">{cap}</span>}
             <kbd>{i + 1}</kbd>

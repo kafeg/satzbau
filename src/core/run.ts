@@ -1,7 +1,8 @@
 // Ход урока: шаг — одна или несколько карточек (docs/app.md, «Подача»). Ошибочная карточка с первого
-// раза возвращается в конец урока одна, основной подачей, один раз.
+// раза возвращается в конец урока одна, основной подачей с вопросом, один раз; так же — после знакомства.
+import { quiz } from './exercises/exercise.ts'
 import type { Card, Step } from './lesson.ts'
-import { type How, writeOf } from './types.ts'
+import { type How, askOf, writeOf } from './types.ts'
 
 export type Lesson = { steps: Step[]; i: number; wrong: Card[] }
 
@@ -20,8 +21,9 @@ export function answer(l: Lesson, oks: boolean[], qs: (string | undefined)[] = [
   const wrong = step.cards.map((c, k) => (qs[k] === undefined ? c : { ...c, q: qs[k] })).filter((_, k) => !oks[k])
   if (wrong.length === 0) return l
   // повтор ошибки — с другим порядком вариантов: место верной кнопки с первого показа не подсказывает
-  const back = wrong.map((card): Step => ({ how: card.ex.hows[0]!, cards: [card], retry: true, ...(step.mix === undefined ? {} : { mix: (step.mix * 7 + 0.5) % 1 }) }))
-  return { ...l, steps: [...l.steps, ...back], wrong: [...l.wrong, ...wrong] }
+  const back = wrong.map((card): Step => ({ how: quiz(card.ex), cards: [card], retry: true, ...(step.mix === undefined ? {} : { mix: (step.mix * 7 + 0.5) % 1 }) }))
+  // знакомство — не ошибка: в итоге его нет среди ошибок
+  return { ...l, steps: [...l.steps, ...back], wrong: met(step) ? l.wrong : [...l.wrong, ...wrong] }
 }
 
 // голосовую карточку — письмом («ответить письмом»): та же карточка, подача текущего шага меняется до ответа
@@ -40,13 +42,25 @@ export function done(l: Lesson): boolean {
   return l.i >= l.steps.length
 }
 
+const met = (s: Step) => askOf(s.how) === 'intro'
+
 // карточки урока без повторов ошибок
 export function cards(l: Lesson): Card[] {
   return l.steps.filter((s) => !s.retry).flatMap((s) => s.cards)
 }
 
+// новые слова урока — знакомства
+export function fresh(l: Lesson): Card[] {
+  return l.steps.filter(met).flatMap((s) => s.cards)
+}
+
+// карточки с вопросом: итог «N из M с первого раза» — без знакомств
+export function asked(l: Lesson): Card[] {
+  return l.steps.filter((s) => !s.retry && !met(s)).flatMap((s) => s.cards)
+}
+
 export function firstTry(l: Lesson): number {
-  return cards(l).length - l.wrong.length
+  return asked(l).length - l.wrong.length
 }
 
 // Счётчик урока — по карточкам, как настройка «Карточек в уроке» и итог (docs/app.md, «Подача»): from–to — карточки

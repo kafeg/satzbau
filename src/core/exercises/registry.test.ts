@@ -19,15 +19,18 @@ test('глагольное упражнение кладётся в реестр
   const all: AnyExercise[] = [...EXERCISES, conj]
   const fahren: Verb = { id: 'v:fahren', pos: 'verb', lemma: 'fahren', pres: [['fahre'], ['fährst'], ['fährt'], ['fahren'], ['fahrt'], ['fahren']],
     past: ['fuhr'], pp: ['gefahren'], aux: ['sein'], sep: false, imp: [['fahr'], ['fahrt'], ['fahren Sie']], refl: false, asked: null, ru: 'ехать', level: 'A1', freq: null, skip: {} }
-  expect(all.filter((e) => e.fits(fahren)).map((e) => e.id)).toEqual(['conj', 'conj-test'])
+  expect(all.filter((e) => e.fits(fahren)).map((e) => e.id)).toEqual(['words', 'conj', 'conj-test'])
   expect(conj.check(fahren, 'fährst', 'word')).toBe(true)
 })
 
 // подачи — одно место, Exercise.hows: письмо в списке — у упражнения есть что писать и как прочитать написанное
-test('у упражнения с подачей письмом или голосом есть written и read; первая подача — основная, кнопками', () => {
+test('у упражнения с подачей письмом или голосом есть written и read; первая подача — основная: у входа знакомство, у других кнопки', () => {
   for (const e of EXERCISES) {
     const w = e.hows.some((h) => h.includes('+'))
     expect(!!e.written && !!e.read, e.id).toBe(w)
-    expect(e.hows[0], e.id).toBe('word')
+    expect(e.hows[0], e.id).toBe(e.entry ? 'intro' : 'word')
+    expect(e.hows.filter((h) => h === 'intro'), e.id).toEqual(e.entry ? ['intro'] : [])
   }
+  // вход — один: «Слова»
+  expect(EXERCISES.filter((e) => e.entry).map((e) => e.id)).toEqual(['words'])
 })

@@ -5,10 +5,11 @@ import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import initSqlJs, { type Database } from 'sql.js'
 import { expect, test } from 'vitest'
-import type { AnyExercise } from './core/exercises/exercise.ts'
+import { type AnyExercise, quiz } from './core/exercises/exercise.ts'
 import { EXERCISES } from './core/exercises/index.ts'
 import { ORDER } from './core/exercises/gender.ts'
 import { right as plRight, typesFor, plural as plEx } from './core/exercises/plural.ts'
+import { words as wordsEx } from './core/exercises/words.ts'
 import { type Card, type Question, type Step, arrange, build, fieldOf, freshToday, overview, questions, results, steps, varyOf } from './core/lesson.ts'
 import { pool } from './core/pool.ts'
 import { answer, cards as lessonCards, count, current, done, next, start } from './core/run.ts'
@@ -26,10 +27,13 @@ const DAYS = 120
 // письмом — верное написание или оно без последней буквы
 function reply({ card: c, q }: Question, ok: boolean, how: How): unknown {
   const w = c.word
+  // знакомство: ответ — «Дальше», без значения
+  if (askOf(how) === 'intro') return null
   if (texted(how)) {
     const f = c.ex.written!(w, q, how)[0]!
     return ok ? f : f.slice(0, -1)
   }
+  if (c.ex.id === 'words') return ok ? w.id : 'n:—'
   if (c.ex.id === 'gender' && w.pos === 'noun') return ok ? w.gender[0]! : (ORDER.find((x) => !w.gender.includes(x)) ?? w.gender[0]!)
   if (c.ex.id === 'plural' && w.pos === 'noun') return typesFor(w.lemma).find((t) => plRight(w, t, how) === ok) ?? typesFor(w.lemma)[0]
   if (c.ex.id === 'conj' && w.pos === 'verb') {
@@ -45,6 +49,9 @@ function simulate(data: Data, exercises: AnyExercise[] = EXERCISES, set: Pick<Pr
   let seed = 42
   const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2 ** 31) / 2 ** 31)
   const T0 = new Date(2026, 6, 1, 0, 0).getTime()
+  for (const ex of EXERCISES) ex.use?.(data.words, data.themes)
+  // вход — у уроков одного упражнения тот же (как в приложении)
+  const gate = exercises.filter((e) => e.entry)
 
   // у каждого слова для каждого упражнения правильный ответ есть среди вариантов
   for (const w of data.nouns) {
@@ -83,14 +90,14 @@ function simulate(data: Data, exercises: AnyExercise[] = EXERCISES, set: Pick<Pr
     if (d === 75) level = 'A2'
     const words = pool(data.words, level, topic(d))
     const ov0 = overview(words, data.words, exercises, mem, day0, set.perDay)
-    const row: Record<string, number | string | boolean> = { d, level, skip, due: ov0.due.length, fresh: freshToday(ov0), lessons: 0, cards: 0, ok: 0, word: 0, phrase: 0, board: 0, 'word+write': 0, 'phrase+write': 0, 'word+speak': 0, 'phrase+speak': 0, boardSteps: 0, retries: 0, extra: 0 }
+    const row: Record<string, number | string | boolean> = { d, level, skip, due: ov0.due.length, fresh: freshToday(ov0), lessons: 0, cards: 0, ok: 0, word: 0, phrase: 0, board: 0, ru: 0, listen: 0, intro: 0, 'ru+write': 0, 'ru+speak': 0, 'word+write': 0, 'phrase+write': 0, 'word+speak': 0, 'phrase+speak': 0, boardSteps: 0, retries: 0, extra: 0 }
     if (!skip) {
       let t = day0
       for (let k = 0; k < 8; k++) {
         const only = k === 0 && d % 5 === 0 ? 'gender' : k === 0 && d % 5 === 2 ? 'conj' : undefined
         const exs = only ? exercises.filter((e) => e.id === only) : exercises
         if (exs.length === 0) break
-        const ov = overview(words, data.words, exs, mem, t, set.perDay)
+        const ov = overview(words, data.words, exs, mem, t, set.perDay, gate)
         let extra = 0
         let cards = build(ov, set.size, rnd)
         if (cards.length === 0 && ov.fresh.length > 0 && rnd() < 0.3 && (row.extra as number) === 0) {
@@ -136,7 +143,8 @@ function simulate(data: Data, exercises: AnyExercise[] = EXERCISES, set: Pick<Pr
           const wrongRow = new Map(s.cards.map((c) => [c, qs.findIndex((x) => x.card === c) + Math.floor(rnd() * qs.filter((x) => x.card === c).length)]))
           const as = qs.map((x, k) => reply(x, cardOk.get(x.card)! || wrongRow.get(x.card) !== k, s.how))
           const res = results(s, as)
-          if (s.retry && s.how !== s.cards[0]!.ex.hows[0]) issues.push(`d${d}: повтор ошибки не основной подачей`)
+          if (s.retry && s.how !== quiz(s.cards[0]!.ex)) issues.push(`d${d}: повтор ошибки не основной подачей с вопросом`)
+          if (!s.retry && !s.cards[0]!.fresh && askOf(s.how) === 'intro') issues.push(`d${d}: знакомство в повторе`)
           if (s.retry && s.cards[0]!.ex.id === 'conj' && !s.cards[0]!.q) issues.push(`d${d}: повтор спряжения без лица`)
           if (!s.retry) {
             row[s.how] = (row[s.how] as number) + s.cards.length
@@ -175,7 +183,7 @@ test('ученик 120 дней', async () => {
   SQL = await initSqlJs()
   const { journal, issues, mem, hows, byPlace } = simulate(open(base()))
   // по месту кнопки спряжения не угадать: при постоянном порядке (по лицам) это почти всегда верно
-  expect(byPlace.n).toBeGreaterThan(500)
+  expect(byPlace.n).toBeGreaterThan(150)
   expect(byPlace.hit / byPlace.n).toBeLessThan(0.45)
   // доли подач по упражнениям — для docs/app.md, «Подача»
   for (const ex of EXERCISES) {
@@ -208,7 +216,8 @@ test('глаголы в базе не меняют уроки упражнени
   await init()
   SQL ??= await initSqlJs()
   const db = base()
-  const nouns = EXERCISES.filter((e) => e.pos === 'noun')
+  // «Слова» только по существительным: глаголы во входе меняли бы очередь новых
+  const nouns = [{ ...wordsEx, fits: (w) => wordsEx.fits(w) && w.pos === 'noun' } as AnyExercise, ...EXERCISES.filter((e) => e.pos === 'noun')]
   expect(db.exec("SELECT count(*) FROM words WHERE pos = 'verb'")[0]!.values[0]![0]).toBeGreaterThan(700)
   const withVerbs = simulate(open(db), nouns).journal
   db.run("DELETE FROM words WHERE pos = 'verb'")
@@ -220,13 +229,14 @@ test('ученик 120 дней с другими настройками: без
   SQL ??= await initSqlJs()
   const { journal, issues, days } = simulate(open(base()), EXERCISES, { perDay: 30, size: 20, vary: [], write: false, speak: false })
   expect(issues).toEqual([])
-  // без подач в повторах — только основная, кнопками
-  expect(journal.every((a) => a.how === 'word')).toBe(true)
+  // без подач в повторах — только основная, кнопками; у «Слов» вопросы переводом и на слух не выключаются
+  expect(journal.every((a) => (a.ex === 'words' ? ['intro', 'word', 'ru', 'listen'] : ['word']).includes(a.how!))).toBe(true)
   // новых в день — до 30 (сверх — только «ещё 10 новых»), урок — до 20 карточек и бывает больше 10
   expect(Math.max(...days.map((d) => d.fresh as number))).toBe(30)
   expect(Math.max(...days.map((d) => (d.cards as number) / Math.max(1, d.lessons as number)))).toBeGreaterThan(10)
   const first = new Map<string, number>()
-  for (const a of journal) first.set(`${a.ex} ${a.word}`, Math.min(first.get(`${a.ex} ${a.word}`) ?? Infinity, a.t))
+  // новые — только у входа: первые ответы других упражнений лимит не тратят
+  for (const a of journal.filter((x) => x.ex === 'words')) first.set(a.word, Math.min(first.get(a.word) ?? Infinity, a.t))
   const perDay = new Map<string, number>()
   for (const t of first.values()) perDay.set(new Date(t).toDateString(), (perDay.get(new Date(t).toDateString()) ?? 0) + 1)
   expect(Math.max(...perDay.values())).toBeLessThanOrEqual(30 + 10)
@@ -246,6 +256,6 @@ test('смена темы: просроченные карточки прошл�
   expect(startedX.size).toBeGreaterThan(50)
   // повторы прошлой темы идут и после смены, ни одной новой карточки из неё
   expect(new Set(laterX.map((a) => a.word)).size).toBeGreaterThan(startedX.size / 2)
-  const before = new Set(journal.filter((a) => a.t < T).map((a) => `${a.ex} ${a.word}`))
-  expect(laterX.filter((a) => !before.has(`${a.ex} ${a.word}`))).toEqual([])
+  const before = new Set(journal.filter((a) => a.t < T && a.ex === 'words').map((a) => a.word))
+  expect(laterX.filter((a) => !before.has(a.word))).toEqual([])
 }, 600_000)

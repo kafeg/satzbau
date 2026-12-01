@@ -3,11 +3,11 @@ export type Gender = 'm' | 'f' | 'n'
 export const ARTICLE: Record<Gender, string> = { m: 'der', f: 'die', n: 'das' }
 export type Level = 'A1' | 'A2' | 'B1'
 // подача — пара «вопрос сверху + ответ снизу» (docs/app.md, «Подача»): вопрос — карточка слова, фраза с пропуском,
-// раскладка; ответ — кнопки (без суффикса), письмом (+write) или голосом (+speak). Какие пары у упражнения — только его
-// Exercise.hows
-export type Ask = 'word' | 'phrase' | 'board'
-export type How = Ask | 'word+write' | 'phrase+write' | 'word+speak' | 'phrase+speak'
-export const HOWS: How[] = ['word', 'phrase', 'board', 'word+write', 'phrase+write', 'word+speak', 'phrase+speak']
+// раскладка, перевод (ru), слово на слух (listen), знакомство (intro: слово целиком, ответ — «Дальше»); ответ — кнопки
+// (без суффикса), письмом (+write) или голосом (+speak). Какие пары у упражнения — только его Exercise.hows
+export type Ask = 'word' | 'phrase' | 'board' | 'ru' | 'listen' | 'intro'
+export type How = Ask | 'word+write' | 'phrase+write' | 'word+speak' | 'phrase+speak' | 'ru+write' | 'ru+speak'
+export const HOWS: How[] = ['word', 'phrase', 'board', 'ru', 'listen', 'intro', 'word+write', 'phrase+write', 'word+speak', 'phrase+speak', 'ru+write', 'ru+speak']
 export const askOf = (h: How): Ask => h.split('+')[0] as Ask
 export const writes = (h: How): boolean => h.endsWith('+write')
 export const speaks = (h: How): boolean => h.endsWith('+speak')

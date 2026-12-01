@@ -39,17 +39,6 @@ export function ask(w: Verb, last: Last | undefined, r: number, only?: string[])
 // любая форма лица засчитывается: backst и bäckst
 export const right = (w: Verb, a: Conj) => w.pres[at(a.p)]!.includes(a.f)
 
-// порядок новых (docs/ex-conj.md): полосами частотности — freq в данных округлён до сотни, полоса — сотня рангов; внутри
-// полосы sein, haben, неправильные → слабые и все без смены гласной → со сменой гласной. Класс задаёт порядок внутри
-// полосы, а не всего списка: иначе частые fahren, essen, sprechen шли бы после всех слабых (≈ месяц уроков)
-export function order(w: Verb): number {
-  const band = Math.floor((w.freq ?? 1e6) / 100)
-  if (w.lemma === 'sein') return band * 10
-  if (w.lemma === 'haben') return band * 10 + 1
-  const c = verbClass(w)
-  return band * 10 + (c.cls === 'irregular' ? 2 : c.vowel ? 4 : 3)
-}
-
 // написанное — форма: у возвратного и с местоимением этого лица (freust dich); совпало с формой глагола — она
 // (сначала спрошенного лица), иначе — как написано: тогда check неверен, а разбор скажет, чья это форма, если она чья-то
 // голосом местоимение вопроса можно сказать: «Du fährst» → fährst (в начале или в конце, sie/Sie — любое)
@@ -84,6 +73,5 @@ export const conj: Exercise<Conj, Verb> = {
   field: 'pres',
   ask,
   asks: persons,
-  order,
   mix: true,
 }
