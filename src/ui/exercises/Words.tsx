@@ -25,7 +25,9 @@ export const words: View<string, Word> = {
   ask: () => null,
   facts: (w, got) => {
     const mine = got[0]
-    const was = mine !== undefined && mine !== w.id ? wordOf(mine) : undefined
+    // нажато или написано другое слово: при ошибке — чьё это значение; слово того же значения — верно, заметки нет
+    const other = mine !== undefined && mine !== w.id ? wordOf(mine) : undefined
+    const was = other && first(other).toLowerCase() !== first(w).toLowerCase() ? other : undefined
     return {
       forms: (
         <span className="pair">

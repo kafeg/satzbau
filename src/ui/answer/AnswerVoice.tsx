@@ -4,7 +4,7 @@
 // знает: что из сказанного засчитать (местоимение, артикль, фраза вокруг пропуска) — решает урок.
 import { useEffect, useRef, useState } from 'react'
 import { type Fail, type Mic, hears, listen, mic } from '../listen.ts'
-import { Right } from './AnswerInput.tsx'
+import { Also, type Done, Right } from './AnswerInput.tsx'
 
 const MIC = (
   <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -37,7 +37,7 @@ const MIC_LINE: Record<Mic, Line> = {
 }
 
 // done — после проверки: верно ли, верное написание и что сказано (без знаков препинания)
-type Props = { onSaid: (heard: string) => void; onWrite: () => void; done: { ok: boolean; right: string; heard: string } | null }
+type Props = { onSaid: (heard: string) => void; onWrite: () => void; done: (Done & { heard: string }) | null }
 
 export function AnswerVoice({ onSaid, onWrite, done }: Props) {
   const [state, setState] = useState<Mic>('unknown')
@@ -85,8 +85,10 @@ export function AnswerVoice({ onSaid, onWrite, done }: Props) {
             <div className={`field mono ${done.ok ? 'ok' : 'bad'}`}>
               <span className="txt">{done.heard}</span>
               {!done.ok && <span className="cap">ты</span>}
+              {done.also && <span className="cap">тоже верно</span>}
             </div>
             {!done.ok && <Right text={done.heard} right={done.right} />}
+            {done.also && <Also also={done.also} />}
           </>
         ) : (
           <div className={`field mono heardbox ${on ? 'speaking' : ''}`} aria-live="polite">

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Отчёт о переводах-ответах «Слов» (docs/ex-words.md, «Данные»): перевод из LLM и первый перевод, общий у нескольких
-слов курса. Ничего не меняет: правки — в words/ с источником, совпадение оставить — decided.ru_same с причиной.
+слов курса (письмом засчитывается любое из них, экран показывает, какое ждали). Ничего не меняет: правки — в words/ с источником, совпадение оставить — decided.ru_same с причиной.
 
   python3 -I tools/ru_report.py       одна строка: сколько
   python3 -I tools/ru_report.py -v    списком
@@ -27,7 +27,7 @@ def main(full):
         groups[first(w)].append(w)
     twins = {f: g for f, g in groups.items() if len(g) > 1 and not all('ru_same' in w['decided'] for w in g)}
     print(f'переводы «Слов» (tools/ru_report.py -v): слов курса с переводом: {len(ws)}; перевод из LLM: {len(llm)}; первый перевод у нескольких слов: '
-          f'{len(twins)} групп, {sum(map(len, twins.values()))} слов — у них нет письма и голоса')
+          f'{len(twins)} групп, {sum(map(len, twins.values()))} слов')
     if not full:
         return
     print('\n## перевод из LLM')

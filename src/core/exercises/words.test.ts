@@ -45,9 +45,14 @@ test('варианты: та же часть речи и род, без обще
   use(ALL)
 })
 
-test('письмом — только однозначное: первый перевод «бабушка» у двух слов', () => {
-  expect(words.written!(oma, undefined, 'ru+write')).toEqual([])
+test('письмом — у всех; слово того же первого перевода тоже верно: Großmutter у карточки Oma', () => {
+  expect(words.written!(oma, undefined, 'ru+write')).toEqual(['Oma'])
   expect(words.written!(tisch, undefined, 'ru+write')).toEqual(['Tisch'])
+  expect(read(oma, 'Großmutter', 'ru+write')).toBe(gross.id)
+  expect(words.check(oma, read(oma, 'grossmutter', 'ru+write'), 'ru+write')).toBe(true)
+  expect(words.check(oma, read(oma, 'die Großmutter', 'ru+speak'), 'ru+speak')).toBe(true)
+  // общий только не первый перевод — не то же слово: Tante не «бабушка»
+  expect(words.check(oma, read(oma, 'Tisch', 'ru+write'), 'ru+write')).toBe(false)
   expect(read(tisch, 'tisch', 'ru+write')).toBe(tisch.id)
   // голосом артикль можно сказать
   expect(read(tisch, 'der Tisch', 'ru+speak')).toBe(tisch.id)

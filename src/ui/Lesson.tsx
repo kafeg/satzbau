@@ -134,7 +134,10 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
   // Bücher: тот же key у Exercise.read), иначе первая (Exercise.written)
   const forms = texted(step.how) ? card.ex.written!(card.word, card.q, step.how) : []
   const keyOf = (t: string) => card.ex.key(card.ex.read!(card.word, t, card.q, step.how))
-  const done = given && texted(step.how) ? { ok: given.res[0]!.ok, right: given.res[0]!.ok ? (forms.find((f) => keyOf(f) === keyOf(typed)) ?? typed.trim()) : forms[0]! } : null
+  // верно, но написанного нет среди верных форм карточки — это другое слово того же значения: рядом то, какое ждали (also)
+  const hit = forms.find((f) => keyOf(f) === keyOf(typed))
+  const ok = !!given && texted(step.how) && given.res[0]!.ok
+  const done = given && texted(step.how) ? { ok, right: ok ? (hit ?? typed.trim()) : forms[0]!, ...(ok && !hit ? { also: forms[0]! } : {}) } : null
   // сказано: во фразе — вся фраза или форма, засчитывается слово на месте пропуска; без знаков препинания
   const said = (h: string) => {
     const t = cloze ? gapOf(cloze.de, cloze.gap, h) : bare(h)

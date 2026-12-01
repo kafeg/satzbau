@@ -198,7 +198,7 @@ def main():
         shutil.copyfileobj(f, g)
     print(f'{os.path.relpath(OUT, ROOT)}: слов {len(ids)}, подсказок {n_hints}, фраз {n}, для пропуска {", ".join(f"{f} {sum(k[1] == f for k in gaps)}" for f in clozes.GAPS)}, примеров {len(exs)}, возвратных {sum(f['refl'] for f in facts.values())}, безличных {sum(bool(f['asked']) for f in facts.values())}, '
           f'{os.path.getsize(OUT) / 1e6:.1f} МБ, сжатая {os.path.getsize(OUT + ".gz") / 1e6:.1f} МБ')
-    # перевод — ответ «Слов»: сколько из LLM и сколько без письма (списком — tools/ru_report.py -v)
+    # перевод — ответ «Слов»: сколько из LLM и с общим первым переводом (списком — tools/ru_report.py -v)
     ru_report.main(False)
 
 
