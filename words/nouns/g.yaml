@@ -1425,11 +1425,11 @@
   gender: [n]
   plural: [Gästezimmer]
   gen_sg: [Gästezimmers]
-  ru: гостиная
+  ru: комната для гостей
   en: guest room
   freq: 9000
   level: A1
-  decided: {}
+  decided: {ru: 'dewikt, ruwikt и freedict дают «гостиная» — это Wohnzimmer; по значению — комната для гостей: dewikt «Zimmer, in dem Gäste untergebracht werden können», dewikt и enwikt — guest room'}
   skip: {}
 - id: n:Gürtel
   lemma: Gürtel

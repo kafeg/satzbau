@@ -10,7 +10,7 @@ import glob, gzip, json, os, re, shutil, sqlite3, sys
 import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import clozes, examples, hints, lexicon  # noqa: E402
+import clozes, examples, hints, lexicon, ru_report  # noqa: E402
 from checks.verbs import verb_class  # noqa: E402
 from verb_facts import verb_facts  # noqa: E402
 
@@ -198,6 +198,8 @@ def main():
         shutil.copyfileobj(f, g)
     print(f'{os.path.relpath(OUT, ROOT)}: слов {len(ids)}, подсказок {n_hints}, фраз {n}, для пропуска {", ".join(f"{f} {sum(k[1] == f for k in gaps)}" for f in clozes.GAPS)}, примеров {len(exs)}, возвратных {sum(f['refl'] for f in facts.values())}, безличных {sum(bool(f['asked']) for f in facts.values())}, '
           f'{os.path.getsize(OUT) / 1e6:.1f} МБ, сжатая {os.path.getsize(OUT + ".gz") / 1e6:.1f} МБ')
+    # перевод — ответ «Слов»: сколько из LLM и сколько без письма (списком — tools/ru_report.py -v)
+    ru_report.main(False)
 
 
 if __name__ == '__main__':

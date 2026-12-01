@@ -901,7 +901,7 @@
   freq: 7000
   level: B1
   decided: {ru: 'llm:claude-opus-5-5:2026-11-28 — в словарях перевода нет'}
-  skip: {}
+  skip: {words: 'редкий глагол из списка классов DWDS; форма как Präteritum от schlafen (wir schliefen) — в «Словах» путает'}
 - id: v:schliefen:2
   lemma: schliefen
   pres:
