@@ -78,3 +78,6 @@ en-wb-cases:
 en-wb-prepositions:
   url: https://en.wikibooks.org/wiki/German/Grammar/Prepositions_and_Postpositions
   license: CC BY-SA 4.0
+en-wp-declension:
+  url: https://en.wikipedia.org/wiki/German_declension
+  license: CC BY-SA 4.0

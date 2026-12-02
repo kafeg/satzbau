@@ -96,11 +96,23 @@ export type Letter = {
 }
 
 // Фраза клетки правила (tools/cells.py): пропуск и решающее — [начало, длина] в тексте; words — слова курса во фразе;
-// pair — кнопки этой фразы (Nominativ, Akkusativ: der, den), null — кнопки правила (nicht, kein); why — вариант правила
-export type Frame = { id: string; de: string; tr: string; gap: [number, number]; mark: [number, number]; words: string[]; pair: [string, string] | null; why: number }
+// pair — кнопки этой фразы (Nominativ, Akkusativ: der, den), null — кнопки правила (nicht, kein); right — верная кнопка
+// этой фразы (окончание прилагательного), null — по клетке; why — вариант правила
+export type Frame = {
+  id: string
+  de: string
+  tr: string
+  gap: [number, number]
+  mark: [number, number]
+  words: string[]
+  pair: [string, string] | null
+  right: string | null
+  why: number
+}
 
 // Клетка правила (docs/app.md, «Карточка и элемент»): один случай правила — у nicht или kein их три, у Nominativ или
-// Akkusativ три. lemma — крупно на знакомстве; answer — ответ клетки (kein, nicht; nom, acc — какая из пары фразы);
+// Akkusativ три, у окончаний прилагательных три. lemma — крупно на знакомстве; answer — ответ клетки (kein, nicht;
+// nom, acc — какая из пары фразы; ending — у каждой фразы свой, Frame.right);
 // text и pairs — знакомство; why — варианты правила строкой в разборе, {} — решающее во фразе, *…* — жирным; frames —
 // фразы, первые — на знакомстве. Карточка клетки — как у слова: тот же ключ, журнал, повторы
 export type Cell = {

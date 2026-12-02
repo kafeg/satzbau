@@ -1,6 +1,6 @@
 """Клетки правила (docs/app.md, «Карточка и элемент»): записи cells/<правило>.yaml и рамки — фразы курса, где клетка
 стоит на месте пропуска. Какие пропуски у правила — его модуль (RULES: cells_neg — «nicht или kein», cells_case —
-«Nominativ или Akkusativ»): gaps(фразы, слова) → (фраза, клетка, пропуск, решающее [от, до], поля рамки), share(фразы) →
+«Nominativ или Akkusativ», cells_adj — «Окончания прилагательных»): gaps(фразы, слова) → (фраза, клетка, пропуск, решающее [от, до], поля рамки), share(фразы) →
 доля правила на разметке, ANSWERS — допустимые ответы клеток. Здесь — общее: фраза с переводом, до MAX слов, все
 существительные и глаголы привязаны к словам курса; места пропуска и решающего в тексте; порядок рамок. Работает без
 data/raw: в CI и в сборке.
@@ -10,10 +10,10 @@ import collections, glob, json, os, sys
 import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import cells_case, cells_neg  # noqa: E402
+import cells_adj, cells_case, cells_neg  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RULES = {'neg': cells_neg, 'case': cells_case}
+RULES = {'neg': cells_neg, 'case': cells_case, 'adj': cells_adj}
 # доля правила на фразах курса: слабее — не правило (verify.py)
 MIN_SHARE = 0.75
 # фраз клетки на знакомстве; рамок у клетки — не меньше
@@ -69,17 +69,21 @@ def frames(rule, ss, words):
         if at is None:
             continue
         rank = (not str(s.get('ru_by', '')).startswith('tatoeba'), len(tok), max((words[x].get('freq') or 10 ** 9 for x in ids), default=0))
-        out[cell].append((rank, {'id': s['id'], 'gap': list(at[i]), 'mark': [at[a][0], at[b][0] + at[b][1] - at[a][0]],
+        # пропуск — токен целиком или его конец (cut — сколько букв токена видно: основа прилагательного)
+        cut = extra.pop('cut', 0)
+        out[cell].append((rank, {'id': s['id'], 'gap': [at[i][0] + cut, at[i][1] - cut], 'mark': [at[a][0], at[b][0] + at[b][1] - at[a][0]],
                                  'words': sorted(set(ids)), 'text': s['de'][at[a][0]:at[b][0] + at[b][1]], **extra}))
-    return {k: shown([f for _, f in sorted(v, key=lambda x: x[0])], getattr(RULES[rule], 'intro', None)) for k, v in out.items()}
+    m = RULES[rule]
+    return {k: shown([f for _, f in sorted(v, key=lambda x: x[0])], getattr(m, 'intro', None), getattr(m, 'distinct', None)) for k, v in out.items()}
 
 
-def shown(fs, intro=None):
-    """Первыми — SHOWN рамок для знакомства, с разными решающими словами; intro(рамка) — какие правило показывает раньше
-    (меньше — раньше; у «Nominativ или Akkusativ» — артикль с существительным, а не одно местоимение)."""
+def shown(fs, intro=None, distinct=None):
+    """Первыми — SHOWN рамок для знакомства, разные по distinct(рамка) (по умолчанию — решающее слово; у окончаний —
+    окончание); intro(рамка) — какие правило показывает раньше (меньше — раньше; у «Nominativ или Akkusativ» — артикль с
+    существительным, а не одно местоимение)."""
     head, seen = [], set()
     for f in sorted(fs, key=intro) if intro else fs:
-        k = f['text'].lower()
+        k = distinct(f) if distinct else f['text'].lower()
         if k not in seen:
             seen.add(k)
             head.append(f)

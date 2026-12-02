@@ -44,22 +44,29 @@ function Rule({ w }: { w: Cell }) {
 // пропуском — с ним в одной строке: иначе точка уезжает на новую строку одна
 function Phrase({ f, fill }: { f: Frame; fill: { text: string; ok: boolean } | null }) {
   const ps = pieces(f)
+  const PUNCT = /^[.,!?;:…»“"]+/
+  // основа перед пропуском внутри слова (tief___) и знак за пропуском — с ним в одной строке
+  const stem = (k: number) => (ps[k + 1]?.gap ? (/\p{L}+$/u.exec(ps[k]!.text)?.[0] ?? '') : '')
+  const plain = (k: number, text: string) => (ps[k]!.mark && fill ? <Under key={k} text={text} /> : text)
   return (
     <>
       <div className="art-line" />
       <div className="phrase">
         {ps.map((p, k) => {
-          const glue = p.gap ? (/^[.,!?;:…»“"]+/.exec(ps[k + 1]?.text ?? '')?.[0] ?? '') : ''
-          const text = k > 0 && ps[k - 1]!.gap ? p.text.slice((/^[.,!?;:…»“"]+/.exec(p.text)?.[0] ?? '').length) : p.text
-          if (p.gap)
+          if (p.gap) {
+            const before = k > 0 ? stem(k - 1) : ''
+            const glue = PUNCT.exec(ps[k + 1]?.text ?? '')?.[0] ?? ''
             return (
-              <span key={k} className="cell-at">
+              <span key={k} className={`cell-at ${before ? 'inner' : ''}`}>
+                {before && plain(k - 1, before)}
                 {/* до ответа в пропуске нет ответа даже в разметке: его прочли бы экранный диктор и копирование */}
                 {fill ? <span className={`cell-fill ${fill.ok ? '' : 'bad'}`}>{fill.text}</span> : <span className="cell-gap" aria-label="пропуск" />}
                 {glue}
               </span>
             )
-          return p.mark && fill ? <Under key={k} text={text} /> : text
+          }
+          const head = k > 0 && ps[k - 1]!.gap ? p.text.slice((PUNCT.exec(p.text)?.[0] ?? '').length) : p.text
+          return plain(k, head.slice(0, head.length - stem(k).length))
         })}
       </div>
     </>
@@ -93,11 +100,13 @@ function Why({ w, f, form }: { w: Cell; f: Frame; form: boolean }) {
   )
 }
 
-// buttons — кнопки фразы по порядку; form — показывать в разборе форму из фразы, если она не ответ клетки
-export function cellView({ buttons, form = false }: { buttons: (w: Cell, f: Frame | undefined) => readonly string[]; form?: boolean }): View<string, Cell> {
+// buttons — кнопки фразы по порядку, label — как их подписать (окончание — «-en»); form — показывать в разборе форму из
+// фразы, если она не ответ клетки
+type Opts = { buttons: (w: Cell, f: Frame | undefined) => readonly string[]; label?: (x: string) => string; form?: boolean }
+export function cellView({ buttons, label = (x) => x, form = false }: Opts): View<string, Cell> {
   return {
     title: (w) => w.lemma,
-    options: (w, q) => buttons(w, frameOf(w, q)).map((x) => ({ a: answerOf(q ?? '', x), label: x })),
+    options: (w, q) => buttons(w, frameOf(w, q)).map((x) => ({ a: answerOf(q ?? '', x), label: label(x) })),
     gloss: () => null,
     art: () => null,
     ask: () => null,
@@ -114,7 +123,20 @@ export function cellView({ buttons, form = false }: { buttons: (w: Cell, f: Fram
         <div className="cell-exs">
           {w.frames.slice(0, SHOWN).map((f) => (
             <div className="cell-ex" key={f.id}>
-              <div className="de">{pieces(f).map((p, k) => (p.gap ? <mark key={k}>{p.text}</mark> : p.mark ? <Under key={k} text={p.text} /> : p.text))}</div>
+              <div className="de">
+                {pieces(f).map((p, k, ps) =>
+                  p.gap ? (
+                    // окончание — вплотную к основе
+                    <mark key={k} className={k > 0 && /\p{L}$/u.test(ps[k - 1]!.text) ? 'inner' : undefined}>
+                      {p.text}
+                    </mark>
+                  ) : p.mark ? (
+                    <Under key={k} text={p.text} />
+                  ) : (
+                    p.text
+                  ),
+                )}
+              </div>
               <div className="r">{f.tr}</div>
             </div>
           ))}

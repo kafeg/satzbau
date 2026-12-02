@@ -322,3 +322,12 @@ test('Nominativ или Akkusativ: в пропуске — одна из пары
     expect(f.why === 0 || (c.answer === 'nom' && f.why === 1), f.id).toBe(true)
   })
 })
+
+test('окончания прилагательных: пропуск — окончание внутри слова, верное — оно же', () => {
+  frames('adj', ['ending', 'ending', 'ending'], (_, f, form) => {
+    expect(f.right, `${f.id} ${f.de}`).toBe(form)
+    expect(['e', 'en', 'er', 'es']).toContain(form)
+    expect(/\p{L}/u.test(f.de[f.gap[0] - 1] ?? ''), f.id).toBe(true)
+    expect(f.why, f.id).toBeLessThan(5)
+  })
+})

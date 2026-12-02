@@ -6,7 +6,7 @@ import { cell } from '../../core/test-words.ts'
 import type { Frame } from '../../core/types.ts'
 import { neg } from './Neg.tsx'
 
-const f: Frame = { id: 't:1', de: 'Hast du keinen Fernseher?', tr: 'У тебя нет телевизора?', gap: [8, 6], mark: [15, 9], words: [], pair: null, why: 0 }
+const f: Frame = { id: 't:1', de: 'Hast du keinen Fernseher?', tr: 'У тебя нет телевизора?', gap: [8, 6], mark: [15, 9], words: [], pair: null, right: null, why: 0 }
 const kein = cell('neg', 'kein', [], { frames: [f], why: ['{} — без артикля: *kein*'] })
 const html = (given: string | null) => renderToStaticMarkup(<>{neg.prompt!(kein, 't:1', 'word', given)}</>)
 

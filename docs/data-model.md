@@ -545,7 +545,7 @@ SQLite, собирается `tools/build.py` из текста, в git не х�
 | `theme_words` | theme, i (порядок показа), word_id — индекс по word_id |
 | `letters` | id, n (порядок новых), glyph, name, name_ipa, sound, ipa, graph, cond, near, similar, words (JSON: слова курса со звуком на месте), total, ok (доля звука), sources — `tools/letters.py`, `docs/ex-alphabet.md` |
 | `cells` | id, n (порядок новых), rule, title, answer, text, pairs (JSON), why (JSON: варианты), sources — клетки правила (`cells/`, `tools/cells.py`, `docs/ex-neg.md`, `docs/ex-case.md`) |
-| `frames` | cell, i (порядок: первые — знакомство), sentence, gap_at, gap_len, mark_at, mark_len (пропуск и решающее в тексте), words (JSON: слова курса фразы), pair (JSON: кнопки фразы, NULL — кнопки правила), why (вариант правила) |
+| `frames` | cell, i (порядок: первые — знакомство), sentence, gap_at, gap_len, mark_at, mark_len (пропуск и решающее в тексте), words (JSON: слова курса фразы), pair (JSON: кнопки фразы, NULL — кнопки правила), right (верная кнопка фразы — окончание, NULL — по клетке), why (вариант правила) |
 | `rules` | id, field, value, text, n, ok (доля на словаре), sources — `docs/rules.md` |
 | `hints` | word_id, field, rule_id, ok (верно ли правило для слова), head — подсказка по полю слова |
 | `clozes` | word_id, field, sentence, gap — фраза для подачи «во фразе» (`docs/app.md`, «Подача») |
@@ -637,8 +637,9 @@ Perfekt. Самая частая подача в таких курсах — в�
 21. **Nominativ или Akkusativ** (`docs/ex-case.md`) — сделан: пропуск только там, где форма показывает падеж (м. р.:
     der/den, ein/einen, mein/meinen, dieser/diesen; ich/mich, du/dich, er/ihn), кнопки — пара форм; клетки —
     подлежащее, дополнение, после für, ohne, durch, gegen, um; фраза — только если ответ один.
-21б. **Окончания прилагательных** в Nominativ и Akkusativ: падеж, род и число у разметки вместе — 94 %, нужен второй
-    признак (согласие с артиклем) и замер на своих фразах.
+21б. **Окончания прилагательных** в Nominativ и Akkusativ (`docs/ex-adj.md`) — сделан: пропуск — окончание, клетки —
+    склонение (после der-, после ein-слова, без артикля); фраза — только если окончание по таблице (род по `words/`)
+    равно окончанию во фразе.
 22. **Модальные глаголы и отделяемые приставки** в спряжении (ich kann, ich stehe auf). möchten —
     формы Konjunktiv II у mögen (их дают `dewikt`, `enwikt`, `ltdict`): запись — в список и импорт слиянием.
 23. **Imperativ** — поле `imp` уже в данных (du, ihr, Sie).

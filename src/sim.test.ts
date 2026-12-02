@@ -10,6 +10,7 @@ import { EXERCISES } from './core/exercises/index.ts'
 import { NAME, answerOf } from './core/exercises/alphabet.ts'
 import { answerOf as cellOf, frameOf, rightOf } from './core/cell.ts'
 import { ANSWERS } from './core/exercises/neg.ts'
+import { ENDINGS } from './core/exercises/adj.ts'
 import { ORDER } from './core/exercises/gender.ts'
 import { right as plRight, typesFor, plural as plEx } from './core/exercises/plural.ts'
 import { words as wordsEx } from './core/exercises/words.ts'
@@ -49,6 +50,8 @@ function reply({ card: c, q }: Question, ok: boolean, how: How): unknown {
   if (c.ex.id === 'neg' && w.pos === 'cell') return cellOf(q!, ok ? w.answer : ANSWERS.find((x) => x !== w.answer)!)
   // Nominativ или Akkusativ: неверно — другая форма пары
   if (c.ex.id === 'case' && w.pos === 'cell') return cellOf(q!, ok ? rightOf(w, q) : frameOf(w, q)!.pair!.find((x) => x !== rightOf(w, q))!)
+  // окончания прилагательных: неверно — другое окончание
+  if (c.ex.id === 'adj' && w.pos === 'cell') return cellOf(q!, ok ? rightOf(w, q) : ENDINGS.find((x) => x !== rightOf(w, q))!)
   throw new Error(`нет ответа для ${c.ex.id}`)
 }
 
@@ -225,8 +228,8 @@ test('ученик 120 дней', async () => {
   for (const a of abc.filter((x) => x.how === 'listen')) byLetter.set(a.word, [...(byLetter.get(a.word) ?? []), a])
   for (const xs of byLetter.values())
     for (let i = 1; i < xs.length; i++) if (!xs[i - 1]!.ok) expect(xs[i]!.given.split('|')[0], xs[i]!.word).toBe(xs[i - 1]!.given.split('|')[0])
-  // nicht или kein, Nominativ или Akkusativ: все клетки начаты; после ошибки — та же фраза, после верного ответа — другая
-  for (const rule of ['neg', 'case']) {
+  // клетки правила (nicht или kein, Nominativ или Akkusativ, окончания): все начаты; после ошибки — та же фраза, после верного ответа — другая
+  for (const rule of ['neg', 'case', 'adj']) {
     const xs = journal.filter((a) => a.ex === rule && a.how === 'word')
     expect(new Set(xs.map((a) => a.word)).size, rule).toBe(data.words.filter((w) => w.pos === 'cell' && w.rule === rule).length)
     const byCell = new Map<string, Answer[]>()
@@ -267,7 +270,7 @@ test('ученик 120 дней с другими настройками: без
   expect(issues).toEqual([])
   // без подач в повторах — только основная, кнопками; у «Слов» вопросы переводом и на слух не выключаются
   // у «Алфавита» основная — на слух
-  const main: Record<string, How[]> = { words: ['intro', 'word', 'ru', 'listen'], alphabet: ['intro', 'listen'], neg: ['intro', 'word'], case: ['intro', 'word'] }
+  const main: Record<string, How[]> = { words: ['intro', 'word', 'ru', 'listen'], alphabet: ['intro', 'listen'], neg: ['intro', 'word'], case: ['intro', 'word'], adj: ['intro', 'word'] }
   expect(journal.every((a) => (main[a.ex] ?? ['word']).includes(a.how!))).toBe(true)
   // новых в день — до 30 (сверх — только «ещё 10 новых»), урок — до 20 карточек и бывает больше 10
   expect(Math.max(...days.map((d) => d.fresh as number))).toBe(30)

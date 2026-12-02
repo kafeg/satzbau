@@ -1,0 +1,55 @@
+# «Окончания прилагательных» (docs/ex-adj.md): клетки правила — склонение прилагательного перед существительным в
+# Nominativ и Akkusativ. Рамки строит tools/cells_adj.py, у рамки — верное окончание (answer: ending — по рамке).
+# title — крупно на знакомстве; text и pairs — знакомство (дефис у окончаний неразрывный: строка не рвётся на «-»); why — правило строкой в разборе по роду и падежу фразы:
+# м. р. Nominativ, м. р. Akkusativ, ж. р., ср. р., мн. ч.; {} — слово с прилагательным и существительным, *…* — жирным.
+# Каждой клетке — два источника (rules/sources.yaml).
+
+- id: adj-weak
+  title: der
+  answer: ending
+  text: после der, die, das, dieser, jeder окончание ‑e; во мн. ч. и после den — ‑en
+  pairs: [[der …, der alte], [den …, den alten], [die … (мн. ч.), die alten]]
+  why:
+    - '{} — после der-слова, м. р., Nominativ: *-e*'
+    - '{} — после den (Akkusativ, м. р.): *-en*'
+    - '{} — после der-слова, ж. р.: *-e*'
+    - '{} — после der-слова, ср. р.: *-e*'
+    - '{} — мн. ч. после der-слова: *-en*'
+  sources:
+    - {src: en-wp-declension, at: Weak inflection, find: '| Nominative || -e || -e || -e || -en'}
+    - {src: en-wp-declension, at: Weak inflection, find: '| Accusative || -en || -e || -e || -en'}
+    - {src: de-wp-dekl, at: Regeln für die Bildung der Deklinationsformen, find: "* schwache Deklination (nach Artikelwort mit Beugungsendung): ''dies'''er''' blau'''e''' Hut''"}
+    - {src: de-wp-dekl, at: Regeln für die Bildung der Deklinationsformen, find: "Bei der schwachen Deklination der Adjektive kommen nur zwei Endungen vor: ''-e'' und ''-en''."}
+
+- id: adj-mixed
+  title: ein
+  answer: ending
+  text: после ein, kein, mein род показывает прилагательное, как у der, das, die; после einen — ‑en
+  pairs: [[ein … (der), ein alter], [ein … (das), ein altes], [einen …, einen alten]]
+  why:
+    - '{} — после ein, kein, mein, м. р., Nominativ: *-er* (как der)'
+    - '{} — после einen (Akkusativ, м. р.): *-en*'
+    - '{} — после eine, keine, meine, ж. р.: *-e* (как die)'
+    - '{} — после ein, kein, mein, ср. р.: *-es* (как das)'
+    - '{} — мн. ч. после keine, meine: *-en*'
+  sources:
+    - {src: en-wp-declension, at: Mixed inflection, find: 'Mixed adjective declension is used when there is a preceding indefinite article'}
+    - {src: en-wp-declension, at: Mixed inflection, find: '| Nominative || style="background: #EEF" | -er || style="background: #EEF" | -e || style="background: #EEF" | -es || -en'}
+    - {src: en-wp-declension, at: Mixed inflection, find: '| Accusative || -en || style="background: #EEF" | -e || style="background: #EEF" | -es || -en'}
+    - {src: de-wp-dekl, at: Regeln für die Bildung der Deklinationsformen, find: 'Bei Artikelwörtern, die teils endungslose, teils flektierte Formen aufweisen (ein, kein, mein usw.), werden nachfolgende Adjektive teils stark, teils schwach flektiert.'}
+
+- id: adj-strong
+  title: ohne
+  answer: ending
+  text: 'без артикля окончание как у артикля: ‑er (der), ‑es (das), ‑e (die), ‑en (den); мн. ч. ‑e'
+  pairs: [[Fieber, leichtes Fieber], [Laune, gute Laune], [Bücher, gute Bücher]]
+  why:
+    - '{} — без артикля, м. р., Nominativ: *-er* (как der)'
+    - '{} — без артикля, м. р., Akkusativ: *-en* (как den)'
+    - '{} — без артикля, ж. р.: *-e* (как die)'
+    - '{} — без артикля, ср. р.: *-es* (как das)'
+    - '{} — мн. ч. без артикля: *-e* (как die)'
+  sources:
+    - {src: en-wp-declension, at: Strong inflection, find: '| Nominative || -er || -e || -es || -e'}
+    - {src: en-wp-declension, at: Strong inflection, find: '| Accusative || -en || -e || -es || -e'}
+    - {src: de-wp-dekl, at: Regeln für die Bildung der Deklinationsformen, find: "* starke Deklination (ohne Vorausgehen eines Artikelwortes mit Beugungsendung): ''blau'''er''' Hut; blau'''er''' Nagellack''"}
