@@ -22,12 +22,13 @@ export function Result({ lesson, mem, now, onMore, onHome }: Props) {
       )}
       {fresh(lesson).length > 0 && (
         <div>
-          <div className="section">Новые слова</div>
+          {/* новое — слова, буквы, правила: у знакомства без вопроса показа (у клетки правила — её название, а не фраза) */}
+          <div className="section">Новое</div>
           <p className="met">
             {fresh(lesson).map((c, i) => (
               <span key={c.word.id}>
                 {i > 0 && ', '}
-                {viewOf(c.ex.id).summary(c.word, c.q)}
+                {viewOf(c.ex.id).summary(c.word)}
               </span>
             ))}
           </p>

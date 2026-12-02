@@ -2417,6 +2417,11 @@ button.srow:active {
   color: var(--text-2);
 }
 
+/* пропуск со знаком за ним — в одной строке */
+.phrase .cell-at {
+  white-space: nowrap;
+}
+
 /* пропуск одной ширины у nicht, kein, keine, keinen: ширина не подсказывает */
 .phrase .cell-gap {
   display: inline-block;

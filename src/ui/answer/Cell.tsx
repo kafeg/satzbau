@@ -40,29 +40,40 @@ function Rule({ w }: { w: Cell }) {
   )
 }
 
-// фраза: до ответа — пропуск; после — нажатое (ошибка) или форма из фразы цветом, решающее подчёркнуто
+// фраза: до ответа — пропуск; после — нажатое (ошибка) или форма из фразы цветом, решающее подчёркнуто. Знак сразу за
+// пропуском — с ним в одной строке: иначе точка уезжает на новую строку одна
 function Phrase({ f, fill }: { f: Frame; fill: { text: string; ok: boolean } | null }) {
+  const ps = pieces(f)
   return (
     <>
       <div className="art-line" />
       <div className="phrase">
-        {pieces(f).map((p, k) =>
-          p.gap ? (
-            // до ответа в пропуске нет ответа даже в разметке: его прочли бы экранный диктор и копирование
-            fill ? (
-              <span key={k} className={`cell-fill ${fill.ok ? '' : 'bad'}`}>
-                {fill.text}
+        {ps.map((p, k) => {
+          const glue = p.gap ? (/^[.,!?;:…»“"]+/.exec(ps[k + 1]?.text ?? '')?.[0] ?? '') : ''
+          const text = k > 0 && ps[k - 1]!.gap ? p.text.slice((/^[.,!?;:…»“"]+/.exec(p.text)?.[0] ?? '').length) : p.text
+          if (p.gap)
+            return (
+              <span key={k} className="cell-at">
+                {/* до ответа в пропуске нет ответа даже в разметке: его прочли бы экранный диктор и копирование */}
+                {fill ? <span className={`cell-fill ${fill.ok ? '' : 'bad'}`}>{fill.text}</span> : <span className="cell-gap" aria-label="пропуск" />}
+                {glue}
               </span>
-            ) : (
-              <span key={k} className="cell-gap" aria-label="пропуск" />
             )
-          ) : p.mark && fill ? (
-            <u key={k}>{p.text}</u>
-          ) : (
-            p.text
-          ),
-        )}
+          return p.mark && fill ? <Under key={k} text={text} /> : text
+        })}
       </div>
+    </>
+  )
+}
+
+// подчёркнуто без пробелов по краям: «für » перед пропуском — «für» и пробел
+function Under({ text }: { text: string }) {
+  const [, a, b, c] = /^(\s*)(.*?)(\s*)$/s.exec(text)!
+  return (
+    <>
+      {a}
+      {b && <u>{b}</u>}
+      {c}
     </>
   )
 }
@@ -103,7 +114,7 @@ export function cellView({ buttons, form = false }: { buttons: (w: Cell, f: Fram
         <div className="cell-exs">
           {w.frames.slice(0, SHOWN).map((f) => (
             <div className="cell-ex" key={f.id}>
-              <div className="de">{pieces(f).map((p, k) => (p.gap ? <mark key={k}>{p.text}</mark> : p.mark ? <u key={k}>{p.text}</u> : p.text))}</div>
+              <div className="de">{pieces(f).map((p, k) => (p.gap ? <mark key={k}>{p.text}</mark> : p.mark ? <Under key={k} text={p.text} /> : p.text))}</div>
               <div className="r">{f.tr}</div>
             </div>
           ))}
@@ -130,10 +141,17 @@ export function cellView({ buttons, form = false }: { buttons: (w: Cell, f: Fram
     },
     // знакомство — название клетки; после ответа — фраза целиком
     said: (w, given, q) => (given === null ? w.lemma : (frameOf(w, q)?.de ?? w.lemma)),
-    // в итоге урока — фраза с формой из неё, у знакомства без фразы — название клетки
+    // в итоге урока — фраза с формой из неё; у знакомства без фразы — название клетки и её пример (у двух клеток
+    // бывает одно название: nicht)
     summary: (w, q) => {
       const f = frameOf(w, q)
-      if (!f) return <span className="mono">{w.lemma}</span>
+      if (!f)
+        return (
+          <span>
+            <span className="mono">{w.lemma}</span>
+            {w.pairs[0] && <span className="sub"> ({w.pairs[0][1]})</span>}
+          </span>
+        )
       return (
         <span>
           {pieces(f).map((p, k) =>
