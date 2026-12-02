@@ -2347,3 +2347,106 @@ button.srow:active {
   font-family: var(--mono);
   font-weight: 700;
 }
+
+/* ---------- «nicht или kein» (docs/ex-neg.md) ---------- */
+/* знакомство с клеткой правила: ответ крупно, правило, пары «было → стало» */
+.rule-big {
+  font: 700 52px/1 var(--mono);
+  letter-spacing: 0.01em;
+}
+
+.rule-say {
+  margin-top: var(--s3);
+  max-width: 290px;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.rule-pairs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: var(--s3);
+  font: 600 17px var(--mono);
+  color: var(--text-2);
+}
+
+.rule-pairs b {
+  color: var(--text);
+}
+
+.rule-pairs .to {
+  margin: 0 6px;
+  font-family: var(--sans);
+  font-weight: 400;
+}
+
+.neg-exs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.neg-ex {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  background: var(--surface);
+}
+
+.neg-ex .de {
+  font: 600 17px/1.35 var(--sans);
+}
+
+.neg-ex mark {
+  padding: 0 3px;
+  border-radius: 4px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-family: var(--mono);
+}
+
+.neg-ex u {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.neg-ex .r {
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+/* пропуск одной ширины у nicht, kein, keine, keinen: ширина не подсказывает */
+.phrase .neg-gap {
+  display: inline-block;
+  width: 3.6em;
+  border-bottom: 3px solid var(--text-2);
+}
+
+.phrase .neg-fill {
+  display: inline-block;
+  min-width: 3.6em;
+  border-radius: 6px;
+  background: var(--ok-bg);
+  color: var(--ok-fg);
+  font-family: var(--mono);
+  text-align: center;
+}
+
+.phrase .neg-fill.bad {
+  background: var(--bad-bg);
+  color: var(--bad-fg);
+}
+
+.neg-rule b {
+  font-family: var(--mono);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.neg-tr {
+  margin: 4px 0 0;
+  font-size: 15px;
+  color: var(--text-2);
+}

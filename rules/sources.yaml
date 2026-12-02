@@ -1,4 +1,4 @@
-# Источники правил (docs/rules.md) и алфавита (letters/). Только свободные: правило ссылается на раздел и строку,
+# Источники правил (docs/rules.md), алфавита (letters/) и клеток правила (cells/). Только свободные: правило ссылается на раздел и строку,
 # которую tools/check_sources.py находит в этом разделе.
 en-wp-gender:
   url: https://en.wikipedia.org/wiki/Grammatical_gender_in_German
@@ -50,4 +50,16 @@ en-wp-orth:
   license: CC BY-SA 4.0
 ru-wp-translit:
   url: https://ru.wikipedia.org/wiki/Немецко-русская_практическая_транскрипция
+  license: CC BY-SA 4.0
+de-wikt-kein:
+  url: https://de.wiktionary.org/wiki/kein
+  license: CC BY-SA 4.0
+en-wb-lektion-8:
+  url: https://en.wikibooks.org/wiki/Deutschkurs_für_Anfänger/Lektion_008
+  license: CC BY-SA 4.0
+en-wb-adverbs:
+  url: https://en.wikibooks.org/wiki/German/Grammar/Adverbs
+  license: CC BY-SA 4.0
+de-wp-negation:
+  url: https://de.wikipedia.org/wiki/Negation_(Grammatik)
   license: CC BY-SA 4.0

@@ -8,7 +8,7 @@ import { Dot, GearIcon, ProgressIcon } from './Nav.tsx'
 
 export const EXTRA = 10
 // раздел главной по части речи упражнения (Exercise.pos); «Основы» — вход: слова, потом алфавит
-const SECTION: Record<AnyExercise['pos'], string> = { base: 'Основы', noun: 'Существительные', verb: 'Глаголы' }
+const SECTION: Record<AnyExercise['pos'], string> = { base: 'Основы', noun: 'Существительные', verb: 'Глаголы', phrase: 'Фразы' }
 
 // строка упражнения видна, когда у него есть карточки: у входа — всегда, у остальных — с первым словом, прошедшим вход
 const shown = ([ex, o]: [AnyExercise, Overview]) => !!ex.entry || o.due.length + o.fresh.length + o.items.learned + o.items.learning > 0

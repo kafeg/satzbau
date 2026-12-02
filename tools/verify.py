@@ -8,7 +8,7 @@
 import collections, glob, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import letters, lexicon  # noqa: E402
+import cells, letters, lexicon  # noqa: E402
 from checks import rules, sentences, themes  # noqa: E402
 from checks.words import check_distinct, check_word as words_check, load_evidence, load_words  # noqa: E402
 from srcs import ROOT, ru_items  # noqa: E402
@@ -74,10 +74,11 @@ def main():
     n_hints = rules.check_rules([w for ws in by.values() for w in ws], errors, warnings)
     check_refl(by['verbs'], errors)
     n_letters = letters.check(errors)
+    n_cells = cells.check(errors)
     for name, ws in by.items():
         lv = collections.Counter(w.get('level') for w in ws)
         print(f'{name}: {len(ws)} (A1 {lv["A1"]}, A2 {lv["A2"]}, B1 {lv["B1"]}, вне курса {lv[None]})')
-    print(f'тем: {n_themes}; фраз: {n}; подсказок: {n_hints}; букв и сочетаний: {n_letters}')
+    print(f'тем: {n_themes}; фраз: {n}; подсказок: {n_hints}; букв и сочетаний: {n_letters}; клеток правила: {n_cells}')
     total = sum(map(len, errors.values()))
     for kind, xs in sorted(warnings.items()):
         print(f'предупреждение {kind}: {len(xs)}')

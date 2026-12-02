@@ -1,5 +1,5 @@
 // Прогон ученика на 120 дней по настоящей базе и ядру урока (сначала `npm run data`). Проверяет подачи,
-// урок, повторы и перенос журнала у всех упражнений (слова, алфавит, род, множественное, спряжение); и что глаголы в базе не меняют
+// урок, повторы и перенос журнала у всех упражнений (слова, алфавит, род, множественное, спряжение, nicht или kein); и что глаголы в базе не меняют
 // уроки упражнений на существительные.
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
@@ -8,6 +8,7 @@ import { expect, test } from 'vitest'
 import { type AnyExercise, quiz } from './core/exercises/exercise.ts'
 import { EXERCISES } from './core/exercises/index.ts'
 import { NAME, answerOf } from './core/exercises/alphabet.ts'
+import { ANSWERS, answerOf as negOf } from './core/exercises/neg.ts'
 import { ORDER } from './core/exercises/gender.ts'
 import { right as plRight, typesFor, plural as plEx } from './core/exercises/plural.ts'
 import { words as wordsEx } from './core/exercises/words.ts'
@@ -43,6 +44,8 @@ function reply({ card: c, q }: Question, ok: boolean, how: How): unknown {
   }
   // алфавит: неверно — первый вариант не той буквы (на слух другой; у названия — похожее название)
   if (c.ex.id === 'alphabet' && w.pos === 'letter') return answerOf(q!, ok ? w.lemma : q === NAME ? w.like[0]! : w.near[0]!)
+  // nicht или kein: неверно — другая кнопка
+  if (c.ex.id === 'neg' && w.pos === 'cell') return negOf(q!, ok ? w.lemma : ANSWERS.find((x) => x !== w.lemma)!)
   throw new Error(`нет ответа для ${c.ex.id}`)
 }
 
@@ -121,6 +124,9 @@ function simulate(data: Data, exercises: AnyExercise[] = EXERCISES, set: Pick<Pr
           if (s.cards.some((x) => x.fresh) && s.how !== c!.ex.hows[0]) issues.push(`d${d}: новое не основной подачей (${s.how})`)
           if (askOf(s.how) === 'phrase' && !data.cloze(c!.word.id, fieldOf(c!))) issues.push(`d${d}: phrase без фразы`)
           if (c!.ex.id === 'conj' && !c!.q) issues.push(`d${d}: у спряжения нет лица`)
+          // nicht или kein: фраза — из слов, прошедших вход (или та же после ошибки)
+          if (c!.ex.id === 'neg' && !c!.open?.includes(c!.q!) && !journal.some((a) => a.ex === 'neg' && a.word === c!.word.id && !a.ok && a.given.startsWith(`${c!.q}|`)))
+            issues.push(`d${d}: фраза ${c!.q} не из пройденных слов`)
           const words6 = s.cards.length === 6 && s.cards.every((x) => x.ex.id === 'gender')
           const persons = s.cards.length === 1 && c!.ex.id === 'conj'
           if (s.how === 'board' && !words6 && !persons) issues.push(`d${d}: раскладка не из шести повторов рода и не «все лица»`)
@@ -216,6 +222,15 @@ test('ученик 120 дней', async () => {
   for (const a of abc.filter((x) => x.how === 'listen')) byLetter.set(a.word, [...(byLetter.get(a.word) ?? []), a])
   for (const xs of byLetter.values())
     for (let i = 1; i < xs.length; i++) if (!xs[i - 1]!.ok) expect(xs[i]!.given.split('|')[0], xs[i]!.word).toBe(xs[i - 1]!.given.split('|')[0])
+  // nicht или kein: все клетки начаты; после ошибки — та же фраза
+  const neg = journal.filter((a) => a.ex === 'neg' && a.how === 'word')
+  expect(new Set(neg.map((a) => a.word)).size).toBe(data.words.filter((w) => w.pos === 'cell').length)
+  // фраза повторяется только после ошибки
+  expect(new Set(neg.map((a) => a.given.split('|')[0])).size).toBeGreaterThanOrEqual(neg.length - neg.filter((a) => !a.ok).length)
+  const byCell = new Map<string, Answer[]>()
+  for (const a of neg) byCell.set(a.word, [...(byCell.get(a.word) ?? []), a])
+  for (const xs of byCell.values())
+    for (let i = 1; i < xs.length; i++) if (!xs[i - 1]!.ok) expect(xs[i]!.given.split('|')[0], xs[i]!.word).toBe(xs[i - 1]!.given.split('|')[0])
   // журнал проигрывается так же, как копился; перенос файлом сохраняет подачу
   const again = replay(journal)
   expect([...again.cards.keys()].sort()).toEqual([...mem.cards.keys()].sort())
@@ -245,7 +260,7 @@ test('ученик 120 дней с другими настройками: без
   expect(issues).toEqual([])
   // без подач в повторах — только основная, кнопками; у «Слов» вопросы переводом и на слух не выключаются
   // у «Алфавита» основная — на слух
-  const main: Record<string, How[]> = { words: ['intro', 'word', 'ru', 'listen'], alphabet: ['intro', 'listen'] }
+  const main: Record<string, How[]> = { words: ['intro', 'word', 'ru', 'listen'], alphabet: ['intro', 'listen'], neg: ['intro', 'word'] }
   expect(journal.every((a) => (main[a.ex] ?? ['word']).includes(a.how!))).toBe(true)
   // новых в день — до 30 (сверх — только «ещё 10 новых»), урок — до 20 карточек и бывает больше 10
   expect(Math.max(...days.map((d) => d.fresh as number))).toBe(30)

@@ -2,12 +2,13 @@
 // База только читается: sql.js держит её в памяти, офлайн — в кэше поставленной версии (store/offline.ts).
 import initSqlJs, { type Database, type SqlValue } from 'sql.js'
 import wasmUrl from 'sql.js/dist/sql-wasm.wasm?url'
-import type { Cloze, Example, Hint, Letter, Level, Noun, Spot, Theme, Verb, Word } from '../core/types.ts'
+import type { Cell, Cloze, Example, Frame, Hint, Letter, Level, Noun, Spot, Theme, Verb, Word } from '../core/types.ts'
 import { cached } from './offline.ts'
 
 export type Data = {
   meta: Record<string, string>
-  // слова курса всех частей речи (таблица words) и буквы алфавита (letters); кому какое упражнение подходит — решает fits
+  // слова курса всех частей речи (таблица words), буквы алфавита (letters) и клетки правила (cells); кому какое
+  // упражнение подходит — решает fits
   words: Word[]
   // существительные из words — экранам, которые пока знают только их
   nouns: Noun[]
@@ -112,6 +113,37 @@ export function open(db: Database): Data {
     skip: {},
   }))
   words.push(...letters)
+  // клетка правила — с фразами (frames, tools/cells.py) по порядку: первые — на знакомстве
+  const frames = new Map<string, Frame[]>()
+  for (const r of rows(db, `SELECT f.cell, f.gap_at, f.gap_len, f.mark_at, f.mark_len, f.words, s.id, s.de, s.ru, s.en
+    FROM frames f JOIN sentences s ON s.n = f.sentence ORDER BY f.cell, f.i`)) {
+    const cell = r.cell as string
+    if (!frames.has(cell)) frames.set(cell, [])
+    frames.get(cell)!.push({
+      id: r.id as string,
+      de: r.de as string,
+      tr: (r.ru as string | null) ?? (r.en as string),
+      gap: [r.gap_at as number, r.gap_len as number],
+      mark: [r.mark_at as number, r.mark_len as number],
+      words: json(r.words) as string[],
+    })
+  }
+  const cells: Cell[] = rows(db, 'SELECT * FROM cells ORDER BY n').map((r) => ({
+    id: r.id as string,
+    pos: 'cell',
+    rule: r.rule as string,
+    lemma: r.answer as string,
+    text: r.text as string,
+    pairs: json(r.pairs) as [string, string][],
+    why: r.why as string,
+    frames: frames.get(r.id as string) ?? [],
+    n: r.n as number,
+    ru: null,
+    level: 'A1',
+    freq: null,
+    skip: {},
+  }))
+  words.push(...cells)
   const nouns = words.filter((w): w is Noun => w.pos === 'noun')
   const themes: Theme[] = rows(db, 'SELECT id, title FROM themes ORDER BY n').map((r) => ({
     id: r.id as string,

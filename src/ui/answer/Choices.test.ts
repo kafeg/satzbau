@@ -4,6 +4,7 @@ import { layout } from './Choices.tsx'
 
 test('столбцы по самому длинному варианту: до 8 знаков — 3, до 12 — 2, длиннее — 1', () => {
   expect(layout(['der', 'die', 'das'])).toEqual({ cols: 3, small: false })
+  expect(layout(['nicht', 'kein'])).toEqual({ cols: 2, small: false })
   expect(layout(['fahre', 'fährst', 'fährt', 'fahren', 'fahrt']).cols).toBe(3)
   expect(layout(['lade herunter', 'lädst herunter', 'lädt herunter']).cols).toBe(1)
   expect(layout(['bin', 'bist', 'ist', 'benachrichtig']).cols).toBe(1)

@@ -15,7 +15,7 @@ const meanings = (w: Lexeme) => w.ru!.split(/[,;]/).map((x) => x.trim().toLowerC
 // у существительных варианты одного рода: в вопросе переводом артикль не подсказывает; у слов только во мн. ч. — «pl»
 const kind = (w: Lexeme) => (w.pos === 'verb' ? 'v' : w.number === 'pl' ? 'pl' : (w.gender[0] ?? 'pl'))
 
-const fits = (w: Word): w is Lexeme => w.pos !== 'letter' && !!w.ru?.trim() && !('words' in w.skip) && (w.pos !== 'verb' || persons(w).length > 0)
+const fits = (w: Word): w is Lexeme => (w.pos === 'noun' || w.pos === 'verb') && !!w.ru?.trim() && !('words' in w.skip) && (w.pos !== 'verb' || persons(w).length > 0)
 
 // база «Слов» (Exercise.use): слова, их значения, тема и слова по первому переводу
 let lexicon: Lexeme[] = []

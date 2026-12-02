@@ -4,8 +4,9 @@ import { type Memory, begunToday, dueIn, last, learned, seen, startedToday } fro
 import { type Prefs, VARIES, type Vary } from './settings.ts'
 import { type How, LEVELS, type Word, askOf, speaks, texted, writes } from './types.ts'
 
-// q — вопрос показа (у спряжения — лицо, Exercise.ask), у рода и множественного его нет
-export type Card = { ex: AnyExercise; word: Word; fresh: boolean; q?: string }
+// q — вопрос показа (у спряжения — лицо, Exercise.ask), у рода и множественного его нет; open — вопросы, которые
+// можно задать сейчас (Exercise.ready: у «nicht или kein» — фразы из слов, прошедших вход)
+export type Card = { ex: AnyExercise; word: Word; fresh: boolean; q?: string; open?: string[] }
 // шаг урока: подача и её карточки — у раскладки из слов (род) их несколько, у остальных одна; mix ∈ [0, 1) — порядок
 // вариантов на этот показ у упражнения с Exercise.mix (arrange), выбран при сборке шагов и при перерисовке не меняется
 export type Step = { how: How; cards: Card[]; retry: boolean; mix?: number }
@@ -65,7 +66,10 @@ export function overview(pool: Word[], all: Word[], exs: AnyExercise[], m: Memor
   const words: Counts = { learned: 0, learning: 0, untouched: 0 }
   const items: Counts = { learned: 0, learning: 0, untouched: 0 }
   const inPool = new Set(pool.map((w) => w.id))
-  const passed = (w: Word) => gate.some((g) => seen(m, g.id, w.id))
+  const known = (id: string) => gate.some((g) => seen(m, g.id, id))
+  // у упражнения с Exercise.ready карточка есть, только пока есть что спросить: иначе её нет ни в новых, ни в повторах
+  const open = (ex: AnyExercise, w: Word) => (ex.ready ? { open: ex.ready(w, known) } : {})
+  const shut = (o: { open?: string[] }) => o.open?.length === 0
   for (const word of all) {
     const mine = exs.filter((ex) => ex.fits(word))
     if (mine.length === 0) continue
@@ -74,21 +78,24 @@ export function overview(pool: Word[], all: Word[], exs: AnyExercise[], m: Memor
       const asked = mine.filter((ex) => seen(m, ex.id, word.id))
       const k = asked.length === 0 ? 'untouched' : asked.length === mine.length && mine.every((ex) => learned(m, ex.id, word.id)) ? 'learned' : 'learning'
       items[k]++
-      // буква — не слово: в числах темы её нет (иначе у всех тем одна и та же прибавка)
-      if (word.pos !== 'letter') words[k]++
+      // буква и клетка правила — не слова: в числах темы их нет (иначе у всех тем одна и та же прибавка)
+      if (word.pos === 'noun' || word.pos === 'verb') words[k]++
     }
     for (const ex of mine) {
       if (ex.entry && begunToday(m, ex.id, word.id, now)) today.set(qk(ex, word), (today.get(qk(ex, word)) ?? 0) + 1)
-      const d = dueIn(m, ex.id, word.id, now) ?? (!ex.entry && passed(word) ? 0 : null)
-      if (d !== null && d <= 0) due.push([d, { ex, word, fresh: false }])
+      const d = dueIn(m, ex.id, word.id, now) ?? (!ex.entry && known(word.id) ? 0 : null)
+      const o = d !== null && d <= 0 ? open(ex, word) : null
+      if (o && !shut(o)) due.push([d!, { ex, word, fresh: false, ...o }])
     }
   }
   for (const word of pool)
     for (const ex of exs)
       if (ex.entry && ex.fits(word) && !seen(m, ex.id, word.id)) {
+        const o = open(ex, word)
+        if (shut(o)) continue
         const k = qk(ex, word)
         if (!queues.has(k)) queues.set(k, [])
-        queues.get(k)!.push({ ex, word, fresh: true })
+        queues.get(k)!.push({ ex, word, fresh: true, ...o })
       }
   due.sort((a, b) => a[0] - b[0])
   // очередь новых — порядок пула или свой (Exercise.order) внутри уровня; очереди сливаются по очереди
@@ -195,7 +202,7 @@ export function steps(cards: Card[], m: Memory, can: (how: How, c: Card) => bool
     if (c.ex.ask) {
       const prev = last(m, c.ex.id, c.word.id)
       const x = rnd()
-      const only = askOf(how) === 'phrase' ? (c.ex.asks?.(c.word) ?? []).filter((q) => can(how, { ...c, q })) : undefined
+      const only = c.open ?? (askOf(how) === 'phrase' ? (c.ex.asks?.(c.word) ?? []).filter((q) => can(how, { ...c, q })) : undefined)
       const q = c.ex.ask(c.word, prev, x, only)
       card = { ...c, q }
     }

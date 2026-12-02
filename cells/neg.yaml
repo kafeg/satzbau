@@ -1,0 +1,34 @@
+# «nicht или kein» (docs/ex-neg.md): клетки правила «kein — у существительного без артикля или вместо ein; иначе
+# nicht». Клетка — элемент карточки; фразы клетки (рамки) строит tools/cells.py по разметке sentences/. answer — ответ
+# клетки; text — правило на знакомстве; pairs — примеры на знакомстве; why — правило строкой в разборе, {} — решающее
+# слово фразы, *…* — жирным. Каждой клетке — два источника (rules/sources.yaml).
+
+- id: neg-kein
+  answer: kein
+  text: у существительного без артикля или вместо ein
+  pairs: [[ein Heft, kein Heft], [Milch, keine Milch], [Bücher, keine Bücher]]
+  why: '{} — существительное без артикля или вместо ein: *kein*'
+  sources:
+    - {src: de-wikt-kein, at: '{{Wortart|Indefinitpronomen|Deutsch}}', find: 'Verneinung eines Substantivs mit unbestimmtem Artikel oder ohne Artikel'}
+    - {src: en-wb-lektion-8, at: 330 - 339, find: 'ein Heft - kein Heft'}
+    - {src: en-wb-lektion-8, at: 330 - 339, find: '-  Milch - keine Milch'}
+
+# второй источник — косвенный: kein только при ein или без артикля, значит при der, mein, dieser — nicht
+- id: neg-art
+  answer: nicht
+  text: у существительного с der, mein, dieser — kein тут не бывает
+  pairs: [[das Heft, nicht das Heft], [mein Auto, nicht mein Auto]]
+  why: '{} — с der, mein, dieser: *nicht*; kein — только без артикля или вместо ein'
+  sources:
+    - {src: en-wb-lektion-8, at: 330 - 339, find: 'das Heft - das Heft nicht'}
+    - {src: en-wb-lektion-8, at: 330 - 339, find: 'meine Hefte - meine Hefte nicht'}
+    - {src: de-wikt-kein, at: '{{Wortart|Indefinitpronomen|Deutsch}}', find: 'Verneinung eines Substantivs mit unbestimmtem Artikel oder ohne Artikel'}
+
+- id: neg-verb
+  answer: nicht
+  text: у глагола, прилагательного, наречия — «не делаю», «не такой», «не здесь»
+  pairs: [[arbeite, arbeite nicht], [groß, nicht groß], [hier, nicht hier]]
+  why: '{} — не существительное: *nicht*'
+  sources:
+    - {src: en-wb-adverbs, at: Negation of verbs, find: "One of the most important is to use the adverb ''nicht'', which tells you that whatever the verb is saying, that's what you're not doing."}
+    - {src: de-wp-negation, at: Partikeln und Adverbien, find: 'Im Deutschen ist der direkteste Ausdruck der Negation das Wort „nicht“'}

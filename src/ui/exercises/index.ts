@@ -5,11 +5,12 @@ import type { View } from '../answer/view.ts'
 import { alphabet } from './Alphabet.tsx'
 import { conj } from './Conj.tsx'
 import { gender } from './Gender.tsx'
+import { neg } from './Neg.tsx'
 import { plural } from './Plural.tsx'
 import { words } from './Words.tsx'
 
 // тип ответа и часть речи знает только сам экран
-export const VIEWS: Record<string, View<unknown, Word>> = { words, alphabet, gender, plural, conj }
+export const VIEWS: Record<string, View<unknown, Word>> = { words, alphabet, gender, plural, conj, neg }
 
 // экран упражнения — по его id; нет экрана — ошибка сразу, а не пустой урок
 export function viewOf(id: string): View<unknown, Word> {

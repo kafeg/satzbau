@@ -537,6 +537,8 @@ SQLite, собирается `tools/build.py` из текста, в git не х�
 | `themes` | id, title, n (порядок тем) |
 | `theme_words` | theme, i (порядок показа), word_id — индекс по word_id |
 | `letters` | id, n (порядок новых), glyph, name, name_ipa, sound, ipa, graph, cond, near, similar, words (JSON: слова курса со звуком на месте), total, ok (доля звука), sources — `tools/letters.py`, `docs/ex-alphabet.md` |
+| `cells` | id, n (порядок новых), rule, answer, text, pairs (JSON), why, sources — клетки правила (`cells/`, `tools/cells.py`, `docs/ex-neg.md`) |
+| `frames` | cell, i (порядок: первые — знакомство), sentence, gap_at, gap_len, mark_at, mark_len (пропуск и решающее в тексте), words (JSON: слова курса фразы) |
 | `rules` | id, field, value, text, n, ok (доля на словаре), sources — `docs/rules.md` |
 | `hints` | word_id, field, rule_id, ok (верно ли правило для слова), head — подсказка по полю слова |
 | `clozes` | word_id, field, sentence, gap — фраза для подачи «во фразе» (`docs/app.md`, «Подача») |
@@ -617,7 +619,9 @@ Perfekt. Самая частая подача в таких курсах — в�
 18. **Алфавит** (`docs/ex-alphabet.md`) — свой вход: буквы и сочетания (`letters/`), названия — `en-wp-orth`, звук ≈ —
     `ru-wp-translit`, слова со звуком на месте — по IPA `dewikt` и `enwikt` (`evidence/ipa.jsonl`); «какие буквы?» и «какая
     буква?» на слух. Не сейчас: «какое слово?» на минимальных парах, таблица букв.
-19. **Отрицание: nicht или kein** во фразе.
+19. **Отрицание: nicht или kein** во фразе (`docs/ex-neg.md`) — первый элемент карточки не слово: клетка правила
+    (`cells/neg.yaml`, три клетки, по два источника), фразы — по разметке (`tools/cells.py`), только из слов, прошедших
+    «Слова»; перевод — после ответа. Не сейчас: место nicht в предложении, форма kein по падежу.
 20. **Замер падежа у разметки spaCy** на тестовой части UD German-HDT (CC BY-SA; признаки переведены
     из ручной разметки) — по артиклям и местоимениям. Условие для следующего шага: упражнение не
     строится на разметке, точность которой не известна.

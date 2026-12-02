@@ -65,10 +65,10 @@ test('«Что учим» и «Прогресс» считают одни и т�
   // глаголы входят: слов больше, чем существительных
   const a1 = overview(pool(data.words, 'A1'), data.words, EXERCISES, mem, now, DEFAULTS.perDay).words
   expect(a1.untouched + a1.learning).toBeGreaterThan(pool(data.nouns, 'A1').length)
-  // буквы — не слова: в числах темы их нет, в строке упражнения — есть
+  // буквы и клетки правила — не слова: в числах темы их нет, в строке упражнения — есть
   const o = overview(pool(data.words, 'A1', data.themes[0]), data.words, EXERCISES, mem, now, DEFAULTS.perDay)
   const sum = (c: typeof a1) => c.learned + c.learning + c.untouched
-  expect(sum(o.items) - sum(o.words)).toBe(data.words.filter((w) => w.pos === 'letter').length)
+  expect(sum(o.items) - sum(o.words)).toBe(data.words.filter((w) => w.pos === 'letter' || w.pos === 'cell').length)
 })
 
 test('главная: на кнопке и в строках — только состав ближайшего урока, без долга и лимита дня', () => {

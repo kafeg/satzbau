@@ -1,5 +1,5 @@
 // Слова для тестов ядра.
-import type { Gender, Noun, Verb } from './types.ts'
+import type { Cell, Frame, Gender, Noun, Verb } from './types.ts'
 
 export const noun = (lemma: string, gender: Gender[] = ['m'], extra: Partial<Noun> = {}): Noun => ({
   id: `n:${lemma}`,
@@ -45,3 +45,22 @@ export const BACKEN = verb('backen', ['backe', 'backst/bäckst', 'backt/bäckt',
 export const BRINGEN = verb('bringen', ['bringe', 'bringst', 'bringt', 'bringen', 'bringt', 'bringen'], 'brachte', 'gebracht')
 export const GEBEN = verb('geben', ['gebe', 'gibst', 'gibt', 'geben', 'gebt', 'geben'], 'gab', 'gegeben')
 export const GEHEN = verb('gehen', ['gehe', 'gehst', 'geht', 'gehen', 'geht', 'gehen'], 'ging', 'gegangen')
+
+// клетка правила (rule — файл cells/<rule>.yaml): по фразе t:0, t:1… на каждое слово курса из words
+const frame = (id: string, word: string): Frame => ({ id, de: 'kein Wort.', tr: 'нет слова', gap: [0, 4], mark: [5, 4], words: [word] })
+export const cell = (rule: string, lemma: string, words: string[], extra: Partial<Cell> = {}): Cell => ({
+  id: `${rule}-${lemma}`,
+  pos: 'cell',
+  rule,
+  lemma,
+  text: '',
+  pairs: [],
+  why: '{}',
+  frames: words.map((w, i) => frame(`t:${i}`, w)),
+  n: 0,
+  ru: null,
+  level: 'A1',
+  freq: null,
+  skip: {},
+  ...extra,
+})

@@ -8,11 +8,12 @@ import { fitLen } from './fit.ts'
 export type Option = { label: string; tone?: string; show?: ReactNode; plain?: boolean }
 
 // Столбцы — одно правило для всех упражнений, по самому длинному варианту: до 8 знаков — 3, до 12 — 2,
-// длиннее — 1; четыре варианта — 2×2, а не 3 + 1. small — в три столбца не влезает крупный шрифт (> 6 знаков).
+// длиннее — 1; четыре варианта — 2×2, а не 3 + 1; столбцов не больше вариантов (nicht, kein — два). small — в три
+// столбца не влезает крупный шрифт (> 6 знаков).
 export function layout(labels: string[]): { cols: number; small: boolean } {
   const n = Math.max(...labels.map((l) => [...l].length))
   const c = n <= 8 ? 3 : n <= 12 ? 2 : 1
-  const cols = labels.length === 4 && c === 3 ? 2 : c
+  const cols = labels.length === 4 && c === 3 ? 2 : Math.min(c, labels.length)
   return { cols, small: cols === 3 && n > 6 }
 }
 

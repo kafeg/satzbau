@@ -23,8 +23,8 @@ export function howOf(x: unknown): How | undefined {
 export const LEVELS: Level[] = ['A1', 'A2', 'B1']
 
 // Элемент базы — карточка «упражнение + элемент»: слово (запись words с полями своей части речи, docs/data-model.md,
-// «Слово») или буква алфавита (letters). Различает pos.
-export type Word = Lexeme | Letter
+// «Слово»), буква алфавита (letters) или клетка правила (cells, docs/app.md, «Карточка и элемент»). Различает pos.
+export type Word = Lexeme | Letter | Cell
 export type Lexeme = Noun | Verb
 
 export type Noun = {
@@ -87,6 +87,29 @@ export type Letter = {
   // доля правила звука на словах курса
   total: number
   ok: number
+  // порядок новых
+  n: number
+  ru: null
+  level: Level
+  freq: null
+  skip: Record<string, string>
+}
+
+// Фраза клетки правила (tools/cells.py): пропуск и решающее — [начало, длина] в тексте; words — слова курса во фразе
+export type Frame = { id: string; de: string; tr: string; gap: [number, number]; mark: [number, number]; words: string[] }
+
+// Клетка правила (docs/ex-neg.md): один случай правила — у nicht или kein их три. lemma — ответ клетки (kein, nicht);
+// text и pairs — знакомство; why — правило строкой в разборе, {} — решающее слово фразы, *…* — жирным; frames — фразы, первые —
+// на знакомстве. Карточка клетки — как у слова: тот же ключ, журнал, повторы
+export type Cell = {
+  id: string
+  pos: 'cell'
+  rule: string
+  lemma: string
+  text: string
+  pairs: [string, string][]
+  why: string
+  frames: Frame[]
   // порядок новых
   n: number
   ru: null
