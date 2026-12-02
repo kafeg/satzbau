@@ -7,7 +7,7 @@
 Не рамка: пропуск в конце фразы (kein там не бывает — ответ виден по месту); nicht + существительное без артикля или
 ein (исключения: «nicht Ski fahren», «nicht ein Wort»); kein-местоимение; существительное, перед которым в корпусе бывает
 голое nicht (верны оба); «sondern», «nur» (противопоставление); два отрицания; длиннее MAX слов; нет перевода; слово вне
-курса. Работает без data/raw: в CI и в сборке.
+курса или существительное и глагол без привязки к слову курса. Работает без data/raw: в CI и в сборке.
 """
 import collections, glob, json, os, re
 
@@ -20,6 +20,8 @@ MIN_SHARE = 0.75
 SHOWN = 3
 MAX = 10
 SKIP = {'ADJ', 'ADV', 'NUM'}
+# у токенов этих видов слова — слова курса (words/): фраза годится, только если все они привязаны
+LINKED = {'NOUN', 'VERB', 'AUX'}
 KEIN = {'kein', 'keine', 'keinen', 'keinem', 'keiner', 'keines', 'keins'}
 
 
@@ -129,7 +131,8 @@ def frames(ss, course, freq):
         if cell == 'neg-kein' and tok[j][1] in both:
             continue
         ids = [t[4] for t in tok if t[4]]
-        if any(x not in course for x in ids):
+        # каждое существительное и глагол фразы — слово курса: непривязанный глагол («Haltet», «bin») ученик не проходил
+        if any(x not in course for x in ids) or any(t[2] in LINKED and not t[4] for t in tok):
             continue
         at = spans(s['de'], tok)
         if at is None:

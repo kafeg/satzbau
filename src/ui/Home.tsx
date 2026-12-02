@@ -7,11 +7,12 @@ import type { Level } from '../core/types.ts'
 import { Dot, GearIcon, ProgressIcon } from './Nav.tsx'
 
 export const EXTRA = 10
-// раздел главной по части речи упражнения (Exercise.pos); «Основы» — вход: слова, потом алфавит
+// раздел главной по части речи упражнения (Exercise.pos); «Основы» — входы: алфавит, потом слова
 const SECTION: Record<AnyExercise['pos'], string> = { base: 'Основы', noun: 'Существительные', verb: 'Глаголы', phrase: 'Фразы' }
 
-// строка упражнения видна, когда у него есть карточки: у входа — всегда, у остальных — с первым словом, прошедшим вход
-const shown = ([ex, o]: [AnyExercise, Overview]) => !!ex.entry || o.due.length + o.fresh.length + o.items.learned + o.items.learning > 0
+// строка упражнения видна, когда у него есть карточки: у входа — всегда (у входа с Exercise.ready — когда есть что
+// спросить: «nicht или kein» — с первой клеткой из пройденных слов), у остальных — с первым словом, прошедшим вход
+const shown = ([ex, o]: [AnyExercise, Overview]) => (!!ex.entry && !ex.ready) || o.due.length + o.fresh.length + o.items.learned + o.items.learning > 0
 
 type Props = {
   level: Level

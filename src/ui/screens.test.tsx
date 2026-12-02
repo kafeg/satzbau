@@ -89,6 +89,17 @@ test('главная без звука: упражнение только на �
   expect(html).toMatch(/<button class="exr" disabled=""><span><span class="t">Алфавит<\/span><span class="s">нужен звук<\/span>/)
 })
 
+test('главная: «Фразы» — только когда у клетки есть фразы из пройденных слов', () => {
+  const home = (m: ReturnType<typeof empty>) => {
+    const each = EXERCISES.map((ex) => [ex, overview(pool(data.words, 'A1'), data.words, [ex], m, Date.now(), 20, EXERCISES.filter((e) => e.entry))] as [AnyExercise, Overview])
+    return renderToStaticMarkup(<Home level="A1" theme="t" themed={false} ov={each[0]![1]} size={10} each={each} off={[]} why={null} onPick={noop} onProgress={noop} onSettings={noop} dot={false} onStart={noop} updated={null} />)
+  }
+  expect(home(empty())).not.toContain('Фразы')
+  const t = Date.now() - 60_000
+  const met = pool(data.words, 'A1').filter((w) => w.pos === 'noun' || w.pos === 'verb').slice(0, 400)
+  expect(home(replay(met.map((w, i) => ({ t: t + i, ex: 'words', word: w.id, ok: 0 as const, given: '' }))))).toContain('nicht или kein')
+})
+
 test('итог урока: у ошибки спряжения — лицо и верная форма', () => {
   const c = { ex: conj, word: FAHREN, fresh: false, q: '2s' }
   const lesson = { ...start([{ how: 'word' as const, cards: [c], retry: false }]), wrong: [c] }

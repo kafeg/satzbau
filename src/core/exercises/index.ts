@@ -7,5 +7,5 @@ import { neg } from './neg.ts'
 import { plural } from './plural.ts'
 import { words } from './words.ts'
 
-// первыми — входы «Слова» и «Алфавит»: раздел «Основы» на главной первый; «Фразы» — последний
-export const EXERCISES: AnyExercise[] = [words, alphabet, gender, plural, conj, neg]
+// первыми — входы «Алфавит» и «Слова» (так и в учебнике: сначала буквы): раздел «Основы» на главной первый; «Фразы» — последний
+export const EXERCISES: AnyExercise[] = [alphabet, words, gender, plural, conj, neg]

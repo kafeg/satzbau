@@ -222,15 +222,18 @@ test('ученик 120 дней', async () => {
   for (const a of abc.filter((x) => x.how === 'listen')) byLetter.set(a.word, [...(byLetter.get(a.word) ?? []), a])
   for (const xs of byLetter.values())
     for (let i = 1; i < xs.length; i++) if (!xs[i - 1]!.ok) expect(xs[i]!.given.split('|')[0], xs[i]!.word).toBe(xs[i - 1]!.given.split('|')[0])
-  // nicht или kein: все клетки начаты; после ошибки — та же фраза
+  // nicht или kein: все клетки начаты; после ошибки — та же фраза, после верного ответа — другая
   const neg = journal.filter((a) => a.ex === 'neg' && a.how === 'word')
   expect(new Set(neg.map((a) => a.word)).size).toBe(data.words.filter((w) => w.pos === 'cell').length)
-  // фраза повторяется только после ошибки
-  expect(new Set(neg.map((a) => a.given.split('|')[0])).size).toBeGreaterThanOrEqual(neg.length - neg.filter((a) => !a.ok).length)
   const byCell = new Map<string, Answer[]>()
   for (const a of neg) byCell.set(a.word, [...(byCell.get(a.word) ?? []), a])
   for (const xs of byCell.values())
-    for (let i = 1; i < xs.length; i++) if (!xs[i - 1]!.ok) expect(xs[i]!.given.split('|')[0], xs[i]!.word).toBe(xs[i - 1]!.given.split('|')[0])
+    for (let i = 1; i < xs.length; i++) {
+      const [now, was] = [xs[i]!.given.split('|')[0], xs[i - 1]!.given.split('|')[0]]
+      // после верного ответа — другая фраза
+      if (xs[i - 1]!.ok) expect(now, xs[i]!.word).not.toBe(was)
+      else expect(now, xs[i]!.word).toBe(was)
+    }
   // журнал проигрывается так же, как копился; перенос файлом сохраняет подачу
   const again = replay(journal)
   expect([...again.cards.keys()].sort()).toEqual([...mem.cards.keys()].sort())

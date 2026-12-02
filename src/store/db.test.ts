@@ -292,7 +292,7 @@ test('подсказка окончаний: у слабых и сильных �
   for (const w of courseVerbs()) expect(!!data.hint(w.id, 'pres:1s') || verbClass(w).cls === 'irregular' || !w.pres[0]!.length, w.id).toBe(true)
 })
 
-test('nicht или kein: в пропуске — форма ответа клетки, решающее — за ним, слова фраз — слова курса', () => {
+test('nicht или kein: в пропуске — форма ответа клетки, решающее — за ним, слова фраз — слова курса, и они есть', () => {
   const cells = data.words.filter((w) => w.pos === 'cell')
   expect(cells.map((c) => c.lemma)).toEqual(['kein', 'nicht', 'nicht'])
   const course = new Set(data.words.map((w) => w.id))
@@ -303,7 +303,7 @@ test('nicht или kein: в пропуске — форма ответа кле�
       expect(c.lemma === 'kein' ? form.startsWith('kein') : form === 'nicht', `${f.id} ${f.de}`).toBe(true)
       expect(f.mark[0], f.id).toBeGreaterThan(f.gap[0])
       expect(f.mark[0] + f.mark[1], f.id).toBeLessThan(f.de.length)
-      expect(f.words.every((w) => course.has(w)), f.id).toBe(true)
+      expect(f.words.length > 0 && f.words.every((w) => course.has(w)), f.id).toBe(true)
       expect(f.tr, f.id).toBeTruthy()
     }
   }
