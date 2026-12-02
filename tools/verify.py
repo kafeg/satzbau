@@ -70,6 +70,7 @@ def main():
     if '--full' in sys.argv:
         full(errors)
     n = sentences.check_sentences(set(ids), errors)
+    agree = sentences.check_gender_links(by['nouns'], errors)
     n_themes = themes.check_themes(by['nouns'], errors)
     n_hints = rules.check_rules([w for ws in by.values() for w in ws], errors, warnings)
     check_refl(by['verbs'], errors)
@@ -78,6 +79,7 @@ def main():
     for name, ws in by.items():
         lv = collections.Counter(w.get('level') for w in ws)
         print(f'{name}: {len(ws)} (A1 {lv["A1"]}, A2 {lv["A2"]}, B1 {lv["B1"]}, вне курса {lv[None]})')
+    print(f'род артикля = род слова: {agree:.2%}')
     print(f'тем: {n_themes}; фраз: {n}; подсказок: {n_hints}; букв и сочетаний: {n_letters}; клеток правила: {n_cells}')
     total = sum(map(len, errors.values()))
     for kind, xs in sorted(warnings.items()):

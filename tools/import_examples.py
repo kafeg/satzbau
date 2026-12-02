@@ -134,7 +134,7 @@ def annotate(items, words, forms):
                 ref, hit = wid, True
             else:
                 # перевод здесь от LLM, а привязка верит только переводу людей — его нет
-                ref = link(candidates(t.text, t.lemma_, p, words, forms), t.text, t.morph, {}) if p else None
+                ref = link(candidates(t.text, t.lemma_, p, words, forms, morph=t.morph), t.text, t.morph, {}) if p else None
             toks.append([t.text, t.lemma_, t.pos_, str(t.morph), ref])
         if not hit:
             print(f'  пропуск {sid}: слово не найдено во фразе «{de}»')

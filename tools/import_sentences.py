@@ -195,13 +195,27 @@ def link(cands, text, morph, tr):
     return xs[0]['id'] if len(xs) == 1 else '?'
 
 
-def candidates(text, lemma, p, words, forms, index=None, morph=''):
+def candidates(text, lemma, p, words, forms, index=None, morph='', tr=None):
     if p == 'v' and index is not None:
         return verb_candidates(text, lemma, index, morph)
     hit = words.get((lemma, p)) or words.get((text, p))
     if hit:
         return hit
-    return [w for l, lp in forms.get(text, []) if lp == WIKT[p] for w in words.get((l, p), [])]
+    ws = [w for l, lp in forms.get(text, []) if lp == WIKT[p] for w in words.get((l, p), [])]
+    return by_form(ws, text, p, words, forms, Morph(str(morph)), tr or {}) if p == 'n' else ws
+
+
+def by_form(ws, text, p, words, forms, morph, tr):
+    """Существительное, найденное только по форме: форма бывает и у слова вне базы (Herde — старый дательный у Herd
+    и die Herde; Rauchen — у Rauch и das Rauchen). Токен в ед. ч. с родом — запись того же рода; без рода (мн. ч.), если
+    форма есть у слова вне базы, — только множественное записи (Landsleute у Landsmann) или когда перевод людей называет
+    запись; иначе токен ничей."""
+    g = GENDER.get(morph.get('Gender')[0]) if morph.get('Gender') and morph.get('Number') == ['Sing'] else None
+    if g:
+        return [w for w in ws if g in w.get('gender', [])]
+    if any(lp == WIKT[p] and (l, p) not in words for l, lp in forms.get(text, [])):
+        return [w for w in ws if text in w.get('plural', []) or any(in_translation(w, tr[x], x) for x in ('ru', 'en') if tr.get(x))]
+    return ws
 
 
 def verb_candidates(key, lemma, index, morph=''):
@@ -236,7 +250,7 @@ def link_any(p, key, lemma, text, morph, words, forms, index, human):
     """Запись слова для токена: у глагола — по форме (verb_candidates), дальше общий link и same_form."""
     if not p:
         return None
-    cands = candidates(key, lemma, p, words, forms, index, morph)
+    cands = candidates(key, lemma, p, words, forms, index, morph, human)
     ref = link(cands, text, Morph(morph), human)
     if ref == '?' and p == 'v':
         ref = same_form(cands, key, morph) or '?'
