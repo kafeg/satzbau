@@ -41,7 +41,11 @@ export type View<A = never, W extends Word = Word> = {
   // how — подача: во фразе верен только ответ о форме из пропуска (Exercise.check)
   facts(w: W, got: A[], q: string | undefined, how: How): Facts
   // те же формы, что в facts, простым текстом для озвучки: «der Tisch, die Tische», «du fährst»
-  said(w: W, given: A | null): string
+  said(w: W, given: A | null, q?: string): string
+  // своя карточка задания вместо общей (у алфавита: буквы крупно, слово с пропуском); given — ответ, null — ещё нет
+  prompt?(w: W, q: string | undefined, how: How, given: A | null): ReactNode
+  // знакомство: что в панели вместо примера (у алфавита — слова со звуком) и метка («новая буква»; нет — «новое слово»)
+  meet?: { panel(w: W): ReactNode; tag(w: W): string }
   // слово в итоге урока и в знакомстве (перевод под ним дописывает итог); q — вопрос ошибки (у спряжения — лицо: «du fährst»)
   summary(w: W, q?: string): ReactNode
 }

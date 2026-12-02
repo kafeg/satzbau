@@ -22,8 +22,10 @@ export function howOf(x: unknown): How | undefined {
 }
 export const LEVELS: Level[] = ['A1', 'A2', 'B1']
 
-// Слово базы: запись words с полями своей части речи (docs/data-model.md, «Слово»). Различает pos.
-export type Word = Noun | Verb
+// Элемент базы — карточка «упражнение + элемент»: слово (запись words с полями своей части речи, docs/data-model.md,
+// «Слово») или буква алфавита (letters). Различает pos.
+export type Word = Lexeme | Letter
+export type Lexeme = Noun | Verb
 
 export type Noun = {
   id: string
@@ -59,6 +61,37 @@ export type Verb = {
   ru: string | null
   level: Level
   freq: number | null
+  skip: Record<string, string>
+}
+
+// Слово курса, где звук буквы на месте (tools/letters.py): буквы — lemma[at, at + len); g — цвет рода, у глагола null
+export type Spot = { id: string; de: string; g: Gender | 'pl' | null; ru: string; at: number; len: number }
+
+// Буква или сочетание алфавита (docs/ex-alphabet.md): lemma — как пишется строчными (b, sch). Буква — с названием
+// (glyph B, name Be); звук ≈ по-русски — у той, у которой есть правило звука. ru — всегда null: перевода у буквы нет
+export type Letter = {
+  id: string
+  pos: 'letter'
+  lemma: string
+  glyph: string | null
+  name: string | null
+  nameIpa: string | null
+  sound: string | null
+  ipa: string | null
+  // условие звука: «в начале слова», «перед гласной»
+  when: string | null
+  // варианты «какие буквы?» — на слух другие; «какая буква?» — буквы с похожими названиями
+  near: string[]
+  like: string[]
+  words: Spot[]
+  // доля правила звука на словах курса
+  total: number
+  ok: number
+  // порядок новых
+  n: number
+  ru: null
+  level: Level
+  freq: null
   skip: Record<string, string>
 }
 

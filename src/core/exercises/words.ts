@@ -2,26 +2,26 @@
 // Ответ — id слова: варианты — другие слова базы.
 import { arrange } from '../lesson.ts'
 import { same } from '../text.ts'
-import { type How, speaks, type Theme, type Word } from '../types.ts'
+import { type How, type Lexeme, speaks, type Theme, type Word } from '../types.ts'
 import { lemmaOf, order as verbOrder, persons } from '../verb.ts'
 import type { Exercise } from './exercise.ts'
 
 // первый перевод — на кнопке и в письме: «ехать, ездить» → «ехать»
-export const first = (w: Word) => w.ru!.split(/[,;]/)[0]!.trim()
-const meanings = (w: Word) => w.ru!.split(/[,;]/).map((x) => x.trim().toLowerCase()).filter(Boolean)
+export const first = (w: Lexeme) => w.ru!.split(/[,;]/)[0]!.trim()
+const meanings = (w: Lexeme) => w.ru!.split(/[,;]/).map((x) => x.trim().toLowerCase()).filter(Boolean)
 
 // у существительных варианты одного рода: в вопросе переводом артикль не подсказывает; у слов только во мн. ч. — «pl»
-const kind = (w: Word) => (w.pos === 'verb' ? 'v' : w.number === 'pl' ? 'pl' : (w.gender[0] ?? 'pl'))
+const kind = (w: Lexeme) => (w.pos === 'verb' ? 'v' : w.number === 'pl' ? 'pl' : (w.gender[0] ?? 'pl'))
 
-const fits = (w: Word) => !!w.ru?.trim() && !('words' in w.skip) && (w.pos !== 'verb' || persons(w).length > 0)
+const fits = (w: Word): w is Lexeme => w.pos !== 'letter' && !!w.ru?.trim() && !('words' in w.skip) && (w.pos !== 'verb' || persons(w).length > 0)
 
 // база «Слов» (Exercise.use): слова, их значения, тема и слова по первому переводу
-let lexicon: Word[] = []
-const byId = new Map<string, Word>()
+let lexicon: Lexeme[] = []
+const byId = new Map<string, Lexeme>()
 const sense = new Map<string, Set<string>>()
 const topic = new Map<string, string>()
-const byFirst = new Map<string, Word[]>()
-const key = (w: Word) => first(w).toLowerCase()
+const byFirst = new Map<string, Lexeme[]>()
+const key = (w: Lexeme) => first(w).toLowerCase()
 
 export function use(all: Word[], themes: Theme[] = []): void {
   lexicon = all.filter(fits)
@@ -37,42 +37,42 @@ export function use(all: Word[], themes: Theme[] = []): void {
   }
 }
 
-export const wordOf = (id: string): Word | undefined => byId.get(id)
+export const wordOf = (id: string): Lexeme | undefined => byId.get(id)
 
 // три других слова: та же часть речи (у существительных — и род); та же тема, если в ней хватает (тема слова видна под
 // вопросом — из другой темы вариант отпадал бы сам), иначе тот же уровень; ни одного общего значения с верным (Oma и
 // Großmutter — «бабушка» — вместе не встанут). r ∈ [0, 1) — выбор этого показа
-export function others(w: Word, r: number): Word[] {
+export function others(w: Lexeme, r: number): Lexeme[] {
   const mine = sense.get(w.id) ?? new Set(meanings(w))
-  const ok = (x: Word) => x.id !== w.id && kind(x) === kind(w) && ![...(sense.get(x.id) ?? [])].some((m) => mine.has(m))
+  const ok = (x: Lexeme) => x.id !== w.id && kind(x) === kind(w) && ![...(sense.get(x.id) ?? [])].some((m) => mine.has(m))
   const t = topic.get(w.id)
   const mates = t ? lexicon.filter((x) => ok(x) && topic.get(x.id) === t) : []
   const near = mates.length >= 3 ? mates : lexicon.filter((x) => ok(x) && x.level === w.level)
   return arrange(near.length >= 3 ? near : lexicon.filter(ok), r).slice(0, 3)
 }
 
-const forms = (w: Word) => (w.pos === 'verb' && w.refl ? [lemmaOf(w), w.lemma] : [w.lemma])
+const forms = (w: Lexeme) => (w.pos === 'verb' && w.refl ? [lemmaOf(w), w.lemma] : [w.lemma])
 
 // слова с тем же первым переводом: на «бабушка» верны и Oma, и Großmutter
-const twins = (w: Word) => byFirst.get(key(w)) ?? [w]
+const twins = (w: Lexeme) => byFirst.get(key(w)) ?? [w]
 
 // написанное — id слова, если совпало с ним или с другим словом того же первого перевода (Großmutter у карточки Oma —
 // верно, экран покажет, какое ждали); иначе как написано. Голосом артикль можно сказать: «der Tisch» → Tisch
-export function read(w: Word, text: string, how: How): string {
+export function read(w: Lexeme, text: string, how: How): string {
   const said = speaks(how) ? text.trim().replace(/^(der|die|das)\s+/i, '') : text
   const hit = [w, ...twins(w).filter((x) => x.id !== w.id)].find((x) => forms(x).some((f) => same(said, f)))
   return hit?.id ?? text.trim()
 }
 
 // верно — само слово или слово того же первого перевода (только письмом и голосом: вариантами они вместе не встают)
-export const right = (w: Word, a: string) => a === w.id || twins(w).some((x) => x.id === a)
+export const right = (w: Lexeme, a: string) => a === w.id || twins(w).some((x) => x.id === a)
 
-export const words: Exercise<string, Word> = {
+export const words: Exercise<string, Lexeme> = {
   id: 'words',
   title: 'Слова',
   entry: true,
   pos: 'base',
-  fits: (w: Word): w is Word => fits(w),
+  fits,
   check: right,
   key: (a) => a,
   hows: ['intro', 'word', 'ru', 'listen', 'ru+write', 'ru+speak'],

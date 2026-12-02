@@ -1,4 +1,4 @@
-# Источники правил (docs/rules.md). Только свободные: правило ссылается на раздел и строку,
+# Источники правил (docs/rules.md) и алфавита (letters/). Только свободные: правило ссылается на раздел и строку,
 # которую tools/check_sources.py находит в этом разделе.
 en-wp-gender:
   url: https://en.wikipedia.org/wiki/Grammatical_gender_in_German
@@ -44,4 +44,10 @@ de-wp-personalendung:
   license: CC BY-SA 4.0
 en-wp-conj:
   url: https://en.wikipedia.org/wiki/German_conjugation
+  license: CC BY-SA 4.0
+en-wp-orth:
+  url: https://en.wikipedia.org/wiki/German_orthography
+  license: CC BY-SA 4.0
+ru-wp-translit:
+  url: https://ru.wikipedia.org/wiki/Немецко-русская_практическая_транскрипция
   license: CC BY-SA 4.0

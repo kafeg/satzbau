@@ -2170,3 +2170,185 @@ button.srow:active {
   height: 20px;
   stroke-width: 1.8;
 }
+
+/* ---------- алфавит (docs/ex-alphabet.md) ---------- */
+.abc-glyph {
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.abc-lo {
+  margin-left: 14px;
+  color: var(--text-2);
+  font-weight: 600;
+}
+
+.abc-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: var(--s3);
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--text);
+  font: 400 15px var(--sans);
+}
+
+.abc-ipa {
+  margin-left: 6px;
+  color: var(--text-2);
+  font-family: var(--mono);
+}
+
+.abc-name .abc-ipa {
+  margin-left: 0;
+}
+
+.abc-name svg,
+.abc-row svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 2;
+  flex: none;
+}
+
+.abc-sound {
+  margin-top: var(--s2);
+  color: var(--text-2);
+  font-size: var(--fs-card);
+}
+
+.abc-sound b {
+  color: var(--text);
+  font-size: 20px;
+}
+
+.abc-when {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--fs-caption);
+}
+
+.abc-words {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.abc-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+}
+
+.abc-tx {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.abc-row .abc-w {
+  font-size: 19px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.abc-row .art {
+  font-size: 15px;
+}
+
+.abc-row mark {
+  padding: 0 2px;
+  border-radius: 4px;
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.abc-row .abc-ru {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.abc-row svg {
+  margin-left: auto;
+}
+
+.abc-say {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.abc-say svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.abc-gapword {
+  margin-top: var(--s3);
+  font-size: 40px;
+  font-weight: 700;
+}
+
+/* пропуск — одной ширины для любого сочетания: длина не подсказывает */
+.abc-gap {
+  display: inline-block;
+  min-width: 3.2ch;
+  margin-right: 2px;
+  border-bottom: 3px solid var(--text);
+}
+
+.abc-fill {
+  padding: 0 3px;
+  border-radius: 6px;
+  background: var(--ok-bg);
+  color: var(--ok-fg);
+}
+
+.abc-fill.bad {
+  background: var(--bad-bg);
+  color: var(--bad-fg);
+}
+
+.abc-hint {
+  display: block;
+  margin-top: 8px;
+  color: var(--text-2);
+  font-size: var(--fs-caption);
+}
+
+.abc-rule {
+  margin: var(--s2) 0 0;
+  font-size: 17px;
+}
+
+.abc-rule .abc-g {
+  font-family: var(--mono);
+  font-weight: 700;
+}

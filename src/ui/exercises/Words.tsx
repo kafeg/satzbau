@@ -2,21 +2,21 @@
 // шрифтом, в вопросе переводом — немецкие слова с артиклем.
 import { first, others, wordOf } from '../../core/exercises/words.ts'
 import { spoken } from '../../core/text.ts'
-import { ARTICLE, type How, type Word, askOf } from '../../core/types.ts'
+import { ARTICLE, type How, type Lexeme, askOf } from '../../core/types.ts'
 import { lemmaOf } from '../../core/verb.ts'
 import { NounSg } from '../answer/NounForms.tsx'
 import type { View } from '../answer/view.ts'
 
-const title = (w: Word) => (w.pos === 'verb' ? lemmaOf(w) : w.lemma)
+const title = (w: Lexeme) => (w.pos === 'verb' ? lemmaOf(w) : w.lemma)
 // немецкое слово целиком: «der Tisch», «die Leute», «sich freuen»
-const de = (w: Word) => (w.pos === 'verb' ? lemmaOf(w) : `${w.number === 'pl' ? 'die' : ARTICLE[w.gender[0]!]} ${w.lemma}`)
-const tone = (w: Word) => (w.pos === 'verb' ? null : w.number === 'pl' ? 'pl' : w.gender[0]!)
+const de = (w: Lexeme) => (w.pos === 'verb' ? lemmaOf(w) : `${w.number === 'pl' ? 'die' : ARTICLE[w.gender[0]!]} ${w.lemma}`)
+const tone = (w: Lexeme) => (w.pos === 'verb' ? null : w.number === 'pl' ? 'pl' : w.gender[0]!)
 
-function Whole({ w }: { w: Word }) {
+function Whole({ w }: { w: Lexeme }) {
   return w.pos === 'noun' && w.number === 'sg' ? <NounSg word={w} /> : <span className="mono">{de(w)}</span>
 }
 
-export const words: View<string, Word> = {
+export const words: View<string, Lexeme> = {
   title,
   options: (w, _q, how: How = 'word', mix = 0) =>
     [w, ...others(w, mix)].map((x) => (askOf(how) === 'ru' ? { a: x.id, label: de(x) } : { a: x.id, label: first(x), plain: true })),

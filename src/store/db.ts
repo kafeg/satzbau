@@ -2,12 +2,12 @@
 // База только читается: sql.js держит её в памяти, офлайн — в кэше поставленной версии (store/offline.ts).
 import initSqlJs, { type Database, type SqlValue } from 'sql.js'
 import wasmUrl from 'sql.js/dist/sql-wasm.wasm?url'
-import type { Cloze, Example, Hint, Level, Noun, Theme, Verb, Word } from '../core/types.ts'
+import type { Cloze, Example, Hint, Letter, Level, Noun, Spot, Theme, Verb, Word } from '../core/types.ts'
 import { cached } from './offline.ts'
 
 export type Data = {
   meta: Record<string, string>
-  // слова курса всех частей речи, одним чтением таблицы words; кому какое упражнение подходит — решает fits
+  // слова курса всех частей речи (таблица words) и буквы алфавита (letters); кому какое упражнение подходит — решает fits
   words: Word[]
   // существительные из words — экранам, которые пока знают только их
   nouns: Noun[]
@@ -88,6 +88,30 @@ export function open(db: Database): Data {
         throw new Error(`words: неизвестная часть речи ${String(r.pos)} у ${base.id}`)
     }
   })
+  // буква — с полями своей записи (tools/letters.py); по уровню — первая
+  const str = (v: SqlValue | undefined) => (v as string | null) ?? null
+  const letters: Letter[] = rows(db, 'SELECT * FROM letters ORDER BY n').map((r) => ({
+    id: r.id as string,
+    pos: 'letter',
+    lemma: (r.id as string).slice(2),
+    glyph: str(r.glyph),
+    name: str(r.name),
+    nameIpa: str(r.name_ipa),
+    sound: str(r.sound),
+    ipa: str(r.ipa),
+    when: str(r.cond),
+    near: json(r.near) as string[],
+    like: json(r.similar) as string[],
+    words: json(r.words) as Spot[],
+    total: r.total as number,
+    ok: r.ok as number,
+    n: r.n as number,
+    ru: null,
+    level: 'A1',
+    freq: null,
+    skip: {},
+  }))
+  words.push(...letters)
   const nouns = words.filter((w): w is Noun => w.pos === 'noun')
   const themes: Theme[] = rows(db, 'SELECT id, title FROM themes ORDER BY n').map((r) => ({
     id: r.id as string,

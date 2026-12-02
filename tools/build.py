@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""База приложения build/satzbau.sqlite из words/, themes/ и sentences/. Пересобирается целиком.
+"""База приложения build/satzbau.sqlite из words/, themes/, sentences/ и letters/. Пересобирается целиком.
 
   python3 -I tools/build.py
 
@@ -10,7 +10,7 @@ import glob, gzip, json, os, re, shutil, sqlite3, sys
 import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import clozes, examples, hints, lexicon, ru_report  # noqa: E402
+import clozes, examples, hints, letters, lexicon, ru_report  # noqa: E402
 from checks.verbs import verb_class  # noqa: E402
 from verb_facts import verb_facts  # noqa: E402
 
@@ -50,6 +50,11 @@ CREATE TABLE clozes (word_id TEXT NOT NULL, field TEXT NOT NULL, sentence INTEGE
 -- пример в разборе (tools/examples.py): поле (sg, pl, pres:2s), фраза, токен слова и отделяемой приставки
 CREATE TABLE examples (word_id TEXT NOT NULL, field TEXT NOT NULL, sentence INTEGER NOT NULL, i INTEGER NOT NULL,
   also INTEGER, PRIMARY KEY (word_id, field)) WITHOUT ROWID;
+-- алфавит (tools/letters.py): n — порядок новых; cond — условие звука на экране; near, similar — варианты ответа;
+-- words — слова курса со звуком на месте: [{id, de, g, ru, at, len}]; total и ok — доля правила звука
+CREATE TABLE letters (id TEXT PRIMARY KEY, n INTEGER NOT NULL, glyph TEXT, name TEXT, name_ipa TEXT, sound TEXT,
+  ipa TEXT, graph TEXT, cond TEXT, near TEXT NOT NULL, similar TEXT NOT NULL, words TEXT NOT NULL,
+  total INTEGER NOT NULL, ok INTEGER NOT NULL, sources TEXT NOT NULL);
 ''' % ', '.join(HEAD + [f'{c} {"INTEGER" if k == "bool" else "TEXT"}' for c, k in COLUMNS.items()] + TAIL)
 
 
@@ -188,6 +193,14 @@ def main():
     db.executemany('INSERT INTO morphs VALUES (?,?,?)', [(m, u, x) for (u, x), m in morphs.items()])
     db.executemany('INSERT INTO clozes VALUES (?,?,?,?)', [(i, f, n_, g) for (i, f), (_, n_, g) in sorted(gaps.items())])
     db.executemany('INSERT INTO examples VALUES (?,?,?,?,?)', [(i, f, n_, t, a) for (i, f), (_, n_, t, a) in sorted(exs.items())])
+    src = letters.sources()
+    abc = letters.build()
+    for i, (r, total, ok, ws) in enumerate(abc):
+        refs = [{'url': src[x['src']]['url'], 'at': x['at']} for x in r.get('sources', [])]
+        db.execute('INSERT INTO letters VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', (
+            r['id'], i, r.get('glyph'), r.get('name'), r.get('name_ipa'), r.get('sound'), r.get('ipa'), r.get('graph'),
+            r.get('when'), json.dumps(r.get('near', []), ensure_ascii=False), json.dumps(r.get('like', []), ensure_ascii=False),
+            json.dumps(ws, ensure_ascii=False), total, ok, json.dumps(refs, ensure_ascii=False)))
     db.commit()
     db.execute('VACUUM')
     db.close()
@@ -196,7 +209,7 @@ def main():
     with open(OUT, 'rb') as f, open(OUT + '.gz', 'wb') as raw, \
             gzip.GzipFile(fileobj=raw, mode='wb', compresslevel=9, mtime=0) as g:
         shutil.copyfileobj(f, g)
-    print(f'{os.path.relpath(OUT, ROOT)}: слов {len(ids)}, подсказок {n_hints}, фраз {n}, для пропуска {", ".join(f"{f} {sum(k[1] == f for k in gaps)}" for f in clozes.GAPS)}, примеров {len(exs)}, возвратных {sum(f['refl'] for f in facts.values())}, безличных {sum(bool(f['asked']) for f in facts.values())}, '
+    print(f'{os.path.relpath(OUT, ROOT)}: слов {len(ids)}, подсказок {n_hints}, фраз {n}, для пропуска {", ".join(f"{f} {sum(k[1] == f for k in gaps)}" for f in clozes.GAPS)}, примеров {len(exs)}, букв и сочетаний {len(abc)}, возвратных {sum(f['refl'] for f in facts.values())}, безличных {sum(bool(f['asked']) for f in facts.values())}, '
           f'{os.path.getsize(OUT) / 1e6:.1f} МБ, сжатая {os.path.getsize(OUT + ".gz") / 1e6:.1f} МБ')
     # перевод — ответ «Слов»: сколько из LLM и с общим первым переводом (списком — tools/ru_report.py -v)
     ru_report.main(False)

@@ -1,0 +1,584 @@
+# Алфавит: буквы и сочетания (docs/ex-alphabet.md). Порядок записей — порядок новых.
+# glyph и name — у одиночной буквы (название и его IPA — en-wp-orth); sound и ipa — звук ≈ по-русски (ru-wp-translit);
+# graph, at, match, not, before — где звук ищется в слове курса и какие звуки IPA засчитываются (evidence/ipa.jsonl, сборка
+# считает долю и выбирает слова); when — условие на экране; near — варианты «какие буквы?» (на слух другие), like —
+# варианты «какая буква?» (похожие названия). Нет sound — у буквы нет правила звука: только название.
+
+- id: l:ei
+  sound: ай
+  ipa: "[aɪ̯]"
+  graph: ei
+  at: any
+  match: ["aɪ"]
+  near: ["ie", "eu", "e"]
+  sources:
+    - {src: ru-wp-translit, at: Таблица передачи, find: "&nbsp;'''ei'''&nbsp; || || ''ай''"}
+
+- id: l:ie
+  sound: и
+  ipa: "[iː]"
+  graph: ie
+  at: any
+  match: ["iː"]
+  near: ["ei", "eu", "ü"]
+  sources:
+    - {src: ru-wp-translit, at: Таблица передачи, find: "&nbsp;'''ie''', '''ieh'''&nbsp; || || ''и''"}
+
+- id: l:eu
+  sound: ой
+  ipa: "[ɔʏ̯]"
+  graph: eu
+  at: any
+  match: ["ɔʏ", "ɔɪ"]
+  near: ["ei", "au", "ie"]
+  sources:
+    - {src: ru-wp-translit, at: Таблица передачи, find: "&nbsp;'''eu'''&nbsp; || || ''ой''"}
+
+- id: l:äu
+  sound: ой
+  ipa: "[ɔʏ̯]"
+  graph: äu
+  at: any
+  match: ["ɔʏ", "ɔɪ"]
+  near: ["au", "ei", "ie"]
+  sources:
+    - {src: ru-wp-translit, at: Таблица передачи, find: "&nbsp;'''äu'''&nbsp; || || ''ой''"}
+
+- id: l:sch
+  sound: ш
+  ipa: "[ʃ]"
+  graph: sch
+  at: any
+  match: ["ʃ"]
+  not: ["tsch"]
+  near: ["s", "ch", "tsch"]
+  sources:
+    - {src: ru-wp-translit, at: Таблица передачи, find: "&nbsp;'''sch'''&nbsp; || || ''ш''"}
+
+- id: l:z
+  glyph: Z
+  name: Zett
+  name_ipa: "t͡sɛt"
+  sound: ц
+  ipa: "[ts]"
+  graph: z
+  at: any
+  match: ["ts"]
+  near: ["s", "sch", "tsch"]
+  like: ["C", "S", "X"]
+  sources:
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{lang|de|Zett}}"}
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{IPA|/t͡sɛt/}}"}
+    - {src: ru-wp-translit, at: Таблица передачи, find: "&nbsp;'''z'''&nbsp; || || ''ц''"}
+
+- id: l:w
+  glyph: W
+  name: We
+  name_ipa: "veː"
+  sound: в
+  ipa: "[v]"
+  graph: w
+  at: start
+  match: ["v"]
+  near: ["v", "f", "b"]
+  like: ["V", "B", "D"]
+  sources:
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{lang|de|We}}"}
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{IPA|/veː/}}"}
+    - {src: ru-wp-translit, at: Таблица передачи, find: "&nbsp;'''w'''&nbsp; || || ''в''"}
+
+- id: l:v
+  glyph: V
+  name: Vau
+  name_ipa: "faʊ̯"
+  sound: ф
+  ipa: "[f]"
+  graph: v
+  at: start
+  match: ["f"]
+  near: ["w", "b", "p"]
+  like: ["F", "W", "B"]
+  sources:
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{lang|de|Vau}}"}
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{IPA|/faʊ̯/}}"}
+    - {src: ru-wp-translit, at: Таблица передачи, find: "&nbsp;'''v'''&nbsp; || || ''ф''"}
+
+- id: l:s
+  glyph: S
+  name: Es
+  name_ipa: "ɛs"
+  sound: з
+  ipa: "[z]"
+  graph: s
+  at: start
+  match: ["z"]
+  not: ["sch", "sp", "st"]
+  before: aeiouäöüy
+  when: перед гласной
+  near: ["z", "sch", "x"]
+  like: ["F", "Z", "X"]
+  sources:
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{lang|de|Es}}"}
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{IPA|/ɛs/}}"}
+    - {src: ru-wp-translit, at: Таблица передачи, find: "перед гласными || ''з''"}
+
+- id: l:j
+  glyph: J
+  name: Jott
+  name_ipa: "jɔt"
+  sound: й
+  ipa: "[j]"
+  graph: j
+  at: start
+  match: ["j"]
+  near: ["g", "sch", "h"]
+  like: ["Y", "I", "G"]
+  sources:
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{lang|de|Jott}}"}
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{IPA|/jɔt/}}"}
+    - {src: ru-wp-translit, at: Таблица передачи, find: "''ja'' → ''я''"}
+
+- id: l:st
+  sound: шт
+  ipa: "[ʃt]"
+  graph: st
+  at: start
+  match: ["ʃt"]
+  when: в начале слова
+  near: ["s", "sch", "z"]
+  sources:
+    - {src: ru-wp-translit, at: Таблица передачи, find: "''шт'' в начале слова"}
+
+- id: l:sp
+  sound: шп
+  ipa: "[ʃp]"
+  graph: sp
+  at: start
+  match: ["ʃp"]
+  when: в начале слова
+  near: ["s", "sch", "pf"]
+  sources:
+    - {src: ru-wp-translit, at: Таблица передачи, find: "''шп'' в начале слова"}
+
+- id: l:ch
+  sound: х
+  ipa: "[x], [ç]"
+  graph: ch
+  at: any
+  match: ["x", "ç"]
+  not: ["sch", "chs"]
+  near: ["sch", "k", "h"]
+  sources:
+    - {src: ru-wp-translit, at: Таблица передачи, find: "обычно || ''х''"}
+
+- id: l:ä
+  glyph: Ä
+  name: Ä
+  name_ipa: "ɛː"
+  sound: э
+  ipa: "[ɛ], [ɛː]"
+  graph: ä
+  at: any
+  match: ["ɛ", "ɛː"]
+  not: ["äu"]
+  near: ["a", "ö", "ü"]
+  like: ["E", "A", "Ö"]
+  sources:
+    - {src: en-wp-orth, at: Special letters, find: "|Ä\n|{{IPA|/ɛː/}}"}
+    - {src: ru-wp-translit, at: Таблица передачи, find: "в начале слова и после гласных || ''э''"}
+
+- id: l:ö
+  glyph: Ö
+  name: Ö
+  name_ipa: "øː"
+  sound: ё
+  ipa: "[œ], [øː]"
+  graph: ö
+  at: any
+  match: ["œ", "øː", "ø"]
+  near: ["o", "e", "ü"]
+  like: ["O", "Ü", "Ä"]
+  sources:
+    - {src: en-wp-orth, at: Special letters, find: "|Ö\n|{{IPA|/øː/}}"}
+    - {src: ru-wp-translit, at: Таблица передачи, find: "в остальных случаях || ''ё''"}
+
+- id: l:ü
+  glyph: Ü
+  name: Ü
+  name_ipa: "yː"
+  sound: ю
+  ipa: "[ʏ], [yː]"
+  graph: ü
+  at: any
+  match: ["ʏ", "yː", "y"]
+  near: ["u", "ö", "i"]
+  like: ["U", "Y", "I"]
+  sources:
+    - {src: en-wp-orth, at: Special letters, find: "|Ü\n|{{IPA|/yː/}}"}
+    - {src: ru-wp-translit, at: Таблица передачи, find: "в остальных случаях || ''ю''"}
+
+- id: l:ß
+  glyph: ß
+  name: Eszett
+  name_ipa: "ɛsˈt͡sɛt"
+  sound: с
+  ipa: "[s]"
+  graph: ß
+  at: any
+  match: ["s"]
+  near: ["z", "sch", "ch"]
+  like: ["S", "Z", "X"]
+  sources:
+    - {src: en-wp-orth, at: Special letters, find: "{{lang|de|Eszett}}"}
+    - {src: en-wp-orth, at: Special letters, find: "{{IPA|/ɛsˈt͡sɛt/}}"}
+    - {src: ru-wp-translit, at: Таблица передачи, find: "&nbsp;'''ß'''&nbsp; || || ''с''"}
+
+- id: l:h
+  glyph: H
+  name: Ha
+  name_ipa: "haː"
+  sound: х
+  ipa: "[h]"
+  graph: h
+  at: start
+  match: ["h"]
+  near: ["k", "g", "r"]
+  like: ["A", "K", "U"]
+  sources:
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{lang|de|Ha}}"}
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{IPA|/haː/}}"}
+    - {src: ru-wp-translit, at: Таблица передачи, find: "если произносится || ''х''"}
+
+- id: l:er
+  sound: а
+  ipa: "[ɐ]"
+  graph: er
+  at: end
+  match: ["ɐ"]
+  when: в конце слова
+  near: ["e", "en", "el"]
+  decided: {sound: "в ru-wp-translit нет строки; звук — по IPA слов курса (доля — сборка)"}
+
+- id: l:pf
+  sound: пф
+  ipa: "[pf]"
+  graph: pf
+  at: any
+  match: ["pf"]
+  near: ["f", "p", "w"]
+  decided: {sound: "в ru-wp-translit нет строки; звук — по IPA слов курса (доля — сборка)"}
+
+- id: l:qu
+  sound: кв
+  ipa: "[kv]"
+  graph: qu
+  at: any
+  match: ["kv"]
+  near: ["k", "g", "w"]
+  sources:
+    - {src: ru-wp-translit, at: Таблица передачи, find: "&nbsp;'''qu'''&nbsp; || || ''кв''"}
+
+- id: l:r
+  glyph: R
+  name: Er
+  name_ipa: "ɛʁ"
+  sound: р
+  ipa: "[ʁ]"
+  graph: r
+  at: start
+  match: ["ʁ"]
+  near: ["l", "h", "n"]
+  like: ["L", "H", "Ä"]
+  sources:
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{lang|de|Er}}"}
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{IPA|/ɛʁ/}}"}
+    - {src: ru-wp-translit, at: Таблица передачи, find: "&nbsp;'''r'''&nbsp; || || ''р''"}
+
+- id: l:a
+  glyph: A
+  name: A
+  name_ipa: "aː"
+  sound: а
+  ipa: "[a], [aː]"
+  graph: a
+  at: start
+  match: ["a", "aː"]
+  not: ["au", "ai", "ä"]
+  near: ["e", "o", "ä"]
+  like: ["H", "K", "Ä"]
+  sources:
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{lang|de|A}}"}
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{IPA|/aː/}}"}
+    - {src: ru-wp-translit, at: Таблица передачи, find: "основной вариант || ''а''"}
+
+- id: l:b
+  glyph: B
+  name: Be
+  name_ipa: "beː"
+  sound: б
+  ipa: "[b]"
+  graph: b
+  at: start
+  match: ["b"]
+  near: ["p", "w", "d"]
+  like: ["P", "D", "W"]
+  sources:
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{lang|de|Be}}"}
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{IPA|/beː/}}"}
+    - {src: ru-wp-translit, at: Таблица передачи, find: "&nbsp;'''b'''&nbsp; || || ''б''"}
+
+- id: l:c
+  glyph: C
+  name: Ce
+  name_ipa: "t͡seː"
+  like: ["Z", "T", "D"]
+  sources:
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{lang|de|Ce}}"}
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{IPA|/t͡seː/}}"}
+
+- id: l:d
+  glyph: D
+  name: De
+  name_ipa: "deː"
+  sound: д
+  ipa: "[d]"
+  graph: d
+  at: start
+  match: ["d"]
+  near: ["t", "b", "g"]
+  like: ["T", "B", "G"]
+  sources:
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{lang|de|De}}"}
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{IPA|/deː/}}"}
+    - {src: ru-wp-translit, at: Таблица передачи, find: "&nbsp;'''d''', '''dh'''&nbsp; || || ''д''"}
+
+- id: l:e
+  glyph: E
+  name: E
+  name_ipa: "eː"
+  sound: э
+  ipa: "[eː], [ɛ]"
+  graph: e
+  at: start
+  match: ["eː", "ɛ"]
+  not: ["ei", "eu", "ie"]
+  near: ["a", "i", "ö"]
+  like: ["Ä", "I", "B"]
+  sources:
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{lang|de|E}}"}
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{IPA|/eː/}}"}
+    - {src: ru-wp-translit, at: Таблица передачи, find: "а также после гласных (кроме i, y, eu, äu) || ''э''"}
+
+- id: l:f
+  glyph: F
+  name: Ef
+  name_ipa: "ɛf"
+  sound: ф
+  ipa: "[f]"
+  graph: f
+  at: start
+  match: ["f"]
+  near: ["w", "p", "h"]
+  like: ["S", "V", "L"]
+  sources:
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{lang|de|Ef}}"}
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{IPA|/ɛf/}}"}
+    - {src: ru-wp-translit, at: Таблица передачи, find: "&nbsp;'''f'''&nbsp; || || ''ф''"}
+
+- id: l:g
+  glyph: G
+  name: Ge
+  name_ipa: "ɡeː"
+  sound: г
+  ipa: "[ɡ]"
+  graph: g
+  at: start
+  match: ["ɡ"]
+  near: ["k", "d", "b"]
+  like: ["K", "D", "B"]
+  sources:
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{lang|de|Ge}}"}
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{IPA|/ɡeː/}}"}
+    - {src: ru-wp-translit, at: Таблица передачи, find: "&nbsp;'''g'''&nbsp; || || ''г''"}
+
+- id: l:i
+  glyph: I
+  name: I
+  name_ipa: "iː"
+  sound: и
+  ipa: "[ɪ], [iː]"
+  graph: i
+  at: start
+  match: ["ɪ", "iː", "i"]
+  not: ["ie"]
+  near: ["e", "ü", "a"]
+  like: ["E", "Ü", "J"]
+  sources:
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{lang|de|I}}"}
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{IPA|/iː/}}"}
+    - {src: ru-wp-translit, at: Таблица передачи, find: "в начале слова и после согласных || ''и''"}
+
+- id: l:k
+  glyph: K
+  name: Ka
+  name_ipa: "kaː"
+  sound: к
+  ipa: "[k]"
+  graph: k
+  at: start
+  match: ["k"]
+  near: ["g", "t", "p"]
+  like: ["G", "H", "A"]
+  sources:
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{lang|de|Ka}}"}
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{IPA|/kaː/}}"}
+    - {src: ru-wp-translit, at: Таблица передачи, find: "&nbsp;'''k'''&nbsp; || || ''к''"}
+
+- id: l:l
+  glyph: L
+  name: El
+  name_ipa: "ɛl"
+  sound: л
+  ipa: "[l]"
+  graph: l
+  at: start
+  match: ["l"]
+  near: ["r", "n", "m"]
+  like: ["N", "M", "R"]
+  sources:
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{lang|de|El}}"}
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{IPA|/ɛl/}}"}
+    - {src: ru-wp-translit, at: Таблица передачи, find: "перед гласными || ''л''"}
+
+- id: l:m
+  glyph: M
+  name: Em
+  name_ipa: "ɛm"
+  sound: м
+  ipa: "[m]"
+  graph: m
+  at: start
+  match: ["m"]
+  near: ["n", "b", "l"]
+  like: ["N", "L", "B"]
+  sources:
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{lang|de|Em}}"}
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{IPA|/ɛm/}}"}
+    - {src: ru-wp-translit, at: Таблица передачи, find: "&nbsp;'''m'''&nbsp; || || ''м''"}
+
+- id: l:n
+  glyph: N
+  name: En
+  name_ipa: "ɛn"
+  sound: н
+  ipa: "[n]"
+  graph: n
+  at: start
+  match: ["n"]
+  near: ["m", "l", "d"]
+  like: ["M", "L", "D"]
+  sources:
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{lang|de|En}}"}
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{IPA|/ɛn/}}"}
+    - {src: ru-wp-translit, at: Таблица передачи, find: "&nbsp;'''n'''&nbsp; || || ''н''"}
+
+- id: l:o
+  glyph: O
+  name: O
+  name_ipa: "oː"
+  sound: о
+  ipa: "[ɔ], [oː]"
+  graph: o
+  at: start
+  match: ["ɔ", "oː", "o"]
+  not: ["ö"]
+  near: ["a", "u", "ö"]
+  like: ["U", "Ö", "A"]
+  sources:
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{lang|de|O}}"}
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{IPA|/oː/}}"}
+    - {src: ru-wp-translit, at: Таблица передачи, find: "&nbsp;'''o''',&nbsp;'''oo''',&nbsp;'''oh'''&nbsp;|| || ''о''"}
+
+- id: l:p
+  glyph: P
+  name: Pe
+  name_ipa: "peː"
+  sound: п
+  ipa: "[p]"
+  graph: p
+  at: start
+  match: ["p"]
+  not: ["pf", "ph"]
+  near: ["b", "t", "pf"]
+  like: ["B", "T", "D"]
+  sources:
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{lang|de|Pe}}"}
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{IPA|/peː/}}"}
+    - {src: ru-wp-translit, at: Таблица передачи, find: "&nbsp;'''p'''&nbsp; || || ''п''"}
+
+- id: l:q
+  glyph: Q
+  name: Qu
+  name_ipa: "kuː"
+  like: ["U", "K", "C"]
+  sources:
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{lang|de|Qu}}"}
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{IPA|/kuː/}}"}
+
+- id: l:t
+  glyph: T
+  name: Te
+  name_ipa: "teː"
+  sound: т
+  ipa: "[t]"
+  graph: t
+  at: start
+  match: ["t"]
+  not: ["tsch", "th"]
+  near: ["d", "p", "z"]
+  like: ["D", "P", "C"]
+  sources:
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{lang|de|Te}}"}
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{IPA|/teː/}}"}
+    - {src: ru-wp-translit, at: Таблица передачи, find: "&nbsp;'''t'''&nbsp; || || ''т''"}
+
+- id: l:u
+  glyph: U
+  name: U
+  name_ipa: "uː"
+  sound: у
+  ipa: "[ʊ], [uː]"
+  graph: u
+  at: start
+  match: ["ʊ", "uː", "u"]
+  near: ["o", "ü", "a"]
+  like: ["O", "Ü", "Q"]
+  sources:
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{lang|de|U}}"}
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{IPA|/uː/}}"}
+    - {src: ru-wp-translit, at: Таблица передачи, find: "&nbsp;'''u''', '''uh'''&nbsp; || || ''у''"}
+
+- id: l:x
+  glyph: X
+  name: Ix
+  name_ipa: "ɪks"
+  sound: кс
+  ipa: "[ks]"
+  graph: x
+  at: any
+  match: ["ks"]
+  near: ["z", "s", "ch"]
+  like: ["S", "C", "Z"]
+  sources:
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{lang|de|Ix}}"}
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{IPA|/ɪks/}}"}
+    - {src: ru-wp-translit, at: Таблица передачи, find: "&nbsp;'''x'''&nbsp; || || ''кс''"}
+
+- id: l:y
+  glyph: Y
+  name: Ypsilon
+  name_ipa: "ˈʏpsilɔn"
+  like: ["Ü", "I", "J"]
+  sources:
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{lang|de|Ypsilon}}"}
+    - {src: en-wp-orth, at: Basic alphabet, find: "{{IPA|/ˈʏpsilɔn/}}"}

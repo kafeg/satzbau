@@ -8,8 +8,8 @@ export type Exercise<A = never, W extends Word = Noun> = {
   title: string
   // вход (docs/app.md, «Вход»): только у него новые карточки; у других упражнений карточки — у слов, прошедших вход
   entry?: true
-  // раздел главной: часть речи, base — «Основы» (слова, алфавит)
-  pos: W['pos'] | 'base'
+  // раздел главной: часть речи, base — «Основы» (слова, алфавит; у букв своего раздела нет)
+  pos: Exclude<W['pos'], 'letter'> | 'base'
   fits(w: Word): w is W
   // how — подача: во фразе с пропуском верен только ответ о форме, что стоит в пропуске (у множественного — plural[0])
   check(w: W, a: A, how: How): boolean

@@ -2,6 +2,7 @@
 // и немецкая озвучка в этом браузере и в PWA с иконки. Ничего не пишет в журнал и никуда не отправляет сам —
 // распознавание браузера может уходить на серверы Apple или Google.
 import { useEffect, useRef, useState } from 'react'
+import type { Letter } from '../core/types.ts'
 import { current, onVoices, say as speak, speaks, voices as german } from './speech.ts'
 
 type Rec = {
@@ -25,7 +26,8 @@ const nav = navigator as unknown as { standalone?: boolean; audioSession?: { typ
 const SR = win.SpeechRecognition ?? win.webkitSpeechRecognition
 const standalone = matchMedia('(display-mode: standalone)').matches || nav.standalone === true
 
-export function Probe({ onBack }: { onBack: () => void }) {
+// letters — буквы алфавита: их названия голос говорит по строчной букве, проверить на слух (docs/ex-alphabet.md)
+export function Probe({ letters, onBack }: { letters: Letter[]; onBack: () => void }) {
   const [log, setLog] = useState<string[]>([])
   const [heard, setHeard] = useState('')
   const [local, setLocal] = useState(false)
@@ -211,6 +213,23 @@ export function Probe({ onBack }: { onBack: () => void }) {
           <p className="mini-line">в этом браузере нет</p>
         )}
       </div>
+
+      {speaks && (
+        <div>
+          <div className="section">Названия букв</div>
+          <p className="mini-line">нажми букву: голос должен сказать название, как написано на кнопке</p>
+          <div className="btnrow">
+            {letters
+              .filter((l) => l.name)
+              .sort((x, y) => x.glyph!.localeCompare(y.glyph!, 'de'))
+              .map((l) => (
+                <button key={l.id} className="btn2" onClick={() => say(l.lemma)}>
+                  {l.glyph} · {l.name}
+                </button>
+              ))}
+          </div>
+        </div>
+      )}
 
       <div>
         <div className="section">Журнал</div>

@@ -1,5 +1,5 @@
 // Прогон ученика на 120 дней по настоящей базе и ядру урока (сначала `npm run data`). Проверяет подачи,
-// урок, повторы и перенос журнала у всех упражнений (род, множественное, спряжение); и что глаголы в базе не меняют
+// урок, повторы и перенос журнала у всех упражнений (слова, алфавит, род, множественное, спряжение); и что глаголы в базе не меняют
 // уроки упражнений на существительные.
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
@@ -7,6 +7,7 @@ import initSqlJs, { type Database } from 'sql.js'
 import { expect, test } from 'vitest'
 import { type AnyExercise, quiz } from './core/exercises/exercise.ts'
 import { EXERCISES } from './core/exercises/index.ts'
+import { NAME, answerOf } from './core/exercises/alphabet.ts'
 import { ORDER } from './core/exercises/gender.ts'
 import { right as plRight, typesFor, plural as plEx } from './core/exercises/plural.ts'
 import { words as wordsEx } from './core/exercises/words.ts'
@@ -40,6 +41,8 @@ function reply({ card: c, q }: Question, ok: boolean, how: How): unknown {
     const mine = w.pres[at(q as Person)]!
     return { p: q, f: ok ? mine[0] : (presForms(w).find((f) => !mine.includes(f)) ?? mine[0]) }
   }
+  // алфавит: неверно — первый вариант не той буквы (на слух другой; у названия — похожее название)
+  if (c.ex.id === 'alphabet' && w.pos === 'letter') return answerOf(q!, ok ? w.lemma : q === NAME ? w.like[0]! : w.near[0]!)
   throw new Error(`нет ответа для ${c.ex.id}`)
 }
 
@@ -181,9 +184,11 @@ const base = (): Database => new SQL.Database(gunzipSync(readFileSync('build/sat
 test('ученик 120 дней', async () => {
   await init()
   SQL = await initSqlJs()
-  const { journal, issues, mem, hows, byPlace } = simulate(open(base()))
-  // по месту кнопки спряжения не угадать: при постоянном порядке (по лицам) это почти всегда верно
-  expect(byPlace.n).toBeGreaterThan(150)
+  const data = open(base())
+  const { journal, issues, mem, hows, byPlace } = simulate(data)
+  // по месту кнопки спряжения не угадать: при постоянном порядке (по лицам) это почти всегда верно; выборка — от 100
+  // повторов лица (новые делит и алфавит: первая неделя глаголов приходит позже)
+  expect(byPlace.n).toBeGreaterThan(100)
   expect(byPlace.hit / byPlace.n).toBeLessThan(0.45)
   // доли подач по упражнениям — для docs/app.md, «Подача»
   for (const ex of EXERCISES) {
@@ -202,6 +207,15 @@ test('ученик 120 дней', async () => {
   for (const xs of byCard.values())
     for (let i = 1; i < xs.length; i++)
       if (!xs[i - 1]!.ok && xs[i]!.how !== 'board') expect(xs[i]!.given.split(':')[0], xs[i]!.word).toBe(xs[i - 1]!.given.split(/[: ]/)[0])
+  // алфавит: все записи начаты, вопрос и названием, и словом; после ошибки — тот же вопрос
+  const abc = journal.filter((a) => a.ex === 'alphabet')
+  expect(new Set(abc.map((a) => a.word)).size).toBe(data.words.filter((w) => w.pos === 'letter').length)
+  expect(abc.some((a) => a.given.startsWith(`${NAME}|`))).toBe(true)
+  expect(abc.some((a) => a.given.startsWith('n:'))).toBe(true)
+  const byLetter = new Map<string, Answer[]>()
+  for (const a of abc.filter((x) => x.how === 'listen')) byLetter.set(a.word, [...(byLetter.get(a.word) ?? []), a])
+  for (const xs of byLetter.values())
+    for (let i = 1; i < xs.length; i++) if (!xs[i - 1]!.ok) expect(xs[i]!.given.split('|')[0], xs[i]!.word).toBe(xs[i - 1]!.given.split('|')[0])
   // журнал проигрывается так же, как копился; перенос файлом сохраняет подачу
   const again = replay(journal)
   expect([...again.cards.keys()].sort()).toEqual([...mem.cards.keys()].sort())
@@ -230,7 +244,9 @@ test('ученик 120 дней с другими настройками: без
   const { journal, issues, days } = simulate(open(base()), EXERCISES, { perDay: 30, size: 20, vary: [], write: false, speak: false })
   expect(issues).toEqual([])
   // без подач в повторах — только основная, кнопками; у «Слов» вопросы переводом и на слух не выключаются
-  expect(journal.every((a) => (a.ex === 'words' ? ['intro', 'word', 'ru', 'listen'] : ['word']).includes(a.how!))).toBe(true)
+  // у «Алфавита» основная — на слух
+  const main: Record<string, How[]> = { words: ['intro', 'word', 'ru', 'listen'], alphabet: ['intro', 'listen'] }
+  expect(journal.every((a) => (main[a.ex] ?? ['word']).includes(a.how!))).toBe(true)
   // новых в день — до 30 (сверх — только «ещё 10 новых»), урок — до 20 карточек и бывает больше 10
   expect(Math.max(...days.map((d) => d.fresh as number))).toBe(30)
   expect(Math.max(...days.map((d) => (d.cards as number) / Math.max(1, d.lessons as number)))).toBeGreaterThan(10)

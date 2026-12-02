@@ -19,3 +19,5 @@ Tatoeba с переводами. Модель данных — [docs/data-model.
 - **FreeDict deu-rus** — русские переводы (CC BY-SA 3.0);
 - **Tatoeba** — предложения с переводами (CC BY 2.0 FR);
 - **hermitdave/FrequencyWords** — частотность по OpenSubtitles (CC BY-SA 4.0).
+- **Википедия, Викиучебник и Викисловарь (статьи)** — правила (`rules/`) и названия и звуки букв (`letters/`): разделы
+  статей по ссылкам в `rules/sources.yaml` (CC BY-SA 4.0).
