@@ -4,7 +4,8 @@ import { init, replay } from '../srs.ts'
 import { cell, noun } from '../test-words.ts'
 import type { Answer } from '../types.ts'
 import { words as wordsEx } from './words.ts'
-import { READY, answerOf, ask, neg } from './neg.ts'
+import { READY, answerOf, ask } from '../cell.ts'
+import { neg } from './neg.ts'
 
 const T0 = new Date(2026, 11, 2, 10).getTime()
 const ws = Array.from({ length: 8 }, (_, i) => noun(`W${i}`, ['m'], { ru: `с${i}` }))

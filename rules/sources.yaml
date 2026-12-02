@@ -63,3 +63,18 @@ en-wb-adverbs:
 de-wp-negation:
   url: https://de.wikipedia.org/wiki/Negation_(Grammatik)
   license: CC BY-SA 4.0
+de-wp-nominativ:
+  url: https://de.wikipedia.org/wiki/Nominativ
+  license: CC BY-SA 4.0
+de-wp-akkusativ:
+  url: https://de.wikipedia.org/wiki/Akkusativ
+  license: CC BY-SA 4.0
+de-wp-personalpronomen:
+  url: https://de.wikipedia.org/wiki/Personalpronomen
+  license: CC BY-SA 4.0
+en-wb-cases:
+  url: https://en.wikibooks.org/wiki/German/Grammar/Cases
+  license: CC BY-SA 4.0
+en-wb-prepositions:
+  url: https://en.wikibooks.org/wiki/German/Grammar/Prepositions_and_Postpositions
+  license: CC BY-SA 4.0

@@ -10,7 +10,7 @@ import { parse, plural, typeLabel } from '../core/exercises/plural.ts'
 import { words } from '../core/exercises/words.ts'
 import { pool } from '../core/pool.ts'
 import { around } from '../core/text.ts'
-import { LEVELS, type Verb } from '../core/types.ts'
+import { type Cell, LEVELS, type Verb } from '../core/types.ts'
 import { PERSONS, at, persons, verbClass } from '../core/verb.ts'
 import { overview } from '../core/lesson.ts'
 import { empty } from '../core/srs.ts'
@@ -292,19 +292,33 @@ test('подсказка окончаний: у слабых и сильных �
   for (const w of courseVerbs()) expect(!!data.hint(w.id, 'pres:1s') || verbClass(w).cls === 'irregular' || !w.pres[0]!.length, w.id).toBe(true)
 })
 
-test('nicht или kein: в пропуске — форма ответа клетки, решающее — за ним, слова фраз — слова курса, и они есть', () => {
-  const cells = data.words.filter((w) => w.pos === 'cell')
-  expect(cells.map((c) => c.lemma)).toEqual(['kein', 'nicht', 'nicht'])
+// фразы клеток правила: ответ клетки по порядку, у каждой фразы — form (что в пропуске) и проверка правила
+function frames(rule: string, answers: string[], each: (c: Cell, f: Cell['frames'][number], form: string) => void) {
+  const cells = data.words.filter((w): w is Cell => w.pos === 'cell' && w.rule === rule)
+  expect(cells.map((c) => c.answer)).toEqual(answers)
   const course = new Set(data.words.map((w) => w.id))
   for (const c of cells) {
     expect(c.frames.length, c.id).toBeGreaterThan(100)
     for (const f of c.frames) {
-      const form = f.de.slice(f.gap[0], f.gap[0] + f.gap[1]).toLowerCase()
-      expect(c.lemma === 'kein' ? form.startsWith('kein') : form === 'nicht', `${f.id} ${f.de}`).toBe(true)
-      expect(f.mark[0], f.id).toBeGreaterThan(f.gap[0])
-      expect(f.mark[0] + f.mark[1], f.id).toBeLessThan(f.de.length)
       expect(f.words.length > 0 && f.words.every((w) => course.has(w)), f.id).toBe(true)
       expect(f.tr, f.id).toBeTruthy()
+      each(c, f, f.de.slice(f.gap[0], f.gap[0] + f.gap[1]).toLowerCase())
     }
   }
+}
+
+test('nicht или kein: в пропуске — форма ответа клетки, решающее — за ним, слова фраз — слова курса, и они есть', () => {
+  frames('neg', ['kein', 'nicht', 'nicht'], (c, f, form) => {
+    expect(c.answer === 'kein' ? form.startsWith('kein') : form === 'nicht', `${f.id} ${f.de}`).toBe(true)
+    expect(f.mark[0], f.id).toBeGreaterThan(f.gap[0])
+    expect(f.mark[0] + f.mark[1], f.id).toBeLessThan(f.de.length)
+  })
+})
+
+test('Nominativ или Akkusativ: в пропуске — одна из пары форм, верная по клетке; решающее — с пропуском', () => {
+  frames('case', ['nom', 'acc', 'acc'], (c, f, form) => {
+    expect(f.pair?.[c.answer === 'nom' ? 0 : 1], `${f.id} ${f.de}`).toBe(form)
+    expect(f.mark[0] <= f.gap[0] && f.gap[0] + f.gap[1] <= f.mark[0] + f.mark[1], f.id).toBe(true)
+    expect(f.why === 0 || (c.answer === 'nom' && f.why === 1), f.id).toBe(true)
+  })
 })

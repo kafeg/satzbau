@@ -31,6 +31,6 @@ test('у упражнения с подачей письмом или голос
     expect(e.hows[0], e.id).toBe(e.entry ? 'intro' : 'word')
     expect(e.hows.filter((h) => h === 'intro'), e.id).toEqual(e.entry ? ['intro'] : [])
   }
-  // входы: «Алфавит», «Слова» и «nicht или kein» — буквы и клетки правила не открывают род и спряжение
-  expect(EXERCISES.filter((e) => e.entry).map((e) => e.id)).toEqual(['alphabet', 'words', 'neg'])
+  // входы: «Алфавит», «Слова», «nicht или kein» и «Nominativ или Akkusativ» — буквы и клетки правила не открывают род и спряжение
+  expect(EXERCISES.filter((e) => e.entry).map((e) => e.id)).toEqual(['alphabet', 'words', 'neg', 'case'])
 })

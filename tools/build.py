@@ -55,15 +55,17 @@ CREATE TABLE examples (word_id TEXT NOT NULL, field TEXT NOT NULL, sentence INTE
 CREATE TABLE letters (id TEXT PRIMARY KEY, n INTEGER NOT NULL, glyph TEXT, name TEXT, name_ipa TEXT, sound TEXT,
   ipa TEXT, graph TEXT, cond TEXT, near TEXT NOT NULL, similar TEXT NOT NULL, words TEXT NOT NULL,
   total INTEGER NOT NULL, ok INTEGER NOT NULL, sources TEXT NOT NULL);
--- клетки правила (cells/, tools/cells.py): n — порядок новых; answer — ответ; text и pairs — знакомство; why — правило
--- строкой в разборе, {} — решающее слово фразы, *…* — жирным
-CREATE TABLE cells (id TEXT PRIMARY KEY, n INTEGER NOT NULL, rule TEXT NOT NULL, answer TEXT NOT NULL, text TEXT NOT NULL,
-  pairs TEXT NOT NULL, why TEXT NOT NULL, sources TEXT NOT NULL);
--- рамка клетки — фраза курса: пропуск и решающее — начало и длина в тексте; words — слова курса во фразе;
--- i — порядок, первые cells.SHOWN — на знакомстве
+-- клетки правила (cells/, tools/cells.py): n — порядок новых; title — крупно на знакомстве; answer — ответ (kein,
+-- nicht; nom, acc — какая из пары форм рамки); text и pairs — знакомство; why — варианты правила строкой в разборе
+-- (JSON), {} — решающее во фразе, *…* — жирным
+CREATE TABLE cells (id TEXT PRIMARY KEY, n INTEGER NOT NULL, rule TEXT NOT NULL, title TEXT NOT NULL, answer TEXT NOT NULL,
+  text TEXT NOT NULL, pairs TEXT NOT NULL, why TEXT NOT NULL, sources TEXT NOT NULL);
+-- рамка клетки — фраза курса: пропуск и решающее — начало и длина в тексте; words — слова курса во фразе; pair —
+-- кнопки рамки (Nominativ, Akkusativ), NULL — кнопки правила; why — вариант правила строкой; i — порядок, первые
+-- cells.SHOWN — на знакомстве
 CREATE TABLE frames (cell TEXT NOT NULL, i INTEGER NOT NULL, sentence INTEGER NOT NULL, gap_at INTEGER NOT NULL,
-  gap_len INTEGER NOT NULL, mark_at INTEGER NOT NULL, mark_len INTEGER NOT NULL, words TEXT NOT NULL,
-  PRIMARY KEY (cell, i)) WITHOUT ROWID;
+  gap_len INTEGER NOT NULL, mark_at INTEGER NOT NULL, mark_len INTEGER NOT NULL, words TEXT NOT NULL, pair TEXT,
+  why INTEGER NOT NULL, PRIMARY KEY (cell, i)) WITHOUT ROWID;
 ''' % ', '.join(HEAD + [f'{c} {"INTEGER" if k == "bool" else "TEXT"}' for c, k in COLUMNS.items()] + TAIL)
 
 
@@ -214,10 +216,11 @@ def main():
     n_frames = 0
     for k, (r, fs) in enumerate(cells.build()):
         refs = [{'url': src[x['src']]['url'], 'at': x['at']} for x in r['sources']]
-        db.execute('INSERT INTO cells VALUES (?,?,?,?,?,?,?,?)', (r['id'], k, r['rule'], r['answer'], r['text'],
-                   json.dumps(r['pairs'], ensure_ascii=False), r['why'], json.dumps(refs, ensure_ascii=False)))
-        db.executemany('INSERT INTO frames VALUES (?,?,?,?,?,?,?,?)', [
-            (r['id'], i, nums[f['id']], *f['gap'], *f['mark'], json.dumps(f['words'])) for i, f in enumerate(fs)])
+        db.execute('INSERT INTO cells VALUES (?,?,?,?,?,?,?,?,?)', (r['id'], k, r['rule'], r['title'], r['answer'], r['text'],
+                   json.dumps(r['pairs'], ensure_ascii=False), json.dumps(r['why'], ensure_ascii=False), json.dumps(refs, ensure_ascii=False)))
+        db.executemany('INSERT INTO frames VALUES (?,?,?,?,?,?,?,?,?,?)', [
+            (r['id'], i, nums[f['id']], *f['gap'], *f['mark'], json.dumps(f['words']),
+             json.dumps(f['pair'], ensure_ascii=False) if 'pair' in f else None, f.get('why', 0)) for i, f in enumerate(fs)])
         n_frames += len(fs)
     db.commit()
     db.execute('VACUUM')
@@ -227,7 +230,7 @@ def main():
     with open(OUT, 'rb') as f, open(OUT + '.gz', 'wb') as raw, \
             gzip.GzipFile(fileobj=raw, mode='wb', compresslevel=9, mtime=0) as g:
         shutil.copyfileobj(f, g)
-    print(f'{os.path.relpath(OUT, ROOT)}: слов {len(ids)}, подсказок {n_hints}, фраз {n}, для пропуска {", ".join(f"{f} {sum(k[1] == f for k in gaps)}" for f in clozes.GAPS)}, примеров {len(exs)}, букв и сочетаний {len(abc)}, фраз «nicht или kein» {n_frames}, возвратных {sum(f['refl'] for f in facts.values())}, безличных {sum(bool(f['asked']) for f in facts.values())}, '
+    print(f'{os.path.relpath(OUT, ROOT)}: слов {len(ids)}, подсказок {n_hints}, фраз {n}, для пропуска {", ".join(f"{f} {sum(k[1] == f for k in gaps)}" for f in clozes.GAPS)}, примеров {len(exs)}, букв и сочетаний {len(abc)}, фраз клеток правила {n_frames}, возвратных {sum(f['refl'] for f in facts.values())}, безличных {sum(bool(f['asked']) for f in facts.values())}, '
           f'{os.path.getsize(OUT) / 1e6:.1f} МБ, сжатая {os.path.getsize(OUT + ".gz") / 1e6:.1f} МБ')
     # перевод — ответ «Слов»: сколько из LLM и с общим первым переводом (списком — tools/ru_report.py -v)
     ru_report.main(False)

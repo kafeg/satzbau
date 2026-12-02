@@ -1,0 +1,152 @@
+// Экран упражнения на клетки правила (docs/app.md, «Карточка и элемент»): своя карточка задания — правило клетки на
+// знакомстве, фраза с пропуском одной ширины в вопросе. Перевод — только после ответа: он часто выдаёт ответ («нет» у
+// kein, роль слова у падежа). Так выглядят «nicht или kein» и «Nominativ или Akkusativ»; кнопки — у упражнения.
+import { SHOWN, answerOf, frameOf, pickedOf, rightOf } from '../../core/cell.ts'
+import type { Cell, Frame } from '../../core/types.ts'
+import type { View } from './view.ts'
+
+// куски фразы: пропуск и решающее (оно бывает и после пропуска — «nicht meine Größe», и вокруг него — «ohne mich»)
+type Piece = { text: string; gap: boolean; mark: boolean }
+function pieces(f: Frame): Piece[] {
+  const [g, gl] = f.gap
+  const [m, ml] = f.mark
+  const at = [...new Set([0, g, g + gl, m, m + ml, f.de.length])].sort((a, b) => a - b)
+  return at.slice(1).flatMap((b, k) => {
+    const a = at[k]!
+    return a < b ? [{ text: f.de.slice(a, b), gap: a >= g && b <= g + gl, mark: a >= m && b <= m + ml }] : []
+  })
+}
+const formOf = (f: Frame) => f.de.slice(f.gap[0], f.gap[0] + f.gap[1])
+const markOf = (f: Frame) => f.de.slice(f.mark[0], f.mark[0] + f.mark[1])
+// нажатое — в пропуске, как в начале фразы: с заглавной
+const cased = (f: Frame, x: string) => (f.gap[0] === 0 ? x[0]!.toUpperCase() + x.slice(1) : x)
+
+function Rule({ w }: { w: Cell }) {
+  return (
+    <>
+      <div className="art-line" />
+      <div className="rule-big">{w.lemma}</div>
+      <div className="rule-say">{w.text}</div>
+      <div className="rule-pairs">
+        {w.pairs.map(([a, b]) => (
+          <div key={a}>
+            {a}
+            <span className="to">→</span>
+            <b>{b}</b>
+          </div>
+        ))}
+      </div>
+    </>
+  )
+}
+
+// фраза: до ответа — пропуск; после — нажатое (ошибка) или форма из фразы цветом, решающее подчёркнуто
+function Phrase({ f, fill }: { f: Frame; fill: { text: string; ok: boolean } | null }) {
+  return (
+    <>
+      <div className="art-line" />
+      <div className="phrase">
+        {pieces(f).map((p, k) =>
+          p.gap ? (
+            // до ответа в пропуске нет ответа даже в разметке: его прочли бы экранный диктор и копирование
+            fill ? (
+              <span key={k} className={`cell-fill ${fill.ok ? '' : 'bad'}`}>
+                {fill.text}
+              </span>
+            ) : (
+              <span key={k} className="cell-gap" aria-label="пропуск" />
+            )
+          ) : p.mark && fill ? (
+            <u key={k}>{p.text}</u>
+          ) : (
+            p.text
+          ),
+        )}
+      </div>
+    </>
+  )
+}
+
+// правило клетки строкой: {} — решающее во фразе, *…* — жирным; form — какая форма стоит во фразе (у kein: keinen)
+function Why({ w, f, form }: { w: Cell; f: Frame; form: boolean }) {
+  const g = formOf(f).toLowerCase()
+  return (
+    <p className="lead cell-rule">
+      {(w.why[f.why] ?? w.why[0]!).split(/(\{\}|\*[^*]+\*)/).map((x, i) => (x === '{}' ? <b key={i}>{markOf(f)}</b> : x.startsWith('*') ? <b key={i}>{x.slice(1, -1)}</b> : x))}
+      {form && g !== w.answer && (
+        <>
+          , форма — как у ein: <b>{g}</b>
+        </>
+      )}
+    </p>
+  )
+}
+
+// buttons — кнопки фразы по порядку; form — показывать в разборе форму из фразы, если она не ответ клетки
+export function cellView({ buttons, form = false }: { buttons: (w: Cell, f: Frame | undefined) => readonly string[]; form?: boolean }): View<string, Cell> {
+  return {
+    title: (w) => w.lemma,
+    options: (w, q) => buttons(w, frameOf(w, q)).map((x) => ({ a: answerOf(q ?? '', x), label: x })),
+    gloss: () => null,
+    art: () => null,
+    ask: () => null,
+    prompt: (w, q, how, given) => {
+      const f = frameOf(w, q)
+      if (how === 'intro' || !f) return <Rule w={w} />
+      if (given === null) return <Phrase f={f} fill={null} />
+      const ok = pickedOf(given).toLowerCase() === rightOf(w, q)
+      return <Phrase f={f} fill={{ text: ok ? formOf(f) : cased(f, pickedOf(given)), ok }} />
+    },
+    meet: {
+      tag: () => 'новое правило',
+      panel: (w) => (
+        <div className="cell-exs">
+          {w.frames.slice(0, SHOWN).map((f) => (
+            <div className="cell-ex" key={f.id}>
+              <div className="de">{pieces(f).map((p, k) => (p.gap ? <mark key={k}>{p.text}</mark> : p.mark ? <u key={k}>{p.text}</u> : p.text))}</div>
+              <div className="r">{f.tr}</div>
+            </div>
+          ))}
+        </div>
+      ),
+    },
+    facts: (w, _, q) => {
+      const f = frameOf(w, q)
+      return {
+        forms: f && (
+          <>
+            <div className="hint-rule">
+              <Why w={w} f={f} form={form} />
+            </div>
+            <p className="cell-tr">
+              {f.de} — {f.tr}
+            </p>
+          </>
+        ),
+        rule: null,
+        example: '',
+        mark: '',
+      }
+    },
+    // знакомство — название клетки; после ответа — фраза целиком
+    said: (w, given, q) => (given === null ? w.lemma : (frameOf(w, q)?.de ?? w.lemma)),
+    // в итоге урока — фраза с формой из неё, у знакомства без фразы — название клетки
+    summary: (w, q) => {
+      const f = frameOf(w, q)
+      if (!f) return <span className="mono">{w.lemma}</span>
+      return (
+        <span>
+          {pieces(f).map((p, k) =>
+            p.gap ? (
+              <b key={k} className="mono">
+                {p.text}
+              </b>
+            ) : (
+              p.text
+            ),
+          )}
+        </span>
+      )
+    },
+  }
+}

@@ -2348,7 +2348,7 @@ button.srow:active {
   font-weight: 700;
 }
 
-/* ---------- «nicht или kein» (docs/ex-neg.md) ---------- */
+/* ---------- клетки правила («nicht или kein», «Nominativ или Akkusativ») ---------- */
 /* знакомство с клеткой правила: ответ крупно, правило, пары «было → стало» */
 .rule-big {
   font: 700 52px/1 var(--mono);
@@ -2381,24 +2381,24 @@ button.srow:active {
   font-weight: 400;
 }
 
-.neg-exs {
+.cell-exs {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-.neg-ex {
+.cell-ex {
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: var(--r-m);
   background: var(--surface);
 }
 
-.neg-ex .de {
+.cell-ex .de {
   font: 600 17px/1.35 var(--sans);
 }
 
-.neg-ex mark {
+.cell-ex mark {
   padding: 0 3px;
   border-radius: 4px;
   background: var(--accent-bg);
@@ -2406,25 +2406,25 @@ button.srow:active {
   font-family: var(--mono);
 }
 
-.neg-ex u {
+.cell-ex u {
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
 
-.neg-ex .r {
+.cell-ex .r {
   margin-top: 2px;
   font-size: 14px;
   color: var(--text-2);
 }
 
 /* пропуск одной ширины у nicht, kein, keine, keinen: ширина не подсказывает */
-.phrase .neg-gap {
+.phrase .cell-gap {
   display: inline-block;
   width: 3.6em;
   border-bottom: 3px solid var(--text-2);
 }
 
-.phrase .neg-fill {
+.phrase .cell-fill {
   display: inline-block;
   min-width: 3.6em;
   border-radius: 6px;
@@ -2434,18 +2434,18 @@ button.srow:active {
   text-align: center;
 }
 
-.phrase .neg-fill.bad {
+.phrase .cell-fill.bad {
   background: var(--bad-bg);
   color: var(--bad-fg);
 }
 
-.neg-rule b {
+.cell-rule b {
   font-family: var(--mono);
   font-weight: 700;
   text-decoration: none;
 }
 
-.neg-tr {
+.cell-tr {
   margin: 4px 0 0;
   font-size: 15px;
   color: var(--text-2);

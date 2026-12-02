@@ -8,7 +8,8 @@ import { expect, test } from 'vitest'
 import { type AnyExercise, quiz } from './core/exercises/exercise.ts'
 import { EXERCISES } from './core/exercises/index.ts'
 import { NAME, answerOf } from './core/exercises/alphabet.ts'
-import { ANSWERS, answerOf as negOf } from './core/exercises/neg.ts'
+import { answerOf as cellOf, frameOf, rightOf } from './core/cell.ts'
+import { ANSWERS } from './core/exercises/neg.ts'
 import { ORDER } from './core/exercises/gender.ts'
 import { right as plRight, typesFor, plural as plEx } from './core/exercises/plural.ts'
 import { words as wordsEx } from './core/exercises/words.ts'
@@ -45,7 +46,9 @@ function reply({ card: c, q }: Question, ok: boolean, how: How): unknown {
   // алфавит: неверно — первый вариант не той буквы (на слух другой; у названия — похожее название)
   if (c.ex.id === 'alphabet' && w.pos === 'letter') return answerOf(q!, ok ? w.lemma : q === NAME ? w.like[0]! : w.near[0]!)
   // nicht или kein: неверно — другая кнопка
-  if (c.ex.id === 'neg' && w.pos === 'cell') return negOf(q!, ok ? w.lemma : ANSWERS.find((x) => x !== w.lemma)!)
+  if (c.ex.id === 'neg' && w.pos === 'cell') return cellOf(q!, ok ? w.answer : ANSWERS.find((x) => x !== w.answer)!)
+  // Nominativ или Akkusativ: неверно — другая форма пары
+  if (c.ex.id === 'case' && w.pos === 'cell') return cellOf(q!, ok ? rightOf(w, q) : frameOf(w, q)!.pair!.find((x) => x !== rightOf(w, q))!)
   throw new Error(`нет ответа для ${c.ex.id}`)
 }
 
@@ -222,18 +225,19 @@ test('ученик 120 дней', async () => {
   for (const a of abc.filter((x) => x.how === 'listen')) byLetter.set(a.word, [...(byLetter.get(a.word) ?? []), a])
   for (const xs of byLetter.values())
     for (let i = 1; i < xs.length; i++) if (!xs[i - 1]!.ok) expect(xs[i]!.given.split('|')[0], xs[i]!.word).toBe(xs[i - 1]!.given.split('|')[0])
-  // nicht или kein: все клетки начаты; после ошибки — та же фраза, после верного ответа — другая
-  const neg = journal.filter((a) => a.ex === 'neg' && a.how === 'word')
-  expect(new Set(neg.map((a) => a.word)).size).toBe(data.words.filter((w) => w.pos === 'cell').length)
-  const byCell = new Map<string, Answer[]>()
-  for (const a of neg) byCell.set(a.word, [...(byCell.get(a.word) ?? []), a])
-  for (const xs of byCell.values())
-    for (let i = 1; i < xs.length; i++) {
-      const [now, was] = [xs[i]!.given.split('|')[0], xs[i - 1]!.given.split('|')[0]]
-      // после верного ответа — другая фраза
-      if (xs[i - 1]!.ok) expect(now, xs[i]!.word).not.toBe(was)
-      else expect(now, xs[i]!.word).toBe(was)
-    }
+  // nicht или kein, Nominativ или Akkusativ: все клетки начаты; после ошибки — та же фраза, после верного ответа — другая
+  for (const rule of ['neg', 'case']) {
+    const xs = journal.filter((a) => a.ex === rule && a.how === 'word')
+    expect(new Set(xs.map((a) => a.word)).size, rule).toBe(data.words.filter((w) => w.pos === 'cell' && w.rule === rule).length)
+    const byCell = new Map<string, Answer[]>()
+    for (const a of xs) byCell.set(a.word, [...(byCell.get(a.word) ?? []), a])
+    for (const ys of byCell.values())
+      for (let i = 1; i < ys.length; i++) {
+        const [now, was] = [ys[i]!.given.split('|')[0], ys[i - 1]!.given.split('|')[0]]
+        if (ys[i - 1]!.ok) expect(now, ys[i]!.word).not.toBe(was)
+        else expect(now, ys[i]!.word).toBe(was)
+      }
+  }
   // журнал проигрывается так же, как копился; перенос файлом сохраняет подачу
   const again = replay(journal)
   expect([...again.cards.keys()].sort()).toEqual([...mem.cards.keys()].sort())
@@ -263,7 +267,7 @@ test('ученик 120 дней с другими настройками: без
   expect(issues).toEqual([])
   // без подач в повторах — только основная, кнопками; у «Слов» вопросы переводом и на слух не выключаются
   // у «Алфавита» основная — на слух
-  const main: Record<string, How[]> = { words: ['intro', 'word', 'ru', 'listen'], alphabet: ['intro', 'listen'], neg: ['intro', 'word'] }
+  const main: Record<string, How[]> = { words: ['intro', 'word', 'ru', 'listen'], alphabet: ['intro', 'listen'], neg: ['intro', 'word'], case: ['intro', 'word'] }
   expect(journal.every((a) => (main[a.ex] ?? ['word']).includes(a.how!))).toBe(true)
   // новых в день — до 30 (сверх — только «ещё 10 новых»), урок — до 20 карточек и бывает больше 10
   expect(Math.max(...days.map((d) => d.fresh as number))).toBe(30)

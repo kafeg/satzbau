@@ -95,20 +95,23 @@ export type Letter = {
   skip: Record<string, string>
 }
 
-// Фраза клетки правила (tools/cells.py): пропуск и решающее — [начало, длина] в тексте; words — слова курса во фразе
-export type Frame = { id: string; de: string; tr: string; gap: [number, number]; mark: [number, number]; words: string[] }
+// Фраза клетки правила (tools/cells.py): пропуск и решающее — [начало, длина] в тексте; words — слова курса во фразе;
+// pair — кнопки этой фразы (Nominativ, Akkusativ: der, den), null — кнопки правила (nicht, kein); why — вариант правила
+export type Frame = { id: string; de: string; tr: string; gap: [number, number]; mark: [number, number]; words: string[]; pair: [string, string] | null; why: number }
 
-// Клетка правила (docs/ex-neg.md): один случай правила — у nicht или kein их три. lemma — ответ клетки (kein, nicht);
-// text и pairs — знакомство; why — правило строкой в разборе, {} — решающее слово фразы, *…* — жирным; frames — фразы, первые —
-// на знакомстве. Карточка клетки — как у слова: тот же ключ, журнал, повторы
+// Клетка правила (docs/app.md, «Карточка и элемент»): один случай правила — у nicht или kein их три, у Nominativ или
+// Akkusativ три. lemma — крупно на знакомстве; answer — ответ клетки (kein, nicht; nom, acc — какая из пары фразы);
+// text и pairs — знакомство; why — варианты правила строкой в разборе, {} — решающее во фразе, *…* — жирным; frames —
+// фразы, первые — на знакомстве. Карточка клетки — как у слова: тот же ключ, журнал, повторы
 export type Cell = {
   id: string
   pos: 'cell'
   rule: string
   lemma: string
+  answer: string
   text: string
   pairs: [string, string][]
-  why: string
+  why: string[]
   frames: Frame[]
   // порядок новых
   n: number

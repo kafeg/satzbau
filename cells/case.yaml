@@ -1,0 +1,42 @@
+# «Nominativ или Akkusativ» (docs/ex-case.md): клетки правила — какой падеж у слова, где форма его показывает (мужской
+# род ед. ч.: der/den, ein/einen, mein/meinen, dieser/diesen; ich/mich, du/dich, er/ihn). Рамки строит tools/cells_case.py.
+# title — крупно на знакомстве; answer — nom или acc: какая из двух форм верна; text и pairs — знакомство; why —
+# правило строкой в разборе, {} — решающее во фразе (слово из пропуска с существительным, у клетки предлога — с ним),
+# *…* — жирным; второй вариант у nom — после sein, werden. Каждой клетке — два источника (rules/sources.yaml).
+
+- id: case-nom
+  title: Nominativ
+  answer: nom
+  text: кто? что? — тот, о ком говорят; и после sein, werden
+  pairs: [[Hund bellt, der Hund bellt], [ist … Koch, ist ein Koch], [kommt …, er kommt]]
+  why:
+    - '{} — кто? что? — подлежащее: *Nominativ*'
+    - '{} — после sein не дополнение: тоже *Nominativ*'
+  sources:
+    - {src: de-wp-nominativ, at: Der Nominativ als Kasus des Subjekts, find: 'der reguläre Fall, in dem das [[Subjekt (Grammatik)|Subjekt]] (Satzgegenstand) des Satzes steht'}
+    - {src: de-wp-nominativ, at: Der Nominativ als Kasus des Subjekts, find: 'Der Nominativ hat im Deutschen eine eindeutige eigene Form bei der männlichen Form von Artikeln und Personalpronomen der Einzahl, also „der“ bzw. „er“'}
+    - {src: en-wb-cases, at: Determining Cases, find: 'If the noun or pronoun is a subject, it takes the nominative case.'}
+
+- id: case-acc
+  title: Akkusativ
+  answer: acc
+  text: кого? что? — меняется только мужской род и местоимения
+  pairs: [[der, den], ['ein, mein', 'einen, meinen'], ['er, ich, du', 'ihn, mich, dich']]
+  why: ['{} — кого? что? — дополнение: *Akkusativ*']
+  sources:
+    - {src: de-wp-akkusativ, at: Artikel, find: 'Beim definiten und indefiniten Artikel ist der Akkusativ nur im Maskulin Singular vom [[Nominativ]] äußerlich unterscheidbar.'}
+    - {src: de-wp-akkusativ, at: Regierter Akkusativ, find: ": sehen: Er sieht ''den Mann''."}
+    - {src: en-wb-cases, at: '', find: 'The accusative case is used in reference to the direct object of a sentence.'}
+    - {src: de-wp-personalpronomen, at: Kasusformen, find: "| align=\"center\" | ''mich''"}
+
+- id: case-acc-prep
+  title: für
+  answer: acc
+  text: после für, ohne, durch, gegen, um — всегда Akkusativ
+  pairs: [[ohne ich, ohne mich], [für mein …, für meinen], [durch der …, durch den]]
+  why: ['{} — после этого предлога всегда *Akkusativ*']
+  sources:
+    - {src: de-wp-akkusativ, at: Regierter Akkusativ, find: 'Präpositionen, die Akkusativ verlangen, sind recht häufig:'}
+    - {src: de-wp-akkusativ, at: Regierter Akkusativ, find: ": ohne: Ich kann nicht ohne ''meinen Teddy'' schlafen."}
+    - {src: en-wb-prepositions, at: '', find: '| ohne || nach ||innerhalb || neben'}
+    - {src: en-wb-prepositions, at: '', find: '| durch || außer || trotz || auf'}

@@ -4,7 +4,8 @@
   python3 -I tools/check_sources.py      нужна сеть; в CI не входит, запускать при правке rules/, letters/ и cells/
 
 Берёт вики-текст страницы (action=raw): раздел — от заголовка `at` (с шаблонами {{…}} или без)
-до следующего заголовка того же или более высокого уровня; строка `find` должна быть в нём дословно.
+до следующего заголовка того же или более высокого уровня, `at: ''` — вводная часть до первого заголовка; строка
+`find` должна быть в нём дословно.
 """
 import glob, os, re, sys, urllib.parse, urllib.request
 
@@ -24,6 +25,9 @@ def raw(url):
 
 def section(text, at):
     hs = list(HEAD.finditer(text))
+    # пустой раздел — вводная часть статьи, до первого заголовка
+    if at == '':
+        return text[:hs[0].start()] if hs else text
     for i, h in enumerate(hs):
         if at in (h.group(2), re.sub(r'\{\{[^}]*\}\}', '', h.group(2)).strip()):
             end = next((x.start() for x in hs[i + 1:] if len(x.group(1)) <= len(h.group(1))), len(text))

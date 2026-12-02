@@ -1,6 +1,5 @@
 import { expect, test } from 'vitest'
 import { EXERCISES } from '../../core/exercises/index.ts'
-import { neg as NEG } from '../../core/exercises/neg.ts'
 import { arrange, steps } from '../../core/lesson.ts'
 import { empty } from '../../core/srs.ts'
 import { AUFSTEHEN, BACKEN, FAHREN, LERNEN, noun } from '../../core/test-words.ts'
@@ -52,10 +51,10 @@ function places(e: (typeof EXERCISES)[number], w: Parameters<(typeof EXERCISES)[
 }
 
 test('у упражнения с вопросом показа место верной кнопки не определяется вопросом: «du — всегда вторая» не работает', () => {
-  // варианты — формы самого слова: перемешиваются на каждый показ; одни и те же на все слова (nicht, kein) — нет:
-  // место верной кнопки — сам ответ, как у рода
-  expect(NEG.mix).toBeFalsy()
-  for (const e of EXERCISES.filter((x) => x.ask && x !== NEG)) {
+  // варианты — формы самого слова: перемешиваются на каждый показ; у упражнений «Фраз» (nicht или kein, Nominativ или
+  // Akkusativ) кнопки — сам ответ (слева всегда Nominativ), вопрос — фраза, а не лицо: место не выдаёт, как у рода
+  for (const e of EXERCISES.filter((x) => x.pos === 'phrase')) expect(e.mix, e.id).toBeFalsy()
+  for (const e of EXERCISES.filter((x) => x.ask && x.pos !== 'phrase')) {
     expect(e.mix, e.id).toBe(true)
     for (const w of [FAHREN, LERNEN].filter((x) => e.fits(x)))
       for (const [q, at] of places(e, w)) if (at.length >= 5) expect(new Set(at).size, `${e.id} ${w.lemma} ${q}`).toBeGreaterThan(1)
