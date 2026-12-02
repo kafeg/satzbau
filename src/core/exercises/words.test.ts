@@ -57,6 +57,9 @@ test('письмом — у всех; слово того же первого п
   // голосом артикль можно сказать
   expect(read(tisch, 'der Tisch', 'ru+speak')).toBe(tisch.id)
   expect(read(tisch, 'der Tisch', 'ru+write')).toBe('der Tisch')
+  // другое слово курса — его id: неверно, но разбор скажет, чьё это значение
+  expect(read(oma, 'tisch', 'ru+write')).toBe(tisch.id)
+  expect(read(oma, 'Tsch', 'ru+write')).toBe('Tsch')
 })
 
 test('знакомство: «Дальше» — ответ ok: 0; слово уходит в конец урока вопросом, в итоге — не ошибка и не в счёте', () => {

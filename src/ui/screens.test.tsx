@@ -7,6 +7,7 @@ import { beforeAll, expect, test } from 'vitest'
 import type { AnyExercise } from '../core/exercises/exercise.ts'
 import { EXERCISES } from '../core/exercises/index.ts'
 import { gender } from '../core/exercises/gender.ts'
+import { NAME, alphabet } from '../core/exercises/alphabet.ts'
 import { conj } from '../core/exercises/conj.ts'
 import { type Overview, overview } from '../core/lesson.ts'
 import { pool } from '../core/pool.ts'
@@ -42,7 +43,7 @@ test('«Что учим» и «Прогресс» считают одни и т�
       const ov = overview(pool(data.words, level, theme), data.words, EXERCISES, mem, now, DEFAULTS.perDay)
       const each: [AnyExercise, Overview][] = EXERCISES.map((ex) => [ex, ov])
       const home = renderToStaticMarkup(
-        <Home level={level} theme="t" themed={!!theme} ov={ov} size={DEFAULTS.size} each={each} onPick={noop} onProgress={noop} onSettings={noop} dot={false} onStart={noop} updated={null} />,
+        <Home level={level} theme="t" themed={!!theme} ov={ov} size={DEFAULTS.size} each={each} off={[]} why={null} onPick={noop} onProgress={noop} onSettings={noop} dot={false} onStart={noop} updated={null} />,
       )
       // числа слов — на вкладке «Прогресс», с того же обзора, что главная
       const progress = renderToStaticMarkup(<Progress level={level} theme="t" ov={ov} each={each} stored onBack={noop} />)
@@ -64,16 +65,28 @@ test('«Что учим» и «Прогресс» считают одни и т�
   // глаголы входят: слов больше, чем существительных
   const a1 = overview(pool(data.words, 'A1'), data.words, EXERCISES, mem, now, DEFAULTS.perDay).words
   expect(a1.untouched + a1.learning).toBeGreaterThan(pool(data.nouns, 'A1').length)
+  // буквы — не слова: в числах темы их нет, в строке упражнения — есть
+  const o = overview(pool(data.words, 'A1', data.themes[0]), data.words, EXERCISES, mem, now, DEFAULTS.perDay)
+  const sum = (c: typeof a1) => c.learned + c.learning + c.untouched
+  expect(sum(o.items) - sum(o.words)).toBe(data.words.filter((w) => w.pos === 'letter').length)
 })
 
 test('главная: на кнопке и в строках — только состав ближайшего урока, без долга и лимита дня', () => {
   const ov = overview(pool(data.words, 'A1'), data.words, EXERCISES, empty(), Date.now(), 30)
   for (const size of [10, 15, 20]) {
-    const html = renderToStaticMarkup(<Home level="A1" theme="t" themed={false} ov={ov} size={size} each={[]} onPick={noop} onProgress={noop} onSettings={noop} dot={false} onStart={noop} updated={null} />)
+    const html = renderToStaticMarkup(<Home level="A1" theme="t" themed={false} ov={ov} size={size} each={[]} off={[]} why={null} onPick={noop} onProgress={noop} onSettings={noop} dot={false} onStart={noop} updated={null} />)
     expect(html).toContain(`<span class="cta-sub">${size} новых</span>`)
     expect(html).not.toContain('к повтору')
     expect(html).not.toContain('новых сегодня')
   }
+})
+
+test('главная без звука: упражнение только на слух — строкой без кнопки и почему', () => {
+  const ov = overview(pool(data.words, 'A1'), data.words, EXERCISES, empty(), Date.now(), 20)
+  const alphabet = EXERCISES.find((ex) => ex.id === 'alphabet')!
+  const each = EXERCISES.filter((ex) => ex !== alphabet).map((ex) => [ex, ov] as [AnyExercise, Overview])
+  const html = renderToStaticMarkup(<Home level="A1" theme="t" themed={false} ov={ov} size={10} each={each} off={[alphabet]} why="нужен звук" onPick={noop} onProgress={noop} onSettings={noop} dot={false} onStart={noop} updated={null} />)
+  expect(html).toMatch(/<button class="exr" disabled=""><span><span class="t">Алфавит<\/span><span class="s">нужен звук<\/span>/)
 })
 
 test('итог урока: у ошибки спряжения — лицо и верная форма', () => {
@@ -81,6 +94,15 @@ test('итог урока: у ошибки спряжения — лицо и в
   const lesson = { ...start([{ how: 'word' as const, cards: [c], retry: false }]), wrong: [c] }
   const html = renderToStaticMarkup(<Result lesson={lesson} mem={empty()} now={Date.now()} onMore={noop} onHome={noop} />)
   expect(html).toContain('du fährst')
+  // у «какая буква?» — название, у «какие буквы?» — звук
+  const s = data.words.find((w) => w.id === 'l:s')!
+  const of = (q: string) => {
+    const x = { ex: alphabet, word: s, fresh: false, q }
+    return renderToStaticMarkup(<Result lesson={{ ...start([{ how: 'listen', cards: [x], retry: false }]), wrong: [x] }} mem={empty()} now={Date.now()} onMore={noop} onHome={noop} />)
+  }
+  expect(of(NAME)).toContain('— Es')
+  expect(of(NAME)).not.toContain('≈')
+  expect(of(s.pos === 'letter' ? s.words[0]!.id : '')).toContain('≈ з')
 })
 
 test('раскладка рода: у каждой строки — перевод (омонимы Band, See, Leiter однозначны), он не выдаёт род', () => {

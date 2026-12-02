@@ -217,7 +217,7 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
               {view.meet?.panel(w) ?? <Example data={data} wordId={w.id} field={facts!.example} mark={facts!.mark} />}
             </AnswerPanel>
           ) : write ? (
-            <AnswerInput text={typed} onText={setTyped} onCheck={() => onAnswer([typed])} done={done} field={field} />
+            <AnswerInput text={typed} onText={setTyped} onCheck={() => onAnswer([typed])} done={done} field={field} hint={view.hint?.(w)} />
           ) : voice ? (
             // «ответить письмом» — та же карточка подачей письмом (run.swap); в журнал — подача, которой ответили
             <AnswerVoice key={lesson.i} onSaid={said} onWrite={() => setLesson(swap(lesson))} done={done && { ...done, heard: bare(heard) }} />

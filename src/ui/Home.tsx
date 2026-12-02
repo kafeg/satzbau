@@ -11,7 +11,7 @@ export const EXTRA = 10
 const SECTION: Record<AnyExercise['pos'], string> = { base: 'Основы', noun: 'Существительные', verb: 'Глаголы' }
 
 // строка упражнения видна, когда у него есть карточки: у входа — всегда, у остальных — с первым словом, прошедшим вход
-const shown = ([ex, o]: [AnyExercise, Overview]) => !!ex.entry || o.due.length + o.fresh.length + o.words.learned + o.words.learning > 0
+const shown = ([ex, o]: [AnyExercise, Overview]) => !!ex.entry || o.due.length + o.fresh.length + o.items.learned + o.items.learning > 0
 
 type Props = {
   level: Level
@@ -23,6 +23,9 @@ type Props = {
   size: number
   // по упражнению отдельно: строки под «Заниматься»
   each: [AnyExercise, Overview][]
+  // выключенные упражнения и почему (без звука — «Алфавит»): строкой без кнопки в своём разделе
+  off: AnyExercise[]
+  why: string | null
   onPick: () => void
   onProgress: () => void
   onSettings: () => void
@@ -48,7 +51,7 @@ export function Brand() {
   )
 }
 
-export function Home({ level, theme, themed, ov, size, each, onPick, onProgress, onSettings, dot, onStart, updated }: Props) {
+export function Home({ level, theme, themed, ov, size, each, off, why, onPick, onProgress, onSettings, dot, onStart, updated }: Props) {
   const due = ov.due.length
   const fresh = freshToday(ov)
   const more = Math.min(EXTRA, ov.fresh.length)
@@ -96,7 +99,7 @@ export function Home({ level, theme, themed, ov, size, each, onPick, onProgress,
         </div>
       )}
 
-      {[...new Set(each.filter(shown).map(([ex]) => ex.pos))].map((pos) => (
+      {[...new Set([...each.filter(shown).map(([ex]) => ex.pos), ...off.map((ex) => ex.pos)])].map((pos) => (
       <div key={pos}>
         <div className="section">
           {SECTION[pos]}
@@ -130,6 +133,20 @@ export function Home({ level, theme, themed, ov, size, each, onPick, onProgress,
               </li>
             )
           })}
+          {off
+            .filter((ex) => ex.pos === pos)
+            .map((ex) => (
+              <li key={ex.id}>
+                <button className="exr" disabled>
+                  <span>
+                    <span className="t">{ex.title}</span>
+                    <span className="s">{why}</span>
+                  </span>
+                  <span />
+                  <span />
+                </button>
+              </li>
+            ))}
         </ul>
       </div>
       ))}

@@ -1,13 +1,15 @@
 // Упражнение «Слова» (docs/ex-words.md): вход для новых слов — знакомство, потом значение кнопками, письмом, голосом.
 // Ответ — id слова: варианты — другие слова базы.
 import { arrange } from '../lesson.ts'
-import { same } from '../text.ts'
+import { plain, same } from '../text.ts'
 import { type How, type Lexeme, speaks, type Theme, type Word } from '../types.ts'
 import { lemmaOf, order as verbOrder, persons } from '../verb.ts'
 import type { Exercise } from './exercise.ts'
 
 // первый перевод — на кнопке и в письме: «ехать, ездить» → «ехать»
 export const first = (w: Lexeme) => w.ru!.split(/[,;]/)[0]!.trim()
+// как слово пишется: у возвратного — и с sich
+const forms = (w: Lexeme) => (w.pos === 'verb' && w.refl ? [lemmaOf(w), w.lemma] : [w.lemma])
 const meanings = (w: Lexeme) => w.ru!.split(/[,;]/).map((x) => x.trim().toLowerCase()).filter(Boolean)
 
 // у существительных варианты одного рода: в вопросе переводом артикль не подсказывает; у слов только во мн. ч. — «pl»
@@ -21,6 +23,8 @@ const byId = new Map<string, Lexeme>()
 const sense = new Map<string, Set<string>>()
 const topic = new Map<string, string>()
 const byFirst = new Map<string, Lexeme[]>()
+// слово курса по написанию (plain): написано другое слово — разбор скажет, чьё это значение
+const byForm = new Map<string, Lexeme>()
 const key = (w: Lexeme) => first(w).toLowerCase()
 
 export function use(all: Word[], themes: Theme[] = []): void {
@@ -29,11 +33,13 @@ export function use(all: Word[], themes: Theme[] = []): void {
   sense.clear()
   topic.clear()
   byFirst.clear()
+  byForm.clear()
   for (const t of themes) for (const id of t.words) if (!topic.has(id)) topic.set(id, t.id)
   for (const w of lexicon) {
     byId.set(w.id, w)
     sense.set(w.id, new Set(meanings(w)))
     byFirst.set(key(w), [...(byFirst.get(key(w)) ?? []), w])
+    for (const f of forms(w)) if (!byForm.has(plain(f))) byForm.set(plain(f), w)
   }
 }
 
@@ -51,16 +57,15 @@ export function others(w: Lexeme, r: number): Lexeme[] {
   return arrange(near.length >= 3 ? near : lexicon.filter(ok), r).slice(0, 3)
 }
 
-const forms = (w: Lexeme) => (w.pos === 'verb' && w.refl ? [lemmaOf(w), w.lemma] : [w.lemma])
-
 // слова с тем же первым переводом: на «бабушка» верны и Oma, и Großmutter
 const twins = (w: Lexeme) => byFirst.get(key(w)) ?? [w]
 
 // написанное — id слова, если совпало с ним или с другим словом того же первого перевода (Großmutter у карточки Oma —
-// верно, экран покажет, какое ждали); иначе как написано. Голосом артикль можно сказать: «der Tisch» → Tisch
+// верно, экран покажет, какое ждали), или с другим словом курса (leben у карточки wohnen — неверно, разбор скажет «жить —
+// это leben»); иначе как написано. Голосом артикль можно сказать: «der Tisch» → Tisch
 export function read(w: Lexeme, text: string, how: How): string {
   const said = speaks(how) ? text.trim().replace(/^(der|die|das)\s+/i, '') : text
-  const hit = [w, ...twins(w).filter((x) => x.id !== w.id)].find((x) => forms(x).some((f) => same(said, f)))
+  const hit = [w, ...twins(w).filter((x) => x.id !== w.id)].find((x) => forms(x).some((f) => same(said, f))) ?? byForm.get(plain(said))
   return hit?.id ?? text.trim()
 }
 

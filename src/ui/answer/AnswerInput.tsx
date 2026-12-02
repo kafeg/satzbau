@@ -17,6 +17,7 @@ type Props = {
   done: Done | null
   // поле живёт между карточками: «Дальше» ставит в него курсор в том же нажатии, иначе iPhone не откроет клавиатуру
   field: RefObject<HTMLInputElement | null>
+  hint?: string
 }
 
 // верное после ошибки — зелёной пунктирной рамкой «верно», буквы, которых не хватало, подчёркнуты (и у голоса — AnswerVoice)
@@ -33,7 +34,7 @@ export function Right({ text, right, cap = 'верно' }: { text: string; right
 // под верным ответом другим словом — слово, которое ждали
 export const Also = ({ also }: { also: string }) => <Right text={also} right={also} cap="здесь учим" />
 
-export function AnswerInput({ text, onText, onCheck, done, field }: Props) {
+export function AnswerInput({ text, onText, onCheck, done, field, hint = 'напиши по-немецки' }: Props) {
   const empty = text.trim() === ''
   // буква умлаута — на место курсора; кнопка не забирает фокус у поля (pointerdown), курсор встаёт за буквой
   const put = (k: string) => {
@@ -52,7 +53,7 @@ export function AnswerInput({ text, onText, onCheck, done, field }: Props) {
           ref={field}
           className="mono"
           value={done?.ok ? done.right : text}
-          placeholder="напиши по-немецки"
+          placeholder={hint}
           aria-label="Ответ"
           autoFocus
           autoComplete="off"

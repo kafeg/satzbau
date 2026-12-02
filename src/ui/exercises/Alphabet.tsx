@@ -30,14 +30,13 @@ function Glyph({ w }: { w: Letter }) {
   )
 }
 
-// название буквы: звучит по нажатию — строчная буква, голос сам говорит её название
+// название буквы; звучит — угловой «послушать» карточки (View.said: строчная буква, голос говорит её название)
 function Name({ w }: { w: Letter }) {
   return (
-    <button className="abc-name" onClick={(e) => (e.currentTarget.blur(), say(w.lemma))}>
+    <div className="abc-name">
       называется <b>{w.name}</b>
       <span className="abc-ipa">[{w.nameIpa}]</span>
-      {SPEAKER}
-    </button>
+    </div>
   )
 }
 
@@ -136,11 +135,17 @@ export const alphabet: View<string, Letter> = {
         <Card w={w} />
       )
     const s = spotOf(w, q)!
-    return (
+    // после ответа большой кнопки нет: «послушать» одна — в углу карточки
+    return given === null ? (
       <Listen text={s.de}>
         <Gap s={s} given={g} ok={ok} />
-        {given === null && <span className="abc-hint">нажми, чтобы послушать ещё раз</span>}
+        <span className="abc-hint">нажми, чтобы послушать ещё раз</span>
       </Listen>
+    ) : (
+      <>
+        <div className="art-line" />
+        <Gap s={s} given={g} ok={ok} />
+      </>
     )
   },
   meet: {
@@ -205,11 +210,14 @@ export const alphabet: View<string, Letter> = {
       mark: '',
     }
   },
-  said: (w, _given, q) => (q === NAME || (q === undefined && w.name) ? w.lemma : (spotOf(w, q)?.de ?? w.words[0]?.de ?? w.lemma)),
-  summary: (w) => (
+  // знакомство (ответа нет) — название буквы, у сочетания — первое слово; после ответа — то, о чём спрашивали
+  said: (w, given, q) =>
+    given === null ? (w.name ? w.lemma : (w.words[0]?.de ?? w.lemma)) : q === NAME ? w.lemma : (spotOf(w, q)?.de ?? w.lemma),
+  // в итоге урока — о чём спрашивали: «S — Es» у «какая буква?», иначе звук
+  summary: (w, q) => (
     <span className="mono">
       {w.glyph ?? w.lemma}
-      {w.sound && <span className="sub"> ≈ {w.sound}</span>}
+      {q === NAME ? <span className="sub"> — {w.name}</span> : w.sound && <span className="sub"> ≈ {w.sound}</span>}
     </span>
   ),
 }

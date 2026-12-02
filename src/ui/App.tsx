@@ -24,7 +24,8 @@ import { Settings } from './Settings.tsx'
 import { useGerman } from './speech.ts'
 import { due, useUpdate } from './update.ts'
 
-const GATE = EXERCISES.filter((e) => e.entry)
+// упражнение, у которого все вопросы на слух (кроме знакомства), без звука не идёт: ни новых, ни повторов
+const heardOnly = (ex: AnyExercise) => ex.hows.every((h) => askOf(h) === 'intro' || askOf(h) === 'listen')
 
 // only — урок одного упражнения; без него — все вперемешку
 type Screen = { k: 'home' } | { k: 'pick' } | { k: 'progress' } | { k: 'settings' } | { k: 'probe' } | { k: 'lesson'; lesson: L; only?: string } | { k: 'result'; lesson: L; only?: string }
@@ -78,18 +79,21 @@ export function App() {
     return (id: string) => [of.get(id), lv.get(id)].filter(Boolean).join(' · ')
   }, [data])
   const all = useMemo(() => data?.words ?? [], [data])
-  const ov = useMemo(() => overview(words, all, EXERCISES, mem ?? empty(), at, p.perDay), [words, all, mem, at, p.perDay])
+  // звук: немецкий голос и включённое «послушать»; без него упражнения только на слух выключены (почему — на главной)
+  const german = useGerman()
+  const heard = german && p.say
+  const mute = heard ? null : german ? 'нужен звук: включи «послушать» в настройках' : 'нужен немецкий голос, а на устройстве его нет'
+  const exs = useMemo(() => EXERCISES.filter((ex) => heard || !heardOnly(ex)), [heard])
+  const gate = useMemo(() => exs.filter((e) => e.entry), [exs])
+  const ov = useMemo(() => overview(words, all, exs, mem ?? empty(), at, p.perDay), [words, all, exs, mem, at, p.perDay])
   // урок одного упражнения: вход — тот же, что у всех вместе
   const each = useMemo(
-    () => EXERCISES.map((ex) => [ex, overview(words, all, [ex], mem ?? empty(), at, p.perDay, GATE)] as [AnyExercise, Overview]),
-    [words, all, mem, at, p.perDay],
+    () => exs.map((ex) => [ex, overview(words, all, [ex], mem ?? empty(), at, p.perDay, gate)] as [AnyExercise, Overview]),
+    [words, all, exs, gate, mem, at, p.perDay],
   )
 
-  // подачи урока (docs/app.md, «Подача»): для «во фразе» нужна фраза с пропуском по полю упражнения, на слух — немецкий
-  // голос и включённое «послушать»
-  const german = useGerman()
-  const can = (how: How, c: Card) =>
-    askOf(how) === 'phrase' ? !!data?.cloze(c.word.id, fieldOf(c)) : askOf(how) === 'listen' ? german && p.say : true
+  // подачи урока (docs/app.md, «Подача»): для «во фразе» нужна фраза с пропуском по полю упражнения, на слух — звук
+  const can = (how: How, c: Card) => (askOf(how) === 'phrase' ? !!data?.cloze(c.word.id, fieldOf(c)) : askOf(how) === 'listen' ? heard : true)
   const lessonOf = (cards: Card[]) => start(steps(cards, mem ?? empty(), can, varyOf(p), Math.random))
 
   const begin = (extra: number, only?: string) => {
@@ -187,8 +191,8 @@ export function App() {
         mem={mem}
         now={at}
         onMore={() => {
-          const exs = EXERCISES.filter((ex) => !screen.only || ex.id === screen.only)
-          const cards = build(overview(words, all, exs, mem, Date.now(), p.perDay, GATE), p.size, Math.random)
+          const mine = exs.filter((ex) => !screen.only || ex.id === screen.only)
+          const cards = build(overview(words, all, mine, mem, Date.now(), p.perDay, gate), p.size, Math.random)
           setScreen(cards.length > 0 ? { k: 'lesson', lesson: lessonOf(cards), only: screen.only } : { k: 'home' })
         }}
         onHome={() => setScreen({ k: 'home' })}
@@ -239,6 +243,8 @@ export function App() {
         ov={ov}
         size={p.size}
         each={each}
+        off={mute ? EXERCISES.filter(heardOnly) : []}
+        why={mute}
         onPick={() => setScreen({ k: 'pick' })}
         onProgress={() => setScreen({ k: 'progress' })}
         onSettings={() => setScreen({ k: 'settings' })}

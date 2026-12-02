@@ -59,7 +59,7 @@ export function Progress({ level, theme, ov, each, stored, onBack }: Props) {
               <span>
                 <span className="t">{ex.title}</span>
                 <span className="s">
-                  {o.words.learned} выучено · {o.words.learning} в работе · {o.words.untouched} не начато
+                  {o.items.learned} выучено · {o.items.learning} в работе · {o.items.untouched} не начато
                 </span>
               </span>
             </li>

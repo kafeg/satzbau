@@ -42,6 +42,8 @@ export type View<A = never, W extends Word = Word> = {
   facts(w: W, got: A[], q: string | undefined, how: How): Facts
   // те же формы, что в facts, простым текстом для озвучки: «der Tisch, die Tische», «du fährst»
   said(w: W, given: A | null, q?: string): string
+  // подсказка в пустом поле ответа письмом (нет — «напиши по-немецки»): у «Слов» — что артикль не пишем
+  hint?(w: W): string
   // своя карточка задания вместо общей (у алфавита: буквы крупно, слово с пропуском); given — ответ, null — ещё нет
   prompt?(w: W, q: string | undefined, how: How, given: A | null): ReactNode
   // знакомство: что в панели вместо примера (у алфавита — слова со звуком) и метка («новая буква»; нет — «новое слово»)

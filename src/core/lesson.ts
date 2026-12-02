@@ -1,6 +1,6 @@
 // Сборка урока (docs/app.md, «Урок»): сначала пора повторить, потом новые по порядку пула.
 import { type AnyExercise, quiz } from './exercises/exercise.ts'
-import { type Memory, dueIn, last, learned, seen, startedToday } from './srs.ts'
+import { type Memory, begunToday, dueIn, last, learned, seen, startedToday } from './srs.ts'
 import { type Prefs, VARIES, type Vary } from './settings.ts'
 import { type How, LEVELS, type Word, askOf, speaks, texted, writes } from './types.ts'
 
@@ -45,8 +45,11 @@ export type Overview = {
   fresh: Card[]
   // сколько новых ещё можно сегодня — на все упражнения вместе
   left: number
-  words: { learned: number; learning: number; untouched: number }
+  // числа пула: words — слова (числа темы и уровня), items — всё, что у упражнений, с буквами (строка упражнения)
+  words: Counts
+  items: Counts
 }
+export type Counts = { learned: number; learning: number; untouched: number }
 
 // pool — слова выбора (уровень и тема): новые и числа слов; all — все слова базы: повторы идут из всех начатых
 // карточек на любом уровне и в любой теме (docs/app.md, «Урок», п. 2). perDay — новых в день (настройка, как «новых
@@ -54,9 +57,13 @@ export type Overview = {
 // карточка слова, прошедшего вход, впервые — повтор со сроком «сейчас»
 export function overview(pool: Word[], all: Word[], exs: AnyExercise[], m: Memory, now: number, perDay: number, gate = exs.filter((e) => e.entry)): Overview {
   const due: [number, Card][] = []
-  // очередь новых — у входа по части речи: части речи идут по очереди
+  // очередь новых — у входа по части речи: части речи идут по очереди; первой — та, где сегодня начато меньше всего:
+  // при долге новым 1–2 места, и без этого их всегда брала бы одна и та же очередь
   const queues = new Map<string, Card[]>()
-  const words = { learned: 0, learning: 0, untouched: 0 }
+  const today = new Map<string, number>()
+  const qk = (ex: AnyExercise, w: Word) => `${ex.id} ${w.pos}`
+  const words: Counts = { learned: 0, learning: 0, untouched: 0 }
+  const items: Counts = { learned: 0, learning: 0, untouched: 0 }
   const inPool = new Set(pool.map((w) => w.id))
   const passed = (w: Word) => gate.some((g) => seen(m, g.id, w.id))
   for (const word of all) {
@@ -65,11 +72,13 @@ export function overview(pool: Word[], all: Word[], exs: AnyExercise[], m: Memor
     const here = inPool.has(word.id)
     if (here) {
       const asked = mine.filter((ex) => seen(m, ex.id, word.id))
-      if (asked.length === 0) words.untouched++
-      else if (asked.length === mine.length && mine.every((ex) => learned(m, ex.id, word.id))) words.learned++
-      else words.learning++
+      const k = asked.length === 0 ? 'untouched' : asked.length === mine.length && mine.every((ex) => learned(m, ex.id, word.id)) ? 'learned' : 'learning'
+      items[k]++
+      // буква — не слово: в числах темы её нет (иначе у всех тем одна и та же прибавка)
+      if (word.pos !== 'letter') words[k]++
     }
     for (const ex of mine) {
+      if (ex.entry && begunToday(m, ex.id, word.id, now)) today.set(qk(ex, word), (today.get(qk(ex, word)) ?? 0) + 1)
       const d = dueIn(m, ex.id, word.id, now) ?? (!ex.entry && passed(word) ? 0 : null)
       if (d !== null && d <= 0) due.push([d, { ex, word, fresh: false }])
     }
@@ -77,7 +86,7 @@ export function overview(pool: Word[], all: Word[], exs: AnyExercise[], m: Memor
   for (const word of pool)
     for (const ex of exs)
       if (ex.entry && ex.fits(word) && !seen(m, ex.id, word.id)) {
-        const k = `${ex.id} ${word.pos}`
+        const k = qk(ex, word)
         if (!queues.has(k)) queues.set(k, [])
         queues.get(k)!.push({ ex, word, fresh: true })
       }
@@ -89,16 +98,17 @@ export function overview(pool: Word[], all: Word[], exs: AnyExercise[], m: Memor
     if (ex.order) q.sort((a, b) => lv(a) - lv(b) || ex.order!(a.word) - ex.order!(b.word))
   }
   const fresh: Card[] = []
+  const order = [...queues].sort(([a], [b]) => (today.get(a) ?? 0) - (today.get(b) ?? 0)).map(([, q]) => q)
   for (let i = 0, more = true; more; i++) {
     more = false
-    for (const q of queues.values())
+    for (const q of order)
       if (i < q.length) {
         fresh.push(q[i]!)
         more = true
       }
   }
   const left = Math.max(0, perDay - gate.reduce((n, g) => n + startedToday(m, g.id, now), 0))
-  return { due: due.map(([, c]) => c), fresh, left, words }
+  return { due: due.map(([, c]) => c), fresh, left, words, items }
 }
 
 // Сколько новых войдёт в уроки сегодня: общий лимит на все упражнения.

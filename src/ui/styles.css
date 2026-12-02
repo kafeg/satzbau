@@ -2190,10 +2190,6 @@ button.srow:active {
   align-items: center;
   gap: 8px;
   margin-top: var(--s3);
-  padding: 6px 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-pill);
-  background: var(--surface);
   color: var(--text);
   font: 400 15px var(--sans);
 }
@@ -2208,7 +2204,6 @@ button.srow:active {
   margin-left: 0;
 }
 
-.abc-name svg,
 .abc-row svg {
   width: 18px;
   height: 18px;

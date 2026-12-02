@@ -18,6 +18,8 @@ export type Memory = {
   last: Map<string, Last>
   // сколько карточек упражнения впервые отвечено в этот день: `${день} ${упражнение}`
   started: Map<string, number>
+  // когда карточку впервые отвечали: по нему очереди новых идут по кругу (lesson.overview)
+  begun: Map<string, number>
 }
 
 export const cardKey = (ex: string, word: string) => `${ex} ${word}`
@@ -46,7 +48,7 @@ function engine(): Scheduler {
 }
 
 export function empty(): Memory {
-  return { cards: new Map(), last: new Map(), started: new Map() }
+  return { cards: new Map(), last: new Map(), started: new Map(), begun: new Map() }
 }
 
 function put(m: Memory, a: Answer): void {
@@ -57,6 +59,7 @@ function put(m: Memory, a: Answer): void {
   if (!card) {
     const k = `${day(a.t)} ${a.ex}`
     m.started.set(k, (m.started.get(k) ?? 0) + 1)
+    m.begun.set(key, a.t)
     // свой cardId вместо случайного: два проигрывания журнала дают одно и то же
     card = { ...s.newCard({ now }), cardId: key }
   }
@@ -76,7 +79,7 @@ export function replay(answers: Answer[]): Memory {
 
 // Один новый ответ поверх: копия, а не правка на месте — старое состояние держит React.
 export function apply(m: Memory, a: Answer): Memory {
-  const next = { cards: new Map(m.cards), last: new Map(m.last), started: new Map(m.started) }
+  const next = { cards: new Map(m.cards), last: new Map(m.last), started: new Map(m.started), begun: new Map(m.begun) }
   put(next, a)
   return next
 }
@@ -98,6 +101,12 @@ export function isDue(m: Memory, ex: string, word: string, now: number): boolean
 
 export function startedToday(m: Memory, ex: string, now: number): number {
   return m.started.get(`${day(now)} ${ex}`) ?? 0
+}
+
+// начата ли карточка в этот день
+export function begunToday(m: Memory, ex: string, word: string, now: number): boolean {
+  const t = m.begun.get(cardKey(ex, word))
+  return t !== undefined && day(t) === day(now)
 }
 
 export function learned(m: Memory, ex: string, word: string): boolean {

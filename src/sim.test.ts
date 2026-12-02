@@ -186,9 +186,9 @@ test('ученик 120 дней', async () => {
   SQL = await initSqlJs()
   const data = open(base())
   const { journal, issues, mem, hows, byPlace } = simulate(data)
-  // по месту кнопки спряжения не угадать: при постоянном порядке (по лицам) это почти всегда верно; выборка — от 100
-  // повторов лица (новые делит и алфавит: первая неделя глаголов приходит позже)
-  expect(byPlace.n).toBeGreaterThan(100)
+  // по месту кнопки спряжения не угадать: при постоянном порядке (по лицам) это почти всегда верно; выборка — от 300
+  // повторов лица: новые места при долге идут частям речи по кругу, глаголы не ждут букв и существительных
+  expect(byPlace.n).toBeGreaterThan(300)
   expect(byPlace.hit / byPlace.n).toBeLessThan(0.45)
   // доли подач по упражнениям — для docs/app.md, «Подача»
   for (const ex of EXERCISES) {

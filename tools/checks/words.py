@@ -169,6 +169,9 @@ def pool(ev, lang):
 
 
 def check_translations(w, ev, err):
+    # перевод — вопрос «Слов»: немецкое в нём выдало бы ответ («жалеть (es tut mir leid)»)
+    if w['level'] and re.search('[A-Za-zÄÖÜäöüß]', w.get('ru') or ''):
+        err('ru-latin', w, f'латиница в переводе: {w["ru"]}')
     for lang in ('ru', 'en'):
         if lang in w['decided']:
             continue

@@ -153,6 +153,16 @@ test('новые «Слов»: глаголы — в своём порядке (
   expect(o.fresh.map((c) => c.word.lemma)).toEqual(['W00', 'sein', 'W01', 'haben', 'W02', 'können', 'lernen', 'gehen', 'fahren'])
 })
 
+test('при долге новое место — по кругу: первой идёт часть речи, где сегодня начато меньше', () => {
+  const ws = [...words.slice(0, 3), ...verbs].map((w) => ({ ...w, ru: `ru ${w.lemma}` }))
+  const debt = Array.from({ length: 30 }, (_, i) => ({ ...a(i + 3, 0, T0 - DAY), ex: 'gender' }))
+  const one = (as: Answer[]) => build(overview(ws, [...ws, ...words], [wordsEx, genderEx], replay([...debt, ...as]), T0, DEFAULTS.perDay), 10, keep).filter((c) => c.fresh)
+  const w = (lemma: string): Answer => ({ t: T0, ex: 'words', word: ws.find((x) => x.lemma === lemma)!.id, ok: 0, given: '' })
+  expect(one([]).map((c) => c.word.lemma)).toEqual(['W00'])
+  expect(one([w('W00')]).map((c) => c.word.lemma)).toEqual(['sein'])
+  expect(one([w('W00'), w('sein')]).map((c) => c.word.lemma)).toEqual(['W01'])
+})
+
 test('лицо выбирается при сборке шагов, детерминированно; после ошибки — то же', () => {
   const m = replay([va(FAHREN, 0, '2p:fährt')])
   const cards = build(overview([FAHREN, LERNEN], [FAHREN, LERNEN], [conj], m, T0 + DAY, DEFAULTS.perDay), DEFAULTS.size, keep)
