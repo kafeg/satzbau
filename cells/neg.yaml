@@ -1,13 +1,13 @@
-# «nicht или kein» (docs/ex-neg.md): клетки правила «kein — у существительного без артикля или вместо ein; иначе
-# nicht». Клетка — элемент карточки; фразы клетки (рамки) строит tools/cells.py по разметке sentences/. answer — ответ
+# «nicht или kein» (docs/ex-neg.md): клетки правила «kein — вместо ein или там, где во фразе у существительного
+# артикля нет (Milch, Bücher); иначе nicht». Речь об артикле во фразе, не о роде: у das Handy во фразе бывает ein. Клетка — элемент карточки; фразы клетки (рамки) строит tools/cells.py по разметке sentences/. answer — ответ
 # клетки; text — правило на знакомстве; pairs — примеры на знакомстве; why — правило строкой в разборе, {} — решающее
 # слово фразы, *…* — жирным. Каждой клетке — два источника (rules/sources.yaml).
 
 - id: neg-kein
   answer: kein
-  text: у существительного без артикля или вместо ein
+  text: вместо ein — и там, где у существительного во фразе артикля нет
   pairs: [[ein Heft, kein Heft], [Milch, keine Milch], [Bücher, keine Bücher]]
-  why: '{} — существительное без артикля или вместо ein: *kein*'
+  why: '{}: без отрицания тут ein или ничего, не der и не mein — значит *kein*'
   sources:
     - {src: de-wikt-kein, at: '{{Wortart|Indefinitpronomen|Deutsch}}', find: 'Verneinung eines Substantivs mit unbestimmtem Artikel oder ohne Artikel'}
     - {src: en-wb-lektion-8, at: 330 - 339, find: 'ein Heft - kein Heft'}
@@ -18,7 +18,7 @@
   answer: nicht
   text: у существительного с der, mein, dieser — kein тут не бывает
   pairs: [[das Heft, nicht das Heft], [mein Auto, nicht mein Auto]]
-  why: '{} — с der, mein, dieser: *nicht*; kein — только без артикля или вместо ein'
+  why: '{} — с der, mein, dieser: *nicht*; kein встаёт только вместо ein или там, где артикля нет'
   sources:
     - {src: en-wb-lektion-8, at: 330 - 339, find: 'das Heft - das Heft nicht'}
     - {src: en-wb-lektion-8, at: 330 - 339, find: 'meine Hefte - meine Hefte nicht'}
