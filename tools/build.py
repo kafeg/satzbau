@@ -44,9 +44,10 @@ CREATE TABLE rules (id TEXT PRIMARY KEY, field TEXT NOT NULL, value TEXT NOT NUL
 -- подсказка по полю слова: правило, верно ли оно для слова (иначе — исключение), последняя часть сложного
 CREATE TABLE hints (word_id TEXT NOT NULL, field TEXT NOT NULL, rule_id TEXT NOT NULL, ok INTEGER NOT NULL,
   head TEXT, PRIMARY KEY (word_id, field)) WITHOUT ROWID;
--- фраза для подачи «во фразе» (tools/clozes.py): поле слова, фраза, номер токена-пропуска
+-- фраза для подачи «во фразе» (tools/clozes.py): поле слова, фраза, номер токена-пропуска и второй части рамки
+-- (приставка отделяемого, инфинитив модального — подчёркнута) или NULL
 CREATE TABLE clozes (word_id TEXT NOT NULL, field TEXT NOT NULL, sentence INTEGER NOT NULL, gap INTEGER NOT NULL,
-  PRIMARY KEY (word_id, field)) WITHOUT ROWID;
+  part INTEGER, PRIMARY KEY (word_id, field)) WITHOUT ROWID;
 -- пример в разборе (tools/examples.py): поле (sg, pl, pres:2s), фраза, токен слова и отделяемой приставки
 CREATE TABLE examples (word_id TEXT NOT NULL, field TEXT NOT NULL, sentence INTEGER NOT NULL, i INTEGER NOT NULL,
   also INTEGER, PRIMARY KEY (word_id, field)) WITHOUT ROWID;
@@ -180,9 +181,11 @@ def main():
                 key = (w['id'], field)
                 if g is None:
                     continue
-                rk = clozes.rank(s, freq, w['id'], limit.get(w.get('level')))
+                # вторая часть рамки (приставка, инфинитив модального) — подчёркнута; у модального фразы с ней первыми
+                sec = clozes.second(w, s['tok'], g) if part == 'verb' else None
+                rk = clozes.rank(s, freq, w['id'], limit.get(w.get('level')), part == 'verb' and clozes.modal(w) and sec is None)
                 if key not in gaps or rk < gaps[key][0]:
-                    gaps[key] = (rk, n, g)
+                    gaps[key] = (rk, n, g, sec)
             # пример по полю — так же, строка таблицы examples.EXAMPLES
             for field, (part, find) in examples.EXAMPLES.items():
                 e = find(w, s, verbs) if part == pos else None
@@ -203,7 +206,7 @@ def main():
     db.executemany('UPDATE words SET refl = ?, asked = ? WHERE id = ?',
                    [(int(f['refl']), json.dumps(f['asked']) if f['asked'] else None, i) for i, f in facts.items()])
     db.executemany('INSERT INTO morphs VALUES (?,?,?)', [(m, u, x) for (u, x), m in morphs.items()])
-    db.executemany('INSERT INTO clozes VALUES (?,?,?,?)', [(i, f, n_, g) for (i, f), (_, n_, g) in sorted(gaps.items())])
+    db.executemany('INSERT INTO clozes VALUES (?,?,?,?,?)', [(i, f, n_, g, sec) for (i, f), (_, n_, g, sec) in sorted(gaps.items())])
     db.executemany('INSERT INTO examples VALUES (?,?,?,?,?)', [(i, f, n_, t, a) for (i, f), (_, n_, t, a) in sorted(exs.items())])
     src = letters.sources()
     abc = letters.build()

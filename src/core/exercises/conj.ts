@@ -1,8 +1,8 @@
 // Упражнение «Спряжение в Präsens» (docs/ex-conj.md): карточка — глагол, лицо выбирается на каждый показ.
 import { type Last } from '../srs.ts'
 import { same } from '../text.ts'
-import { type How, speaks, type Verb, type Word } from '../types.ts'
-import { PERSONS, type Person, at, infinitive, isPerson, persons, presForms, verbClass, withPronoun } from '../verb.ts'
+import { askOf, type How, speaks, type Verb, type Word } from '../types.ts'
+import { PERSONS, type Person, at, gapForm, infinitive, isPerson, persons, presForms, verbClass, withPronoun } from '../verb.ts'
 import type { Exercise } from './exercise.ts'
 
 // ответ: лицо и выбранная форма
@@ -51,11 +51,16 @@ function unsay(text: string, p: Person): string {
   return ws.join(' ')
 }
 
+// во фразе у отделяемого пишут и говорят основу (приставка уже стоит во фразе): «stehst» — это stehst auf
+export const phrased = (w: Verb, how: How) => askOf(how) === 'phrase' && w.sep
+
 export function read(w: Verb, said: string, q: string | undefined, how: How = 'word+write'): Conj {
   const p = q as Person
   const text = speaks(how) ? unsay(said, p) : said
   const forms = [p, ...PERSONS.filter((x) => x !== p)].flatMap((x) => w.pres[at(x)]!.map((f) => [x, f] as const))
-  const hit = forms.find(([x, f]) => same(text, f) || (w.refl && x === p && same(text, withPronoun(f, x))))
+  const hit = forms.find(
+    ([x, f]) => same(text, f) || (phrased(w, how) && same(text, gapForm(w, f))) || (w.refl && x === p && same(text, withPronoun(f, x))),
+  )
   return { p, f: hit?.[1] ?? text.trim() }
 }
 
@@ -68,7 +73,7 @@ export const conj: Exercise<Conj, Verb> = {
   key: (a) => `${a.p}:${a.f}`,
   hows: ['word', 'phrase', 'board', 'word+write', 'phrase+write', 'word+speak', 'phrase+speak'],
   // без вопроса показа (лицо ещё не выбрано) — все формы: есть ли что писать
-  written: (w, q) => (q ? w.pres[at(q as Person)]! : presForms(w)),
+  written: (w, q, how) => (q ? w.pres[at(q as Person)]! : presForms(w)).map((f) => (phrased(w, how) ? gapForm(w, f) : f)),
   read,
   field: 'pres',
   ask,

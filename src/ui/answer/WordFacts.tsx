@@ -1,18 +1,18 @@
 // Карточка слова в разборе: формы → карточка объяснения (простыми словами, метка класса, потом правило) → пример;
 // у упражнения с Facts.last формы — последними. Одинаково при верном и неверном ответе; пример не показываем, если
 // фраза уже на экране.
-import type { How, Word } from '../../core/types.ts'
+import type { Cloze, How, Word } from '../../core/types.ts'
 import type { Data } from '../../store/db.ts'
 import type { View } from './view.ts'
 import { Example } from './Example.tsx'
 import { Rule } from './Rule.tsx'
 
 // field — поле подсказки карточки (lesson.fieldOf: «gender», «pres:2s»); got и q — ответы и вопрос разбора
-// (lesson.results); how — подача шага; phrase — фраза задания на экране
-type Props = { view: View<unknown, Word>; field: string; word: Word; got: unknown[]; q?: string; how: How; data: Data; phrase: boolean }
+// (lesson.results); how — подача шага; phrase — фраза задания на экране (подача «во фразе»)
+type Props = { view: View<unknown, Word>; field: string; word: Word; got: unknown[]; q?: string; how: How; data: Data; phrase: Cloze | null }
 
 export function WordFacts({ view, field, word, got, q, how, data, phrase }: Props) {
-  const f = view.facts(word, got, q, how)
+  const f = view.facts(word, got, q, how, phrase)
   const hint = f.rule ? data.hint(word.id, field) : null
   // одно объяснение — одна карточка: сначала простыми словами, под ним метка и правило
   const lead = f.note?.text ?? null

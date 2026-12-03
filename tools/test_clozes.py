@@ -262,11 +262,35 @@ class PresGap(unittest.TestCase):
         tok = s(bitte, verb('fahren', '3', 'Plur'), pron('Sie', '3', 'Plur'), ('langsam', 'langsam', 'ADV', '', None), END)
         self.assertIsNone(self.gap('3p', FAHREN, tok))
 
-    def test_separable_has_no_gap(self):
+    def test_separable_stem_and_prefix(self):
+        # «Er steht auf.» — пропуск — основа, приставка — вторая часть рамки в конце предложения
         auf = dict(FAHREN, id='v:aufstehen', lemma='aufstehen', sep=True,
                    pres=[['stehe auf'], ['stehst auf'], ['steht auf'], ['stehen auf'], ['steht auf'], ['stehen auf']])
-        tok = s(pron('Er', '3'), ('steht', 'aufstehen', 'VERB', FIN.format(p='3', n='Sing'), 'v:aufstehen'), ('auf', 'auf', 'ADP', '', None), END)
-        self.assertIsNone(self.gap('3s', auf, tok))
+        steht = ('steht', 'aufstehen', 'VERB', FIN.format(p='3', n='Sing'), 'v:aufstehen')
+        prt = ('auf', 'auf', 'ADP', '', None)
+        tok = s(pron('Er', '3'), steht, prt, END)
+        self.assertEqual(self.gap('3s', auf, tok), 1)
+        self.assertEqual(clozes.second(auf, tok['tok'], 1), 2)
+        # приставки нет (придаточное, ошибка разметки) или она не в конце — фраза не годится
+        self.assertIsNone(self.gap('3s', auf, s(pron('Er', '3'), steht, END)))
+        self.assertIsNone(self.gap('3s', auf, s(pron('Er', '3'), steht, prt, ('früh', 'früh', 'ADV', '', None), END)))
+        # форма целиком в одном токене — придаточное «…, weil er aufsteht»
+        whole = ('aufsteht', 'aufstehen', 'VERB', FIN.format(p='3', n='Sing'), 'v:aufstehen')
+        self.assertIsNone(self.gap('3s', auf, s(pron('er', '3'), whole, END)))
+
+    def test_modal_infinitive_part(self):
+        # у модального вторая часть — инфинитив в конце; нет его — фраза годится, второй части нет
+        koennen = {'id': 'v:können', 'lemma': 'können', 'sep': False, 'pres': [['kann'], ['kannst'], ['kann'], ['können'], ['könnt'], ['können']]}
+        kannst = ('kannst', 'können', 'AUX', FIN.format(p='2', n='Sing'), 'v:können')
+        gehen = ('gehen', 'gehen', 'VERB', 'VerbForm=Inf', None)
+        tok = s(pron('Du', '2'), kannst, gehen, END)
+        self.assertEqual(self.gap('2s', koennen, tok), 1)
+        self.assertEqual(clozes.second(koennen, tok['tok'], 1), 2)
+        self.assertIsNone(clozes.second(koennen, s(pron('Du', '2'), kannst, ('das', 'das', 'PRON', '', None), END)['tok'], 1))
+        # у обычного глагола второй части нет
+        self.assertIsNone(clozes.second(FAHREN, tok['tok'], 1))
+        self.assertTrue(clozes.modal(koennen))
+        self.assertFalse(clozes.modal(FAHREN))
 
 
 def fin(text, lemma, p, ref, upos='VERB'):

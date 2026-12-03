@@ -146,8 +146,9 @@ export type Example = {
   also?: { text: string; nth: number }
 }
 
-// Фраза для подачи «во фразе»: где в тексте пропуск и где спрашиваемое слово (как Example.word и nth);
-// word: null — пропуск и есть слово (множественное: «Ich habe zwei ___.»)
+// Фраза для подачи «во фразе»: где в тексте пропуск и что подчёркнуто (как Example.word и nth): спрашиваемое слово
+// («___ Hund» у рода) или вторая часть рамки у глагола — приставка («Wann ___ du auf?»), инфинитив модального
+// («Du ___ gehen.»); word: null — пропуск и есть слово (множественное: «Ich habe zwei ___.»)
 export type Cloze = {
   de: string
   tr: string

@@ -71,6 +71,16 @@ export function vowelChange(w: Pick<Verb, 'lemma' | 'pres' | 'past' | 'pp'>): [s
   return vowelStems(s).find(([v]) => vowels(v) === vowels(du))?.[1] ?? null
 }
 
+// как модальные: ich и er — одна форма без окончания (kann, möchte; так же wissen — weiß). То же условие — modal в
+// tools/clozes.py: у таких во фразе подчёркнут инфинитив в конце
+export function modal(w: Pick<Verb, 'pres'>): boolean {
+  const [a, , c] = w.pres.map((xs) => (xs[0] ?? '').split(' ')[0])
+  return !!a && a === c
+}
+
+// форма в пропуске фразы: у отделяемого — без приставки, она стоит в конце фразы (stehst auf → stehst)
+export const gapForm = (w: Pick<Verb, 'sep'>, f: string) => (w.sep ? f.split(' ')[0]! : f)
+
 // глагол, как его учат: у возвратного — с sich («sich freuen»)
 export function lemmaOf(w: Verb): string {
   return w.refl ? `sich ${w.lemma}` : w.lemma

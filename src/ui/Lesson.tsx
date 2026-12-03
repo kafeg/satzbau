@@ -248,7 +248,7 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
               q={r.q}
               how={step.how}
               data={data}
-              phrase={!!cloze}
+              phrase={cloze}
             />
           ))}
         </AnswerPanel>

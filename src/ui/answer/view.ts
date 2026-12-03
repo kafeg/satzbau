@@ -1,7 +1,7 @@
 // Контракт экрана упражнения для общих частей (docs/app.md, «Экран ответа»): что общим частям нужно от упражнения.
 // Реализуют ui/exercises/<Id>.tsx, собирает реестр ui/exercises/index.ts; общие части знают только этот файл.
 import type { ReactNode } from 'react'
-import type { How, Word } from '../../core/types.ts'
+import type { Cloze, How, Word } from '../../core/types.ts'
 import type { Tone } from './Art.tsx'
 import type { Place } from './Board.tsx'
 import type { Option } from './Choices.tsx'
@@ -38,8 +38,8 @@ export type View<A = never, W extends Word = Word> = {
   board?: { title: string | null; tag(n: number): string; place: Place; row(w: W, q?: string): string; sub(w: W): string | null; said(w: W, q?: string): string }
   // got и q — ответы и вопрос разбора карточки из lesson.results (у «все лица» — неверные строки и первое неверное лицо,
   // а если все верны — все и первое)
-  // how — подача: во фразе верен только ответ о форме из пропуска (Exercise.check)
-  facts(w: W, got: A[], q: string | undefined, how: How): Facts
+  // how — подача: во фразе верен только ответ о форме из пропуска (Exercise.check); phrase — фраза задания на экране
+  facts(w: W, got: A[], q: string | undefined, how: How, phrase?: Cloze | null): Facts
   // те же формы, что в facts, простым текстом для озвучки: «der Tisch, die Tische», «du fährst»
   said(w: W, given: A | null, q?: string): string
   // подсказка в пустом поле ответа письмом (нет — «напиши по-немецки»): у «Слов» — что артикль не пишем

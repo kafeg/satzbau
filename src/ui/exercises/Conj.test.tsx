@@ -2,7 +2,7 @@
 import { isValidElement } from 'react'
 import { expect, test } from 'vitest'
 import type { Conj as A } from '../../core/exercises/conj.ts'
-import { AUFSTEHEN, FAHREN, LERNEN, SEIN, verb } from '../../core/test-words.ts'
+import { AUFSTEHEN, FAHREN, KOENNEN, LERNEN, SEIN, verb } from '../../core/test-words.ts'
 import type { Verb } from '../../core/types.ts'
 import { PERSONS } from '../../core/verb.ts'
 import { conj } from './Conj.tsx'
@@ -56,4 +56,20 @@ test('безличный: в таблице — только спрашивае�
   const f = conj.facts(regnen, [{ p: '3s', f: 'regne' }], '3s', 'word')
   expect(f.note?.text).toBe('regne — это ich. У er: regnet — основа на согласную + n: перед -t вставляется -e')
   expect(isValidElement<{ rows: unknown[] }>(f.forms) && f.forms.props.rows).toHaveLength(1)
+})
+
+test('во фразе у отделяемого кнопки — без приставки, ответ — форма целиком', () => {
+  expect(conj.options(AUFSTEHEN, '2s', 'phrase').map((o) => o.label)).toEqual(['stehe', 'stehst', 'steht', 'stehen'])
+  expect(conj.options(AUFSTEHEN, '2s', 'phrase').map((o) => o.a.f)).toEqual(['stehe auf', 'stehst auf', 'steht auf', 'stehen auf'])
+  expect(conj.options(AUFSTEHEN, '2s', 'word').map((o) => o.label)).toEqual(['stehe auf', 'stehst auf', 'steht auf', 'stehen auf'])
+})
+
+test('модальные: метка «как у модальных»; во фразе с инфинитивом в конце — где второй глагол', () => {
+  const f = conj.facts(KOENNEN, [{ p: '2s', f: 'kannst' }], '2s', 'phrase', { de: 'Du kannst gehen.', tr: '', gap: { text: 'kannst', nth: 0 }, word: { text: 'gehen', nth: 0 } })
+  expect(f.label).toBe('как у модальных: ich и er — одна форма без окончания (ich kann, er kann)')
+  expect(f.note?.text).toBe('второй глагол — в конце предложения, в инфинитиве: gehen')
+  // без инфинитива во фразе и вне фразы — только метка
+  expect(conj.facts(KOENNEN, [{ p: '2s', f: 'kannst' }], '2s', 'word').note).toBeUndefined()
+  // ошибка — чья это форма, как у всех
+  expect(conj.facts(KOENNEN, [{ p: '2s', f: 'kann' }], '2s', 'phrase').note?.text).toBe('kann — это ich и er. У du: kannst')
 })

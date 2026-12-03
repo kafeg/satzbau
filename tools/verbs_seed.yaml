@@ -108,6 +108,8 @@ A1:
   rechnen: вычислять, считать
   # возвратные (verb_facts.refl): перевод — возвратным глаголом, как учим «sich …»
   ärgern: сердиться, злиться
+  # Konjunktiv II у mögen, учат отдельным модальным (tools/import_verbs.py, KJ2)
+  möchten: хотеть бы
 A2:
   verschwinden: исчезать
   anschauen: рассматривать, смотреть

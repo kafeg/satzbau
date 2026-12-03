@@ -184,9 +184,10 @@ export function open(db: Database): Data {
       return { de: r.de as string, tr: (r.ru as string | null) ?? (r.en as string), word: r.text as string, nth: nth(n, r.i as number, r.text as string), also }
     },
     cloze(wordId, field) {
+      // подчёркнутое — вторая часть рамки (приставка, инфинитив модального), иначе само слово, если пропуск не оно
       const [r] = rows(db, `SELECT s.n, s.de, s.ru, s.en, c.gap, g.text AS gap_text, t.i, t.text FROM clozes c
         JOIN sentences s ON s.n = c.sentence JOIN tokens g ON g.sentence = s.n AND g.i = c.gap
-        LEFT JOIN tokens t ON t.sentence = s.n AND t.word_id = c.word_id AND t.i <> c.gap
+        LEFT JOIN tokens t ON t.sentence = s.n AND (t.i = c.part OR (c.part IS NULL AND t.word_id = c.word_id AND t.i <> c.gap))
         WHERE c.word_id = ? AND c.field = ? ORDER BY t.i LIMIT 1`, [wordId, field])
       if (!r) return null
       const n = r.n as number
@@ -194,7 +195,7 @@ export function open(db: Database): Data {
         de: r.de as string,
         tr: (r.ru as string | null) ?? (r.en as string),
         gap: { text: r.gap_text as string, nth: nth(n, r.gap as number, r.gap_text as string) },
-        // слово, кроме пропуска; нет — пропуск и есть слово (множественное)
+        // слово, кроме пропуска, или вторая часть рамки; нет — пропуск и есть слово (множественное, спряжение)
         word: r.i === null ? null : { text: r.text as string, nth: nth(n, r.i as number, r.text as string) },
       }
     },

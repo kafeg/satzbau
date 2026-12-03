@@ -11,7 +11,7 @@ import { words } from '../core/exercises/words.ts'
 import { pool } from '../core/pool.ts'
 import { around } from '../core/text.ts'
 import { type Cell, LEVELS, type Verb } from '../core/types.ts'
-import { PERSONS, at, persons, verbClass } from '../core/verb.ts'
+import { PERSONS, at, gapForm, modal, persons, verbClass } from '../core/verb.ts'
 import { overview } from '../core/lesson.ts'
 import { empty } from '../core/srs.ts'
 import { type Data, open } from './db.ts'
@@ -246,7 +246,7 @@ test('порядок новых глаголов у «Слов»: частые �
   expect(fresh.indexOf('sprechen')).toBeLessThan(75)
 })
 
-test('фраза для пропуска по лицу: пропуск — форма этого лица, местоимение рядом', () => {
+test('фраза для пропуска по лицу: пропуск — форма этого лица (у отделяемого — основа), местоимение рядом', () => {
   const pron: Record<string, string[]> = { '1s': ['ich'], '2s': ['du'], '3s': ['er', 'es', 'man'], '1p': ['wir'], '2p': ['ihr'], '3p': ['Sie'] }
   let n = 0
   for (const w of courseVerbs().filter(conj.fits)) {
@@ -255,8 +255,10 @@ test('фраза для пропуска по лицу: пропуск — фо�
       if (!c) continue
       n++
       const f = c.gap.text
-      expect(w.pres[at(p)]!.map((x) => x.toLowerCase()), w.id).toContain(f.toLowerCase())
-      expect(c.word).toBeNull()
+      expect(w.pres[at(p)]!.map((x) => gapForm(w, x).toLowerCase()), w.id).toContain(f.toLowerCase())
+      // подчёркнута вторая часть рамки: у отделяемого — всегда приставка после пропуска, у модального — инфинитив, если есть
+      if (w.sep) expect(c.word?.text, `${w.id} ${p}: ${c.de}`).toBe(w.pres[at(p)]![0]!.split(' ').slice(1).join(' '))
+      else if (!modal(w)) expect(c.word).toBeNull()
       const [a, , b] = around(c.de, f, c.gap.nth)
       const near = [a.trim().split(/\s+/).pop(), b.trim().split(/[\s,.!?]+/)[0]].map((x) => x && (x === 'Sie' ? x : x.toLowerCase()))
       expect(near.some((x) => x && pron[p]!.includes(x)), `${w.id} ${p}: ${c.de}`).toBe(true)
@@ -264,6 +266,8 @@ test('фраза для пропуска по лицу: пропуск — фо�
   }
   expect(n).toBeGreaterThan(2000)
   expect(data.cloze('v:fahren', 'pres:2s')).not.toBeNull()
+  expect(data.cloze('v:aufstehen', 'pres:2s')).toMatchObject({ gap: { text: 'stehst' }, word: { text: 'auf' } })
+  expect(data.cloze('v:müssen', 'pres:2s')?.word?.text).toBe('gehen')
 })
 
 test('пример к спряжению — с этим лицом в Präsens; у отделяемого выделена приставка', () => {

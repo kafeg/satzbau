@@ -241,6 +241,10 @@ def bucket(rank):
 
 
 PERSONS = ('1s', '2s', '3s', '1p', '2p', '3p')
+# лемма → глагол, чей Konjunktiv II она есть: своей записи с формами в словарях нет, а учат её отдельным модальным
+# (de.wikipedia «Modalverb»: möchte «oft als selbständiges Modalverb … empfunden»). Формы — Konjunktiv II основы
+# по dewikt, enwikt и ltdict (verb_kj2), значение — помеченное «в Konjunktiv II»; Präteritum и Partizip II нет.
+KJ2 = {'möchten': 'mögen'}
 IMP = ('du', 'ihr', 'Sie')
 _PERSON = {'first-person': '1', 'second-person': '2', 'third-person': '3'}
 _PRONOUN = {'ich', 'du', 'er', 'sie', 'es', 'wir', 'ihr', 'er/sie/es'}
@@ -367,6 +371,28 @@ def verb_forms(r, kind):
     return v
 
 
+def verb_kj2(r, kind):
+    """Konjunktiv II по лицам и значения «в Konjunktiv II» записи dewikt или enwikt: {pres, senses}. Нужен глаголу,
+    у которого своей записи нет, — möchten (Konjunktiv II у mögen). Значение — по помете: dewikt «im Konjunktiv
+    Präteritum», enwikt «in subjunctive II»; senses — [(номер значения dewikt или None, глосса)]."""
+    pres = {p: [] for p in PERSONS}
+    for f in r.get('forms', []):
+        t, x = set(f.get('tags') or []), (f.get('form') or '').strip()
+        if 'subjunctive-ii' not in t or t & _NOT_FORM or t & {'perfect', 'pluperfect', 'future'} or not (s := _slot(t)):
+            continue
+        if kind == 'dewikt' and ('Flexion:' not in (f.get('source') or '') or 'active' not in t):
+            continue
+        ws = x.split()
+        if ws and ws[0] in _PRONOUN:
+            ws = ws[1:]
+        if len(ws) == 1:
+            _put(pres[s], ws[0])
+    mark = 'Konjunktiv Präteritum' if kind == 'dewikt' else 'in subjunctive II'
+    senses = [(sn.get('sense_index'), g) for sn in r.get('senses', []) if mark in ' '.join(sn.get('raw_tags') or [])
+              for g in (sn.get('glosses') or [])[:1]]
+    return {'pres': pres, 'senses': senses}
+
+
 def _alts(x):
     """ruwikt: «backst/bäckst» → две формы, «back(e)» → back и backe."""
     out = []
@@ -419,6 +445,8 @@ def ltdict_verbs():
         i = 2 if t[1] in ('MOD', 'AUX') else 1
         if 'PRÄ' in t and t[i] in '123':
             _put(v['p'][t[i] + ('s' if t[i + 1] == 'SIN' else 'p') + neb], form)
+        elif 'KJ2' in t and t[i] in '123' and not neb:
+            _put(v['p']['kj2' + t[i] + ('s' if t[i + 1] == 'SIN' else 'p')], form)
         elif 'PRT' in t and t[i] == '3' and t[i + 1] == 'SIN':
             _put(v['p']['past' + neb], form)
         elif 'PA2' in t:
@@ -445,6 +473,7 @@ def ltdict_verbs():
         r['past'], r['pp'] = main('past'), v['pp']
         r['imp'] = {k: list(v['imp'].get(k, [])) for k in IMP}
         r.update(sep=sep, both=both, weak='SFT' in v['weak'] and 'NON' not in v['weak'], mod=v['mod'])
+        r['kj2'] = {p: list(v['p'].get('kj2' + p, [])) for p in PERSONS}
         out[lemma] = r
     # у отделяемого Imperativ в словаре только у основного глагола: steh → steh auf
     for lemma, r in out.items():

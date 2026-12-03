@@ -806,6 +806,29 @@
   level: null
   decided: {}
   skip: {}
+- id: v:möchten
+  lemma: möchten
+  pres:
+  - [möchte]
+  - [möchtest]
+  - [möchte]
+  - [möchten]
+  - [möchtet]
+  - [möchten]
+  past: []
+  pp: []
+  aux: []
+  sep: false
+  imp:
+  - []
+  - []
+  - []
+  ru: хотеть (бы)
+  en: would like, to want
+  freq: 300
+  level: A1
+  decided: {}
+  skip: {}
 - id: v:mögen
   lemma: mögen
   sense: возможным

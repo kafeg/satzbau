@@ -10,7 +10,8 @@ pres:2s — глагол в Präsens этим лицом.
   словом артикль этого рода, который род выдаёт однозначно: der у m, das у n, die, eine, keine у f; потом ein, kein у m
   и n (der и das они не различают: «Ein Jahr Garantie»). «Ich will Geld», «der Frau» (дательный) род не показывают.
 - Глагол: токен этой записи в Präsens с этим лицом, не Imperativ (без «!» и не глаголом первым в утверждении: «Steht
-  auf, Brüder!»); у отделяемого — с приставкой после глагола отдельным токеном. У haben, sein, werden — только в своём
+  auf, Brüder!»); у отделяемого — с приставкой после глагола отдельным токеном; у модального (clozes.modal) выделен и
+  инфинитив в конце, если он есть. Форма — из записи этого лица: разметка ошибается в лице («Möchtest du» как ihr). У haben, sein, werden — только в своём
   значении: во фразе нет Partizip II и Infinitiv другого глагола («Ich habe zugenommen», «Du wirst duschen» —
   вспомогательные; clozes.helper).
 
@@ -54,16 +55,23 @@ def pres(p):
         if s['de'].endswith('!') or clozes.helper(word, tok):
             return None
         part = particle(word)
-        for i, (_, _, _, morph, ref) in enumerate(tok):
+        forms = [x.split(' ')[0] for x in word['pres'][clozes.PERSONS.index(p)]]
+        for i, (text, _, _, morph, ref) in enumerate(tok):
             f = clozes.feats(morph)
             if ref != word['id'] or (f.get('Mood'), f.get('Tense'), f.get('VerbForm'), f.get('Person'), f.get('Number')) != \
                     ('Ind', 'Pres', 'Fin', person, number):
                 continue
+            # разметка ошибается в лице («Möchtest du …» как ihr): форма — из записи этого лица
+            if (text if i else text[0].lower() + text[1:]) not in forms:
+                return None
             if i == 0 and not s['de'].endswith('?'):
                 return None
             also = next((k for k in range(len(tok) - 1, i, -1) if tok[k][0] == part), None) if part else None
             if part and also is None:
                 return None
+            if part is None and clozes.modal(word):
+                # у модального — инфинитив в конце, если он есть, как во фразе для пропуска
+                also = clozes.second(word, tok, i)
             return i, also, 0
         return None
     return find

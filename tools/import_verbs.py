@@ -15,6 +15,7 @@ from checks import verbs, words  # noqa: E402
 from srcs import IMP, PERSONS  # noqa: E402
 
 SLOTS = PERSONS + ('past', 'pp', 'aux') + IMP
+KJ2 = srcs.KJ2
 
 
 def flat(v):
@@ -55,14 +56,39 @@ class Verb(lexicon.Pos):
     def freedict_votes(self, line):
         return not verbs.homonym(line)
 
+    def entry(self, r, wanted):
+        # своя запись dewikt у möchten без форм: записи — от основы (fallback)
+        return None if r['word'] in KJ2 else super().entry(r, wanted)
+
     def facts(self, r, kind):
         v = srcs.ruwikt_verb(r) if kind == 'ruwikt' else srcs.verb_forms(r, kind)
-        return flat(v), ({'refl': v['refl']} if kind == 'dewikt' else {})
+        tail = {'refl': v['refl']} if kind == 'dewikt' else {}
+        if kind != 'ruwikt' and r['word'] in KJ2.values():
+            tail['kj2'] = srcs.verb_kj2(r, kind)
+        return flat(v), tail
 
     def extra(self, lemmas):
         lt = srcs.ltdict_verbs()
-        return {'ltdict': {l: [dict(flat(lt[l]), sep=lt[l]['sep'], weak=lt[l]['weak'], mod=lt[l]['mod'])]
-                           for l in lemmas if l in lt}}
+        out = {l: [dict(flat(lt[l]), sep=lt[l]['sep'], weak=lt[l]['weak'], mod=lt[l]['mod'])] for l in lemmas if l in lt}
+        for l, base in KJ2.items():
+            if l in lemmas and base in lt:
+                out[l] = [dict(kj2_forms(lt[base]['kj2']), sep='', weak=False, mod=lt[base]['mod'])]
+        return {'ltdict': out}
+
+    def fallback(self, lemma, info, dew, other):
+        if lemma not in KJ2:
+            return None
+        base = KJ2[lemma]
+        es = [e for e in dew.get(base, []) if e.get('kj2', {}).get('senses')]
+        if not es:
+            return None
+        e = es[0]
+        senses = e['kj2']['senses']
+        mine = dict(kj2_forms(e['kj2']['pres']), ru={i: e['ru'][i] for i, _ in senses if i in e.get('ru', {})}, en={},
+                    de_gloss=[g for _, g in senses], refl=False)
+        en = [dict(kj2_forms(x['kj2']['pres']), en=[g for _, g in x['kj2']['senses']])
+              for x in other['enwikt'].get(base, []) if x.get('kj2', {}).get('senses')]
+        return [mine], {'enwikt': en}, {'from': f'{base}, Konjunktiv II', 'note': f'{lemma} ← Konjunktiv II у {base}'}
 
     def marks(self, r, e):
         return srcs.dewikt_marks(r, [x for k in verbs.MARKED for x in e[k]], False)
@@ -79,6 +105,11 @@ class Verb(lexicon.Pos):
         du, ihr = get('du'), get('ihr')
         return {'pres': pres, 'past': get('past'), 'pp': get('pp'), 'aux': get('aux'),
                 'sep': bool(pres[2]) and ' ' in pres[2][0], 'imp': [du, ihr, verbs.imp_sie(pres[5], e['Sie'], du or ihr)]}
+
+
+def kj2_forms(pres):
+    """Konjunktiv II по лицам → поля выписки, как у Präsens: Imperativ, Präteritum, Partizip II и вспомогательного нет."""
+    return {**{p: list(pres[p]) for p in PERSONS}, **{k: [] for k in IMP}, 'past': [], 'pp': [], 'aux': []}
 
 
 POS = Verb()

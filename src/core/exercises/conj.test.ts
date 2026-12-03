@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
-import { AUFSTEHEN, BACKEN, FAHREN, SEIN, verb } from '../test-words.ts'
-import { PERSONS } from '../verb.ts'
+import { AUFSTEHEN, BACKEN, FAHREN, KOENNEN, SEIN, verb } from '../test-words.ts'
+import { PERSONS, modal } from '../verb.ts'
 import { ask, conj, personOf, weight } from './conj.ts'
 
 // повтор (ответ уже был, верный): все лица по весам
@@ -97,4 +97,22 @@ test('голосом: местоимение вопроса можно сказ�
   expect(say('sie fahren', '3p')).toEqual({ p: '3p', f: 'fahren' })
   // письмом местоимение не убирается: «du fährst» полем — не форма
   expect(conj.check(FAHREN, conj.read!(FAHREN, 'du fährst', '2s', 'word+write'), 'word+write')).toBe(false)
+})
+
+test('во фразе у отделяемого — основа: приставка уже в конце фразы; в журнал — форма целиком', () => {
+  expect(conj.read!(AUFSTEHEN, 'stehst', '2s', 'phrase+write')).toEqual({ p: '2s', f: 'stehst auf' })
+  expect(conj.check(AUFSTEHEN, conj.read!(AUFSTEHEN, 'stehst auf', '2s', 'phrase+write'), 'phrase+write')).toBe(true)
+  expect(conj.read!(AUFSTEHEN, 'steht', '2s', 'phrase+speak')).toEqual({ p: '2s', f: 'steht auf' })
+  expect(conj.written!(AUFSTEHEN, '2s', 'phrase+write')).toEqual(['stehst'])
+  // вне фразы основа — не ответ: приставку надо написать
+  expect(conj.check(AUFSTEHEN, conj.read!(AUFSTEHEN, 'stehst', '2s', 'word+write'), 'word+write')).toBe(false)
+  expect(conj.written!(AUFSTEHEN, '2s', 'word+write')).toEqual(['stehst auf'])
+})
+
+test('как у модальных — по формам: ich и er одной формой', () => {
+  expect(modal(KOENNEN)).toBe(true)
+  expect(modal(verb('wissen', ['weiß', 'weißt', 'weiß', 'wissen', 'wisst', 'wissen'], 'wusste', 'gewusst'))).toBe(true)
+  expect(modal(SEIN)).toBe(false)
+  expect(modal(FAHREN)).toBe(false)
+  expect(modal(AUFSTEHEN)).toBe(false)
 })

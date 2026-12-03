@@ -221,8 +221,9 @@ def verb_class(lemma, pres, past, pp):
     base = lemma[len(prt):] if prt and lemma.startswith(prt) else lemma
     word = [x.split()[0] if x else '' for x in first]
     s = stem(base)
-    p = ((past[0] if isinstance(past, list) else past or '').split() or [''])[0]
-    pt = pp[0] if isinstance(pp, list) else pp or ''
+    # у möchten Präteritum и Partizip II нет
+    p = (((past[0] if past else '') if isinstance(past, list) else past or '').split() or [''])[0]
+    pt = (pp[0] if pp else '') if isinstance(pp, list) else pp or ''
     if word[0] and word[0] == word[2] \
             or len(base) > 1 and base[-1] == 'n' and base[-2] in 'aiouäöü' \
             or p.endswith('te') and p not in (s + 'te', s + 'ete') and _vowels(p[:-2]) == _vowels(s) \

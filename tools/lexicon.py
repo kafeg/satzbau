@@ -77,7 +77,8 @@ class Pos:
         return {}
 
     def fallback(self, lemma, info, dew, other):
-        """Леммы нет в dewikt: (записи, {источник: записи}, поля выписки) или None — лемма пропадает."""
+        """Леммы нет в dewikt: (записи, {источник: записи}, поля выписки) или None — лемма пропадает. Поле выписки
+        head или from — откуда взяты записи dewikt (основное слово, форма другого глагола)."""
         return None
 
     def match(self, e, cands, line):
@@ -159,6 +160,10 @@ def collect_forms(r, names, forms):
                     forms[w].add((fo['word'], pos))
         return
     forms[w].add((w, pos))
+    # Konjunktiv II основы — и формы своей леммы (möchte, möchtest — mögen и möchten: srcs.KJ2)
+    for l in (l for l, b in srcs.KJ2.items() if b == w and pos == 'verb'):
+        for x in {x for xs in srcs.verb_kj2(r, 'dewikt')['pres'].values() for x in xs}:
+            forms[x].add((l, pos))
     for f in r.get('forms', []):
         x, t = (f.get('form') or '').strip(), set(f.get('tags') or [])
         # у существительного «feminine»/«diminutive» — это другое слово (Ärztin, Bänkchen);
@@ -335,7 +340,7 @@ def build(pos):
                 notes.append(extra.pop('note'))
         line = {'lemma': lemma,
                 'dewikt': [{k: e[k] for k in pos.dewikt_keys if k in e} if pos.dewikt_keys else e for e in es]
-                if dew.get(lemma) or extra.get('head') else [],
+                if dew.get(lemma) or extra.get('head') or extra.get('from') else [],
                 **own_l, 'freedict': freedict(fd, lemma), 'rank': rk.get(lemma.lower())}
         line.update(extra)
         if lemma in marks:

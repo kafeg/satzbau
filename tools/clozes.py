@@ -23,8 +23,13 @@ Präsens по лицу: пропуск — токен этой записи в P
 предложения (там это и sie). sie не берём — она и 3 л. ед. ч., и мн. ч.: форма в пропуске не однозначна. Imperativ не подходит: «Bitte iss
 etwas!» — без подлежащего, а «Lesen Sie weiter!», «Fahren wir!» разметка путает с Präsens — глагол первым в
 предложении (в начале фразы, после знака или bitte), подлежащее за ним, и это не вопрос. Глагол во фразе один раз, и ни один другой токен не равен
-форме Präsens этого глагола — иначе он выдал бы ответ. У отделяемого пропуска нет: на кнопках форма целиком
-(«stehst auf»), а в пропуск встала бы только её первая часть («Er ___ um 7 Uhr auf.»).
+форме Präsens этого глагола — иначе он выдал бы ответ.
+
+Вторая часть рамки (second) — подчёркнута во фразе: у отделяемого пропуск — основа («Wann ___ du auf?»), а приставка —
+токен после пропуска, ровно один, в конце предложения (дальше знак или конец фразы); без неё фраза не годится
+(придаточное «…, weil er aufsteht»). У модального (ich = er: kann, möchte — то же условие, что у метки в приложении)
+— инфинитив в конце предложения, если он есть: среди одинаково простых такие фразы — первыми (rank), но и без него
+фраза годится («Magst du es?»).
 
 haben, sein, werden — только в своём значении (helper): во фразе нет Partizip II и Infinitiv другого глагола. «Ich habe
 zugenommen», «Du wirst duschen», «Er ist gefahren» спрашивали бы вспомогательный глагол, а на карточке — «иметь»,
@@ -127,11 +132,36 @@ SUBJECT = {'1s': {'ich'}, '2s': {'du'}, '3s': {'er', 'es', 'man'}, '1p': {'wir'}
 OPEN = {'.', '!', '?', ':', ';', '„', '“', '"', '«', '»', '–', '-'}
 
 
+END = {'.', '!', '?', ',', ';', ':'}
+
+
+def modal(word):
+    """ich и er — одна форма (kann, möchte, weiß): Präteritopräsens, как модальные (de.wikipedia «Modalverb»)."""
+    pres = word.get('pres') or []
+    return len(pres) == 6 and bool(pres[0]) and pres[0][0].split(' ')[0] == (pres[2] or [''])[0].split(' ')[0]
+
+
+def second(word, tok, i):
+    """Номер второй части рамки после пропуска i или None: приставка отделяемого или инфинитив модального; она одна
+    и стоит в конце предложения."""
+    if word.get('sep'):
+        prt = ' '.join(word['pres'][2][0].split(' ')[1:]) if word['pres'][2] else ''
+        hits = [k for k in range(i + 1, len(tok)) if tok[k][0] == prt]
+    elif modal(word):
+        hits = [k for k in range(i + 1, len(tok)) if tok[k][2] in ('VERB', 'AUX') and _feat(tok[k][3], 'VerbForm') == 'Inf']
+    else:
+        return None
+    if len(hits) != 1:
+        return None
+    k = hits[0]
+    return k if k + 1 == len(tok) or tok[k + 1][0] in END else None
+
+
 def pres_gap(p):
     def gap(word, s, verbs=frozenset()):
         """Номер токена-пропуска во фразе s для формы Präsens лица p глагола word или None."""
         tok = s['tok']
-        if word.get('sep') or len(tok) < 3 or helper(word, tok):
+        if len(tok) < 3 or helper(word, tok):
             return None
         i = _once(word, tok)
         if i is None:
@@ -141,7 +171,9 @@ def pres_gap(p):
                 or _feat(morph, 'VerbForm') != 'Fin' or (_feat(morph, 'Person'), _feat(morph, 'Number')) != (p[0], 'Sing' if p[1] == 's' else 'Plur'):
             return None
         forms = {x.split(' ')[0] for xs in word['pres'] for x in xs}
-        if (text if i else text[0].lower() + text[1:]) not in word['pres'][PERSONS.index(p)]:
+        if (text if i else text[0].lower() + text[1:]) not in [x.split(' ')[0] for x in word['pres'][PERSONS.index(p)]]:
+            return None
+        if word.get('sep') and second(word, tok, i) is None:
             return None
         if any(t[0].lower() in {f.lower() for f in forms} for k, t in enumerate(tok) if k != i):
             return None
@@ -170,13 +202,14 @@ def limits(words):
     return {lv: sorted(xs)[3 * len(xs) // 4] for lv, xs in by.items()}
 
 
-def rank(s, freq=None, word=None, limit=None):
+def rank(s, freq=None, word=None, limit=None, loose=False):
     """Чем меньше, тем лучше: есть русский; простота по уровню слова — самое редкое другое существительное или глагол
-    в пределах limit, до двух limit, дальше (мягко: на ступень, а не запрет); перевод человека; проще; Tatoeba; короче.
+    в пределах limit, до двух limit, дальше (мягко: на ступень, а не запрет); рамка целиком (loose — у модального нет
+    инфинитива в конце); перевод человека; проще; Tatoeba; короче.
     freq — id слова → freq; limit — порог уровня спрашиваемого слова (limits), без него — ступени нет."""
     ru = s.get('ru')
     freq = freq or {}
     hard = max((freq.get(t[4]) or RARE for t in s['tok'] if t[2] in ('NOUN', 'VERB') and t[4] != word), default=0)
     over = 0 if limit is None or hard <= limit else 1 if hard <= 2 * limit else 2
-    return (not ru, over, not (ru and str(s.get('ru_by', '')).startswith('tatoeba:')), hard,
+    return (not ru, over, loose, not (ru and str(s.get('ru_by', '')).startswith('tatoeba:')), hard,
             not str(s.get('id', '')).startswith('t:'), len(s['tok']))

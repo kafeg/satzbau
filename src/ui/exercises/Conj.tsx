@@ -1,9 +1,9 @@
 // Данные упражнения «Спряжение в Präsens» для общих частей экрана (docs/ex-conj.md). Варианты — все разные формы
 // этого глагола, без возвратного местоимения (оно выдало бы лицо); в таблице разбора — с ним: ich freue mich.
 import { Fragment } from 'react'
-import { type Conj as A, right } from '../../core/exercises/conj.ts'
+import { type Conj as A, phrased, right } from '../../core/exercises/conj.ts'
 import type { Verb } from '../../core/types.ts'
-import { PERSONS, type Person, PRONOUN, at, infinitive, lemmaOf, persons, presForms, stem, verbClass, vowelChange, withPronoun } from '../../core/verb.ts'
+import { PERSONS, type Person, PRONOUN, at, gapForm, infinitive, lemmaOf, modal, persons, presForms, stem, verbClass, vowelChange, withPronoun } from '../../core/verb.ts'
 import { FormsTable } from '../answer/FormsTable.tsx'
 import type { Note, View } from '../answer/view.ts'
 
@@ -46,8 +46,9 @@ function inserted(w: Verb, p: Person): string | null {
   return `${why}: перед -${end} вставляется -e`
 }
 
-// при ошибке — чья это форма и какая верная; без ошибки у отделяемого — куда уходит приставка
-function note(w: Verb, got: A[]): Note | undefined {
+// при ошибке — чья это форма и какая верная; без ошибки у отделяемого — куда уходит приставка, а во фразе с
+// инфинитивом в конце (у модального) — где второй глагол; part — подчёркнутое во фразе
+function note(w: Verb, got: A[], part?: string): Note | undefined {
   const bad = got.filter((a) => !right(w, a))
   if (bad.length === 1) {
     const [{ p, f }] = bad as [A]
@@ -60,14 +61,17 @@ function note(w: Verb, got: A[]): Note | undefined {
   }
   if (bad.length > 1) return { text: bad.map((a) => `${ASK[a.p]} — ${main(w, a.p)}`).join(', '), kind: 'answer' }
   if (w.sep) return { text: 'отделяемая приставка: в предложении уходит в конец', kind: 'form' }
+  if (part && modal(w)) return { text: `второй глагол — в конце предложения, в инфинитиве: ${part}`, kind: 'form' }
   // у wir и sie форма как инфинитив — проще правила «-en» (wir wandern — тоже)
   const p = got[0]?.p
   return p && (p === '1p' || p === '3p') && infinitive(w, p) ? { text: `${SHORT[p]} ${main(w, p)} — как инфинитив`, kind: 'form' } : undefined
 }
 
-// метка класса над правилом (docs/data-model.md, «Глагол: классы»): у слабых и сильных без смены гласной её нет
+// метка класса над правилом (docs/data-model.md, «Глагол: классы»): у слабых и сильных без смены гласной её нет;
+// у неправильных с ich = er (модальные, wissen) — что у них общего
 function label(w: Verb): string | undefined {
   const c = verbClass(w)
+  if (modal(w)) return `как у модальных: ich и er — одна форма без окончания (ich ${main(w, '1s')}, er ${main(w, '3s')})`
   if (c.cls === 'irregular') return 'неправильный глагол: формы учат наизусть'
   const ch = vowelChange(w)
   if (ch) return `сильный глагол: ${ch[0]} → ${ch[1]} у du и er`
@@ -78,13 +82,14 @@ const spoken = (w: Verb, p: Person) => `${SHORT[p]} ${full(w, p, main(w, p))}`
 
 export const conj: View<A, Verb> = {
   title: lemmaOf,
-  options: (w, q) => presForms(w).map((f) => ({ a: { p: q as Person, f }, label: f })),
+  // во фразе у отделяемого — без приставки: она уже стоит в конце фразы
+  options: (w, q, how) => presForms(w).map((f) => ({ a: { p: q as Person, f }, label: how && phrased(w, how) ? gapForm(w, f) : f })),
   art: () => null,
   ask: (_, q) => (q ? `${ASK[q as Person]} …?` : null),
   // в пропуске — форма из фразы; какой глагол — под фразой
   phrase: { fill: () => 'v', cue: lemmaOf },
   board: { title: null, tag: () => 'все лица', place: 'after', row: (_, q) => PRONOUN[q as Person], sub: () => null, said: (w, q) => spoken(w, q as Person) },
-  facts: (w, got, q) => {
+  facts: (w, got, q, _how, phrase) => {
     const ps = persons(w)
     const p = (q as Person | undefined) ?? got[0]?.p ?? ps[0]!
     return {
@@ -95,7 +100,7 @@ export const conj: View<A, Verb> = {
           hit={got.filter((a) => got.length === 1 || !right(w, a)).map((a) => ps.indexOf(a.p))}
         />
       ),
-      note: note(w, got),
+      note: note(w, got, phrase?.word?.text),
       label: label(w),
       // у неправильного правила окончаний нет: подсказки в базе тоже нет (tools/hints.py)
       rule: { own: <Form w={w} p={p} f={main(w, p)} />, part: () => null, why: '' },
