@@ -4,7 +4,7 @@ import { Fragment } from 'react'
 import { type Conj as A, phrased, right } from '../../core/exercises/conj.ts'
 import type { Verb } from '../../core/types.ts'
 import { PERSONS, type Person, PRONOUN, at, gapForm, infinitive, lemmaOf, modal, persons, presForms, stem, verbClass, vowelChange, withPronoun } from '../../core/verb.ts'
-import { FormsTable } from '../answer/FormsTable.tsx'
+import { FormsTable, hits } from '../answer/FormsTable.tsx'
 import type { Note, View } from '../answer/view.ts'
 
 // лицо в вопросе, заметке и озвучке: коротко; «sie/Sie» — чтобы не спутать с «sie» 3 л. ед. ч.
@@ -96,8 +96,7 @@ export const conj: View<A, Verb> = {
       forms: (
         <FormsTable
           rows={ps.map((x) => ({ label: PRONOUN[x], text: full(w, x, shown(w, x, got)), show: <Form w={w} p={x} f={shown(w, x, got)} /> }))}
-          // выделены спрошенные строки: неверные, а у одного вопроса — и верный
-          hit={got.filter((a) => got.length === 1 || !right(w, a)).map((a) => ps.indexOf(a.p))}
+          hit={hits(got, (a) => right(w, a), ps)}
         />
       ),
       note: note(w, got, phrase?.word?.text),

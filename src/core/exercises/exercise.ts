@@ -40,6 +40,9 @@ export type Exercise<A = never, W extends Word = Noun> = {
   use?(all: Word[], themes: Theme[]): void
 }
 
+// подачи упражнения о форме глагола с вопросом показа (спряжение, Imperativ): основная, во фразе, все лица, письмом, голосом
+export const FORM_HOWS: How[] = ['word', 'phrase', 'board', 'word+write', 'phrase+write', 'word+speak', 'phrase+speak']
+
 // основная подача с вопросом: повторы ошибок и первая в повторах (у входа знакомство — только у новой)
 export const quiz = (ex: Pick<AnyExercise, 'hows'>): How => ex.hows.find((h) => askOf(h) !== 'intro')!
 

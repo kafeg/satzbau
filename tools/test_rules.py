@@ -103,6 +103,19 @@ class Guard(unittest.TestCase):
             rule(rules, 'pres-2s')['when']['person'] = '4s'
         self.assertIn('rule-schema', run(m))
 
+    def test_imperative_needs_imp_condition_and_title(self):
+        def m(rules, stats, sources):
+            rule(rules, 'imp-du')['when'] = {'person': '2s'}
+        self.assertIn('rule-schema', run(m))
+        def m2(rules, stats, sources):
+            del rule(rules, 'imp-ihr')['title']
+        self.assertIn('rule-schema', run(m2))
+
+    def test_umlaut_only_with_du(self):
+        def m(rules, stats, sources):
+            rule(rules, 'imp-ihr')['when']['umlaut'] = True
+        self.assertIn('rule-schema', run(m))
+
     def test_unknown_plural_type(self):
         def m(rules, stats, sources):
             rule(rules, 'pl-ung')['then'] = {'plural': '-en'}
@@ -250,6 +263,45 @@ class PresentChoice(unittest.TestCase):
     def test_noun_has_no_present(self):
         rules, stats, heads, _ = REAL
         self.assertIsNone(hints.hint({'lemma': 'Tisch', 'gender': ['m'], 'plural': ['Tische']}, 'pres:2s', rules, stats, heads))
+
+
+class ImperativeChoice(unittest.TestCase):
+    """Imperativ: подсказка по лицу (imp:du) — отношение к форме Präsens."""
+    def hint(self, lemma, pres, imp, p):
+        rules, stats, heads, _ = REAL
+        w = {'lemma': lemma, 'pres': [[x] for x in pres], 'imp': imp}
+        return hints.hint(w, f'imp:{p}', rules, stats, heads)
+
+    FAHREN = ('fahren', ['fahre', 'fährst', 'fährt', 'fahren', 'fahrt', 'fahren'], [['fahr', 'fahre'], ['fahrt'], ['fahren Sie']])
+    GEBEN = ('geben', ['gebe', 'gibst', 'gibt', 'geben', 'gebt', 'geben'], [['gib'], ['gebt'], ['geben Sie']])
+
+    def test_du_without_st_keeps_e_to_i(self):
+        self.assertEqual(self.hint(*self.GEBEN, 'du'), {'rule': 'imp-du', 'ok': True, 'head': None})
+        for lemma, pres, imp in (('lesen', ['lese', 'liest', 'liest', 'lesen', 'lest', 'lesen'], 'lies'),
+                                 ('arbeiten', ['arbeite', 'arbeitest', 'arbeitet', 'arbeiten', 'arbeitet', 'arbeiten'], 'arbeite'),
+                                 ('sammeln', ['sammle', 'sammelst', 'sammelt', 'sammeln', 'sammelt', 'sammeln'], 'sammle'),
+                                 ('aufstehen', ['stehe auf', 'stehst auf', 'steht auf', 'stehen auf', 'steht auf', 'stehen auf'], 'steh auf')):
+            self.assertEqual(self.hint(lemma, pres, [[imp], [pres[4]], ['x']], 'du'), {'rule': 'imp-du', 'ok': True, 'head': None}, lemma)
+
+    def test_umlaut_goes_away(self):
+        self.assertEqual(self.hint(*self.FAHREN, 'du'), {'rule': 'imp-du-umlaut', 'ok': True, 'head': None})
+        # ü, которое есть и у ich (überfahre), не умлаут Präsens
+        self.assertEqual(self.hint('überholen', ['überhole', 'überholst', 'überholt', 'überholen', 'überholt', 'überholen'],
+                                   [['überhol'], ['überholt'], ['überholen Sie']], 'du')['rule'], 'imp-du')
+
+    def test_ihr_and_sie(self):
+        self.assertEqual(self.hint(*self.FAHREN, 'ihr'), {'rule': 'imp-ihr', 'ok': True, 'head': None})
+        self.assertEqual(self.hint(*self.FAHREN, 'Sie'), {'rule': 'imp-sie', 'ok': True, 'head': None})
+        self.assertTrue(self.hint('aufstehen', ['stehe auf', 'stehst auf', 'steht auf', 'stehen auf', 'steht auf', 'stehen auf'],
+                                  [['steh auf'], ['steht auf'], ['stehen Sie auf']], 'Sie')['ok'])
+
+    def test_exceptions_named_by_sources(self):
+        self.assertFalse(self.hint('sein', ['bin', 'bist', 'ist', 'sind', 'seid', 'sind'], [['sei'], ['seid'], ['seien Sie']], 'du')['ok'])
+        self.assertFalse(self.hint('sein', ['bin', 'bist', 'ist', 'sind', 'seid', 'sind'], [['sei'], ['seid'], ['seien Sie']], 'Sie')['ok'])
+        self.assertFalse(self.hint('werden', ['werde', 'wirst', 'wird', 'werden', 'werdet', 'werden'], [['werde'], ['werdet'], ['werden Sie']], 'du')['ok'])
+
+    def test_no_imperative_no_hint(self):
+        self.assertIsNone(self.hint('können', ['kann', 'kannst', 'kann', 'können', 'könnt', 'können'], [[], [], []], 'du'))
 
 
 if __name__ == '__main__':

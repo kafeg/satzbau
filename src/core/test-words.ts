@@ -35,15 +35,21 @@ export const verb = (lemma: string, pres: string[], past: string, pp: string, ex
   ...extra,
 })
 
-export const FAHREN = verb('fahren', ['fahre', 'fährst', 'fährt', 'fahren', 'fahrt', 'fahren'], 'fuhr', 'gefahren')
+export const FAHREN = verb('fahren', ['fahre', 'fährst', 'fährt', 'fahren', 'fahrt', 'fahren'], 'fuhr', 'gefahren', {
+  imp: [['fahr', 'fahre'], ['fahrt'], ['fahren Sie']],
+})
 export const LERNEN = verb('lernen', ['lerne', 'lernst', 'lernt', 'lernen', 'lernt', 'lernen'], 'lernte', 'gelernt')
-export const SEIN = verb('sein', ['bin', 'bist', 'ist', 'sind', 'seid', 'sind'], 'war', 'gewesen')
+export const SEIN = verb('sein', ['bin', 'bist', 'ist', 'sind', 'seid', 'sind'], 'war', 'gewesen', { imp: [['sei'], ['seid'], ['seien Sie']] })
 export const HABEN = verb('haben', ['habe', 'hast', 'hat', 'haben', 'habt', 'haben'], 'hatte', 'gehabt')
 export const KOENNEN = verb('können', ['kann', 'kannst', 'kann', 'können', 'könnt', 'können'], 'konnte', 'gekonnt')
-export const AUFSTEHEN = verb('aufstehen', ['stehe auf', 'stehst auf', 'steht auf', 'stehen auf', 'steht auf', 'stehen auf'], 'stand auf', 'aufgestanden')
-export const BACKEN = verb('backen', ['backe', 'backst/bäckst', 'backt/bäckt', 'backen', 'backt', 'backen'], 'backte', 'gebacken')
+export const AUFSTEHEN = verb('aufstehen', ['stehe auf', 'stehst auf', 'steht auf', 'stehen auf', 'steht auf', 'stehen auf'], 'stand auf', 'aufgestanden', {
+  imp: [['steh auf', 'stehe auf'], ['steht auf'], ['stehen Sie auf']],
+})
+export const BACKEN = verb('backen', ['backe', 'backst/bäckst', 'backt/bäckt', 'backen', 'backt', 'backen'], 'backte', 'gebacken', {
+  imp: [['back', 'backe'], ['backt'], ['backen Sie']],
+})
 export const BRINGEN = verb('bringen', ['bringe', 'bringst', 'bringt', 'bringen', 'bringt', 'bringen'], 'brachte', 'gebracht')
-export const GEBEN = verb('geben', ['gebe', 'gibst', 'gibt', 'geben', 'gebt', 'geben'], 'gab', 'gegeben')
+export const GEBEN = verb('geben', ['gebe', 'gibst', 'gibt', 'geben', 'gebt', 'geben'], 'gab', 'gegeben', { imp: [['gib'], ['gebt'], ['geben Sie']] })
 export const GEHEN = verb('gehen', ['gehe', 'gehst', 'geht', 'gehen', 'geht', 'gehen'], 'ging', 'gegangen')
 
 // клетка правила (rule — файл cells/<rule>.yaml): по фразе t:0, t:1… на каждое слово курса из words

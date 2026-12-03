@@ -555,7 +555,7 @@ SQLite, собирается `tools/build.py` из текста, в git не х�
 | `rules` | id, field, value, text, n, ok (доля на словаре), sources — `docs/rules.md` |
 | `hints` | word_id, field, rule_id, ok (верно ли правило для слова), head — подсказка по полю слова |
 | `clozes` | word_id, field, sentence, gap, part — фраза для подачи «во фразе» (`docs/app.md`, «Подача»); part — вторая часть рамки у глагола (приставка, инфинитив модального) или NULL |
-| `examples` | word_id, field (sg, pl, pres:2s), sentence, i, also — пример в разборе (`tools/examples.py`, `docs/app.md`, «Экран ответа») |
+| `examples` | word_id, field (sg, pl, pres:2s, imp:du), sentence, i, also — пример в разборе (`tools/examples.py`, `docs/app.md`, «Экран ответа») |
 
 Рядом пишется сжатая копия `build/satzbau.sqlite.gz` — её и качает приложение (22,6 МБ → 8,9 МБ: 3857 слов, 55 879 фраз)
 и распаковывает `DecompressionStream`. Читает базу один модуль `src/store/db.ts` через sql.js:
@@ -649,7 +649,10 @@ Perfekt. Самая частая подача в таких курсах — в�
 22. **Модальные глаголы и отделяемые приставки** в спряжении (`docs/ex-conj.md`) — сделан: у отделяемых «во фразе» —
     пропуск основой, приставка в конце подчёркнута, кнопки без приставки; у модальных метка «как у модальных: ich и er —
     одна форма» и инфинитив в конце фразы подчёркнут; möchten — своя запись A1 из Konjunktiv II у mögen (`srcs.KJ2`).
-23. **Imperativ** — поле `imp` уже в данных (du, ihr, Sie).
+23. **Imperativ** (`docs/ex-imp.md`) — сделан: своё упражнение, карточка — глагол, вопрос — кому (du, ihr, Sie); строка
+    вопроса с пропуском («du: ___ auf!», «Sie: ___ Sie!»), кнопки — глагол трёх лиц и Präsens du; правила — отношение к
+    форме Präsens (`rules/imp.yaml`: du без -st, умлаут уходит, ihr как Präsens, Sie — инфинитив + Sie); фраза — с
+    Imperativ первым в предложении, кому — над фразой.
 24. **Perfekt**: Partizip II (ввод) и haben или sein (`aux`) — поля уже в данных; отбор фраз под Perfekt
     — квотой в «прочих» у `tools/import_sentences.py` (фразы перегоняются без потери решений).
 

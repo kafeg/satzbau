@@ -28,11 +28,13 @@ export type View<A = never, W extends Word = Word> = {
   gloss?(w: W): string | null
   // что в строке над словом: у рода — артикль после ответа (тот, что выбран, если он тоже верен), у множественного — сразу
   art(w: W, given: A | null): Tone | null
-  // строка вопроса под словом: «die …?», «du …?»; null — нет
-  ask(w: W, q?: string): string | null
+  // строка вопроса под словом: «die …?», «du …?», у Imperativ — с пропуском («du: ___ auf!»), после ответа (given) в нём
+  // ответ; null — нет
+  ask(w: W, q?: string, given?: A | null): ReactNode
   // подача «во фразе», если она есть у упражнения: цвет ответа в пропуске после ответа; cue — какое слово
-  // спрашиваем, под фразой («der Hund»), если его не видно во фразе
-  phrase?: { fill(w: W, given: A): Tone; cue(w: W): string | null }
+  // спрашиваем, под фразой («der Hund»), если его не видно во фразе; who — строка над фразой, если по фразе не видно
+  // вопроса показа (у Imperativ — кому: du, ihr)
+  phrase?: { fill(w: W, given: A): Tone; cue(w: W): string | null; who?(w: W, q?: string): string | null }
   // раскладка, если она есть у упражнения: заголовок (null — карточка слова), метка «повтор · 6 слов», где ответ
   // относительно строки, подпись строки, мелкая строка под ней (перевод: омонимы Band, See, Leiter) и текст для озвучки
   board?: { title: string | null; tag(n: number): string; place: Place; row(w: W, q?: string): string; sub(w: W): string | null; said(w: W, q?: string): string }

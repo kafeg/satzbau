@@ -10,7 +10,7 @@ import glob, json, os
 
 import yaml
 
-from srcs import PERSONS, ROOT
+from srcs import IMP, PERSONS, ROOT
 from checks.verbs import verb_class
 
 ARTICLE = {'m': 'der', 'f': 'die', 'n': 'das'}
@@ -73,11 +73,69 @@ def _pres(p):
     return get
 
 
+# Imperativ по лицу: правило — отношение к основным формам Präsens (imp-du: du без -st), значение слова — основная форма
+# Imperativ лица и формы Präsens, с которыми её сравнивают; без формы лица или нужных форм Präsens — None
+IMP_CLAIMS = ('-st', 'umlaut', 'pres', 'inf')
+DE_UML = {'ä': 'a', 'ö': 'o', 'ü': 'u'}
+
+
+def _imp(p):
+    def get(w):
+        imp, pres = w.get('imp'), w.get('pres')
+        if not imp or not imp[IMP.index(p)] or not pres or not all(pres[i] for i in (0, 1, 2, 4, 5)):
+            return None
+        return {'imp': imp[IMP.index(p)][0], 'pres': [x[0] if x else '' for x in pres]}
+    return get
+
+
+def _first(x):
+    return x.split(' ')[0]
+
+
+def du_stem(pres):
+    """Основа Imperativ du из форм Präsens: du без -st; где du = er (основа на s, ß, z, x: liest), — без -t;
+    arbeitest (er arbeitet) → arbeit."""
+    d, er = _first(pres[1]), _first(pres[2])
+    return d[:-1] if d == er else d[:-3] if d.endswith('est') and er.endswith('et') else d[:-2]
+
+
+def plain(stem, ich):
+    """Основа без умлаута, которого нет у ich на том же месте: fähr (ich fahre) → fahr; über- не трогает."""
+    return ''.join(ich[i] if DE_UML.get(c) == ich[i:i + 1] else c for i, c in enumerate(stem))
+
+
+def umlauted(pres):
+    """У du Präsens умлаут, которого нет у ich: fährst, läufst, stößt."""
+    s = du_stem(pres)
+    return plain(s, _first(pres[0])) != s
+
+
+def du_forms(stem):
+    """Imperativ du по основе: без и с -e; у -el, -er e основы может выпасть (sammle)."""
+    out = {stem, stem + 'e'}
+    if stem.endswith(('el', 'er')):
+        out.add(stem[:-2] + stem[-1] + 'e')
+    return out
+
+
+def imp_holds(claim, v):
+    """Верно ли правило Imperativ для значения слова v (_imp)."""
+    pres, f = v['pres'], v['imp']
+    if claim == '-st':
+        return _first(f) in du_forms(du_stem(pres))
+    if claim == 'umlaut':
+        return _first(f) in du_forms(plain(du_stem(pres), _first(pres[0])))
+    if claim == 'pres':
+        return f == pres[4]
+    head, *rest = pres[5].split(' ')
+    return f == ' '.join([head, 'Sie', *rest])
+
+
 # поле → значения, которые правило может утверждать; head — «как у последней части сложного слова»
-FIELDS = {'gender': {'m', 'f', 'n', 'head'}, 'plural': {*PLURAL, 'head'}, 'pres': set(ENDINGS)}
+FIELDS = {'gender': {'m', 'f', 'n', 'head'}, 'plural': {*PLURAL, 'head'}, 'pres': set(ENDINGS), 'imp': set(IMP_CLAIMS)}
 # имя подсказки → значение у слова (то, что учим); у множественного — тип первой формы, у Präsens — форма лица
 TRUTH = {'gender': lambda w: (w.get('gender') or [None])[0], 'plural': _plural,
-         **{f'pres:{p}': _pres(p) for p in PERSONS}}
+         **{f'pres:{p}': _pres(p) for p in PERSONS}, **{f'imp:{p}': _imp(p) for p in IMP}}
 # подсказки слова: у Präsens по одной на лицо
 NAMES = tuple(TRUTH)
 HEAD_TEXT = {'gender': 'род последней части', 'plural': 'множественное как у последней части'}
@@ -89,7 +147,9 @@ def base(name):
 
 
 def holds(name, claim, value):
-    """Верно ли правило для слова: окончание — форма им кончается (liest → -t), остальное — равенство."""
+    """Верно ли правило для слова: окончание — форма им кончается (liest → -t), Imperativ — imp_holds, остальное — равенство."""
+    if base(name) == 'imp':
+        return imp_holds(claim, value)
     return value.endswith(claim[1:]) if base(name) == 'pres' else value == claim
 
 
@@ -116,8 +176,11 @@ def share(stats, rid):
 
 def applies(rule, word, name=None):
     """word — lemma и gender. Условие gender (род слова из списка) — само или добавка к suffix или list;
-    person — правило о лице подсказки name (pres:2s)."""
+    person — правило о лице подсказки name (pres:2s); imp — Imperativ лица (imp:du), umlaut — у du Präsens умлаут, которого нет у ich."""
     w, lemma = rule['when'], word['lemma']
+    if 'imp' in w:
+        v = TRUTH.get(name, lambda _: None)(word) if name == f'imp:{w["imp"]}' else None
+        return v is not None and (not w.get('umlaut') or umlauted(v['pres']))
     if 'person' in w:
         return name == f'pres:{w["person"]}' and stem_ends(lemma, w.get('stem'))
     if 'gender' in w and TRUTH['gender'](word) not in w['gender']:
@@ -152,6 +215,8 @@ def head_of(lemma, name, value, heads):
 def text(rule):
     f, v = field(rule)
     w = rule['when']
+    if f == 'imp':
+        return rule['title']
     if v == 'head':
         return HEAD_TEXT[f]
     shown = ARTICLE[v] if f == 'gender' else v

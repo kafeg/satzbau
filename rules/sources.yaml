@@ -81,3 +81,9 @@ en-wb-prepositions:
 en-wp-declension:
   url: https://en.wikipedia.org/wiki/German_declension
   license: CC BY-SA 4.0
+de-wp-imperativ:
+  url: https://de.wikipedia.org/wiki/Imperativ_(Modus)
+  license: CC BY-SA 4.0
+en-wp-verbs:
+  url: https://en.wikipedia.org/wiki/German_verbs
+  license: CC BY-SA 4.0

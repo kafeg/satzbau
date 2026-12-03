@@ -157,13 +157,13 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
   ) : intro ? (
     <WordPrompt lemma={view.title(w)} ru={w.ru} art={view.art(w, null)} ask={null} />
   ) : cloze ? (
-    <PhrasePrompt cloze={cloze} fill={mine === null ? null : view.phrase!.fill(w, mine)} cue={view.phrase!.cue(w)} />
+    <PhrasePrompt cloze={cloze} fill={mine === null ? null : view.phrase!.fill(w, mine)} cue={view.phrase!.cue(w)} who={view.phrase!.who?.(w, card.q)} />
   ) : ask === 'ru' ? (
     <RuPrompt ru={w.ru ?? ''} />
   ) : ask === 'listen' && !given ? (
     <ListenPrompt key={lesson.i} text={view.said(w, null)} />
   ) : (
-    <WordPrompt lemma={view.title(w)} ru={given || !view.gloss ? w.ru : view.gloss(w)} art={view.art(w, mine)} ask={view.ask(w, card.q)} strong={!!card.q} />
+    <WordPrompt lemma={view.title(w)} ru={given || !view.gloss ? w.ru : view.gloss(w)} art={view.art(w, mine)} ask={view.ask(w, card.q, mine)} strong={!!card.q} />
   )
   const facts = intro ? view.facts(w, [], card.q, step.how) : null
 

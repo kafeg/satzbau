@@ -5,7 +5,7 @@
 
 Пишет:
   evidence/rules.jsonl — по правилу: сколько слов `dewikt` оно касается и у скольких совпало поле (род и
-                         тип множественного — у существительных, окончание Präsens по лицу — у глаголов);
+                         тип множественного — у существительных, окончание Präsens и Imperativ по лицу — у глаголов);
   evidence/heads.jsonl — у слов базы последняя часть сложного слова по `dewikt` и `enwikt`, её род и тип
                          множественного.
 Нужны data/raw (tools/fetch.py). Выписки в git: verify.py и build.py работают по ним без сети.
@@ -16,7 +16,7 @@ import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import srcs  # noqa: E402
-from hints import PERSONS, TRUTH, applies, field, holds, plural_type, stem_ends  # noqa: E402
+from hints import IMP, PERSONS, TRUTH, applies, field, holds, plural_type, stem_ends  # noqa: E402
 
 ROOT = srcs.ROOT
 # «Determinativkompositum aus … und X»: X — последняя часть; служебные слова разбора — не она
@@ -57,12 +57,15 @@ def main():
     plurals, compounds, de_heads = {}, [], {}
     # основная форма лица у глаголов словаря, без приставки: по ней доля правил окончаний
     pres = {p: {} for p in PERSONS}
+    # глаголы словаря с формами Präsens и Imperativ (первая запись леммы): по ним доля правил Imperativ
+    verbs = {}
     for r in srcs.jsonl(srcs.raw('dewikt.jsonl.gz')):
         if r.get('pos') == 'verb' and 'form-of' not in (r.get('tags') or []):
             v = srcs.verb_forms(r, 'dewikt')
             for p in PERSONS:
                 if v['pres'][p] and r['word'] not in pres[p]:
                     pres[p][r['word']] = v['pres'][p][0].split()[0]
+            verbs.setdefault(r['word'], {'lemma': r['word'], 'pres': [v['pres'][p] for p in PERSONS], 'imp': [v['imp'][k] for k in IMP]})
             continue
         if r.get('pos') != 'noun' or 'form-of' in (r.get('tags') or []):
             continue
@@ -91,7 +94,10 @@ def main():
     with open(os.path.join(ROOT, 'evidence', 'rules.jsonl'), 'w', encoding='utf-8') as f:
         for rule in rs:
             name, claim = field(rule)
-            if 'person' in rule['when']:
+            if 'imp' in rule['when']:
+                hit = [TRUTH[f'imp:{rule["when"]["imp"]}'](v) for v in verbs.values() if applies(rule, v, f'imp:{rule["when"]["imp"]}')]
+                n, ok = len(hit), sum(holds('imp', claim, x) for x in hit)
+            elif 'person' in rule['when']:
                 forms = [x for v, x in pres[rule['when']['person']].items() if stem_ends(v, rule['when'].get('stem'))]
                 n, ok = len(forms), sum(holds('pres', claim, x) for x in forms)
             elif 'head' in rule['when']:

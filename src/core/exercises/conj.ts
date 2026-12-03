@@ -3,7 +3,7 @@ import { type Last } from '../srs.ts'
 import { same } from '../text.ts'
 import { askOf, type How, speaks, type Verb, type Word } from '../types.ts'
 import { PERSONS, type Person, at, gapForm, infinitive, isPerson, persons, presForms, verbClass, withPronoun } from '../verb.ts'
-import type { Exercise } from './exercise.ts'
+import { type Exercise, FORM_HOWS } from './exercise.ts'
 
 // ответ: лицо и выбранная форма
 export type Conj = { p: Person; f: string }
@@ -71,7 +71,7 @@ export const conj: Exercise<Conj, Verb> = {
   fits: (w: Word): w is Verb => w.pos === 'verb' && persons(w).length > 0 && !('conj' in w.skip),
   check: right,
   key: (a) => `${a.p}:${a.f}`,
-  hows: ['word', 'phrase', 'board', 'word+write', 'phrase+write', 'word+speak', 'phrase+speak'],
+  hows: FORM_HOWS,
   // без вопроса показа (лицо ещё не выбрано) — все формы: есть ли что писать
   written: (w, q, how) => (q ? w.pres[at(q as Person)]! : presForms(w)).map((f) => (phrased(w, how) ? gapForm(w, f) : f)),
   read,

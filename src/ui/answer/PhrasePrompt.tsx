@@ -4,7 +4,8 @@ import { around } from '../../core/text.ts'
 import type { Cloze } from '../../core/types.ts'
 import { Art, type Tone } from './Art.tsx'
 
-export function PhrasePrompt({ cloze, fill, cue }: { cloze: Cloze; fill: Tone | null; cue: string | null }) {
+// who — строка над фразой (кому: du, ihr), если по фразе вопрос не виден
+export function PhrasePrompt({ cloze, fill, cue, who }: { cloze: Cloze; fill: Tone | null; cue: string | null; who?: string | null }) {
   const [a, gap, rest] = around(cloze.de, cloze.gap.text, cloze.gap.nth)
   // слово ищем после пропуска: его номер среди одинаковых токенов считался от начала фразы
   let before = 0
@@ -12,7 +13,7 @@ export function PhrasePrompt({ cloze, fill, cue }: { cloze: Cloze; fill: Tone | 
   const [b, w, c] = cloze.word ? around(rest, cloze.word.text, cloze.word.nth - before) : [rest, '', '']
   return (
     <>
-      <div className="art-line" />
+      <div className="art-line">{who && <span className="who mono">{who}</span>}</div>
       <div className="phrase">
         {a}
         {/* до ответа в пропуске нет ответа даже в разметке: его прочли бы экранный диктор и копирование */}

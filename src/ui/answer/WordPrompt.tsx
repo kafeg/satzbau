@@ -1,11 +1,12 @@
 // Карточка задания (docs/app.md, «Экран ответа»): строка артикля над словом занята всегда — слово не сдвигается.
 // Длинное слово не рвётся посередине: шрифт мельче по длине (fit).
+import type { ReactNode } from 'react'
 import { Art, type Tone } from './Art.tsx'
 import { fit } from './fit.ts'
 
 // lemma — слово, как его учат (View.title: у возвратного глагола «sich freuen»); strong — строка вопроса и есть вопрос
 // показа (лицо у спряжения: «du …?»), она крупно; без него — подсказка о слове («die …?»)
-type Props = { lemma: string; ru: string | null; art: Tone | null; ask: string | null; strong?: boolean }
+type Props = { lemma: string; ru: string | null; art: Tone | null; ask: ReactNode; strong?: boolean }
 
 export function WordPrompt({ lemma, ru, art, ask, strong }: Props) {
   return (

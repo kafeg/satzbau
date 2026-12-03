@@ -654,26 +654,29 @@ button.exr:not(:disabled):active {
   max-height: calc(100dvh - 2 * var(--s4) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
 }
 
-/* подача «во фразе» */
+/* подача «во фразе»; пропуск и ответ в нём — так же в строке вопроса Imperativ («du: ___ auf!») */
 .phrase {
   font-size: 26px;
   font-weight: 600;
   line-height: 1.35;
 }
 
-.phrase .gap {
+.phrase .gap,
+.ask .gap {
   display: inline-block;
   min-width: 2.4em;
   border-bottom: 3px solid var(--text-2);
   color: transparent;
 }
 
-.phrase .art {
+.phrase .art,
+.ask .art {
   font-size: 0.85em;
   vertical-align: 2px;
 }
 
-.phrase u {
+.phrase u,
+.ask u {
   text-decoration-thickness: 2px;
   text-underline-offset: 5px;
 }
@@ -929,6 +932,11 @@ button.exr:not(:disabled):active {
   animation: sheet-in 0.15s ease-out;
 }
 
+/* над фразой — кому, если по фразе не видно (Imperativ: du, ihr) */
+.art-line .who {
+  color: var(--text-2);
+}
+
 .ru {
   margin-top: var(--s2);
   font-size: var(--fs-card);
@@ -1158,7 +1166,8 @@ button.exr:not(:disabled):active {
 }
 
 /* ответ в пропуске фразы появляется так же, как артикль над словом */
-.phrase .art {
+.phrase .art,
+.ask .art {
   animation: sheet-in 0.15s ease-out;
 }
 
@@ -1166,6 +1175,7 @@ button.exr:not(:disabled):active {
   .sheet,
   .art-line .art,
   .phrase .art,
+  .ask .art,
   .choice.me.bad,
   .brow .art {
     animation: none;

@@ -9,7 +9,7 @@ import collections, json, urllib.parse
 import hints
 
 ALLOWED = ('wikipedia.org', 'wikibooks.org', 'wiktionary.org')
-WHEN = {'suffix', 'list', 'head', 'person'}
+WHEN = {'suffix', 'list', 'head', 'person', 'imp'}
 
 
 def check_rules(words, errors, warnings):
@@ -29,7 +29,7 @@ def check_rules(words, errors, warnings):
         f, v = next(iter(then.items()), (None, None))
         when = r.get('when', {})
         main, extra = set(when) & WHEN, set(when) - WHEN
-        if extra - {'gender', 'stem'} or len(main) > 1 or not when or ('gender' in when and ('head' in main or f == 'gender')):
+        if extra - {'gender', 'stem', 'umlaut'} or len(main) > 1 or not when or ('gender' in when and ('head' in main or f == 'gender')):
             errors['rule-schema'].append(f'{rid}: условие {when} — одно из {sorted(WHEN)}; gender — само или с suffix/list, не для рода')
         elif 'gender' in when and (not isinstance(when['gender'], list) or not when['gender'] or set(when['gender']) - set(hints.ARTICLE)):
             errors['rule-schema'].append(f'{rid}: gender {when["gender"]} — непустой список из {sorted(hints.ARTICLE)}')
@@ -39,6 +39,10 @@ def check_rules(words, errors, warnings):
             errors['rule-schema'].append(f'{rid}: «как у последней части» — только с условием head')
         if ('person' in when) != (f == 'pres') or 'person' in when and when['person'] not in hints.PERSONS:
             errors['rule-schema'].append(f'{rid}: окончание Präsens (pres) — только с условием person из {hints.PERSONS}')
+        if ('imp' in when) != (f == 'imp') or 'imp' in when and (when['imp'] not in hints.IMP or not r.get('title')):
+            errors['rule-schema'].append(f'{rid}: Imperativ (imp) — только с условием imp из {hints.IMP} и с title')
+        if 'umlaut' in when and (when.get('imp') != 'du' or when['umlaut'] is not True):
+            errors['rule-schema'].append(f'{rid}: umlaut: true — только с imp: du')
         if 'stem' in when and ('person' not in when or not isinstance(when['stem'], list) or not when['stem']):
             errors['rule-schema'].append(f'{rid}: stem — непустой список букв, только с person')
         if 'list' in r.get('when', {}) and not r.get('title'):

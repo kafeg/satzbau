@@ -1,5 +1,5 @@
 // Прогон ученика на 120 дней по настоящей базе и ядру урока (сначала `npm run data`). Проверяет подачи,
-// урок, повторы и перенос журнала у всех упражнений (слова, алфавит, род, множественное, спряжение, nicht или kein); и что глаголы в базе не меняют
+// урок, повторы и перенос журнала у всех упражнений (слова, алфавит, род, множественное, спряжение, Imperativ, nicht или kein); и что глаголы в базе не меняют
 // уроки упражнений на существительные.
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
@@ -12,6 +12,7 @@ import { answerOf as cellOf, frameOf, rightOf } from './core/cell.ts'
 import { ANSWERS } from './core/exercises/neg.ts'
 import { ENDINGS } from './core/exercises/adj.ts'
 import { ORDER } from './core/exercises/gender.ts'
+import { type ImpPerson, impOptions, right as impRight } from './core/exercises/imp.ts'
 import { right as plRight, typesFor, plural as plEx } from './core/exercises/plural.ts'
 import { words as wordsEx } from './core/exercises/words.ts'
 import { type Card, type Question, type Step, arrange, build, fieldOf, freshToday, overview, questions, results, steps, varyOf } from './core/lesson.ts'
@@ -43,6 +44,10 @@ function reply({ card: c, q }: Question, ok: boolean, how: How): unknown {
   if (c.ex.id === 'conj' && w.pos === 'verb') {
     const mine = w.pres[at(q as Person)]!
     return { p: q, f: ok ? mine[0] : (presForms(w).find((f) => !mine.includes(f)) ?? mine[0]) }
+  }
+  if (c.ex.id === 'imp' && w.pos === 'verb') {
+    const f = impOptions(w).find((x) => impRight(w, { p: q as ImpPerson, f: x }) === ok) ?? impOptions(w)[0]!
+    return { p: q, f }
   }
   // алфавит: неверно — первый вариант не той буквы (на слух другой; у названия — похожее название)
   if (c.ex.id === 'alphabet' && w.pos === 'letter') return answerOf(q!, ok ? w.lemma : q === NAME ? w.like[0]! : w.near[0]!)
@@ -129,12 +134,12 @@ function simulate(data: Data, exercises: AnyExercise[] = EXERCISES, set: Pick<Pr
           const [c] = s.cards
           if (s.cards.some((x) => x.fresh) && s.how !== c!.ex.hows[0]) issues.push(`d${d}: новое не основной подачей (${s.how})`)
           if (askOf(s.how) === 'phrase' && !data.cloze(c!.word.id, fieldOf(c!))) issues.push(`d${d}: phrase без фразы`)
-          if (c!.ex.id === 'conj' && !c!.q) issues.push(`d${d}: у спряжения нет лица`)
+          if ((c!.ex.id === 'conj' || c!.ex.id === 'imp') && !c!.q) issues.push(`d${d}: у ${c!.ex.id} нет лица`)
           // nicht или kein: фраза — из слов, прошедших вход (или та же после ошибки)
           if (c!.ex.id === 'neg' && !c!.open?.includes(c!.q!) && !journal.some((a) => a.ex === 'neg' && a.word === c!.word.id && !a.ok && a.given.startsWith(`${c!.q}|`)))
             issues.push(`d${d}: фраза ${c!.q} не из пройденных слов`)
           const words6 = s.cards.length === 6 && s.cards.every((x) => x.ex.id === 'gender')
-          const persons = s.cards.length === 1 && c!.ex.id === 'conj'
+          const persons = s.cards.length === 1 && !!c!.ex.asks
           if (s.how === 'board' && !words6 && !persons) issues.push(`d${d}: раскладка не из шести повторов рода и не «все лица»`)
           if (s.how !== 'board' && s.cards.length !== 1) issues.push(`d${d}: шаг ${s.how} из ${s.cards.length} карточек`)
         }
@@ -208,14 +213,13 @@ test('ученик 120 дней', async () => {
     const n = mine.reduce((a, [, v]) => a + v, 0)
     console.log(ex.id, n, mine.map(([k, v]) => `${k.split(' ')[1]} ${Math.round((100 * v) / n)}%`).join(', '))
   }
-  expect(journal.some((a) => a.ex === 'conj' && a.how === 'board')).toBe(true)
-  expect(journal.some((a) => a.ex === 'conj' && a.how === 'phrase')).toBe(true)
-  for (const ex of ['plural', 'conj']) for (const how of ['word+write', 'phrase+write', 'word+speak', 'phrase+speak']) expect(journal.some((a) => a.ex === ex && a.how === how), `${ex} ${how}`).toBe(true)
+  for (const ex of ['conj', 'imp']) for (const how of ['board', 'phrase']) expect(journal.some((a) => a.ex === ex && a.how === how), `${ex} ${how}`).toBe(true)
+  for (const ex of ['plural', 'conj', 'imp']) for (const how of ['word+write', 'phrase+write', 'word+speak', 'phrase+speak']) expect(journal.some((a) => a.ex === ex && a.how === how), `${ex} ${how}`).toBe(true)
   // Museum → Museen: форма вне типов, во «Множественном» не спрашивается
   expect(journal.some((a) => a.ex === 'plural' && a.word === 'n:Museum')).toBe(false)
-  // после ошибки спряжения следующий ответ карточки — то же лицо
+  // после ошибки спряжения и Imperativ следующий ответ карточки — то же лицо
   const byCard = new Map<string, Answer[]>()
-  for (const a of journal.filter((x) => x.ex === 'conj')) byCard.set(a.word, [...(byCard.get(a.word) ?? []), a])
+  for (const a of journal.filter((x) => x.ex === 'conj' || x.ex === 'imp')) byCard.set(`${a.ex} ${a.word}`, [...(byCard.get(`${a.ex} ${a.word}`) ?? []), a])
   for (const xs of byCard.values())
     for (let i = 1; i < xs.length; i++)
       if (!xs[i - 1]!.ok && xs[i]!.how !== 'board') expect(xs[i]!.given.split(':')[0], xs[i]!.word).toBe(xs[i - 1]!.given.split(/[: ]/)[0])

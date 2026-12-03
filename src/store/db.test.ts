@@ -5,6 +5,7 @@ import initSqlJs from 'sql.js'
 import { beforeAll, expect, test } from 'vitest'
 import { conj } from '../core/exercises/conj.ts'
 import { gender } from '../core/exercises/gender.ts'
+import { IMP, imp } from '../core/exercises/imp.ts'
 import { EXERCISES } from '../core/exercises/index.ts'
 import { parse, plural, typeLabel } from '../core/exercises/plural.ts'
 import { words } from '../core/exercises/words.ts'
@@ -268,6 +269,28 @@ test('фраза для пропуска по лицу: пропуск — фо�
   expect(data.cloze('v:fahren', 'pres:2s')).not.toBeNull()
   expect(data.cloze('v:aufstehen', 'pres:2s')).toMatchObject({ gap: { text: 'stehst' }, word: { text: 'auf' } })
   expect(data.cloze('v:müssen', 'pres:2s')?.word?.text).toBe('gehen')
+})
+
+test('фраза для пропуска Imperativ: пропуск — глагол этого лица первым в предложении, у Sie за ним Sie, у отделяемого — приставка', () => {
+  let n = 0
+  for (const w of courseVerbs().filter(imp.fits)) {
+    for (const p of IMP) {
+      const c = data.cloze(w.id, `imp:${p}`)
+      if (!c) continue
+      n++
+      expect(w.imp[IMP.indexOf(p)]!.map((x) => x.split(' ')[0]!.toLowerCase()), `${w.id} ${p}: ${c.de}`).toContain(c.gap.text.toLowerCase())
+      const [a, , b] = around(c.de, c.gap.text, c.gap.nth)
+      const head = a.replace(/[„“"«»–-]\s*$/, '').trim()
+      expect(head === '' || /([.!?:;]|bitte)$/i.test(head), `${w.id} ${p}: ${c.de}`).toBe(true)
+      expect(c.de.trim().endsWith('?'), c.de).toBe(false)
+      if (p === 'Sie') expect(b.trim().split(/[\s,.!?]+/)[0], c.de).toBe('Sie')
+      if (w.sep) expect(c.word?.text, `${w.id} ${p}: ${c.de}`).toBe(w.imp[0]![0]!.split(' ').slice(1).join(' '))
+      else expect(c.word).toBeNull()
+    }
+  }
+  expect(n).toBeGreaterThan(1000)
+  expect(data.cloze('v:aufstehen', 'imp:ihr')).toMatchObject({ gap: { text: 'Steht' }, word: { text: 'auf' } })
+  expect(data.example('v:geben', 'imp:du')?.word.toLowerCase()).toBe('gib')
 })
 
 test('пример к спряжению — с этим лицом в Präsens; у отделяемого выделена приставка', () => {

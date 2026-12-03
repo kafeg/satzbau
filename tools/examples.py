@@ -2,7 +2,8 @@
 
 Выбирается при сборке, как фраза для пропуска (tools/clozes.py): таблица EXAMPLES — «поле → часть речи, как найти
 токен слова и что предпочесть». Поля: sg и pl — существительное в ед. и мн. ч. (разбор рода и множественного),
-pres:2s — глагол в Präsens этим лицом.
+pres:2s — глагол в Präsens этим лицом, imp:du — Imperativ к этому лицу (тот же отбор, что у фразы для пропуска,
+clozes.imp_gap; у отделяемого выделена и приставка).
 
 - Существительное: токен этой записи с Number=Sing или Plur. С заглавной в начале фразы или после знака — только если
   это не форма глагола: «Bitte beruhige dich.», «Rauchen ist ungesund.», «Grüße deine Eltern.» — глагол, а не Bitte,
@@ -85,8 +86,17 @@ def particle(word):
     return part if part and ' ' not in part else None
 
 
+def imp(p):
+    gap = clozes.imp_gap(p)
+    def find(word, s, verbs):
+        i = gap(word, s, verbs)
+        return None if i is None else (i, clozes.second(word, s['tok'], i), 0)
+    return find
+
+
 # поле → (часть речи, как найти)
-EXAMPLES = {'sg': ('noun', noun('Sing')), 'pl': ('noun', noun('Plur')), **{f'pres:{p}': ('verb', pres(p)) for p in clozes.PERSONS}}
+EXAMPLES = {'sg': ('noun', noun('Sing')), 'pl': ('noun', noun('Plur')), **{f'pres:{p}': ('verb', pres(p)) for p in clozes.PERSONS},
+            **{f'imp:{p}': ('verb', imp(p)) for p in clozes.IMP}}
 
 
 def rank(s, pref):

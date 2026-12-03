@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Тесты фразы для пропуска рода, множественного и Präsens по лицу (tools/clozes.py) и примера в разборе (tools/examples.py).
+"""Тесты фразы для пропуска рода, множественного, Präsens и Imperativ по лицу (tools/clozes.py) и примера в разборе (tools/examples.py).
 
   python3 -I tools/test_clozes.py
 """
@@ -291,6 +291,71 @@ class PresGap(unittest.TestCase):
         self.assertIsNone(clozes.second(FAHREN, tok['tok'], 1))
         self.assertTrue(clozes.modal(koennen))
         self.assertFalse(clozes.modal(FAHREN))
+
+
+IMP_FAHREN = dict(FAHREN, imp=[['fahr', 'fahre'], ['fahrt'], ['fahren Sie']], past=['fuhr'], pp=['gefahren'])
+EXCL = ('!', '--', 'PUNCT', '', None)
+LANGSAM = ('langsam', 'langsam', 'ADV', '', None)
+
+
+def imp(text, mood='Imp', ref='v:fahren'):
+    return (text, 'fahren', 'VERB', f'Mood={mood}|VerbForm=Fin', ref)
+
+
+class ImpGap(unittest.TestCase):
+    gap = staticmethod(lambda p, w, sent: clozes.GAPS[f'imp:{p}'][1](w, sent))
+
+    def test_verb_first_with_form_of_the_person(self):
+        self.assertEqual(clozes.GAPS['imp:du'][0], 'verb')
+        self.assertEqual(self.gap('du', IMP_FAHREN, s(imp('Fahr'), LANGSAM, EXCL)), 0)
+        self.assertEqual(self.gap('du', IMP_FAHREN, s(imp('Fahre'), LANGSAM, EXCL)), 0)
+        self.assertEqual(self.gap('ihr', IMP_FAHREN, s(imp('Fahrt', 'Ind'), LANGSAM, EXCL)), 0)
+        self.assertIsNone(self.gap('du', IMP_FAHREN, s(imp('Fahrt'), LANGSAM, EXCL)))
+        # после bitte в начале — тоже первым
+        self.assertEqual(self.gap('du', IMP_FAHREN, s(('Bitte', 'bitte', 'ADV', '', None), imp('fahr'), LANGSAM, EXCL)), 1)
+
+    def test_sie_right_after_the_verb(self):
+        sie = pron('Sie', '3', 'Plur')
+        self.assertEqual(self.gap('Sie', IMP_FAHREN, s(imp('Fahren', 'Ind'), sie, LANGSAM, EXCL)), 0)
+        self.assertIsNone(self.gap('Sie', IMP_FAHREN, s(imp('Fahren', 'Ind'), LANGSAM, EXCL)))
+        # вопрос — не Imperativ
+        self.assertIsNone(self.gap('Sie', IMP_FAHREN, s(imp('Fahren', 'Ind'), sie, LANGSAM, Q)))
+
+    def test_after_opening_quote_not_closing(self):
+        q = ('"', '--', 'PUNCT', '', None)
+        self.assertEqual(self.gap('du', IMP_FAHREN, s(q, imp('Fahr'), LANGSAM, EXCL, q)), 1)
+        word = ('chat', 'chat', 'X', '', None)
+        self.assertIsNone(self.gap('ihr', IMP_FAHREN, s(q, word, q, imp('fahrt', 'Ind'), LANGSAM, END)))
+
+    def test_not_after_a_comma(self):
+        # «Wenn …, fahrt ihr» и «Morgen fahrt ihr» — глагол второй, не Imperativ
+        comma = (',', '--', 'PUNCT', '', None)
+        self.assertIsNone(self.gap('ihr', IMP_FAHREN, s(('Ja', 'ja', 'ADV', '', None), comma, imp('fahrt', 'Ind'), LANGSAM, EXCL)))
+        self.assertIsNone(self.gap('ihr', IMP_FAHREN, s(('Morgen', 'morgen', 'ADV', '', None), imp('fahrt', 'Ind'), LANGSAM, END)))
+
+    def test_subject_after_is_present(self):
+        # «Fahrt ihr langsam?», «Fahrt Tom …» — подлежащее сразу за глаголом
+        self.assertIsNone(self.gap('ihr', IMP_FAHREN, s(imp('Fahrt', 'Ind'), pron('ihr', '2', 'Plur'), LANGSAM, END)))
+        self.assertIsNone(self.gap('ihr', IMP_FAHREN, s(imp('Fahrt', 'Ind'), ('Tom', 'Tom', 'PROPN', 'Case=Nom', None), LANGSAM, END)))
+
+    def test_other_form_gives_away(self):
+        self.assertIsNone(self.gap('du', IMP_FAHREN, s(imp('Fahr'), ('und', 'und', 'CCONJ', '', None), imp('fahre'), EXCL)))
+
+    def test_separable_needs_prefix_at_the_end(self):
+        auf = {'id': 'v:aufstehen', 'lemma': 'aufstehen', 'sep': True, 'past': ['stand auf'], 'pp': ['aufgestanden'],
+               'pres': [['stehe auf'], ['stehst auf'], ['steht auf'], ['stehen auf'], ['steht auf'], ['stehen auf']],
+               'imp': [['steh auf', 'stehe auf'], ['steht auf'], ['stehen Sie auf']]}
+        steh = ('Steh', 'aufstehen', 'VERB', 'Mood=Imp|VerbForm=Fin', 'v:aufstehen')
+        prt = ('auf', 'auf', 'ADP', '', None)
+        tok = s(steh, prt, EXCL)
+        self.assertEqual(self.gap('du', auf, tok), 0)
+        self.assertEqual(clozes.second(auf, tok['tok'], 0), 1)
+        self.assertIsNone(self.gap('du', auf, s(steh, EXCL)))
+        # пример — тот же отбор, приставка выделена
+        self.assertEqual(examples.EXAMPLES['imp:du'][1](auf, tok, frozenset()), (0, 1, 0))
+
+    def test_no_imperative_no_gap(self):
+        self.assertIsNone(self.gap('du', dict(IMP_FAHREN, imp=[[], [], []]), s(imp('Fahr'), LANGSAM, EXCL)))
 
 
 def fin(text, lemma, p, ref, upos='VERB'):

@@ -31,6 +31,14 @@ etwas!» — без подлежащего, а «Lesen Sie weiter!», «Fahren w
 — инфинитив в конце предложения, если он есть: среди одинаково простых такие фразы — первыми (rank), но и без него
 фраза годится («Magst du es?»).
 
+Imperativ по лицу (imp:du, imp:ihr, imp:Sie): пропуск — токен этой записи, форма — первое слово Imperativ этого лица из
+записи; глагол первым в предложении (в начале, после . ! ? : ;, открывающей кавычки или после bitte в начале; после запятой и
+закрывающей кавычки — нет: там глагол второй — «Wenn …, bekommt man», «"chat" bedeutet „Katze“»), не вопрос; у Sie сразу за ним Sie, у du и ihr сразу за ним нет подлежащего (du, ihr, Sie,
+wir, Nom-местоимение или существительное: «Kommt Tom?»). Разметке наклонения не верим (у Sie она всегда Ind): отбор по
+форме и месту. У отделяемого приставка — один токен в конце предложения (second). Глагол во фразе один раз, и других его
+форм во фразе нет; haben, sein, werden — в своём значении (helper). Кому — du или ihr — по фразе не видно: приложение
+пишет над фразой.
+
 haben, sein, werden — только в своём значении (helper): во фразе нет Partizip II и Infinitiv другого глагола. «Ich habe
 zugenommen», «Du wirst duschen», «Er ist gefahren» спрашивали бы вспомогательный глагол, а на карточке — «иметь»,
 «становиться», «быть». То же правило у примера (tools/examples.py).
@@ -186,8 +194,53 @@ def pres_gap(p):
     return gap
 
 
+IMP = ('du', 'ihr', 'Sie')
+# после них начинается предложение; кавычка и тире — только открывающие: в начале или после такого знака
+# («"chat" bedeutet» — закрывающая, глагол там второй)
+STOP = {'.', '!', '?', ':', ';'}
+OPENS = {'„', '“', '"', '«', '»', '–', '-'}
+
+
+def starts(tok, i):
+    """Токен i — первый в предложении: в начале фразы, после . ! ? : ; или после открывающей кавычки, тире."""
+    if i == 0 or tok[i - 1][0] in STOP:
+        return True
+    return tok[i - 1][0] in OPENS and starts(tok, i - 1) and (i - 1 == 0 or tok[i - 2][0] in STOP)
+
+
+def imp_gap(p):
+    def gap(word, s, verbs=frozenset()):
+        """Номер токена-пропуска во фразе s для Imperativ лица p глагола word или None."""
+        tok = s['tok']
+        forms = (word.get('imp') or [[], [], []])[IMP.index(p)]
+        if len(tok) < 2 or not forms or tok[-1][0] == '?' or helper(word, tok):
+            return None
+        i = _once(word, tok)
+        if i is None:
+            return None
+        text = tok[i][0]
+        if not starts(tok, i - 1 if i and tok[i - 1][0].lower() == 'bitte' else i):
+            return None
+        low = text[0].lower() + text[1:]
+        if low not in {f.split(' ')[0] for f in forms}:
+            return None
+        nxt = tok[i + 1] if i + 1 < len(tok) else None
+        if p == 'Sie' and (not nxt or nxt[0] != 'Sie'):
+            return None
+        if p != 'Sie' and nxt and (nxt[0] in ('du', 'ihr', 'Sie', 'wir') or (_feat(nxt[3], 'Case') == 'Nom' and nxt[2] in ('PRON', 'NOUN', 'PROPN'))):
+            return None
+        if word.get('sep') and second(word, tok, i) is None:
+            return None
+        other = {f.lower() for f in verb_forms(word)} - {low.lower()}
+        if any(t[0].lower() in other for k, t in enumerate(tok) if k != i):
+            return None
+        return i
+    return gap
+
+
 # поле → (часть речи, как найти пропуск)
-GAPS = {'gender': ('noun', gender_gap), 'plural': ('noun', plural_gap), **{f'pres:{p}': ('verb', pres_gap(p)) for p in PERSONS}}
+GAPS = {'gender': ('noun', gender_gap), 'plural': ('noun', plural_gap), **{f'pres:{p}': ('verb', pres_gap(p)) for p in PERSONS},
+        **{f'imp:{p}': ('verb', imp_gap(p)) for p in IMP}}
 
 
 RARE = 60000

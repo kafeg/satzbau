@@ -16,6 +16,10 @@
 {"id": "weekdays", "n": 8, "ok": 8}
 {"id": "compass", "n": 8, "ok": 8}
 {"id": "alcohol", "n": 4, "ok": 3}
+{"id": "imp-du", "n": 13392, "ok": 12847}
+{"id": "imp-du-umlaut", "n": 482, "ok": 482}
+{"id": "imp-ihr", "n": 13392, "ok": 13357}
+{"id": "imp-sie", "n": 13386, "ok": 13380}
 {"id": "pl-ung", "n": 7017, "ok": 6955}
 {"id": "pl-heit", "n": 436, "ok": 428}
 {"id": "pl-keit", "n": 787, "ok": 787}

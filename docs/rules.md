@@ -7,7 +7,7 @@
 ## Файлы
 | что | где |
 |---|---|
-| правила по полям слова | `rules/gender.yaml` (род), `rules/plural.yaml` (тип множественного), `rules/pres.yaml` (окончание Präsens по лицу) |
+| правила по полям слова | `rules/gender.yaml` (род), `rules/plural.yaml` (тип множественного), `rules/pres.yaml` (окончание Präsens по лицу), `rules/imp.yaml` (Imperativ по лицу) |
 | источники | `rules/sources.yaml`: адрес и лицензия |
 | доля правила на всём словаре | `evidence/rules.jsonl` — `tools/import_rules.py` по `data/raw` |
 | последняя часть сложных слов базы | `evidence/heads.jsonl` — тот же скрипт, `dewikt` и `enwikt`; её род и тип множественного |
@@ -24,6 +24,10 @@
     - {src: en-wp-gender, at: Noun forms, find: "''-ung,''"}
     - {src: de-wp-genus, at: Deklinationsklasse, find: "''-ung''<sup>''(f)''</sup>"}
 ```
+- `imp` — лицо Imperativ (`du`, `ihr`, `Sie`), только у правил Imperativ (`rules/imp.yaml`, `then: {imp: …}`): отношение
+  основной формы Imperativ к формам Präsens — `-st` (du = Präsens du без -st, у основы на s, ß, z, x — без -t; -e можно
+  добавить), `umlaut` (с `umlaut: true`: у du Präsens умлаут, которого нет у ich, — он уходит), `pres` (как ihr
+  Präsens), `inf` (3 л. мн. ч. + Sie). Строка правила — `title`. Имя подсказки — `imp:du`.
 - `person` — лицо Präsens (`1s` … `3p`), только у правил окончаний (`then: {pres: -st}`): «du → -st». Значение слова —
   его основная форма лица без приставки; правило верно, если форма кончается окончанием правила (liest → -t; du heißt —
   исключение из -st, wir wandern — из -en). У неправильного глагола (sein, kann; класс — `verb_class`) значения нет:
@@ -109,7 +113,7 @@ de.wikipedia «Deutsche Konjugation» и «Personalendung», en.wikipedia «Germ
 подсказки: короткие частые слова (der Tisch) учат с артиклем, das Regal → Regale — с формой.
 Подсказка показывается и при верном, и при неверном ответе.
 
-В `hints` у слова до одной строки на поле: `field` — `gender`, `plural` или `pres:2s` (по лицу); приложение берёт её
+В `hints` у слова до одной строки на поле: `field` — `gender`, `plural`, `pres:2s` или `imp:du` (по лицу); приложение берёт её
 так: `data.hint(word.id, 'plural')`.
 
 ## Проверки

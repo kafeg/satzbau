@@ -1,0 +1,38 @@
+# Imperativ по лицу (docs/rules.md, docs/ex-imp.md): отношение к форме Präsens, не окончание. Значение слова — основная
+# форма Imperativ этого лица; правило верно, если она такая, как говорит правило (у du -e можно добавить: mach и mache).
+# haben, sein, werden, wissen у du — исключения: их называют оба источника. Доля — tools/import_rules.py по глаголам dewikt.
+
+# du: форма du Präsens без -st (у основы на s, ß, z, x, где du = er, — без -t: liest → lies); e → i остаётся (gibst → gib)
+- id: imp-du
+  when: {imp: du}
+  then: {imp: -st}
+  title: du → Präsens без -st
+  sources:
+    - {src: de-wp-konj, at: Imperativ, find: "Im Singular entspricht der flektierte Imperativ im Deutschen der Verbform der 2. Person Singular Präsens ohne Personalpronomen und ohne die Endung ''-st''"}
+    - {src: de-wp-imperativ, at: Formen des Imperativs, find: "der Verbform der ''2.&nbsp;Person Singular Präsens'' ohne die Endung ''&#8209;st''"}
+
+# подправило du: умлаут du Präsens, которого нет у ich, уходит (fährst → fahr, läufst → lauf, stößt → stoß)
+- id: imp-du-umlaut
+  when: {imp: du, umlaut: true}
+  then: {imp: umlaut}
+  title: "du: ä, ö, ü → a, o, u"
+  sources:
+    - {src: de-wp-konj, at: Imperativ, find: "Bei starken Verben mit Umlaut in der 2. und 3. Person Singular entfällt der Vokalwechsel: ''du fährst → fahr!"}
+    - {src: de-wp-imperativ, at: Formen des Imperativs, find: "aber Verben mit Umlaut in der 2.&nbsp;Person (z.&nbsp;B. ''du fährst'') den Umlaut nicht im Imperativ haben ''(Fahr!)''"}
+
+- id: imp-ihr
+  when: {imp: ihr}
+  then: {imp: pres}
+  title: ihr → как в Präsens
+  sources:
+    - {src: de-wp-konj, at: Imperativ, find: "Im Plural entspricht er für alle deutschen Verben der 2. Person Plural"}
+    - {src: de-wp-imperativ, at: Formen des Imperativs, find: "im ''Plural'' genau der Verbform der ''2.&nbsp;Person Plural'' entspricht"}
+
+- id: imp-sie
+  when: {imp: Sie}
+  then: {imp: inf}
+  title: Sie → инфинитив + Sie
+  sources:
+    - {src: en-wp-verbs, at: Imperative conjugation, find: "The imperative of first person plural and second person formal is identical to the infinitive."}
+    - {src: de-wp-konj, at: Imperativ, find: "''Gehen wir!'' oder ''Gehen Sie!''"}
+    - {src: de-wp-imperativ, at: Regelmäßige Imperativformen, find: "| gehen Sie!"}

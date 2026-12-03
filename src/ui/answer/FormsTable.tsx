@@ -11,6 +11,11 @@ export function grid(texts: string[]): number[][] {
   return wide ? Array.from({ length: half }, (_, i) => [i, i + half].filter((k) => k < texts.length)) : texts.map((_, i) => [i])
 }
 
+// выделенные строки разбора: спрошенные — неверные, а у одного вопроса и верный; rows — вопросы строк по порядку
+export function hits<A extends { p: string }>(got: A[], ok: (a: A) => boolean, rows: string[]): number[] {
+  return got.filter((a) => got.length === 1 || !ok(a)).map((a) => rows.indexOf(a.p))
+}
+
 export function FormsTable({ rows, hit }: { rows: FormRow[]; hit: number[] }) {
   return (
     <table className="ftab">
