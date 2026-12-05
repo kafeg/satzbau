@@ -20,6 +20,11 @@
 {"id": "imp-du-umlaut", "n": 482, "ok": 482}
 {"id": "imp-ihr", "n": 13392, "ok": 13357}
 {"id": "imp-sie", "n": 13386, "ok": 13380}
+{"id": "aux-haben", "n": 14054, "ok": 12300}
+{"id": "pp-weak", "n": 6908, "ok": 6725}
+{"id": "pp-strong", "n": 2273, "ok": 2233}
+{"id": "pp-noge", "n": 5070, "ok": 5049}
+{"id": "pp-sep", "n": 5841, "ok": 5773}
 {"id": "pl-ung", "n": 7017, "ok": 6955}
 {"id": "pl-heit", "n": 436, "ok": 428}
 {"id": "pl-keit", "n": 787, "ok": 787}

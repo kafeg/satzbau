@@ -9,7 +9,7 @@ import collections, json, urllib.parse
 import hints
 
 ALLOWED = ('wikipedia.org', 'wikibooks.org', 'wiktionary.org')
-WHEN = {'suffix', 'list', 'head', 'person', 'imp'}
+WHEN = {'suffix', 'list', 'head', 'person', 'imp', 'perf'}
 
 
 def check_rules(words, errors, warnings):
@@ -29,7 +29,7 @@ def check_rules(words, errors, warnings):
         f, v = next(iter(then.items()), (None, None))
         when = r.get('when', {})
         main, extra = set(when) & WHEN, set(when) - WHEN
-        if extra - {'gender', 'stem', 'umlaut'} or len(main) > 1 or not when or ('gender' in when and ('head' in main or f == 'gender')):
+        if extra - {'gender', 'stem', 'umlaut', *hints.PERF_WHEN} or len(main) > 1 or not when or ('gender' in when and ('head' in main or f == 'gender')):
             errors['rule-schema'].append(f'{rid}: условие {when} — одно из {sorted(WHEN)}; gender — само или с suffix/list, не для рода')
         elif 'gender' in when and (not isinstance(when['gender'], list) or not when['gender'] or set(when['gender']) - set(hints.ARTICLE)):
             errors['rule-schema'].append(f'{rid}: gender {when["gender"]} — непустой список из {sorted(hints.ARTICLE)}')
@@ -41,6 +41,11 @@ def check_rules(words, errors, warnings):
             errors['rule-schema'].append(f'{rid}: окончание Präsens (pres) — только с условием person из {hints.PERSONS}')
         if ('imp' in when) != (f == 'imp') or 'imp' in when and (when['imp'] not in hints.IMP or not r.get('title')):
             errors['rule-schema'].append(f'{rid}: Imperativ (imp) — только с условием imp из {hints.IMP} и с title')
+        if ('perf' in when) != (f == 'perf') or 'perf' in when and (when['perf'] not in hints.PERF or not r.get('title')):
+            errors['rule-schema'].append(f'{rid}: Perfekt (perf) — только с условием perf из {hints.PERF} и с title')
+        for k, vs in hints.PERF_WHEN.items():
+            if k in when and ('perf' not in when or when[k] not in vs):
+                errors['rule-schema'].append(f'{rid}: {k} — одно из {vs}, только с perf')
         if 'umlaut' in when and (when.get('imp') != 'du' or when['umlaut'] is not True):
             errors['rule-schema'].append(f'{rid}: umlaut: true — только с imp: du')
         if 'stem' in when and ('person' not in when or not isinstance(when['stem'], list) or not when['stem']):

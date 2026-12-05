@@ -1,4 +1,5 @@
-// Карточка слова в разборе: формы → карточка объяснения (простыми словами, метка класса, потом правило) → пример;
+// Карточка слова в разборе: формы → карточка объяснения (простыми словами, метка класса, потом правило; ещё правила —
+// Facts.more) → пример;
 // у упражнения с Facts.last формы — последними. Одинаково при верном и неверном ответе; пример не показываем, если
 // фраза уже на экране.
 import type { Cloze, How, Word } from '../../core/types.ts'
@@ -14,14 +15,22 @@ type Props = { view: View<unknown, Word>; field: string; word: Word; got: unknow
 export function WordFacts({ view, field, word, got, q, how, data, phrase }: Props) {
   const f = view.facts(word, got, q, how, phrase)
   const hint = f.rule ? data.hint(word.id, field) : null
+  // правила одной карточкой: основное по полю карточки, под ним ещё (Facts.more), если у слова есть подсказка
+  const rules = [
+    ...(hint && f.rule ? [{ hint, view: f.rule }] : []),
+    ...(f.more ?? []).flatMap((m) => {
+      const h = data.hint(word.id, m.field)
+      return h ? [{ hint: h, view: m.rule }] : []
+    }),
+  ]
   // одно объяснение — одна карточка: сначала простыми словами, под ним метка и правило
   const lead = f.note?.text ?? null
   const forms = <div className={`full forms ${f.last ? 'last' : ''}`}>{f.forms}</div>
   return (
     <div className="wf">
       {!f.last && forms}
-      {hint && f.rule ? (
-        <Rule hint={hint} view={f.rule} lead={lead} label={f.label} />
+      {rules.length > 0 ? (
+        <Rule rules={rules} lead={lead} label={f.label} />
       ) : (
         (lead || f.label) && (
           <div className="hint-rule">

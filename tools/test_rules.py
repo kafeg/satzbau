@@ -310,5 +310,51 @@ class ImperativeChoice(unittest.TestCase):
         self.assertIsNone(self.hint('können', ['kann', 'kannst', 'kann', 'können', 'könnt', 'können'], [[], [], []], 'du'))
 
 
+class PerfektChoice(unittest.TestCase):
+    """Perfekt: подсказки aux, pp (слабый или сильный — по Präteritum) и ge (без ge, приставка перед ge)."""
+    def hint(self, lemma, er, past, pp, aux, name, ich=None):
+        rules, stats, heads, _ = REAL
+        pres = [[ich or 'ich-form'], [], [er], [], [], []]
+        w = {'lemma': lemma, 'pres': pres, 'past': [past], 'pp': pp, 'aux': aux}
+        return hints.hint(w, f'perf:{name}', rules, stats, heads)
+
+    MACHEN = ('machen', 'macht', 'machte', ['gemacht'], ['haben'])
+    GEHEN = ('gehen', 'geht', 'ging', ['gegangen'], ['sein'])
+    AUFSTEHEN = ('aufstehen', 'steht auf', 'stand auf', ['aufgestanden'], ['sein'])
+    BESUCHEN = ('besuchen', 'besucht', 'besuchte', ['besucht'], ['haben'])
+
+    def test_haben_and_sein(self):
+        self.assertEqual(self.hint(*self.MACHEN, 'aux'), {'rule': 'aux-haben', 'ok': True, 'head': None})
+        self.assertFalse(found(self.hint(*self.GEHEN, 'aux'))['ok'])
+
+    def test_weak_from_er_form(self):
+        self.assertEqual(self.hint(*self.MACHEN, 'pp'), {'rule': 'pp-weak', 'ok': True, 'head': None})
+        self.assertTrue(found(self.hint('arbeiten', 'arbeitet', 'arbeitete', ['gearbeitet'], ['haben'], 'pp'))['ok'])
+        self.assertTrue(found(self.hint('aufräumen', 'räumt auf', 'räumte auf', ['aufgeräumt'], ['haben'], 'pp'))['ok'])
+
+    def test_strong_and_mixed(self):
+        self.assertEqual(self.hint(*self.GEHEN, 'pp'), {'rule': 'pp-strong', 'ok': True, 'head': None})
+        self.assertIsNone(self.hint('bringen', 'bringt', 'brachte', ['gebracht'], ['haben'], 'pp'))
+
+    def test_prefix(self):
+        self.assertEqual(self.hint(*self.AUFSTEHEN, 'ge'), {'rule': 'pp-sep', 'ok': True, 'head': None})
+        self.assertEqual(self.hint(*self.BESUCHEN, 'ge'), {'rule': 'pp-noge', 'ok': True, 'head': None})
+        # слабый без ge — только правило ge
+        self.assertIsNone(self.hint(*self.BESUCHEN, 'pp'))
+        self.assertEqual(found(self.hint('studieren', 'studiert', 'studierte', ['studiert'], ['haben'], 'ge'))['rule'], 'pp-noge')
+        self.assertEqual(found(self.hint('anerkennen', 'erkennt an', 'erkannte an', ['anerkannt'], ['haben'], 'ge'))['rule'], 'pp-noge')
+        self.assertIsNone(self.hint(*self.MACHEN, 'ge'))
+        self.assertIsNone(self.hint('beten', 'betet', 'betete', ['gebetet'], ['haben'], 'ge'))
+
+    def test_ersatzinfinitiv_and_modal(self):
+        self.assertTrue(found(self.hint('sehen', 'sieht', 'sah', ['gesehen', 'sehen'], ['haben'], 'pp'))['ok'])
+        self.assertIsNone(self.hint('können', 'kann', 'konnte', ['gekonnt', 'können'], ['haben'], 'aux', ich='kann'))
+
+    def test_perfekt_rules_need_perf_condition(self):
+        def bad(rules, stats, sources):
+            rule(rules, 'pp-weak')['when'] = {'class': 'weak'}
+        self.assertIn('rule-schema', run(bad))
+
+
 if __name__ == '__main__':
     unittest.main()

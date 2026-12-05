@@ -6,7 +6,7 @@
 Präsens по лицу (`pres:2s`: имя подсказки — поле и лицо); новое поле (вспомогательный глагол) — строка
 в FIELDS и функция в TRUTH.
 """
-import glob, json, os
+import glob, json, os, re
 
 import yaml
 
@@ -131,11 +131,87 @@ def imp_holds(claim, v):
     return f == ' '.join([head, 'Sie', *rest])
 
 
+# Perfekt (docs/ex-perf.md): три подсказки — aux (haben), pp (слабый или сильный: от Präteritum) и ge (неотделяемая
+# приставка и -ieren — без ge, отделяемая — перед ge); значение — основные формы глагола. Модальные — нет (Ersatzinfinitiv)
+PERF = ('aux', 'pp', 'ge')
+PERF_CLAIMS = ('haben', 'ge-er', '-en', 'no-ge', 'prt-ge')
+# when: class (у pp) и prefix (у ge)
+PERF_WHEN = {'class': ('weak', 'strong'), 'prefix': ('insep', 'sep')}
+INSEP = ('be', 'emp', 'ent', 'er', 'ge', 'miss', 'ver', 'zer')
+# бывают отделяемыми и неотделяемыми: неотделяемые — у записи без sep (umarmen, übersetzen «переводить»)
+BOTH = ('durch', 'hinter', 'über', 'um', 'unter', 'voll', 'wider', 'wieder')
+VOWEL = re.compile('[aeiouäöüy]')
+
+
+def _stem(lemma):
+    return lemma[:-2] if lemma.endswith('en') else lemma[:-1]
+
+
+def insep(body, sep):
+    """Неотделяемая приставка: be-, ver-… и после неё основа с гласной (bellen, beten, erben — не приставка; ei, eu —
+    дифтонг: beißen); durch-, über-, um-… — у глагола без отделяемой приставки."""
+    for p in INSEP:
+        r = body[len(p):]
+        if body.startswith(p) and VOWEL.search(_stem(r)) and not (p[-1] == 'e' and r[:1] in 'iu'):
+            return True
+    return not sep and body.startswith(BOTH)
+
+
+def ieren(body):
+    """-ieren — суффикс, если до него есть гласная (studieren, fotografieren; frieren, zieren — нет)."""
+    return body.endswith('ieren') and bool(VOWEL.search(body[:-5]))
+
+
+def _perf(part):
+    def get(w):
+        pres, past, pp, aux = w.get('pres'), w.get('past') or [], w.get('pp') or [], w.get('aux') or []
+        pp = [x for x in pp if x != w['lemma']]
+        if not pres or not pres[2] or not pp or not aux or (pres[0] and _first(pres[0][0]) == _first(pres[2][0])):
+            return None
+        er = pres[2][0].split(' ')
+        prt = ''.join(er[1:])
+        body = w['lemma'][len(prt):] if prt and w['lemma'].startswith(prt) else w['lemma']
+        return {'part': part, 'aux': aux[0], 'pp': pp[0], 'er': er[0], 'prt': prt, 'body': body,
+                'past': _first(past[0]) if past else '', 'noge': insep(body, bool(prt)) or ieren(body)}
+    return get
+
+
+def perf_class(v):
+    """Класс для правила Partizip II — по Präteritum: основа + te (слабый) или без -te (сильный); смешанный — None."""
+    p, s = v['past'], _stem(v['body'])
+    if not p:
+        return None
+    return 'weak' if p in (s + 'te', s + 'ete') else None if p.endswith('te') else 'strong'
+
+
+def perf_prefix(v, kind):
+    """Правило ge касается глагола: insep — неотделяемая приставка или -ieren (и anerkennen, aussortieren: после
+    отделяемой), sep — отделяемая приставка перед основой без них (aufstehen)."""
+    return bool(v['prt']) and not v['noge'] if kind == 'sep' else v['noge']
+
+
+def perf_holds(claim, v):
+    """Верно ли правило Perfekt для значения глагола v (_perf)."""
+    if claim == 'haben':
+        return v['aux'] == 'haben'
+    if claim == 'ge-er':
+        return v['pp'] == v['prt'] + 'ge' + v['er']
+    if claim == '-en':
+        return v['pp'].endswith('en')
+    rest = v['pp'][len(v['prt']):] if v['pp'].startswith(v['prt']) else None
+    if rest is None:
+        return False
+    if claim == 'no-ge':
+        return not rest.startswith('ge') or v['body'].startswith('ge')
+    return rest.startswith('ge')
+
+
 # поле → значения, которые правило может утверждать; head — «как у последней части сложного слова»
-FIELDS = {'gender': {'m', 'f', 'n', 'head'}, 'plural': {*PLURAL, 'head'}, 'pres': set(ENDINGS), 'imp': set(IMP_CLAIMS)}
+FIELDS = {'gender': {'m', 'f', 'n', 'head'}, 'plural': {*PLURAL, 'head'}, 'pres': set(ENDINGS), 'imp': set(IMP_CLAIMS),
+          'perf': set(PERF_CLAIMS)}
 # имя подсказки → значение у слова (то, что учим); у множественного — тип первой формы, у Präsens — форма лица
 TRUTH = {'gender': lambda w: (w.get('gender') or [None])[0], 'plural': _plural,
-         **{f'pres:{p}': _pres(p) for p in PERSONS}, **{f'imp:{p}': _imp(p) for p in IMP}}
+         **{f'pres:{p}': _pres(p) for p in PERSONS}, **{f'imp:{p}': _imp(p) for p in IMP}, **{f'perf:{p}': _perf(p) for p in PERF}}
 # подсказки слова: у Präsens по одной на лицо
 NAMES = tuple(TRUTH)
 HEAD_TEXT = {'gender': 'род последней части', 'plural': 'множественное как у последней части'}
@@ -150,6 +226,8 @@ def holds(name, claim, value):
     """Верно ли правило для слова: окончание — форма им кончается (liest → -t), Imperativ — imp_holds, остальное — равенство."""
     if base(name) == 'imp':
         return imp_holds(claim, value)
+    if base(name) == 'perf':
+        return perf_holds(claim, value)
     return value.endswith(claim[1:]) if base(name) == 'pres' else value == claim
 
 
@@ -178,6 +256,13 @@ def applies(rule, word, name=None):
     """word — lemma и gender. Условие gender (род слова из списка) — само или добавка к suffix или list;
     person — правило о лице подсказки name (pres:2s); imp — Imperativ лица (imp:du), umlaut — у du Präsens умлаут, которого нет у ich."""
     w, lemma = rule['when'], word['lemma']
+    if 'perf' in w:
+        v = TRUTH[name](word) if name is not None and name == f'perf:{w["perf"]}' else None
+        if v is None:
+            return False
+        # слабый — «ge + форма er» — только у глагола с ge: без ge (besuchen) — правило ge
+        cls = 'class' not in w or perf_class(v) == w['class'] and not (w['class'] == 'weak' and v['noge'])
+        return cls and ('prefix' not in w or perf_prefix(v, w['prefix']))
     if 'imp' in w:
         v = TRUTH.get(name, lambda _: None)(word) if name is not None and name == f'imp:{w["imp"]}' else None
         return v is not None and (not w.get('umlaut') or umlauted(v['pres']))
@@ -215,7 +300,7 @@ def head_of(lemma, name, value, heads):
 def text(rule):
     f, v = field(rule)
     w = rule['when']
-    if f == 'imp':
+    if f in ('imp', 'perf'):
         return rule['title']
     if v == 'head':
         return HEAD_TEXT[f]

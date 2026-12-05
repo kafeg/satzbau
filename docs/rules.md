@@ -7,7 +7,7 @@
 ## Файлы
 | что | где |
 |---|---|
-| правила по полям слова | `rules/gender.yaml` (род), `rules/plural.yaml` (тип множественного), `rules/pres.yaml` (окончание Präsens по лицу), `rules/imp.yaml` (Imperativ по лицу) |
+| правила по полям слова | `rules/gender.yaml` (род), `rules/plural.yaml` (тип множественного), `rules/pres.yaml` (окончание Präsens по лицу), `rules/imp.yaml` (Imperativ по лицу), `rules/perf.yaml` (Perfekt: aux, Partizip II, ge) |
 | источники | `rules/sources.yaml`: адрес и лицензия |
 | доля правила на всём словаре | `evidence/rules.jsonl` — `tools/import_rules.py` по `data/raw` |
 | последняя часть сложных слов базы | `evidence/heads.jsonl` — тот же скрипт, `dewikt` и `enwikt`; её род и тип множественного |
@@ -28,6 +28,11 @@
   основной формы Imperativ к формам Präsens — `-st` (du = Präsens du без -st, у основы на s, ß, z, x — без -t; -e можно
   добавить), `umlaut` (с `umlaut: true`: у du Präsens умлаут, которого нет у ich, — он уходит), `pres` (как ihr
   Präsens), `inf` (3 л. мн. ч. + Sie). Строка правила — `title`. Имя подсказки — `imp:du`.
+- `perf` — часть Perfekt (`aux`, `pp`, `ge`), только у правил Perfekt (`rules/perf.yaml`, `then: {perf: …}`); к нему
+  `class` (`weak`, `strong` — по Präteritum: основа + te или без -te) у `pp` и `prefix` (`insep` — неотделяемая приставка
+  или -ieren, `sep` — отделяемая перед основой без них) у `ge`. Утверждения: `haben` (aux[0]), `ge-er` (Partizip II =
+  приставка + ge + форма er, у insep без ge), `-en`, `no-ge`, `prt-ge`. Значение слова — основные формы; у модальных
+  его нет. Строка правила — `title`. Имена подсказок — `perf:aux`, `perf:pp`, `perf:ge` (`docs/ex-perf.md`).
 - `person` — лицо Präsens (`1s` … `3p`), только у правил окончаний (`then: {pres: -st}`): «du → -st». Значение слова —
   его основная форма лица без приставки; правило верно, если форма кончается окончанием правила (liest → -t; du heißt —
   исключение из -st, wir wandern — из -en). У неправильного глагола (sein, kann; класс — `verb_class`) значения нет:
@@ -101,6 +106,12 @@ de.wikipedia «Deutsche Konjugation» и «Personalendung», en.wikipedia «Germ
 «Präsens», en.wikipedia «German verbs» так не говорит — правилом не взято. Тот же факт у самого слова экран спряжения
 пишет простыми словами («wir fahren — как инфинитив», `docs/ex-conj.md`): это вывод из форм слова, не правило.
 
+Perfekt — по глаголам `dewikt` с Partizip II и aux (≈14 тысяч): haben у 87,5%, слабый ge + форма er 97,4% (у глаголов с ge), сильный на
+-en 98,2%, без ge 99,6%, отделяемая перед ge 98,8%. Источники — de.wikipedia «Deutsche Konjugation» и «Partizip»,
+en.wikipedia «German verbs» и «German conjugation». sein — «движение или смена состояния» — в обоих источниках, но
+значения в данных нет: правилом не взято, ist — факт глагола. «Производный — aux основы» на словаре 95%, но источники
+говорят так только о формах — тоже не взято.
+
 ## Подсказка для слова
 Подсказка считается при сборке базы, а не при ответе: приложение только читает её из `hints`.
 Ответ проверяется по фактам слова (`docs/app.md`, «Упражнение»), правило лишь объясняет. Подсказкой
@@ -113,7 +124,7 @@ de.wikipedia «Deutsche Konjugation» и «Personalendung», en.wikipedia «Germ
 подсказки: короткие частые слова (der Tisch) учат с артиклем, das Regal → Regale — с формой.
 Подсказка показывается и при верном, и при неверном ответе.
 
-В `hints` у слова до одной строки на поле: `field` — `gender`, `plural`, `pres:2s` или `imp:du` (по лицу); приложение берёт её
+В `hints` у слова до одной строки на поле: `field` — `gender`, `plural`, `pres:2s`, `imp:du` (по лицу) или `perf:aux`; приложение берёт её
 так: `data.hint(word.id, 'plural')`.
 
 ## Проверки
@@ -141,7 +152,7 @@ Kinderzimmer, Tisch, Charakter; исключения Hand, Käse, Garten, Rucksa
 ## Дальше
 Канва та же — данные, два источника, проверка, сила считается, ответ по фактам, подсказка при
 сборке. Но без доработки ляжет только то, что предсказывает поле слова по признакам слова (род и
-тип множественного уже есть; haben или sein, сильный или слабый глагол) — это новые строки в
+тип множественного уже есть; haben или sein, сильный или слабый глагол — тоже, `rules/perf.yaml`) — это новые строки в
 `rules/` и поле в `FIELDS`. Остальным видам правил нужны свои проверки и свой элемент:
 
 | вид | пример | чем проверяется | к чему подсказка |

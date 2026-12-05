@@ -30,14 +30,11 @@ function Line({ text }: { text: string }) {
   )
 }
 
-// lead — то же простыми словами («без окончания, только умлаут a → ä»), первой строкой той же карточки;
-// с ним «а здесь …» у исключения не повторяем; label — метка над правилом от упражнения (класс глагола)
-export function Rule({ hint, view, lead, label }: { hint: Hint; view: RuleView; lead?: string | null; label?: string }) {
+// одно правило в карточке: что это (исключение, сложное слово), строка, «а здесь …», сила и источники
+function One({ hint, view, lead }: { hint: Hint; view: RuleView; lead?: string | null }) {
   const kind = hint.head ? 'сложное слово' : hint.ok ? null : 'исключение из правила'
   return (
-    <div className="hint-rule">
-      {lead && <p className="lead">{lead}</p>}
-      {label && <p className="kind">{label}</p>}
+    <>
       {kind && <p className="kind">{kind}</p>}
       <p className={`line ${hint.ok || hint.head ? '' : 'off'}`}>{hint.head ? view.part(hint.head) : <Line text={hint.text} />}</p>
       {hint.head ? <p className="why">{view.why}</p> : !hint.ok && !lead && <p className="why">а здесь {view.own}</p>}
@@ -51,6 +48,21 @@ export function Rule({ hint, view, lead, label }: { hint: Hint; view: RuleView; 
           </a>
         ))}
       </details>
+    </>
+  )
+}
+
+// lead — то же простыми словами («без окончания, только умлаут a → ä»), первой строкой той же карточки;
+// с ним «а здесь …» у исключения не повторяем; label — метка над правилом от упражнения (класс глагола);
+// rules — правила одной карточкой (у Perfekt: aux, Partizip II, ge — Facts.more)
+export function Rule({ rules, lead, label }: { rules: { hint: Hint; view: RuleView }[]; lead?: string | null; label?: string }) {
+  return (
+    <div className="hint-rule">
+      {lead && <p className="lead">{lead}</p>}
+      {label && <p className="kind">{label}</p>}
+      {rules.map((r, k) => (
+        <One key={k} hint={r.hint} view={r.view} lead={lead} />
+      ))}
     </div>
   )
 }

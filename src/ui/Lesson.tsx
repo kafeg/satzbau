@@ -121,7 +121,7 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
   // строки шага: у раскладки из слов — карточки, у «все лица» — вопросы одной карточки; у остальных — одна
   const qs = questions(step)
   // порядок вариантов на этот показ (Step.mix): у спряжения место кнопки иначе выдавало бы лицо
-  const optionsOf = (k: number) => arrange(view.options(qs[k]!.card.word, qs[k]!.q, step.how, step.mix), step.mix)
+  const optionsOf = (k: number) => arrange(view.options(qs[k]!.card.word, qs[k]!.q, step.how, step.mix, cloze), step.mix)
   const options = optionsOf(0)
   // в разборе: у одной карточки — она сама, у раскладки из слов — только ошибочные; ответы и вопрос — из results
   const shown = given ? given.res.filter((r) => step.cards.length === 1 || !r.ok) : []
@@ -164,7 +164,7 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
   ) : ask === 'listen' && !given ? (
     <ListenPrompt key={lesson.i} text={view.said(w, null)} />
   ) : (
-    <WordPrompt lemma={view.title(w)} ru={given || !view.gloss ? w.ru : view.gloss(w)} art={view.art(w, mine)} ask={view.ask(w, card.q, mine)} strong={!!card.q} />
+    <WordPrompt lemma={view.title(w)} ru={given || !view.gloss ? w.ru : view.gloss(w)} art={view.art(w, mine)} ask={view.ask(w, card.q, mine, step.how)} strong={!!card.q} />
   )
   const facts = intro ? view.facts(w, [], card.q, step.how) : null
 

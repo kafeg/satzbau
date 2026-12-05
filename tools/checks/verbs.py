@@ -7,6 +7,7 @@
 import collections, glob, json, os, re
 
 from srcs import IMP, PERSONS, ROOT, norm, ru_items
+import clozes
 from checks import words
 from morph import Morph, cell, one, particle, verb_key
 
@@ -63,21 +64,22 @@ def order(w, ev, field, xs, seen):
 
 def phrase_forms(ws):
     """id записи → клетка → {форма: сколько раз} во фразах Tatoeba: Präsens по лицу, Präteritum (past) и Imperativ
-    du, ihr — форма с приставкой в конце, как в записи (fährt ab); Partizip II и вспомогательный Perfekt (haben/sein во фразе
-    с Partizip II этой записи). ws — записи глаголов по id: у отделяемого приставку берём из записи."""
+    du, ihr — форма с приставкой в конце, как в записи (fährt ab); Partizip II и вспомогательный — только во фразах с
+    Perfekt этой записи (clozes.perfekt: «ist gebaut worden» — пассив, не Perfekt werden). ws — записи глаголов по id: у отделяемого приставку берём из записи."""
     out = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))
     for p in glob.glob(os.path.join(ROOT, 'sentences', 'tatoeba', '*.jsonl')):
         for line in open(p, encoding='utf-8'):
             tok = json.loads(line)['tok']
-            aux = {t[1] for t in tok if t[2] == 'AUX' and t[1] in ('haben', 'sein') and 'VerbForm=Fin' in t[3]}
             for i, (text, _lemma, _upos, morph, ref) in enumerate(tok):
                 w = ws.get(ref) if ref else None
                 if not w:
                     continue
                 f = cell(morph)
-                if f == 'pp' and len(aux) == 1:
-                    out[ref]['pp'][verb_key(text, i, None)] += 1
-                    out[ref]['aux'][next(iter(aux))] += 1
+                if f == 'pp':
+                    hit = clozes.perfekt(w, tok)
+                    if hit and hit[1] == i:
+                        out[ref]['pp'][text] += 1
+                        out[ref]['aux'][tok[hit[0]][1]] += 1
                 elif f in PERSONS or f in ('du', 'ihr') or f is None and _past(morph):
                     out[ref][f or 'past'][verb_key(text, i, particle(w, text))] += 1
     return out

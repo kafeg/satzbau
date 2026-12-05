@@ -1,5 +1,5 @@
 // Прогон ученика на 120 дней по настоящей базе и ядру урока (сначала `npm run data`). Проверяет подачи,
-// урок, повторы и перенос журнала у всех упражнений (слова, алфавит, род, множественное, спряжение, Imperativ, nicht или kein); и что глаголы в базе не меняют
+// урок, повторы и перенос журнала у всех упражнений (слова, алфавит, род, множественное, спряжение, Imperativ, Perfekt, nicht или kein); и что глаголы в базе не меняют
 // уроки упражнений на существительные.
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
@@ -13,6 +13,7 @@ import { ANSWERS } from './core/exercises/neg.ts'
 import { ENDINGS } from './core/exercises/adj.ts'
 import { ORDER } from './core/exercises/gender.ts'
 import { type ImpPerson, impOptions, right as impRight } from './core/exercises/imp.ts'
+import { AUX, right as perfRight } from './core/exercises/perf.ts'
 import { right as plRight, typesFor, plural as plEx } from './core/exercises/plural.ts'
 import { words as wordsEx } from './core/exercises/words.ts'
 import { type Card, type Question, type Step, arrange, build, fieldOf, freshToday, overview, questions, results, steps, varyOf } from './core/lesson.ts'
@@ -49,6 +50,8 @@ function reply({ card: c, q }: Question, ok: boolean, how: How): unknown {
     const f = impOptions(w).find((x) => impRight(w, { p: q as ImpPerson, f: x }) === ok) ?? impOptions(w)[0]!
     return { p: q, f }
   }
+  // Perfekt кнопками: неверно — другой вспомогательный (у глагола с двумя без фразы оба верны — верный)
+  if (c.ex.id === 'perf' && w.pos === 'verb') return { aux: AUX.find((x) => perfRight(w, { aux: x, pp: null }, how) === ok) ?? w.aux[0], pp: null }
   // алфавит: неверно — первый вариант не той буквы (на слух другой; у названия — похожее название)
   if (c.ex.id === 'alphabet' && w.pos === 'letter') return answerOf(q!, ok ? w.lemma : q === NAME ? w.like[0]! : w.near[0]!)
   // nicht или kein: неверно — другая кнопка
@@ -214,7 +217,8 @@ test('ученик 120 дней', async () => {
     console.log(ex.id, n, mine.map(([k, v]) => `${k.split(' ')[1]} ${Math.round((100 * v) / n)}%`).join(', '))
   }
   for (const ex of ['conj', 'imp']) for (const how of ['board', 'phrase']) expect(journal.some((a) => a.ex === ex && a.how === how), `${ex} ${how}`).toBe(true)
-  for (const ex of ['plural', 'conj', 'imp']) for (const how of ['word+write', 'phrase+write', 'word+speak', 'phrase+speak']) expect(journal.some((a) => a.ex === ex && a.how === how), `${ex} ${how}`).toBe(true)
+  expect(journal.some((a) => a.ex === 'perf' && a.how === 'phrase'), 'perf phrase').toBe(true)
+  for (const ex of ['plural', 'conj', 'imp', 'perf']) for (const how of ['word+write', 'phrase+write', 'word+speak', 'phrase+speak']) expect(journal.some((a) => a.ex === ex && a.how === how), `${ex} ${how}`).toBe(true)
   // Museum → Museen: форма вне типов, во «Множественном» не спрашивается
   expect(journal.some((a) => a.ex === 'plural' && a.word === 'n:Museum')).toBe(false)
   // после ошибки спряжения и Imperativ следующий ответ карточки — то же лицо

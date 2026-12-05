@@ -732,7 +732,7 @@
   - [unterlaufen]
   past: [unterlief]
   pp: [unterlaufen]
-  aux: [sein, haben]
+  aux: [haben, sein]
   sep: false
   imp:
   - [unterlauf, unterlaufe]

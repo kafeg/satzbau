@@ -15,22 +15,33 @@ export type Note = { text: string; kind: 'answer' | 'form' }
 // правило судит о другой форме, чем показана), поле примера (data.example: sg, pl, pres:2s), цвет слова в примере;
 // last — формы последними, тише: у спряжения таблица лиц — справка, ответ уже в заметке (у рода и множественного
 // формы — одна строка, это и есть ответ: первыми)
-export type Facts = { forms: ReactNode; note?: Note; label?: string; rule: RuleView | null; example: string; mark: string; last?: boolean }
+// more — ещё правила под основным: поле подсказки (data.hint) и как его показать (у Perfekt: aux, Partizip II, ge)
+export type Facts = {
+  forms: ReactNode
+  note?: Note
+  label?: string
+  rule: RuleView | null
+  more?: { field: string; rule: RuleView }[]
+  example: string
+  mark: string
+  last?: boolean
+}
 
 // q — вопрос показа карточки (Card.q, у спряжения — лицо); у упражнений без него — undefined
 export type View<A = never, W extends Word = Word> = {
   // слово в карточке задания, как его учат: «Tisch», «sich freuen»
   title(w: W): string
   // варианты ответа по порядку клавиш 1…N; how — подача (у «Слов» вопрос переводом — варианты немецкие), mix — выбор
-  // этого показа (Step.mix: у «Слов» — какие другие слова в вариантах)
-  options(w: W, q?: string, how?: How, mix?: number): (Option & { a: A })[]
+  // этого показа (Step.mix: у «Слов» — какие другие слова в вариантах), phrase — фраза задания (у Perfekt кнопки —
+  // форма из пропуска: sind / haben)
+  options(w: W, q?: string, how?: How, mix?: number, phrase?: Cloze | null): (Option & { a: A })[]
   // строка под словом в вопросе; нет — перевод слова (у «Слов» перевод и есть ответ: null)
   gloss?(w: W): string | null
   // что в строке над словом: у рода — артикль после ответа (тот, что выбран, если он тоже верен), у множественного — сразу
   art(w: W, given: A | null): Tone | null
   // строка вопроса под словом: «die …?», «du …?», у Imperativ — с пропуском («du: ___ auf!»), после ответа (given) в нём
-  // ответ; null — нет
-  ask(w: W, q?: string, given?: A | null): ReactNode
+  // ответ; null — нет. how — подача: у Perfekt кнопками «er ___ gemacht.», письмом «er ___ ___.»
+  ask(w: W, q?: string, given?: A | null, how?: How): ReactNode
   // подача «во фразе», если она есть у упражнения: цвет ответа в пропуске после ответа; cue — какое слово
   // спрашиваем, под фразой («der Hund»), если его не видно во фразе; who — строка над фразой, если по фразе не видно
   // вопроса показа (у Imperativ — кому: du, ihr)

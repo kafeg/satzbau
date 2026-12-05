@@ -178,7 +178,8 @@ export const varyOf = (p: Pick<Prefs, 'vary' | 'write' | 'speak'>): Vary[] => [.
 // каждый показ (rnd): основная — с долей MAIN, иначе любая из остальных включённых (vary — настройка) поровну, раскладка
 // из одной карточки (Exercise.asks) среди них. Случайно, а не по счёту ответов: доли не зависят от того, как часто FSRS
 // показывает карточку. Нет данных для подачи (can: фраза для phrase; answerable: есть что писать) — основная. Вопрос
-// показа (Exercise.ask) выбирается тут же: у «во фразе» — среди тех, для которых есть фраза.
+// показа (Exercise.ask) выбирается тут же, по подаче: у «во фразе» — среди тех, для которых есть фраза; откат на основную —
+// вопрос заново.
 export const MAIN = 1 / 3
 export function steps(cards: Card[], m: Memory, can: (how: How, c: Card) => boolean, vary: readonly Vary[], rnd: () => number): Step[] {
   const boards = new Map<AnyExercise, Step>()
@@ -198,15 +199,19 @@ export function steps(cards: Card[], m: Memory, can: (how: How, c: Card) => bool
     const others = first ? [] : c.ex.hows.filter((h) => h !== main && askOf(h) !== 'intro' && varied(h, vary) && (h !== 'board' || !!c.ex.asks) && answerable(h, c))
     const y = others.length === 0 ? 0 : rnd()
     let how = y < MAIN ? main : others[Math.min(others.length - 1, Math.floor(((y - MAIN) / (1 - MAIN)) * others.length))]!
-    let card = c
-    if (c.ex.ask) {
-      const prev = last(m, c.ex.id, c.word.id)
-      const x = rnd()
-      const only = c.open ?? (askOf(how) === 'phrase' ? (c.ex.asks?.(c.word) ?? []).filter((q) => can(how, { ...c, q })) : undefined)
-      const q = c.ex.ask(c.word, prev, x, only)
-      card = { ...c, q }
+    const prev = c.ex.ask ? last(m, c.ex.id, c.word.id) : undefined
+    const x = c.ex.ask ? rnd() : 0
+    const asked = (h: How): Card => {
+      if (!c.ex.ask) return c
+      const only = c.open ?? (askOf(h) === 'phrase' ? (c.ex.asks?.(c.word) ?? []).filter((q) => can(h, { ...c, q })) : undefined)
+      return { ...c, q: c.ex.ask(c.word, prev, x, only, h) }
     }
-    if (how !== main && !(can(how, card) && answerable(how, card))) how = main
+    let card = asked(how)
+    // нет данных для подачи — основная, и вопрос показа заново: у Perfekt он от подачи
+    if (how !== main && !(can(how, card) && answerable(how, card))) {
+      how = main
+      card = asked(how)
+    }
     out.push({ how, cards: [card], retry: false, ...(c.ex.mix ? { mix: rnd() } : {}) })
   }
   return out

@@ -1,6 +1,7 @@
 import { beforeAll, expect, test } from 'vitest'
 import type { AnyExercise } from './exercises/exercise.ts'
 import { conj } from './exercises/conj.ts'
+import { perf } from './exercises/perf.ts'
 import { gender as genderEx } from './exercises/gender.ts'
 import { plural as plEx } from './exercises/plural.ts'
 import { words as wordsEx } from './exercises/words.ts'
@@ -9,7 +10,7 @@ import { answer, count, next, start, swap } from './run.ts'
 import { DEFAULTS, type Vary } from './settings.ts'
 import { init, replay } from './srs.ts'
 import { AUFSTEHEN, FAHREN, GEHEN, HABEN, KOENNEN, LERNEN, SEIN, noun } from './test-words.ts'
-import type { Answer, How, Noun } from './types.ts'
+import { type Answer, type How, type Noun, askOf } from './types.ts'
 
 const T0 = new Date(2026, 10, 26, 10).getTime()
 const DAY = 86_400_000
@@ -217,6 +218,22 @@ test('«во фразе»: лицо — среди тех, для которых
   const bad2 = replay([va(FAHREN, 0, '2p:fährt')])
   const [u] = steps(build(overview([FAHREN], [FAHREN], [conj], bad2, T0 + DAY, DEFAULTS.perDay), DEFAULTS.size, keep), bad2, only2p, DEFAULTS.vary, () => 0.4)
   expect(u).toMatchObject({ how: 'phrase', cards: [{ q: '2p' }] })
+})
+
+test('вопрос показа от подачи (Perfekt): письмом — Partizip II; нет фразы — основная и вопрос заново', () => {
+  const m = replay([{ t: T0, ex: 'perf', word: LERNEN.id, ok: 1, given: 'haben' }])
+  const card = { ex: perf as AnyExercise, word: LERNEN, fresh: false }
+  // первая случайность — подача: доля 0.3 среди «остальных» (phrase, word+write, phrase+write, …) — word+write
+  const all = () => true
+  const none = (h: How) => askOf(h) !== 'phrase'
+  const pick = (r: number) => {
+    let k = 0
+    return () => (k++ === 0 ? r : 0)
+  }
+  const [s] = steps([card], m, all, ['phrase', 'write', 'speak'], pick(MAIN + (1 - MAIN) * 0.3))
+  expect(s).toMatchObject({ how: 'word+write', cards: [{ q: 'pp' }] })
+  const [t] = steps([card], m, none, ['phrase', 'write', 'speak'], pick(MAIN + 0.01))
+  expect(t).toMatchObject({ how: 'word', cards: [{ q: 'aux' }] })
 })
 
 test('строки шага: раскладка из слов — карточки, «все лица» — лица одной карточки; запись — одна на карточку', () => {

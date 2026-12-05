@@ -3857,7 +3857,7 @@
   - [brechen]
   past: [brach]
   pp: [gebrochen]
-  aux: [sein, haben]
+  aux: [haben, sein]
   sep: false
   imp:
   - [brich]

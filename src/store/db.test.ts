@@ -7,6 +7,7 @@ import { conj } from '../core/exercises/conj.ts'
 import { gender } from '../core/exercises/gender.ts'
 import { IMP, imp } from '../core/exercises/imp.ts'
 import { EXERCISES } from '../core/exercises/index.ts'
+import { counter, perf, pps } from '../core/exercises/perf.ts'
 import { parse, plural, typeLabel } from '../core/exercises/plural.ts'
 import { words } from '../core/exercises/words.ts'
 import { pool } from '../core/pool.ts'
@@ -291,6 +292,24 @@ test('фраза для пропуска Imperativ: пропуск — глаг�
   expect(n).toBeGreaterThan(1000)
   expect(data.cloze('v:aufstehen', 'imp:ihr')).toMatchObject({ gap: { text: 'Steht' }, word: { text: 'auf' } })
   expect(data.example('v:geben', 'imp:du')?.word.toLowerCase()).toBe('gib')
+})
+
+test('фраза для пропуска Perfekt: aux — основной haben или sein, Partizip II глагола подчёркнут; письмом — основной Partizip II', () => {
+  let n = 0
+  for (const w of courseVerbs().filter(perf.fits)) {
+    const a = data.cloze(w.id, 'perf:aux')
+    const p = data.cloze(w.id, 'perf:pp')
+    if (a) {
+      n++
+      expect(counter(a.gap.text)?.aux, `${w.id}: ${a.de}`).toBe(w.aux[0])
+      expect(pps(w), `${w.id}: ${a.de}`).toContain(a.word?.text)
+    }
+    if (p) expect(p.gap.text, `${w.id}: ${p.de}`).toBe(pps(w)[0])
+  }
+  expect(n).toBeGreaterThan(500)
+  expect(data.cloze('v:gehen', 'perf:aux')?.gap.text.toLowerCase()).toMatch(/^(bin|bist|ist|sind|seid)$/)
+  const ex = data.example('v:machen', 'perf')
+  expect([ex?.word, ex?.also?.text].map((x) => x?.toLowerCase()).some((x) => /^(habe|hast|hat|haben|habt)$/.test(x ?? ''))).toBe(true)
 })
 
 test('пример к спряжению — с этим лицом в Präsens; у отделяемого выделена приставка', () => {

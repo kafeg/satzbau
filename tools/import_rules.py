@@ -5,7 +5,7 @@
 
 Пишет:
   evidence/rules.jsonl — по правилу: сколько слов `dewikt` оно касается и у скольких совпало поле (род и
-                         тип множественного — у существительных, окончание Präsens и Imperativ по лицу — у глаголов);
+                         тип множественного — у существительных, окончание Präsens и Imperativ по лицу, Perfekt — у глаголов);
   evidence/heads.jsonl — у слов базы последняя часть сложного слова по `dewikt` и `enwikt`, её род и тип
                          множественного.
 Нужны data/raw (tools/fetch.py). Выписки в git: verify.py и build.py работают по ним без сети.
@@ -65,7 +65,8 @@ def main():
             for p in PERSONS:
                 if v['pres'][p] and r['word'] not in pres[p]:
                     pres[p][r['word']] = v['pres'][p][0].split()[0]
-            verbs.setdefault(r['word'], {'lemma': r['word'], 'pres': [v['pres'][p] for p in PERSONS], 'imp': [v['imp'][k] for k in IMP]})
+            verbs.setdefault(r['word'], {'lemma': r['word'], 'pres': [v['pres'][p] for p in PERSONS], 'imp': [v['imp'][k] for k in IMP],
+                                         'past': v['past'], 'pp': v['pp'], 'aux': v['aux']})
             continue
         if r.get('pos') != 'noun' or 'form-of' in (r.get('tags') or []):
             continue
@@ -94,7 +95,11 @@ def main():
     with open(os.path.join(ROOT, 'evidence', 'rules.jsonl'), 'w', encoding='utf-8') as f:
         for rule in rs:
             name, claim = field(rule)
-            if 'imp' in rule['when']:
+            if 'perf' in rule['when']:
+                name = f'perf:{rule["when"]["perf"]}'
+                hit = [TRUTH[name](v) for v in verbs.values() if applies(rule, v, name)]
+                n, ok = len(hit), sum(holds(name, claim, x) for x in hit)
+            elif 'imp' in rule['when']:
                 hit = [TRUTH[f'imp:{rule["when"]["imp"]}'](v) for v in verbs.values() if applies(rule, v, f'imp:{rule["when"]["imp"]}')]
                 n, ok = len(hit), sum(holds('imp', claim, x) for x in hit)
             elif 'person' in rule['when']:

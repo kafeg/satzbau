@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Тесты фразы для пропуска рода, множественного, Präsens и Imperativ по лицу (tools/clozes.py) и примера в разборе (tools/examples.py).
+"""Тесты фразы для пропуска рода, множественного, Präsens и Imperativ по лицу, Perfekt (tools/clozes.py) и примера в разборе (tools/examples.py).
 
   python3 -I tools/test_clozes.py
 """
@@ -386,6 +386,75 @@ class Helper(unittest.TestCase):
         hunger = ('Hunger', 'Hunger', 'NOUN', 'Number=Sing', None)
         phrase = dict(s(ICH, fin('habe', 'haben', '1s', 'v:haben'), hunger, END), de='Ich habe Hunger.')
         self.assertEqual(examples.EXAMPLES['pres:1s'][1](HABEN, phrase, set())[0], 1)
+
+
+def part(text, lemma, ref):
+    return (text, lemma, 'VERB', 'VerbForm=Part', ref)
+
+
+GEHEN = {'id': 'v:gehen', 'lemma': 'gehen', 'sep': False, 'past': ['ging'], 'pp': ['gegangen'], 'aux': ['sein'],
+         'pres': [['gehe'], ['gehst'], ['geht'], ['gehen'], ['geht'], ['gehen']]}
+FAHREN = {'id': 'v:fahren', 'lemma': 'fahren', 'sep': False, 'past': ['fuhr'], 'pp': ['gefahren'], 'aux': ['sein', 'haben'],
+          'pres': [['fahre'], ['fährst'], ['fährt'], ['fahren'], ['fahrt'], ['fahren']]}
+SIND = fin('sind', 'sein', '1p', 'v:sein', 'AUX')
+WIR = ('Wir', 'wir', 'PRON', 'Case=Nom|Number=Plur|Person=1', None)
+NACH = ('nach', 'nach', 'ADP', '', None)
+HAUSE = ('Hause', 'Haus', 'NOUN', 'Number=Sing', None)
+
+
+class PerfGap(unittest.TestCase):
+    """Perfekt: одна форма haben или sein в Präsens и Partizip II глагола; в главном Partizip II последний."""
+    aux = staticmethod(lambda w, sent: clozes.GAPS['perf:aux'][1](w, sent))
+    pp = staticmethod(lambda w, sent: clozes.GAPS['perf:pp'][1](w, sent))
+
+    def test_main_clause(self):
+        sent = s(WIR, SIND, NACH, HAUSE, part('gegangen', 'gehen', 'v:gehen'), END)
+        self.assertEqual(self.aux(GEHEN, sent), 1)
+        self.assertEqual(self.pp(GEHEN, sent), 4)
+        # пример: aux и Partizip II выделены, по порядку во фразе
+        self.assertEqual(examples.EXAMPLES['perf'][1](GEHEN, sent, frozenset()), (1, 4, 0))
+
+    def test_participle_not_last_in_main_clause(self):
+        self.assertIsNone(self.aux(GEHEN, s(WIR, SIND, part('gegangen', 'gehen', 'v:gehen'), NACH, HAUSE, END)))
+
+    def test_subordinate_clause(self):
+        weil = ('weil', 'weil', 'SCONJ', '', None)
+        comma = (',', '--', 'PUNCT', '', None)
+        sent = s(('Gut', 'gut', 'ADJ', '', None), comma, weil, ('wir', 'wir', 'PRON', 'Case=Nom', None), part('gegangen', 'gehen', 'v:gehen'),
+                 fin('sind', 'sein', '1p', 'v:sein', 'AUX'), END)
+        self.assertEqual(self.aux(GEHEN, sent), 5)
+
+    def test_passive_and_state_are_not_perfekt(self):
+        # «ist gebaut worden» — пассив; «ist gemacht» у глагола с haben — состояние
+        machen = dict(GEHEN, id='v:machen', lemma='machen', pp=['gemacht'], aux=['haben'])
+        es = ('Es', 'es', 'PRON', 'Case=Nom', None)
+        ist = fin('ist', 'sein', '3s', 'v:sein', 'AUX')
+        self.assertIsNone(self.aux(machen, s(es, ist, part('gemacht', 'machen', 'v:machen'), part('worden', 'werden', 'v:werden'), END)))
+        self.assertIsNone(self.aux(machen, s(es, ist, part('gemacht', 'machen', 'v:machen'), END)))
+
+    def test_two_aux_gap_only_main(self):
+        hat = fin('hat', 'haben', '3s', 'v:haben', 'AUX')
+        er = ('Er', 'er', 'PRON', 'Case=Nom', None)
+        auto = ('Auto', 'Auto', 'NOUN', 'Number=Sing', None)
+        sent = s(er, hat, auto, part('gefahren', 'fahren', 'v:fahren'), END)
+        self.assertIsNone(self.aux(FAHREN, sent))
+        self.assertEqual(self.pp(FAHREN, sent), 3)
+        self.assertEqual(examples.EXAMPLES['perf'][1](FAHREN, sent, frozenset())[2], 1)
+
+    def test_modal_and_infinitive(self):
+        self.assertIsNone(self.aux(GEHEN, s(WIR, SIND, ('schwimmen', 'schwimmen', 'VERB', 'VerbForm=Inf', None),
+                                             part('gegangen', 'gehen', 'v:gehen'), END)))
+        kann = {'id': 'v:können', 'lemma': 'können', 'pp': ['gekonnt', 'können'], 'aux': ['haben'],
+                'pres': [['kann'], ['kannst'], ['kann'], ['können'], ['könnt'], ['können']]}
+        self.assertIsNone(self.aux(kann, s(ICH, fin('habe', 'haben', '1s', 'v:haben', 'AUX'), ('es', 'es', 'PRON', '', None),
+                                           part('gekonnt', 'können', 'v:können'), END)))
+
+    def test_werden_own_perfekt(self):
+        werden = {'id': 'v:werden', 'lemma': 'werden', 'pp': ['geworden', 'worden'], 'aux': ['sein'],
+                  'pres': [['werde'], ['wirst'], ['wird'], ['werden'], ['werdet'], ['werden']]}
+        sent = s(('Er', 'er', 'PRON', 'Case=Nom', None), fin('ist', 'sein', '3s', 'v:sein', 'AUX'), ('Arzt', 'Arzt', 'NOUN', '', None),
+                 part('geworden', 'werden', 'v:werden'), END)
+        self.assertEqual(self.pp(werden, sent), 3)
 
 
 class Example(unittest.TestCase):

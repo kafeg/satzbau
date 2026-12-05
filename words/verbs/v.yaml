@@ -1251,7 +1251,7 @@
   - [verlaufen]
   past: [verlief]
   pp: [verlaufen]
-  aux: [haben, sein]
+  aux: [sein, haben]
   sep: false
   imp:
   - [verlaufe, verlauf]
@@ -2285,7 +2285,7 @@
   - [versendet]
   - [versenden]
   past: [versandte, versendete]
-  pp: [versendet, versandt]
+  pp: [versandt, versendet]
   aux: [haben]
   sep: false
   imp:

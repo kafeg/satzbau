@@ -1,0 +1,46 @@
+# Perfekt (docs/rules.md, docs/ex-perf.md): вспомогательный глагол и Partizip II. Значение слова — основные формы (aux[0],
+# pp[0], Präteritum, форма er); модальные не спрашиваем (Ersatzinfinitiv). Доля — tools/import_rules.py по глаголам dewikt.
+# sein — «движение или смена состояния» — в обоих источниках, но значения в данных нет: правила нет, ist — факт глагола.
+
+- id: aux-haben
+  when: {perf: aux}
+  then: {perf: haben}
+  title: большинство глаголов → haben
+  sources:
+    - {src: en-wp-conj, at: German tenses and moods, find: "is mostly formed, again as in English, from the appropriate present tense form of 'to have' (''haben'')"}
+    - {src: en-wp-verbs, at: Perfect infinitives, find: "''haben'' is used, when"}
+
+# слабый (Präteritum — основа + te): ge + форма er; у неотделяемой приставки и -ieren — без ge, отделяемая — спереди
+- id: pp-weak
+  when: {perf: pp, class: weak}
+  then: {perf: ge-er}
+  title: слабый → ge + форма er
+  sources:
+    - {src: en-wp-verbs, at: Past participle, find: "Weak verbs form their past participles with ''ge-'' plus the third person singular form of the verb."}
+    - {src: de-wp-partizip, at: Bildung des Partizips II, find: "Bei [[Schwaches Verb|schwachen Verben]] wird der [[Wortstamm]] von ''ge-'' und dem [[Suffix]] ''-t'' umgeben"}
+
+# сильный (Präteritum без -te): на -en, гласную учат
+- id: pp-strong
+  when: {perf: pp, class: strong}
+  then: {perf: -en}
+  title: сильный → на -en, гласную учат
+  sources:
+    - {src: en-wp-verbs, at: Past participle, find: "For irregular verbs, the infinitive ending ''-en'' remains."}
+    - {src: de-wp-partizip, at: Bildung des Partizips II, find: "Bei [[Starkes Verb|starken Verben]] wird die Partizip-II-Form mit ''ge-'' und dem Suffix ''-en'' gebildet"}
+
+- id: pp-noge
+  when: {perf: ge, prefix: insep}
+  then: {perf: no-ge}
+  title: be-, ver-, er-… и -ieren → без ge
+  sources:
+    - {src: de-wp-konj, at: Infinite Verbformen, find: "Das [[Präfix]] ''ge-'' entfällt bei allen Verben, die nicht auf der ersten Silbe betont werden, z.&nbsp;B. bei vielen Verben auf ''-ieren'' und allen, die bereits ein Präfix haben"}
+    - {src: de-wp-partizip, at: Bildung des Partizips II, find: "Verben mit [[Präfix- und Partikelverben im Deutschen|Präfixen]] wie ''be-, er-, ent-, ge-, ver-'' und'' zer-''"}
+    - {src: en-wp-conj, at: Separable and inseparable verbs, find: "The past participle has the prefix in place of ''ge-''"}
+
+- id: pp-sep
+  when: {perf: ge, prefix: sep}
+  then: {perf: prt-ge}
+  title: отделяемая приставка → перед ge
+  sources:
+    - {src: de-wp-konj, at: Infinite Verbformen, find: "Eine betonte, abtrennbare Vorsilbe ([[Verbpartikel]]) bleibt als solche erhalten"}
+    - {src: en-wp-conj, at: Separable and inseparable verbs, find: "The past participle is the prefix attached to the normal past participle."}

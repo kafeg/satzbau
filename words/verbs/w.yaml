@@ -863,7 +863,7 @@
   - [werdet]
   - [werden]
   past: [wurde]
-  pp: [worden, geworden]
+  pp: [geworden, worden]
   aux: [sein]
   sep: false
   imp:

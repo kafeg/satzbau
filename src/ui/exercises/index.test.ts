@@ -54,7 +54,13 @@ test('у упражнения с вопросом показа место вер
   // варианты — формы самого слова: перемешиваются на каждый показ; у упражнений «Фраз» (nicht или kein, Nominativ или
   // Akkusativ) кнопки — сам ответ (слева всегда Nominativ), вопрос — фраза, а не лицо: место не выдаёт, как у рода
   for (const e of EXERCISES.filter((x) => x.pos === 'phrase')) expect(e.mix, e.id).toBeFalsy()
-  for (const e of EXERCISES.filter((x) => x.ask && x.pos !== 'phrase')) {
+  // кнопки одни на все слова (у Perfekt — hat, ist): место верной — по слову, а не по вопросу, как у рода
+  const fixed = (e: (typeof EXERCISES)[number]) => {
+    const ws = [FAHREN, LERNEN].filter((x) => e.fits(x))
+    return ws.length > 1 && new Set(ws.map((w) => VIEWS[e.id]!.options(w).map((o) => o.label).join())).size === 1
+  }
+  for (const e of EXERCISES.filter((x) => x.ask && x.pos !== 'phrase' && fixed(x))) expect(e.mix, e.id).toBeFalsy()
+  for (const e of EXERCISES.filter((x) => x.ask && x.pos !== 'phrase' && !fixed(x))) {
     expect(e.mix, e.id).toBe(true)
     for (const w of [FAHREN, LERNEN].filter((x) => e.fits(x)))
       for (const [q, at] of places(e, w)) if (at.length >= 5) expect(new Set(at).size, `${e.id} ${w.lemma} ${q}`).toBeGreaterThan(1)

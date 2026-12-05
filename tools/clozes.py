@@ -39,6 +39,12 @@ wir, Nom-местоимение или существительное: «Kommt T
 форм во фразе нет; haben, sein, werden — в своём значении (helper). Кому — du или ihr — по фразе не видно: приложение
 пишет над фразой.
 
+Perfekt (perf:aux, perf:pp): фраза с Perfekt глагола (perfekt) — одна форма haben или sein в Präsens (Ind) и Partizip II
+глагола из pp (не равный инфинитиву), глагол один раз (aux sein у самого sein не в счёт); в главном предложении Partizip II
+последний, в придаточном aux сразу после него; без werden (пассив, будущее), инфинитива и другого причастия; aux фразы —
+из aux глагола: «ist geöffnet» у глагола с haben — Zustandspassiv. Модальных нет (Ersatzinfinitiv). Пропуск — основной
+aux (кнопками; Partizip II подчёркнут сам: тот же word_id) или основной Partizip II (письмом).
+
 haben, sein, werden — только в своём значении (helper): во фразе нет Partizip II и Infinitiv другого глагола. «Ich habe
 zugenommen», «Du wirst duschen», «Er ist gefahren» спрашивали бы вспомогательный глагол, а на карточке — «иметь»,
 «становиться», «быть». То же правило у примера (tools/examples.py).
@@ -238,9 +244,56 @@ def imp_gap(p):
     return gap
 
 
+# формы haben и sein в Präsens: какой вспомогательный во фразе; кнопки во фразе — та же форма другого
+AUX = {'haben': ('habe', 'hast', 'hat', 'haben', 'habt'), 'sein': ('bin', 'bist', 'ist', 'sind', 'seid')}
+FORM_AUX = {f: a for a, fs in AUX.items() for f in fs}
+
+
+def participles(word):
+    """Partizip II глагола в Perfekt: без формы, равной инфинитиву (Ersatzinfinitiv: hat … sehen)."""
+    return [p for p in word.get('pp') or [] if p != word['lemma']]
+
+
+def perfekt(word, tok):
+    """(номер aux, номер Partizip II) — Perfekt глагола word во фразе, иначе None (docs/ex-perf.md, «Во фразе»)."""
+    if modal(word) or not participles(word) or not word.get('aux'):
+        return None
+    pps = [i for i, t in enumerate(tok) if t[4] == word['id'] and _feat(t[3], 'VerbForm') == 'Part' and t[0] in participles(word)]
+    if len(pps) != 1:
+        return None
+    i = pps[0]
+    if any(_feat(t[3], 'VerbForm') in ('Part', 'Inf') and t[2] in ('VERB', 'AUX') for k, t in enumerate(tok) if k != i):
+        return None
+    if any(t[1] == 'werden' for k, t in enumerate(tok) if k != i):
+        return None
+    auxes = [j for j, t in enumerate(tok) if t[1] in AUX and _feat(t[3], 'Tense') == 'Pres' and _feat(t[3], 'Mood') == 'Ind'
+             and (t[0] if j else t[0].lower()) in FORM_AUX]
+    if len(auxes) != 1:
+        return None
+    j = auxes[0]
+    if tok[j][1] not in word['aux'] or any(t[4] == word['id'] for k, t in enumerate(tok) if k not in (i, j)):
+        return None
+    if j < i:
+        return (j, i) if i + 1 == len(tok) or tok[i + 1][0] in END else None
+    return (j, i) if j == i + 1 else None
+
+
+def perf_gap(part):
+    def gap(word, s, verbs: set[str] | frozenset[str] = frozenset()):
+        """Номер токена-пропуска во фразе s для Perfekt глагола word: aux (основной) или Partizip II (основной)."""
+        hit = perfekt(word, s['tok'])
+        if hit is None:
+            return None
+        j, i = hit
+        if part == 'aux':
+            return j if s['tok'][j][1] == word['aux'][0] else None
+        return i if s['tok'][i][0] == participles(word)[0] else None
+    return gap
+
+
 # поле → (часть речи, как найти пропуск)
 GAPS = {'gender': ('noun', gender_gap), 'plural': ('noun', plural_gap), **{f'pres:{p}': ('verb', pres_gap(p)) for p in PERSONS},
-        **{f'imp:{p}': ('verb', imp_gap(p)) for p in IMP}}
+        **{f'imp:{p}': ('verb', imp_gap(p)) for p in IMP}, 'perf:aux': ('verb', perf_gap('aux')), 'perf:pp': ('verb', perf_gap('pp'))}
 
 
 RARE = 60000

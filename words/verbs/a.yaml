@@ -1578,7 +1578,7 @@
   - [fahren an]
   past: [fuhr an]
   pp: [angefahren]
-  aux: [sein, haben]
+  aux: [haben, sein]
   sep: true
   imp:
   - [fahr an, fahre an]
