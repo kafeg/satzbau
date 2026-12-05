@@ -3380,7 +3380,7 @@
   - [stoßen]
   past: [stieß]
   pp: [gestoßen]
-  aux: [haben, sein]
+  aux: [sein, haben]
   sep: false
   imp:
   - [stoße]

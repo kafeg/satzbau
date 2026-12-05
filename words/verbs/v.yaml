@@ -173,7 +173,7 @@
   aux: [haben]
   sep: false
   imp:
-  - [verbessere, verbesser]
+  - [verbesser, verbessere]
   - [verbessert]
   - [verbessern Sie]
   ru: улучшать
@@ -331,7 +331,7 @@
   - [verbrennen]
   past: [verbrannte]
   pp: [verbrannt]
-  aux: [sein, haben]
+  aux: [haben, sein]
   sep: false
   imp:
   - [verbrenn]

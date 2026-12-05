@@ -55,7 +55,7 @@
   - [eilen]
   past: [eilte]
   pp: [geeilt]
-  aux: [haben, sein]
+  aux: [sein, haben]
   sep: false
   imp:
   - [eile]
@@ -1160,7 +1160,7 @@
   - [treten ein]
   past: [trat ein]
   pp: [eingetreten]
-  aux: [haben, sein]
+  aux: [sein, haben]
   sep: true
   imp:
   - [tritt ein]

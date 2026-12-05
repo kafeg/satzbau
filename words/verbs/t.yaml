@@ -403,7 +403,7 @@
   aux: [haben]
   sep: false
   imp:
-  - [trau, traue]
+  - [traue, trau]
   - [traut]
   - [trauen Sie]
   ru: доверять
@@ -561,7 +561,7 @@
   - [trocknen]
   past: [trocknete]
   pp: [getrocknet]
-  aux: [haben, sein]
+  aux: [sein, haben]
   sep: false
   imp:
   - [trockne]

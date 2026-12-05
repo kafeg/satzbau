@@ -22,6 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lexicon, srcs  # noqa: E402
 from morph import SLOT, Morph, cell, has_form, verb_key  # noqa: E402
 import morph as M  # noqa: E402
+from clozes import FORM_AUX, participles  # noqa: E402
 
 ROOT = srcs.ROOT
 PER_WORD = 20
@@ -136,8 +137,12 @@ def select(de, tr, forms, ranks, words):
                     hits.add(key)
         for key in hits:
             per[key].append((hard, len(toks), sid))
+        aux = {FORM_AUX[t] for t in toks if t in FORM_AUX}
         for w, slot in surface_verbs(toks, index).values():
             verbs[(w['lemma'], 'v')][slot].append((hard, len(toks), sid))
+            # своя очередь Perfekt: Partizip II и форма haben или sein из aux глагола (точно — clozes.perfekt при сборке)
+            if aux & set(w.get('aux') or ()) and set(participles(w)) & set(toks):
+                verbs[(w['lemma'], 'v')]['perf'].append((hard, len(toks), sid))
             per[(w['lemma'], 'v')].append((hard, len(toks), sid))
     chosen = set()
     for key, xs in per.items():
@@ -149,7 +154,7 @@ def select(de, tr, forms, ranks, words):
 
 
 def round_robin(by):
-    """До PER_WORD фраз глагола: по кругу между лицами и «прочими», в каждом — самые простые."""
+    """До PER_WORD фраз глагола: по кругу между лицами, Perfekt и «прочими», в каждом — самые простые."""
     queues = [sorted(set(xs)) for _, xs in sorted(by.items(), key=lambda kv: (kv[0] is None, kv[0] or ''))]
     out, i = [], 0
     while len(out) < PER_WORD and any(queues):

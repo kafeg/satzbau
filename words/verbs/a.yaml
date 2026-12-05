@@ -9,7 +9,7 @@
   - [biegen ab]
   past: [bog ab]
   pp: [abgebogen]
-  aux: [haben, sein]
+  aux: [sein, haben]
   sep: true
   imp:
   - [biege ab, bieg ab]
@@ -2274,7 +2274,7 @@
   - [pass an, passe an]
   - [passt an]
   - [passen Sie an]
-  ru: приспосабливать
+  ru: приспосабливаться
   en: adapt, assimilate
   freq: 5000
   level: B1
@@ -4459,11 +4459,11 @@
   - [breite aus]
   - [breitet aus]
   - [breiten Sie aus]
-  ru: распространить
+  ru: распространяться
   en: spread out
   freq: 8000
   level: B1
-  decided: {}
+  decided: {ru: 'возвратное: учим sich ausbreiten (verb_facts.refl); словари дают «распространить, расстилать»; sich ausbreiten — «распространяться»'}
   skip: {}
 - id: v:ausdenken
   lemma: ausdenken

@@ -571,7 +571,7 @@
   en: acclimate, accustom
   freq: 2000
   level: A2
-  decided: {}
+  decided: {refl: 'перевод без -ся верен: sich gewöhnen — «привыкать»'}
   skip: {}
 - id: v:gießen
   lemma: gießen

@@ -4,7 +4,7 @@
   pres:
   - [backe]
   - [bäckst, backst]
-  - [backt, bäckt]
+  - [bäckt, backt]
   - [backen]
   - [backt]
   - [backen]
@@ -2738,7 +2738,7 @@
   en: participate
   freq: 5000
   level: B1
-  decided: {}
+  decided: {refl: 'перевод без -ся верен: sich beteiligen — «участвовать»'}
   skip: {}
 - id: v:beten
   lemma: beten
