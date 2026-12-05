@@ -6,6 +6,7 @@
 Список лемм — существительные ручного отбора v1 (`git show v1:content/build/nouns.json`).
 """
 import os, sys
+from typing import Any
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lexicon, srcs  # noqa: E402
@@ -106,7 +107,7 @@ class Noun(lexicon.Pos):
         v = nouns.VOICES
         # голоса самой леммы: у сложного слова по основному (Busführerschein ← Führerschein) их нет — порядок dewikt
         own = {**line, **{s: ctx['other'][s].get(lemma, []) for s in ('enwikt', 'ruwikt')}}
-        out = {'gender': lexicon.ordered(nouns.genders(e), own, 'gender', v['gender']),
+        out: dict[str, Any] = {'gender': lexicon.ordered(nouns.genders(e), own, 'gender', v['gender']),
                # основная форма первой — то же правило и те же фразы, что у проверки
                'plural': words.main_first(nouns.plural_forms(e, line), e['plural'], [[x['plural'] for x in own[s]] for s in ('enwikt', 'ruwikt')],
                                           ctx['seen'].get(rid, {}), corpus=line.get('corpus'), other={lemma, *e['gen_sg']}),

@@ -12,7 +12,7 @@ LAMPE = {'id': 'n:Lampe', 'lemma': 'Lampe', 'gender': ['f']}
 TISCH = {'id': 'n:Tisch', 'lemma': 'Tisch', 'gender': ['m']}
 
 
-def s(*tok, ru='Лампа погасла.', ru_by='tatoeba:1'):
+def s(*tok, ru: str | None = 'Лампа погасла.', ru_by: str | None = 'tatoeba:1'):
     return {'tok': [list(t) for t in tok], 'ru': ru, 'ru_by': ru_by}
 
 

@@ -232,7 +232,7 @@ class Sie(unittest.TestCase):
         self.assertEqual(verbs.sie('stehen auf'), 'stehen Sie auf')
 
 
-def verb(lemma, pres, pp=(), level='A1', id_=None):
+def verb(lemma, pres, pp=(), level: str | None = 'A1', id_=None):
     return {'id': id_ or f'v:{lemma}', 'lemma': lemma, 'pres': [[x] for x in pres], 'past': [], 'pp': list(pp),
             'imp': [[], [], []], 'level': level, 'ru': None, 'en': None}
 

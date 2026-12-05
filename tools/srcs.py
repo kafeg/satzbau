@@ -1,5 +1,6 @@
 """Чтение источников из data/raw: только то, что в них написано, без догадок."""
 import collections, gzip, json, math, os, re, tarfile
+from typing import Any, TypedDict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(ROOT, 'data', 'raw')
@@ -30,7 +31,7 @@ def _add(xs, x):
         xs.append(x)
 
 
-def noun_forms(r):
+def noun_forms(r) -> dict[str, Any]:
     """Род, множественное и родительный ед. ч. из записи Викисловаря (любого из трёх)."""
     plural, gen = [], []
     for f in r.get('forms', []):
@@ -98,7 +99,9 @@ def freedict():
     with tarfile.open(raw('freedict-deu-rus.src.tar.xz'), 'r:xz') as t:
         for m in t.getmembers():
             if m.name.endswith('.tei'):
-                tei = t.extractfile(m).read().decode('utf-8')
+                f = t.extractfile(m)
+                assert f, m.name
+                tei = f.read().decode('utf-8')
                 break
     for m in re.finditer(r'<entry.*?</entry>', tei, re.S):
         e = m.group(0)
@@ -113,7 +116,7 @@ def freedict():
 
 def freq_ranks(form_lemmas):
     """Ранг леммы (lower) по сумме частот её форм. Форма нескольких лемм засчитывается каждой."""
-    counts = collections.Counter()
+    counts = collections.defaultdict(float)
     with open(raw('de_full.txt'), encoding='utf-8') as f:
         for line in f:
             w, _, n = line.rstrip('\n').rpartition(' ')
@@ -259,8 +262,27 @@ def _slot(t):
     return p + n if p and n else None
 
 
-def _verb():
-    return dict(pres={p: [] for p in PERSONS}, past=[], pp=[], aux=[], imp={k: [] for k in IMP}, refl=False)
+class Verb(TypedDict):
+    """Формы глагола из записи одного источника."""
+    pres: dict[str, list[str]]   # лицо (PERSONS) → формы
+    past: list[str]
+    pp: list[str]
+    aux: list[str]
+    imp: dict[str, list[str]]    # кому (IMP) → формы
+    refl: bool
+
+
+class LtVerb(Verb):
+    """Глагол словаря LanguageTool: ещё отделяемая приставка, слабый ли, модальный ли, Konjunktiv II по лицам."""
+    sep: str | None
+    both: bool
+    weak: bool
+    mod: bool
+    kj2: dict[str, list[str]]
+
+
+def _verb() -> Verb:
+    return {'pres': {p: [] for p in PERSONS}, 'past': [], 'pp': [], 'aux': [], 'imp': {k: [] for k in IMP}, 'refl': False}
 
 
 def _put(xs, x):
@@ -268,7 +290,7 @@ def _put(xs, x):
         xs.append(x)
 
 
-def verb_forms(r, kind):
+def verb_forms(r, kind) -> Verb:
     """Präsens по лицам, Präteritum (3 л. ед. ч.), Partizip II, вспомогательный и Imperativ из записи
     dewikt или enwikt. Формы главного предложения: «stehe auf», не «aufstehe»."""
     v, head = _verb(), _verb()
@@ -408,7 +430,7 @@ def _alts(x):
 RUWIKT_VERB = ('1s', '2s', '3s', '2p', 'past', 'pp', 'k2', 'du', 'ihr')
 
 
-def ruwikt_verb(r):
+def ruwikt_verb(r) -> Verb:
     fs = [f.get('form') or '' for f in r.get('forms', []) if not f.get('tags')]
     v = _verb()
     if len(fs) != len(RUWIKT_VERB):
@@ -424,7 +446,7 @@ def ruwikt_verb(r):
     return v
 
 
-def ltdict_verbs():
+def ltdict_verbs() -> dict[str, LtVerb]:
     """Глаголы словаря LanguageTool (german-pos-dict: Morphy + korrekturen.de) → {лемма: формы}.
 
     Теги: VER:2:SIN:PRÄ:SFT[:NEB], VER:IMP:SIN:NON, VER:PA2:SFT, VER:EIZ:SFT (aufzustehen), VER:MOD:…;
@@ -455,7 +477,7 @@ def ltdict_verbs():
             _put(v['imp']['du' if 'SIN' in t else 'ihr'], form)
         elif 'EIZ' in t:
             _put(v['eiz'], form)
-    out = {}
+    out: dict[str, LtVerb] = {}
     for lemma, v in V.items():
         sep = next((e[:e.find('zu', 1)] for e in v['eiz'] if e.find('zu', 1) > 0
                     and e[:e.find('zu', 1)] + e[e.find('zu', 1) + 2:] == lemma), None)
@@ -468,16 +490,16 @@ def ltdict_verbs():
                 return list(v['p'].get(k, []))
             neb = v['p'].get(k + 'n', [])
             return [x[len(sep):] + ' ' + sep for x in neb if x.startswith(sep)] + (neb if both else [])
-        r = _verb()
+        r: LtVerb = {**_verb(), 'sep': sep, 'both': both, 'weak': 'SFT' in v['weak'] and 'NON' not in v['weak'], 'mod': v['mod'],
+                     'kj2': {p: list(v['p'].get('kj2' + p, [])) for p in PERSONS}}
         r['pres'] = {p: main(p) for p in PERSONS}
         r['past'], r['pp'] = main('past'), v['pp']
         r['imp'] = {k: list(v['imp'].get(k, [])) for k in IMP}
-        r.update(sep=sep, both=both, weak='SFT' in v['weak'] and 'NON' not in v['weak'], mod=v['mod'])
-        r['kj2'] = {p: list(v['p'].get('kj2' + p, [])) for p in PERSONS}
         out[lemma] = r
     # у отделяемого Imperativ в словаре только у основного глагола: steh → steh auf
     for lemma, r in out.items():
-        base = out.get(lemma[len(r['sep']):]) if r['sep'] else None
-        if base and not any(r['imp'].values()):
-            r['imp'] = {k: [x + ' ' + r['sep'] for x in xs] for k, xs in base['imp'].items()}
+        sep = r['sep']
+        base = out.get(lemma[len(sep):]) if sep else None
+        if sep and base and not any(r['imp'].values()):
+            r['imp'] = {k: [x + ' ' + sep for x in xs] for k, xs in base['imp'].items()}
     return out

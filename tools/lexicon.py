@@ -9,11 +9,13 @@
 Список частей речи — PARTS, одно место для импорта, проверки (verify.py), базы (build.py) и фраз.
 """
 import collections, gzip, importlib, json, os, subprocess, sys
+from typing import Any
 
 import yaml
 
 import srcs
 from checks import words as wordcheck
+from checks.words import Evidence, Word
 
 # части речи: модуль импорта, в нём POS — объявление части речи
 PARTS = ('import_nouns', 'import_verbs')
@@ -26,6 +28,8 @@ ROOT = srcs.ROOT
 WORD_POS = {'noun', 'verb', 'adj', 'adv', 'pron', 'det', 'article', 'num', 'prep', 'conj', 'intj', 'particle'}
 SKIP_TAGS = {'auxiliary', 'table-tags', 'inflection-template', 'class', 'obsolete', 'archaic', 'abbreviation'}
 WIKT = {'dewikt': 'dewikt.jsonl.gz', 'enwikt': 'kaikki-de.jsonl', 'ruwikt': 'kaikki-ru-de.jsonl'}
+# запись источника о лемме (Pos.facts): поля-формы части речи, ru, en, de_gloss, marks… — элемент списка источника в Evidence
+Extract = dict[str, Any]
 
 
 class Pos:
@@ -65,7 +69,7 @@ class Pos:
     def other(self, r, wanted):
         return r.get('pos') == self.wikt and r['word'] in wanted and not is_form_of(r)
 
-    def facts(self, r, kind):
+    def facts(self, r, kind) -> tuple[Extract, dict[str, Any]]:
         """(формы записи источника kind, хвост после переводов) — словари полей."""
         raise NotImplementedError
 
@@ -105,7 +109,7 @@ class Pos:
         """Пометы форм записи dewikt r с извлечёнными формами e: {форма: причина} (srcs.dewikt_marks)."""
         return {}
 
-    def fields(self, rid, e, lemma, line, ctx):
+    def fields(self, rid, e: Extract, lemma, line: Evidence, ctx) -> dict[str, Any]:
         """Поля-факты записи в порядке схемы."""
         raise NotImplementedError
 
@@ -179,7 +183,7 @@ def form_names():
     return set().union(*(p.form_names(set(p.seed())) for p in parts()))
 
 
-def scan_dewikt(pos, wanted, forms, names):
+def scan_dewikt(pos, wanted, forms, names) -> dict[str, list[Extract]]:
     """Записи dewikt этой части речи по порядку дампа и общая таблица «форма → (лемма, часть речи)»."""
     entries = collections.defaultdict(list)
     for r in srcs.jsonl(srcs.raw(WIKT['dewikt'])):
@@ -195,7 +199,7 @@ def scan_dewikt(pos, wanted, forms, names):
     return {w: pos.prefer(es) for w, es in entries.items()}
 
 
-def scan_other(pos, kind, wanted, marks):
+def scan_other(pos, kind, wanted, marks) -> dict[str, list[Extract]]:
     """Записи источника kind о наших леммах; у enwikt ещё пометы записей-форм: marks[лемма][поле][форма] = причина."""
     out = collections.defaultdict(list)
     for r in srcs.jsonl(srcs.raw(WIKT[kind])):
@@ -302,7 +306,7 @@ def pick_en(pos, e, gl, own, ru):
 
 # ——— сборка ———
 
-def build(pos):
+def build(pos) -> tuple[list[Word], list[Evidence], list[str], list[str]]:
     """Записи слов и строки выписки по data/raw; пишет только data/work: таблицу форм и ранги — общий шаг,
     его делает прогон любой части речи (таблица одна, от всех частей речи)."""
     S = pos.seed()
@@ -366,7 +370,7 @@ def corpus(pos, line, counts, owners):
     return dict(sorted(out.items()))
 
 
-def record(pos, i, e, lemma, n, info, taught, line, ctx):
+def record(pos, i, e: Extract, lemma, n, info, taught, line: Evidence, ctx) -> Word:
     rid = f'{pos.key}:{lemma}' + (f':{i + 1}' if i else '')
     # ruwikt, FreeDict и глоссы enwikt не говорят, какое из значений dewikt переводят:
     # они доказывают только изучаемую запись, у остальных — лишь таблица перевода самой записи
@@ -420,7 +424,7 @@ def dump_evidence(lines, name):
         f.write(evidence_text(lines))
 
 
-def merge(records, have):
+def merge(records: list[Word], have: list[Word]) -> tuple[list[Word], list[Word]]:
     """Слияние импорта со словами: записи, которые уже есть в words/, остаются как есть (решения, правки);
     новые id — из импорта. Записи только в words/ остаются, verify --full о них скажет."""
     old = {w['id']: w for w in have}

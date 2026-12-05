@@ -8,6 +8,7 @@
 фраз основную форму в words/ ставит tools/main_forms.py, без импорта.
 """
 import os, sys
+from typing import Any
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lexicon, srcs  # noqa: E402
@@ -62,7 +63,7 @@ class Verb(lexicon.Pos):
 
     def facts(self, r, kind):
         v = srcs.ruwikt_verb(r) if kind == 'ruwikt' else srcs.verb_forms(r, kind)
-        tail = {'refl': v['refl']} if kind == 'dewikt' else {}
+        tail: dict[str, Any] = {'refl': v['refl']} if kind == 'dewikt' else {}
         if kind != 'ruwikt' and r['word'] in KJ2.values():
             tail['kj2'] = srcs.verb_kj2(r, kind)
         return flat(v), tail

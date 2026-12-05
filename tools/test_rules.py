@@ -23,6 +23,12 @@ def run(mutate):
     return {k: v for k, v in errors.items() if v}
 
 
+def found(h):
+    """Подсказка есть: без неё тест падает здесь, а не на h['rule']."""
+    assert h is not None, 'подсказки нет'
+    return h
+
+
 def rule(rules, rid):
     return next(r for r in rules if r['id'] == rid)
 
@@ -135,7 +141,7 @@ class Choice(unittest.TestCase):
         self.assertEqual(self.hint('Kinderzimmer', 'n'), {'rule': 'compound', 'ok': True, 'head': 'Zimmer'})
 
     def test_compound_field_of_the_word(self):
-        self.assertEqual(self.hint('Liniennummer', 'f', 'Nummer')['head'], 'Nummer')
+        self.assertEqual(found(self.hint('Liniennummer', 'f', 'Nummer'))['head'], 'Nummer')
 
     def test_exception_is_named(self):
         self.assertEqual(self.hint('Auge', 'n'), {'rule': 'ending-e', 'ok': False, 'head': None})
@@ -183,9 +189,9 @@ class PluralChoice(unittest.TestCase):
     def test_gender_and_ending(self):
         # die Lampe: -e у женского рода надёжнее, чем -e вообще и чем «die → -(e)n»
         self.assertEqual(self.hint('Lampe', 'f', 'Lampen'), {'rule': 'pl-e-f', 'ok': True, 'head': None})
-        self.assertEqual(self.hint('Lehrerin', 'f', 'Lehrerinnen')['rule'], 'pl-in')
+        self.assertEqual(found(self.hint('Lehrerin', 'f', 'Lehrerinnen'))['rule'], 'pl-in')
         self.assertEqual(self.hint('Lehrer', 'm', 'Lehrer'), {'rule': 'pl-er-mn', 'ok': True, 'head': None})
-        self.assertEqual(self.hint('Kartoffel', 'f', 'Kartoffeln')['rule'], 'pl-el-f')
+        self.assertEqual(found(self.hint('Kartoffel', 'f', 'Kartoffeln'))['rule'], 'pl-el-f')
 
     def test_compound(self):
         self.assertEqual(self.hint('Kinderzimmer', 'n', 'Kinderzimmer'), {'rule': 'pl-compound', 'ok': True, 'head': 'Zimmer'})
@@ -202,8 +208,8 @@ class PluralChoice(unittest.TestCase):
         self.assertIsNone(self.hint('Mann', 'm', 'Männer'))
         self.assertIsNone(self.hint('Muskel', 'm', 'Muskeln'))
         # правила сильнее порога остаются, и их исключения тоже
-        self.assertEqual(self.hint('Lehrer', 'm', 'Lehrer')['rule'], 'pl-er-mn')
-        self.assertEqual(self.hint('Junge', 'm', 'Jungen')['rule'], 'pl-e')
+        self.assertEqual(found(self.hint('Lehrer', 'm', 'Lehrer'))['rule'], 'pl-er-mn')
+        self.assertEqual(found(self.hint('Junge', 'm', 'Jungen'))['rule'], 'pl-e')
         self.assertEqual(self.hint('Charakter', 'm', 'Charaktere'), {'rule': 'pl-er-mn', 'ok': False, 'head': None})
 
     def test_no_rule_no_hint(self):
@@ -230,8 +236,8 @@ class PresentChoice(unittest.TestCase):
         self.assertEqual(self.hint(*self.FAHREN, '2s'), {'rule': 'pres-2s', 'ok': True, 'head': None})
 
     def test_separable_form_without_particle(self):
-        self.assertTrue(self.hint('aufstehen', ['stehe auf', 'stehst auf', 'steht auf', 'stehen auf', 'steht auf', 'stehen auf'],
-                                  'stand auf', 'aufgestanden', '2s')['ok'])
+        self.assertTrue(found(self.hint('aufstehen', ['stehe auf', 'stehst auf', 'steht auf', 'stehen auf', 'steht auf', 'stehen auf'],
+                                        'stand auf', 'aufgestanden', '2s'))['ok'])
 
     def test_sibilant_stem_is_one_rule(self):
         # основа на s, ß, z, x: du = er, окончание -t — подправило, одно у всех (liest и heißt не расходятся)
@@ -253,8 +259,8 @@ class PresentChoice(unittest.TestCase):
         self.assertEqual(seen, {('pres-2s-sibilant', True)})
 
     def test_exception_is_named(self):
-        self.assertFalse(self.hint('wandern', ['wandere', 'wanderst', 'wandert', 'wandern', 'wandert', 'wandern'],
-                                   'wanderte', 'gewandert', '1p')['ok'])
+        self.assertFalse(found(self.hint('wandern', ['wandere', 'wanderst', 'wandert', 'wandern', 'wandert', 'wandern'],
+                                         'wanderte', 'gewandert', '1p'))['ok'])
 
     def test_irregular_has_no_hint(self):
         self.assertIsNone(self.hint('sein', ['bin', 'bist', 'ist', 'sind', 'seid', 'sind'], 'war', 'gewesen', '2s'))
@@ -286,19 +292,19 @@ class ImperativeChoice(unittest.TestCase):
     def test_umlaut_goes_away(self):
         self.assertEqual(self.hint(*self.FAHREN, 'du'), {'rule': 'imp-du-umlaut', 'ok': True, 'head': None})
         # ü, которое есть и у ich (überfahre), не умлаут Präsens
-        self.assertEqual(self.hint('überholen', ['überhole', 'überholst', 'überholt', 'überholen', 'überholt', 'überholen'],
-                                   [['überhol'], ['überholt'], ['überholen Sie']], 'du')['rule'], 'imp-du')
+        self.assertEqual(found(self.hint('überholen', ['überhole', 'überholst', 'überholt', 'überholen', 'überholt', 'überholen'],
+                                         [['überhol'], ['überholt'], ['überholen Sie']], 'du'))['rule'], 'imp-du')
 
     def test_ihr_and_sie(self):
         self.assertEqual(self.hint(*self.FAHREN, 'ihr'), {'rule': 'imp-ihr', 'ok': True, 'head': None})
         self.assertEqual(self.hint(*self.FAHREN, 'Sie'), {'rule': 'imp-sie', 'ok': True, 'head': None})
-        self.assertTrue(self.hint('aufstehen', ['stehe auf', 'stehst auf', 'steht auf', 'stehen auf', 'steht auf', 'stehen auf'],
-                                  [['steh auf'], ['steht auf'], ['stehen Sie auf']], 'Sie')['ok'])
+        self.assertTrue(found(self.hint('aufstehen', ['stehe auf', 'stehst auf', 'steht auf', 'stehen auf', 'steht auf', 'stehen auf'],
+                                        [['steh auf'], ['steht auf'], ['stehen Sie auf']], 'Sie'))['ok'])
 
     def test_exceptions_named_by_sources(self):
-        self.assertFalse(self.hint('sein', ['bin', 'bist', 'ist', 'sind', 'seid', 'sind'], [['sei'], ['seid'], ['seien Sie']], 'du')['ok'])
-        self.assertFalse(self.hint('sein', ['bin', 'bist', 'ist', 'sind', 'seid', 'sind'], [['sei'], ['seid'], ['seien Sie']], 'Sie')['ok'])
-        self.assertFalse(self.hint('werden', ['werde', 'wirst', 'wird', 'werden', 'werdet', 'werden'], [['werde'], ['werdet'], ['werden Sie']], 'du')['ok'])
+        self.assertFalse(found(self.hint('sein', ['bin', 'bist', 'ist', 'sind', 'seid', 'sind'], [['sei'], ['seid'], ['seien Sie']], 'du'))['ok'])
+        self.assertFalse(found(self.hint('sein', ['bin', 'bist', 'ist', 'sind', 'seid', 'sind'], [['sei'], ['seid'], ['seien Sie']], 'Sie'))['ok'])
+        self.assertFalse(found(self.hint('werden', ['werde', 'wirst', 'wird', 'werden', 'werdet', 'werden'], [['werde'], ['werdet'], ['werden Sie']], 'du'))['ok'])
 
     def test_no_imperative_no_hint(self):
         self.assertIsNone(self.hint('können', ['kann', 'kannst', 'kann', 'können', 'könnt', 'können'], [[], [], []], 'du'))

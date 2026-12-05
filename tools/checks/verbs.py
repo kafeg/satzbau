@@ -22,9 +22,9 @@ VOICES = {**{f: FORM_SOURCES for f in PERSONS + ('past', 'pp') + IMP[:2]}, 'aux'
 MARKED = PERSONS + ('past', 'du', 'ihr')
 
 
-def fields(w):
+def fields(w: words.Word) -> dict[str, list[str]]:
     """Запись слова → {поле выписки: список форм}."""
-    out = dict(zip(PERSONS, w['pres']))
+    out: dict[str, list[str]] = dict(zip(PERSONS, w['pres']))
     out.update(zip(IMP, w['imp']))
     out.update(past=w['past'], pp=w['pp'], aux=w['aux'])
     return out

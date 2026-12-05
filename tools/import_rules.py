@@ -116,7 +116,7 @@ def main():
             if not d and not e:
                 continue
             heads += 1
-            parts = sorted({d, e} - {None})
+            parts = sorted({x for x in (d, e) if x is not None})
             rec = {'lemma': w, 'dewikt': d, 'enwikt': e}
             for name in ('gender', 'plural'):
                 rec[name] = {h: sorted(values[name][h]) for h in parts if h in values[name]}

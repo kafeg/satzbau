@@ -121,7 +121,7 @@ def llm_rows():
 
 def annotate(items, words, forms):
     """items: (id, de, word id, (начало, конец) слова) → строки фраз с токенами, как у Tatoeba."""
-    import spacy
+    import spacy  # pyright: ignore[reportMissingImports] -- в CI только PyYAML: spaCy ставит tools/requirements.txt
     nlp = spacy.load('de_dep_news_trf')
     out = []
     for (sid, de, wid, (a, b), extra), doc in zip(items, nlp.pipe(x[1] for x in items)):
@@ -134,7 +134,7 @@ def annotate(items, words, forms):
                 ref, hit = wid, True
             else:
                 # перевод здесь от LLM, а привязка верит только переводу людей — его нет
-                ref = link(candidates(t.text, t.lemma_, p, words, forms, morph=t.morph), t.text, t.morph, {}) if p else None
+                ref = link(candidates(t.text, t.lemma_, p, words, forms, morph=str(t.morph)), t.text, t.morph, {}) if p else None
             toks.append([t.text, t.lemma_, t.pos_, str(t.morph), ref])
         if not hit:
             print(f'  пропуск {sid}: слово не найдено во фразе «{de}»')

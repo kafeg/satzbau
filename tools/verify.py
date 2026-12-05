@@ -60,7 +60,7 @@ def main():
         for w in ws:
             # вне курса (level: null) — справочные значения из dewikt: строгая проверка только у курса
             soft = w.get('level') is None
-            words_check(w, ev.get(w.get('lemma')), pos.check, warn if soft else err, warn, seen)
+            words_check(w, ev.get(w.get('lemma') or ''), pos.check, warn if soft else err, warn, seen)
         check_distinct(pos.name, ws, err, warn)
     ids = collections.Counter(w.get('id') for ws in by.values() for w in ws)
     for i, n in ids.items():

@@ -1,5 +1,6 @@
 """Общее для проверки слов любой части речи: файлы, выписки, голоса источников, формат решений, переводы."""
 import collections, glob, json, os, re
+from typing import Any
 
 import yaml
 
@@ -8,16 +9,20 @@ from srcs import ROOT
 
 LEVELS = {'A1', 'A2', 'B1', None}
 WIKT = ('dewikt', 'enwikt', 'ruwikt')
+# запись слова — элемент words/<pos>/*.yaml: id, lemma, поля-факты части речи (spec.KEYS), ru, en, freq, level, decided, skip
+Word = dict[str, Any]
+# строка выписки — evidence/<pos>.jsonl: lemma, rank, corpus…; по источнику (dewikt, enwikt…) — список его записей (lexicon.Extract)
+Evidence = dict[str, Any]
 
 
-def load_words(pos):
+def load_words(pos: str) -> list[Word]:
     out = []
     for p in sorted(glob.glob(os.path.join(ROOT, 'words', pos, '*.yaml'))):
         out += yaml.safe_load(open(p, encoding='utf-8')) or []
     return out
 
 
-def load_evidence(name):
+def load_evidence(name: str) -> dict[str, Evidence]:
     path = os.path.join(ROOT, 'evidence', f'{name}.jsonl')
     if not os.path.exists(path):
         return {}
@@ -25,16 +30,16 @@ def load_evidence(name):
         return {e['lemma']: e for e in map(json.loads, f)}
 
 
-def votes(ev, field, value, sources):
+def votes(ev: Evidence, field: str, value, sources) -> int:
     return sum(any(value in e.get(field, []) for e in ev.get(src, [])) for src in sources)
 
 
-def speaks(ev, field, sources):
+def speaks(ev: Evidence, field: str, sources) -> int:
     """Сколько источников вообще что-то говорят об этом поле у леммы."""
     return sum(any(e.get(field) for e in ev.get(src, [])) for src in sources)
 
 
-def proof(ev, field, value, w, err, warn, first, sources, name=None):
+def proof(ev: Evidence, field: str, value, w: Word, err, warn, first, sources, name=None):
     """Первое значение — минимум два голоса, остальные — один; один голос при молчании остальных — предупреждение."""
     name = name or field
     v = votes(ev, field, value, sources)
@@ -47,7 +52,7 @@ def proof(ev, field, value, w, err, warn, first, sources, name=None):
             f'{value}: подтверждён {v} из {speaks(ev, field, sources)} источников, которые знают слово')
 
 
-def own_dewikt(w, ev):
+def own_dewikt(w: Word, ev: Evidence):
     """Запись dewikt, из которой взята эта запись слова: n:Bank — первая, n:Bank:2 — вторая."""
     parts = w['id'].split(':')
     i = int(parts[2]) - 1 if len(parts) > 2 else 0
@@ -95,7 +100,7 @@ def main_first(xs, de, others, seen, votes=None, corpus=None, other=()):
                                      de.index(x) if x in de else len(de)))
 
 
-def check_word(w, ev, spec, err, warn, seen=None):
+def check_word(w: Word, ev: Evidence | None, spec, err, warn, seen=None):
     """Одна проверка слова любой части речи: формат, выписка, поля по таблице spec.VOICES, порядок первой
     формы, свои правила части речи, переводы, частотность. spec — модуль части речи (checks/nouns.py …):
     KEY, KEYS, OPT, VOICES («поле → источники»), shape, values, empty, order, own."""

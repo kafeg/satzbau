@@ -83,7 +83,10 @@ class FSA:
 def read(dict_path):
     """(форма, лемма, тег) по .dict и .info рядом (кодировщик SUFFIX)."""
     info = open(dict_path[:-5] + '.info', encoding='utf-8').read()
-    sep = re.search(r'fsa\.dict\.separator=(.)', info).group(1).encode()
+    m = re.search(r'fsa\.dict\.separator=(.)', info)
+    if not m:
+        raise ValueError('нет fsa.dict.separator')
+    sep = m.group(1).encode()
     if 'fsa.dict.encoder=SUFFIX' not in info:
         raise ValueError('ожидается fsa.dict.encoder=SUFFIX')
     fsa = FSA(open(dict_path, 'rb').read())

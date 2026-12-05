@@ -52,7 +52,7 @@ GIVES = {'er', 'ihn', 'ihm', 'sie', 'es', 'sein', 'seine', 'seinen', 'seinem', '
 RELATIVE = {'der', 'die', 'das', 'dem', 'den', 'des'}
 
 
-def gender_gap(word, s, verbs=frozenset()):
+def gender_gap(word, s, verbs: set[str] | frozenset[str] = frozenset()):
     """Номер токена-пропуска во фразе s для рода слова word или None."""
     tok = s['tok']
     if len(word['gender']) != 1 or len(tok) < 3:
@@ -76,7 +76,7 @@ def verb_forms(verb):
     return out
 
 
-def plural_gap(word, s, verbs=frozenset()):
+def plural_gap(word, s, verbs: set[str] | frozenset[str] = frozenset()):
     """Номер токена-пропуска во фразе s для множественного слова word или None; verbs — verb_forms всех глаголов."""
     tok = s['tok']
     forms = word.get('plural') or []
@@ -166,7 +166,7 @@ def second(word, tok, i):
 
 
 def pres_gap(p):
-    def gap(word, s, verbs=frozenset()):
+    def gap(word, s, verbs: set[str] | frozenset[str] = frozenset()):
         """Номер токена-пропуска во фразе s для формы Präsens лица p глагола word или None."""
         tok = s['tok']
         if len(tok) < 3 or helper(word, tok):
@@ -209,7 +209,7 @@ def starts(tok, i):
 
 
 def imp_gap(p):
-    def gap(word, s, verbs=frozenset()):
+    def gap(word, s, verbs: set[str] | frozenset[str] = frozenset()):
         """Номер токена-пропуска во фразе s для Imperativ лица p глагола word или None."""
         tok = s['tok']
         forms = (word.get('imp') or [[], [], []])[IMP.index(p)]

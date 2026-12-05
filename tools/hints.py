@@ -179,7 +179,7 @@ def applies(rule, word, name=None):
     person — правило о лице подсказки name (pres:2s); imp — Imperativ лица (imp:du), umlaut — у du Präsens умлаут, которого нет у ich."""
     w, lemma = rule['when'], word['lemma']
     if 'imp' in w:
-        v = TRUTH.get(name, lambda _: None)(word) if name == f'imp:{w["imp"]}' else None
+        v = TRUTH.get(name, lambda _: None)(word) if name is not None and name == f'imp:{w["imp"]}' else None
         return v is not None and (not w.get('umlaut') or umlauted(v['pres']))
     if 'person' in w:
         return name == f'pres:{w["person"]}' and stem_ends(lemma, w.get('stem'))

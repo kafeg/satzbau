@@ -314,7 +314,7 @@ def relink(words, forms):
 
 
 def annotate(de, ids, words, forms, human):
-    import spacy
+    import spacy  # pyright: ignore[reportMissingImports] -- в CI только PyYAML: spaCy ставит tools/requirements.txt
     nlp = spacy.load('de_dep_news_trf')
     index = verb_index(words)
     out = {}
