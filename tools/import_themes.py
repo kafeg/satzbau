@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Темы из ручного отбора v1 → themes/<id>.yaml (docs/data-model.md, «Тема»). Один раз.
 
-  python3 -I tools/import_themes.py
+  python3 -I tools/import_themes.py --force
 
-⚠ Перезаписывает themes/: после ручных правок не запускать. Берёт существительные
-v1:content/manual/themes.yaml в его порядке; лемма → запись курса этой леммы.
+Перезаписывает themes/ целиком: без --force, если темы уже есть, ничего не пишет и говорит, что потеряется. Берёт
+существительные v1:content/manual/themes.yaml в его порядке; лемма → запись курса этой леммы.
 """
 import glob, os, subprocess, sys
 
@@ -27,11 +27,24 @@ def course():
     return out
 
 
+def guard(out):
+    """Темы уже есть (с правками после импорта) — без --force выход с ошибкой: перезапись молча стёрла бы их."""
+    if '--force' in sys.argv:
+        return
+    have = sorted(os.path.basename(p) for p in glob.glob(os.path.join(out, '*.yaml')))
+    dirty = subprocess.run(['git', '-C', ROOT, 'status', '--porcelain', '--', 'themes'],
+                           capture_output=True, text=True, check=True).stdout.strip()
+    if have or dirty:
+        sys.exit(f'themes/ уже есть (тем: {len(have)}{", есть незакоммиченные правки" if dirty else ""}): '
+                 'импорт перезапишет все темы из v1 и сотрёт ручные правки. Перезаписать — --force')
+
+
 def main():
+    out = os.path.join(ROOT, 'themes')
+    guard(out)
     src = subprocess.run(['git', '-C', ROOT, 'show', 'v1:content/manual/themes.yaml'],
                          capture_output=True, text=True, check=True).stdout
     ids = course()
-    out = os.path.join(ROOT, 'themes')
     os.makedirs(out, exist_ok=True)
     for p in glob.glob(os.path.join(out, '*.yaml')):
         os.remove(p)
