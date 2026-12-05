@@ -48,7 +48,7 @@ v2 строится с модели данных; v1 заморожена в в�
 | база приложения | `npm run data` → `build/satzbau.sqlite` и `.gz` (нужен только PyYAML: системный `python3` без него — `.venv/bin/python -I tools/build.py`) |
 | переводы-ответы «Слов» | `.venv/bin/python -I tools/ru_report.py -v` — перевод из LLM и общий первый перевод списком (сборка печатает строку) |
 | фразы для «во фразе» | строит `tools/build.py` по `tools/clozes.py`; тесты — `tools/test_clozes.py` |
-| приложение | `npm ci`, `npm run dev` (http://localhost:5173/satzbau/); `npm run check` — типы, линтер, мёртвый код, копии, тесты (с ними прогон ученика на 120 дней, `src/sim.test.ts`), тесты базы требуют `npm run data`; Python — `uvx ruff@0.17.6 check` |
+| приложение | `npm ci`, `npm run dev` (http://localhost:5173/satzbau/); `npm run check` — типы, линтер, мёртвый код, копии, тесты (с ними прогон ученика на 120 дней, `src/sim.test.ts`), тесты базы требуют `npm run data`; во время работы — `npm run check:fast` (без них, ~10 с), перед коммитом — `check`; Python — `uvx ruff@0.17.6 check` |
 | боевая сборка | `npm run build && npm run preview` — с service worker; офлайн проверять тут, не в `dev` |
 
 ## Правила

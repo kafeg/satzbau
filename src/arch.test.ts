@@ -162,3 +162,14 @@ test('настройки: ядро получает их параметрами 
   // Function.length — число параметров до первого со значением по умолчанию
   expect([overview.length, build.length, steps.length]).toEqual([6, 3, 5])
 })
+
+// быстрый набор (npm run check:fast) идёт без `npm run data` и без долгого прогона ученика: тест на настоящей базе — в SLOW
+test('тесты на настоящей базе — в медленном наборе', async () => {
+  const { SLOW, SRC } = await import('../vite.config.ts')
+  const tests = (dir: string): string[] =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+      e.isDirectory() ? tests(join(dir, e.name)) : e.name.includes('.test.') ? [join(dir, e.name)] : [],
+    )
+  const bad = tests('src').filter((f) => text(f).includes(`'${SRC}'`) && !SLOW.includes(f))
+  expect(bad, 'добавь файл в SLOW в vite.config.ts').toEqual([])
+})
