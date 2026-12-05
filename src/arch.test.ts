@@ -173,3 +173,30 @@ test('тесты на настоящей базе — в медленном на
   const bad = tests('src').filter((f) => text(f).includes(`'${SRC}'`) && !SLOW.includes(f))
   expect(bad, 'добавь файл в SLOW в vite.config.ts').toEqual([])
 })
+
+// карта файлов в docs/app.md, «Файлы» — по ней работают сессии: дерево по отступам, каталог — строка «имя/», файлы — имена
+// .ts/.tsx в начале строки (одно или несколько подряд) в ближайшем каталоге с меньшим отступом
+test('docs/app.md, «Файлы»: каждый файл src/ в карте, и каждый файл карты есть', () => {
+  const doc = text('docs/app.md')
+  const from = doc.indexOf('## Файлы\n```\n')
+  const block = doc.slice(from, doc.indexOf('```\n', from + 12)).split('\n').slice(2)
+  const stack: { indent: number; path: string }[] = []
+  const listed: string[] = []
+  for (const line of block) {
+    const indent = line.length - line.trimStart().length
+    const tokens = line.trim().split(/\s+/)
+    while (stack.length && stack[stack.length - 1]!.indent >= indent) stack.pop()
+    const dir = stack[stack.length - 1]?.path ?? ''
+    if (/^[\w-]+\/$/.test(tokens[0] ?? '')) {
+      stack.push({ indent, path: dir + tokens[0] })
+      continue
+    }
+    for (const t of tokens) {
+      if (!/^[\w.-]+\.tsx?$/.test(t)) break
+      listed.push(dir + t)
+    }
+  }
+  const src = listed.filter((f) => f.startsWith('src/'))
+  expect(ALL.filter((f) => !src.includes(f)), 'нет в карте — допиши строку в docs/app.md, «Файлы»').toEqual([])
+  expect(src.filter((f) => !ALL.includes(f)), 'в карте, но файла нет — поправь docs/app.md, «Файлы»').toEqual([])
+})

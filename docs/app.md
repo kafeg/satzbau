@@ -76,6 +76,8 @@ core/    чистые функции: ни React, ни браузера    → t
 | нет циклов импорта, и по `import type` | общий тип — в отдельный модуль, который импортируют оба |
 | `dependencies` — закрытый список: `react`, `react-dom`, `sql.js`, `ts-fsrs` | новая зависимость — решение с причиной здесь; модели выдумывают имена пакетов |
 | настройки — ниже, «Настройки» | одна точка правды |
+| тест на настоящей базе — в `SLOW` (`vite.config.ts`) | быстрый набор `check:fast` идёт без `npm run data` |
+| каждый файл `src/` — в карте «Файлы» выше, и каждый файл карты есть | по карте работают сессии: забытая строка — неверная карта |
 
 Комментарии правила не проверяют: в пояснении `id` и `fetch` можно упоминать; `Noun['gender']` — поле слова, не `id`. Каждое правило проверено на
 подложенном нарушении. **Добавить упражнение** так, чтобы сторожа прошли: модуль `core/exercises/<id>.ts` и экран
@@ -94,6 +96,8 @@ src/
     run.ts            ход урока по шагам: ответ, ошибка в конец урока, итог
     rules.ts          сила правила по доле на словаре
     text.ts           выделение слова во фразе, «через 3 дня», формы слова для озвучки
+    cell.ts           общее упражнений на клетки правила: фраза, ответ, правило клетки
+    test-words.ts     слова для тестов ядра
     exercises/
       exercise.ts     контракт упражнения: Exercise, AnyExercise
       index.ts        реестр упражнений: только собирает
@@ -113,21 +117,31 @@ src/
     offline.ts        версия на устройстве: Cache API, service worker, version.json, установка с прогрессом
   ui/
     App.tsx           экраны и переходы, журнал → повторы
-    Home.tsx Pick.tsx Progress.tsx Settings.tsx Nav.tsx Lesson.tsx Result.tsx Probe.tsx Loading.tsx
-    answer/           общие части экрана ответа: WordPrompt PhrasePrompt Choices Board
-                      AnswerPanel WordFacts NounForms FormsTable Rule Example Art Say;
-                      view.ts — контракт экрана упражнения (View, Facts, Note)
+    Home.tsx Pick.tsx Progress.tsx Settings.tsx Nav.tsx Lesson.tsx Result.tsx Loading.tsx
+    Probe.tsx         временная страница проверки голоса (TODO.md)
     speech.ts         озвучка: единственное место со speechSynthesis
+    listen.ts         распознавание речи для ответа голосом: единственное место урока с SpeechRecognition и микрофоном
     prefs.ts          хранилище настроек (localStorage) и usePrefs
     look.ts           тема и подсказки клавиш — атрибутами на <html>, theme-color
     update.ts         обновление: проверка, установка по кнопке, «Обновлено до …»
-    exercises/        index.ts — реестр (только собирает); Words.tsx Alphabet.tsx Gender.tsx Plural.tsx Conj.tsx Neg.tsx Case.tsx Adj.tsx: данные
-                      упражнения для общих частей
+    answer/           общие части экрана ответа
+      view.ts         контракт экрана упражнения: View, Facts, Note
+      WordPrompt.tsx PhrasePrompt.tsx Prompts.tsx  вопросы: слово, фраза с пропуском, перевод и на слух
+      Choices.tsx Board.tsx AnswerInput.tsx AnswerVoice.tsx  ответ: кнопки, раскладка, полем, голосом
+      AnswerPanel.tsx WordFacts.tsx NounForms.tsx FormsTable.tsx Rule.tsx Example.tsx  разбор
+      Art.tsx Say.tsx  цвет рода в тексте, «послушать»
+      Cell.tsx        карточка упражнений на клетки правила
+      fit.ts          шрифт по длине: одно правило для слова, строк раскладки и форм
+    exercises/        данные упражнений для общих частей
+      index.ts        реестр: только собирает
+      Words.tsx Alphabet.tsx Gender.tsx Plural.tsx Conj.tsx Imp.tsx Neg.tsx Case.tsx Adj.tsx
     styles.css
   main.tsx
+  env.d.ts            типы констант сборки: __VERSION__, __DB__
 public/sw.js        service worker: одинаков во всех версиях, ничего не качает сам
 ```
-Тесты лежат рядом с модулем (`lesson.test.ts`). Тесты на настоящей базе требуют `npm run data`.
+Тесты лежат рядом с модулем (`lesson.test.ts`). Тесты на настоящей базе требуют `npm run data`. Блок выше сверяет с
+`src/` тест `src/arch.test.ts`: каждый файл `.ts`/`.tsx` (кроме тестов) в нём есть, и каждый файл из него существует.
 
 ## Упражнение
 Каждое упражнение — модуль ядра и экран. Ядро:
