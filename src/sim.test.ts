@@ -35,7 +35,7 @@ function reply({ card: c, q }: Question, ok: boolean, how: How): unknown {
   // знакомство: ответ — «Дальше», без значения
   if (askOf(how) === 'intro') return null
   if (texted(how)) {
-    const f = c.ex.written!(w, q, how)[0]!
+    const f = c.ex.text!.forms(w, q, how)[0]!
     return ok ? f : f.slice(0, -1)
   }
   if (c.ex.id === 'words') return ok ? w.id : 'n:—'

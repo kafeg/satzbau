@@ -24,10 +24,10 @@ test('глагольное упражнение кладётся в реестр
 })
 
 // подачи — одно место, Exercise.hows: письмо в списке — у упражнения есть что писать и как прочитать написанное
-test('у упражнения с подачей письмом или голосом есть written и read; первая подача — основная: у входа знакомство, у других кнопки', () => {
+test('у упражнения с подачей письмом или голосом есть text (forms и read); первая подача — основная: у входа знакомство, у других кнопки', () => {
   for (const e of EXERCISES) {
     const w = e.hows.some((h) => h.includes('+'))
-    expect(!!e.written && !!e.read, e.id).toBe(w)
+    expect(!!e.text, e.id).toBe(w)
     expect(e.hows[0], e.id).toBe(e.entry ? 'intro' : 'word')
     expect(e.hows.filter((h) => h === 'intro'), e.id).toEqual(e.entry ? ['intro'] : [])
   }

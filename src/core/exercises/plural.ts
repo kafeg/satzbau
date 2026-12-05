@@ -106,7 +106,6 @@ export const plural: Exercise<Pl> = {
   check: right,
   key: (a) => (a.end === null ? 'none' : `${a.uml ? 'uml+' : ''}${a.end || '0'}`),
   hows: ['word', 'phrase', 'word+write', 'phrase+write', 'word+speak', 'phrase+speak'],
-  written: (w, _q, how) => counted(w, how),
-  read: (w, text, _q, how) => read(w, text, how),
+  text: { forms: (w, _q, how) => counted(w, how), read: (w, text, _q, how) => read(w, text, how) },
   field: 'plural',
 }

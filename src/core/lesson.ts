@@ -162,7 +162,7 @@ export function build(o: Overview, size: number, rnd: () => number, extra = 0): 
 
 // ответить этой подачей у карточки можно: письмом и голосом — если есть верная форма (у «kein Pl.» нет). Микрофон и
 // распознавание заранее не проверяем: не сработали — это видно на самой карточке
-export const answerable = (how: How, c: Card) => !texted(how) || (c.ex.written?.(c.word, c.q, how).length ?? 0) > 0
+export const answerable = (how: How, c: Card) => !texted(how) || (c.ex.text?.forms(c.word, c.q, how).length ?? 0) > 0
 
 // подача среди возможных в повторах, только если включены (vary) и её вопрос, и её ответ; что выключить нельзя — всегда
 const optional = (a: string) => (VARIES as readonly string[]).includes(a)
@@ -230,12 +230,15 @@ export type Result = { card: Card; ok: boolean; given: string; got: unknown[]; q
 export function results(s: Step, as: unknown[]): Result[] {
   // знакомство: «Дальше» — ответ «ещё не знаю», как ошибка (ok: 0); карточка возвращается в конец урока вопросом
   if (askOf(s.how) === 'intro') return s.cards.map((card) => ({ card, ok: false, given: '', got: [] }))
-  // письмом и голосом — одна карточка, одна строка: написанное или распознанное читает упражнение (Exercise.read),
+  // письмом и голосом — одна карточка, одна строка: написанное или распознанное читает упражнение (Exercise.text),
   // проверяет его же check; в журнал — оно, с вопросом показа: «2s:fahrst»
   if (texted(s.how)) {
     const [card] = s.cards as [Card]
+    const tx = card.ex.text
+    // подачу текстом steps даёт только упражнению с ответом текстом (answerable)
+    if (!tx) throw new Error(`${card.ex.id}: ${s.how} без Exercise.text`)
     const text = String(as[0]).trim()
-    const a = card.ex.read!(card.word, text, card.q, s.how)
+    const a = tx.read(card.word, text, card.q, s.how)
     return [{ card, ok: card.ex.check(card.word, a, s.how), given: card.q ? `${card.q}:${text}` : text, got: [a], q: card.q }]
   }
   const qs = questions(s)

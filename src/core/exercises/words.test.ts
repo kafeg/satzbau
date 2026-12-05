@@ -46,8 +46,8 @@ test('варианты: та же часть речи и род, без обще
 })
 
 test('письмом — у всех; слово того же первого перевода тоже верно: Großmutter у карточки Oma', () => {
-  expect(words.written!(oma, undefined, 'ru+write')).toEqual(['Oma'])
-  expect(words.written!(tisch, undefined, 'ru+write')).toEqual(['Tisch'])
+  expect(words.text!.forms(oma, undefined, 'ru+write')).toEqual(['Oma'])
+  expect(words.text!.forms(tisch, undefined, 'ru+write')).toEqual(['Tisch'])
   expect(read(oma, 'Großmutter', 'ru+write')).toBe(gross.id)
   expect(words.check(oma, read(oma, 'grossmutter', 'ru+write'), 'ru+write')).toBe(true)
   expect(words.check(oma, read(oma, 'die Großmutter', 'ru+speak'), 'ru+speak')).toBe(true)

@@ -41,7 +41,7 @@ test('вокруг глагола: приставка, Sie, возвратное
 })
 
 test('письмом: глагол или форма целиком; чужое лицо и Präsens — их глагол', () => {
-  expect(imp.written!(AUFSTEHEN, 'du', 'word+write')).toEqual(['steh', 'stehe'])
+  expect(imp.text!.forms(AUFSTEHEN, 'du', 'word+write')).toEqual(['steh', 'stehe'])
   expect(read(AUFSTEHEN, 'steh auf', 'du')).toEqual({ p: 'du', f: 'steh' })
   expect(read(GEBEN, 'Geben Sie', 'Sie')).toEqual({ p: 'Sie', f: 'geben' })
   expect(read(GEBEN, 'gebt', 'du')).toEqual({ p: 'du', f: 'gebt' })

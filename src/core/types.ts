@@ -11,7 +11,7 @@ export const HOWS: How[] = ['word', 'phrase', 'board', 'ru', 'listen', 'intro', 
 export const askOf = (h: How): Ask => h.split('+')[0] as Ask
 export const writes = (h: How): boolean => h.endsWith('+write')
 export const speaks = (h: How): boolean => h.endsWith('+speak')
-// ответ текстом — написанное или распознанное: читает упражнение (Exercise.read), проверяет его check
+// ответ текстом — написанное или распознанное: читает упражнение (Exercise.text), проверяет его check
 export const texted = (h: How): boolean => writes(h) || speaks(h)
 // та же подача письмом: голосовую карточку заменяют письмом одним касанием («ответить письмом»)
 export const writeOf = (h: How): How => (speaks(h) ? (`${askOf(h)}+write` as How) : h)

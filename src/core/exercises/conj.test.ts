@@ -75,38 +75,38 @@ test('упражнение берёт только глаголы', () => {
 })
 
 test('письмом: написанное — форма лица; ae = ä; чужая форма — её лицо; у возвратного можно с местоимением', () => {
-  expect(conj.check(FAHREN, conj.read!(FAHREN, 'faehrst', '2s', 'word+write'), 'word+write')).toBe(true)
-  expect(conj.read!(FAHREN, 'faehrst', '2s', 'word+write')).toEqual({ p: '2s', f: 'fährst' })
-  expect(conj.read!(FAHREN, 'fahrt', '2s', 'word+write')).toEqual({ p: '2s', f: 'fahrt' })
-  expect(conj.check(FAHREN, conj.read!(FAHREN, 'fahrst', '2s', 'word+write'), 'word+write')).toBe(false)
-  expect(conj.check(BACKEN, conj.read!(BACKEN, 'bäckst', '2s', 'word+write'), 'word+write')).toBe(true)
-  expect(conj.check(AUFSTEHEN, conj.read!(AUFSTEHEN, 'stehst  auf', '2s', 'word+write'), 'word+write')).toBe(true)
+  expect(conj.check(FAHREN, conj.text!.read(FAHREN, 'faehrst', '2s', 'word+write'), 'word+write')).toBe(true)
+  expect(conj.text!.read(FAHREN, 'faehrst', '2s', 'word+write')).toEqual({ p: '2s', f: 'fährst' })
+  expect(conj.text!.read(FAHREN, 'fahrt', '2s', 'word+write')).toEqual({ p: '2s', f: 'fahrt' })
+  expect(conj.check(FAHREN, conj.text!.read(FAHREN, 'fahrst', '2s', 'word+write'), 'word+write')).toBe(false)
+  expect(conj.check(BACKEN, conj.text!.read(BACKEN, 'bäckst', '2s', 'word+write'), 'word+write')).toBe(true)
+  expect(conj.check(AUFSTEHEN, conj.text!.read(AUFSTEHEN, 'stehst  auf', '2s', 'word+write'), 'word+write')).toBe(true)
   const freuen = { ...verb('freuen', ['freue', 'freust', 'freut', 'freuen', 'freut', 'freuen'], 'freute', 'gefreut'), refl: true }
-  expect(conj.check(freuen, conj.read!(freuen, 'freust dich', '2s', 'word+write'), 'word+write')).toBe(true)
-  expect(conj.check(freuen, conj.read!(freuen, 'freust', '2s', 'word+write'), 'word+write')).toBe(true)
-  expect(conj.check(freuen, conj.read!(freuen, 'freust mich', '2s', 'word+write'), 'word+write')).toBe(false)
-  expect(conj.written!(FAHREN, '2s', 'word+write')).toEqual(['fährst'])
+  expect(conj.check(freuen, conj.text!.read(freuen, 'freust dich', '2s', 'word+write'), 'word+write')).toBe(true)
+  expect(conj.check(freuen, conj.text!.read(freuen, 'freust', '2s', 'word+write'), 'word+write')).toBe(true)
+  expect(conj.check(freuen, conj.text!.read(freuen, 'freust mich', '2s', 'word+write'), 'word+write')).toBe(false)
+  expect(conj.text!.forms(FAHREN, '2s', 'word+write')).toEqual(['fährst'])
 })
 
 test('голосом: местоимение вопроса можно сказать — в начале или в конце; чужое местоимение — не убирается', () => {
-  const say = (t: string, q = '2s') => conj.read!(FAHREN, t, q, 'word+speak')
+  const say = (t: string, q = '2s') => conj.text!.read(FAHREN, t, q, 'word+speak')
   expect(say('Du fährst')).toEqual({ p: '2s', f: 'fährst' })
   expect(say('fährst du')).toEqual({ p: '2s', f: 'fährst' })
   expect(conj.check(FAHREN, say('ich fährst'), 'word+speak')).toBe(false)
   expect(conj.check(FAHREN, say('Fahre fährst'), 'word+speak')).toBe(false)
   expect(say('sie fahren', '3p')).toEqual({ p: '3p', f: 'fahren' })
   // письмом местоимение не убирается: «du fährst» полем — не форма
-  expect(conj.check(FAHREN, conj.read!(FAHREN, 'du fährst', '2s', 'word+write'), 'word+write')).toBe(false)
+  expect(conj.check(FAHREN, conj.text!.read(FAHREN, 'du fährst', '2s', 'word+write'), 'word+write')).toBe(false)
 })
 
 test('во фразе у отделяемого — основа: приставка уже в конце фразы; в журнал — форма целиком', () => {
-  expect(conj.read!(AUFSTEHEN, 'stehst', '2s', 'phrase+write')).toEqual({ p: '2s', f: 'stehst auf' })
-  expect(conj.check(AUFSTEHEN, conj.read!(AUFSTEHEN, 'stehst auf', '2s', 'phrase+write'), 'phrase+write')).toBe(true)
-  expect(conj.read!(AUFSTEHEN, 'steht', '2s', 'phrase+speak')).toEqual({ p: '2s', f: 'steht auf' })
-  expect(conj.written!(AUFSTEHEN, '2s', 'phrase+write')).toEqual(['stehst'])
+  expect(conj.text!.read(AUFSTEHEN, 'stehst', '2s', 'phrase+write')).toEqual({ p: '2s', f: 'stehst auf' })
+  expect(conj.check(AUFSTEHEN, conj.text!.read(AUFSTEHEN, 'stehst auf', '2s', 'phrase+write'), 'phrase+write')).toBe(true)
+  expect(conj.text!.read(AUFSTEHEN, 'steht', '2s', 'phrase+speak')).toEqual({ p: '2s', f: 'steht auf' })
+  expect(conj.text!.forms(AUFSTEHEN, '2s', 'phrase+write')).toEqual(['stehst'])
   // вне фразы основа — не ответ: приставку надо написать
-  expect(conj.check(AUFSTEHEN, conj.read!(AUFSTEHEN, 'stehst', '2s', 'word+write'), 'word+write')).toBe(false)
-  expect(conj.written!(AUFSTEHEN, '2s', 'word+write')).toEqual(['stehst auf'])
+  expect(conj.check(AUFSTEHEN, conj.text!.read(AUFSTEHEN, 'stehst', '2s', 'word+write'), 'word+write')).toBe(false)
+  expect(conj.text!.forms(AUFSTEHEN, '2s', 'word+write')).toEqual(['stehst auf'])
 })
 
 test('как у модальных — по формам: ich и er одной формой', () => {

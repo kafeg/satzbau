@@ -73,8 +73,10 @@ export const conj: Exercise<Conj, Verb> = {
   key: (a) => `${a.p}:${a.f}`,
   hows: FORM_HOWS,
   // без вопроса показа (лицо ещё не выбрано) — все формы: есть ли что писать
-  written: (w, q, how) => (q ? w.pres[at(q as Person)]! : presForms(w)).map((f) => (phrased(w, how) ? gapForm(w, f) : f)),
-  read,
+  text: {
+    forms: (w, q, how) => (q ? w.pres[at(q as Person)]! : presForms(w)).map((f) => (phrased(w, how) ? gapForm(w, f) : f)),
+    read,
+  },
   field: 'pres',
   ask,
   asks: persons,

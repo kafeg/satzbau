@@ -40,7 +40,7 @@ function tagOf(step: Step): [string, boolean] {
   if (askOf(step.how) === 'intro') return [viewOf(step.cards[0]!.ex.id).meet?.tag(step.cards[0]!.word) ?? 'новое слово', true]
   // вопрос после знакомства: слову ещё ни разу не отвечали
   if (step.retry) return step.cards[0]!.fresh ? ['новое', true] : ['ещё раз', false]
-  if (step.how === 'board') return [`повтор · ${viewOf(step.cards[0]!.ex.id).board!.tag(step.cards.length)}`, false]
+  if (step.how === 'board') return [`повтор · ${viewOf(step.cards[0]!.ex.id).board?.tag(step.cards.length) ?? ''}`, false]
   return step.cards[0]!.fresh ? ['новое', true] : ['повтор', false]
 }
 
@@ -128,12 +128,13 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
   const pick = (i: number) => onAnswer([options[i]!.a])
   const write = writes(step.how)
   const voice = speaks(step.how)
-  // ответ карточки: кнопкой — как есть, письмом и голосом — написанное или сказанное, прочитанное упражнением (Exercise.read)
+  // ответ карточки: кнопкой — как есть, письмом и голосом — написанное или сказанное, прочитанное упражнением (Exercise.text)
   const mine = given ? (texted(step.how) ? given.res[0]!.got[0] : given.as[0]) : null
   // письмом и голосом: верное написание для показа — та форма, что прочитана из ответа (faehrst → fährst, «die Bücher» →
-  // Bücher: тот же key у Exercise.read), иначе первая (Exercise.written)
-  const forms = texted(step.how) ? card.ex.written!(card.word, card.q, step.how) : []
-  const keyOf = (t: string) => card.ex.key(card.ex.read!(card.word, t, card.q, step.how))
+  // Bücher: тот же key у Exercise.text.read), иначе первая (Exercise.text.forms)
+  const tx = texted(step.how) ? card.ex.text : undefined
+  const forms = tx ? tx.forms(card.word, card.q, step.how) : []
+  const keyOf = (t: string) => (tx ? card.ex.key(tx.read(card.word, t, card.q, step.how)) : t)
   // верно, но написанного нет среди верных форм карточки — это другое слово того же значения: рядом то, какое ждали (also)
   const hit = forms.find((f) => keyOf(f) === keyOf(typed))
   const ok = !!given && texted(step.how) && given.res[0]!.ok
@@ -156,8 +157,8 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
     <Fragment key={lesson.i}>{view.prompt(w, card.q, step.how, mine)}</Fragment>
   ) : intro ? (
     <WordPrompt lemma={view.title(w)} ru={w.ru} art={view.art(w, null)} ask={null} />
-  ) : cloze ? (
-    <PhrasePrompt cloze={cloze} fill={mine === null ? null : view.phrase!.fill(w, mine)} cue={view.phrase!.cue(w)} who={view.phrase!.who?.(w, card.q)} />
+  ) : cloze && view.phrase ? (
+    <PhrasePrompt cloze={cloze} fill={mine === null ? null : view.phrase.fill(w, mine)} cue={view.phrase.cue(w)} who={view.phrase.who?.(w, card.q)} />
   ) : ask === 'ru' ? (
     <RuPrompt ru={w.ru ?? ''} />
   ) : ask === 'listen' && !given ? (

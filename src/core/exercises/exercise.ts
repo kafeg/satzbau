@@ -17,10 +17,13 @@ export type Exercise<A = never, W extends Word = Noun> = {
   key(a: A): string
   // подачи (docs/app.md, «Подача»), первая — основная (у входа — знакомство intro)
   hows: How[]
-  // ответ письмом (подачи +write): верные написания, первое — то, что показываем «верно»; пусто — письма у слова нет
-  written?(w: W, q: string | undefined, how: How): string[]
-  // написанное как ответ упражнения: по нему check и разбор («fahrt» у du — форма ihr)
-  read?(w: W, text: string, q: string | undefined, how: How): A
+  // ответ текстом (подачи +write и +speak): оба метода вместе — половину не реализовать.
+  // forms — верные написания, первое — то, что показываем «верно»; пусто — письма у слова нет.
+  // read — написанное или сказанное как ответ упражнения: по нему check и разбор («fahrt» у du — форма ihr)
+  text?: {
+    forms(w: W, q: string | undefined, how: How): string[]
+    read(w: W, text: string, q: string | undefined, how: How): A
+  }
   // поле слова, о котором спрашиваем: по нему подсказка правила и фраза для пропуска (с вопросом показа — pres:2s)
   field: string
   // вопрос показа (Card.q; у спряжения — лицо): last — последний ответ карточки, r ∈ [0, 1) — случайность,

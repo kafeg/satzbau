@@ -91,8 +91,10 @@ export const imp: Exercise<Imp, Verb> = {
   key: (a) => `${a.p}:${a.f}`,
   hows: FORM_HOWS,
   // в пропуск пишут глагол: приставка и Sie уже стоят в строке вопроса (форма целиком тоже верна — read)
-  written: (w, q) => [...new Set((q ? w.imp[idx(q as ImpPerson)]! : impPersons(w).flatMap((p) => w.imp[idx(p)]!)).map(verbOf))],
-  read,
+  text: {
+    forms: (w, q) => [...new Set((q ? w.imp[idx(q as ImpPerson)]! : impPersons(w).flatMap((p) => w.imp[idx(p)]!)).map(verbOf))],
+    read,
+  },
   field: 'imp',
   ask,
   asks: impPersons,

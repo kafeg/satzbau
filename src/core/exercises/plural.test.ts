@@ -33,13 +33,13 @@ test('формы вне восьми типов не разбираются: с�
 
 test('письмом: написанное читается в тип, проверка — по самой форме; во фразе — только plural[0]', () => {
   const buch = noun('Buch', ['n'], { plural: ['Bücher'] })
-  expect(plural.read!(buch, 'buecher', undefined, 'word+write')).toEqual({ uml: true, end: 'er', form: 'Bücher' })
-  expect(plural.read!(buch, 'Bucher', undefined, 'word+write')).toEqual({ uml: false, end: 'er', form: 'Bucher' })
-  expect(plural.check(buch, plural.read!(buch, 'Bucher', undefined, 'word+write'), 'word+write')).toBe(false)
+  expect(plural.text!.read(buch, 'buecher', undefined, 'word+write')).toEqual({ uml: true, end: 'er', form: 'Bücher' })
+  expect(plural.text!.read(buch, 'Bucher', undefined, 'word+write')).toEqual({ uml: false, end: 'er', form: 'Bucher' })
+  expect(plural.check(buch, plural.text!.read(buch, 'Bucher', undefined, 'word+write'), 'word+write')).toBe(false)
   const mann = noun('Mann', ['m'], { plural: ['Männer', 'Mannen'] })
-  expect(plural.check(mann, plural.read!(mann, 'Mannen', undefined, 'word+write'), 'word+write')).toBe(true)
-  expect(plural.check(mann, plural.read!(mann, 'Mannen', undefined, 'phrase+write'), 'phrase+write')).toBe(false)
-  expect(plural.written!(noun('Obst', ['n'], { plural: [] }), undefined, 'word+write')).toEqual([])
+  expect(plural.check(mann, plural.text!.read(mann, 'Mannen', undefined, 'word+write'), 'word+write')).toBe(true)
+  expect(plural.check(mann, plural.text!.read(mann, 'Mannen', undefined, 'phrase+write'), 'phrase+write')).toBe(false)
+  expect(plural.text!.forms(noun('Obst', ['n'], { plural: [] }), undefined, 'word+write')).toEqual([])
 })
 
 test('слово без множественного спрашивается, ответ — «kein Pl.»', () => {
@@ -86,6 +86,6 @@ test('варианты: восемь типов, умлаутные — толь
 
 test('голосом: артикль можно сказать — «die Bücher»', () => {
   const buch = noun('Buch', ['n'], { plural: ['Bücher'] })
-  expect(plural.check(buch, plural.read!(buch, 'die Bücher', undefined, 'word+speak'), 'word+speak')).toBe(true)
-  expect(plural.check(buch, plural.read!(buch, 'die Bücher', undefined, 'word+write'), 'word+write')).toBe(false)
+  expect(plural.check(buch, plural.text!.read(buch, 'die Bücher', undefined, 'word+speak'), 'word+speak')).toBe(true)
+  expect(plural.check(buch, plural.text!.read(buch, 'die Bücher', undefined, 'word+write'), 'word+write')).toBe(false)
 })

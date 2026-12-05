@@ -81,8 +81,7 @@ export const words: Exercise<string, Lexeme> = {
   check: right,
   key: (a) => a,
   hows: ['intro', 'word', 'ru', 'listen', 'ru+write', 'ru+speak'],
-  written: (w) => forms(w).slice(0, 1),
-  read: (w, text, _q, how) => read(w, text, how),
+  text: { forms: (w) => forms(w).slice(0, 1), read: (w, text, _q, how) => read(w, text, how) },
   field: 'ru',
   // порядок новых глаголов — полосами частотности и по классу (бывший порядок спряжения, docs/ex-conj.md)
   order: (w) => (w.pos === 'verb' ? verbOrder(w) : 0),
