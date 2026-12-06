@@ -1,0 +1,148 @@
+# Модуль 1 (docs/course.md). Тексты наши; у раздела — источники (rules/sources.yaml), у реплики — источник сцены или id Tatoeba.
+id: hallo
+title: Привет
+goal: поздороваться и попрощаться, спросить «как дела»; прочитать незнакомое слово
+items: [f:hallo, f:guten Morgen, f:guten Tag, f:guten Abend, f:gute Nacht, f:tschüss, f:auf Wiedersehen, f:danke, f:bitte,
+        f:ja, f:nein, n:Herr, n:Frau, 'l:*']
+opens: [words, alphabet]
+dialog:
+  - title: Два студента
+    lead: "Послушай запись и прочитай. Понимать всё не нужно — слушай, как читаются буквы."
+    audio: franz-greta.m4a
+    sources:
+      - {src: en-wb-hallo, at: Dialogue, find: "Read and listen to the following dialogue between two students: Franz and Greta."}
+      - {src: commons-franz-greta, at: "{{int:license-header}}", find: "{{PD-user-w|en|wikibooks|Human Robot}}"}
+    lines:
+      - {who: Франц, de: "Hallo, ich bin Franz. Wie heißt du?", ru: "Привет, я Франц. Как тебя зовут?"}
+      - {who: Грета, de: "Hallo, Franz. Ich heiße Greta. Wie geht's?", ru: "Привет, Франц. Меня зовут Грета. Как дела?"}
+      - {who: Франц, de: "Es geht mir gut. Kennst du den Lehrer?", ru: "Хорошо. Ты знаешь учителя?"}
+      - {who: Грета, de: "Ja, er heißt Herr Weiß.", ru: "Да, его зовут господин Вайс."}
+      - {who: Франц, de: "Oh, danke, Greta. Bis dann!", ru: "О, спасибо, Грета. До встречи!"}
+      - {who: Грета, de: "Wiedersehen!", ru: "До свидания!"}
+  - title: Утром
+    lead: "Короткие реплики — их ты будешь писать в занятии."
+    lines:
+      - {who: Анна, id: t:382123, de: "Guten Morgen!", ru: "Доброе утро!"}
+      - {who: Том, id: t:380701, de: "Hallo!", ru: "Привет!"}
+      - {who: Анна, id: t:358124, de: "Wie geht es dir?", ru: "Как дела?"}
+      - {who: Том, id: t:4325233, de: "Gut, danke.", ru: "Хорошо, спасибо."}
+      - {who: Анна, id: t:397489, de: "Danke!", ru: "Спасибо!"}
+      - {who: Том, id: t:943518, de: "Bitte!", ru: "Пожалуйста!"}
+      - {who: Анна, id: t:647453, de: "Tschüss!", ru: "Пока!"}
+      - {who: Том, id: t:353258, de: "Bis morgen!", ru: "До завтра!"}
+sections:
+  - id: abc
+    title: "Алфавит: 26 букв и ещё четыре"
+    text: >-
+      Буквы те же, что в английском. Новые — ä, ö, ü и ß. Точки над буквой — другая буква: по буквам говорят «ä», а не
+      «a с точками». Нет таких клавиш — пишут ae, oe, ue и ss.
+    table: {kind: letters, ids: [l:ä, l:ö, l:ü, l:ß]}
+    note: "ß заглавной — ẞ, с 2024 года так предпочтительно; можно и SS. В Швейцарии ß не пишут, всегда ss."
+    explains: [l:ä, l:ö, l:ü, l:ß]
+    sources:
+      - {src: en-wb-abc, at: The German Alphabet, find: "The 26 letters in both German and English are shown above."}
+      - {src: en-wb-abc, at: The German Alphabet, find: "In German, the vowels ''ä'', ''ö'', and ''ü'' are even used when spelling"}
+      - {src: en-wb-abc, at: The German Alphabet, find: "must be substituted with ''ae'', ''oe'', and ''ue''"}
+      - {src: en-wp-eszett, at: Current usage, find: "Since 2024, when writing in capital letters, {{angbr|ẞ}} is preferred, but {{angbr|SS}} may be used instead."}
+      - {src: en-wb-abc, at: The German Alphabet, find: "Note that the ''ß'' is not used in Switzerland."}
+  - id: sounds
+    title: Буквы с другим звуком
+    text: "Эти буквы читаются не так, как подсказывает русский или английский."
+    table: {kind: letters, ids: [l:z, l:w, l:v, l:s, l:j, l:h]}
+    note: "s читается «з» перед гласной. h в начале слога — «х», после гласной не читается, а тянет её (раздел 4)."
+    explains: [l:z, l:w, l:v, l:s, l:j, l:h]
+    sources:
+      - {src: en-wp-orth, at: Typical letters, find: "{{vr|'''w'''}}: The letter {{vr|w}} represents the sound {{IPAslink|v}}."}
+      - {src: en-wp-orth, at: Typical letters, find: "{{vr|'''z'''}}: The letter {{vr|z}} represents the sound {{IPAslink|t͡s}}."}
+      - {src: en-wp-orth, at: Vowel length, find: "A silent {{vr|h}} indicates the vowel length in certain cases."}
+  - id: pairs
+    title: Две-три буквы — один звук
+    text: "Эти сочетания читаются одним звуком."
+    table: {kind: letters, ids: [l:sch, l:ch, l:ei, l:ie, l:eu, l:äu, l:st, l:sp, l:er]}
+    note: "st и sp — «шт» и «шп» в начале слова. -er в конце слова — короткое «а»: Bruder."
+    explains: [l:sch, l:ch, l:ei, l:ie, l:eu, l:äu, l:st, l:sp, l:er]
+    sources:
+      - {src: en-wp-orth, at: Typical letters, find: "At the beginning of a word or syllable, these digraphs are pronounced {{IPA|[ʃt, ʃp]}}."}
+      - {src: en-wp-orth, at: Typical letters, find: "{{vr|'''ei'''}}: This digraph represents the [[diphthong]] {{IPA|/aɪ̯/}}."}
+  - id: length
+    title: Долгая или краткая гласная
+    text: "Гласная бывает долгой и краткой. На письме это видно по буквам после неё."
+    table:
+      kind: rules
+      rows:
+        - ["гласная + h — долгая", "Jahr", "Sohn"]
+        - ["ie — долгое «и»", "Spiel", "Bier"]
+        - ["перед ß — долгая", "Straße"]
+        - ["перед двумя одинаковыми согласными — краткая", "kommen", "Mann"]
+    note: "У заимствований бывает иначе — Kollege."
+    explains: []
+    sources:
+      - {src: en-wp-orth, at: Vowel length, find: "A doubled consonant after a vowel indicates that the vowel is short"}
+      - {src: en-wp-orth, at: Vowel length, find: "{{vr|ß}} indicates that the preceding vowel is long"}
+      - {src: en-wv-phrases, at: Length of vowels, find: "A vowel is shortened when followed by a double consonant letters. A vowel is lengthened by a subsequent 'h'"}
+      - {src: en-wv-phrases, at: Length of vowels, find: "An exception is 'i', which is lengthened by a following 'e' or 'eh'."}
+  - id: stress
+    title: Ударение
+    text: >-
+      У большинства немецких слов ударение на первом слоге. Исключения видно по виду слова: приставки be-, ge-, ver-,
+      er-, zer-, ent-, emp- без ударения, а у заимствований ударение часто в конце.
+    table:
+      kind: rules
+      rows:
+        - ["первый слог", "Abend", "Tasche"]
+        - ["после be-, ge-, ver-…", "bezahlen", "Gespräch"]
+        - ["заимствования на -ion", "Station"]
+    explains: []
+    sources:
+      - {src: en-wb-pron, at: Syllable Stress, find: "The general rule in German is that words are stressed on the first syllable."}
+      - {src: en-wb-pron, at: Syllable Stress, find: "Words starting in common prefixes (ge-, be-, ver-, etc.) stress the syllable following said prefix."}
+      - {src: en-wp-phon, at: Stress, find: "Traditionally, word stress is seen as falling onto the first stem syllable."}
+      - {src: en-wp-phon, at: Stress, find: "and a few other inseparable prefixes are stressed on the root."}
+      - {src: en-wp-phon, at: Stress, find: "Suffixes, if containing a stressable vowel, are either stressed (''-ei, ion, -al'', etc.)"}
+  - id: greet
+    title: Привет и до свидания
+    text: "Вежливо — с незнакомыми, просто — с друзьями и знакомыми."
+    table:
+      kind: gloss
+      rows:
+        - ["f:guten Morgen", "вежливо"]
+        - ["f:guten Tag", "вежливо"]
+        - ["f:guten Abend"]
+        - ["f:hallo", "просто"]
+        - ["f:auf Wiedersehen", "вежливо"]
+        - ["f:tschüss", "просто"]
+        - ["f:gute Nacht"]
+    note: "По регионам — Moin на севере Германии, Servus на юге и в Австрии, Grüß Gott на юге, в Австрии и Южном Тироле."
+    explains: [f:guten Morgen, f:guten Tag, f:guten Abend, f:hallo, f:auf Wiedersehen, f:tschüss, f:gute Nacht]
+    sources:
+      - {src: en-wb-hallo, at: Hellos and Goodbyes, find: "The more formal phrases are ''guten Morgen'', ''guten Tag'', and ''auf Wiedersehen''. The less formal ones are ''tschüss''"}
+      - {src: en-wv-phrases, at: Basics, find: "; Hello (informal) :Hallo."}
+      - {src: en-wb-hallo, at: Hellos and Goodbyes, find: "Moin! (used in northern Germany)"}
+      - {src: en-wb-hallo, at: Hellos and Goodbyes, find: "Servus! (used in southern Germany and eastern Austria, informal)"}
+      - {src: en-wb-hallo, at: Hellos and Goodbyes, find: "Grüß Gott! (used in southern Germany, Austria and South Tyrol)"}
+  - id: address
+    title: Herr, Frau и «Как дела?»
+    text: >-
+      К незнакомым — Herr или Frau и фамилия: Herr Weiß, Frau Schmidt. Frau — и замужним, и незамужним. Fräulein
+      устарело: в ФРГ его убрали из официального языка в 1972 году, сейчас оно звучит снисходительно.
+    table:
+      kind: phrases
+      rows:
+        - ["Wie geht's?", "как дела?", "просто"]
+        - ["Wie geht es Ihnen?", "как ваши дела?", "вежливо"]
+        - ["Prima!", "отлично"]
+        - ["Sehr gut.", "очень хорошо"]
+        - ["Gut.", "хорошо"]
+        - ["Es geht so.", "так себе"]
+        - ["Nicht so gut.", "не очень"]
+        - ["Schlecht.", "плохо"]
+        - ["Und dir?", "а у тебя?", "просто"]
+        - ["Und Ihnen?", "а у вас?", "вежливо"]
+    explains: [n:Herr, n:Frau]
+    sources:
+      - {src: en-wb-hallo, at: Mr. and Mrs., find: "''Frau'' is used for married and unmarried women."}
+      - {src: en-wv-phrases, at: Addressing people, find: "The term ''Fräulein'', which literally means Miss in English, is now deprecated and even considered condescending."}
+      - {src: en-wp-fraulein, at: Description, find: "it was banned from official use in [[West Germany]] in 1972"}
+      - {src: en-wb-hallo, at: "Replies to ''Wie geht's?''", find: "|great||prima"}
+      - {src: en-wb-hallo, at: "Replies to ''Wie geht's?''", find: "The more formal form is ''Wie geht es Ihnen?''"}
+      - {src: en-wb-hallo, at: "Replies to ''Wie geht's?''", find: "(or: Und selbst?; or formal: Und Ihnen?)"}

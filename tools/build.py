@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""База приложения build/satzbau.sqlite из words/, themes/, sentences/, letters/, cells/ и numbers/. Пересобирается целиком.
+"""База приложения build/satzbau.sqlite из words/, themes/, sentences/, letters/, cells/, numbers/ и course/. Пересобирается целиком.
 
   python3 -I tools/build.py
 
@@ -12,6 +12,7 @@ import yaml
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lib'))
 import cells, clozes, examples, hints, letters, nums, past, translations, wordfiles  # noqa: E402
+from course import items as module_items, load as load_course, refs as module_refs  # noqa: E402
 from checks.verbs import verb_class  # noqa: E402
 from parts import PARTS  # noqa: E402
 from verb_facts import verb_facts  # noqa: E402
@@ -71,6 +72,10 @@ CREATE TABLE frames (cell TEXT NOT NULL, i INTEGER NOT NULL, sentence INTEGER NO
   right TEXT, why INTEGER NOT NULL, PRIMARY KEY (cell, i)) WITHOUT ROWID;
 -- числа (numbers/, tools/lib/nums.py): ступень правила сложения; n — порядок новых; text — правило на знакомстве; shown —
 -- числа знакомства; words — числа ступени и написания [[47, ["siebenundvierzig"]]], первое — основное
+-- курс (tools/lib/course.py, docs/course.md): n — порядок модулей; items — элементы по порядку (буквы раскрыты), opens —
+-- id упражнений; dialog и sections — сцены и разделы как в course/, источники — ссылками для экрана (refs)
+CREATE TABLE modules (id TEXT PRIMARY KEY, n INTEGER NOT NULL, title TEXT NOT NULL, goal TEXT NOT NULL, items TEXT NOT NULL,
+  opens TEXT NOT NULL, dialog TEXT NOT NULL, sections TEXT NOT NULL);
 CREATE TABLE numbers (id TEXT PRIMARY KEY, n INTEGER NOT NULL, title TEXT NOT NULL, text TEXT NOT NULL,
   shown TEXT NOT NULL, words TEXT NOT NULL, sources TEXT NOT NULL);
 ''' % ', '.join(HEAD + [f'{c} {"INTEGER" if k == "bool" else "TEXT"}' for c, k in COLUMNS.items()] + TAIL)
@@ -84,7 +89,7 @@ def section_title(at):
 NAMES = {'dewikt': 'немецкий Викисловарь', 'enwikt': 'английский Викисловарь', 'ruwikt': 'русский Викисловарь',
          'freedict': 'FreeDict', 'freq': 'FrequencyWords', 'tatoeba': 'Tatoeba',
          'ltdict': 'LanguageTool german-pos-dict (Morphy, korrekturen.de)'}
-HOSTS = {'wikipedia': 'Википедия', 'wikibooks': 'Викиучебник', 'wiktionary': 'Викисловарь'}
+HOSTS = {'wikipedia': 'Википедия', 'wikibooks': 'Викиучебник', 'wiktionary': 'Викисловарь', 'wikivoyage': 'Викигид', 'wikimedia': 'Викисклад'}
 
 
 def attribution():
@@ -250,6 +255,16 @@ def main():
         refs = [{'url': src[x['src']]['url'], 'at': x['at']} for x in r['sources']]
         db.execute('INSERT INTO numbers VALUES (?,?,?,?,?,?,?)', (r['id'], k, r['title'], r['text'], json.dumps(r['shown']),
                    json.dumps(ws, ensure_ascii=False), json.dumps(refs, ensure_ascii=False)))
+    abc_ids = [r['id'] for r, *_ in abc]
+    for k, (_, name, m) in enumerate(load_course()):
+        items = module_items(m, abc_ids)
+        miss = [i for i in items if i not in ids and i not in abc_ids]
+        if miss:
+            sys.exit(f'{name}: {", ".join(miss)}, таких записей нет (сначала verify.py)')
+        dialog = [{**{x: v for x, v in sc.items() if x != 'sources'}, 'refs': module_refs(src, sc.get('sources', []))} for sc in m['dialog']]
+        sections = [{**{x: v for x, v in sc.items() if x != 'sources'}, 'refs': module_refs(src, sc['sources'])} for sc in m['sections']]
+        db.execute('INSERT INTO modules VALUES (?,?,?,?,?,?,?,?)', (m['id'], k, m['title'], m['goal'], json.dumps(items, ensure_ascii=False),
+                   json.dumps(m['opens']), json.dumps(dialog, ensure_ascii=False), json.dumps(sections, ensure_ascii=False)))
     db.commit()
     db.execute('VACUUM')
     db.close()

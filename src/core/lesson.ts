@@ -56,8 +56,9 @@ export type Counts = { learned: number; learning: number; untouched: number }
 // pool — слова выбора (уровень и тема): новые и числа слов; all — все слова базы: повторы идут из всех начатых
 // карточек на любом уровне и в любой теме (docs/app.md, «Урок», п. 2). perDay — новых в день (настройка, как «новых
 // карточек в день» у Anki). gate — входы (docs/app.md, «Вход»): новые карточки только у них; у другого упражнения
-// карточка слова, прошедшего вход, впервые — повтор со сроком «сейчас»
-export function overview(pool: Word[], all: Word[], exs: AnyExercise[], m: Memory, now: number, perDay: number, gate = exs.filter((e) => e.entry)): Overview {
+// карточка слова, прошедшего вход, впервые — повтор со сроком «сейчас». open — упражнение открыто (курс, docs/course.md):
+// закрытое не даёт первых карточек — ни новых у входа, ни первой после входа; повторы начатых идут, как у всех
+export function overview(pool: Word[], all: Word[], exs: AnyExercise[], m: Memory, now: number, perDay: number, gate = exs.filter((e) => e.entry), open: (ex: AnyExercise) => boolean = () => true): Overview {
   const due: [number, Card][] = []
   // очередь новых — у входа по части речи: части речи идут по очереди; первой — та, где сегодня начато меньше всего:
   // при долге новым 1–2 места, и без этого их всегда брала бы одна и та же очередь
@@ -69,30 +70,31 @@ export function overview(pool: Word[], all: Word[], exs: AnyExercise[], m: Memor
   const inPool = new Set(pool.map((w) => w.id))
   const known = (id: string) => gate.some((g) => seen(m, g.id, id))
   // у упражнения с Exercise.ready карточка есть, только пока есть что спросить: иначе её нет ни в новых, ни в повторах
-  const open = (ex: AnyExercise, w: Word) => (ex.ready ? { open: ex.ready(w, known) } : {})
+  const ready = (ex: AnyExercise, w: Word) => (ex.ready ? { open: ex.ready(w, known) } : {})
   const shut = (o: { open?: string[] }) => o.open?.length === 0
   for (const word of all) {
     const mine = exs.filter((ex) => ex.fits(word))
     if (mine.length === 0) continue
-    const here = inPool.has(word.id)
-    if (here) {
-      const asked = mine.filter((ex) => seen(m, ex.id, word.id))
-      const k = asked.length === 0 ? 'untouched' : asked.length === mine.length && mine.every((ex) => learned(m, ex.id, word.id)) ? 'learned' : 'learning'
+    // числа — по открытым упражнениям: закрытое ещё не учится
+    const on = mine.filter(open)
+    if (inPool.has(word.id) && on.length > 0) {
+      const asked = on.filter((ex) => seen(m, ex.id, word.id))
+      const k = asked.length === 0 ? 'untouched' : asked.length === on.length && on.every((ex) => learned(m, ex.id, word.id)) ? 'learned' : 'learning'
       items[k]++
       // буква, клетка правила и ступень чисел — не слова: в числах темы их нет (иначе у всех тем одна и та же прибавка)
       if (isLexeme(word)) words[k]++
     }
     for (const ex of mine) {
       if (ex.entry && begunToday(m, ex.id, word.id, now)) today.set(qk(ex, word), (today.get(qk(ex, word)) ?? 0) + 1)
-      const d = dueIn(m, ex.id, word.id, now) ?? (!ex.entry && known(word.id) ? 0 : null)
-      const o = d !== null && d <= 0 ? open(ex, word) : null
+      const d = dueIn(m, ex.id, word.id, now) ?? (!ex.entry && open(ex) && known(word.id) ? 0 : null)
+      const o = d !== null && d <= 0 ? ready(ex, word) : null
       if (o && !shut(o)) due.push([d!, { ex, word, fresh: false, ...o }])
     }
   }
   for (const word of pool)
     for (const ex of exs)
-      if (ex.entry && ex.fits(word) && !seen(m, ex.id, word.id)) {
-        const o = open(ex, word)
+      if (ex.entry && open(ex) && ex.fits(word) && !seen(m, ex.id, word.id)) {
+        const o = ready(ex, word)
         if (shut(o)) continue
         const k = qk(ex, word)
         if (!queues.has(k)) queues.set(k, [])

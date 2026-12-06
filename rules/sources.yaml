@@ -123,3 +123,28 @@ de-wikt-sondern:
 en-wikt-sondern:
   url: https://en.wiktionary.org/wiki/sondern
   license: CC BY-SA 4.0
+# курс, модуль 1 (course/01-hallo.yaml): разделы и диалог
+en-wb-hallo:
+  url: https://en.wikibooks.org/wiki/German/Level_I/Wie_heißt_du
+  license: CC BY-SA 4.0
+en-wb-abc:
+  url: https://en.wikibooks.org/wiki/German/Level_I/Bitte_buchstabieren_Sie
+  license: CC BY-SA 4.0
+en-wb-pron:
+  url: https://en.wikibooks.org/wiki/German/Grammar/Alphabet_and_Pronunciation
+  license: CC BY-SA 4.0
+en-wp-eszett:
+  url: https://en.wikipedia.org/wiki/ß
+  license: CC BY-SA 4.0
+en-wp-phon:
+  url: https://en.wikipedia.org/wiki/Standard_German_phonology
+  license: CC BY-SA 4.0
+en-wp-fraulein:
+  url: https://en.wikipedia.org/wiki/Fräulein
+  license: CC BY-SA 4.0
+en-wv-phrases:
+  url: https://en.wikivoyage.org/wiki/German_phrasebook
+  license: CC BY-SA 4.0
+commons-franz-greta:
+  url: https://commons.wikimedia.org/wiki/File:Dialogue_franz_greta_1.ogg
+  license: public domain

@@ -32,12 +32,10 @@ test('сохраняется одним ключом и читается зан�
   expect([...store.keys()]).toEqual(['satzbau.prefs'])
 })
 
-test('старые ключи уровня, темы, подсказки и версии читаются, если их нет в общем', async () => {
-  store.set('satzbau.level', 'A2')
-  store.set('satzbau.theme', 'essen')
+test('старые ключи подсказки и версии читаются, если их нет в общем', async () => {
   store.set('satzbau.said', '1')
   store.set('satzbau.version', '0.2.229')
-  expect((await load()).prefs()).toMatchObject({ level: 'A2', topic: 'essen', said: true, version: '0.2.229' })
+  expect((await load()).prefs()).toMatchObject({ said: true, version: '0.2.229' })
 })
 
 test('две вкладки: запись одной не затирает то, что записала другая', async () => {

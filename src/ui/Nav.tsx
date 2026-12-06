@@ -1,5 +1,5 @@
-// Разделы «Занятие», «Прогресс», «Настройки»: на телефоне — панель внизу, на компьютере — значки в шапке (CSS по ширине).
-export type Tab = 'learn' | 'progress' | 'settings'
+// Разделы «Курс», «Тренажёр», «Прогресс», «Настройки»: на телефоне — панель внизу, на компьютере — значки в шапке (CSS по ширине).
+export type Tab = 'course' | 'learn' | 'progress' | 'settings'
 
 export function ProgressIcon() {
   return (
@@ -21,7 +21,15 @@ export function GearIcon() {
   )
 }
 
-function LearnIcon() {
+function CourseIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden>
+      <path d="M4 5h7v14H4zM13 5h7v14h-7z" />
+    </svg>
+  )
+}
+
+export function LearnIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden>
       <path d="M5 4h11l3 3v13H5z" />
@@ -31,7 +39,8 @@ function LearnIcon() {
 }
 
 const TABS: [Tab, string, () => React.JSX.Element][] = [
-  ['learn', 'Занятие', LearnIcon],
+  ['course', 'Курс', CourseIcon],
+  ['learn', 'Тренажёр', LearnIcon],
   ['progress', 'Прогресс', ProgressIcon],
   ['settings', 'Настройки', GearIcon],
 ]
@@ -39,6 +48,22 @@ const TABS: [Tab, string, () => React.JSX.Element][] = [
 // точка на «Настройках» — есть новая версия (то же состояние обновления, что в «О приложении»)
 export function Dot({ on }: { on: boolean }) {
   return on ? <i className="dot" aria-label="есть новая версия" /> : null
+}
+
+// значки шапки на компьютере (там панели разделов нет): «Прогресс» и «Настройки» с точкой новой версии
+type Wide = { dot: boolean; onProgress: () => void; onSettings: () => void }
+export function WideIcons({ dot, onProgress, onSettings }: Wide) {
+  return (
+    <>
+      <button className="ico wide" onClick={onProgress} aria-label="Прогресс">
+        <ProgressIcon />
+      </button>
+      <button className="ico wide" onClick={onSettings} aria-label="Настройки">
+        <GearIcon />
+        <Dot on={dot} />
+      </button>
+    </>
+  )
 }
 
 export function TabBar({ tab, dot, onTab }: { tab: Tab; dot: boolean; onTab: (t: Tab) => void }) {

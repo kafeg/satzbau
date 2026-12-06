@@ -2,6 +2,7 @@
 // База только читается: sql.js держит её в памяти, офлайн — в кэше поставленной версии (store/offline.ts).
 import initSqlJs, { type Database, type SqlValue } from 'sql.js'
 import wasmUrl from 'sql.js/dist/sql-wasm.wasm?url'
+import type { Module, Scene, Section } from '../core/course.ts'
 import type { Cell, Cloze, Example, Frame, Hint, Letter, Level, Noun, Num, Spot, Theme, Verb, Word } from '../core/types.ts'
 import { cached } from './offline.ts'
 
@@ -14,6 +15,8 @@ export type Data = {
   nouns: Noun[]
   // темы по порядку, слова темы — в порядке показа
   themes: Theme[]
+  // модули курса по порядку (docs/course.md)
+  modules: Module[]
   // пример в разборе по полю (tools/lib/examples.py, выбран при сборке): sg — слово в ед. ч. (к роду: с артиклем рода
   // перед словом, если есть такая фраза), pl — во мн. ч., pres:2s — Präsens этим лицом; у отделяемого — и приставка
   example(wordId: string, field: string): Example | null
@@ -174,11 +177,22 @@ export function open(db: Database): Data {
     title: r.title as string,
     words: rows(db, 'SELECT word_id FROM theme_words WHERE theme = ? ORDER BY i', [r.id as string]).map((x) => x.word_id as string),
   }))
+  const modules: Module[] = rows(db, 'SELECT * FROM modules ORDER BY n').map((r) => ({
+    id: r.id as string,
+    n: (r.n as number) + 1,
+    title: r.title as string,
+    goal: r.goal as string,
+    items: json(r.items) as string[],
+    opens: json(r.opens) as string[],
+    dialog: json(r.dialog) as Scene[],
+    sections: json(r.sections) as Section[],
+  }))
   return {
     meta,
     words,
     nouns,
     themes,
+    modules,
     hint(wordId, field) {
       const [r] = rows(db, `SELECT r.text, r.value, r.n, r.ok AS good, r.sources, h.ok, h.head FROM hints h
         JOIN rules r ON r.id = h.rule_id WHERE h.word_id = ? AND h.field = ?`, [wordId, field])

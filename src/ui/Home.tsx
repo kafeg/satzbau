@@ -1,10 +1,9 @@
-// Главная — «Занятие»: что учим (уровень и тема одной кнопкой), смешанный урок и упражнения по отдельности. Числа
-// прогресса (выучено, в работе, не начато) — только на вкладке «Прогресс».
+// «Тренажёр»: открытое в курсе (модули 1…N, docs/course.md) — смешанный урок и упражнения по отдельности; закрытые
+// упражнения — строкой без кнопки, с модулем, который их откроет. Числа прогресса — только на вкладке «Прогресс».
 import type { AnyExercise } from '../core/exercises/exercise.ts'
 import { type Overview, freshToday, upcoming } from '../core/lesson.ts'
 import { plural } from '../core/text.ts'
-import type { Level } from '../core/types.ts'
-import { Dot, GearIcon, ProgressIcon } from './Nav.tsx'
+import { WideIcons } from './Nav.tsx'
 
 export const EXTRA = 10
 // раздел главной по части речи упражнения (Exercise.pos); «Основы» — входы: алфавит, потом слова
@@ -12,20 +11,19 @@ const SECTION: Record<AnyExercise['pos'], string> = { base: 'Основы', noun
 
 // строка упражнения видна, когда у него есть карточки: у входа — всегда (у входа с Exercise.ready — когда есть что
 // спросить: «nicht или kein» — с первой клеткой из пройденных слов), у остальных — с первым словом, прошедшим вход
-const shown = ([ex, o]: [AnyExercise, Overview]) => (!!ex.entry && !ex.ready) || o.due.length + o.fresh.length + o.items.learned + o.items.learning > 0
+const visible = ([ex, o]: [AnyExercise, Overview]) => (!!ex.entry && !ex.ready) || o.due.length + o.fresh.length + o.items.learned + o.items.learning > 0
 
 type Props = {
-  level: Level
-  theme: string
+  // выбранный модуль: «1», «Привет» — кнопка в шапке ведёт в «Курс»
+  module: { n: number; title: string }
   ov: Overview
   // настройка «Карточек в уроке»: по ней — состав ближайшего урока в подписи
   size: number
   // по упражнению отдельно: строки под «Заниматься»
   each: [AnyExercise, Overview][]
-  // выключенные упражнения и почему (без звука — «Алфавит»): строкой без кнопки в своём разделе
-  off: AnyExercise[]
-  why: string | null
-  onPick: () => void
+  // выключенные упражнения и почему (без звука, ещё не открыто в курсе): строкой без кнопки в своём разделе
+  off: [AnyExercise, string][]
+  onCourse: () => void
   onProgress: () => void
   onSettings: () => void
   // есть новая версия — точка на шестерёнке
@@ -50,7 +48,9 @@ export function Brand() {
   )
 }
 
-export function Home({ level, theme, ov, size, each, off, why, onPick, onProgress, onSettings, dot, onStart, updated }: Props) {
+export function Home({ module, ov, size, each, off, onCourse, onProgress, onSettings, dot, onStart, updated }: Props) {
+  // выключенное — только строкой без кнопки, даже если вход (у него строка видна всегда)
+  const shown = (x: [AnyExercise, Overview]) => visible(x) && !off.some(([ex]) => ex === x[0])
   const due = ov.due.length
   const fresh = freshToday(ov)
   const more = Math.min(EXTRA, ov.fresh.length)
@@ -62,17 +62,11 @@ export function Home({ level, theme, ov, size, each, off, why, onPick, onProgres
         <h1>
           <Brand />
         </h1>
-        <button className="flt" onClick={onPick} aria-label={`Что учим: ${level}, ${theme}`}>
-          <span className="lv">{level}</span>
-          <span className="t">{theme}</span>
+        <button className="flt" onClick={onCourse} aria-label={`Курс: модуль ${module.n}, ${module.title}`}>
+          <span className="lv">М{module.n}</span>
+          <span className="t">{module.title}</span>
         </button>
-        <button className="ico wide" onClick={onProgress} aria-label="Прогресс">
-          <ProgressIcon />
-        </button>
-        <button className="ico wide" onClick={onSettings} aria-label="Настройки">
-          <GearIcon />
-          <Dot on={dot} />
-        </button>
+        <WideIcons dot={dot} onProgress={onProgress} onSettings={onSettings} />
       </header>
 
       {due + fresh > 0 ? (
@@ -98,7 +92,7 @@ export function Home({ level, theme, ov, size, each, off, why, onPick, onProgres
         </div>
       )}
 
-      {[...new Set([...each.filter(shown).map(([ex]) => ex.pos), ...off.map((ex) => ex.pos)])].map((pos) => (
+      {[...new Set([...each.filter(shown).map(([ex]) => ex.pos), ...off.map(([ex]) => ex.pos)])].map((pos) => (
       <div key={pos}>
         <div className="section">
           {SECTION[pos]}
@@ -132,8 +126,8 @@ export function Home({ level, theme, ov, size, each, off, why, onPick, onProgres
             )
           })}
           {off
-            .filter((ex) => ex.pos === pos)
-            .map((ex) => (
+            .filter(([ex]) => ex.pos === pos)
+            .map(([ex, why]) => (
               <li key={ex.id}>
                 <button className="exr" disabled>
                   <span>

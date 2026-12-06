@@ -1,5 +1,5 @@
 // По настоящей базе: сначала `npm run data` (tools/build.py).
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import initSqlJs from 'sql.js'
 import { beforeAll, expect, test } from 'vitest'
@@ -11,6 +11,7 @@ import { counter, perf, pps } from '../core/exercises/perf.ts'
 import { pret } from '../core/exercises/pret.ts'
 import { parse, plural, typeLabel } from '../core/exercises/plural.ts'
 import { answerOf } from '../core/asked.ts'
+import { sectionOf } from '../core/course.ts'
 import { formsOf, near, num } from '../core/exercises/num.ts'
 import { others, words } from '../core/exercises/words.ts'
 import { pool } from '../core/pool.ts'
@@ -83,7 +84,34 @@ test('форма каждой записи базы — та, что обеща�
   out.push(...each('hints', data.hint, { text: isStr, value: isStr, share: isNum, n: isNum, ok: isBool, head: nil(isStr), sources: all(obj({ url: isStr, at: isStr })) }))
   out.push(...each('examples', data.example, { de: isStr, tr: isStr, word: isStr, nth: isNum, also: (x) => x === undefined || NTH(x) }))
   out.push(...each('clozes', data.cloze, { de: isStr, tr: isStr, gap: NTH, word: nil(NTH) }))
+  const REF = obj({ url: isStr, label: isStr, license: isStr })
+  const TABLE: Is = (x) => obj({ kind: one('letters'), ids: all(isStr) })(x) || obj({ kind: one('gloss', 'rules', 'phrases'), rows: all(all(isStr)) })(x)
+  const MODULE = { id: isStr, n: isNum, title: isStr, goal: isStr, items: all(isStr), opens: all(isStr),
+    dialog: all(obj({ title: isStr, lead: (x) => x === undefined || isStr(x), audio: (x) => x === undefined || isStr(x), refs: all(REF),
+      lines: all(obj({ who: isStr, de: isStr, ru: isStr, id: (x) => x === undefined || isStr(x) })) })),
+    sections: all(obj({ id: isStr, title: isStr, text: isStr, table: (x) => x === undefined || TABLE(x), note: (x) => x === undefined || isStr(x), explains: all(isStr), refs: all(REF) })) }
+  out.push(...data.modules.flatMap((m) => bad(m, MODULE).map((k) => `модуль ${m.id}: ${k}`)))
   expect(out.slice(0, 20)).toEqual([])
+})
+
+test('модули: элементы — записи базы, по разу на курс; упражнения — из реестра; раздел у элемента один; звук сцены есть', () => {
+  expect(data.modules.map((m) => m.n)).toEqual(data.modules.map((_, i) => i + 1))
+  const ids = new Set(data.words.map((w) => w.id))
+  const items = data.modules.flatMap((m) => m.items)
+  expect(items.filter((i) => !ids.has(i))).toEqual([])
+  expect(items.length).toBe(new Set(items).size)
+  const exs = new Set(EXERCISES.map((e) => e.id))
+  expect(data.modules.flatMap((m) => m.opens).filter((x) => !exs.has(x))).toEqual([])
+  for (const m of data.modules)
+    for (const s of m.sections) {
+      expect(s.explains.filter((x) => !ids.has(x) || sectionOf(data.modules, x)?.section !== s), s.id).toEqual([])
+      const t = s.table
+      if (t?.kind === 'letters') expect(t.ids.filter((x) => !ids.has(x))).toEqual([])
+      if (t?.kind === 'gloss') expect(t.rows.map((r) => r[0]!).filter((x) => !ids.has(x))).toEqual([])
+      expect(s.refs.length, s.id).toBeGreaterThan(0)
+    }
+  const audio = data.modules.flatMap((m) => m.dialog.flatMap((d) => (d.audio ? [d.audio] : [])))
+  expect(audio.filter((a) => !existsSync(`public/audio/${a}`))).toEqual([])
 })
 
 test('пул уровня вложен в следующий; порядок — уровень, потом частотность', () => {

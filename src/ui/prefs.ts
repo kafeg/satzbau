@@ -9,8 +9,6 @@ export type { Prefs }
 const KEY = 'satzbau.prefs'
 // ключи до общего описания: читаются, пока их нет в общем (первый setPref их туда перенесёт)
 const OLD: Partial<Record<keyof Prefs, [string, (v: string) => unknown]>> = {
-  level: ['satzbau.level', String],
-  topic: ['satzbau.theme', String],
   said: ['satzbau.said', (v) => v === '1'],
   version: ['satzbau.version', String],
 }

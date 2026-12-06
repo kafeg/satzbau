@@ -42,6 +42,19 @@ def links(de, ru, en):
     return best
 
 
+def pairs(ids):
+    """Немецкая фраза из ids → все её прямые переводы (id), любой язык."""
+    out = collections.defaultdict(set)
+    with tarfile.open(srcs.raw('links.tar.bz2'), 'r:bz2') as t:
+        for m in t:
+            f = t.extractfile(m)
+            for line in f or ():
+                a, b = map(int, line.split(b'\t')[:2])
+                if a in ids:
+                    out[a].add(b)
+    return out
+
+
 def load_words():
     by_lemma = collections.defaultdict(list)
     for w in wordfiles.load():

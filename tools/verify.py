@@ -9,7 +9,7 @@ import collections, glob, json, os, re, sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lib'))
 import cells, letters, lexicon, nums, past, wordfiles  # noqa: E402
-from checks import rules, sentences, themes  # noqa: E402
+from checks import course, rules, sentences, themes  # noqa: E402
 from checks.words import check_distinct, check_word as words_check  # noqa: E402
 from parts import PARTS  # noqa: E402
 from srcs import ROOT, ru_items  # noqa: E402
@@ -76,6 +76,8 @@ def main():
     n_hints = rules.check_rules([w for ws in by.values() for w in ws], errors, warnings)
     check_refl(by['verbs'], errors)
     n_letters = letters.check(errors)
+    learn = {w['id']: w for ws in by.values() for w in ws if w.get('level')}
+    n_modules = course.check(learn, [r['id'] for r in letters.records()], letters.sources(), errors)
     n_cells = cells.check(errors)
     n_num = nums.check(errors)
     n_past = past.check(errors)
@@ -83,7 +85,7 @@ def main():
         lv = collections.Counter(w.get('level') for w in ws)
         print(f'{name}: {len(ws)} (A1 {lv["A1"]}, A2 {lv["A2"]}, B1 {lv["B1"]}, вне курса {lv[None]})')
     print(f'род артикля = род слова: {agree:.2%}')
-    print(f'тем: {n_themes}; фраз: {n}; подсказок: {n_hints}; букв и сочетаний: {n_letters}; клеток правила: {n_cells}; ступеней чисел: {n_num[0]}, слов в словаре {n_num[1]}, сверено по глоссе {n_num[2]}; '
+    print(f'модулей: {n_modules}; тем: {n_themes}; фраз: {n}; подсказок: {n_hints}; букв и сочетаний: {n_letters}; клеток правила: {n_cells}; ступеней чисел: {n_num[0]}, слов в словаре {n_num[1]}, сверено по глоссе {n_num[2]}; '
           f'глаголов в Präteritum: {n_past}')
     total = sum(map(len, errors.values()))
     for kind, xs in sorted(warnings.items()):

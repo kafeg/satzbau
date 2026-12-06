@@ -2,8 +2,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { AnyExercise } from '../core/exercises/exercise.ts'
 import { EXERCISES } from '../core/exercises/index.ts'
-import { type Card, type Overview, build, fieldOf, overview, steps, varyOf } from '../core/lesson.ts'
-import { pool } from '../core/pool.ts'
+import { current, opener, sectionOf, upTo } from '../core/course.ts'
+import { type Card, type Counts, type Overview, build, fieldOf, overview, steps, upcoming, varyOf } from '../core/lesson.ts'
 import { type Lesson as L, start } from '../core/run.ts'
 import { type Memory, apply, empty, init, replay } from '../core/srs.ts'
 import { type Answer, type How, type Lexeme, type Word, askOf, isLexeme } from '../core/types.ts'
@@ -11,11 +11,13 @@ import { type Data, load } from '../store/db.ts'
 import * as journal from '../store/journal.ts'
 import { first } from '../store/offline.ts'
 import { download, parse } from '../store/transfer.ts'
-import { Home } from './Home.tsx'
+import { Course } from './course/Course.tsx'
+import { Dialog } from './course/Dialog.tsx'
+import { Explain } from './course/Explain.tsx'
+import { Home, lessonOf as label } from './Home.tsx'
 import { Lesson } from './Lesson.tsx'
 import { Loading } from './Loading.tsx'
 import { TabBar } from './Nav.tsx'
-import { Pick } from './Pick.tsx'
 import { prefs, setPref, usePrefs } from './prefs.ts'
 import { Progress } from './Progress.tsx'
 import { Result } from './Result.tsx'
@@ -28,8 +30,8 @@ import { due, useUpdate } from './update.ts'
 const KIND: Record<Exclude<Word['pos'], Lexeme['pos']>, string> = { letter: 'Алфавит', cell: 'Фразы', num: 'Числа' }
 const heardOnly = (ex: AnyExercise) => ex.hows.every((h) => askOf(h) === 'intro' || askOf(h) === 'listen')
 
-// only — урок одного упражнения; без него — все вперемешку
-type Screen = { k: 'home' } | { k: 'pick' } | { k: 'progress' } | { k: 'settings' } | { k: 'lesson'; lesson: L; only?: string } | { k: 'result'; lesson: L; only?: string }
+// home — «Тренажёр»; only — урок одного упражнения; без него — все вперемешку
+type Screen = { k: 'course' } | { k: 'dialog' } | { k: 'explain' } | { k: 'home' } | { k: 'progress' } | { k: 'settings' } | { k: 'lesson'; lesson: L; only?: string } | { k: 'result'; lesson: L; only?: string }
 
 export function App() {
   const [data, setData] = useState<Data | null>(null)
@@ -37,7 +39,7 @@ export function App() {
   // сколько базы скачано при первой загрузке (экран Loading)
   const [loaded, setLoaded] = useState<{ got: number; total: number | null }>({ got: 0, total: null })
   // at — когда открыт экран: «сейчас» для «пора повторить», пересчитывается при каждом переходе (рендер часы не трогает)
-  const [{ screen, at }, setView] = useState<{ screen: Screen; at: number }>(() => ({ screen: { k: 'home' }, at: Date.now() }))
+  const [{ screen, at }, setView] = useState<{ screen: Screen; at: number }>(() => ({ screen: { k: 'course' }, at: Date.now() }))
   const setScreen = useCallback((s: Screen) => setView({ screen: s, at: Date.now() }), [])
   const [answers, setAnswers] = useState<Answer[]>([])
   const [mem, setMem] = useState<Memory | null>(null)
@@ -45,11 +47,10 @@ export function App() {
   const [notice, setNotice] = useState<string | null>(null)
   const asked = useRef(false)
   // обновление: проверка и установка по кнопке (ui/update.ts); состояние одно — для бейджа и «О приложении»
-  const update = useUpdate(screen.k === 'home')
+  const update = useUpdate(screen.k === 'home' || screen.k === 'course')
   const fresh = update.state.k === 'ready'
   // настройки — одна точка правды (ui/prefs.ts); ядро получает их параметрами
   const p = usePrefs()
-  const { level, topic } = p
 
   useEffect(() => {
     const saved = journal.all().catch(() => {
@@ -71,13 +72,20 @@ export function App() {
     }, (e: unknown) => setError(String(e)))
   }, [])
 
-  const theme = data?.themes.find((t) => t.id === topic)
-  const words = useMemo(() => (data ? pool(data.words, level, theme) : []), [data, level, theme])
+  // курс (docs/course.md): тренажёр гоняет модули 1…N — новое только из них, упражнения — открытые ими
+  const mods = useMemo(() => data?.modules ?? [], [data])
+  const mod = current(mods, p.module)
+  const opened = useMemo(() => upTo(mods, mod?.n ?? 0), [mods, mod])
+  const byId = useMemo(() => new Map(data?.words.map((w) => [w.id, w])), [data])
+  const words = useMemo(() => opened.items.flatMap((id) => byId.get(id) ?? []), [opened, byId])
+  const isOpen = useCallback((ex: AnyExercise) => opened.opens.has(ex.id), [opened])
+  // подпись под вопросом: модуль элемента; у начатого раньше вне курса — тема и уровень
   const where = useMemo(() => {
+    const mo = new Map(mods.flatMap((m) => m.items.map((id) => [id, `Модуль ${m.n} · ${m.title}`] as const)))
     const of = new Map(data?.themes.flatMap((t) => t.words.map((id) => [id, t.title] as const)))
     const lv = new Map(data?.words.map((w) => [w.id, isLexeme(w) ? w.level : KIND[w.pos]]))
-    return (id: string) => [of.get(id), lv.get(id)].filter(Boolean).join(' · ')
-  }, [data])
+    return (id: string) => mo.get(id) ?? [of.get(id), lv.get(id)].filter(Boolean).join(' · ')
+  }, [data, mods])
   const all = useMemo(() => data?.words ?? [], [data])
   // звук: немецкий голос и включённое «послушать»; без него упражнения только на слух выключены (почему — на главной)
   const german = useGerman()
@@ -85,12 +93,32 @@ export function App() {
   const mute = heard ? null : german ? 'нужен звук: включи «послушать» в настройках' : 'нужен немецкий голос, а на устройстве его нет'
   const exs = useMemo(() => EXERCISES.filter((ex) => heard || !heardOnly(ex)), [heard])
   const gate = useMemo(() => exs.filter((e) => e.entry), [exs])
-  const ov = useMemo(() => overview(words, all, exs, mem ?? empty(), at, p.perDay), [words, all, exs, mem, at, p.perDay])
+  const ov = useMemo(() => overview(words, all, exs, mem ?? empty(), at, p.perDay, gate, isOpen), [words, all, exs, mem, at, p.perDay, gate, isOpen])
   // урок одного упражнения: вход — тот же, что у всех вместе
   const each = useMemo(
-    () => exs.map((ex) => [ex, overview(words, all, [ex], mem ?? empty(), at, p.perDay, gate)] as [AnyExercise, Overview]),
-    [words, all, exs, gate, mem, at, p.perDay],
+    () => exs.map((ex) => [ex, overview(words, all, [ex], mem ?? empty(), at, p.perDay, gate, isOpen)] as [AnyExercise, Overview]),
+    [words, all, exs, gate, mem, at, p.perDay, isOpen],
   )
+  // закрытые курсом упражнения, которых ученик ещё не начинал, и выключенные без звука — строкой без кнопки
+  const tried = useMemo(() => new Set(answers.map((a) => a.ex)), [answers])
+  const off = useMemo(() => {
+    const muted = mute ? EXERCISES.filter(heardOnly).map((ex) => [ex, mute] as [AnyExercise, string]) : []
+    const closed = exs.filter((ex) => !isOpen(ex) && !tried.has(ex.id)).map((ex): [AnyExercise, string] => {
+      const by = opener(mods, ex.id)
+      return [ex, by ? `откроется в модуле ${by.n} «${by.title}»` : 'откроется в следующих модулях курса']
+    })
+    return [...muted, ...closed]
+  }, [mute, exs, isOpen, tried, mods])
+  // числа модулей на вкладке «Курс»: элементы модуля по открытым упражнениям
+  const counts = useMemo(() => {
+    const out = new Map<string, Counts>()
+    for (const m of mods) {
+      const ws = m.items.flatMap((id) => byId.get(id) ?? [])
+      out.set(m.id, overview(ws, ws, exs, mem ?? empty(), at, p.perDay, gate, isOpen).items)
+    }
+    return out
+  }, [mods, byId, exs, mem, at, p.perDay, gate, isOpen])
+  const why = useCallback((id: string) => sectionOf(mods, id), [mods])
 
   // подачи урока (docs/app.md, «Подача»): для «во фразе» нужна фраза с пропуском по полю упражнения, на слух — звук
   const can = (how: How, c: Card) => (askOf(how) === 'phrase' ? !!data?.cloze(c.word.id, fieldOf(c)) : askOf(how) === 'listen' ? heard : true)
@@ -152,25 +180,6 @@ export function App() {
       />
     )
 
-  if (screen.k === 'pick')
-    return (
-      <Pick
-        words={data.words}
-        themes={data.themes}
-        level={level}
-        now={at}
-        mem={mem}
-        perDay={p.perDay}
-        theme={theme ? topic : ''}
-        onLevel={(l) => setPref('level', l)}
-        onPick={(id) => {
-          setPref('topic', id)
-          setScreen({ k: 'home' })
-        }}
-        onBack={() => setScreen({ k: 'home' })}
-      />
-    )
-
   if (screen.k === 'lesson')
     return (
       <Lesson
@@ -178,6 +187,7 @@ export function App() {
         data={data}
         lesson={screen.lesson}
         where={where}
+        why={why}
         onRecord={record}
         onDone={(l) => setScreen({ k: 'result', lesson: l, only: screen.only })}
         onClose={() => setScreen({ k: 'home' })}
@@ -192,22 +202,46 @@ export function App() {
         now={at}
         onMore={() => {
           const mine = exs.filter((ex) => !screen.only || ex.id === screen.only)
-          const cards = build(overview(words, all, mine, mem, Date.now(), p.perDay, gate), p.size, Math.random)
+          const cards = build(overview(words, all, mine, mem, Date.now(), p.perDay, gate, isOpen), p.size, Math.random)
           setScreen(cards.length > 0 ? { k: 'lesson', lesson: lessonOf(cards), only: screen.only } : { k: 'home' })
         }}
         onHome={() => setScreen({ k: 'home' })}
       />
     )
 
-  const title = theme?.title ?? 'Все темы'
-  const tab = screen.k === 'progress' || screen.k === 'settings' ? screen.k : 'learn'
+  if (!mod) return <main className="home"><h1>der Satzbau</h1><p className="sub">В базе нет курса</p></main>
+  const title = mod.n === 1 ? `Модуль 1 · ${mod.title}` : `Модули 1–${mod.n}`
+  const tab = screen.k === 'progress' || screen.k === 'settings' ? screen.k : screen.k === 'home' ? 'learn' : 'course'
   const tabs = <TabBar tab={tab} dot={fresh} onTab={(t) => setScreen({ k: t === 'learn' ? 'home' : t })} />
+  const next = upcoming(ov, p.size, 0)
 
+  if (screen.k === 'dialog') return <Dialog module={mod} onExplain={() => setScreen({ k: 'explain' })} onBack={() => setScreen({ k: 'course' })} />
+  if (screen.k === 'explain') return <Explain module={mod} words={byId} onStart={() => begin(0)} onBack={() => setScreen({ k: 'course' })} />
+  if (screen.k === 'course')
+    return (
+      <>
+        <Course
+          modules={mods}
+          module={mod}
+          counts={counts}
+          lesson={next.due + next.fresh > 0 ? label(next) : null}
+          onPick={(n) => setPref('module', n)}
+          onDialog={() => setScreen({ k: 'dialog' })}
+          onExplain={() => setScreen({ k: 'explain' })}
+          onStart={() => begin(0)}
+          onDrill={() => setScreen({ k: 'home' })}
+          onProgress={() => setScreen({ k: 'progress' })}
+          onSettings={() => setScreen({ k: 'settings' })}
+          dot={fresh}
+        />
+        {tabs}
+      </>
+    )
 
   if (screen.k === 'progress')
     return (
       <>
-        <Progress level={level} theme={title} ov={ov} each={each} stored={stored} onBack={() => setScreen({ k: 'home' })} />
+        <Progress title={title} ov={ov} each={each} stored={stored} onBack={() => setScreen({ k: 'home' })} />
         {tabs}
       </>
     )
@@ -235,14 +269,12 @@ export function App() {
   return (
     <>
       <Home
-        level={level}
-        theme={title}
+        module={mod}
         ov={ov}
         size={p.size}
         each={each}
-        off={mute ? EXERCISES.filter(heardOnly) : []}
-        why={mute}
-        onPick={() => setScreen({ k: 'pick' })}
+        off={off}
+        onCourse={() => setScreen({ k: 'course' })}
         onProgress={() => setScreen({ k: 'progress' })}
         onSettings={() => setScreen({ k: 'settings' })}
         dot={fresh}

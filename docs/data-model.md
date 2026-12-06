@@ -91,7 +91,7 @@ tools/
     morph.py            разметка токена → клетка формы; feats
     wordfiles.py        words/ и evidence/<pos>.jsonl: Word, Evidence, load, course, dump
     lexicon.py          общий конвейер импорта части речи: Pos, Bare, build, main
-    tatoeba.py          фразы: отбор, привязка токенов к словам
+    tatoeba.py          фразы: отбор, привязка токенов к словам; прямые переводы по id (pairs)
     clozes.py           фраза для пропуска
     examples.py         пример к слову в разборе ответа
     hints.py            подсказка правила для поля слова
@@ -101,6 +101,7 @@ tools/
     verb_facts.py       выводы о глаголах по фразам: возвратный, безличный
     translations.py     отчёт о переводах «Слов»
     cells.py            клетки правила: общее, RULES
+    course.py           курс: модули по порядку, элементы модуля, источники раздела (docs/course.md)
     cells_neg.py cells_case.py cells_adj.py cells_det.py cells_time.py cells_sondern.py
                         рамки правила: пропуск, доля
     checks/
@@ -108,8 +109,8 @@ tools/
       words.py          общая проверка слова любой части речи
       nouns.py verbs.py adjs.py conjs.py questions.py formulas.py bare.py
                         что часть речи объявляет проверке
-      rules.py sentences.py themes.py
-                        правила, фразы, темы
+      rules.py sentences.py themes.py course.py
+                        правила, фразы, темы, курс
     parts/
       __init__.py       PARTS — список частей речи
       nouns.py verbs.py adjs.py conjs.py questions.py formulas.py
@@ -695,6 +696,7 @@ SQLite, собирается `tools/build.py` из текста, в git не х�
 | `rules` | id, field, value, text, n, ok (доля на словаре), sources — `docs/rules.md` |
 | `hints` | word_id, field, rule_id, ok (верно ли правило для слова), head — подсказка по полю слова |
 | `clozes` | word_id, field, sentence, gap, part — фраза для подачи «во фразе» (`docs/app.md`, «Подача»); part — вторая часть рамки у глагола (приставка, инфинитив модального) или NULL |
+| `modules` | id, n (порядок курса), title, goal, items, opens, dialog, sections (JSON) — курс (`course/`, `tools/lib/course.py`, `docs/course.md`) |
 | `examples` | word_id, field (sg, pl, pres:2s, imp:du), sentence, i, also — пример в разборе (`tools/lib/examples.py`, `docs/app.md`, «Экран ответа») |
 
 Рядом пишется сжатая копия `build/satzbau.sqlite.gz` — её и качает приложение (примерно втрое меньше; числа слов и фраз печатает сборка)

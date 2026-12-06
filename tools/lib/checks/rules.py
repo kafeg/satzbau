@@ -8,7 +8,7 @@ import collections, json, urllib.parse
 
 import hints
 
-ALLOWED = ('wikipedia.org', 'wikibooks.org', 'wiktionary.org')
+ALLOWED = ('wikipedia.org', 'wikibooks.org', 'wiktionary.org', 'wikivoyage.org', 'commons.wikimedia.org')
 WHEN = {'suffix', 'list', 'head', 'person', 'imp', 'perf', 'past'}
 
 

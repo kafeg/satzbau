@@ -5,6 +5,7 @@ import { type Result, type Step, arrange, fieldOf, questions, results } from '..
 import { type How, askOf, speaks, texted, writes } from '../core/types.ts'
 import { type Lesson as L, answer, count, current, next, swap } from '../core/run.ts'
 import { bare, gapOf } from '../core/text.ts'
+import type { Module, Section as S } from '../core/course.ts'
 import type { Answer } from '../core/types.ts'
 import type { Data } from '../store/db.ts'
 import { AnswerInput } from './answer/AnswerInput.tsx'
@@ -18,6 +19,7 @@ import { ListenPrompt, RuPrompt } from './answer/Prompts.tsx'
 import { Say, SayTip } from './answer/Say.tsx'
 import { WordFacts } from './answer/WordFacts.tsx'
 import { WordPrompt } from './answer/WordPrompt.tsx'
+import { Section } from './course/Section.tsx'
 import { viewOf } from './exercises/index.ts'
 import { release } from './listen.ts'
 
@@ -46,10 +48,14 @@ function tagOf(step: Step): [string, boolean] {
 
 // as — ответы по строкам шага (questions), res — по карточкам
 type Given = { as: unknown[]; res: Result[] }
-type Props = { data: Data; lesson: L; where: (wordId: string) => string; onRecord: (a: Answer) => void; onDone: (l: L) => void; onClose: () => void }
+// why — раздел курса, который объясняет элемент (docs/course.md, «Ссылка из ответа»): после ошибки под разбором — ссылка
+type Why = (id: string) => { module: Module; section: S; i: number } | null
+type Props = { data: Data; lesson: L; where: (wordId: string) => string; why: Why; onRecord: (a: Answer) => void; onDone: (l: L) => void; onClose: () => void }
 
-export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }: Props) {
+export function Lesson({ data, lesson: first, where, why, onRecord, onDone, onClose }: Props) {
   const [lesson, setLesson] = useState(first)
+  // раздел листом поверх урока: id элемента, из ответа на который пришли
+  const [sheet, setSheet] = useState<string | null>(null)
   const [given, setGiven] = useState<Given | null>(null)
   // письмом: написанное и поле — одно на весь урок (AnswerInput, «Дальше» ставит в него курсор)
   const [typed, setTyped] = useState('')
@@ -102,6 +108,11 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return
+      // открыт раздел: Escape закрывает его, урок ждёт
+      if (sheet !== null) {
+        if (e.key === 'Escape') setSheet(null)
+        return
+      }
       if ((e.key === 'Enter' || e.key === ' ') && (given || intro)) {
         e.preventDefault()
         if (given) go()
@@ -110,7 +121,7 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
     }
     window.addEventListener('keydown', key)
     return () => window.removeEventListener('keydown', key)
-  }, [given, intro, go, meet, onClose])
+  }, [given, intro, go, meet, onClose, sheet])
 
   const card = step?.cards[0]
   const cloze = useMemo(() => (card && step && askOf(step.how) === 'phrase' ? data.cloze(card.word.id, fieldOf(card)) : null), [data, card, step])
@@ -252,10 +263,51 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
               phrase={cloze}
             />
           ))}
+          {shown
+            .filter((r) => !r.ok)
+            .flatMap((r) => {
+              const w = why(r.card.word.id)
+              return w ? [[r.card.word.id, w] as const] : []
+            })
+            .slice(0, 1)
+            .map(([id, w]) => (
+              <button key={id} className="why-link" onClick={() => setSheet(id)}>
+                <span>
+                  <small>почему так</small>
+                  <b>
+                    Модуль {w.module.n} · {w.section.title}
+                  </b>
+                </span>
+                <span className="chev" aria-hidden>
+                  ›
+                </span>
+              </button>
+            ))}
         </AnswerPanel>
       )}
+      {sheet !== null && <Sheet id={sheet} why={why} data={data} onBack={() => setSheet(null)} />}
       {/* под панелью, один раз за всё время — после первого «послушать» */}
       {given && <SayTip />}
     </div>
+  )
+}
+
+function Sheet({ id, why, data, onBack }: { id: string; why: Why; data: Data; onBack: () => void }) {
+  const w = why(id)
+  const words = useMemo(() => new Map(data.words.map((x) => [x.id, x])), [data])
+  if (!w) return null
+  return (
+    <>
+      <div className="dim-bg" onClick={onBack} />
+      <div className="over" role="dialog" aria-label={w.section.title}>
+        <div className="top">
+          <button onClick={onBack}>‹ К ответу</button>
+          <span>
+            Модуль {w.module.n} · {w.module.title}
+          </span>
+        </div>
+        <Section s={w.section} n={w.i + 1} words={words} hit={id} />
+      </div>
+    </>
   )
 }

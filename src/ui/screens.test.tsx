@@ -1,4 +1,4 @@
-// Экраны по настоящей базе (сначала `npm run data`): числа «Что учим» и главной, итог урока, раскладка рода.
+// Экраны по настоящей базе (сначала `npm run data`): числа «Курса» и «Прогресса», тренажёр, итог урока, раскладка рода.
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -11,6 +11,7 @@ import { NAME, alphabet } from '../core/exercises/alphabet.ts'
 import { conj } from '../core/exercises/conj.ts'
 import { type Overview, overview } from '../core/lesson.ts'
 import { pool } from '../core/pool.ts'
+import { upTo } from '../core/course.ts'
 import { start } from '../core/run.ts'
 import { DEFAULTS } from '../core/settings.ts'
 import { empty, init, replay } from '../core/srs.ts'
@@ -19,8 +20,8 @@ import { isLexeme } from '../core/types.ts'
 import { type Data, open } from '../store/db.ts'
 import { Board } from './answer/Board.tsx'
 import { viewOf } from './exercises/index.ts'
+import { Course } from './course/Course.tsx'
 import { Home } from './Home.tsx'
-import { Pick } from './Pick.tsx'
 import { Progress } from './Progress.tsx'
 import { Result } from './Result.tsx'
 
@@ -31,43 +32,46 @@ beforeAll(async () => {
   data = open(new SQL.Database(gunzipSync(readFileSync('build/satzbau.sqlite.gz'))))
 })
 
-const num = (html: string, re: RegExp) => Number(re.exec(html)?.[1])
 const noop = () => {}
 
-test('«Что учим» и «Прогресс» считают одни и те же слова, вместе с глаголами; повторы — как в обзоре главной', () => {
+const HOME = { module: { n: 1, title: 'Привет' }, onCourse: noop, onProgress: noop, onSettings: noop, dot: false, onStart: noop, updated: null }
+
+test('курс: новое — только из модулей 1…N и открытых упражнений; «Курс» и «Прогресс» считают с одного обзора', () => {
   const now = Date.now()
-  // ошибки по роду три дня назад: пять слов A1 и пять A2 — повторы на любом уровне
-  const started = (['A1', 'A2'] as const).flatMap((l) => data.nouns.filter((w) => w.level === l && gender.fits(w)).slice(0, 5))
-  const mem = replay(started.map((w) => ({ t: now - 3 * 86_400_000, ex: 'gender', word: w.id, ok: 0 as const, given: 'm' })))
-  for (const level of ['A1', 'A2'] as const) {
-    for (const theme of [undefined, data.themes[0]!]) {
-      const ov = overview(pool(data.words, level, theme), data.words, EXERCISES, mem, now, DEFAULTS.perDay)
-      const each: [AnyExercise, Overview][] = EXERCISES.map((ex) => [ex, ov])
-      const home = renderToStaticMarkup(
-        <Home level={level} theme="t" ov={ov} size={DEFAULTS.size} each={each} off={[]} why={null} onPick={noop} onProgress={noop} onSettings={noop} dot={false} onStart={noop} updated={null} />,
-      )
-      // числа слов — на вкладке «Прогресс», с того же обзора, что главная
-      const progress = renderToStaticMarkup(<Progress level={level} theme="t" ov={ov} each={each} stored onBack={noop} />)
-      const onHome = ['выучено', 'в работе', 'не начато'].reduce((n, k) => n + num(progress, new RegExp(`<b>(\\d+)</b><span>${k}</span>`)), 0)
-      expect(home).not.toContain('не начато')
-      const pick = renderToStaticMarkup(
-        <Pick words={data.words} themes={data.themes} level={level} now={now} mem={mem} perDay={DEFAULTS.perDay} theme="" onLevel={noop} onPick={noop} onBack={noop} />,
-      )
-      const title = theme ? theme.title : 'Все темы'
-      const inPick = num(pick, new RegExp(`${title} <span class="sub">· (\\d+)</span>`))
-      expect(inPick, `${level} ${title}`).toBe(onHome)
-      if (!theme) expect(num(pick, new RegExp(`${level}</span><span class="s">(\\d+) `))).toBe(onHome)
-      // бейдж «Все темы» — те же повторы, что в обзоре главной; на главной чисел долга нет
-      if (!theme) expect(ov.due).toHaveLength(10)
-      if (!theme) expect(num(pick, /Все темы <span class="sub">· \d+<\/span><\/span><span class="badge[^"]*">(\d+)/)).toBe(ov.due.length)
-      expect(home).not.toContain('class="badge')
-    }
-  }
-  // глаголы входят: слов больше, чем существительных
-  const a1 = overview(pool(data.words, 'A1'), data.words, EXERCISES, mem, now, DEFAULTS.perDay).words
+  const m1 = data.modules[0]!
+  const byId = new Map(data.words.map((w) => [w.id, w]))
+  const { items, opens } = upTo(data.modules, 1)
+  const ws = items.map((id) => byId.get(id)!)
+  const open = (ex: AnyExercise) => opens.has(ex.id)
+  // начатое раньше вне курса (род) — его повторы идут; f:hallo начато в «Словах»
+  const noun = data.nouns.find((w) => gender.fits(w) && !items.includes(w.id))!
+  const mem = replay([
+    { t: now - 3 * 86_400_000, ex: 'words', word: 'f:hallo', ok: 1, given: '' },
+    { t: now - 3 * 86_400_000, ex: 'gender', word: noun.id, ok: 0, given: 'm' },
+  ])
+  const ov = overview(ws, data.words, EXERCISES, mem, now, DEFAULTS.perDay, undefined, open)
+  expect(new Set(ov.fresh.map((c) => c.ex.id))).toEqual(new Set(['words', 'alphabet']))
+  expect(ov.fresh.every((c) => items.includes(c.word.id))).toBe(true)
+  expect(ov.due.map((c) => `${c.ex.id} ${c.word.id}`)).toContain(`gender ${noun.id}`)
+  const course = renderToStaticMarkup(
+    <Course modules={data.modules} module={m1} counts={new Map([[m1.id, ov.items]])} lesson="5 новых" onPick={noop} onDialog={noop} onExplain={noop} onStart={noop} onDrill={noop} onProgress={noop} onSettings={noop} dot={false} />,
+  )
+  expect(course).toContain(`начато 1 из ${items.length}`)
+  expect(course).toContain(m1.goal)
+  // «Прогресс» — слова (без букв), тот же обзор
+  const progress = renderToStaticMarkup(<Progress title="Модуль 1 · Привет" ov={ov} each={[]} stored onBack={noop} />)
+  expect(progress).toContain(`Модуль 1 · Привет · ${ws.filter(isLexeme).length} слов`)
+  const each: [AnyExercise, Overview][] = EXERCISES.map((ex) => [ex, ov])
+  const home = renderToStaticMarkup(<Home {...HOME} ov={ov} size={DEFAULTS.size} each={each} off={[[conj, 'откроется в следующих модулях курса']]} />)
+  expect(home).toMatch(/<button class="exr" disabled=""><span><span class="t">Спряжение в Präsens<\/span><span class="s">откроется в следующих модулях курса<\/span>/)
+  expect(home).not.toContain('class="badge')
+})
+
+test('глаголы входят в числа слов; буквы, клетки и ступени чисел — только в строке упражнения', () => {
+  const now = Date.now()
+  const a1 = overview(pool(data.words, 'A1'), data.words, EXERCISES, empty(), now, DEFAULTS.perDay).words
   expect(a1.untouched + a1.learning).toBeGreaterThan(pool(data.nouns, 'A1').length)
-  // буквы, клетки правила и ступени чисел — не слова: в числах темы их нет, в строке упражнения — есть
-  const o = overview(pool(data.words, 'A1', data.themes[0]), data.words, EXERCISES, mem, now, DEFAULTS.perDay)
+  const o = overview(pool(data.words, 'A1', data.themes[0]), data.words, EXERCISES, empty(), now, DEFAULTS.perDay)
   const sum = (c: typeof a1) => c.learned + c.learning + c.untouched
   expect(sum(o.items) - sum(o.words)).toBe(data.words.filter((w) => !isLexeme(w)).length)
 })
@@ -75,7 +79,7 @@ test('«Что учим» и «Прогресс» считают одни и т�
 test('главная: на кнопке и в строках — только состав ближайшего урока, без долга и лимита дня', () => {
   const ov = overview(pool(data.words, 'A1'), data.words, EXERCISES, empty(), Date.now(), 30)
   for (const size of [10, 15, 20]) {
-    const html = renderToStaticMarkup(<Home level="A1" theme="t" ov={ov} size={size} each={[]} off={[]} why={null} onPick={noop} onProgress={noop} onSettings={noop} dot={false} onStart={noop} updated={null} />)
+    const html = renderToStaticMarkup(<Home {...HOME} ov={ov} size={size} each={[]} off={[]} />)
     expect(html).toContain(`<span class="cta-sub">${size} новых</span>`)
     expect(html).not.toContain('к повтору')
     expect(html).not.toContain('новых сегодня')
@@ -86,14 +90,14 @@ test('главная без звука: упражнение только на �
   const ov = overview(pool(data.words, 'A1'), data.words, EXERCISES, empty(), Date.now(), 20)
   const alphabet = EXERCISES.find((ex) => ex.id === 'alphabet')!
   const each = EXERCISES.filter((ex) => ex !== alphabet).map((ex) => [ex, ov] as [AnyExercise, Overview])
-  const html = renderToStaticMarkup(<Home level="A1" theme="t" ov={ov} size={10} each={each} off={[alphabet]} why="нужен звук" onPick={noop} onProgress={noop} onSettings={noop} dot={false} onStart={noop} updated={null} />)
+  const html = renderToStaticMarkup(<Home {...HOME} ov={ov} size={10} each={each} off={[[alphabet, 'нужен звук']]} />)
   expect(html).toMatch(/<button class="exr" disabled=""><span><span class="t">Алфавит<\/span><span class="s">нужен звук<\/span>/)
 })
 
 test('главная: «Фразы» — только когда у клетки есть фразы из пройденных слов', () => {
   const home = (m: ReturnType<typeof empty>) => {
     const each = EXERCISES.map((ex) => [ex, overview(pool(data.words, 'A1'), data.words, [ex], m, Date.now(), 20, EXERCISES.filter((e) => e.entry))] as [AnyExercise, Overview])
-    return renderToStaticMarkup(<Home level="A1" theme="t" ov={each[0]![1]} size={10} each={each} off={[]} why={null} onPick={noop} onProgress={noop} onSettings={noop} dot={false} onStart={noop} updated={null} />)
+    return renderToStaticMarkup(<Home {...HOME} ov={each[0]![1]} size={10} each={each} off={[]} />)
   }
   expect(home(empty())).not.toContain('Фразы')
   const t = Date.now() - 60_000

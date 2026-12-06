@@ -118,6 +118,16 @@ test('конкретное упражнение импортирует толь�
   expect(bad, 'сборщик урока и экраны берут упражнение из реестра по id — EXERCISES, viewOf').toEqual([])
 })
 
+test('курс — слой над упражнениями: упражнения, урок и его ход не знают модулей, курс — упражнений', () => {
+  const COURSE = 'src/core/course.ts'
+  const lesson = [...under('src/core/exercises/'), 'src/core/lesson.ts', 'src/core/run.ts']
+  const bad = [
+    ...lesson.filter((f) => deps(f).includes(COURSE)).map((f) => `${f} → ${COURSE}`),
+    ...deps(COURSE).filter((d) => lesson.includes(d)).map((d) => `${COURSE} → ${d}`),
+  ]
+  expect(bad, 'модуль открывает упражнения предикатом из App — docs/app.md, «Слои»').toEqual([])
+})
+
 test('в общем коде нет веток по id упражнения', () => {
   const ids = EXERCISES.map((e) => e.id)
   // Noun['gender'], w['plural'] — поле слова (оно бывает тёзкой упражнения), а не ветка по id; pos: 'adj', pos === 'adj',

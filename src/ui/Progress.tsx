@@ -2,18 +2,17 @@
 import type { AnyExercise } from '../core/exercises/exercise.ts'
 import type { Overview } from '../core/lesson.ts'
 import { plural } from '../core/text.ts'
-import type { Level } from '../core/types.ts'
 
 type Props = {
-  level: Level
-  theme: string
+  // что открыто в курсе: «Модули 1–3»
+  title: string
   ov: Overview
   each: [AnyExercise, Overview][]
   stored: boolean
   onBack: () => void
 }
 
-export function Progress({ level, theme, ov, each, stored, onBack }: Props) {
+export function Progress({ title, ov, each, stored, onBack }: Props) {
   const { learned, learning, untouched } = ov.words
   const n = learned + learning + untouched
   const total = n || 1
@@ -29,7 +28,7 @@ export function Progress({ level, theme, ov, each, stored, onBack }: Props) {
 
       <div>
         <div className="section">
-          {level} · {theme} · {n} {plural(n, ['слово', 'слова', 'слов'])}
+          {title} · {n} {plural(n, ['слово', 'слова', 'слов'])}
         </div>
         <div className="stats">
           <div className="stat">
@@ -54,16 +53,18 @@ export function Progress({ level, theme, ov, each, stored, onBack }: Props) {
       <div>
         <div className="section">По упражнениям</div>
         <ul className="exl">
-          {each.map(([ex, o]) => (
-            <li key={ex.id} className="exr">
-              <span>
-                <span className="t">{ex.title}</span>
-                <span className="s">
-                  {o.items.learned} выучено · {o.items.learning} в работе · {o.items.untouched} не начато
+          {each
+            .filter(([, o]) => o.items.learned + o.items.learning + o.items.untouched > 0)
+            .map(([ex, o]) => (
+              <li key={ex.id} className="exr">
+                <span>
+                  <span className="t">{ex.title}</span>
+                  <span className="s">
+                    {o.items.learned} выучено · {o.items.learning} в работе · {o.items.untouched} не начато
+                  </span>
                 </span>
-              </span>
-            </li>
-          ))}
+              </li>
+            ))}
         </ul>
       </div>
 

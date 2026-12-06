@@ -1,7 +1,6 @@
 // Настройки и сохранённое состояние приложения — одно описание, одна точка правды (docs/app.md, «Настройки»):
 // ключ, значение по умолчанию, допустимые значения. Значения по умолчанию есть только здесь; хранит их ui/prefs.ts,
 // ядро получает параметрами. Новая настройка добавляется только сюда.
-import { LEVELS, type Level } from './types.ts'
 
 // read — сохранённое значение, если оно допустимо (неизвестное — undefined, тогда по умолчанию)
 type Spec<T> = { def: T; read: (v: unknown) => T | undefined }
@@ -10,6 +9,7 @@ const one = <T extends string | number>(def: T, xs: readonly T[]) => ({ def, xs,
 const flag = (def: boolean): Spec<boolean> => ({ def, read: (v) => (typeof v === 'boolean' ? v : undefined) })
 const text = (def: string): Spec<string> => ({ def, read: (v) => (typeof v === 'string' ? v : undefined) })
 const time = (def: number): Spec<number> => ({ def, read: (v) => (typeof v === 'number' && Number.isFinite(v) ? v : undefined) })
+const whole = (def: number): Spec<number> => ({ def, read: (v) => (Number.isInteger(v) && (v as number) >= 1 ? (v as number) : undefined) })
 // подмножество списка: неизвестные элементы отбрасываются, остальные остаются
 const some = <T extends string>(def: readonly T[], xs: readonly T[]) => ({
   def,
@@ -40,9 +40,8 @@ export const SPEC = {
   keys: flag(true),
   // обновления: проверять сами (не чаще раза в сутки); выключено — приложение само в сеть не ходит
   autoCheck: flag(false),
-  // что учим — выбирается на главной
-  level: one<Level>('A1', LEVELS),
-  topic: text(''),
+  // модуль курса, номер с 1 — выбирается на вкладке «Курс» (docs/course.md); больше курса — последний модуль
+  module: whole(1),
   // состояние: подсказку про беззвучный режим уже показали; версия прошлого запуска; время последней проверки обновлений;
   // когда первая установка версии на устройство не удалась (повтор — не чаще раза в сутки)
   said: flag(false),

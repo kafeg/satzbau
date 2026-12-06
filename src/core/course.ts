@@ -1,0 +1,39 @@
+// Курс (docs/course.md): модули по порядку. Модуль — слой над упражнениями: выбирает элементы и открывает упражнения,
+// но ни одно упражнение и ни урок о модулях не знают — App передаёт уроку пул и предикат «упражнение открыто».
+export type Ref = { url: string; label: string; license: string }
+// реплика: id — фраза Tatoeba (t:…), без него — из источника сцены
+export type Line = { who: string; de: string; ru: string; id?: string }
+export type Scene = { title: string; lead?: string; audio?: string; refs: Ref[]; lines: Line[] }
+// таблица раздела: буквы и слова — из базы (звук, доля, перевод), правила и обороты — текст раздела
+export type Table =
+  | { kind: 'letters'; ids: string[] }
+  | { kind: 'gloss'; rows: string[][] }
+  | { kind: 'rules'; rows: string[][] }
+  | { kind: 'phrases'; rows: string[][] }
+export type Section = { id: string; title: string; text: string; table?: Table; note?: string; explains: string[]; refs: Ref[] }
+// n — номер с 1; items — элементы по порядку показа; opens — id упражнений
+export type Module = { id: string; n: number; title: string; goal: string; items: string[]; opens: string[]; dialog: Scene[]; sections: Section[] }
+
+// выбранный модуль в пределах курса: настройка могла остаться от курса длиннее
+export const current = (mods: Module[], n: number): Module | undefined => mods[Math.min(Math.max(1, n), mods.length) - 1]
+
+// модули 1…n: их элементы по порядку курса и открытые упражнения
+export function upTo(mods: Module[], n: number): { items: string[]; opens: Set<string> } {
+  const on = mods.filter((m) => m.n <= n)
+  return { items: on.flatMap((m) => m.items), opens: new Set(on.flatMap((m) => m.opens)) }
+}
+
+// модуль, который открывает упражнение, или null — упражнение откроет модуль, которого ещё нет
+export const opener = (mods: Module[], ex: string): Module | null => mods.find((m) => m.opens.includes(ex)) ?? null
+
+// раздел, который объясняет элемент или правило (по id): один на весь курс, его проверяет сборка
+export function sectionOf(mods: Module[], id: string): { module: Module; section: Section; i: number } | null {
+  for (const module of mods) {
+    const i = module.sections.findIndex((s) => s.explains.includes(id))
+    if (i >= 0) return { module, section: module.sections[i]!, i }
+  }
+  return null
+}
+
+// ссылка на фразу Tatoeba
+export const tatoeba = (id: string) => `https://tatoeba.org/ru/sentences/show/${id.slice(2)}`

@@ -2507,3 +2507,404 @@ button.srow:active {
   /* dreihundertfünfundvierzig — в строку и на узком экране */
   font-size: clamp(12px, 3.6vw, 17px);
 }
+
+/* ---------- курс (docs/course.md): модуль, шаги, диалог, объяснение, раздел поверх урока ---------- */
+main.course > * + * {
+  margin-top: var(--s3);
+}
+
+.mod {
+  padding: var(--s4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+}
+
+.mod .no {
+  font-size: var(--fs-caption);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.mod .name {
+  font-size: 22px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.mod .goal {
+  color: var(--text-2);
+  margin-top: 2px;
+  font-size: 15px;
+}
+
+.mod .meter {
+  display: block;
+  height: 6px;
+  margin-top: var(--s3);
+  background: var(--sunk);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.mod .meter i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.mod .cnt {
+  margin-top: var(--s2);
+  font-size: var(--fs-caption);
+  color: var(--text-2);
+}
+
+.steps .exr > span:first-child {
+  display: flex;
+  align-items: center;
+}
+
+.steps .exr .n {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin-right: var(--s3);
+  border-radius: 50%;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.steps .exr .t,
+.steps .exr .s {
+  display: block;
+}
+
+.mods .theme .name .n {
+  display: inline-block;
+  width: 26px;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.mods .theme .badge {
+  grid-row: auto;
+  background: none;
+  color: var(--text-2);
+  font-weight: 400;
+}
+
+.modhead h1 {
+  font-size: 28px;
+}
+
+.modhead p {
+  margin: var(--s1) 0 0;
+  color: var(--text-2);
+}
+
+.rec {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  width: 100%;
+  padding: var(--s3) var(--s4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  text-align: left;
+}
+
+.rec .rec-i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 14px;
+}
+
+.rec > span:nth-child(2) {
+  flex: 1;
+}
+
+.rec small {
+  display: block;
+  color: var(--text-2);
+  font-size: var(--fs-caption);
+}
+
+.rec svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--text-2);
+  fill: none;
+  stroke-width: 1.8;
+}
+
+.dlg {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+.rep {
+  position: relative;
+  max-width: 86%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.rep.b {
+  align-self: flex-end;
+  background: var(--accent-bg);
+  border-color: var(--accent-line);
+}
+
+.rep .rep-t {
+  display: block;
+  width: 100%;
+  padding: var(--s3) 48px var(--s3) var(--s4);
+  border: 0;
+  background: none;
+  text-align: left;
+  color: inherit;
+}
+
+.rep .who,
+.rep .de,
+.rep .tr {
+  display: block;
+}
+
+.rep .who {
+  font-size: var(--fs-caption);
+  color: var(--text-2);
+}
+
+.rep .de {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.rep .tr {
+  margin-top: 2px;
+  color: var(--text-2);
+  font-size: 15px;
+}
+
+.rep .tr.hid {
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.rep .say {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+}
+
+.src-line {
+  margin: 0;
+  font-size: var(--fs-caption);
+  color: var(--text-2);
+  text-align: center;
+}
+
+.src-line a,
+.refs a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+main.course .bottom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  margin-top: var(--s4);
+}
+
+main.course .bottom.pager {
+  flex-direction: row;
+}
+
+main.course .bottom.pager .secondary {
+  flex: 0 0 auto;
+  padding: 0 var(--s4);
+}
+
+.xs {
+  padding: var(--s4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+}
+
+.xs.hl {
+  border: 2px solid var(--accent);
+}
+
+.xs h2 {
+  margin: 0 0 var(--s2);
+  font-size: 18px;
+}
+
+.xs p {
+  margin: 0 0 var(--s3);
+}
+
+.xs .note {
+  margin: var(--s3) 0 0;
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+.lt {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.lt td {
+  padding: 6px 4px;
+  border-top: 1px solid var(--line);
+  vertical-align: baseline;
+}
+
+.lt tr:first-child td {
+  border-top: 0;
+}
+
+.lt tr.hit td {
+  background: var(--accent-bg);
+}
+
+.lt .g {
+  width: 48px;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.lt .snd {
+  width: 64px;
+}
+
+.lt .w {
+  font-family: var(--mono);
+}
+
+.lt .w b {
+  color: var(--accent);
+}
+
+.lt .p,
+.gt .when {
+  text-align: right;
+  font-size: var(--fs-caption);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.lt .rule {
+  font-size: 14px;
+}
+
+.lt .ex {
+  white-space: nowrap;
+}
+
+.gt td.w {
+  width: 50%;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.gt td.ru {
+  font-size: 15px;
+  color: var(--text-2);
+}
+
+.refs {
+  margin-top: var(--s3);
+  font-size: var(--fs-caption);
+  color: var(--text-2);
+}
+
+.why-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s3);
+  width: 100%;
+  margin-top: var(--s3);
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  background: var(--surface);
+  text-align: left;
+}
+
+.why-link small {
+  display: block;
+  color: var(--text-2);
+  font-size: var(--fs-caption);
+}
+
+.why-link b,
+.why-link .chev {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.dim-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgb(0 0 0 / 0.35);
+}
+
+.over {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: 48px;
+  z-index: 21;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--s3) var(--s4) var(--s4);
+  overflow-y: auto;
+  background: var(--bg);
+  border-radius: 16px 16px 0 0;
+}
+
+.over .top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--s3);
+  font-size: 15px;
+}
+
+.over .top button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.over .top span {
+  color: var(--text-2);
+  font-size: var(--fs-caption);
+}

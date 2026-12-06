@@ -84,6 +84,19 @@ test('вход: новые — только у него; у другого уп�
 
 
 
+test('курс: закрытое упражнение не даёт первых карточек, а его повторы идут; числа — по открытым', () => {
+  const three = words.slice(0, 3)
+  const only = (ex: AnyExercise) => ex.id === 'gender'
+  // W01 прошло вход, W02 — начато во мн. ч. (свободный режим раньше), его повтор пора
+  const m = replay([a(1, 1), a(2, 0, T0 - 10 * DAY, 'plural'), a(2, 1)])
+  const o = overview(three, three, [gender, plural], m, T0 + 60_000, DEFAULTS.perDay, [gender], only)
+  expect(o.fresh.map((c) => `${c.ex.id} ${c.word.lemma}`)).toEqual(['gender W00'])
+  expect(o.due.map((c) => `${c.ex.id} ${c.word.lemma}`)).toEqual(['plural W02'])
+  expect(o.items).toEqual({ learned: 0, learning: 2, untouched: 1 })
+  // закрыт и вход — новых нет совсем
+  expect(overview(three, three, [gender, plural], replay([]), T0, DEFAULTS.perDay, [gender], () => false).fresh).toEqual([])
+})
+
 test('одно слово — один раз за урок', () => {
   const m = replay([a(0, 0), a(0, 0, T0, 'plural')])
   const cards = build(overview(words.slice(0, 2), words.slice(0, 2), [gender, plural], m, T0 + DAY, DEFAULTS.perDay), DEFAULTS.size, keep)

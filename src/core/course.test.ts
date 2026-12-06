@@ -1,0 +1,30 @@
+import { expect, test } from 'vitest'
+import { type Module, current, opener, sectionOf, tatoeba, upTo } from './course.ts'
+
+const mod = (n: number, items: string[], opens: string[], explains: string[][] = []): Module => ({
+  id: `m${n}`, n, title: `M${n}`, goal: '', items, opens, dialog: [],
+  sections: explains.map((e, i) => ({ id: `s${n}${i}`, title: '', text: '', explains: e, refs: [] })),
+})
+const MODS = [mod(1, ['f:hallo', 'l:a'], ['words', 'alphabet'], [['l:a'], ['f:hallo']]), mod(2, ['n:Frau'], ['gender'], [['gender-e']])]
+
+test('модули 1…N: элементы по порядку курса и открытые упражнения', () => {
+  expect(upTo(MODS, 1)).toEqual({ items: ['f:hallo', 'l:a'], opens: new Set(['words', 'alphabet']) })
+  expect(upTo(MODS, 2).items).toEqual(['f:hallo', 'l:a', 'n:Frau'])
+  expect([...upTo(MODS, 2).opens]).toEqual(['words', 'alphabet', 'gender'])
+})
+
+test('выбранный модуль — в пределах курса', () => {
+  expect([current(MODS, 0)?.n, current(MODS, 2)?.n, current(MODS, 9)?.n, current([], 1)]).toEqual([1, 2, 2, undefined])
+})
+
+test('кто открывает упражнение; раздел по id элемента или правила', () => {
+  expect(opener(MODS, 'gender')?.n).toBe(2)
+  expect(opener(MODS, 'perf')).toBeNull()
+  expect(sectionOf(MODS, 'f:hallo')).toMatchObject({ module: { n: 1 }, i: 1 })
+  expect(sectionOf(MODS, 'gender-e')?.module.n).toBe(2)
+  expect(sectionOf(MODS, 'l:b')).toBeNull()
+})
+
+test('ссылка на фразу Tatoeba', () => {
+  expect(tatoeba('t:382123')).toBe('https://tatoeba.org/ru/sentences/show/382123')
+})
