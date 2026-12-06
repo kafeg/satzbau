@@ -1,0 +1,177 @@
+- id: a:vegetarisch
+  lemma: vegetarisch
+  ru: вегетарианский
+  en: vegetarian
+  freq: 17000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:veraltet
+  lemma: veraltet
+  ru: устаревший, устарелый
+  en: obsolete, dated
+  freq: 17000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:verboten
+  lemma: verboten
+  ru: запрещённый
+  en: forbidden, prohibited
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:verheiratet
+  lemma: verheiratet
+  ru: женатый
+  en: married
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:verkehrssicher
+  lemma: verkehrssicher
+  ru: безопасный для движения
+  en: roadworthy, streetworthy
+  freq: null
+  level: B1
+  decided: {ru: 'llm:claude-opus-5-5:2026-12-06 — в словарях перевода нет'}
+  skip: {}
+- id: a:verletzlich
+  lemma: verletzlich
+  ru: легко уязвимый, ранимый
+  en: vulnerable
+  freq: 11000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:verletzt
+  lemma: verletzt
+  ru: раненый, травмированный
+  en: offended
+  freq: 2000
+  level: A2
+  decided: {ru: 'llm:claude-opus-5-5:2026-12-06 — в словарях перевода нет'}
+  skip: {}
+- id: a:verliebt
+  lemma: verliebt
+  ru: влюблённый
+  en: in love, enamoured
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:vernünftig
+  lemma: vernünftig
+  ru: разумный
+  en: reasonable
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:verschieden
+  lemma: verschieden
+  sense: различный
+  ru: различный
+  en: different, various
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:verschieden:2
+  lemma: verschieden
+  ru: null
+  en: null
+  freq: 2000
+  level: null
+  decided: {}
+  skip: {}
+- id: a:verschwenderisch
+  lemma: verschwenderisch
+  ru: расточительный
+  en: lavish, wasteful
+  freq: 25000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:verwitwet
+  lemma: verwitwet
+  ru: овдовевший
+  en: widowed
+  freq: 24000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:verzweifelt
+  lemma: verzweifelt
+  ru: отчаявшийся
+  en: desperate, despairing
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:verärgert
+  lemma: verärgert
+  ru: рассерженный
+  en: angry, annoyed
+  freq: 6000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:vielfältig
+  lemma: vielfältig
+  ru: многообразный
+  en: diverse, manifold
+  freq: 25000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:voll
+  lemma: voll
+  ru: полный
+  en: full
+  freq: 500
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:vollständig
+  lemma: vollständig
+  ru: полный
+  en: complete, entire
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:vorläufig
+  lemma: vorläufig
+  ru: временный, предварительный
+  en: preliminary, interim
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:vorsichtig
+  lemma: vorsichtig
+  ru: осторожный
+  en: careful, wary
+  freq: 800
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:vorübergehend
+  lemma: vorübergehend
+  ru: временный
+  en: temporary, transient
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:völlig
+  lemma: völlig
+  ru: полный, совершенный
+  en: complete, total
+  freq: 700
+  level: A1
+  decided: {}
+  skip: {}

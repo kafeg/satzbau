@@ -66,9 +66,15 @@ def load_words():
     return by_lemma
 
 
-# часть речи разметки → префикс id и часть речи Викисловаря — из объявлений частей речи (lexicon.PARTS)
-UPOS = {u: p.key for p in lexicon.parts() for u in p.upos}
-WIKT = {p.key: p.wikt for p in lexicon.parts()}
+# токен разметки → префикс id и часть речи Викисловаря — из объявлений частей речи (lexicon.PARTS)
+PARTS = lexicon.parts()
+
+
+def part(upos, morph):
+    return next((p.key for p in PARTS if p.takes(upos, str(morph))), None)
+
+
+WIKT = {p.key: p.wikt for p in PARTS}
 PERSONS = srcs.PERSONS
 PRONOUN = {'ich': '1s', 'du': '2s', 'er': '3s', 'es': '3s', 'man': '3s', 'wir': '1p', 'ihr': '2p'}
 
@@ -191,7 +197,8 @@ def link(cands, text, morph, tr):
     if len(cands) < 2:
         return cands[0]['id'] if cands else None
     g = GENDER.get(morph.get('Gender')[0]) if morph.get('Gender') else None
-    xs = [w for w in cands if g in w.get('gender', [])] if g else cands
+    # род токена различает только записи с родом: у прилагательного он от существительного
+    xs = [w for w in cands if g in w.get('gender', [])] if g and any('gender' in w for w in cands) else cands
     if 'Plur' in morph.get('Number') and len(xs) > 1:
         xs = [w for w in xs if text in w.get('plural', [])] or xs
     for lang in ('ru', 'en'):
@@ -203,6 +210,9 @@ def link(cands, text, morph, tr):
 def candidates(text, lemma, p, words, forms, index=None, morph='', tr=None):
     if p == 'v' and index is not None:
         return verb_candidates(text, lemma, index, morph)
+    if p != 'n':
+        # кроме существительного, слово с заглавной — только в начале фразы: «Schön für dich.»
+        text, lemma = text[:1].lower() + text[1:], lemma[:1].lower() + lemma[1:]
     hit = words.get((lemma, p)) or words.get((text, p))
     if hit:
         return hit
@@ -304,7 +314,7 @@ def relink(words, forms):
             human = {lang: s[lang] for lang in ('ru', 'en') if str(s.get(f'{lang}_by', '')).startswith('tatoeba:')}
             for i, t in enumerate(s['tok']):
                 text, lemma, upos, morph, ref = t
-                q = UPOS.get(upos)
+                q = part(upos, morph)
                 key = verb_key(text, i, particle(lemma, text, words, [x[0] for j, x in enumerate(s['tok']) if j != i])) if q == 'v' else text
                 new = link_any(q, key, lemma, text, morph, words, forms, index, human)
                 if new != ref:
@@ -327,7 +337,7 @@ def annotate(de, ids, words, forms, human):
     for n, (sid, doc) in enumerate(zip(order, nlp.pipe((de[i] for i in order), batch_size=64))):
         toks = []
         for j, t in enumerate(x for x in doc if not x.is_space):
-            p = UPOS.get(t.pos_)
+            p = part(t.pos_, t.morph)
             lemma, key, morph = t.lemma_, t.text, str(t.morph)
             if p == 'v':
                 # отделяемая приставка (svp) — часть формы и леммы: «stehe … auf» → aufstehen;

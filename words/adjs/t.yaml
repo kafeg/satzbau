@@ -1,0 +1,120 @@
+- id: a:tatsächlich
+  lemma: tatsächlich
+  ru: фактический, действительный
+  en: real, actual
+  freq: 900
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:teuer
+  lemma: teuer
+  ru: дорогой
+  en: expensive
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:tief
+  lemma: tief
+  ru: глубокий
+  en: deep
+  freq: 800
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:toll
+  lemma: toll
+  ru: классный, замечательный
+  en: crazy, mad
+  freq: 500
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:tot
+  lemma: tot
+  ru: мёртвый
+  en: dead
+  freq: 300
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:total
+  lemma: total
+  ru: тотальный, совершенно
+  en: total, complete
+  freq: 700
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:touristisch
+  lemma: touristisch
+  ru: туристический
+  en: touristic
+  freq: null
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:traditionell
+  lemma: traditionell
+  ru: традиционный
+  en: traditional
+  freq: 7000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:tragbar
+  lemma: tragbar
+  ru: портативный
+  en: portable
+  freq: 14000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:trainiert
+  lemma: trainiert
+  ru: тренированный
+  en: trained, fit
+  freq: 7000
+  level: B1
+  decided: {en: 'llm:claude-opus-5-5:2026-12-06 — в словарях перевода нет'}
+  skip: {}
+- id: a:traurig
+  lemma: traurig
+  ru: грустный, печальный
+  en: sad, unhappy
+  freq: 900
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:treu
+  lemma: treu
+  ru: верный, преданный
+  en: loyal
+  freq: 3000
+  level: B1
+  decided: {ru: 'llm:claude-opus-5-5:2026-12-06 — в словарях перевода нет'}
+  skip: {}
+- id: a:trocken
+  lemma: trocken
+  ru: сухой
+  en: dry
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:täglich
+  lemma: täglich
+  ru: ежедневный
+  en: daily
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:türkisch
+  lemma: türkisch
+  ru: турецкий
+  en: Turkish
+  freq: 7000
+  level: A1
+  decided: {}
+  skip: {}

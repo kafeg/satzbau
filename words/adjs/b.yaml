@@ -1,0 +1,248 @@
+- id: a:barrierefrei
+  lemma: barrierefrei
+  ru: безбарьерный
+  en: handicapped accessible
+  freq: null
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:befristet
+  lemma: befristet
+  ru: ограниченный по сроку
+  en: temporary, limited in time
+  freq: null
+  level: B1
+  decided: {ru: 'llm:claude-opus-5-5:2026-12-06 — в словарях перевода нет'}
+  skip: {}
+- id: a:begabt
+  lemma: begabt
+  ru: талантливый, одарённый
+  en: gifted, talented
+  freq: 10000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:begeistert
+  lemma: begeistert
+  ru: восторженный
+  en: enthusiastic, thrilled
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:begründet
+  lemma: begründet
+  ru: обоснованный
+  en: well-founded
+  freq: 20000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:bekannt
+  lemma: bekannt
+  ru: известный, знакомый
+  en: known
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:beliebt
+  lemma: beliebt
+  ru: популярный
+  en: popular
+  freq: 5000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:benutzerfreundlich
+  lemma: benutzerfreundlich
+  ru: удобный для пользователя, дружественный пользователю
+  en: user-friendly
+  freq: null
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:bequem
+  lemma: bequem
+  ru: удобный
+  en: comfortable, comfy
+  freq: 4000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:berechtigt
+  lemma: berechtigt
+  ru: обоснованный, правомерный
+  en: legitimate
+  freq: 12000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:beruflich
+  lemma: beruflich
+  ru: профессиональный
+  en: professional, occupational
+  freq: 5000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:berühmt
+  lemma: berühmt
+  ru: знаменитый, известный
+  en: famous, celebrated
+  freq: 3000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:besetzt
+  lemma: besetzt
+  ru: занятый
+  en: occupied
+  freq: 7000
+  level: A2
+  decided: {ru: 'llm:claude-opus-5-5:2026-12-06 — в словарях перевода нет'}
+  skip: {}
+- id: a:besorgt
+  lemma: besorgt
+  ru: озабоченный
+  en: worried, anxious
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:bestimmt
+  lemma: bestimmt
+  ru: определённый
+  en: certain, definite
+  freq: 700
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:betrunken
+  lemma: betrunken
+  ru: пьяный
+  en: drunk, inebriated
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:bewusstlos
+  lemma: bewusstlos
+  ru: бессознательный
+  en: unconscious
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:bewölkt
+  lemma: bewölkt
+  ru: пасмурный
+  en: cloudy
+  freq: 36000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:bezahlbar
+  lemma: bezahlbar
+  ru: платный, подлежащий оплате
+  en: affordable
+  freq: 38000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:billig
+  lemma: billig
+  ru: дешёвый, недорогой
+  en: fitting
+  freq: 3000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:biologisch
+  lemma: biologisch
+  ru: биологический, относящийся к биологии
+  en: biological
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:bitter
+  lemma: bitter
+  ru: горький
+  en: bitter
+  freq: 8000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:blau
+  lemma: blau
+  ru: синий, голубой
+  en: blue
+  freq: 3000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:blond
+  lemma: blond
+  ru: белокурый, светловолосый
+  en: blond, fair
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:braun
+  lemma: braun
+  ru: коричневый
+  en: brown
+  freq: 4000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:brav
+  lemma: brav
+  ru: послушный
+  en: obedient, well-behaved
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:breit
+  lemma: breit
+  ru: широкий
+  en: wide, broad
+  freq: 6000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:brennbar
+  lemma: brennbar
+  ru: воспламеняющийся, огнеопасный
+  en: flammable combustible
+  freq: 30000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:britisch
+  lemma: britisch
+  ru: британский
+  en: British
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:bunt
+  lemma: bunt
+  ru: пёстрый
+  en: multicoloured, colourful
+  freq: 8000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:böse
+  lemma: böse
+  ru: злой
+  en: bad, evil
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}

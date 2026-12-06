@@ -79,7 +79,7 @@ export function overview(pool: Word[], all: Word[], exs: AnyExercise[], m: Memor
       const k = asked.length === 0 ? 'untouched' : asked.length === mine.length && mine.every((ex) => learned(m, ex.id, word.id)) ? 'learned' : 'learning'
       items[k]++
       // буква и клетка правила — не слова: в числах темы их нет (иначе у всех тем одна и та же прибавка)
-      if (word.pos === 'noun' || word.pos === 'verb') words[k]++
+      if (word.pos !== 'letter' && word.pos !== 'cell') words[k]++
     }
     for (const ex of mine) {
       if (ex.entry && begunToday(m, ex.id, word.id, now)) today.set(qk(ex, word), (today.get(qk(ex, word)) ?? 0) + 1)

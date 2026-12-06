@@ -15,7 +15,7 @@ import collections, glob, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import srcs  # noqa: E402
-from import_sentences import UPOS, candidates, link, load_words  # noqa: E402
+from import_sentences import candidates, link, load_words, part  # noqa: E402
 
 ROOT = srcs.ROOT
 PER_WORD = 3
@@ -129,7 +129,7 @@ def annotate(items, words, forms):
         for t in doc:
             if t.is_space:
                 continue
-            p = UPOS.get(t.pos_)
+            p = part(t.pos_, t.morph)
             if a <= t.idx < b:
                 ref, hit = wid, True
             else:

@@ -25,7 +25,7 @@ export const LEVELS: Level[] = ['A1', 'A2', 'B1']
 // Элемент базы — карточка «упражнение + элемент»: слово (запись words с полями своей части речи, docs/data-model.md,
 // «Слово»), буква алфавита (letters) или клетка правила (cells, docs/app.md, «Карточка и элемент»). Различает pos.
 export type Word = Lexeme | Letter | Cell
-export type Lexeme = Noun | Verb
+export type Lexeme = Noun | Verb | Adj
 
 export type Noun = {
   id: string
@@ -58,6 +58,17 @@ export type Verb = {
   refl: boolean
   // лица, о которых спрашиваем, у безличных (es regnet: только 3s); null — все лица с формой (вывод сборки)
   asked: string[] | null
+  ru: string | null
+  level: Level
+  freq: number | null
+  skip: Record<string, string>
+}
+
+// Прилагательное (docs/data-model.md, «Прилагательное»): лемма и перевод, форм пока нет
+export type Adj = {
+  id: string
+  pos: 'adj'
+  lemma: string
   ru: string | null
   level: Level
   freq: number | null

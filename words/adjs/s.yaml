@@ -1,0 +1,424 @@
+- id: a:sachlich
+  lemma: sachlich
+  ru: деловой, конструктивный
+  en: objective
+  freq: 19000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:salzig
+  lemma: salzig
+  ru: солёный
+  en: salty, briny
+  freq: 13000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:sanft
+  lemma: sanft
+  ru: мягкий, нежный
+  en: gentle, suave
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:satt
+  lemma: satt
+  ru: сытый
+  en: full, satiated
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:sauber
+  lemma: sauber
+  ru: чистый
+  en: clean
+  freq: 1000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:sauer
+  lemma: sauer
+  ru: кислый
+  en: sour
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:schade
+  lemma: schade
+  ru: жаль
+  en: pity, shame
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:scharf
+  lemma: scharf
+  ru: острый
+  en: sharp-edged
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:schick
+  lemma: schick
+  ru: элегантный
+  en: elegant
+  freq: 1000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:schlank
+  lemma: schlank
+  ru: стройный
+  en: slim, slender
+  freq: 8000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:schlecht
+  lemma: schlecht
+  ru: плохой
+  en: bad, shoddy
+  freq: 400
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:schlimm
+  lemma: schlimm
+  ru: плохой, скверный
+  en: bad, terrible
+  freq: 500
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:schmal
+  lemma: schmal
+  ru: узкий
+  en: narrow, small
+  freq: 9000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:schmutzig
+  lemma: schmutzig
+  ru: грязный
+  en: dirty, filthy
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:schnell
+  lemma: schnell
+  ru: быстрый
+  en: fast, quick
+  freq: 400
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:schrecklich
+  lemma: schrecklich
+  ru: ужасный
+  en: horrible, terrible
+  freq: 900
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:schriftlich
+  lemma: schriftlich
+  ru: письменный
+  en: written, in writing
+  freq: 6000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:schwach
+  lemma: schwach
+  ru: слабый
+  en: weak, feeble
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:schwanger
+  lemma: schwanger
+  ru: беременная
+  en: pregnant, gravid
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:schwarz
+  lemma: schwarz
+  ru: чёрный
+  en: black
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:schwer
+  lemma: schwer
+  ru: тяжёлый, трудный
+  en: heavy
+  freq: 400
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:schwierig
+  lemma: schwierig
+  ru: трудный
+  en: difficult
+  freq: 1000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:schwindelig
+  lemma: schwindelig
+  ru: испытывающий головокружение
+  en: dizzy, giddy
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:schwül
+  lemma: schwül
+  ru: душный
+  en: sultry, humid
+  freq: 23000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:schön
+  lemma: schön
+  ru: красивый
+  en: beautiful, nice
+  freq: 300
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:schüchtern
+  lemma: schüchtern
+  ru: стеснительный
+  en: shy
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:selbstständig
+  lemma: selbstständig
+  ru: самостоятельный
+  en: independent, self-reliant
+  freq: 14000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:selten
+  lemma: selten
+  ru: редкий, редкостный
+  en: rare
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:seltsam
+  lemma: seltsam
+  ru: странный
+  en: strange, weird
+  freq: 800
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:sicher
+  lemma: sicher
+  ru: безопасный, уверенный
+  en: safe, sure
+  freq: 300
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:skeptisch
+  lemma: skeptisch
+  ru: скептический
+  en: sceptical, skeptical
+  freq: 12000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:sonnig
+  lemma: sonnig
+  ru: солнечный
+  en: sunny
+  freq: 10000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:sozial
+  lemma: sozial
+  ru: социальный, общественный
+  en: social
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:spanisch
+  lemma: spanisch
+  ru: испанский
+  en: Spanish
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:spannend
+  lemma: spannend
+  ru: увлекательный
+  en: thrilling, exciting
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:sparsam
+  lemma: sparsam
+  ru: экономный, бережливый
+  en: economical, thrifty
+  freq: 15000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:sperrig
+  lemma: sperrig
+  ru: громоздкий
+  en: bulky, unwieldy
+  freq: 47000
+  level: A2
+  decided: {ru: 'llm:claude-opus-5-5:2026-12-06 — в словарях перевода нет'}
+  skip: {}
+- id: a:spitz
+  lemma: spitz
+  ru: остро
+  en: sharp, pointed
+  freq: 5000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:sportlich
+  lemma: sportlich
+  ru: спортивный
+  en: athletic
+  freq: 10000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:spät
+  lemma: spät
+  ru: поздний, поздно
+  en: late, tardy
+  freq: 300
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:staatlich
+  lemma: staatlich
+  ru: государственный
+  en: state
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:stabil
+  lemma: stabil
+  ru: устойчивый, стабильный
+  en: stable, sturdy
+  freq: 4000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:stark
+  lemma: stark
+  ru: сильный
+  en: strong, powerful
+  freq: 600
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:still
+  lemma: still
+  ru: тихий
+  en: still
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:stolz
+  lemma: stolz
+  ru: гордый
+  en: proud
+  freq: 800
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:streng
+  lemma: streng
+  ru: строгий
+  en: strict, sternly
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:strittig
+  lemma: strittig
+  ru: спорный
+  en: controversial, disputed
+  freq: null
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:ständig
+  lemma: ständig
+  ru: постоянный
+  en: persistent
+  freq: 900
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:stürmisch
+  lemma: stürmisch
+  ru: бурный
+  en: stormy
+  freq: 10000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:subjektiv
+  lemma: subjektiv
+  ru: субъективный
+  en: subjective
+  freq: 21000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:sympathisch
+  lemma: sympathisch
+  ru: симпатичный
+  en: affable, personable
+  freq: 8000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:südlich
+  lemma: südlich
+  ru: южный
+  en: southern, southerly
+  freq: 5000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:süß
+  lemma: süß
+  ru: сладкий
+  en: sweet
+  freq: 800
+  level: A1
+  decided: {}
+  skip: {}

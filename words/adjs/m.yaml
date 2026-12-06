@@ -1,0 +1,112 @@
+- id: a:mangelhaft
+  lemma: mangelhaft
+  ru: недостаточный, дефицитный
+  en: defective, insufficient
+  freq: 25000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:massiv
+  lemma: massiv
+  ru: массивный, плотный
+  en: solid
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:mehrsprachig
+  lemma: mehrsprachig
+  ru: многоязычный
+  en: multilingual
+  freq: null
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:menschlich
+  lemma: menschlich
+  ru: человеческий
+  en: human
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:mild
+  lemma: mild
+  ru: мягкий, добрый
+  en: gentle
+  freq: 11000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:modern
+  lemma: modern
+  ru: современный
+  en: fashionable, trendy
+  freq: 3000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:modisch
+  lemma: modisch
+  ru: модный
+  en: fashionable, smart
+  freq: 19000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:monatlich
+  lemma: monatlich
+  ru: ежемесячный
+  en: monthly
+  freq: 11000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:mutig
+  lemma: mutig
+  ru: мужественный, смелый, храбрый, отважный
+  en: courageous, brave
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:möbliert
+  lemma: möbliert
+  ru: меблированный
+  en: furnished
+  freq: 32000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:möglich
+  lemma: möglich
+  ru: возможный
+  en: possible
+  freq: 500
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:müde
+  lemma: müde
+  ru: усталый
+  en: tired, sleepy
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:mühsam
+  lemma: mühsam
+  ru: трудный, скучный
+  en: arduous, tedious
+  freq: 14000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:mündlich
+  lemma: mündlich
+  ru: устный
+  en: oral, orally
+  freq: 14000
+  level: A2
+  decided: {}
+  skip: {}

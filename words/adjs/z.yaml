@@ -1,0 +1,88 @@
+- id: a:zahlungsfähig
+  lemma: zahlungsfähig
+  ru: платёжеспособный
+  en: solvent
+  freq: null
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:zahm
+  lemma: zahm
+  ru: ручной
+  en: tame
+  freq: 15000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:zentral
+  lemma: zentral
+  ru: центральный
+  en: central
+  freq: 5000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:zerbrechlich
+  lemma: zerbrechlich
+  ru: хрупкий
+  en: fragile, breakable
+  freq: 9000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:zufrieden
+  lemma: zufrieden
+  ru: довольный, удовлетворённый
+  en: satisfied, content
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:zufällig
+  lemma: zufällig
+  ru: случайный
+  en: random, by chance
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:zuständig
+  lemma: zuständig
+  ru: ответственный
+  en: responsible for, in charge of
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:zusätzlich
+  lemma: zusätzlich
+  ru: добавочный, дополнительный
+  en: additional, supplementary
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:zuverlässig
+  lemma: zuverlässig
+  ru: надёжный
+  en: reliable, trustworthy
+  freq: 6000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:zuversichtlich
+  lemma: zuversichtlich
+  ru: уверенный
+  en: confident, optimistic
+  freq: 10000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:zweisprachig
+  lemma: zweisprachig
+  ru: двуязычный
+  en: bilingual
+  freq: null
+  level: B1
+  decided: {ru: 'llm:claude-opus-5-5:2026-12-06 — в словарях перевода нет'}
+  skip: {}

@@ -1,0 +1,192 @@
+- id: a:kabellos
+  lemma: kabellos
+  ru: беспроводной
+  en: wireless
+  freq: 34000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:kahl
+  lemma: kahl
+  ru: лысый
+  en: bald
+  freq: 11000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:kalt
+  lemma: kalt
+  ru: холодный
+  en: cold, chilly
+  freq: 800
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:kaputt
+  lemma: kaputt
+  ru: разбитый, испорченный, сломанный, разорванный
+  en: broken, out of order
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:kariert
+  lemma: kariert
+  ru: клетчатый, в клетку
+  en: checkered, checked
+  freq: 28000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:klar
+  lemma: klar
+  ru: ясный, понятный
+  en: clear, lucid
+  freq: 200
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:klein
+  lemma: klein
+  ru: маленький
+  en: small, little
+  freq: 300
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:klug
+  lemma: klug
+  ru: умный
+  en: clever, intelligent
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:knapp
+  lemma: knapp
+  ru: тесный, узкий
+  en: tight, scant
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:komisch
+  lemma: komisch
+  ru: смешной, странный
+  en: comic
+  freq: 700
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:komplett
+  lemma: komplett
+  ru: полный
+  en: complete
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:konservativ
+  lemma: konservativ
+  ru: консервативный
+  en: conservative, tory
+  freq: 14000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:korrekt
+  lemma: korrekt
+  ru: правильный
+  en: correct
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:kostbar
+  lemma: kostbar
+  ru: дорогой, дорогостоящий
+  en: precious, valuable
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:kostenlos
+  lemma: kostenlos
+  ru: бесплатный
+  en: free, free of charge
+  freq: 5000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:kostenpflichtig
+  lemma: kostenpflichtig
+  ru: обязанный нести расходы
+  en: chargeable
+  freq: null
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:krank
+  lemma: krank
+  ru: больной
+  en: ill, sick
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:kreativ
+  lemma: kreativ
+  ru: творческий
+  en: creative
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:kritisch
+  lemma: kritisch
+  ru: критический
+  en: critical, crucial
+  freq: 5000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:kurz
+  lemma: kurz
+  ru: короткий
+  en: short
+  freq: 400
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:kurzfristig
+  lemma: kurzfristig
+  ru: краткосрочный
+  en: rapid, short
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:körperlich
+  lemma: körperlich
+  ru: физический, телесный
+  en: bodily
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:köstlich
+  lemma: köstlich
+  ru: изысканный, тонкий
+  en: delicious, exquisite
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:kühl
+  lemma: kühl
+  ru: прохладный
+  en: cool, chilly
+  freq: 6000
+  level: A1
+  decided: {}
+  skip: {}

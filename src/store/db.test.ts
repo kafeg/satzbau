@@ -208,6 +208,19 @@ test('глагол читается тем же путём, что сущест�
   expect(data.nouns.filter(conj.fits)).toEqual([])
 })
 
+test('прилагательное читается тем же путём и входит через «Слова»; другие упражнения его не берут', () => {
+  const adjs = data.words.filter((w) => w.pos === 'adj')
+  expect(adjs.length).toBeGreaterThan(400)
+  expect(data.words.find((w) => w.id === 'a:gut')).toMatchObject({ pos: 'adj', lemma: 'gut', level: 'A1', ru: 'хороший' })
+  for (const ex of EXERCISES.filter((e) => e.id !== words.id)) expect(adjs.filter(ex.fits)).toEqual([])
+  const fit = adjs.filter(words.fits)
+  expect(fit.length).toBeGreaterThan(400)
+  // пример — фраза с прилагательным в любой форме, и сказуемым (spaCy: ADV со степенью, tools/import_adjs.py)
+  const ex = fit.filter((w) => data.example(w.id, 'adj'))
+  expect(ex.length / fit.length).toBeGreaterThan(0.9)
+  expect(data.example('a:gut', 'adj')).not.toBeNull()
+})
+
 const courseVerbs = () => data.words.filter((w): w is Verb => w.pos === 'verb')
 
 test('класс глагола в ядре — тот же, что verb_class в tools/checks/verbs.py, на всех глаголах курса', () => {
@@ -269,7 +282,9 @@ test('фраза для пропуска по лицу: пропуск — фо�
   expect(n).toBeGreaterThan(2000)
   expect(data.cloze('v:fahren', 'pres:2s')).not.toBeNull()
   expect(data.cloze('v:aufstehen', 'pres:2s')).toMatchObject({ gap: { text: 'stehst' }, word: { text: 'auf' } })
-  expect(data.cloze('v:müssen', 'pres:2s')?.word?.text).toBe('gehen')
+  // у модального подчёркнут инфинитив в конце фразы
+  const must = data.cloze('v:müssen', 'pres:2s')
+  expect(must?.word?.text).toBe(must?.de.split(/[\s,.!?]+/).filter(Boolean).pop())
 })
 
 test('фраза для пропуска Imperativ: пропуск — глагол этого лица первым в предложении, у Sie за ним Sie, у отделяемого — приставка', () => {

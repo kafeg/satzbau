@@ -1,0 +1,168 @@
+- id: a:abgelegen
+  lemma: abgelegen
+  ru: отдалённый
+  en: remote
+  freq: 11000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:absolut
+  lemma: absolut
+  ru: абсолютный
+  en: absolute
+  freq: 900
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:aktiv
+  lemma: aktiv
+  ru: активный, деятельный
+  en: active
+  freq: 5000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:aktuell
+  lemma: aktuell
+  ru: свежий, актуальный
+  en: current
+  freq: 5000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:akut
+  lemma: akut
+  ru: острый, неотложный
+  en: acute
+  freq: 11000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:alt
+  lemma: alt
+  ru: старый
+  en: old
+  freq: 400
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:altmodisch
+  lemma: altmodisch
+  ru: старомодный
+  en: old-fashioned, old fashioned
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:amerikanisch
+  lemma: amerikanisch
+  ru: американский
+  en: American
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:anerkannt
+  lemma: anerkannt
+  ru: признанный
+  en: recognized
+  freq: 13000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:angenehm
+  lemma: angenehm
+  ru: приятный
+  en: pleasant, agreeable
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:anspruchsvoll
+  lemma: anspruchsvoll
+  ru: требовательный, взыскательный
+  en: demanding, hard to please
+  freq: 10000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:ansteckend
+  lemma: ansteckend
+  ru: заразный, инфекционный
+  en: contagious, infectious
+  freq: 10000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:anstrengend
+  lemma: anstrengend
+  ru: утомительный
+  en: strenuous, exhausting
+  freq: 6000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:arm
+  lemma: arm
+  ru: бедный
+  en: poor, needy
+  freq: 700
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:aufgeregt
+  lemma: aufgeregt
+  ru: взволнованный
+  en: excited, nervous
+  freq: 4000
+  level: A2
+  decided: {ru: 'llm:claude-opus-5-5:2026-12-06 — в словарях перевода нет'}
+  skip: {}
+- id: a:aufmerksam
+  lemma: aufmerksam
+  ru: внимательный, наблюдательный
+  en: attentive, alert
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:aufregend
+  lemma: aufregend
+  ru: захватывающий, волнующий
+  en: exciting, captivating
+  freq: 3000
+  level: B1
+  decided: {ru: 'llm:claude-opus-5-5:2026-12-06 — в словарях перевода нет'}
+  skip: {}
+- id: a:ausgelassen
+  lemma: ausgelassen
+  ru: растопленный, шаловливый
+  en: exuberant, ebullient
+  freq: 11000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:ausgezeichnet
+  lemma: ausgezeichnet
+  ru: отличный
+  en: decorated
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:ausländisch
+  lemma: ausländisch
+  ru: иностранный, заграничный
+  en: foreign, alien
+  freq: 7000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:ängstlich
+  lemma: ängstlich
+  ru: боязливый
+  en: fearful
+  freq: 6000
+  level: A2
+  decided: {}
+  skip: {}

@@ -1,0 +1,91 @@
+# Прилагательные сверх отбора v1 — нужен только импорту (tools/import_adjs.py), дальше правда — words/adjs.
+# Правило (docs/data-model.md, «Прилагательное: список»): каждое прилагательное из первых 5000 лемм по
+# FrequencyWords (запись dewikt adj, формы по таблице dewikt), которое во фразах базы — прилагательное (от 10
+# токенов со степенью у spaCy и не меньше половины токенов его форм), — в списке или исключено с причиной:
+# числительные (erste, zweite) — к шагу чисел; сравнительная степень (besser, später, früher) — форма своего
+# прилагательного; вариант написания (bös, müd, schröcklich, «nah / nahe») — у основного. nächst и letzte —
+# слова «следующий» и «последний», не степень. Уровень — по месту среди прилагательных: 1–145 — A1 (медиана A1
+# отбора v1 — 145), дальше — A2; новые дописываются в конец раздела, уровни старых не меняются.
+# Перевод — подсказка значения: в запись идёт то, что знают словари.
+A1:
+  gut: хороший
+  ganz: целый, весь
+  wirklich: действительный, настоящий
+  tot: мёртвый
+  echt: настоящий, подлинный
+  einzig: единственный
+  rau: шершавый, грубый
+  schlimm: плохой, скверный
+  wahr: истинный, верный
+  recht: правый
+  möglich: возможный
+  letzte: последний
+  fertig: готовый
+  wahrscheinlich: вероятный
+  froh: радостный, довольный
+  willkommen: желанный
+  perfekt: совершенный, идеальный
+  großartig: великолепный
+  völlig: полный, совершенный
+  total: полный
+  bestimmt: определённый
+  komisch: смешной, странный
+  persönlich: личный
+  seltsam: странный
+  vorsichtig: осторожный
+  nächst: следующий
+  wunderbar: чудесный
+  normal: нормальный
+  unmöglich: невозможный
+  plötzlich: внезапный
+  wunderschön: прекрасный
+  absolut: абсолютный
+  tatsächlich: фактический, действительный
+  ständig: постоянный
+  schrecklich: ужасный
+  ewig: вечный
+  furchtbar: ужасный, страшный
+  wert: стоящий
+  offensichtlich: очевидный
+  geheim: тайный, секретный
+  schade: жаль
+  still: тихий
+  ungefähr: приблизительный
+  nötig: нужный
+  herzlich: сердечный
+  zufällig: случайный
+  riesig: огромный
+  amerikanisch: американский
+  verschieden: различный
+  gesamt: весь, общий
+  link: левый
+  böse: злой
+  komplett: полный
+  offiziell: официальный
+  menschlich: человеческий
+  entfernt: отдалённый
+A2:
+  gewöhnlich: обычный
+  gegenseitig: взаимный
+  positiv: положительный
+  chinesisch: китайский
+  betrunken: пьяный
+  nützlich: полезный
+  korrekt: правильный
+  heftig: сильный, бурный
+  ausgezeichnet: отличный
+  ordentlich: аккуратный, порядочный
+  notwendig: необходимый
+  köstlich: вкусный, восхитительный
+  britisch: британский
+  japanisch: японский
+  dicht: плотный, густой
+  unbekannt: неизвестный
+  hervorragend: превосходный
+  körperlich: физический, телесный
+  häufig: частый
+  einzigartig: уникальный
+  niedrig: низкий
+  unterschiedlich: различный
+  wissenschaftlich: научный
+  regelmäßig: регулярный

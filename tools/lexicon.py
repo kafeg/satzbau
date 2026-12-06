@@ -18,7 +18,7 @@ from checks import words as wordcheck
 from checks.words import Evidence, Word
 
 # части речи: модуль импорта, в нём POS — объявление части речи
-PARTS = ('import_nouns', 'import_verbs')
+PARTS = ('import_nouns', 'import_verbs', 'import_adjs')
 
 
 def parts():
@@ -50,6 +50,10 @@ class Pos:
     ru_labels = False     # снять пометы ruwikt («разг.», «sich ~») у переводов в выписке
     dewikt_keys = None    # поля записи dewikt в выписке; None — все
     taught_first_word = False        # запись отбора — по первому слову его перевода («снимать деньги» → снимать)
+
+    def takes(self, upos, morph):
+        """Токен фразы — этой части речи: по UPOS, у кого нужно — и по морфологии."""
+        return upos in self.upos
 
     def seed(self):
         """лемма → {lv, ru, …}: список лемм и решения отбора."""

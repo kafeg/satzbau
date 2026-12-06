@@ -12,10 +12,11 @@ export const first = (w: Lexeme) => w.ru!.split(/[,;]/)[0]!.trim()
 const forms = (w: Lexeme) => (w.pos === 'verb' && w.refl ? [lemmaOf(w), w.lemma] : [w.lemma])
 const meanings = (w: Lexeme) => w.ru!.split(/[,;]/).map((x) => x.trim().toLowerCase()).filter(Boolean)
 
-// у существительных варианты одного рода: в вопросе переводом артикль не подсказывает; у слов только во мн. ч. — «pl»
-const kind = (w: Lexeme) => (w.pos === 'verb' ? 'v' : w.number === 'pl' ? 'pl' : (w.gender[0] ?? 'pl'))
+// варианты той же части речи, у существительных — одного рода: в вопросе переводом артикль не подсказывает; у слов
+// только во мн. ч. — «pl»
+const kind = (w: Lexeme) => (w.pos === 'verb' ? 'v' : w.pos === 'adj' ? 'a' : w.number === 'pl' ? 'pl' : (w.gender[0] ?? 'pl'))
 
-const fits = (w: Word): w is Lexeme => (w.pos === 'noun' || w.pos === 'verb') && !!w.ru?.trim() && !('words' in w.skip) && (w.pos !== 'verb' || persons(w).length > 0)
+const fits = (w: Word): w is Lexeme => (w.pos === 'noun' || w.pos === 'verb' || w.pos === 'adj') && !!w.ru?.trim() && !('words' in w.skip) && (w.pos !== 'verb' || persons(w).length > 0)
 
 // база «Слов» (Exercise.use): слова, их значения, тема и слова по первому переводу
 let lexicon: Lexeme[] = []

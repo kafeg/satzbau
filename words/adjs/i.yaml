@@ -1,0 +1,48 @@
+- id: a:illegal
+  lemma: illegal
+  ru: незаконный, нелегальный
+  en: illegal, illicit
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:integriert
+  lemma: integriert
+  ru: интегрированный
+  en: integrated
+  freq: 24000
+  level: B1
+  decided: {ru: 'llm:claude-opus-5-5:2026-12-06 — в словарях перевода нет'}
+  skip: {}
+- id: a:intelligent
+  lemma: intelligent
+  ru: умный, разумный
+  en: intelligent, smart
+  freq: 3000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:interessant
+  lemma: interessant
+  ru: интересный
+  en: interesting
+  freq: 800
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:international
+  lemma: international
+  ru: международный
+  en: international
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:italienisch
+  lemma: italienisch
+  ru: итальянский
+  en: Italian
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}

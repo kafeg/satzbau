@@ -2095,6 +2095,7 @@
 {"lemma": "abfliegen", "dewikt": ["[ˈapˌfliːɡn̩]"], "enwikt": ["/ˈʔapˌfliːɡŋ̩/", "/ˈʔapˌfliːɡən/"]}
 {"lemma": "abgeben", "dewikt": ["[ˈapˌɡeːbn̩]"], "enwikt": ["[ˈap.ɡeːbn̩]", "[ˈap.ɡeːbm̩]"]}
 {"lemma": "abgehen", "dewikt": ["[ˈapˌɡeːən]"], "enwikt": ["/ˈapˌɡeːən/"]}
+{"lemma": "abgelegen", "dewikt": ["[ˈapɡəˌleːɡn̩]"], "enwikt": ["/ˈʔapɡəleːɡŋ̩/", "/ˈʔapɡəleːɡən/"]}
 {"lemma": "abhalten", "dewikt": ["[ˈapˌhaltn̩]"], "enwikt": ["[ˈʔaphaltn̩]", "[ˈʔaphaltən]"]}
 {"lemma": "abhauen", "dewikt": ["[ˈapˌhaʊ̯ən]"], "enwikt": ["/ˈapˌhaʊ̯ən/"]}
 {"lemma": "abheben", "dewikt": ["[ˈapˌheːbn̩]"], "enwikt": ["/ˈʔapˌheːbm̩/", "/ˈʔapˌheːbən/"]}
@@ -2125,6 +2126,7 @@
 {"lemma": "abschreiben", "dewikt": ["[ˈapˌʃʁaɪ̯bn̩]", "[ˈapˌʃʁaɪ̯bm̩]"], "enwikt": ["/ˈʔapʃʁaɪ̯bm̩/", "/ˈʔapʃʁaɪ̯bən/"]}
 {"lemma": "absehen", "dewikt": ["[ˈapˌz̥eːən]"], "enwikt": ["[ˈäpzeː(ə)n]"]}
 {"lemma": "absetzen", "dewikt": ["[ˈapˌz̥ɛt͡sn̩]"], "enwikt": ["/ˈapzɛtsən/"]}
+{"lemma": "absolut", "dewikt": ["[apz̥oˈluːt]"], "enwikt": ["/ap.zoˈluːt/", "/ap.soˈluːt/", "/-sə-/"]}
 {"lemma": "abspülen", "dewikt": ["[ˈapˌʃpyːlən]"], "enwikt": ["[ˈapˌʃpyːlən]"]}
 {"lemma": "abstellen", "dewikt": ["[ˈapˌʃtɛlən]"], "enwikt": ["/ˈapʃtɛlən/"]}
 {"lemma": "abstimmen", "dewikt": ["[ˈapˌʃtɪmən]"], "enwikt": ["/ˈapˌʃtɪmən/", "[ˈʔapˌʃtɪmn̩]"]}
@@ -2141,14 +2143,21 @@
 {"lemma": "adoptieren", "dewikt": ["[adɔpˈtiːʁən]"], "enwikt": ["[adɔpˈtiːʁən]"]}
 {"lemma": "adressieren", "dewikt": ["[adʁɛˈsiːʁən]"], "enwikt": []}
 {"lemma": "ahnen", "dewikt": ["[ˈaːnən]"], "enwikt": ["/ˈʔaːnən/"]}
+{"lemma": "aktiv", "dewikt": ["[akˈtiːf]", "[ˈaktiːf]"], "enwikt": ["[akˈtiːf]"]}
 {"lemma": "aktualisieren", "dewikt": ["[ˌaktualiˈziːʁən]"], "enwikt": ["/aktualiˈziːʁən/", "[ʔaktʰualiˈziːɐ̯n]"]}
+{"lemma": "aktuell", "dewikt": ["[aktuˈɛl]", "[aktuˈʔɛl]"], "enwikt": ["/akˈtu̯ɛl/", "[ʔäktuˈɛl]", "[ʔäkˈtʋɛl]"]}
+{"lemma": "akut", "dewikt": ["[aˈkuːt]"], "enwikt": ["/akˈuːt/", "[ʔakʰˈuːtʰ]"]}
 {"lemma": "akzeptieren", "dewikt": ["[ˌakt͡sɛpˈtiːʁən]"], "enwikt": ["/ˌakt͡sɛpˈtiːʁən/"]}
 {"lemma": "alarmieren", "dewikt": ["[alaʁˈmiːʁən]"], "enwikt": ["/alaʁˈmiːʁən/", "[ʔalaɐ̯ˈmiːɐ̯n]"]}
+{"lemma": "alt", "dewikt": ["[alt]"], "enwikt": ["/alt/", "[ʔalt]", "[ɑlt]"]}
+{"lemma": "altmodisch", "dewikt": ["[ˈaltˌmoːdɪʃ]"], "enwikt": ["/ˈaltˌmoːdɪʃ/"]}
+{"lemma": "amerikanisch", "dewikt": ["[ameʁiˈkaːnɪʃ]"], "enwikt": []}
 {"lemma": "amüsieren", "dewikt": ["[amyˈziːʁən]"], "enwikt": ["/amyˈziːʁən/", "[ʔamyˈziːɐ̯n]"]}
 {"lemma": "analysieren", "dewikt": ["[analyˈziːʁən]"], "enwikt": ["/ˌanalyːˈziːʁən/"]}
 {"lemma": "anbauen", "dewikt": ["[ˈanˌbaʊ̯ən]"], "enwikt": ["[ˈanˌbaʊ̯ən]"]}
 {"lemma": "anbellen", "dewikt": ["[ˈanˌbɛlən]"], "enwikt": ["[ˈanˌbɛlən]"]}
 {"lemma": "anbieten", "dewikt": ["[ˈanˌbiːtn̩]"], "enwikt": ["/ˈʔanbiːtn̩/", "/ˈʔanbiːtən/"]}
+{"lemma": "anerkannt", "dewikt": ["[ˈanʔɛɐ̯ˌkant]"], "enwikt": ["[ˈanʔɛɐ̯ˌkant]"]}
 {"lemma": "anerkennen", "dewikt": ["[ˈanʔɛɐ̯ˌkɛnən]", "[ˌanʔɛɐ̯ˈkɛnən]"], "enwikt": ["/ˈan.(ʔ)ɛrˌkɛnən/", "/ˈan.ər-/", "[ˈʔän.ʔɛɐ̯ˌkɛ.nn̩]", "[ʔä.nɐˌkɛ.nn̩]"]}
 {"lemma": "anfahren", "dewikt": ["[ˈanˌfaːʁən]"], "enwikt": ["/ˈanˌfaːʁən/"]}
 {"lemma": "anfangen", "dewikt": ["[ˈanˌfaŋən]"], "enwikt": ["/ˈanˌfaŋən/", "[ˈanˌfaŋən]", "[ˈanˌfaŋŋ̩]"]}
@@ -2162,6 +2171,7 @@
 {"lemma": "angehen", "dewikt": ["[ˈanˌɡeːən]"], "enwikt": ["/ˈanˌɡeː(ə)n/", "[ˈʔanˌɡeːən]", "[ˈʔaŋ-]", "[-ˌɡeːn̩]", "[-ˌɡeːn]"]}
 {"lemma": "angehören", "dewikt": ["[ˈanɡəˌhøːʁən]"], "enwikt": ["[ˈʔanɡəˌhøːʁən]"]}
 {"lemma": "angeln", "dewikt": ["[ˈaŋl̩n]"], "enwikt": ["/ˈaŋl̩n/"]}
+{"lemma": "angenehm", "dewikt": ["[ˈanɡəˌneːm]"], "enwikt": ["/ˈʔanɡəˌneːm/", "[ˈʔaŋɡəˌneːm]", "/ˈanɡeˌneːm/", "[-ɡ̊e-]"]}
 {"lemma": "angreifen", "dewikt": ["[ˈanˌɡʁaɪ̯fn̩]"], "enwikt": ["/ˈanɡʁaɪ̯fən/", "[ˈanɡʁaɪ̯fn̩]"]}
 {"lemma": "angucken", "dewikt": ["[ˈanˌɡʊkn̩]"], "enwikt": ["[ˈanˌkʊkn̩]", "[ˈanˌɡʊkn̩]"]}
 {"lemma": "anhaben", "dewikt": ["[ˈanˌhaːbn̩]", "[ˈanˌhaːbm̩]"], "enwikt": ["/ˈanˌhaːbən/"]}
@@ -2195,14 +2205,17 @@
 {"lemma": "ansehen", "dewikt": ["[ˈanˌzeːən]"], "enwikt": ["/ˈʔanˌzeːən/", "[ˈanˌzeːn]", "/ˈanˌseːɛn/", "[ˈanˌseːn]"]}
 {"lemma": "ansprechen", "dewikt": ["[ˈanˌʃpʁɛçn̩]"], "enwikt": ["/ˈʔanʃpʁɛçn̩/", "/ˈʔanʃpʁɛçən/"]}
 {"lemma": "anspringen", "dewikt": ["[ˈanˌʃpʁɪŋən]"], "enwikt": ["/ˈanˌʃpʁɪŋən/"]}
+{"lemma": "anspruchsvoll", "dewikt": ["[ˈanʃpʁʊxsˌfɔl]"], "enwikt": []}
 {"lemma": "anstarren", "dewikt": ["[ˈanˌʃtaʁən]"], "enwikt": []}
 {"lemma": "anstecken", "dewikt": ["[ˈanˌʃtɛkn̩]", "[ˈanˌʃtɛkŋ̩]"], "enwikt": ["/ˈanˌʃtekn̩/"]}
+{"lemma": "ansteckend", "dewikt": ["[ˈanˌʃtɛkn̩t]", "[ˈanˌʃtɛkŋ̩t]"], "enwikt": []}
 {"lemma": "anstehen", "dewikt": ["[ˈanˌʃteːən]"], "enwikt": []}
 {"lemma": "ansteigen", "dewikt": ["[ˈanˌʃtaɪ̯ɡn̩]"], "enwikt": ["/ˈʔanʃtaɪ̯ɡŋ̩/", "/ˈʔanʃtaɪ̯ɡən/"]}
 {"lemma": "anstellen", "dewikt": ["[ˈanˌʃtɛlən]"], "enwikt": ["/ˈʔanʃtɛln̩/", "/ˈʔanʃtɛlən/"]}
 {"lemma": "anstoßen", "dewikt": ["[ˈanˌʃtoːsn̩]"], "enwikt": ["/ˈʔanʃtoːsn̩/", "/ˈʔanʃtoːsən/"]}
 {"lemma": "anstreichen", "dewikt": ["[ˈanˌʃtʁaɪ̯çn̩]"], "enwikt": ["[ˈanʃtraɪ̯çn̩]"]}
 {"lemma": "anstrengen", "dewikt": ["[ˈanˌʃtʁɛŋən]"], "enwikt": ["/ˈanˌʃtʁɛŋən/", "[ˈʔanˌʃtʁɛŋn̩]"]}
+{"lemma": "anstrengend", "dewikt": ["[ˈanˌʃtʁɛŋənt]"], "enwikt": ["/ˈanˌʃtʁɛŋənt/"]}
 {"lemma": "antreiben", "dewikt": ["[ˈanˌtʁaɪ̯bn̩]"], "enwikt": ["/ˈʔantʁaɪ̯bm̩/", "/ˈʔantʁaɪ̯bən/"]}
 {"lemma": "antreten", "dewikt": ["[ˈanˌtʁeːtn̩]"], "enwikt": ["/ˈanˌtʁeːtən/"]}
 {"lemma": "antun", "dewikt": ["[ˈanˌtuːn]"], "enwikt": ["/ˈʔanˌtuːn/"]}
@@ -2215,6 +2228,7 @@
 {"lemma": "anzünden", "dewikt": ["[ˈanˌt͡sʏndn̩]"], "enwikt": ["/ˈanˌt͡sʏndən/"]}
 {"lemma": "arbeiten", "dewikt": ["[ˈaʁbaɪ̯tn̩]"], "enwikt": ["/ˈaʁbaɪ̯tən/", "[ˈʔäʁbäɪ̯tən]", "[-tn̩]", "[-ʔn̩]"]}
 {"lemma": "argumentieren", "dewikt": ["[aʁɡumɛnˈtiːʁən]"], "enwikt": ["/aʁɡumɛnˈtiːʁən/"]}
+{"lemma": "arm", "dewikt": ["[aʁm]"], "enwikt": ["[aʁm]"]}
 {"lemma": "atmen", "dewikt": ["[ˈaːtmən]"], "enwikt": ["/ˈaːtmən/", "[ˈʔaːt.mən]", "[ˈʔaːtʰ-]", "/ˈaːpmən/", "/ˈaːtmɛn/", "[ˈʔaːd̥-]"]}
 {"lemma": "aufbauen", "dewikt": ["[ˈaʊ̯fˌbaʊ̯ən]"], "enwikt": ["/ˈaʊ̯fbaʊ̯ən/"]}
 {"lemma": "aufbekommen", "dewikt": ["[ˈaʊ̯fbəˌkɔmən]"], "enwikt": []}
@@ -2233,6 +2247,7 @@
 {"lemma": "auffüllen", "dewikt": ["[ˈaʊ̯fˌfʏlən]"], "enwikt": ["[ˈʔaʊ̯ffʏln̩]", "[ˈʔaʊ̯ffʏlən]"]}
 {"lemma": "aufgeben", "dewikt": ["[ˈaʊ̯fˌɡeːbn̩]", "[ˈaʊ̯fˌɡeːbm̩]"], "enwikt": ["/ˈaʊ̯fˌɡeːbm̩/", "/ˈaʊ̯fˌɡeːbən/"]}
 {"lemma": "aufgehen", "dewikt": ["[ˈaʊ̯fˌɡeːən]"], "enwikt": ["/ˈʔaʊ̯fɡeːən/"]}
+{"lemma": "aufgeregt", "dewikt": ["[ˈaʊ̯fɡəˌʁeːkt]"], "enwikt": ["[ˈaʊ̯fˌɡəʁeːkt]"]}
 {"lemma": "aufhaben", "dewikt": ["[ˈaʊ̯fˌhaːbn̩]"], "enwikt": ["/ˈaʊ̯fˌhaːbən/", "[ˈʔaʊ̯fˌhaː.bm̩]", "[-bən]", "/ˈaʊ̯fˌham/"]}
 {"lemma": "aufhalten", "dewikt": ["[ˈaʊ̯fˌhaltn̩]"], "enwikt": ["/ˈʔaʊ̯fhaltn̩/", "/ˈʔaʊ̯fhaltən/"]}
 {"lemma": "aufheben", "dewikt": ["[ˈaʊ̯fˌheːbn̩]", "[ˈaʊ̯fˌheːbm̩]"], "enwikt": ["/ˈaʊ̯fˌheːbən/", "[ˈʔaʊ̯fˌheːbm̩]", "[-bən]"]}
@@ -2245,11 +2260,13 @@
 {"lemma": "auflegen", "dewikt": ["[ˈaʊ̯fˌleːɡn̩]"], "enwikt": ["[ˈʔaufˌleːɡən]"]}
 {"lemma": "auflösen", "dewikt": ["[ˈaʊ̯fˌløːzn̩]"], "enwikt": ["/ˈʔaʊ̯fløːzn̩/", "/ˈʔaʊ̯fløːzən/"]}
 {"lemma": "aufmachen", "dewikt": ["[ˈaʊ̯fˌmaxn̩]"], "enwikt": ["/ˈaʊ̯fˌmaxən/", "[ˈʔäo̯fˌmäχən]", "[-χn̩]", "[-χɴ̩]"]}
+{"lemma": "aufmerksam", "dewikt": ["[ˈaʊ̯fˌmɛʁkzaːm]"], "enwikt": ["[ˈaʊ̯fˌmɛʁkzaːm]", "[ˈʔaʊ̯fˌmɛɐ̯kzaːm]", "[ˈaʊ̯fˌmɛʁkzam]", "[ˈʔaʊ̯fˌmɛɐ̯kzam]"]}
 {"lemma": "aufmuntern", "dewikt": ["[ˈaʊ̯fˌmʊntɐn]"], "enwikt": ["/ˈʔaʊ̯fmʊntɐn/"]}
 {"lemma": "aufnehmen", "dewikt": ["[ˈaʊ̯fˌneːmən]"], "enwikt": ["/ˈʔaʊ̯fneːmən/", "[-neːmˑ]", "/ˈaʊ̯fneːmɛn/", "[ˈaɔ̯f-]"]}
 {"lemma": "aufpassen", "dewikt": ["[ˈaʊ̯fˌpasn̩]"], "enwikt": ["[ˈaʊ̯fpasən]", "[ˈaʊ̯fpasn̩]"]}
 {"lemma": "aufpumpen", "dewikt": ["[ˈaʊ̯fˌpʊmpn̩]"], "enwikt": ["[ˈʔaʊ̯fpʊmpm̩]", "[ˈʔaʊ̯fpʊmpən]"]}
 {"lemma": "aufregen", "dewikt": ["[ˈaʊ̯fˌʁeːɡn̩]"], "enwikt": ["/ˈaʊ̯fˌʁeːɡn̩/"]}
+{"lemma": "aufregend", "dewikt": ["[ˈaʊ̯fˌʁeːɡn̩t]", "[ˈaʊ̯fˌʁeːɡŋ̩t]"], "enwikt": ["/ˈaʊ̯fˌʁeːɡn̩t/"]}
 {"lemma": "aufrufen", "dewikt": ["[ˈaʊ̯fˌʁuːfn̩]"], "enwikt": ["[ˈʔaʊ̯fˌʁuːfn̩]", "/ˈaʊ̯fˌʁuːfən/"]}
 {"lemma": "aufrunden", "dewikt": ["[ˈaʊ̯fˌʁʊndn̩]"], "enwikt": ["[ˈʔaʊ̯fʁʊndn̩]", "[ˈʔaʊ̯fʁʊndən]"]}
 {"lemma": "aufräumen", "dewikt": ["[ˈaʊ̯fˌʁɔɪ̯mən]"], "enwikt": ["[ˈʔaʊ̯fʁɔʏ̯mən]"]}
@@ -2285,6 +2302,8 @@
 {"lemma": "ausfüllen", "dewikt": ["[ˈaʊ̯sˌfʏlən]"], "enwikt": ["/ˈaʊ̯sˌfʏlən/", "[ˈʔäo̯sˌfʏlən]", "[-ˌfʏl̩n]"]}
 {"lemma": "ausgeben", "dewikt": ["[ˈaʊ̯sˌɡeːbn̩]"], "enwikt": ["/ˈaʊ̯sɡeːbən/", "[ˈʔaʊ̯sɡeːbm̩]"]}
 {"lemma": "ausgehen", "dewikt": ["[ˈaʊ̯sˌɡeːən]"], "enwikt": ["/ˈʔaʊ̯sɡeːən/"]}
+{"lemma": "ausgelassen", "dewikt": ["[ˈaʊ̯sɡəlasn̩]", "[ˈaʊ̯sɡəˌlasn̩]"], "enwikt": []}
+{"lemma": "ausgezeichnet", "dewikt": ["[ˈaʊ̯sɡəˌt͡saɪ̯çnət]", "[ˌaʊ̯sɡəˈt͡saɪ̯çnət]"], "enwikt": ["[ˈaʊ̯sɡəˌtsaɪ̯̯çnət]", "[ˌaʊ̯sɡəˈtsaɪ̯̯çnət]"]}
 {"lemma": "aushalten", "dewikt": ["[ˈaʊ̯sˌhaltn̩]"], "enwikt": ["/ˈʔaʊ̯shaltn̩/", "/ˈʔaʊ̯shaltən/"]}
 {"lemma": "auskennen", "dewikt": ["[ˈaʊ̯sˌkɛnən]"], "enwikt": []}
 {"lemma": "auskommen", "dewikt": ["[ˈaʊ̯sˌkɔmən]"], "enwikt": ["/ˈʔaʊ̯sˌkɔmən/"]}
@@ -2292,6 +2311,7 @@
 {"lemma": "auslassen", "dewikt": ["[ˈaʊ̯sˌlasn̩]"], "enwikt": ["/ˈaʊ̯sˌlasən/"]}
 {"lemma": "auslaufen", "dewikt": ["[ˈaʊ̯sˌlaʊ̯fn̩]"], "enwikt": ["/ˈʔaʊ̯slaʊ̯fɱ̩/", "/ˈʔaʊ̯slaʊ̯fən/"]}
 {"lemma": "ausleihen", "dewikt": ["[ˈaʊ̯sˌlaɪ̯ən]"], "enwikt": ["/ˈaʊsˌlaɪən/"]}
+{"lemma": "ausländisch", "dewikt": ["[ˈaʊ̯slɛndɪʃ]"], "enwikt": []}
 {"lemma": "auslösen", "dewikt": ["[ˈaʊ̯sˌløːzn̩]"], "enwikt": ["[ˈʔaʊ̯sløːzn̩]", "[ˈʔaʊ̯sløːzən]"]}
 {"lemma": "ausmachen", "dewikt": ["[ˈaʊ̯sˌmaxn̩]"], "enwikt": ["/ˈʔaʊ̯smaxn̩/", "/ˈʔaʊ̯smaxən/"]}
 {"lemma": "ausnutzen", "dewikt": ["[ˈaʊ̯sˌnʊt͡sn̩]"], "enwikt": ["[ˈaʊ̯sˌnʊtsn̩]", "/ˈaʊ̯sˌnʊtsən/"]}
@@ -2335,6 +2355,7 @@
 {"lemma": "ausüben", "dewikt": ["[ˈaʊ̯sˌʔyːbn̩]"], "enwikt": ["/ˈʔaʊ̯sʔyːbm̩/", "/ˈʔaʊ̯sʔyːbən/"]}
 {"lemma": "backen", "dewikt": ["[ˈbakn̩]", "[ˈbakŋ̍]"], "enwikt": ["/ˈbakən/", "[ˈba.kʰn̩]", "[ˈbak̚.ʔŋ̩]"]}
 {"lemma": "baden", "dewikt": ["[ˈbaːdn̩]"], "enwikt": ["/ˈbaːdn̩/", "/ˈbaːdən/"]}
+{"lemma": "barrierefrei", "dewikt": ["[baˈʁi̯eːʁəˌfʁaɪ̯]"], "enwikt": []}
 {"lemma": "basieren", "dewikt": ["[baˈziːʁən]"], "enwikt": ["/baˈziːʁən/"]}
 {"lemma": "basteln", "dewikt": ["[ˈbastl̩n]"], "enwikt": ["/ˈbastəln/", "[ˈbastl̩n]"]}
 {"lemma": "bauen", "dewikt": ["[ˈbaʊ̯ən]"], "enwikt": ["[ˈbaʊ̯ən]", "[ˈbaʊ̯n]", "[ˈb̥aɔ̯ɛn]", "[ˈb̥aɔ̯n]"]}
@@ -2363,12 +2384,15 @@
 {"lemma": "befolgen", "dewikt": ["[bəˈfɔlɡn̩]"], "enwikt": []}
 {"lemma": "befragen", "dewikt": ["[bəˈfʁaːɡn̩]", "[bəˈfʁaːɡŋ̩]"], "enwikt": ["/bəˈfʁaːɡən/", "[bəˈfʁaːɡŋ]"]}
 {"lemma": "befreien", "dewikt": ["[bəˈfʁaɪ̯ən]"], "enwikt": ["/bəˈfʁaɪ̯ən/"]}
+{"lemma": "befristet", "dewikt": ["[bəˈfʁɪstət]"], "enwikt": []}
 {"lemma": "befördern", "dewikt": ["[bəˈfœʁdɐn]"], "enwikt": ["/bəˈfœrdərn/", "[bəˈfœʁdɐn]", "[-ˈfœɐ̯dɐn]"]}
 {"lemma": "befürchten", "dewikt": ["[bəˈfʏʁçtn̩]"], "enwikt": ["[bəˈfʏʁçtn̩]"]}
+{"lemma": "begabt", "dewikt": ["[bəˈɡaːpt]"], "enwikt": []}
 {"lemma": "begeben", "dewikt": ["[bəˈɡeːbn̩]", "[bəˈɡeːbm̩]"], "enwikt": ["/bəˈɡeːbm̩/", "/bəˈɡeːbən/"]}
 {"lemma": "begegnen", "dewikt": ["[bəˈɡeːɡnən]"], "enwikt": ["/bəˈɡeː.ɡnən/", "/bəˈɡeːk.nən/", "/beˈɡ̥eːɡ̥nɛn/", "/bəˈɡeːç.nən/"]}
 {"lemma": "begehen", "dewikt": ["[bəˈɡeːən]"], "enwikt": ["/bəˈɡeːən/"]}
 {"lemma": "begeistern", "dewikt": ["[bəˈɡaɪ̯stɐn]"], "enwikt": ["/bəˈɡaɪ̯stɐn/"]}
+{"lemma": "begeistert", "dewikt": ["[bəˈɡaɪ̯stɐt]"], "enwikt": ["/bəˈɡaɪ̯stɐt/"]}
 {"lemma": "beginnen", "dewikt": ["[bəˈɡɪnən]"], "enwikt": ["/bəˈɡɪnən/", "[bəˈɡɪnən]", "[bəˈɡɪnn̩]"]}
 {"lemma": "beglaubigen", "dewikt": ["[bəˈɡlaʊ̯bɪɡn̩]"], "enwikt": ["[bəˈɡlaʊ̯bɪɡn̩]"]}
 {"lemma": "begleichen", "dewikt": ["[bəˈɡlaɪ̯çn̩]"], "enwikt": ["[bəˈɡlaɪ̯çn̩]"]}
@@ -2377,6 +2401,7 @@
 {"lemma": "begraben", "dewikt": ["[bəˈɡʁaːbn̩]"], "enwikt": ["/bəˈɡʁaːbm̩/", "/bəˈɡʁaːbən/"]}
 {"lemma": "begreifen", "dewikt": ["[bəˈɡʁaɪ̯fn̩]"], "enwikt": ["/bəˈɡʁaɪ̯fən/", "[-fən]", "[-fn̩]", "[-fɱ̩]"]}
 {"lemma": "begründen", "dewikt": ["[bəˈɡʁʏndn̩]"], "enwikt": ["[bəˈɡʁʏn(d)n̩]", "[bəˈɡʁʏnd(ə)n]"]}
+{"lemma": "begründet", "dewikt": ["[bəˈɡʁʏndət]"], "enwikt": ["[bəˈɡʁʏndət]"]}
 {"lemma": "begrüßen", "dewikt": ["[bəˈɡʁyːsn̩]"], "enwikt": ["/bəˈɡʁyːsən/", "[bəˈɡʁyːsn̩]"]}
 {"lemma": "behalten", "dewikt": ["[bəˈhaltn̩]"], "enwikt": ["[bəˈhaltn̩]", "[bəˈhaltən]", "[b̥eˈhaltn̩]", "[-haltɛn]"]}
 {"lemma": "behandeln", "dewikt": ["[bəˈhandl̩n]"], "enwikt": ["[bəˈhandl̩n]", "[bəˈhandəln]"]}
@@ -2389,12 +2414,14 @@
 {"lemma": "beitragen", "dewikt": ["[ˈbaɪ̯ˌtʁaːɡn̩]", "[ˈbaɪ̯ˌtʁaːɡŋ̩]"], "enwikt": ["[ˈbaɪ̯tʁaːɡŋ̩]", "[ˈbaɪ̯tʁaːɡən]"]}
 {"lemma": "beitreten", "dewikt": ["[ˈbaɪ̯ˌtʁeːtn̩]"], "enwikt": ["/ˈbaɪ̯ˌtʁeːtən/", "[ˈbaɪ̯ˌtʁeːtn̩]"]}
 {"lemma": "beißen", "dewikt": ["[ˈbaɪ̯sn̩]"], "enwikt": ["/ˈbaɪ̯sən/", "[ˈbäe̯sn̩]"]}
+{"lemma": "bekannt", "dewikt": ["[bəˈkant]"], "enwikt": ["/bəˈkant/"]}
 {"lemma": "bekanntgeben", "dewikt": ["[bəˈkantˌɡeːbn̩]"], "enwikt": ["[bəˈkantˌɡeːbn̩]"]}
 {"lemma": "beklagen", "dewikt": ["[bəˈklaːɡn̩]"], "enwikt": ["/bəˈklaːɡən/", "[bəˈklaːɡn̩]"]}
 {"lemma": "bekommen", "dewikt": ["[bəˈkɔmən]"], "enwikt": ["/bəˈkɔmən/"]}
 {"lemma": "belaufen", "dewikt": ["[bəˈlaʊ̯fn̩]"], "enwikt": ["[bəˈlaufən]", "[-fɱ̩]"]}
 {"lemma": "belegen", "dewikt": ["[bəˈleːɡn̩]"], "enwikt": ["/bəˈleːɡən/", "[-ɡŋ̩]"]}
 {"lemma": "beleidigen", "dewikt": ["[bəˈlaɪ̯dɪɡn̩]"], "enwikt": []}
+{"lemma": "beliebt", "dewikt": ["[bəˈliːpt]"], "enwikt": ["/bəˈliːpt/"]}
 {"lemma": "bellen", "dewikt": ["[ˈbɛlən]"], "enwikt": ["/ˈbɛlən/", "/ˈbɛl̩n/", "/ˈb̥ɛlɛn/", "/ˈb̥ɛl̩n/"]}
 {"lemma": "belästigen", "dewikt": ["[bəˈlɛstɪɡn̩]"], "enwikt": ["/bəˈlɛstɪɡn̩/"]}
 {"lemma": "belügen", "dewikt": ["[bəˈlyːɡn̩]"], "enwikt": ["[bəˈlyːɡn̩]"]}
@@ -2406,10 +2433,13 @@
 {"lemma": "beneiden", "dewikt": ["[bəˈnaɪ̯dn̩]", "[be̝ˈnaɪ̯de̝n]"], "enwikt": ["/bəˈnaɪ̯dən/"]}
 {"lemma": "benennen", "dewikt": ["[bəˈnɛnən]"], "enwikt": ["/bəˈnɛnən/"]}
 {"lemma": "benutzen", "dewikt": ["[bəˈnʊt͡sn̩]"], "enwikt": ["[bəˈnʊtsn̩]", "[bəˈnʊtsən]"]}
+{"lemma": "benutzerfreundlich", "dewikt": ["[bəˈnʊt͡sɐˌfʁɔɪ̯ntlɪç]"], "enwikt": []}
 {"lemma": "benötigen", "dewikt": ["[bəˈnøːtɪɡn̩]"], "enwikt": ["/bəˈnøːtɪɡən/", "[bəˈnøːtʰɪɡŋ̍]", "/b̥eˈnøːtɪɡ̊ɛn/", "[-ɪɡ̊ŋ̍]"]}
 {"lemma": "beobachten", "dewikt": ["[bəˈʔoːbaxtn̩]"], "enwikt": ["/bəˈoːbaxtən/", "[bəˈʔoː.baχ.tn̩]", "/bəˈoːpˌaxtən/", "[bəˈʔoːpˌʔaχ.tn̩]"]}
+{"lemma": "bequem", "dewikt": ["[bəˈkveːm]"], "enwikt": ["/bəˈkveːm/", "[bəˈkʋeːm]"]}
 {"lemma": "beraten", "dewikt": ["[bəˈʁaːtn̩]"], "enwikt": ["[bəˈʁaːtn̩]", "[bəˈʁaːtən]"]}
 {"lemma": "berechnen", "dewikt": ["[bəˈʁɛçnən]"], "enwikt": ["/bəˈrɛçnən/", "[bəˈʁɛçnn̩]"]}
+{"lemma": "berechtigt", "dewikt": ["[bəˈʁɛçtɪçt]", "[bəˈʁɛçtɪkt]"], "enwikt": ["[bəˈʁɛçtɪçt]", "[bəˈʁɛçtɪkt]", "/b̥eˈʁɛçtɪkt/"]}
 {"lemma": "bereden", "dewikt": ["[bəˈʁeːdn̩]"], "enwikt": ["[bəˈʁeːdn̩]"]}
 {"lemma": "bereisen", "dewikt": ["[bəˈʁaɪ̯zn̩]"], "enwikt": ["/bəˈʁaɪ̯zn̩/", "/bəˈʁaɪ̯zən̩/", "/ˈbeˌʁaɪ̯sn̩/", "/ˈbeˌʁaɪ̯sɛn/", "[-ʁaɛ̯-]"]}
 {"lemma": "bereiten", "dewikt": ["[bəˈʁaɪ̯tn̩]"], "enwikt": ["/bəˈʁaɪ̯tn̩/", "/bəˈʁaɪ̯tən/"]}
@@ -2418,9 +2448,11 @@
 {"lemma": "berichten", "dewikt": ["[bəˈʁɪçtn̩]"], "enwikt": ["/bəˈʁɪçtən/", "[bəˈʁɪçtn̩]"]}
 {"lemma": "berichtigen", "dewikt": ["[bəˈʁɪçtɪɡn̩]"], "enwikt": ["/bəˈʁɪçtɪɡən/"]}
 {"lemma": "bersten", "dewikt": ["[ˈbɛʁstn̩]"], "enwikt": ["/ˈbɛʁstən/", "[ˈbɛʁstən]", "[ˈbɛɐ̯-]", "[-stn̩]"]}
+{"lemma": "beruflich", "dewikt": ["[bəˈʁuːflɪç]"], "enwikt": []}
 {"lemma": "beruhen", "dewikt": ["[bəˈʁuːən]"], "enwikt": ["/bəˈʁuːən/"]}
 {"lemma": "beruhigen", "dewikt": ["[bəˈʁuːɪɡn̩]"], "enwikt": ["/bəˈʁuːiɡən/", "[bəˈʁuːiɡŋ]"]}
 {"lemma": "berücksichtigen", "dewikt": ["[bəˈʁʏkˌzɪçtɪɡn̩]"], "enwikt": ["[bəˈʁʏkzɪçtɪɡn̩]", "[bəˈʁʏkzɪçtɪɡŋ̩]"]}
+{"lemma": "berühmt", "dewikt": ["[bəˈʁyːmt]"], "enwikt": ["[bəˈʁyːmtʰ]", "[beˈʁyːmptʰ]"]}
 {"lemma": "berühren", "dewikt": ["[bəˈʁyːʁən]"], "enwikt": ["/bəˈryːrən/", "[bəˈʁyːʁən]", "[bəˈʁyː.ɐn]", "[bəˈʁyɐ̯n]"]}
 {"lemma": "besagen", "dewikt": ["[bəˈzaːɡn̩]"], "enwikt": ["/bəˈzaːɡən/"]}
 {"lemma": "besaufen", "dewikt": ["[bəˈzaʊ̯fn̩]"], "enwikt": ["/bəˈzaʊ̯fn̩/", "/b̥eˈsaɔ̯fn̩/"]}
@@ -2434,16 +2466,19 @@
 {"lemma": "beschützen", "dewikt": ["[bəˈʃʏt͡sn̩]"], "enwikt": ["[bəˈʃʏt͡sn̩]"]}
 {"lemma": "beseitigen", "dewikt": ["[bəˈzaɪ̯tɪɡn̩]"], "enwikt": ["/bəˈzaɪ̯tɪɡn̩/ [bəˈzaɪ̯tɪɡŋ̩]"]}
 {"lemma": "besetzen", "dewikt": ["[bəˈzɛt͡sn̩]"], "enwikt": ["/bəˈzɛtsən/", "[bəˈzɛtsn̩]", "/b̥eˈsɛtsɛn/", "[b̥eˈsɛtsn̩]"]}
+{"lemma": "besetzt", "dewikt": ["[bəˈzɛt͡st]"], "enwikt": ["[bəˈzɛtst]"]}
 {"lemma": "besichtigen", "dewikt": ["[bəˈzɪçtɪɡn̩]"], "enwikt": ["/bəˈzɪçtɪɡən/"]}
 {"lemma": "besiegen", "dewikt": ["[bəˈziːɡn̩]"], "enwikt": ["/bəˈziːɡən/"]}
 {"lemma": "besitzen", "dewikt": ["[bəˈzɪt͡sn̩]"], "enwikt": ["/bəˈzɪtsən/", "[bəˈzɪtsn̩]", "/beˈsitsɛn/", "[beˈsitsn̩]", "[b̥e-]"]}
 {"lemma": "besorgen", "dewikt": ["[bəˈzɔʁɡn̩]"], "enwikt": ["/bəˈzɔrɡən/", "[bəˈzɔɐ̯.ɡŋ̍]", "[-ˈzɔʁ-]", "[-ɡ(ə)n]", "[b̥eˈsɔɐ̯.ɡ̊ŋ̍]", "[-ˈsɔr-]", "[-ɡ̊ɛn]"]}
+{"lemma": "besorgt", "dewikt": ["[bəˈzɔʁkt]"], "enwikt": ["/bəˈzɔʁkt/"]}
 {"lemma": "besprechen", "dewikt": ["[bəˈʃpʁɛçn̩]"], "enwikt": ["/bəˈʃpʁɛçən/", "[bəˌʃpʁɛçn̩]"]}
 {"lemma": "bestechen", "dewikt": ["[bəˈʃtɛçn̩]"], "enwikt": ["/bəˈʃtɛçən/"]}
 {"lemma": "bestehen", "dewikt": ["[bəˈʃteːən]"], "enwikt": ["/bəˈʃteːən/"]}
 {"lemma": "besteigen", "dewikt": ["[bəˈʃtaɪ̯ɡn̩]"], "enwikt": ["/bəˈʃtaɪ̯ɡən/", "[bəˈʃtaɪ̯ɡŋ̍]"]}
 {"lemma": "bestellen", "dewikt": ["[bəˈʃtɛlən]"], "enwikt": ["/bəˈʃtɛlən/", "[bəˈʃtɛlən]", "[-ˈʃtɛl̩n]"]}
 {"lemma": "bestimmen", "dewikt": ["[bəˈʃtɪmən]"], "enwikt": ["/bəˈʃtɪmən/", "[bəˈʃtɪmn̩]"]}
+{"lemma": "bestimmt", "dewikt": ["[bəˈʃtɪmt]"], "enwikt": ["[bəˈʃtɪmt]"]}
 {"lemma": "bestrafen", "dewikt": ["[bəˈʃtʁaːfn̩]"], "enwikt": ["/bəˈʃtʁaːfən/"]}
 {"lemma": "bestreiten", "dewikt": ["[bəˈʃtʁaɪ̯tn̩]"], "enwikt": ["[bəˈʃtʁaɪtn̩]"]}
 {"lemma": "bestätigen", "dewikt": ["[bəˈʃtɛːtɪɡn̩]"], "enwikt": ["/bəˈʃtɛːtɪɡən/", "[bəˈʃtɛːtɪɡŋ̍]", "/bəˈʃteːtɪɡən/", "[bəˈʃteːtɪɡŋ̍]"]}
@@ -2458,6 +2493,7 @@
 {"lemma": "betreten", "dewikt": ["[bəˈtʁeːtn̩]"], "enwikt": ["/bəˈtʁeːtən/", "[bəˈtʁeː.tn̩]"]}
 {"lemma": "betreuen", "dewikt": ["[bəˈtʁɔɪ̯ən]"], "enwikt": ["/bəˈtʁɔɪ̯ən/"]}
 {"lemma": "betrinken", "dewikt": ["[bəˈtʁɪŋkn̩]", "[bəˈtʁɪŋkŋ̍]"], "enwikt": ["/bəˈtʁɪŋkŋ̩/", "/bəˈtʁɪŋkən/"]}
+{"lemma": "betrunken", "dewikt": ["[bəˈtʁʊŋkn̩]", "[bəˈtʁʊŋkŋ̍]"], "enwikt": ["/bəˈtʁʊŋkŋ̩/", "/bəˈtʁʊŋkən/"]}
 {"lemma": "betrügen", "dewikt": ["[bəˈtʁyːɡn̩]"], "enwikt": ["/bəˈtryːɡən/", "[bəˈtʁyː.ɡŋ̍]", "[-ɡən]"]}
 {"lemma": "betätigen", "dewikt": ["[bəˈtɛːtɪɡn̩]"], "enwikt": ["/bəˈtɛːtɪɡən/", "/bəˈteːtɪɡən/"]}
 {"lemma": "beugen", "dewikt": ["[ˈbɔɪ̯ɡn̩]", "[ˈbɔɪ̯ɡŋ̩]"], "enwikt": ["/ˈbɔʏ̯ɡən/"]}
@@ -2472,7 +2508,10 @@
 {"lemma": "bewerkstelligen", "dewikt": ["[bəˈvɛʁkʃtɛliɡn̩]"], "enwikt": ["[bəˈvɛʁkʃtɛliɡn̩]", "/bəˈvɛʁkʃtɛliɡən/"]}
 {"lemma": "bewirken", "dewikt": ["[bəˈvɪʁkn̩]", "[bəˈvɪʁkŋ̩]"], "enwikt": ["/bəˈvɪʁkən/", "[bəˈvɪʁkŋ̩]"]}
 {"lemma": "bewundern", "dewikt": ["[bəˈvʊndɐn]"], "enwikt": ["/bəˈvʊndɐn/"]}
+{"lemma": "bewusstlos", "dewikt": ["[bəˈvʊstloːs]"], "enwikt": ["/bəˈvʊstloːs/"]}
 {"lemma": "bewältigen", "dewikt": ["[bəˈvɛltɪɡn̩]"], "enwikt": ["/bəˈvɛlˌtɪɡn̩/"]}
+{"lemma": "bewölkt", "dewikt": ["[bəˈvœlkt]"], "enwikt": ["[bəˈvœlkt]"]}
+{"lemma": "bezahlbar", "dewikt": ["[bəˈt͡saːlbaːɐ̯]"], "enwikt": []}
 {"lemma": "bezahlen", "dewikt": ["[bəˈt͡saːlən]"], "enwikt": ["/bəˈtsaːlən/", "[bəˈt͡saː.lən]", "[-l̩n]", "[b̥e-]", "[-lɛn]"]}
 {"lemma": "bezeichnen", "dewikt": ["[bəˈt͡saɪ̯çnən]"], "enwikt": ["/bəˈtsaɪ̯çnən/"]}
 {"lemma": "bezichtigen", "dewikt": ["[bəˈt͡sɪçtɪɡn̩]"], "enwikt": ["/bəˈtsɪçtɪɡən/", "[bəˈt͡sɪç.tɪ.ɡŋ̍]", "[-ɡ(ə)n]"]}
@@ -2481,14 +2520,19 @@
 {"lemma": "biegen", "dewikt": ["[ˈbiːɡn̩]", "[ˈbiːɡŋ̍]"], "enwikt": ["/ˈbiːɡən/"]}
 {"lemma": "bieten", "dewikt": ["[ˈbiːtn̩]"], "enwikt": ["/ˈbiːtən/"]}
 {"lemma": "bilden", "dewikt": ["[ˈbɪldn̩]"], "enwikt": ["/ˈbɪldən/", "[ˈbɪldn̩]"]}
+{"lemma": "billig", "dewikt": ["[ˈbɪlɪç]", "[ˈbɪlɪk]"], "enwikt": ["[ˈbɪlɪç]", "[ˈbɪlɪkʰ]"]}
 {"lemma": "binden", "dewikt": ["[ˈbɪndn̩]"], "enwikt": ["/ˈbɪndən/", "[ˈbɪn.dn̩]", "[-dən]"]}
+{"lemma": "biologisch", "dewikt": ["[bioˈloːɡɪʃ]"], "enwikt": ["/ˌbioˈloːɡɪʃ/"]}
 {"lemma": "bitten", "dewikt": ["[ˈbɪtn̩]"], "enwikt": ["/ˈbɪtn̩/", "/ˈbɪtən/"]}
+{"lemma": "bitter", "dewikt": ["[ˈbɪtɐ]"], "enwikt": ["/ˈbɪ.tɐ/"]}
 {"lemma": "blasen", "dewikt": ["[ˈblaːzn̩]"], "enwikt": ["/ˈblaːzən/", "[ˈblaːzn̩]"]}
+{"lemma": "blau", "dewikt": ["[blaʊ̯]"], "enwikt": ["/blaʊ̯/"]}
 {"lemma": "bleiben", "dewikt": ["[ˈblaɪ̯bn̩]", "[ˈblaɪ̯bm̩]"], "enwikt": ["/ˈblaɪ̯bən/", "[ˈblaɪ̯bən]", "[ˈblaɪ̯bm̩]"]}
 {"lemma": "blenden", "dewikt": ["[ˈblɛndn̩]"], "enwikt": ["/ˈblɛndən/", "[ˈblɛndn̩]"]}
 {"lemma": "blicken", "dewikt": ["[ˈblɪkn̩]"], "enwikt": ["[ˈblɪkŋ̩]"]}
 {"lemma": "blinken", "dewikt": ["[ˈblɪŋkn̩]"], "enwikt": ["/ˈblɪŋkən/", "[ˈblɪŋkən]", "[ˈblɪŋkŋ̩]"]}
 {"lemma": "blockieren", "dewikt": ["[blɔˈkiːʁən]"], "enwikt": ["[blɔˈkiːrən]"]}
+{"lemma": "blond", "dewikt": ["[blɔnt]"], "enwikt": ["/blɔnt/"]}
 {"lemma": "bluten", "dewikt": ["[ˈbluːtn̩]"], "enwikt": ["/ˈbluːtən/", "[ˈbluːtn̩]"]}
 {"lemma": "blühen", "dewikt": ["[ˈblyːən]", "[blyːn]"], "enwikt": ["/ˈblyːən/", "/ˈblyːn/"]}
 {"lemma": "bohren", "dewikt": ["[ˈboːʁən]"], "enwikt": ["/ˈboːrən/", "[ˈboːʁən]", "[ˈboː.ɐn]", "[boːɐ̯n]", "[bɔɐ̯n]"]}
@@ -2496,19 +2540,29 @@
 {"lemma": "boxen", "dewikt": ["[ˈbɔksn̩]"], "enwikt": ["/ˈbɔksn̩/", "/ˈbɔksən/"]}
 {"lemma": "braten", "dewikt": ["[ˈbʁaːtn̩]"], "enwikt": ["/ˈbʁaːtən/", "[ˈbʁäːtən]", "[ˈbʁäːtn̩]"]}
 {"lemma": "brauchen", "dewikt": ["[ˈbʁaʊ̯xn̩]"], "enwikt": ["/ˈbʁaʊ̯xən/", "/ˈbʁaʊ̯xn̩/"]}
+{"lemma": "braun", "dewikt": ["[bʁaʊ̯n]"], "enwikt": ["/bʁaʊ̯n/"]}
+{"lemma": "brav", "dewikt": ["[bʁaːf]"], "enwikt": ["/bʁaːf/"]}
 {"lemma": "brechen", "dewikt": ["[ˈbʁɛçn̩]"], "enwikt": ["/ˈbʁɛçən/", "[ˈbʁɛçn̩]", "[ˈbʁɛxn̩]"]}
+{"lemma": "breit", "dewikt": ["[bʁaɪ̯t]"], "enwikt": ["/bʁaɪ̯t/"]}
 {"lemma": "bremsen", "dewikt": ["[ˈbʁɛmzn̩]"], "enwikt": ["/ˈbʁɛmzən/"]}
+{"lemma": "brennbar", "dewikt": ["[ˈbʁɛnbaːɐ̯]"], "enwikt": ["/ˈbʁɛnbaːɐ̯/"]}
 {"lemma": "brennen", "dewikt": ["[ˈbʁɛnən]"], "enwikt": ["/ˈbʁɛnən/"]}
 {"lemma": "bringen", "dewikt": ["[ˈbʁɪŋən]"], "enwikt": ["/ˈbrɪŋən/", "[bʁɪŋən]", "[b̥ʁɪŋŋ̍]", "[b̥riŋ(ː)ən]", "[b̥riŋ(ː)ɛn]"]}
+{"lemma": "britisch", "dewikt": ["[ˈbʁɪtɪʃ]", "[ˈbʁiːtɪʃ]"], "enwikt": ["/ˈbʁɪtɪʃ/", "/ˈbʁiːtɪʃ/"]}
 {"lemma": "buchen", "dewikt": ["[ˈbuːxn̩]"], "enwikt": []}
 {"lemma": "buchstabieren", "dewikt": ["[ˌbuːxʃtaˈbiːʁən]"], "enwikt": ["/ˌbuːx.ʃtaˈbiː.rən/"]}
+{"lemma": "bunt", "dewikt": ["[bʊnt]"], "enwikt": ["/bʊnt/"]}
+{"lemma": "böse", "dewikt": ["[ˈbøːzə]"], "enwikt": ["/ˈbøːzə/"]}
 {"lemma": "bügeln", "dewikt": ["[ˈbyːɡl̩n]"], "enwikt": ["/ˈbyːɡəln/", "[ˈbyː.ɡl̩n]"]}
 {"lemma": "bürsten", "dewikt": ["[ˈbʏʁstn̩]"], "enwikt": ["/ˈbʏʁstən/"]}
 {"lemma": "chatten", "dewikt": ["[ˈt͡ʃɛtn̩]", "[ˈt͡ʃætn̩]"], "enwikt": ["/ˈtʃɛtn̩/"]}
+{"lemma": "chinesisch", "dewikt": ["[çiˈneːzɪʃ]", "[ˈʃiˈneːzɪʃ]", "[ˈkiˈneːzɪʃ]"], "enwikt": ["/çi.ˈneː.zɪʃ/"]}
+{"lemma": "chronisch", "dewikt": ["[ˈkʁoːnɪʃ]"], "enwikt": ["/ˈkʁoːnɪʃ/"]}
 {"lemma": "dabeihaben", "dewikt": ["[daˈbaɪ̯ˌhaːbn̩]"], "enwikt": ["/daˈbaɪ̯ˌhaːbn̩/"]}
 {"lemma": "dableiben", "dewikt": ["[ˈdaːˌblaɪ̯bn̩]"], "enwikt": ["/ˈdaːˌblaɪ̯bn̩/"]}
 {"lemma": "dahinterkommen", "dewikt": ["[daˈhɪntɐˌkɔmən]"], "enwikt": ["/daˈhɪntɐˌkɔmən/"]}
 {"lemma": "dalassen", "dewikt": ["[ˈdaːˌlasn̩]"], "enwikt": ["[ˈdaːˌlasn̩]"]}
+{"lemma": "dankbar", "dewikt": ["[ˈdaŋkbaːɐ̯]"], "enwikt": []}
 {"lemma": "danken", "dewikt": ["[ˈdaŋkn̩]", "[ˈdaŋkŋ̍]"], "enwikt": ["[ˈdaŋkn̩]", "[ˈdaŋkŋ̩]", "[ˈdaŋkən]"]}
 {"lemma": "darstellen", "dewikt": ["[ˈdaːɐ̯ˌʃtɛlən]"], "enwikt": ["/ˈdaːʁˌʃtɛlən/", "[ˈdaːɐ̯ˌʃtɛln]"]}
 {"lemma": "dasitzen", "dewikt": ["[ˈdaːˌzɪt͡sn̩]"], "enwikt": ["/ˈdaːˌzɪ̯t͡sn̩/"]}
@@ -2518,25 +2572,37 @@
 {"lemma": "davonlaufen", "dewikt": ["[daˈfɔnˌlaʊ̯fn̩]"], "enwikt": ["/daˈfɔnˌlaʊ̯fɱ̩/", "/daˈfɔnˌlaʊ̯fən/"]}
 {"lemma": "dazugeben", "dewikt": ["[daˈt͡suːˌɡeːbn̩]"], "enwikt": ["/daˈt͡suːˌɡeːbn̩/"]}
 {"lemma": "decken", "dewikt": ["[ˈdɛkn̩]"], "enwikt": ["/ˈdɛkən/", "[-kən]", "[-kŋ̩]"]}
+{"lemma": "defekt", "dewikt": ["[deˈfɛkt]"], "enwikt": ["/deˈfɛkt/"]}
 {"lemma": "dehnen", "dewikt": ["[ˈdeːnən]"], "enwikt": ["/ˈdeːnən/", "[ˈdeː.nən]", "[ˈdeː.nn̩]"]}
 {"lemma": "dekorieren", "dewikt": ["[dekoˈʁiːʁən]"], "enwikt": []}
+{"lemma": "demokratisch", "dewikt": ["[demoˈkʁaːtɪʃ]"], "enwikt": ["/demoˈkʁaːtɪʃ/"]}
 {"lemma": "demonstrieren", "dewikt": ["[demɔnˈstʁiːʁən]"], "enwikt": []}
 {"lemma": "demontieren", "dewikt": ["[demɔnˈtiːʁən]"], "enwikt": ["/demɔnˈtiːrən/"]}
 {"lemma": "demütigen", "dewikt": ["[ˈdeːˌmyːtɪɡn̩]"], "enwikt": ["/ˈdeːmytiɡən/"]}
 {"lemma": "denken", "dewikt": ["[ˈdɛŋkn̩]"], "enwikt": ["/ˈdɛŋkən/", "[ˈdɛŋkən]", "[ˈdɛŋʔŋ̍]"]}
 {"lemma": "deprimieren", "dewikt": ["[depʁiˈmiːʁən]"], "enwikt": []}
+{"lemma": "deutlich", "dewikt": ["[ˈdɔɪ̯tlɪç]"], "enwikt": []}
+{"lemma": "deutsch", "dewikt": ["[dɔɪ̯t͡ʃ]"], "enwikt": ["/dɔʏ̯t͡ʃ/"]}
+{"lemma": "dicht", "dewikt": ["[dɪçt]"], "enwikt": ["/dɪçt/"]}
+{"lemma": "dick", "dewikt": ["[dɪk]"], "enwikt": ["/dɪk/"]}
 {"lemma": "dienen", "dewikt": ["[ˈdiːnən]"], "enwikt": ["[ˈdiːnən]"]}
+{"lemma": "digital", "dewikt": ["[diɡiˈtaːl]"], "enwikt": ["/diɡiˈtaːl/"]}
 {"lemma": "dingen", "dewikt": ["[ˈdɪŋən]"], "enwikt": ["/ˈdɪŋən/", "[ˈdɪŋən]", "[ˈdɪŋŋ̩]"]}
+{"lemma": "direkt", "dewikt": ["[diˈʁɛkt]"], "enwikt": ["/diˈʁɛkt/", "/ˈdɪʁɛkt/"]}
 {"lemma": "diskutieren", "dewikt": ["[dɪskuˈtiːʁən]"], "enwikt": ["/dɪskuˈtiːʁən/"]}
 {"lemma": "dolmetschen", "dewikt": ["[ˈdɔlmɛt͡ʃn̩]"], "enwikt": ["/ˈdɔlmɛtʃən/"]}
+{"lemma": "doppelt", "dewikt": ["[ˈdɔpl̩t]"], "enwikt": ["/ˈdɔpəlt/"]}
 {"lemma": "drehen", "dewikt": ["[ˈdʁeːən]"], "enwikt": ["/ˈdʁeː(ə)n/", "[ˈdʁeː.ən]", "[ˈdʁe.n̩]", "[dʁeːn]", "/ˈdʁeːhən/"]}
 {"lemma": "dreschen", "dewikt": ["[ˈdʁɛʃn̩]"], "enwikt": []}
 {"lemma": "dringen", "dewikt": ["[ˈdʁɪŋən]"], "enwikt": ["/ˈdʁɪŋən/"]}
+{"lemma": "dringend", "dewikt": ["[ˈdʁɪŋənt]"], "enwikt": ["/ˈdrɪŋənt/"]}
 {"lemma": "drohen", "dewikt": ["[ˈdʁoːən]"], "enwikt": ["/ˈdʁoːən/"]}
 {"lemma": "drucken", "dewikt": ["[ˈdʁʊkn̩]", "[ˈdʁʊkŋ̍]"], "enwikt": ["/ˈdrʊkən/", "[ˈdʁʊ.kŋ̍]", "[-kən]"]}
 {"lemma": "drängen", "dewikt": ["[ˈdʁɛŋən]"], "enwikt": ["/ˈdʁɛŋən/"]}
 {"lemma": "drücken", "dewikt": ["[ˈdʁʏkn̩]", "[ˈdʁʏkŋ̩]"], "enwikt": ["/ˈdʁʏkən/", "[ˈdʁʏ.kŋ̍]", "[-k(ə)n]"]}
 {"lemma": "duften", "dewikt": ["[ˈdʊftn̩]"], "enwikt": []}
+{"lemma": "dumm", "dewikt": ["[dʊm]"], "enwikt": ["/dʊm/"]}
+{"lemma": "dunkel", "dewikt": ["[ˈdʊŋkl̩]"], "enwikt": ["/ˈdʊŋkəl/", "[ˈdʊŋkəl]", "[ˈdʊŋkl̩]"]}
 {"lemma": "durchdrehen", "dewikt": ["[ˈdʊʁçˌdʁeːən]"], "enwikt": ["[ˈdʊʁçˌdʁeːən]"]}
 {"lemma": "durchfallen", "dewikt": ["[ˈdʊʁçˌfalən]", "[ˌdʊʁçˈfalən]"], "enwikt": ["/ˈdʊʁçfalən/", "[-ln̩]", "[-ln]", "[dʊɐ̯ç-]", "[dʊəç-]", "[dʊɪ̯ç-]", "[dʊɐ̯x-]", "[dʊəx-]", "/dʊʁçˈfalən/"]}
 {"lemma": "durchführen", "dewikt": ["[ˈdʊʁçˌfyːʁən]"], "enwikt": ["[ˈdʊʁçˌfyːʁən]"]}
@@ -2547,12 +2613,20 @@
 {"lemma": "durchmachen", "dewikt": ["[ˈdʊʁçˌmaxn̩]"], "enwikt": ["/ˈdʊʁçˌmaχn̩/"]}
 {"lemma": "durchqueren", "dewikt": ["[dʊʁçˈkveːʁən]"], "enwikt": ["/dʊʁçˈkveːʁən/", "[dʊɐ̯çˈkʰveːɐ̯n]"]}
 {"lemma": "durchschneiden", "dewikt": ["[ˌdʊʁçˈʃnaɪ̯dn̩]", "[ˈdʊʁçˌʃnaɪ̯dn̩]"], "enwikt": ["/ˈdʊrçʃnaɪ̯dn̩/", "/dʊrçˈʃnaɪ̯dn̩/"]}
+{"lemma": "durchschnittlich", "dewikt": ["[ˈdʊʁçˌʃnɪtlɪç]"], "enwikt": ["/ˈdʊɐ̯(ç)ʃnɪtlɪç/"]}
 {"lemma": "durchsetzen", "dewikt": ["[ˈdʊʁçˌzɛt͡sn̩]", "[dʊʁçˈzɛt͡sn̩]"], "enwikt": ["/ˈdʊrçˌzɛtsən/", "[ˈdʊʁçˌzɛt͡sən]", "[ˈdʊɐ̯ç-]", "[-ˌzɛt͡sn̩]", "/ˌdʊrçˈzɛtsən/", "[ˌdʊʁçˈzɛt͡sən]", "[ˌdʊɐ̯ç-]", "[-ˈzɛt͡sn̩]"]}
 {"lemma": "durchsuchen", "dewikt": ["[dʊʁçˈzuːxn̩]"], "enwikt": ["/dʊʁçˈzuːχən/", "[dʊɐ̯çˈzuːχn̩]"]}
 {"lemma": "duschen", "dewikt": ["[ˈduːʃn̩]", "[ˈdʊʃn̩]"], "enwikt": ["/ˈduːʃən/", "/ˈdʊʃən/"]}
 {"lemma": "duzen", "dewikt": ["[ˈduːt͡sn̩]"], "enwikt": ["/ˈduːtsn̩/", "/ˈduːtsən/"]}
+{"lemma": "dünn", "dewikt": ["[dʏn]"], "enwikt": ["/dʏn/"]}
 {"lemma": "dürfen", "dewikt": ["[ˈdʏʁfn̩]"], "enwikt": ["/ˈdʏrfən/", "[ˈdʏʁf(ə)n]", "[ˈdʏɐ̯f(ə)n]", "[ˈd̥ʏrfən]", "[ˈd̥ʏrfɛn]", "[ˈd̥ʏɐ̯fn̩]"]}
+{"lemma": "echt", "dewikt": ["[ɛçt]"], "enwikt": ["/ɛçt/", "[ʔɛçt]"]}
+{"lemma": "egoistisch", "dewikt": ["[eɡoˈɪstɪʃ]", "[eɡoˈʔɪstɪʃ]"], "enwikt": ["[eɡoˈɪstɪʃ]"]}
 {"lemma": "ehren", "dewikt": ["[ˈeːʁən]"], "enwikt": ["/ˈeːʁən/"]}
+{"lemma": "ehrgeizig", "dewikt": ["[ˈeːɐ̯ˌɡaɪ̯t͡sɪç]", "[ˈeːɐ̯ˌɡaɪ̯t͡sɪk]"], "enwikt": ["/ˈeːɐ̯ˌɡaɪ̯t͡sɪç/", "/ˈeːɐ̯ˌɡaɪ̯t͡sɪk/"]}
+{"lemma": "ehrlich", "dewikt": ["[ˈeːɐ̯lɪç]"], "enwikt": ["/ˈeːrlɪç/", "[ˈʔeːɐ̯.lɪç]", "[ˈʔɛɐ̯.lɪç]"]}
+{"lemma": "eifersüchtig", "dewikt": ["[ˈaɪ̯fɐˌzʏçtɪç]", "[ˈaɪ̯fɐˌzʏçtɪk]"], "enwikt": ["/ˈaɪ̯fɐˌzʏçtɪç/", "/-ˌzʏçtɪk/"]}
+{"lemma": "eigen", "dewikt": ["[ˈaɪ̯ɡn̩]"], "enwikt": ["/ˈaɪ̯ɡən/", "[ˈʔaɪ̯ɡən]", "[ˈʔaɪ̯ɡŋ̍]", "/ˈaɪ̯ɡɛn/", "/ˈaɪ̯ɡŋ̍/", "[ˈaɛ̯-]"]}
 {"lemma": "eignen", "dewikt": ["[ˈaɪ̯ɡnən]"], "enwikt": ["/ˈaɪ̯ɡnən/"]}
 {"lemma": "eilen", "dewikt": ["[ˈaɪ̯lən]"], "enwikt": ["[ˈaɪ̯lən]"]}
 {"lemma": "einatmen", "dewikt": ["[ˈaɪ̯nˌʔaːtmən]"], "enwikt": ["/ˈaɪ̯nˌaːtmən/", "[ˈaɪ̯nˌaːtmən]"]}
@@ -2560,6 +2634,8 @@
 {"lemma": "einbrechen", "dewikt": ["[ˈaɪ̯nˌbʁɛçn̩]"], "enwikt": ["[ˈʔaɪ̯nˌbʁɛçn̩]", "[ˈʔaɪ̯nˌbʁɛçən]"]}
 {"lemma": "einbringen", "dewikt": ["[ˈaɪ̯nˌbʁɪŋən]"], "enwikt": []}
 {"lemma": "einbürgern", "dewikt": ["[ˈaɪ̯nˌbʏʁɡɐn]"], "enwikt": ["/ˈaɪ̯nˌbʏʁɡɐn/"]}
+{"lemma": "eindeutig", "dewikt": ["[ˈaɪ̯nˌdɔɪ̯tɪç]", "[ˈaɪ̯nˌdɔɪ̯tɪk]"], "enwikt": ["[ˈaɪ̯nˌdɔɪ̯tɪç]", "[ˈaɪ̯nˌdɔɪ̯tɪk]"]}
+{"lemma": "einfach", "dewikt": ["[ˈaɪ̯nfax]"], "enwikt": ["/ˈʔaɪ̯nfax/"]}
 {"lemma": "einfallen", "dewikt": ["[ˈaɪ̯nˌfalən]"], "enwikt": ["/ˈaɪ̯nˌfalən/", "[ˈʔaɪ̯nˌfaln̩]"]}
 {"lemma": "einfangen", "dewikt": ["[ˈaɪ̯nˌfaŋən]"], "enwikt": ["/ˈaɪ̯nˌfaŋən/"]}
 {"lemma": "einführen", "dewikt": ["[ˈaɪ̯nˌfyːʁən]"], "enwikt": ["[ˈʔaɪ̯nfyːɐ̯n]", "[ˈʔaɪ̯nfyːʁən]"]}
@@ -2569,6 +2645,7 @@
 {"lemma": "eingießen", "dewikt": ["[ˈaɪ̯nˌɡiːsn̩]"], "enwikt": []}
 {"lemma": "eingreifen", "dewikt": ["[ˈaɪ̯nˌɡʁaɪ̯fn̩]"], "enwikt": ["/ˈaɪ̯nˌɡʁaɪ̯fən/", "[ˈʔaɪ̯nˌɡʁaɪ̯fn̩]"]}
 {"lemma": "einhalten", "dewikt": ["[ˈaɪ̯nˌhaltn̩]"], "enwikt": ["[ˈʔaɪnˌhal.tn̩]"]}
+{"lemma": "einheimisch", "dewikt": ["[ˈaɪ̯nˌhaɪ̯mɪʃ]"], "enwikt": ["/ˈaɪ̯nˌhaɪ̯mɪʃ/"]}
 {"lemma": "einholen", "dewikt": ["[ˈaɪ̯nˌhoːlən]"], "enwikt": ["/ˈʔaɪ̯nhoːln̩/", "/ˈʔaɪ̯nhoːlən/"]}
 {"lemma": "einigen", "dewikt": ["[ˈaɪ̯nɪɡn̩]"], "enwikt": ["[ˈʔaɪ̯nɪɡən]"]}
 {"lemma": "einkaufen", "dewikt": ["[ˈaɪ̯nˌkaʊ̯fn̩]"], "enwikt": ["/ˈaɪ̯nˌkaʊ̯fən/", "[ˈʔaɪ̯nˌkʰaʊ̯fn̩]"]}
@@ -2585,6 +2662,7 @@
 {"lemma": "einreisen", "dewikt": ["[ˈaɪ̯nˌʁaɪ̯zn̩]"], "enwikt": ["[ˈaɪ̯nˌʁaɪ̯zn̩]", "/ˈaɪ̯nˌʁaɪ̯sn̩/", "/ˈaɪ̯nˌʁaɪ̯sɛn/", "[aɛ̯n-]", "[-ʁaɛ̯-]"]}
 {"lemma": "einrichten", "dewikt": ["[ˈaɪ̯nˌʁɪçtn̩]"], "enwikt": ["/ˈaɪ̯nˌʁɪçtn̩/", "/ˈaɪ̯nˌʁɪçtən/"]}
 {"lemma": "einräumen", "dewikt": ["[ˈaɪ̯nˌʁɔɪ̯mən]"], "enwikt": ["[ˈʔaɪnˌʁɔʏmən]"]}
+{"lemma": "einsam", "dewikt": ["[ˈaɪ̯nzaːm]"], "enwikt": ["/ˈaɪ̯nzaːm/", "/ˈaɪ̯nzam/"]}
 {"lemma": "einschalten", "dewikt": ["[ˈaɪ̯nˌʃaltn̩]", "[ˈaɪ̯nˌʃaːltn̩]"], "enwikt": ["/ˈʔaɪ̯nʃaltn̩/", "/ˈʔaɪ̯nʃaltən/"]}
 {"lemma": "einschenken", "dewikt": ["[ˈaɪ̯nˌʃɛŋkn̩]"], "enwikt": []}
 {"lemma": "einschlafen", "dewikt": ["[ˈaɪ̯nˌʃlaːfn̩]"], "enwikt": ["/ˈaɪ̯nˌʃlaːfən/", "[ˈʔaɪ̯nˌʃlaː.fɱ̍]", "[-f(ə)n]"]}
@@ -2601,20 +2679,30 @@
 {"lemma": "eintragen", "dewikt": ["[ˈaɪ̯nˌtʁaːɡn̩]"], "enwikt": ["/ˈaɪ̯nˌtʁaːɡən/", "[ˈʔaɪ̯nˌtʁaːɡŋ̍]"]}
 {"lemma": "eintreffen", "dewikt": ["[ˈaɪ̯nˌtʁɛfn̩]"], "enwikt": ["[ˈʔaɪ̯nˌtʁɛfɱ̩]", "[ˈʔaɪ̯nˌtʁɛfən]"]}
 {"lemma": "eintreten", "dewikt": ["[ˈaɪ̯nˌtʁeːtn̩]"], "enwikt": ["/ˈʔaɪ̯ntʁeːtən/", "[ˈʔaɪ̯ntʰʁeːtən]", "[-eːtn̩]", "[-eːʔn̩]"]}
+{"lemma": "einverstanden", "dewikt": ["[ˈaɪ̯nfɛɐ̯ˌʃtandn̩]"], "enwikt": ["/ˈaɪ̯nfɛʁˌʃtandn̩/"]}
 {"lemma": "einwandern", "dewikt": ["[ˈaɪ̯nˌvandɐn]"], "enwikt": ["/ˈʔaɪ̯nvandɐn/"]}
 {"lemma": "einweisen", "dewikt": ["[ˈaɪ̯nˌvaɪ̯zn̩]"], "enwikt": ["[ˈʔaɪ̯nvaɪ̯zn̩]", "[ˈʔaɪ̯nvaɪ̯zən]"]}
 {"lemma": "einwerfen", "dewikt": ["[ˈaɪ̯nˌvɛʁfn̩]"], "enwikt": ["[ˈʔaɪ̯nˌvɛʁfn̩]"]}
 {"lemma": "einwilligen", "dewikt": ["[ˈaɪ̯nˌvɪlɪɡn̩]"], "enwikt": []}
 {"lemma": "einzahlen", "dewikt": ["[ˈaɪ̯nˌt͡saːlən]"], "enwikt": ["/ˈaɪ̯nˌtsaːlən/"]}
 {"lemma": "einziehen", "dewikt": ["[ˈaɪ̯nˌt͡siːən]"], "enwikt": ["/ˈaɪ̯nˌt͡siːə̯n/", "[ˈʔaɪ̯nˌt͡siːə̯n]", "[ˈʔaɪ̯nˌt͡siːn]"]}
+{"lemma": "einzig", "dewikt": ["[ˈaɪ̯nt͡sɪç]", "[ˈaɪ̯nt͡sɪk]"], "enwikt": ["/ˈaɪ̯nt͡sɪç/", "/ˈaɪ̯nt͡sɪk/"]}
+{"lemma": "einzigartig", "dewikt": ["[ˈaɪ̯nt͡sɪçˌʔaːɐ̯tɪç]", "[ˈaɪ̯nt͡sɪkˌʔaːɐ̯tɪk]"], "enwikt": ["/ˈaɪ̯nt͡sɪçaːrtɪç/", "[ˈʔaɪ̯n.t͡sɪç.ʔaːɐ̯.tʰɪç]", "/ˈaɪ̯nt͡sɪkaːrtɪk/", "[ˈʔaɪ̯n.t͡sɪk.ʔaːɐ̯.tʰɪk]"]}
+{"lemma": "eisig", "dewikt": ["[ˈaɪ̯zɪç]", "[ˈaɪ̯zɪk]", "[ˈaɪ̯z̥ɪɡ̊]"], "enwikt": ["/ˈʔaɪ̯zɪç/", "/ˈʔaɪ̯zɪk/"]}
+{"lemma": "elegant", "dewikt": ["[eleˈɡant]"], "enwikt": ["/eleˈɡant/", "/eləˈɡant/"]}
 {"lemma": "empfangen", "dewikt": ["[ɛmˈp͡faŋən]"], "enwikt": ["/ɛmˈ(p)faŋən/"]}
 {"lemma": "empfehlen", "dewikt": ["[ɛmˈp͡feːlən]"], "enwikt": ["/ʔɛmˈpfeːlən/"]}
 {"lemma": "empfinden", "dewikt": ["[ɛmˈp͡fɪndn̩]"], "enwikt": ["/ɛmˈpfɪndn̩/"]}
+{"lemma": "empfindlich", "dewikt": ["[ɛmˈp͡fɪntlɪç]"], "enwikt": []}
 {"lemma": "enden", "dewikt": ["[ˈɛndn̩]"], "enwikt": ["/ˈɛndən/", "[ˈʔɛndn̩]"]}
+{"lemma": "energisch", "dewikt": ["[eˈnɛʁɡɪʃ]"], "enwikt": ["/eːˈnɛʁɡɪʃ/"]}
+{"lemma": "eng", "dewikt": ["[ɛŋ]"], "enwikt": ["/ɛŋ/"]}
 {"lemma": "engagieren", "dewikt": ["[ɑ̃ɡaˈʒiːʁən]"], "enwikt": ["/ãɡaˈʒiːʁən/"]}
+{"lemma": "englisch", "dewikt": ["[ˈɛŋlɪʃ]"], "enwikt": ["/ˈɛŋ.lɪʃ/"]}
 {"lemma": "entdecken", "dewikt": ["[ɛntˈdɛkn̩]", "[ɛntˈdɛkŋ̩]"], "enwikt": ["/ɛntˈdɛkən/", "[ɛntˈd̥ɛ.kŋ̍]", "[-kən]", "[ɛnˈd̥ɛ.kŋ̍]", "[ɛnˈdɛ.kŋ̍]"]}
 {"lemma": "entfallen", "dewikt": ["[ɛntˈfalən]"], "enwikt": ["[ʔɛntˈfalən]"]}
 {"lemma": "entfernen", "dewikt": ["[ɛntˈfɛʁnən]"], "enwikt": ["/ɛntˈfɛrnən/", "[ʔɛntˈfɛɐ̯nən]", "[-ˈfɛʁnən]", "[-ˈfɛɐ̯nn̩]", "[-ˈfɛʁnn̩]"]}
+{"lemma": "entfernt", "dewikt": ["[ɛntˈfɛʁnt]"], "enwikt": []}
 {"lemma": "entführen", "dewikt": ["[ɛntˈfyːʁən]"], "enwikt": ["/ɛntˈfyːrən/", "[ʔɛntˈfyː.ʁən]", "[-ˈfyː.ɐn]", "[-ˈfy(ː)ɐ̯n]"]}
 {"lemma": "entgehen", "dewikt": ["[ɛntˈɡeːən]"], "enwikt": ["/ɛntˈɡeːən/", "[ʔɛntˈɡeːn]"]}
 {"lemma": "enthalten", "dewikt": ["[ɛntˈhaltn̩]"], "enwikt": ["[ʔɛntˈhal.tn̩]", "[ʔɛntˈhal.tən]"]}
@@ -2631,6 +2719,7 @@
 {"lemma": "entsprechen", "dewikt": ["[ɛntˈʃpʁɛçn̩]"], "enwikt": ["[ʔɛntˈʃpʁɛçən]"]}
 {"lemma": "entstehen", "dewikt": ["[ɛntˈʃteːən]"], "enwikt": ["/ʔɛntˈʃteːən/"]}
 {"lemma": "enttäuschen", "dewikt": ["[ɛntˈtɔɪ̯ʃn̩]"], "enwikt": ["/ɛn(t)ˈtɔʏ̯ʃən/"]}
+{"lemma": "enttäuscht", "dewikt": ["[ɛntˈtɔɪ̯ʃt]"], "enwikt": ["/ɛnˈtɔɪ̯ʃt/"]}
 {"lemma": "entwerfen", "dewikt": ["[ɛntˈvɛʁfn̩]"], "enwikt": ["[ɛntˈvɛʁfn̩]"]}
 {"lemma": "entwerten", "dewikt": ["[ɛntˈveːɐ̯tn̩]"], "enwikt": ["/ɛntˈveːʁtən/", "[ʔɛntˈveːɐ̯tn̩]"]}
 {"lemma": "entwickeln", "dewikt": ["[ɛntˈvɪkl̩n]"], "enwikt": ["/ʔɛntˈvɪkl̩n/", "/ʔɛntˈvɪkəln/"]}
@@ -2643,6 +2732,7 @@
 {"lemma": "ereignen", "dewikt": ["[ɛɐ̯ˈʔaɪ̯ɡnən]", "[ɛˈraɪ̯ɡnən]", "[ɐˈʔaɪ̯çnən]"], "enwikt": ["/ɛʁˈaɪ̯ɡnən/", "[ʔɛɐ̯ˈʔaɪ̯.ɡnən]", "[-ˈʔaɪ̯k.nən]", "[-ˈʔaɪ̯ç.nən]"]}
 {"lemma": "erfahren", "dewikt": ["[ɛɐ̯ˈfaːʁən]"], "enwikt": ["/ʔɛɐ̯ˈfaːɐ̯n/", "/ʔɛɐ̯ˈfaːʁən/"]}
 {"lemma": "erfinden", "dewikt": ["[ɛɐ̯ˈfɪndn̩]"], "enwikt": ["/ɛʁˈfɪndən/", "[ʔɛɐ̯ˈfɪndn̩]"]}
+{"lemma": "erfolgreich", "dewikt": ["[ɛɐ̯ˈfɔlkʁaɪ̯ç]"], "enwikt": []}
 {"lemma": "erfordern", "dewikt": ["[ɛɐ̯ˈfɔʁdɐn]"], "enwikt": []}
 {"lemma": "erforschen", "dewikt": ["[ɛɐ̯ˈfɔʁʃn̩]"], "enwikt": []}
 {"lemma": "erfreuen", "dewikt": ["[ɛɐ̯ˈfʁɔɪ̯ən]"], "enwikt": ["/ɛʁˈfʁɔʏ̯ən/", "[ʔɛɐ̯ˈfʁɔʏ̯n]"]}
@@ -2652,6 +2742,7 @@
 {"lemma": "erhalten", "dewikt": ["[ɛɐ̯ˈhaltn̩]"], "enwikt": ["/ɛʁˈhaltən/", "[ʔɛɐ̯ˈhaltn̩]"]}
 {"lemma": "erheben", "dewikt": ["[ɛɐ̯ˈheːbn̩]", "[ɛɐ̯ˈheːbm̩]"], "enwikt": ["[ʔɛʁˈheːbn̩]"]}
 {"lemma": "erholen", "dewikt": ["[ɛɐ̯ˈhoːlən]"], "enwikt": ["[ʔɛɐ̯ˈhoːln̩]", "[ʔɛɐ̯ˈhoːlən]"]}
+{"lemma": "erholsam", "dewikt": ["[ɛɐ̯ˈhoːlzaːm]"], "enwikt": ["/ɛɐ̯ˈhoːlzaːm/", "/ɛɐ̯ˈhoːlzam/"]}
 {"lemma": "erhöhen", "dewikt": ["[ɛɐ̯ˈhøːən]"], "enwikt": ["/ɛɐ̯ˈhøːən/", "[ʔɛʁˈhøːən]"]}
 {"lemma": "erinnern", "dewikt": ["[ɛɐ̯ˈʔɪnɐn]", "[ɜˈʁɪnɐn]"], "enwikt": ["[ʔɛɐ̯ˈʔɪnɐn]", "[ʔɛɐ̯ˈʁɪnɐn]"]}
 {"lemma": "erkennen", "dewikt": ["[ɛɐ̯ˈkɛnən]"], "enwikt": ["/ɛɐ̯ˈkɛnən/"]}
@@ -2664,6 +2755,7 @@
 {"lemma": "erleben", "dewikt": ["[ɛɐ̯ˈleːbn̩]", "[ɛɐ̯ˈleːbm̩]"], "enwikt": ["/ʔɛɐ̯ˈleːbm̩/", "/ʔɛɐ̯ˈleːbən/"]}
 {"lemma": "erledigen", "dewikt": ["[ɛɐ̯ˈleːdɪɡn̩]"], "enwikt": ["[ʔɛɐ̯ˈleːdɪɡŋ̩]", "[ʔɛɐ̯ˈleːdɪɡən]"]}
 {"lemma": "erlegen", "dewikt": ["[ɛɐ̯ˈleːɡn̩]"], "enwikt": ["/ɛɐ̯ˈleːɡŋ̩/", "/ɛɐ̯ˈleːɡən/"]}
+{"lemma": "erleichtert", "dewikt": ["[ɛɐ̯ˈlaɪ̯çtɐt]"], "enwikt": []}
 {"lemma": "erleiden", "dewikt": ["[ɛɐ̯ˈlaɪ̯dn̩]"], "enwikt": ["[ˌɛɐ̯ˈlaɪ̯.dn̩]"]}
 {"lemma": "erlernen", "dewikt": ["[ɛɐ̯ˈlɛʁnən]"], "enwikt": ["[ɛɐ̯ˈlɛʁnən]"]}
 {"lemma": "erläutern", "dewikt": ["[ɛɐ̯ˈlɔɪ̯tɐn]"], "enwikt": ["/ɛʁˈlɔʏ̯təʁn/", "[ʔɛɐ̯ˈlɔʏ̯tʰɐn]"]}
@@ -2671,6 +2763,7 @@
 {"lemma": "ermutigen", "dewikt": ["[ɛɐ̯ˈmuːtɪɡn̩]"], "enwikt": ["/ɛʁˈmuːtiɡən/", "[ʔɛɐ̯ˈmuːtʰiɡŋ̍]"]}
 {"lemma": "ermöglichen", "dewikt": ["[ɛɐ̯ˈmøːklɪçn̩]"], "enwikt": ["[ɛɐ̯ˈmøːklɪçn̩]"]}
 {"lemma": "ernennen", "dewikt": ["[ɛɐ̯ˈnɛnən]"], "enwikt": ["/ʔɛɐ̯ˈnɛnən/"]}
+{"lemma": "ernst", "dewikt": ["[ɛʁnst]"], "enwikt": ["/ɛʁnst/"]}
 {"lemma": "ernten", "dewikt": ["[ˈɛʁntn̩]"], "enwikt": ["/ˈɛrntən/", "[ˈʔɛʁn.tn̩]", "[ˈʔɛɐ̯n-]", "[-tən]"]}
 {"lemma": "ernähren", "dewikt": ["[ɛɐ̯ˈnɛːʁən]"], "enwikt": ["/ʔɛɐ̯ˈnɛːɐ̯n/", "/ʔɛɐ̯ˈnɛːʁən/", "/ʔɛɐ̯ˈneːɐ̯n/", "/ʔɛɐ̯ˈneːʁən/"]}
 {"lemma": "erraten", "dewikt": ["[ɛɐ̯ˈʁaːtn̩]"], "enwikt": ["/ɛˈʁaːtən/", "[ʔɛɐ̯ˈʁaːtn̩]"]}
@@ -2684,6 +2777,7 @@
 {"lemma": "erschlagen", "dewikt": ["[ɛɐ̯ˈʃlaːɡn̩]"], "enwikt": ["/ɛɐ̯ˈʃlaːɡn̩/"]}
 {"lemma": "erschrecken", "dewikt": ["[ɛɐ̯ˈʃʁɛkn̩]", "[ɛɐ̯ˈʃʁɛkŋ̍]"], "enwikt": ["/ɛʁˈʃʁɛkən/", "[ɛɐ̯ˈʃʁɛkən]", "[ɛɐ̯ˈʃʁɛkŋ̍]"]}
 {"lemma": "erschöpfen", "dewikt": ["[ɛɐ̯ˈʃœp͡fn̩]"], "enwikt": ["/ɛʁˈʃœpfən/", "[ʔɛɐ̯ˈʃœpfn̩]"]}
+{"lemma": "erschöpft", "dewikt": ["[ɛɐ̯ˈʃœp͡ft]"], "enwikt": ["/ɛɐ̯ˈʃœp͡ft/"]}
 {"lemma": "ersetzen", "dewikt": ["[ɛɐ̯ˈzɛt͡sn̩]"], "enwikt": ["/ʔɛɐ̯ˈzɛtsn̩/", "/ʔɛɐ̯ˈzɛtsən/"]}
 {"lemma": "ersparen", "dewikt": ["[ɛɐ̯ˈʃpaːʁən]"], "enwikt": ["/ɛrˈʃpaːrən/", "[ɛɐ̯ˈʃpaː.ʁən]", "[-ˈʃpaː(ɐ̯)n]"]}
 {"lemma": "erstatten", "dewikt": ["[ɛɐ̯ˈʃtatn̩]"], "enwikt": ["/ɛɐ̯ˈʃtatn̩/"]}
@@ -2711,41 +2805,59 @@
 {"lemma": "erzählen", "dewikt": ["[ɛɐ̯ˈt͡sɛːlən]"], "enwikt": ["/ɛɐ̯ˈt͡sɛːlən/", "/ɛɐ̯ˈt͡seːlən/", "/ɛɐ̯ˈt͡seːl̩n/"]}
 {"lemma": "eröffnen", "dewikt": ["[ɛɐ̯ˈʔœfnən]"], "enwikt": ["/ʔɛɐ̯ˈʔœfnən/"]}
 {"lemma": "essen", "dewikt": ["[ˈɛsn̩]"], "enwikt": ["/ˈɛsən/", "[ˈʔɛ.sn̩]"]}
+{"lemma": "europäisch", "dewikt": ["[ˌɔɪ̯ʁoˈpɛːɪʃ]"], "enwikt": ["/ɔʏ̯ʁoˈpɛːɪ̯ʃ/", "[ʔɔʏ̯ʁoˈpʰɛːɪ̯ʃ]", "/-ˈpeːɪ̯ʃ/"]}
 {"lemma": "evakuieren", "dewikt": ["[evakuˈiːʁən]"], "enwikt": []}
+{"lemma": "ewig", "dewikt": ["[ˈeːvɪç]", "[ˈeːvɪk]"], "enwikt": ["/ˈeːvɪç/", "/ˈeːvɪk/"]}
 {"lemma": "existieren", "dewikt": ["[ˌɛksɪsˈtiːʁən]"], "enwikt": ["/ˌɛksɪsˈtiːʁən/"]}
 {"lemma": "explodieren", "dewikt": ["[ɛksploˈdiːʁən]"], "enwikt": ["/ɛksploˈdiːʁən/"]}
+{"lemma": "fachgerecht", "dewikt": ["[ˈfaxɡəˌʁɛçt]"], "enwikt": []}
+{"lemma": "fahrbereit", "dewikt": ["[ˈfaːɐ̯bəˌʁaɪ̯t]"], "enwikt": []}
 {"lemma": "fahren", "dewikt": ["[ˈfaːʁən]"], "enwikt": ["[ˈfaːʁən]", "[ˈfaːɐ̯(ə)n]", "[faːn]", "/ˈfaːʁɛn/", "[ˈfaːɐ̯n]", "[ˈfaːn]"]}
+{"lemma": "fair", "dewikt": ["[fɛːɐ̯]"], "enwikt": ["/fɛːr/", "[fɛːɐ̯]", "[feːɐ̯]", "[fɛɐ̯]"]}
 {"lemma": "fallen", "dewikt": ["[ˈfalən]"], "enwikt": ["/ˈfalən/", "/ˈfal̩n/", "/ˈfalɛn/"]}
 {"lemma": "fallenlassen", "dewikt": ["[ˈfalənˌlasn̩]"], "enwikt": []}
+{"lemma": "falsch", "dewikt": ["[falʃ]"], "enwikt": ["/falʃ/", "[fälʃ]", "[fältʃ]"]}
 {"lemma": "falten", "dewikt": ["[ˈfaltn̩]"], "enwikt": ["/ˈfaltən/"]}
 {"lemma": "fangen", "dewikt": ["[ˈfaŋən]"], "enwikt": ["/ˈfaŋən/", "[ˈfaŋən]", "[ˈfaŋŋ̩]", "/ˈfaŋɛn/"]}
 {"lemma": "fassen", "dewikt": ["[ˈfasn̩]"], "enwikt": ["/ˈfasn̩/", "/ˈfasən/"]}
 {"lemma": "faszinieren", "dewikt": ["[fast͡siˈniːʁən]"], "enwikt": ["/fastsiˈniːrən/"]}
+{"lemma": "faul", "dewikt": ["[faʊ̯l]"], "enwikt": ["/faʊ̯l/"]}
 {"lemma": "fechten", "dewikt": ["[ˈfɛçtn̩]"], "enwikt": ["/ˈfɛçtn̩/"]}
 {"lemma": "fegen", "dewikt": ["[ˈfeːɡn̩]"], "enwikt": ["/ˈfeːɡn̩/", "[ˈfeːɡŋ̍]"]}
 {"lemma": "fehlen", "dewikt": ["[ˈfeːlən]"], "enwikt": ["/ˈfeːlən/", "[ˈfeːln̩]"]}
+{"lemma": "fehlerhaft", "dewikt": ["[ˈfeːlɐhaft]"], "enwikt": ["[ˈfeːlɐhaft]"]}
+{"lemma": "feierlich", "dewikt": ["[ˈfaɪ̯ɐˌlɪç]"], "enwikt": ["/ˈfaɪ̯ɐˌlɪç/"]}
 {"lemma": "feiern", "dewikt": ["[ˈfaɪ̯ɐn]"], "enwikt": ["/ˈfaɪ̯ɐn/", "[ˈfaɪ̯ɐn]"]}
 {"lemma": "fernhalten", "dewikt": ["[ˈfɛʁnˌhaltn̩]"], "enwikt": ["/ˈfɛʁnˌhaltn̩/"]}
 {"lemma": "fernsehen", "dewikt": ["[ˈfɛʁnˌzeːən]"], "enwikt": ["/ˈfɛʁnˌzeː.ən/", "/ˈfɛʁnˌzeːn/", "[ˈfɛʁnˌzeːn]", "[ˈfɛɐ̯nˌzeːn]", "/ˈfɛʁnˌseːn/", "[ˈfɛɐ̯n-]"]}
+{"lemma": "fertig", "dewikt": ["[ˈfɛʁtɪç]", "[ˈfɛʁtɪk]"], "enwikt": ["/ˈfɛrtɪç/", "[ˈfɛɐ̯tɪç]", "[ˈfɛʁtɪç]", "/fɛ(ː)dɪç/", "[ˈfɛ(ː)dɪç]", "[ˈfɛɾɪç]", "/ˈfɛrtiɡ/", "[ˈfɛɐ̯tik]", "[ˈfɛrtik]"]}
 {"lemma": "fertigmachen", "dewikt": ["[ˈfɛʁtɪçˌmaxn̩]", "[ˈfɛʁtɪkˌmaxn̩]"], "enwikt": []}
 {"lemma": "fertigstellen", "dewikt": ["[ˈfɛʁtɪçˌʃtɛlən]", "[ˈfɛʁtɪkˌʃtɛlən]"], "enwikt": ["[ˈfɛʁtɪçˌʃtɛlən]"]}
 {"lemma": "fesseln", "dewikt": ["[ˈfɛsl̩n]"], "enwikt": ["[ˈfɛsl̩n]", "[ˈfɛsəln]"]}
 {"lemma": "festhalten", "dewikt": ["[ˈfɛstˌhaltn̩]"], "enwikt": ["[ˈfɛstˌhaltn̩]", "[ˈfɛstˌhaltən]"]}
+{"lemma": "festlich", "dewikt": ["[ˈfɛstlɪç]"], "enwikt": []}
 {"lemma": "festnehmen", "dewikt": ["[ˈfɛstˌneːmən]"], "enwikt": ["[ˈfɛstˌneːmən]"]}
 {"lemma": "festsitzen", "dewikt": ["[ˈfɛstˌzɪt͡sn̩]"], "enwikt": []}
 {"lemma": "feststecken", "dewikt": ["[ˈfɛstˌʃtɛkn̩]"], "enwikt": ["/ˈfɛstˌʃtɛkn̩/"]}
 {"lemma": "feststellen", "dewikt": ["[ˈfɛstˌʃtɛlən]"], "enwikt": ["/ˈfɛstˌʃtɛlən/", "[ˈfɛstˌʃtɛln]"]}
+{"lemma": "fettig", "dewikt": ["[ˈfɛtɪç]", "[ˈfɛtɪk]"], "enwikt": ["/ˈfɛtɪç/", "/ˈfɛtɪk/"]}
+{"lemma": "feucht", "dewikt": ["[fɔɪ̯çt]"], "enwikt": ["/fɔʏ̯çt/"]}
 {"lemma": "feuern", "dewikt": ["[ˈfɔɪ̯ɐn]"], "enwikt": ["/ˈfɔʏ̯ɐn/"]}
+{"lemma": "finanziell", "dewikt": ["[ˌfinanˈt͡si̯ɛl]"], "enwikt": ["/ˌfinanˈt͡si̯ɛl/"]}
 {"lemma": "finden", "dewikt": ["[ˈfɪndn̩]"], "enwikt": ["[ˈfɪndn̩]", "[ˈfɪndən]"]}
 {"lemma": "fischen", "dewikt": ["[ˈfɪʃn̩]"], "enwikt": ["/ˈfɪʃən/", "[ˈfɪʃn̩]"]}
+{"lemma": "fit", "dewikt": ["[fɪt]"], "enwikt": ["/fɪt/"]}
 {"lemma": "flechten", "dewikt": ["[ˈflɛçtn̩]"], "enwikt": ["/ˈflɛçtən/"]}
+{"lemma": "fleißig", "dewikt": ["[ˈflaɪ̯sɪç]", "[ˈflaɪ̯sɪk]"], "enwikt": ["/ˈflaɪ̯sɪç/", "/ˈflaɪ̯sɪk/"]}
 {"lemma": "flicken", "dewikt": ["[ˈflɪkn̩]", "[ˈflɪkŋ̍]"], "enwikt": ["[ˈflɪkən]"]}
 {"lemma": "fliegen", "dewikt": ["[ˈfliːɡn̩]", "[ˈfliːɡŋ̍]"], "enwikt": ["/ˈfliːɡn̩/", "/ˈfliːɡŋ̍/"]}
 {"lemma": "fliehen", "dewikt": ["[ˈfliːən]"], "enwikt": ["/ˈfliː.ən/"]}
 {"lemma": "fließen", "dewikt": ["[ˈfliːsn̩]"], "enwikt": ["/ˈfliːsn̩/", "/ˈfliːsən/"]}
+{"lemma": "fließend", "dewikt": ["[ˈfliːsn̩t]"], "enwikt": []}
 {"lemma": "flirten", "dewikt": ["[ˈflœːɐ̯tn̩]"], "enwikt": ["[ˈflœʁtn̩]"]}
 {"lemma": "fluchen", "dewikt": ["[ˈfluːxn̩]"], "enwikt": ["/ˈfluːxn̩/"]}
 {"lemma": "flüchten", "dewikt": ["[ˈflʏçtn̩]"], "enwikt": ["/ˈflʏç.tən/", "[ˈflʏç.tn̩]"]}
+{"lemma": "flüssig", "dewikt": ["[ˈflʏsɪç]", "[ˈflʏsɪk]"], "enwikt": ["[ˈflʏ.sɪç]", "[ˈflʏ.sɪk]"]}
 {"lemma": "flüstern", "dewikt": ["[ˈflʏstɐn]"], "enwikt": ["/ˈflʏstɐn/"]}
 {"lemma": "folgen", "dewikt": ["[ˈfɔlɡn̩]", "[ˈfɔlɡŋ̩]"], "enwikt": ["/ˈfɔlɡŋ̩/", "/ˈfɔlɡən/"]}
 {"lemma": "foltern", "dewikt": ["[ˈfɔltɐn]"], "enwikt": ["/ˈfɔltərn/", "[ˈfɔl.tɐn]"]}
@@ -2756,16 +2868,28 @@
 {"lemma": "fortsetzen", "dewikt": ["[ˈfɔʁtˌzɛt͡sn̩]"], "enwikt": ["/ˈfɔʁtˌzɛt͡sən/", "[ˈfɔʁtˌzɛt͡sn̩]"]}
 {"lemma": "fotografieren", "dewikt": ["[fotoɡʁaˈfiːʁən]"], "enwikt": ["/fotoɡʁaˈfiːʁən/"]}
 {"lemma": "fragen", "dewikt": ["[ˈfʁaːɡn̩]", "[ˈfʁaːɡŋ̩]"], "enwikt": ["/ˈfʁaːɡən/", "[ˈfʁaːɡŋ̩]"]}
+{"lemma": "fraglich", "dewikt": ["[ˈfʁaːklɪç]"], "enwikt": ["/ˈfʁaːklɪç/"]}
 {"lemma": "frankieren", "dewikt": ["[fʁaŋˈkiːʁən]"], "enwikt": ["/ˌfʁaŋˈkiːʁən/"]}
+{"lemma": "französisch", "dewikt": ["[fʁanˈt͡søːzɪʃ]"], "enwikt": ["/fʁanˈt͡søːzɪʃ/"]}
+{"lemma": "frei", "dewikt": ["[fʁaɪ̯]"], "enwikt": ["/fʁaɪ̯/"]}
 {"lemma": "freihalten", "dewikt": ["[ˈfʁaɪ̯ˌhaltn̩]"], "enwikt": ["/ˈfʁaɪ̯ˌhaltn̩/"]}
 {"lemma": "freilassen", "dewikt": ["[ˈfʁaɪ̯ˌlasn̩]"], "enwikt": ["[ˈfʁaɪ̯ˌlasn̩]"]}
 {"lemma": "freinehmen", "dewikt": ["[ˈfʁaɪ̯ˌneːmən]"], "enwikt": ["/ˈfʁaɪ̯ˌneːmən/"]}
+{"lemma": "fremd", "dewikt": ["[fʁɛmt]"], "enwikt": ["/fʁɛmt/"]}
+{"lemma": "fremdsprachig", "dewikt": ["[ˈfʁɛmtˌʃpʁaːxɪç]", "[ˈfʁɛmtˌʃpʁaːxɪk]"], "enwikt": ["/ˈfʁɛmtˌʃpʁaːxɪç/", "/-ˌʃpʁaːxɪk/"]}
 {"lemma": "fressen", "dewikt": ["[ˈfʁɛsn̩]"], "enwikt": ["/ˈfʁɛsn̩/", "/ˈfʁɛsən/"]}
 {"lemma": "freuen", "dewikt": ["[ˈfʁɔɪ̯ən]"], "enwikt": ["/ˈfʁɔʏ̯ən/"]}
+{"lemma": "freundlich", "dewikt": ["[ˈfʁɔɪ̯ntlɪç]"], "enwikt": ["/ˈfʁɔɪ̯ntlɪç/"]}
 {"lemma": "frieren", "dewikt": ["[ˈfʁiːʁən]"], "enwikt": ["/ˈfriːrən/", "[ˈfʁiː.ʁən]", "[ˈfʁiː.ɐn]", "[fʁi(ː)ɐ̯n]"]}
+{"lemma": "frisch", "dewikt": ["[fʁɪʃ]"], "enwikt": ["/fʁɪʃ/"]}
+{"lemma": "froh", "dewikt": ["[fʁoː]"], "enwikt": ["/fʁoː/"]}
+{"lemma": "frostig", "dewikt": ["[ˈfʁɔstɪç]", "[ˈfʁɔstɪk]"], "enwikt": ["/ˈfʁɔstɪç/", "/ˈfʁɔstɪk/"]}
+{"lemma": "fröhlich", "dewikt": ["[ˈfʁøːlɪç]"], "enwikt": ["/ˈfʁøːlɪç/"]}
+{"lemma": "früh", "dewikt": ["[fʁyː]"], "enwikt": ["/fʁyː/", "[fʁ̥yː]", "[fryː]"]}
 {"lemma": "frühstücken", "dewikt": ["[ˈfʁyːˌʃtʏkn̩]", "[ˈfʁyːˌʃtʏkŋ̩]"], "enwikt": ["/ˈfʁyːˌʃtʏkən/"]}
 {"lemma": "funkeln", "dewikt": ["[ˈfʊŋkl̩n]"], "enwikt": ["/ˈfʊŋkəln/", "[ˈfʊŋ.kl̩n]"]}
 {"lemma": "funktionieren", "dewikt": ["[fʊŋkt͡si̯oˈniːʁən]"], "enwikt": ["/ˌfʊŋ(k)tsjoˈniːrən/", "[ˌfʊŋk.t͡sjo-]", "[ˌfʊŋ.t͡sjo-]", "[-ˈniːʁən]", "[-ˈniː.ɐn]", "[-ˈniɐ̯n]", "/ˌfʊŋ(k)tsəˈniːrən/"]}
+{"lemma": "furchtbar", "dewikt": ["[ˈfʊʁçtbaːɐ̯]"], "enwikt": ["/ˈfuʁçtbaːɐ̯/", "[fuʁçtbaːɐ̯]", "[fuɐ̯çtbaːɐ̯]", "/ˈfuʁçbaː/", "/ˈfʊɪ̯çbaː/"]}
 {"lemma": "fällen", "dewikt": ["[ˈfɛlən]"], "enwikt": ["/ˈfɛlən/"]}
 {"lemma": "fälschen", "dewikt": ["[ˈfɛlʃn̩]"], "enwikt": ["/ˈfɛlʃən/"]}
 {"lemma": "färben", "dewikt": ["[ˈfɛʁbn̩]"], "enwikt": ["/ˈfɛʁbən/", "[ˈfɛɐ̯bm̩]"]}
@@ -2776,70 +2900,114 @@
 {"lemma": "füllen", "dewikt": ["[ˈfʏlən]"], "enwikt": ["/ˈfʏlən/"]}
 {"lemma": "fürchten", "dewikt": ["[ˈfʏʁçtn̩]"], "enwikt": ["/ˈfʏʁçtən/", "[ˈfʏɐ̯çtn̩]"]}
 {"lemma": "füttern", "dewikt": ["[ˈfʏtɐn]"], "enwikt": ["/ˈfʏtərn/", "[ˈfʏtɐn]"]}
+{"lemma": "ganz", "dewikt": ["[ɡant͡s]"], "enwikt": ["/ɡan(t)s/", "[ɡant͡s]"]}
 {"lemma": "garantieren", "dewikt": ["[ɡaʁanˈtiːʁən]"], "enwikt": ["/ɡaʁanˈtiːʁən/"]}
 {"lemma": "geben", "dewikt": ["[ˈɡeːbn̩]", "[ˈɡeːbm̩]"], "enwikt": ["[ˈɡeːb(ə)n]", "[ˈɡeːbm̩]", "[ˈɡ̊eːb̥ɛn]", "[ˈɡ̊eːbm̩]"]}
 {"lemma": "gebrauchen", "dewikt": ["[ɡəˈbʁaʊ̯xn̩]"], "enwikt": ["[ɡəˈbʁaʊ̯xn̩]", "[ɡəˈbʁaʊ̯xən]"]}
+{"lemma": "gebraucht", "dewikt": ["[ɡəˈbʁaʊ̯xt]"], "enwikt": ["[ɡəˈbʁaʊ̯xt]"]}
 {"lemma": "gebären", "dewikt": ["[ɡəˈbɛːʁən]"], "enwikt": ["/ɡəˈbɛːʁən/", "/ɡəˈbeːʁən/"]}
 {"lemma": "gedeihen", "dewikt": ["[ɡəˈdaɪ̯ən]"], "enwikt": ["/ɡəˈdaɪən/", "[ɡəˈdaɪən]", "[ɡəˈdaɪn]"]}
 {"lemma": "gedenken", "dewikt": ["[ɡəˈdɛŋkn̩]"], "enwikt": ["/ɡəˈdɛŋkŋ̩/", "/ɡəˈdɛŋkən/"]}
+{"lemma": "geduldig", "dewikt": ["[ɡəˈdʊldɪç]", "[ɡəˈdʊldɪk]"], "enwikt": ["/ɡəˈdʊldɪç/"]}
 {"lemma": "gefallen", "dewikt": ["[ɡəˈfalən]"], "enwikt": ["/ɡəˈfaln̩/", "/ɡəˈfalən/", "/ɡeˈfalɛn/", "/ɡeˈfaln̩/", "[ɡ̊e-]"]}
 {"lemma": "gefrieren", "dewikt": ["[ɡəˈfʁiːʁən]"], "enwikt": ["/ɡəˈfʁiːʁən/"]}
+{"lemma": "gefährlich", "dewikt": ["[ɡəˈfɛːɐ̯lɪç]"], "enwikt": ["/ɡəˈfɛːɐ̯lɪç/", "/-ˈfeːɐ̯-/"]}
+{"lemma": "gegenseitig", "dewikt": ["[ˈɡeːɡn̩ˌzaɪ̯tɪç]", "[ˈɡeːɡn̩ˌzaɪ̯tɪk]"], "enwikt": ["/ˈɡeːɡn̩ˌzaɪ̯tɪç/", "/-ˌzaɪ̯tɪk/"]}
 {"lemma": "gegenüberstehen", "dewikt": ["[ɡeːɡn̩ˈʔyːbɐˌʃteːən]", "[ɡeːɡŋ̩ˈʔyːbɐˌʃteːən]"], "enwikt": ["[ɡeːɡn̩ˈʔyːbɐˌʃteːən]", "[ɡeːɡŋ̩ˈʔyːbɐˌʃteːən]"]}
+{"lemma": "geheim", "dewikt": ["[ɡəˈhaɪ̯m]"], "enwikt": ["/ɡəˈhaɪ̯m/"]}
 {"lemma": "gehen", "dewikt": ["[ˈɡeːən]", "[ɡeːn]"], "enwikt": ["/ˈɡeːən/", "[ˈɡeː.ən]", "/ɡeːn/", "[ɡeːn]", "/ˈɡeːhən/"]}
 {"lemma": "gehorchen", "dewikt": ["[ɡəˈhɔʁçn̩]"], "enwikt": ["/ɡəˈhɔʁçən/", "[ɡeˈhɔɐ̯çn̩]"]}
 {"lemma": "gehören", "dewikt": ["[ɡəˈhøːʁən]"], "enwikt": ["/ɡəˈhøːʁən/", "/ɡəˈhøːɐ̯n/"]}
 {"lemma": "gelangen", "dewikt": ["[ɡəˈlaŋən]"], "enwikt": ["[ɡəˈlaŋən]"]}
+{"lemma": "gelassen", "dewikt": ["[ɡəˈlasn̩]"], "enwikt": ["/ɡəˈlasn̩/"]}
+{"lemma": "gelb", "dewikt": ["[ɡɛlp]"], "enwikt": ["/ɡɛlp/"]}
 {"lemma": "gelingen", "dewikt": ["[ɡəˈlɪŋən]"], "enwikt": ["/ɡəˈlɪŋən/", "[ɡəˈlɪŋŋ̩]"]}
 {"lemma": "gelten", "dewikt": ["[ˈɡɛltn̩]"], "enwikt": ["/ˈɡɛltn̩/", "/ˈɡɛltən/"]}
+{"lemma": "gemeinsam", "dewikt": ["[ɡəˈmaɪ̯nzaːm]"], "enwikt": ["/ɡəˈmaɪnza(ː)m/"]}
+{"lemma": "gemütlich", "dewikt": ["[ɡəˈmyːtlɪç]"], "enwikt": ["/ɡəˈmyːtlɪç/", "/ɡeˈmyːtlɪç/", "[ɡ̊e-]"]}
+{"lemma": "genau", "dewikt": ["[ɡəˈnaʊ̯]"], "enwikt": ["/ɡəˈnaʊ̯/"]}
 {"lemma": "genesen", "dewikt": ["[ɡəˈneːzn̩]"], "enwikt": ["/ɡəˈneːzən/", "[-neːzn̩]", "/ɡ̥eˈneːsɛn/", "[-neːsn̩]"]}
 {"lemma": "genießen", "dewikt": ["[ɡəˈniːsn̩]"], "enwikt": ["/ɡəˈniːsn̩/", "/ɡəˈniːsən/"]}
 {"lemma": "genügen", "dewikt": ["[ɡəˈnyːɡn̩]"], "enwikt": ["/ɡəˈnyː.ɡn̩/", "[ɡəˈnyː.ɡŋ̍]"]}
+{"lemma": "gepflegt", "dewikt": ["[ɡəˈp͡fleːkt]", "[ɡəˈfleːkt]"], "enwikt": ["[ɡəˈpfleːkt]"]}
 {"lemma": "geraten", "dewikt": ["[ɡəˈʁaːtn̩]"], "enwikt": ["/ɡəˈʁaːtn̩/", "/ɡəˈʁaːtən/"]}
+{"lemma": "geräumig", "dewikt": ["[ɡəˈʁɔɪ̯mɪç]", "[ɡəˈʁɔɪ̯mɪk]"], "enwikt": ["/ɡəˈʁɔɪ̯mɪç/", "/ɡəˈʁɔɪ̯mɪk/"]}
+{"lemma": "gesamt", "dewikt": ["[ɡəˈzamt]", "[ɡəˈzaːmt]"], "enwikt": ["[ɡəˈzamt]"]}
 {"lemma": "geschehen", "dewikt": ["[ɡəˈʃeːən]"], "enwikt": ["/ɡəˈʃeːən/", "/ɡəˈʃeːn/"]}
+{"lemma": "geschieden", "dewikt": ["[ɡəˈʃiːdn̩]"], "enwikt": ["/ɡəˈʃidən/", "/ɡəˈʃidn̩/"]}
+{"lemma": "geschlossen", "dewikt": ["[ɡəˈʃlɔsn̩]"], "enwikt": ["/ɡəˈʃlɔ.sn̩/", "/ɡəˈʃlɔ.sən/"]}
+{"lemma": "gesetzlich", "dewikt": ["[ɡəˈzɛt͡slɪç]"], "enwikt": ["/ɡəˈzɛt͡slɪç/"]}
 {"lemma": "gestatten", "dewikt": ["[ɡəˈʃtatn̩]"], "enwikt": ["/ɡəˈʃtatn̩/"]}
 {"lemma": "gestehen", "dewikt": ["[ɡəˈʃteːən]"], "enwikt": ["/ɡəˈʃteːən/"]}
+{"lemma": "gestreift", "dewikt": ["[ɡəˈʃtʁaɪ̯ft]"], "enwikt": ["/ɡəˈʃtʁaɪ̯ft/"]}
+{"lemma": "gesund", "dewikt": ["[ɡəˈzʊnt]"], "enwikt": ["/ɡəˈzʊnt/", "/ɡeˈsʊnt/"]}
 {"lemma": "gewinnen", "dewikt": ["[ɡəˈvɪnən]"], "enwikt": ["/ɡəˈvɪnən/", "[ɡəˈvɪ-]", "[ɡəˈʋɪ-]", "[-nən]", "[-nn̩]"]}
 {"lemma": "gewähren", "dewikt": ["[ɡəˈvɛːʁən]"], "enwikt": ["/ɡəˈvɛːʁən/", "[ɡəˈvɛːʁən]", "[ɡəˈveːʁən]", "/-ˈveː-/"]}
 {"lemma": "gewöhnen", "dewikt": ["[ɡəˈvøːnən]"], "enwikt": ["/ɡəˈvøːnən/"]}
+{"lemma": "gewöhnlich", "dewikt": ["[ɡəˈvøːnlɪç]"], "enwikt": ["/ɡəˈvøːnlɪç/"]}
 {"lemma": "gießen", "dewikt": ["[ˈɡiːsn̩]"], "enwikt": ["/ˈɡiːsən/", "[ˈɡiːsən]", "[ˈɡiːsn̩]"]}
+{"lemma": "giftig", "dewikt": ["[ˈɡɪftɪç]", "[ˈɡɪftɪk]"], "enwikt": ["/ˈɡɪftɪç/", "/ˈɡɪftɪk/"]}
+{"lemma": "glatt", "dewikt": ["[ɡlat]"], "enwikt": ["[ɡlat]"]}
 {"lemma": "glauben", "dewikt": ["[ˈɡlaʊ̯bn̩]"], "enwikt": ["/ˈɡlaʊ̯bən/", "[ˈɡlaʊ̯.bm̩]", "[-bən]"]}
+{"lemma": "glaubwürdig", "dewikt": ["[ˈɡlaʊ̯pˌvʏʁdɪç]", "[ˈɡlaʊ̯pˌvʏʁdɪk]"], "enwikt": ["/ˈɡlaʊ̯pˌvʏʁdɪç/", "/-ˌvʏʁdɪk/"]}
+{"lemma": "gleich", "dewikt": ["[ɡlaɪ̯ç]"], "enwikt": ["/ɡlaɪ̯ç/"]}
 {"lemma": "gleichen", "dewikt": ["[ˈɡlaɪ̯çn̩]"], "enwikt": ["/ˈɡlaɪ̯çən/", "[ˈɡlaɪ̯çn̩]"]}
+{"lemma": "gleichgültig", "dewikt": ["[ˈɡlaɪ̯çˌɡʏltɪç]", "[ˈɡlaɪ̯çˌɡʏltɪk]"], "enwikt": ["/ˈɡlaɪ̯çˌɡʏltɪç/", "/-ˌɡʏltɪk/"]}
 {"lemma": "gleiten", "dewikt": ["[ˈɡlaɪ̯tn̩]"], "enwikt": ["/ˈɡlaɪ̯tən/", "[ˈɡlaɪ̯tn̩]"]}
 {"lemma": "glimmen", "dewikt": ["[ˈɡlɪmən]"], "enwikt": ["/ˈɡlɪmən/", "[ˈɡlɪmn̩]"]}
 {"lemma": "glänzen", "dewikt": ["[ˈɡlɛnt͡sn̩]"], "enwikt": ["/ˈɡlɛnt͡sən/", "[ˈɡlɛnt͡sn̩]"]}
+{"lemma": "glänzend", "dewikt": ["[ˈɡlɛnt͡sn̩t]"], "enwikt": []}
 {"lemma": "glätten", "dewikt": ["[ˈɡlɛtn̩]"], "enwikt": ["/ˈɡlɛtən/", "[ˈɡlɛtn̩]"]}
+{"lemma": "glücklich", "dewikt": ["[ˈɡlʏklɪç]"], "enwikt": ["/ˈɡlʏklɪç/"]}
 {"lemma": "graben", "dewikt": ["[ˈɡʁaːbn̩]", "[ˈɡʁaːbm̩]"], "enwikt": ["/ˈɡʁaːbən/", "[ˈɡʁaːbm̩]", "/ˈɡʁaːbɛn/", "[ˈɡʁaːbɱ̩]"]}
 {"lemma": "gratulieren", "dewikt": ["[ɡʁatuˈliːʁən]"], "enwikt": ["/ɡʁatuˈliːʁən/"]}
+{"lemma": "grau", "dewikt": ["[ɡʁaʊ̯]"], "enwikt": ["/ɡʁaʊ̯/"]}
 {"lemma": "greifen", "dewikt": ["[ˈɡʁaɪ̯fn̩]"], "enwikt": ["/ˈɡʁaɪ̯fən/", "[ˈɡʁaɪ̯fən]", "[ˈɡʁaɪ̯fn̩]", "[ˈɡʁaɪ̯fɱ̩]"]}
 {"lemma": "grenzen", "dewikt": ["[ˈɡʁɛnt͡sn̩]"], "enwikt": ["/ˈɡʁɛntsən/", "[ˈɡʁɛntsn̩]"]}
 {"lemma": "grillen", "dewikt": ["[ˈɡʁɪlən]"], "enwikt": []}
+{"lemma": "groß", "dewikt": ["[ɡʁoːs]"], "enwikt": ["/ɡʁoːs/"]}
+{"lemma": "großartig", "dewikt": ["[ˈɡʁoːsˌʔaːɐ̯tɪç]", "[ˈɡʁoːsˌʔaːɐ̯tɪk]"], "enwikt": ["/ˈɡʁoːsˌʔaːɐ̯tɪç/", "/-ˌʔaːɐ̯tɪk/"]}
 {"lemma": "großziehen", "dewikt": ["[ˈɡʁoːsˌt͡siːən]"], "enwikt": []}
+{"lemma": "großzügig", "dewikt": ["[ˈɡʁoːsˌt͡syːɡɪç]", "[ˈɡʁoːsˌt͡syːɡɪk]"], "enwikt": ["/ˈɡʁoːsˌt͡syːɡɪç/", "/-ˌt͡syːɡɪk/"]}
+{"lemma": "grün", "dewikt": ["[ɡʁyːn]"], "enwikt": ["/ɡʁyːn/"]}
 {"lemma": "gründen", "dewikt": ["[ˈɡʁʏndn̩]"], "enwikt": ["/ˈɡʁʏndn̩/", "/ˈɡʁʏndən/"]}
 {"lemma": "grüßen", "dewikt": ["[ˈɡʁyːsn̩]"], "enwikt": ["/ˈɡʁyːsən/"]}
 {"lemma": "gucken", "dewikt": ["[ˈɡʊkn̩]"], "enwikt": ["/ˈkʊkən/", "/ˈɡʊkən/"]}
+{"lemma": "gut", "dewikt": ["[ɡuːt]"], "enwikt": ["/ɡuːt/", "/ɡʊt/", "/juːt/"]}
 {"lemma": "gutgehen", "dewikt": ["[ˈɡuːtˌɡeːən]"], "enwikt": []}
 {"lemma": "guttun", "dewikt": ["[ˈɡuːtˌtuːn]"], "enwikt": ["[ˈɡuːtˌtuːn]"]}
 {"lemma": "gähnen", "dewikt": ["[ˈɡɛːnən]"], "enwikt": ["/ˈɡɛːnən/", "/ˈɡeːnən/"]}
 {"lemma": "gären", "dewikt": ["[ˈɡɛːʁən]"], "enwikt": ["/ˈɡɛːrən/", "[ˈɡɛː.ʁən]", "[ˈɡeː-]", "[-ɐn]", "[ˈɡɛ(ː)ɐ̯n]"]}
 {"lemma": "gönnen", "dewikt": ["[ˈɡœnən]"], "enwikt": ["/ˈɡœnən/"]}
+{"lemma": "gültig", "dewikt": ["[ˈɡʏltɪç]", "[ˈɡʏltɪk]"], "enwikt": ["/ˈɡʏltɪç/", "/ˈɡʏltɪk/"]}
+{"lemma": "günstig", "dewikt": ["[ˈɡʏnstɪç]", "[ˈɡʏnstɪk]"], "enwikt": ["/ˈɡʏnstɪç/", "/ˈɡʏnstɪk/"]}
 {"lemma": "haben", "dewikt": ["[ˈhaːbn̩]", "[ˈhaːbm̩]"], "enwikt": ["/ˈhaːbən/", "[ˈhaː.bən]", "[-bn̩]", "[-bm̩]", "[-b̥m̩]", "[-ʔm̩]", "/ham/", "[ham]"]}
 {"lemma": "hacken", "dewikt": ["[ˈhakn̩]", "[ˈhɛkn̩]"], "enwikt": ["/hakən/", "/hækən/", "/hɛkən/"]}
 {"lemma": "haften", "dewikt": ["[ˈhaftn̩]"], "enwikt": ["/ˈhaftn̩/", "/ˈhaftən/"]}
 {"lemma": "hageln", "dewikt": ["[ˈhaːɡl̩n]"], "enwikt": []}
+{"lemma": "halb", "dewikt": ["[halp]"], "enwikt": ["/halp/", "/halb/", "[halp̚]", "[halb̥]"]}
 {"lemma": "halbieren", "dewikt": ["[halˈbiːʁən]"], "enwikt": ["[halˈbiːʁən]"]}
+{"lemma": "haltbar", "dewikt": ["[ˈhaltbaːɐ̯]"], "enwikt": ["/ˈhalt.baːʁ/", "[ˈhalt.baːɐ̯]", "[ˈhalt.baː]"]}
 {"lemma": "halten", "dewikt": ["[ˈhaltn̩]"], "enwikt": ["/ˈhaltn̩/", "/ˈhaltən/"]}
 {"lemma": "handeln", "dewikt": ["[ˈhandl̩n]", "[ˈhɛndl̩n]"], "enwikt": ["/ˈhandəln/", "[ˈhandl̩n]", "/ˈhɛnd(ə)ln/"]}
+{"lemma": "hart", "dewikt": ["[haʁt]"], "enwikt": ["/hart/", "[haʁt]", "[haɐ̯t]", "[haːt]"]}
 {"lemma": "hassen", "dewikt": ["[ˈhasn̩]"], "enwikt": ["/ˈhasn̩/", "/ˈhasən/"]}
 {"lemma": "hauen", "dewikt": ["[ˈhaʊ̯ən]"], "enwikt": ["[ˈhaʊ̯ən]", "[ˈhaʊ̯n]"]}
+{"lemma": "hausgemacht", "dewikt": ["[ˈhaʊ̯sɡəˌmaxt]"], "enwikt": ["/ˈhaʊ̯sɡəˌmaxt/"]}
 {"lemma": "heben", "dewikt": ["[ˈheːbn̩]", "[ˈheːbm̩]"], "enwikt": ["/ˈheːbən/", "[ˈheːbm̩]"]}
+{"lemma": "heftig", "dewikt": ["[ˈhɛftɪç]", "[ˈhɛftɪk]"], "enwikt": ["/ˈhɛftɪç/", "[ˈhɛftʰɪç]", "/ˈhɛftɪk/", "[ˈhɛftʰɪk]"]}
 {"lemma": "hegen", "dewikt": ["[ˈheːɡn̩]"], "enwikt": ["[ˈheːɡŋ]"]}
 {"lemma": "heilen", "dewikt": ["[ˈhaɪ̯lən]"], "enwikt": ["/ˈhaɪ̯lən/", "[ˈhaɪ̯ln̩]"]}
+{"lemma": "heilig", "dewikt": ["[ˈhaɪ̯lɪç]", "[ˈhaɪ̯lɪk]"], "enwikt": []}
 {"lemma": "heimgehen", "dewikt": ["[ˈhaɪ̯mˌɡeːən]"], "enwikt": ["/ˈhaɪ̯mˌɡeːən/"]}
 {"lemma": "heimkommen", "dewikt": ["[ˈhaɪ̯mˌkɔmən]"], "enwikt": ["/ˈhaɪ̯mˌkɔmən/"]}
 {"lemma": "heiraten", "dewikt": ["[ˈhaɪ̯ʁaːtn̩]"], "enwikt": ["/ˈhaɪ̯ˌraːtən/", "/ˈhaɪ̯.ra.tən/", "[ˈhaɪ̯ˌʁaː.tn̩]", "[ˈhaɪ̯.ʁa.tn̩]", "[-tən]"]}
 {"lemma": "heizen", "dewikt": ["[ˈhaɪ̯t͡sn̩]"], "enwikt": ["/ˈhaɪ̯tsn̩/", "/ˈhaɪ̯tsən/"]}
+{"lemma": "heiß", "dewikt": ["[haɪ̯s]"], "enwikt": ["/haɪ̯s/"]}
 {"lemma": "heißen", "dewikt": ["[ˈhaɪ̯sn̩]"], "enwikt": ["/ˈhaɪ̯sən/", "[ˈhaɪ̯.sn̩]", "/ˈhaɪ̯sɛn/", "[ˈhaɛ̯-]", "[-sn̩]"]}
 {"lemma": "helfen", "dewikt": ["[ˈhɛlfn̩]"], "enwikt": ["/ˈhɛlfn̩/"]}
+{"lemma": "hell", "dewikt": ["[hɛl]"], "enwikt": ["/hɛl/"]}
+{"lemma": "hellhörig", "dewikt": ["[ˈhɛlˌhøːʁɪç]", "[ˈhɛlˌhøːʁɪɡ̊]", "[ˈhɛlˌhøːʁɪk]"], "enwikt": ["[ˈhɛlhøːʁɪç]", "[ˈhɛlhøːʁɪk]"]}
 {"lemma": "herankommen", "dewikt": ["[hɛˈʁanˌkɔmən]"], "enwikt": ["[hɛˈʁanˌkɔmən]"]}
 {"lemma": "herausbekommen", "dewikt": ["[hɛˈʁaʊ̯sbəˌkɔmən]"], "enwikt": []}
 {"lemma": "herausfinden", "dewikt": ["[hɛˈʁaʊ̯sˌfɪndn̩]"], "enwikt": []}
@@ -2864,7 +3032,9 @@
 {"lemma": "herunterkommen", "dewikt": ["[hɛˈʁʊntɐˌkɔmən]"], "enwikt": ["/hɛˈʁʊntɐˌkɔmən/"]}
 {"lemma": "herunterladen", "dewikt": ["[hɛˈʁʊntɐˌlaːdn̩]"], "enwikt": ["/hɛˈʁʊntɐˌlaːdən/", "[-dən]", "[-dn̩]"]}
 {"lemma": "hervorkommen", "dewikt": ["[hɛɐ̯ˈfoːɐ̯ˌkɔmən]"], "enwikt": []}
+{"lemma": "hervorragend", "dewikt": ["[hɛɐ̯ˈfoːɐ̯ˌʁaːɡn̩t]"], "enwikt": ["/hɛɐˈfoːɐraːɡənt/"]}
 {"lemma": "hervorrufen", "dewikt": ["[hɛɐ̯ˈfoːɐ̯ˌʁuːfn̩]", "[hɛɐ̯ˈfoːɐ̯ˌʁuːfm̩]"], "enwikt": ["/hɛʁˈfoːˌʁuːfən/", "[hɛʁˈfoːɐ̯ˌʁuːfn̩]"]}
+{"lemma": "herzlich", "dewikt": ["[ˈhɛʁt͡slɪç]"], "enwikt": ["/ˈhɛʁt͡s.lɪç/"]}
 {"lemma": "heulen", "dewikt": ["[ˈhɔɪ̯lən]"], "enwikt": ["/ˈhɔʏ̯lən/"]}
 {"lemma": "hierbleiben", "dewikt": ["[ˈhiːɐ̯ˌblaɪ̯bn̩]", "[ˈhiːɐ̯ˌblaɪ̯bm̩]"], "enwikt": ["/ˈhiːɐ̯ˌblaɪ̯bn̩/"]}
 {"lemma": "hinaufgehen", "dewikt": ["[hɪˈnaʊ̯fˌɡeːən]"], "enwikt": ["[hɪˈnaʊ̯fˌɡeːən]"]}
@@ -2890,19 +3060,27 @@
 {"lemma": "hinweisen", "dewikt": ["[ˈhɪnˌvaɪ̯zn̩]"], "enwikt": ["/ˈhɪnˌvaɪ̯zən/", "[ˈhɪnˌvaɪ̯zn̩]"]}
 {"lemma": "hinziehen", "dewikt": ["[ˈhɪnˌt͡siːən]"], "enwikt": ["/ˈhɪnˌt͡siːən/"]}
 {"lemma": "hinzufügen", "dewikt": ["[hɪnˈt͡suːˌfyːɡn̩]"], "enwikt": ["/hɪnˈtsuːfyːɡŋ̩/", "/hɪnˈtsuːfyːɡən/"]}
+{"lemma": "hoch", "dewikt": ["[hoːx]"], "enwikt": ["/hoːx/"]}
 {"lemma": "hochgehen", "dewikt": ["[ˈhoːxˌɡeːən]"], "enwikt": []}
 {"lemma": "hochheben", "dewikt": ["[ˈhoːxˌheːbn̩]"], "enwikt": ["/ˈhoːxˌheːbn̩/"]}
 {"lemma": "hochladen", "dewikt": ["[ˈhoːxˌlaːdn̩]"], "enwikt": ["/ˈhoːxlaːdn̩/"]}
+{"lemma": "hochwertig", "dewikt": ["[ˈhoːxˌveːɐ̯tɪç]", "[ˈhoːxˌveːɐ̯tɪk]"], "enwikt": ["/ˈhoːxˌveːɐ̯tɪç/", "/-ˌveːɐ̯tɪk/"]}
 {"lemma": "hoffen", "dewikt": ["[ˈhɔfn̩]"], "enwikt": ["/ˈhɔfən/", "[ˈhɔ.fən]", "[-fn̩]", "[-fɱ̍]"]}
 {"lemma": "holen", "dewikt": ["[ˈhoːlən]"], "enwikt": ["/ˈhoːlən/", "[ˈhoːlən]", "[ˈhoːl̩n]"]}
+{"lemma": "hungrig", "dewikt": ["[ˈhʊŋʁɪç]", "[ˈhʊŋʁɪɡ̊]", "[ˈhʊŋʁɪk]"], "enwikt": ["/ˈhʊŋ.ʁɪç/", "/ˈhʊŋ.ʁɪk/", "/ˈhʊŋ.ɡʁɪç/", "/ˈhʊŋ.ɡʁɪk/"]}
 {"lemma": "hupen", "dewikt": ["[ˈhuːpn̩]", "[ˈhuːpm̩]"], "enwikt": ["[ˈhuːpm̩]"]}
 {"lemma": "husten", "dewikt": ["[ˈhuːstn̩]"], "enwikt": ["/ˈhuːstən/", "/huːstn̩/"]}
+{"lemma": "hygienisch", "dewikt": ["[hyˈɡi̯eːnɪʃ]"], "enwikt": []}
 {"lemma": "hämmern", "dewikt": ["[ˈhɛmɐn]"], "enwikt": ["/ˈhɛmɐn/"]}
 {"lemma": "hängen", "dewikt": ["[ˈhɛŋən]"], "enwikt": ["/ˈhɛŋən/", "[ˈhɛŋən]", "[ˈhɛŋŋ̩]"]}
+{"lemma": "häufig", "dewikt": ["[ˈhɔɪ̯fɪç]", "[ˈhɔɪ̯fɪk]"], "enwikt": ["[ˈhɔɪ̯.fɪç]", "[ˈhɔɪ̯.fɪk]"]}
+{"lemma": "höflich", "dewikt": ["[ˈhøːflɪç]"], "enwikt": ["/ˈhøːflɪç/"]}
 {"lemma": "hören", "dewikt": ["[ˈhøːʁən]", "[ˈhøːɐ̯n]"], "enwikt": ["/ˈhøːrən/", "[ˈhøːʁən]", "[ˈhøːrən]", "/ˈhøːɐn/", "/høːɐ̯n/", "/hœɐ̯n/"]}
+{"lemma": "hübsch", "dewikt": ["[hʏpʃ]"], "enwikt": ["/hʏpʃ/"]}
 {"lemma": "hüten", "dewikt": ["[ˈhyːtn̩]"], "enwikt": ["[ˈhyːtn̩]"]}
 {"lemma": "identifizieren", "dewikt": ["[idɛntifiˈt͡siːʁən]"], "enwikt": ["/ʔidɛntifiˈtsiːɐ̯n/", "/ʔidɛntifiˈtsiːʁən/"]}
 {"lemma": "ignorieren", "dewikt": ["[ɪɡnoˈʁiːʁən]"], "enwikt": ["/ɪ.ɡnoˈriː.rən/", "/ɪk.noˈriː.rən/"]}
+{"lemma": "illegal", "dewikt": ["[ˈɪleɡaːl]"], "enwikt": ["/ˈɪleɡaːl/"]}
 {"lemma": "impfen", "dewikt": ["[ˈɪmp͡fn̩]"], "enwikt": ["[ˈʔɪmpfɱ̩]"]}
 {"lemma": "infizieren", "dewikt": ["[ɪnfiˈt͡siːʁən]"], "enwikt": []}
 {"lemma": "informieren", "dewikt": ["[ɪnfɔʁˈmiːʁən]"], "enwikt": ["/ɪnfoʁˈmiːʁən/", "[ʔɪnfoʁˈmiːɐ̯n]"]}
@@ -2910,73 +3088,117 @@
 {"lemma": "inspirieren", "dewikt": ["[ɪnspiˈʁiːʁən]"], "enwikt": ["/ɪnspiˈʁiːʁən/"]}
 {"lemma": "installieren", "dewikt": ["[ɪnstaˈliːʁən]"], "enwikt": ["/ˈɪnstaˈliːʁən/", "[ˈʔɪnstaˈlɪːɐ̯n]"]}
 {"lemma": "integrieren", "dewikt": ["[ˌɪnteˈɡʁiːʁən]"], "enwikt": ["/ɪntəˈɡʁiːʁən/", "[ʔɪntʰəˈɡʁiːɐ̯n]"]}
+{"lemma": "integriert", "dewikt": ["[ɪnteˈɡʁiːɐ̯t]", "[ˌɪnteˈɡʁiːɐ̯t]"], "enwikt": []}
+{"lemma": "intelligent", "dewikt": ["[ɪntɛliˈɡɛnt]"], "enwikt": ["/ʔɪntɛliˈɡɛnt/"]}
+{"lemma": "interessant", "dewikt": ["[ɪntəʁɛˈsant]", "[ɪntʁɛˈsant]"], "enwikt": ["/ˌɪn.tə.ʁɛˈsant/", "/ˌɪn.tʁəˈsant/"]}
 {"lemma": "interessieren", "dewikt": ["[ɪntəʁɛˈsiːʁən]", "[ɪntʁɛˈsiːʁən]"], "enwikt": ["/ˌɪn.tə.ʁɛˈsiː.ʁən/", "/ˌɪn.tʁəˈsiː.ɐn/", "/ˌɪn.tʁəˈsiːɐ̯n/"]}
+{"lemma": "international", "dewikt": ["[ˌɪntɐnat͡si̯oˈnaːl]"], "enwikt": ["/ˌɪntɐnat͡si̯oˈnaːl/"]}
 {"lemma": "investieren", "dewikt": ["[ɪnvɛsˈtiːʁən]"], "enwikt": ["/ɪnvɛsˈtiːʁən/"]}
 {"lemma": "irren", "dewikt": ["[ˈɪʁən]"], "enwikt": ["/ˈɪʁən/"]}
+{"lemma": "italienisch", "dewikt": ["[ˌitaˈli̯eːnɪʃ]"], "enwikt": ["/ˌi.taˈli̯eː.nɪʃ/", "/ˌɪ.talˈjɛː.nɪʃ/"]}
 {"lemma": "jagen", "dewikt": ["[ˈjaːɡn̩]"], "enwikt": ["/ˈjaːɡən/", "[ˈjaːɡŋ̩]"]}
+{"lemma": "japanisch", "dewikt": ["[jaˈpaːnɪʃ]"], "enwikt": ["/jaˈpaːnɪʃ/"]}
 {"lemma": "joggen", "dewikt": ["[ˈd͡ʒɔɡn̩]", "[ˈd͡ʒɔɡŋ̍]"], "enwikt": ["/ˈd͡ʒɔɡən/", "[ˈd͡ʒɔɡŋ̍]"]}
 {"lemma": "jucken", "dewikt": ["[ˈjʊkn̩]", "[ˈjʊkŋ̩]"], "enwikt": ["/ˈjʊkən/", "[ˈjʊ.kn̩]", "[ˈjʊk̚.ŋ̍]", "[-k(ə)n]"]}
+{"lemma": "jung", "dewikt": ["[jʊŋ]"], "enwikt": ["/jʊŋ(k)/"]}
+{"lemma": "jährlich", "dewikt": ["[ˈjɛːɐ̯lɪç]"], "enwikt": ["/ˈjɛːɐ̯lɪç/", "/ˈjeːɐ̯-/"]}
+{"lemma": "kabellos", "dewikt": ["[ˈkaːbl̩ˌloːs]"], "enwikt": ["/ˈkaːbəˌloːs/"]}
+{"lemma": "kahl", "dewikt": ["[kaːl]"], "enwikt": ["/kaːl/"]}
+{"lemma": "kalt", "dewikt": ["[kalt]"], "enwikt": ["/kalt/"]}
 {"lemma": "kandidieren", "dewikt": ["[kandiˈdiːʁən]"], "enwikt": ["/kandiˈdiːʁən/"]}
 {"lemma": "kapieren", "dewikt": ["[kaˈpiːʁən]"], "enwikt": ["/kaˈpiːʁən/", "[-ˈpiː.ɐn]"]}
+{"lemma": "kaputt", "dewikt": ["[kaˈpʊt]"], "enwikt": ["/kaˈpʊt/"]}
 {"lemma": "kaputtgehen", "dewikt": ["[kaˈpʊtˌɡeːən]"], "enwikt": ["/kaˈpʊtˌɡeːən/"]}
 {"lemma": "kaputtmachen", "dewikt": ["[kaˈpʊtˌmaxn̩]"], "enwikt": []}
+{"lemma": "kariert", "dewikt": ["[kaˈʁiːɐ̯t]"], "enwikt": ["[kaˈʁiːɐ̯t]"]}
 {"lemma": "kauen", "dewikt": ["[ˈkaʊ̯ən]"], "enwikt": ["/ˈkaʊ̯ən/"]}
 {"lemma": "kaufen", "dewikt": ["[ˈkaʊ̯fn̩]", "[ˈkaʊ̯fm̩]"], "enwikt": ["[ˈkaʊ̯fn̩]", "[ˈkaʊ̯fən]"]}
 {"lemma": "kennen", "dewikt": ["[ˈkɛnən]"], "enwikt": ["/ˈkɛnən/", "/ˈkɛnɛn/"]}
 {"lemma": "kennenlernen", "dewikt": ["[ˈkɛnənˌlɛʁnən]"], "enwikt": ["[ˈkɛnənˌlɛɐ̯nən]"]}
 {"lemma": "klagen", "dewikt": ["[ˈklaːɡn̩]", "[ˈklaːɡŋ̩]"], "enwikt": ["/ˈklaːɡən/", "[ˈklaːɡŋ̩]"]}
 {"lemma": "klappen", "dewikt": ["[ˈklapn̩]"], "enwikt": ["/ˈklapən/", "[ˈklapən]", "[ˈklapm̩]"]}
+{"lemma": "klar", "dewikt": ["[klaːɐ̯]"], "enwikt": ["/klaːr/", "[kläː(ɐ̯)]", "[kl̥äː(ʁ)]", "[kɫɑː]", "[kɫ̥ɑː]", "[kʟ̥ɑː]"]}
 {"lemma": "klarkommen", "dewikt": ["[ˈklaːɐ̯ˌkɔmən]"], "enwikt": ["/ˈklaː(ɐ̯)ˌkɔmən/"]}
 {"lemma": "klatschen", "dewikt": ["[ˈklat͡ʃn̩]"], "enwikt": ["/ˈklatʃən/", "[ˈklatʃn̩]"]}
 {"lemma": "klauen", "dewikt": ["[ˈklaʊ̯ən]"], "enwikt": ["/ˈklaʊ̯ən/", "/ˈklaʊ̯n/"]}
 {"lemma": "kleben", "dewikt": ["[ˈkleːbn̩]", "[ˈkleːbm̩]"], "enwikt": ["[ˈkleːbm̩]", "[ˈkleːbən]"]}
 {"lemma": "kleiden", "dewikt": ["[ˈklaɪ̯dn̩]"], "enwikt": ["[ˈklaɪ̯dn̩]", "[ˈklaɪ̯dən]"]}
+{"lemma": "klein", "dewikt": ["[klaɪ̯n]"], "enwikt": ["/klaɪ̯n/"]}
 {"lemma": "klettern", "dewikt": ["[ˈklɛtɐn]"], "enwikt": ["/ˈklɛtɐn/"]}
 {"lemma": "klicken", "dewikt": ["[ˈklɪkn̩]", "[ˈklɪkŋ̍]"], "enwikt": ["/ˈklɪkən/", "[ˈklɪ.kŋ̍]", "[-k(ə)n]"]}
 {"lemma": "klingeln", "dewikt": ["[ˈklɪŋl̩n]"], "enwikt": ["/ˈklɪŋl̩n/", "/ˈklɪŋəln/"]}
 {"lemma": "klingen", "dewikt": ["[ˈklɪŋən]"], "enwikt": ["/ˈklɪŋən/"]}
 {"lemma": "klopfen", "dewikt": ["[ˈklɔp͡fn̩]"], "enwikt": ["/ˈklɔpfən/", "[ˈklɔpfn̩]", "[ˈklɔpɸn̩]"]}
+{"lemma": "klug", "dewikt": ["[kluːk]"], "enwikt": ["/kluːk/", "/kluːx/"]}
 {"lemma": "klären", "dewikt": ["[ˈklɛːʁən]"], "enwikt": ["/ˈklɛːʁən/", "[ˈkʰlɛːɐ̯n]", "/ˈkleːʁən/", "[ˈkʰleːɐ̯n]"]}
 {"lemma": "knacken", "dewikt": ["[ˈknakn̩]"], "enwikt": ["[ˈknakn̩]"]}
+{"lemma": "knapp", "dewikt": ["[knap]"], "enwikt": ["/knap/", "[knap]"]}
 {"lemma": "kneifen", "dewikt": ["[ˈknaɪ̯fn̩]"], "enwikt": ["/ˈknaɪ̯fən/"]}
 {"lemma": "kochen", "dewikt": ["[ˈkɔxn̩]"], "enwikt": ["/ˈkɔχən/", "[-χən]", "[-χn̩]", "[-χɴ̩]", "[-xən]", "[-xn̩]", "[-xŋ̍]"]}
+{"lemma": "komisch", "dewikt": ["[ˈkoːmɪʃ]"], "enwikt": ["/ˈkoːmɪʃ/"]}
 {"lemma": "kommen", "dewikt": ["[ˈkɔmən]"], "enwikt": ["/ˈkɔmən/", "[ˈkɔ.mən]", "[-mn̩]", "[-mm̩]", "[-mɛn]"]}
 {"lemma": "kommentieren", "dewikt": ["[kɔmɛnˈtiːʁən]"], "enwikt": ["[kɔmɛnˈtiːʁən]"]}
 {"lemma": "kommunizieren", "dewikt": ["[kɔmuniˈt͡siːʁən]"], "enwikt": ["/kɔmuniˈt͡siːʁən/"]}
+{"lemma": "komplett", "dewikt": ["[kɔmˈplɛt]"], "enwikt": ["/kɔmˈplɛt/"]}
 {"lemma": "komponieren", "dewikt": ["[kɔmpoˈniːʁən]"], "enwikt": ["/kɔmpoˈniːʁən/"]}
+{"lemma": "konservativ", "dewikt": ["[ˌkɔnzɛʁvaˈtiːf]", "[ˈkɔnzɛʁvaˌtiːf]"], "enwikt": ["/ˌkɔnzɛɐ̯vaˈtiːf/", "/ˈkɔnzɛɐ̯vaˌtiːf/"]}
 {"lemma": "konsultieren", "dewikt": ["[kɔnzʊlˈtiːʁən]"], "enwikt": ["/kɔnzʊlˈtiːʁən/"]}
 {"lemma": "kontaktieren", "dewikt": ["[kɔntakˈtiːʁən]"], "enwikt": ["/kɔntakˈtiːʁən/"]}
 {"lemma": "kontrollieren", "dewikt": ["[kɔntʁɔˈliːʁən]"], "enwikt": ["/kɔntʁɔˈliːʁən/"]}
 {"lemma": "konzentrieren", "dewikt": ["[kɔnt͡sɛnˈtʁiːʁən]"], "enwikt": ["/kɔntsɛnˈtʁiːʁən/"]}
 {"lemma": "kopieren", "dewikt": ["[koˈpiːʁən]"], "enwikt": ["/koˈpiːɐ̯n/", "/koˈpiːʁən/"]}
+{"lemma": "korrekt", "dewikt": ["[kɔˈʁɛkt]"], "enwikt": ["/kɔˈʁɛkt/", "/ko-/"]}
 {"lemma": "korrigieren", "dewikt": ["[kɔʁiˈɡiːʁən]"], "enwikt": ["/kɔʁiˈɡiːʁən/"]}
+{"lemma": "kostbar", "dewikt": ["[ˈkɔstbaːɐ̯]"], "enwikt": ["/ˈkɔstbaːɐ̯/"]}
 {"lemma": "kosten", "dewikt": ["[ˈkɔstn̩]", "[ˈkoːstn̩]"], "enwikt": ["/ˈkɔstən/", "/ˈkoːstən/"]}
+{"lemma": "kostenlos", "dewikt": ["[ˈkɔstn̩loːs]"], "enwikt": ["/ˈkɔstn̩loːs/"]}
+{"lemma": "kostenpflichtig", "dewikt": ["[ˈkɔstn̩ˌp͡flɪçtɪç]", "[ˈkɔstn̩ˌp͡flɪçtɪk]"], "enwikt": ["/ˈkɔstn̩ˌpflɪçtɪç/", "/-ˌpflɪçtɪk/"]}
+{"lemma": "krank", "dewikt": ["[kʁaŋk]"], "enwikt": ["/kʁaŋk/"]}
 {"lemma": "kratzen", "dewikt": ["[ˈkʁat͡sn̩]"], "enwikt": ["/ˈkʁat͡sn̩/"]}
+{"lemma": "kreativ", "dewikt": ["[ˌkʁeaˈtiːf]"], "enwikt": ["/kreaˈtiːf/"]}
 {"lemma": "kreischen", "dewikt": ["[ˈkʁaɪ̯ʃn̩]"], "enwikt": ["/ˈkʁaɪ̯ʃən/", "[ˈkʁaɪ̯ʃn̩]"]}
 {"lemma": "kriechen", "dewikt": ["[ˈkʁiːçn̩]"], "enwikt": ["/ˈkʁiːçn̩/", "/ˈkʁiːçən/", "/ˈkʁiːçɛn/"]}
 {"lemma": "kriegen", "dewikt": ["[ˈkʁiːɡn̩]", "[ˈkʁiːɡŋ̍]"], "enwikt": ["/ˈkriːɡən/", "[ˈkʰʁ̞̊iːɡ(ə)n]", "[ˈkʰʁ̞̊iːŋ̍]", "/ˈkriəɡən/", "[ˈkriɐɡ̊ɐn]", "[kʁ̞̊iɛɡɐ(n)]"]}
+{"lemma": "kritisch", "dewikt": ["[ˈkʁiːtɪʃ]", "[ˈkʁɪtɪʃ]"], "enwikt": ["/ˈkʁiːtɪʃ/", "/ˈkʁɪtɪʃ/"]}
 {"lemma": "kritisieren", "dewikt": ["[kʁitiˈziːʁən]"], "enwikt": ["/kʁitiˈziːʁən/"]}
+{"lemma": "kurz", "dewikt": ["[kʊʁt͡s]"], "enwikt": ["/kʊʁt͡s/", "[kʰʊɐ̯t͡s]"]}
+{"lemma": "kurzfristig", "dewikt": ["[ˈkʊʁt͡sfʁɪstɪç]", "[ˈkʊʁt͡sfʁɪstɪk]"], "enwikt": ["/ˈkʊʁt͡sˌfʁɪstɪç/", "/-ˌfʁɪstɪk/"]}
 {"lemma": "kämmen", "dewikt": ["[ˈkɛmən]"], "enwikt": ["/ˈkɛmən/", "[ˈkɛ.mən]", "[-mn̩]", "[-mm̩]"]}
 {"lemma": "kämpfen", "dewikt": ["[ˈkɛmp͡fn̩]", "[ˈkɛmp͡fm̩]"], "enwikt": ["/kɛm(p)fən/", "[kɛmp͡fən]", "[kɛmfən]", "[ˈkɛmp͡fn̩]"]}
 {"lemma": "können", "dewikt": ["[ˈkœnən]"], "enwikt": ["/ˈkœnən/", "[ˈkœnən]", "[ˈkœnn̩]", "/ˈkœnɛn/"]}
+{"lemma": "körperlich", "dewikt": ["[ˈkœʁpɐlɪç]"], "enwikt": ["/ˈkœʁpɐˌlɪç/"]}
+{"lemma": "köstlich", "dewikt": ["[ˈkœstlɪç]"], "enwikt": ["/ˈkœstlɪç/"]}
+{"lemma": "kühl", "dewikt": ["[kyːl]"], "enwikt": ["/kyːl/"]}
 {"lemma": "kümmern", "dewikt": ["[ˈkʏmɐn]"], "enwikt": ["/ˈkʏ.mɐn/"]}
 {"lemma": "kündigen", "dewikt": ["[ˈkʏndɪɡn̩]"], "enwikt": ["[ˈkʏndɪɡən]", "[ˈkʏndɪɡn̩]", "[ˈkʏndɪɡŋ̩]"]}
 {"lemma": "küren", "dewikt": ["[ˈkyːʁən]"], "enwikt": ["/ˈkyːʁən/", "[ˈkyːʁən]", "[ˈkyː.ɐn]"]}
 {"lemma": "küssen", "dewikt": ["[ˈkʏsn̩]"], "enwikt": ["[ˈkʰʏsn̩]"]}
 {"lemma": "lachen", "dewikt": ["[ˈlaxn̩]"], "enwikt": ["/ˈlaxən/", "[ˈlaxən]", "[ˈlaxn̩]", "[ˈlaχən]", "[ˈlaχn̩]"]}
 {"lemma": "laden", "dewikt": ["[ˈlaːdn̩]"], "enwikt": ["/ˈlaːdən/", "[-dən]", "[-dn̩]"]}
+{"lemma": "laktosefrei", "dewikt": ["[lakˈtoːzəˌfʁaɪ̯]"], "enwikt": ["/lakˈtoːzəˌfʁaɪ̯/"]}
 {"lemma": "landen", "dewikt": ["[ˈlandn̩]"], "enwikt": ["/ˈlandən/", "[ˈlandŋ̩]"]}
+{"lemma": "lang", "dewikt": ["[laŋ]"], "enwikt": ["/laŋ(k)/", "[laŋ]", "[laŋk]"]}
+{"lemma": "langfristig", "dewikt": ["[ˈlaŋˌfʁɪstɪç]", "[ˈlaŋˌfʁɪstɪk]"], "enwikt": ["/ˈlaŋˌfʁɪstɪç/", "/ˈlaŋˌfʁɪstɪk/"]}
+{"lemma": "langsam", "dewikt": ["[ˈlaŋzaːm]"], "enwikt": ["/ˈlaŋzaːm/", "/ˈlaŋzam/"]}
 {"lemma": "langweilen", "dewikt": ["[ˈlaŋˌvaɪ̯lən]"], "enwikt": ["[ˈlaŋvaɪlən]"]}
+{"lemma": "langweilig", "dewikt": ["[ˈlaŋvaɪ̯lɪç]", "[ˈlaŋvaɪ̯lɪk]"], "enwikt": ["/ˈlaŋvaɪ̯lɪç/", "/ˈlaŋvaɪ̯lɪk/"]}
 {"lemma": "lassen", "dewikt": ["[ˈlasn̩]"], "enwikt": ["[ˈlasn̩]", "[ˈlasən]"]}
 {"lemma": "laufen", "dewikt": ["[ˈlaʊ̯fn̩]", "[ˈlaʊ̯fm̩]"], "enwikt": ["/ˈlaʊ̯fən/", "[ˈlaʊ̯fn̩]", "[ˈlaʊ̯fɱ̩]"]}
 {"lemma": "lauschen", "dewikt": ["[ˈlaʊ̯ʃn̩]"], "enwikt": ["/ˈlaʊ̯ʃn̩/", "/ˈlaʊ̯ʃən/"]}
+{"lemma": "laut", "dewikt": ["[laʊ̯t]"], "enwikt": ["/laʊ̯t/"]}
 {"lemma": "lauten", "dewikt": ["[ˈlaʊ̯tn̩]"], "enwikt": ["/ˈlaʊ̯.tən/"]}
 {"lemma": "leben", "dewikt": ["[ˈleːbn̩]", "[ˈleːbm̩]"], "enwikt": ["/ˈleːbən/", "[ˈleːbm̩]", "[ˈleːb(ə)n]"]}
+{"lemma": "lebendig", "dewikt": ["[leˈbɛndɪç]", "[leˈbɛndɪk]"], "enwikt": ["/leˈbɛndɪç/", "[le-]", "[lə-]", "/leˈbɛndɪk/"]}
+{"lemma": "lebensgefährlich", "dewikt": ["[ˈleːbn̩sɡəˌfɛːɐ̯lɪç]"], "enwikt": []}
 {"lemma": "lecken", "dewikt": ["[ˈlɛkn̩]", "[ˈlɛkŋ̩]"], "enwikt": ["/ˈlɛkŋ̩/", "/ˈlɛkn̩/"]}
+{"lemma": "lecker", "dewikt": ["[ˈlɛkɐ]"], "enwikt": ["/ˈlɛkɐ/"]}
+{"lemma": "ledig", "dewikt": ["[ˈleːdɪç]", "[ˈleːdɪk]"], "enwikt": ["/ˈleːdɪç/", "/ˈleːdɪk/"]}
+{"lemma": "leer", "dewikt": ["[leːɐ̯]"], "enwikt": ["/leːɐ̯/"]}
 {"lemma": "leeren", "dewikt": ["[ˈleːʁən]"], "enwikt": ["/leːɐ̯n/", "/ˈleːʁən/"]}
 {"lemma": "legen", "dewikt": ["[ˈleːɡn̩]", "[ˈleːɡŋ̩]"], "enwikt": ["/ˈleːɡən/", "[ˈleː.ŋ̍]"]}
 {"lemma": "lehnen", "dewikt": ["[ˈleːnən]"], "enwikt": ["/ˈleːnən/"]}
 {"lemma": "lehren", "dewikt": ["[ˈleːʁən]"], "enwikt": ["/ˈleːʁən/"]}
+{"lemma": "leicht", "dewikt": ["[laɪ̯çt]"], "enwikt": ["/laɪ̯çt/"]}
 {"lemma": "leichtfallen", "dewikt": ["[ˈlaɪ̯çtˌfalən]"], "enwikt": []}
 {"lemma": "leiden", "dewikt": ["[ˈlaɪ̯dn̩]"], "enwikt": ["/ˈlaɪ̯dən/", "[ˈlaɪ̯dn̩]"]}
 {"lemma": "leidtun", "dewikt": ["[ˈlaɪ̯ttuːn]"], "enwikt": ["[ˈlaɪ̯ttuːn]"]}
@@ -2986,20 +3208,28 @@
 {"lemma": "lenken", "dewikt": ["[ˈlɛŋkn̩]"], "enwikt": ["/ˈlɛŋkən/", "[ˈlɛŋ.kŋ̍]", "[-k(ə)n]"]}
 {"lemma": "lernen", "dewikt": ["[ˈlɛʁnən]"], "enwikt": ["/ˈlɛrnən/", "[ˈlɛɐ̯nən]"]}
 {"lemma": "lesen", "dewikt": ["[ˈleːzn̩]"], "enwikt": ["/ˈleːzn̩/", "/ˈleːsn̩/", "/ˈleɪ̯zə/"]}
+{"lemma": "letzte", "dewikt": ["[ˈlɛt͡stə]"], "enwikt": ["/ˈlɛt͡stə/"]}
 {"lemma": "leuchten", "dewikt": ["[ˈlɔɪ̯çtn̩]"], "enwikt": ["[ˈlɔʏ̯ç.tn̩]"]}
 {"lemma": "leugnen", "dewikt": ["[ˈlɔɪ̯ɡnən]"], "enwikt": ["/ˈlɔʏ̯ɡnən/", "/ˈlɔʏ̯knən/", "/ˈlɔʏ̯çnən/"]}
+{"lemma": "liberal", "dewikt": ["[libeˈʁaːl]"], "enwikt": ["/ˌlibəˈʁaːl/", "/ˌlɪ-/"]}
+{"lemma": "lieb", "dewikt": ["[liːp]"], "enwikt": ["/liːp/"]}
 {"lemma": "lieben", "dewikt": ["[ˈliːbn̩]"], "enwikt": ["/ˈliːbən/", "[ˈliːbən]", "[ˈliːbm̩]"]}
 {"lemma": "liebhaben", "dewikt": ["[ˈliːpˌhaːbn̩]"], "enwikt": ["/ˈliːphaːbən/", "/ˈliːphaːbn̩/"]}
 {"lemma": "liefern", "dewikt": ["[ˈliːfɐn]"], "enwikt": ["/ˈliːfɐn/"]}
 {"lemma": "liegen", "dewikt": ["[ˈliːɡn̩]", "[ˈliːɡŋ̍]"], "enwikt": ["/ˈliːɡən/", "[ˈliːɡən]", "[ˈliːɡŋ̍]"]}
 {"lemma": "lindern", "dewikt": ["[ˈlɪndɐn]"], "enwikt": []}
+{"lemma": "link", "dewikt": ["[lɪŋk]"], "enwikt": ["/lɪŋk/"]}
 {"lemma": "loben", "dewikt": ["[ˈloːbn̩]", "[ˈloːbm̩]"], "enwikt": []}
+{"lemma": "locker", "dewikt": ["[ˈlɔkɐ]"], "enwikt": []}
+{"lemma": "lockig", "dewikt": ["[ˈlɔkɪç]", "[ˈlɔkɪk]"], "enwikt": ["[ˈlɔkɪç]"]}
+{"lemma": "logisch", "dewikt": ["[ˈloːɡɪʃ]"], "enwikt": ["[ˈloːɡɪʃ]"]}
 {"lemma": "lohnen", "dewikt": ["[ˈloːnən]"], "enwikt": ["[ˈloːnən]"]}
 {"lemma": "losfahren", "dewikt": ["[ˈloːsˌfaːʁən]"], "enwikt": ["/ˈloːsˌfaːʁən/"]}
 {"lemma": "losgehen", "dewikt": ["[ˈloːsˌɡeːən]"], "enwikt": ["/ˈloːsˌɡeːən/"]}
 {"lemma": "loslassen", "dewikt": ["[ˈloːsˌlasn̩]"], "enwikt": ["/ˈloːsˌlasən/", "[ˈloːsˌlasn̩]"]}
 {"lemma": "loslegen", "dewikt": ["[ˈloːsˌleːɡn̩]"], "enwikt": ["/ˈloːsleːɡn̩/"]}
 {"lemma": "loswerden", "dewikt": ["[ˈloːsˌveːɐ̯dn̩]"], "enwikt": ["/ˈloːsˌveːɐ̯dn̩/"]}
+{"lemma": "lustig", "dewikt": ["[ˈlʊstɪç]", "[ˈlʊstɪk]"], "enwikt": ["/ˈlʊstɪç/", "/ˈlʊstɪk/"]}
 {"lemma": "lächeln", "dewikt": ["[ˈlɛçl̩n]"], "enwikt": ["/ˈlɛçəln/"]}
 {"lemma": "läuten", "dewikt": ["[ˈlɔɪ̯tn̩]"], "enwikt": ["/lɔʏ̯tən/"]}
 {"lemma": "löschen", "dewikt": ["[ˈlœʃn̩]"], "enwikt": ["/ˈlœʃən/", "[ˈlœʃən]", "[ˈlœʃn̩]"]}
@@ -3009,18 +3239,23 @@
 {"lemma": "machen", "dewikt": ["[ˈmaxn̩]"], "enwikt": ["/ˈmaxən/", "[ˈmäχən]", "[ˈmäχn̩]", "[ˈmäxɛn]", "[ˈmɑχən]"]}
 {"lemma": "mahlen", "dewikt": ["[ˈmaːlən]"], "enwikt": ["/ˈmaːlən/", "[maːl̩n]", "/ˈmaːlɛn/"]}
 {"lemma": "malen", "dewikt": ["[ˈmaːlən]"], "enwikt": ["/ˈmaːlən/", "[maːl̩n]", "/ˈmaːlɛn/"]}
+{"lemma": "mangelhaft", "dewikt": ["[ˈmaŋl̩haft]"], "enwikt": []}
 {"lemma": "mangeln", "dewikt": ["[ˈmaŋl̩n]"], "enwikt": ["/ˈmaŋəln/"]}
 {"lemma": "markieren", "dewikt": ["[maʁˈkiːʁən]"], "enwikt": ["/maʁˈkiːʁən/", "[maɐ̯ˈkʰiːɐ̯n]"]}
 {"lemma": "massieren", "dewikt": ["[maˈsiːʁən]"], "enwikt": ["/maˈsiːrən/", "[maˈsiːʁən]", "[-ˈsiː.ɐn]", "[-ˈsi(ː)ɐ̯n]"]}
+{"lemma": "massiv", "dewikt": ["[maˈsiːf]"], "enwikt": ["/maˈsiːf/"]}
+{"lemma": "mehrsprachig", "dewikt": ["[ˈmeːɐ̯ˌʃpʁaːxɪç]", "[ˈmeːɐ̯ˌʃpʁaːxɪk]"], "enwikt": ["/ˈmeːɐ̯ˌʃpʁaːxɪç/", "/-xɪk/"]}
 {"lemma": "meiden", "dewikt": ["[ˈmaɪ̯dn̩]"], "enwikt": ["/ˈmaɪ̯dən/", "[ˈmaɪ̯.dn̩]", "[-dən]"]}
 {"lemma": "meinen", "dewikt": ["[ˈmaɪ̯nən]", "[ˈmaɪ̯nn̩]"], "enwikt": ["/ˈmaɪ̯nən/", "[ˈmaɪ̯nən]", "[ˈmaɪ̯nn̩]", "/maɪ̯n/"]}
 {"lemma": "meistern", "dewikt": ["[ˈmaɪ̯stɐn]"], "enwikt": []}
 {"lemma": "melden", "dewikt": ["[ˈmɛldn̩]"], "enwikt": ["/ˈmɛldən/", "[ˈmɛl.dn̩]"]}
 {"lemma": "melken", "dewikt": ["[ˈmɛlkn̩]", "[ˈmɛlkŋ̩]"], "enwikt": ["/ˈmɛlkən/", "[ˈmɛlkən]", "[ˈmɛlkŋ̩]"]}
+{"lemma": "menschlich", "dewikt": ["[ˈmɛnʃlɪç]"], "enwikt": ["/mɛnʃlɪç/"]}
 {"lemma": "merken", "dewikt": ["[ˈmɛʁkn̩]"], "enwikt": ["/ˈmɛʁkŋ̍/", "/ˈmɛʁkən/"]}
 {"lemma": "messen", "dewikt": ["[ˈmɛsn̩]"], "enwikt": ["/ˈmɛsn̩/", "/ˈmɛsən/"]}
 {"lemma": "miauen", "dewikt": ["[miˈaʊ̯ən]"], "enwikt": ["/ˈmi̯aʊ̯ən/", "[miˈaʊ̯.n̩]", "[ˈmjaʊ̯.n̩]", "[-ən]"]}
 {"lemma": "mieten", "dewikt": ["[ˈmiːtn̩]"], "enwikt": ["/ˈmiːtn̩/", "/ˈmiːtən/"]}
+{"lemma": "mild", "dewikt": ["[mɪlt]"], "enwikt": ["/mɪlt/"]}
 {"lemma": "mischen", "dewikt": ["[ˈmɪʃn̩]"], "enwikt": ["/ˈmɪʃn̩/", "/ˈmɪʃən/"]}
 {"lemma": "missbrauchen", "dewikt": ["[mɪsˈbʁaʊ̯xn̩]"], "enwikt": ["/mɪsˈbʁaʊxən/", "[mɪsˈbʁaʊxən]", "[-ˈbʁaʊ̯xn̩]"]}
 {"lemma": "missfallen", "dewikt": ["[mɪsˈfalən]"], "enwikt": ["/mɪsˈfalən/"]}
@@ -3035,50 +3270,89 @@
 {"lemma": "mitmachen", "dewikt": ["[ˈmɪtˌmaxn̩]"], "enwikt": ["/ˈmɪtˌmaχən/", "[-χɴ̩]"]}
 {"lemma": "mitnehmen", "dewikt": ["[ˈmɪtˌneːmən]"], "enwikt": ["/ˈmɪtˌneːmən/", "/ˈmɪtˌneːmɛn/"]}
 {"lemma": "mitteilen", "dewikt": ["[ˈmɪtˌtaɪ̯lən]"], "enwikt": ["/ˈmɪtˌtaɪ̯lən/"]}
+{"lemma": "modern", "dewikt": ["[moˈdɛʁn]", "[ˈmoːdɐn]"], "enwikt": ["/ˈmoːdɐn/", "/moˈdɛʁn/"]}
+{"lemma": "modisch", "dewikt": ["[ˈmoːdɪʃ]"], "enwikt": []}
+{"lemma": "monatlich", "dewikt": ["[ˈmoːnatlɪç]"], "enwikt": ["/ˈmoːnatlɪç/"]}
 {"lemma": "montieren", "dewikt": ["[mɔnˈtiːʁən]"], "enwikt": ["/mɔnˈtiːʁən/", "[mɔnˈtʰiːɐ̯n]"]}
 {"lemma": "motivieren", "dewikt": ["[motiˈviːʁən]"], "enwikt": ["/motiˈviːʁən/"]}
+{"lemma": "mutig", "dewikt": ["[ˈmuːtɪç]", "[ˈmuːtɪk]"], "enwikt": ["/ˈmuːtɪç/", "/ˈmuːtɪk/"]}
 {"lemma": "mähen", "dewikt": ["[ˈmɛːən]"], "enwikt": ["/ˈmɛːən/", "[ˈmɛː.ən]", "[ˈmeː.ən]", "[-.n̩]", "[mɛːn]", "[meːn]"]}
+{"lemma": "möbliert", "dewikt": ["[møˈbliːɐ̯t]"], "enwikt": ["/møˈbliːʁt/", "[møˈbliːɐ̯tʰ]"]}
 {"lemma": "möchten", "dewikt": ["[ˈmœçtn̩]"], "enwikt": ["/ˈmœçtn̩/"]}
 {"lemma": "mögen", "dewikt": ["[ˈmøːɡn̩]", "[ˈmøːɡən]", "[ˈmøːɡŋ̍]"], "enwikt": ["/ˈmøːɡən/", "[ˈmøːɡən]", "[ˈmøːɡŋ̩]"]}
+{"lemma": "möglich", "dewikt": ["[ˈmøːklɪç]"], "enwikt": ["/ˈmøːklɪç/", "[ˈmøːklɪç]"]}
+{"lemma": "müde", "dewikt": ["[ˈmyːdə]"], "enwikt": ["/ˈmyːdə/"]}
+{"lemma": "mühsam", "dewikt": ["[ˈmyːzaːm]"], "enwikt": ["/ˈmyːzaːm/", "/ˈmyːzam/"]}
+{"lemma": "mündlich", "dewikt": ["[ˈmʏntˌlɪç]"], "enwikt": ["/ˈmʏntˌlɪç/"]}
 {"lemma": "müssen", "dewikt": ["[ˈmʏsn̩]"], "enwikt": ["/ˈmʏsən/", "[ˈmʏsən]", "[ˈmʏsn̩]", "/ˈmʏsɛn/"]}
 {"lemma": "nachdenken", "dewikt": ["[ˈnaːxˌdɛŋkn̩]"], "enwikt": ["/ˈnaːxˌdɛŋkŋ̩/", "/ˈnaːxˌdɛŋkən/"]}
 {"lemma": "nachfüllen", "dewikt": ["[ˈnaːxˌfʏlən]"], "enwikt": ["[ˈnaːxˌfʏlən]"]}
 {"lemma": "nachgeben", "dewikt": ["[ˈnaːxˌɡeːbn̩]"], "enwikt": ["/ˈnaːχˌɡeːbən/", "[ˈnaːχˌɡeːbm̩]"]}
 {"lemma": "nachgehen", "dewikt": ["[ˈnaːxˌɡeːən]"], "enwikt": ["/ˈnaːxˌɡeːən/", "[ˈnaːχˌɡ̊eːən]"]}
+{"lemma": "nachhaltig", "dewikt": ["[ˈnaːxhaltɪç]", "[ˈnaːxhaltɪk]"], "enwikt": ["/ˈnaːxhaltɪɡ/", "[ˈnäːxhältʰɪç]", "[ˈnɑːxhaltʰɪç]", "[ˈnäːχhältʰɪç]", "[ˈnɑːχhaltʰɪç]", "[ˈnäːxhältʰik]", "[ˈnɑːχhɑltiɡ̊]"]}
 {"lemma": "nachkommen", "dewikt": ["[ˈnaːxˌkɔmən]"], "enwikt": ["/ˈnaːxˌkɔmən/"]}
 {"lemma": "nachlassen", "dewikt": ["[ˈnaːxˌlasn̩]"], "enwikt": ["/ˈnaːxˌlasən/", "[ˈnaːχˌlasn̩]"]}
 {"lemma": "nachmachen", "dewikt": ["[ˈnaːxˌmaxn̩]"], "enwikt": ["/ˈnaːxˌmaxən/", "[ˈnaːxˌmaxn̩]"]}
 {"lemma": "nachschauen", "dewikt": ["[ˈnaːxˌʃaʊ̯ən]"], "enwikt": []}
 {"lemma": "nachschlagen", "dewikt": ["[ˈnaːxˌʃlaːɡn̩]", "[ˈnaːxˌʃlaːɡŋ̩]"], "enwikt": ["/ˈnaːxˌʃlaːɡŋ̩/", "/ˈnaːxˌʃlaːɡən/"]}
 {"lemma": "nachsehen", "dewikt": ["[ˈnaːxˌzeːən]"], "enwikt": ["/ˈnaːxˌzeːən/"]}
+{"lemma": "nachvollziehbar", "dewikt": ["[ˈnaːxfɔlt͡siːbaːɐ̯]"], "enwikt": ["/ˈnaːχfɔlˌtsiːbaːʁ/", "[ˈnaːχfɔlˌtsiːbaːɐ̯]"]}
 {"lemma": "nachweisen", "dewikt": ["[ˈnaːxˌvaɪ̯zn̩]"], "enwikt": []}
+{"lemma": "nah", "dewikt": ["[naː]"], "enwikt": ["/naː/"]}
 {"lemma": "nahestehen", "dewikt": ["[ˈnaːəˌʃteːən]"], "enwikt": ["[ˈnaːəˌʃteːən]"]}
+{"lemma": "naiv", "dewikt": ["[naˈiːf]"], "enwikt": ["/na.ˈiːf/", "/naˈʔiːf/"]}
+{"lemma": "nass", "dewikt": ["[nas]"], "enwikt": ["/nas/"]}
+{"lemma": "natürlich", "dewikt": ["[naˈtyːɐ̯lɪç]"], "enwikt": ["/naˈtyːʁlɪç/", "[naˈtʰyːɐ̯lɪç]"]}
+{"lemma": "neblig", "dewikt": ["[ˈneːblɪç]", "[ˈneːblɪk]"], "enwikt": ["/ˈneːblɪç/", "/ˈneːblɪk/"]}
 {"lemma": "necken", "dewikt": ["[ˈnɛkn̩]", "[ˈnɛkŋ̩]"], "enwikt": ["/ˈnɛkən/", "[ˈnɛkŋ]"]}
 {"lemma": "nehmen", "dewikt": ["[ˈneːmən]"], "enwikt": ["/ˈneːmən/", "[-mən]", "[-mː]", "/ˈneːmɛn/"]}
+{"lemma": "neidisch", "dewikt": ["[ˈnaɪ̯dɪʃ]"], "enwikt": ["/ˈnaɪ̯dɪʃ/"]}
 {"lemma": "neigen", "dewikt": ["[ˈnaɪ̯ɡn̩]"], "enwikt": ["/ˈnaɪ̯ɡən/", "[ˈnaɪ̯.ɡŋ̍]", "[-ɡən]"]}
 {"lemma": "nennen", "dewikt": ["[ˈnɛnən]"], "enwikt": ["/ˈnɛnən/"]}
 {"lemma": "nerven", "dewikt": ["[ˈnɛʁfn̩]"], "enwikt": ["/ˈnɛʁfən/", "[nɛʁfən]", "[ˈnɛɐ̯-]", "[-fn̩]", "/ˈnɛʁvən/"]}
+{"lemma": "nervös", "dewikt": ["[nɛʁˈvøːs]"], "enwikt": ["[nɛɐ̯ˈvøːs]"]}
+{"lemma": "nett", "dewikt": ["[nɛt]"], "enwikt": ["/nɛt/"]}
+{"lemma": "neu", "dewikt": ["[nɔɪ̯]"], "enwikt": ["/nɔʏ̯/"]}
+{"lemma": "neugierig", "dewikt": ["[ˈnɔɪ̯ˌɡiːʁɪç]", "[ˈnɔɪ̯ˌɡiːʁɪk]"], "enwikt": ["/ˈnɔʏ̯ˌɡiːʁɪç/", "/ˈnɔʏ̯ˌɡiːʁɪk/"]}
 {"lemma": "nicken", "dewikt": ["[ˈnɪkn̩]", "[ˈnɪkŋ̩]"], "enwikt": ["/ˈnɪkən/", "[ˈnɪkŋ̍]"]}
 {"lemma": "niederlassen", "dewikt": ["[ˈniːdɐˌlasn̩]"], "enwikt": ["[ˈniːdɐˌlasn̩]", "[ˈniːdɐˌlasən]"]}
 {"lemma": "niederlegen", "dewikt": ["[ˈniːdɐˌleːɡn̩]"], "enwikt": ["[ˈniːdɐˌleːɡn̩]"]}
 {"lemma": "niederschlagen", "dewikt": ["[ˈniːdɐˌʃlaːɡn̩]", "[ˈniːdɐˌʃlaːɡŋ̩]"], "enwikt": ["/ˈniːdəʁˌʃlaːɡən/", "[ˈniːdɐˌʃlaːɡŋ]"]}
+{"lemma": "niedrig", "dewikt": ["[ˈniːdʁɪç]", "[ˈniːdʁɪk]"], "enwikt": ["/ˈniːdʁɪç/", "/ˈniːdʁɪk/"]}
 {"lemma": "nieseln", "dewikt": ["[ˈniːzl̩n]"], "enwikt": ["/ˈniːzl̩n/", "/ˈniːzəln/"]}
 {"lemma": "niesen", "dewikt": ["[ˈniːzn̩]", "[ˈniːsn̩]"], "enwikt": ["/ˈniːzən/", "[ˈniːzən]", "[ˈniːzn̩]", "/ˈniːsən/"]}
 {"lemma": "nippen", "dewikt": ["[ˈnɪpn̩]"], "enwikt": ["/ˈnɪpən/", "[ˈnɪ.pm̩]", "[ˈnɪ.p(ə)n]"]}
+{"lemma": "normal", "dewikt": ["[nɔʁˈmaːl]"], "enwikt": ["/nɔrˈmaːl/", "[nɔʁˈmaːl]", "[nɔɐ̯-]", "[nɔ-]", "[no-]"]}
 {"lemma": "notieren", "dewikt": ["[noˈtiːʁən]"], "enwikt": ["/noˈtiːʁən/", "[noˈtiːɐ̯n]"]}
+{"lemma": "notwendig", "dewikt": ["[ˈnoːtvɛndɪç]", "[ˈnoːtvɛndɪk]"], "enwikt": ["/ˈnoːtˌvɛndɪç/", "/ˈnoːtˌvɛndɪk/"]}
 {"lemma": "nutzen", "dewikt": ["[ˈnʊt͡sn̩]"], "enwikt": ["/ˈnʊtsən/", "[ˈnʊtsən]", "[ˈnʊtsn̩]"]}
+{"lemma": "nächst", "dewikt": ["[nɛːçst]"], "enwikt": ["/nɛːçst/", "/neːçst/"]}
 {"lemma": "nähen", "dewikt": ["[ˈnɛːən]"], "enwikt": ["/ˈnɛːən/", "/ˈneːən/", "/ˈneːɛn/", "[neːn]"]}
 {"lemma": "nähern", "dewikt": ["[ˈnɛːɐn]"], "enwikt": ["/ˈnɛːərn/", "[ˈnɛː.ɐn]", "[ˈneː.ɐn]"]}
+{"lemma": "nördlich", "dewikt": ["[ˈnœʁtlɪç]"], "enwikt": ["/ˈnœʁtlɪç/"]}
+{"lemma": "nötig", "dewikt": ["[ˈnøːtɪç]", "[ˈnøːtɪk]"], "enwikt": ["/ˈnøːtɪç/", "/ˈnøːtɪk/"]}
+{"lemma": "nüchtern", "dewikt": ["[ˈnʏçtɐn]"], "enwikt": ["/ˈnʏçtɐn/"]}
 {"lemma": "nützen", "dewikt": ["[ˈnʏt͡sn̩]"], "enwikt": ["/ˈnʏtsən/", "[ˈnʏtsən]", "[ˈnʏtsn̩]"]}
+{"lemma": "nützlich", "dewikt": ["[ˈnʏt͡slɪç]"], "enwikt": ["/ˈnʏtslɪç/"]}
+{"lemma": "objektiv", "dewikt": ["[ˌɔpjɛkˈtiːf]", "[ˈɔpjɛkˌtiːf]"], "enwikt": ["/ɔpjɛkˈtiːf/", "/ˈɔpjɛktiːf/"]}
+{"lemma": "offen", "dewikt": ["[ˈɔfn̩]", "[ˈɔfm̩]"], "enwikt": ["/ˈɔfən/", "[ˈʔɔ.fən]", "[ˈʔɔfɱ̩]"]}
+{"lemma": "offensichtlich", "dewikt": ["[ˈɔfn̩ˌzɪçtlɪç]", "[ˌɔfn̩ˈzɪçtlɪç]"], "enwikt": ["/ˈʔɔfənzɪçtlɪç/", "/ʔɔfənˈzɪçtlɪç/"]}
 {"lemma": "offenstehen", "dewikt": ["[ˈɔfn̩ˌʃteːən]"], "enwikt": ["/ˈɔfn̩ˌʃteːən/"]}
+{"lemma": "offiziell", "dewikt": ["[ɔfiˈt͡si̯ɛl]"], "enwikt": ["/ˌɔfiˈtsjɛl/"]}
+{"lemma": "online", "dewikt": ["[ˈɔnlaɪ̯n]"], "enwikt": ["/ˈɔnlaɪ̯n/"]}
 {"lemma": "operieren", "dewikt": ["[opəˈʁiːʁən]"], "enwikt": ["/opəˈʁiːʁən/"]}
 {"lemma": "opfern", "dewikt": ["[ˈɔp͡fɐn]"], "enwikt": ["/ˈʔɔpfɐn/"]}
+{"lemma": "ordentlich", "dewikt": ["[ˈɔʁdn̩tlɪç]"], "enwikt": ["/ˈɔʁdəntlɪç/", "[ˈʔɔʁdn̩tlɪç]", "[ˈʔɔɐ̯dn̩tlɪç]"]}
 {"lemma": "ordnen", "dewikt": ["[ˈɔʁdnən]"], "enwikt": ["/ˈɔʁdnən/", "[ˈʔɔʁdnən]"]}
 {"lemma": "organisieren", "dewikt": ["[ɔʁɡaniˈziːʁən]"], "enwikt": ["/ɔʁɡaniˈziːʁən/"]}
+{"lemma": "oval", "dewikt": ["[oˈvaːl]"], "enwikt": []}
 {"lemma": "packen", "dewikt": ["[ˈpakn̩]", "[ˈpakŋ̍]"], "enwikt": ["/ˈpakən/", "[ˈpakən]", "[ˈpakŋ̩]"]}
+{"lemma": "panisch", "dewikt": ["[ˈpaːnɪʃ]"], "enwikt": ["/ˈpaːnɪʃ/"]}
 {"lemma": "parken", "dewikt": ["[ˈpaʁkn̩]", "[ˈpaʁkŋ̍]"], "enwikt": ["/paʁkən/", "/paːkən/"]}
 {"lemma": "passen", "dewikt": ["[ˈpasn̩]"], "enwikt": ["/ˈpasən/", "[ˈpʰasn̩]", "/ˈpasɛn/", "[ˈb̥asn̩]"]}
 {"lemma": "passieren", "dewikt": ["[paˈsiːʁən]"], "enwikt": ["/paˈsiːʁən/"]}
+{"lemma": "perfekt", "dewikt": ["[pɛʁˈfɛkt]"], "enwikt": ["/pɛɐ̯ˈfɛkt/"]}
+{"lemma": "persönlich", "dewikt": ["[pɛʁˈzøːnlɪç]"], "enwikt": ["/pɛʁˈzøːnlɪç/", "[pʰɛɐ̯ˈzøːnlɪç]"]}
 {"lemma": "pfeifen", "dewikt": ["[ˈp͡faɪ̯fn̩]", "[ˈp͡faɪ̯fm̩]"], "enwikt": ["/ˈpfaɪ̯fən/", "[ˈpfaɪ̯fən]", "[pfaɪ̯fɱ̩]", "/ˈfaɪ̯fən/"]}
 {"lemma": "pflanzen", "dewikt": ["[ˈp͡flant͡sn̩]", "[ˈflant͡sn̩]"], "enwikt": ["/ˈpflantsən/", "[ˈp͡flant͡sn̩]"]}
 {"lemma": "pflegen", "dewikt": ["[ˈp͡fleːɡn̩]", "[ˈp͡fleːɡŋ̩]", "[ˈfleːɡn̩]", "[ˈfleːɡŋ̩]"], "enwikt": ["/ˈpfleːɡən/", "[ˈpfleːɡən]", "[ˈpfleːɡŋ̩]", "/ˈfleːɡən/"]}
@@ -3086,19 +3360,30 @@
 {"lemma": "picknicken", "dewikt": ["[ˈpɪkˌnɪkn̩]"], "enwikt": []}
 {"lemma": "planen", "dewikt": ["[ˈplaːnən]"], "enwikt": ["/ˈplaːnən/"]}
 {"lemma": "platzen", "dewikt": ["[ˈplat͡sn̩]", "[…]"], "enwikt": ["/ˈplatsən/", "[ˈpla.t͡sn̩]"]}
+{"lemma": "plötzlich", "dewikt": ["[ˈplœt͡slɪç]"], "enwikt": ["/ˈplœt͡slɪç/", "[ˈpʰl̥œt͡slɪç]"]}
+{"lemma": "politisch", "dewikt": ["[poˈliːtɪʃ]", "[poˈlɪtɪʃ]"], "enwikt": ["/poˈliːtɪʃ/"]}
+{"lemma": "polnisch", "dewikt": ["[ˈpɔlnɪʃ]"], "enwikt": ["/ˈpɔlnɪʃ/"]}
+{"lemma": "positiv", "dewikt": ["[ˈpoːzitiːf]", "[poziˈtiːf]"], "enwikt": ["/ˈpoːziˌtiːf/", "/ˈpɔzɪˌtiːf/"]}
+{"lemma": "praktisch", "dewikt": ["[ˈpʁaktɪʃ]"], "enwikt": ["/ˈpʁaktɪʃ/"]}
 {"lemma": "preisen", "dewikt": ["[ˈpʁaɪ̯zn̩]"], "enwikt": ["/ˈpʁaɪ̯zn̩/"]}
+{"lemma": "preiswert", "dewikt": ["[ˈpʁaɪ̯sˌveːɐ̯t]"], "enwikt": ["/ˈpraɪ̯s.veːɐ̯t/"]}
+{"lemma": "privat", "dewikt": ["[pʁiˈvaːt]"], "enwikt": ["/pʁiˈvaːt/"]}
 {"lemma": "probieren", "dewikt": ["[pʁoˈbiːʁən]"], "enwikt": ["/pʁoˈbiːʁən/"]}
 {"lemma": "produzieren", "dewikt": ["[pʁoduˈt͡siːʁən]"], "enwikt": ["/pʁoduˈtsiːʁən/"]}
 {"lemma": "programmieren", "dewikt": ["[pʁoɡʁaˈmiːʁən]"], "enwikt": ["/pʁoɡʁaˈmiːʁən/"]}
 {"lemma": "protestieren", "dewikt": ["[pʁotɛsˈtiːʁən]"], "enwikt": ["/pʁotɛsˈtiːʁən/"]}
+{"lemma": "provisorisch", "dewikt": ["[pʁoviˈzoːʁɪʃ]"], "enwikt": ["/pʁoviˈzoːʁɪʃ/"]}
 {"lemma": "provozieren", "dewikt": ["[pʁovoˈt͡siːʁən]"], "enwikt": ["/pʁovoˈtsiːʁən/"]}
 {"lemma": "prüfen", "dewikt": ["[ˈpʁyːfn̩]"], "enwikt": ["/ˈpʁyːfn̩/", "/ˈpʁyːfən/"]}
 {"lemma": "pudern", "dewikt": ["[ˈpuːdɐn]"], "enwikt": ["/ˈpuːdɐn/", "/ˈb̥uːd̥ɐn/"]}
 {"lemma": "putzen", "dewikt": ["[ˈpʊt͡sn̩]"], "enwikt": ["/ˈpʊt͡sn̩/", "[ˈpʰʊtsən]"]}
+{"lemma": "pünktlich", "dewikt": ["[ˈpʏŋktlɪç]"], "enwikt": ["/ˈpʏŋktlɪç/"]}
+{"lemma": "qualifiziert", "dewikt": ["[kvalifiˈt͡siːɐ̯t]"], "enwikt": []}
 {"lemma": "quellen", "dewikt": ["[ˈkvɛlən]"], "enwikt": ["/ˈkvɛln̩/", "/ˈkvɛlən/"]}
 {"lemma": "quälen", "dewikt": ["[ˈkvɛːlən]"], "enwikt": ["/ˈkvɛːlən/", "[ˈkʋɛːlən]", "[ˈkʋɛːl̩n]", "/ˈkveːlən/"]}
 {"lemma": "rasieren", "dewikt": ["[ʁaˈziːʁən]"], "enwikt": ["/ʁaˈziːʁən/", "[ʁaˈziː.ʁən]", "[-ˈziː.ɐn]", "[-ˈzi(ː)ɐ̯n]"]}
 {"lemma": "raten", "dewikt": ["[ˈʁaːtn̩]", "[ˈʁɛɪ̯tn̩]"], "enwikt": ["/ˈʁaːtn̩/", "/ˈʁaːtən/", "[ˈɣɑːʔn̩]"]}
+{"lemma": "rau", "dewikt": ["[ʁaʊ̯]"], "enwikt": ["/ʁaʊ̯/"]}
 {"lemma": "rauben", "dewikt": ["[ˈʁaʊ̯bn̩]"], "enwikt": ["[ˈʁaʊ̯bm̩]", "[ˈʁaʊ̯bən]"]}
 {"lemma": "rauchen", "dewikt": ["[ˈʁaʊ̯xn̩]"], "enwikt": ["/ˈʁaʊ̯xən/", "/ˈʁaʊ̯xn̩/"]}
 {"lemma": "rausholen", "dewikt": ["[ˈʁaʊ̯sˌhoːlən]"], "enwikt": []}
@@ -3107,14 +3392,21 @@
 {"lemma": "reagieren", "dewikt": ["[ʁeaˈɡiːʁən]"], "enwikt": ["/ʁeaˈɡiːʁən/", "[ʁeaˈɡiːɐ̯n]"]}
 {"lemma": "recherchieren", "dewikt": ["[ʁeʃɛʁˈʃiːʁən]"], "enwikt": ["/reʃɛrˈʃiːrən/", "[ʁe.ʃɛʁˈʃiː.ʁən]", "[ʁə-]", "[ˌʁɛ-]", "[ˌʁeː-]", "[-ˈʃɛɐ̯-]", "[-ʃɐ-]", "[-ˈʃiː.ɐn]", "[-ˈʃi(ː)ɐ̯n]"]}
 {"lemma": "rechnen", "dewikt": ["[ˈʁɛçnən]"], "enwikt": ["/ˈʁɛçnən/", "/ˈʁɛçnɛn/"]}
+{"lemma": "recht", "dewikt": ["[ʁɛçt]"], "enwikt": ["/ʁɛçt/", "[ʁɛçtʰ]", "/rɛçt/", "[rɛçtʰ]"]}
 {"lemma": "rechtfertigen", "dewikt": ["[ˈʁɛçtˌfɛʁtɪɡn̩]"], "enwikt": ["/ˈʁɛçtfɛʁtiɡən/", "[ˈʁɛçtʰ.fɛɐ̯.tʰiɡŋ̍]"]}
+{"lemma": "rechtlich", "dewikt": ["[ˈʁɛçtlɪç]"], "enwikt": ["[ˈʁɛçtlɪç]"]}
+{"lemma": "rechtzeitig", "dewikt": ["[ˈʁɛçtˌt͡saɪ̯tɪç]", "[ˈʁɛçtˌt͡saɪ̯tɪk]"], "enwikt": ["/ˈʁɛçtˌt͡saɪ̯tɪç/", "/ˈʁɛçtˌt͡saɪ̯tɪk/"]}
 {"lemma": "recyceln", "dewikt": ["[ˌʁiˈsaɪ̯kl̩n]"], "enwikt": ["/ˌʁiˈsaɪ̯kl̩n/"]}
 {"lemma": "reden", "dewikt": ["[ˈʁeːdn̩]"], "enwikt": ["/ˈʁeːdən/", "[ˈʁeːdən]", "[ˈʁeːdn̩]"]}
 {"lemma": "reduzieren", "dewikt": ["[ʁeduˈt͡siːʁən]"], "enwikt": ["/ʁeduˈt͡siːʁən/"]}
+{"lemma": "regelmäßig", "dewikt": ["[ˈʁeːɡl̩ˌmɛːsɪç]", "[ˈʁeːɡl̩ˌmɛːsɪk]"], "enwikt": ["/ˈʁeːɡəlˌmɛːsɪç/", "/-ˌmeːsɪç/", "/-ˌmɛːsɪk/", "/-ˌmeːsɪk/"]}
 {"lemma": "regeln", "dewikt": ["[ˈʁeːɡl̩n]"], "enwikt": ["/ˈʁeːɡl̩n/", "/ˈʁeːɡəln/"]}
 {"lemma": "regieren", "dewikt": ["[ʁeˈɡiːʁən]"], "enwikt": ["/ʁeˈɡiːʁən/"]}
+{"lemma": "regional", "dewikt": ["[ʁeɡi̯oˈnaːl]"], "enwikt": ["/ʁeɡi̯oˈnaːl/"]}
 {"lemma": "regnen", "dewikt": ["[ˈʁeːɡnən]"], "enwikt": ["/ˈʁeː.ɡnən/", "/ˈʁeːk.nən/", "/ˈʁeːç.nən/", "/ˈʁeːɡnɛn/", "[-ɡ̊nɛn]"]}
+{"lemma": "regnerisch", "dewikt": ["[ˈʁeːɡnəʁɪʃ]"], "enwikt": ["/ˈʁeːɡnəʁɪʃ/"]}
 {"lemma": "reiben", "dewikt": ["[ˈʁaɪ̯bn̩]", "[ˈʁaɪ̯bm̩]"], "enwikt": ["/ˈʁaɪ̯bm̩/", "/ˈʁaɪ̯bən/"]}
+{"lemma": "reich", "dewikt": ["[ʁaɪ̯ç]", "[ˈʁaɪ̯ç]"], "enwikt": ["/ʁaɪ̯ç/"]}
 {"lemma": "reichen", "dewikt": ["[ˈʁaɪ̯çn̩]"], "enwikt": ["/ˈʁaɪ̯çn̩/", "/ˈʁaɪ̯çən/"]}
 {"lemma": "reinigen", "dewikt": ["[ˈʁaɪ̯nɪɡn̩]", "[ˈʁaɪ̯nɪɡŋ̍]"], "enwikt": ["/ˈʁaɪ̯niɡən/", "[ˈʁaɪ̯niɡŋ̍]"]}
 {"lemma": "reinlassen", "dewikt": ["[ˈʁaɪ̯nˌlasn̩]"], "enwikt": []}
@@ -3123,36 +3415,53 @@
 {"lemma": "reizen", "dewikt": ["[ˈʁaɪ̯t͡sn̩]"], "enwikt": ["[ˈʁaɪ̯tsn̩]", "[ˈʁaɪ̯tsən]"]}
 {"lemma": "reißen", "dewikt": ["[ˈʁaɪ̯sn̩]"], "enwikt": ["/ˈʁaɪ̯sn̩/", "/ˈʁaɪ̯sən/"]}
 {"lemma": "reklamieren", "dewikt": ["[ʁeklaˈmiːʁən]"], "enwikt": ["/ʁeklaˈmiːʁən/"]}
+{"lemma": "religiös", "dewikt": ["[ʁeliˈɡi̯øːs]"], "enwikt": ["/ʁeliˈɡjøːs/"]}
 {"lemma": "rennen", "dewikt": ["[ˈʁɛnən]"], "enwikt": ["[ˈʁɛnən]", "/ˈʁɛnn̩/", "/ˈʁɛnɛn/"]}
 {"lemma": "renovieren", "dewikt": ["[ʁenoˈviːʁən]"], "enwikt": ["/ʁenoˈviːʁən/", "[ʁenoˈviːɐ̯n]"]}
 {"lemma": "reparieren", "dewikt": ["[ʁepaˈʁiːʁən]"], "enwikt": ["/ʁepaˈʁiːʁən/"]}
 {"lemma": "reservieren", "dewikt": ["[ʁezɛʁˈviːʁən]"], "enwikt": []}
 {"lemma": "respektieren", "dewikt": ["[ʁespɛkˈtiːʁən]", "[ʁɛspɛkˈtiːʁən]"], "enwikt": []}
 {"lemma": "retten", "dewikt": ["[ˈʁɛtn̩]"], "enwikt": ["/ˈʁɛtn̩/"]}
+{"lemma": "rezeptfrei", "dewikt": ["[ʁeˈt͡sɛptˌfʁaɪ̯]"], "enwikt": ["/ʁeˈt͡sɛptˌfʁaɪ̯/"]}
 {"lemma": "richten", "dewikt": ["[ˈʁɪçtn̩]"], "enwikt": ["[ˈʁɪçtn̩]", "[ˈʁɪçtən]"]}
+{"lemma": "richtig", "dewikt": ["[ˈʁɪçtɪç]", "[ˈʁɪçtɪk]"], "enwikt": ["/ˈʁɪçtɪç/", "/ˈʁɪçtɪk/"]}
 {"lemma": "riechen", "dewikt": ["[ˈʁiːçn̩]"], "enwikt": ["/ˈʁiːçn̩/", "/ˈʁiːçən/", "/ˈʁiːçɛn/"]}
+{"lemma": "riesig", "dewikt": ["[ˈʁiːzɪç]", "[ˈʁiːzɪk]"], "enwikt": ["/ˈʁiːzɪç/", "/ˈʁiːzɪk/"]}
 {"lemma": "ringen", "dewikt": ["[ˈʁɪŋən]"], "enwikt": ["/ˈʁɪŋən/", "[ˈʁɪŋən]", "[ˈʁɪŋŋ̩]"]}
 {"lemma": "rinnen", "dewikt": ["[ˈʁɪnən]"], "enwikt": []}
 {"lemma": "riskieren", "dewikt": ["[ʁɪsˈkiːʁən]"], "enwikt": ["/ˌʁɪsˈkiːʁən/"]}
 {"lemma": "rollen", "dewikt": ["[ˈʁɔlən]"], "enwikt": ["/ˈʁɔlən/", "[ˈʁɔln̩]"]}
+{"lemma": "rostig", "dewikt": ["[ˈʁɔstɪç]", "[ˈʁɔstɪk]"], "enwikt": ["/ˈʁɔstɪç/", "/ˈʁɔstɪk/"]}
+{"lemma": "rot", "dewikt": ["[ʁoːt]"], "enwikt": ["/roːt/", "[ʁoːt(ʰ)]", "[roːt]", "[ɣoːtʰ]"]}
 {"lemma": "rufen", "dewikt": ["[ˈʁuːfn̩]"], "enwikt": ["/ˈʁuːfən/"]}
 {"lemma": "ruhen", "dewikt": ["[ˈʁuːən]"], "enwikt": ["/ˈʁuːən/"]}
+{"lemma": "ruhig", "dewikt": ["[ˈʁuːɪç]", "[ˈʁuːɪk]"], "enwikt": ["/ˈʁuː.ɪç/", "/ʁʊɪ̯ç/", "/ʁʊɪ̯k/"]}
 {"lemma": "ruinieren", "dewikt": ["[ʁuiˈniːʁən]"], "enwikt": ["/ʁuiˈniːʁən/", "[ʁuiˈniːɐ̯n]"]}
+{"lemma": "rund", "dewikt": ["[ʁʊnt]"], "enwikt": ["/rʊnt/"]}
 {"lemma": "runden", "dewikt": ["[ˈʁʊndn̩]"], "enwikt": ["/ˈʁʊndən/", "[ˈʁʊn.dn̩]"]}
+{"lemma": "russisch", "dewikt": ["[ˈʁʊsɪʃ]"], "enwikt": ["/ˈʁʊsɪʃ/"]}
 {"lemma": "rächen", "dewikt": ["[ˈʁɛçn̩]", "[ˈʁɛːçn̩]", "[ˈʁɛːçŋ̩]"], "enwikt": ["/ˈʁɛçən/"]}
 {"lemma": "rüberkommen", "dewikt": ["[ˈʁyːbɐˌkɔmən]"], "enwikt": ["/ˈʁyːbɐˌkɔmən/"]}
 {"lemma": "rühren", "dewikt": ["[ˈʁyːʁən]"], "enwikt": ["/ˈryːrən/", "[ˈʁyːʁən]", "[ˈʁyː.ɐn]", "[ʁyɐ̯n]"]}
+{"lemma": "sachlich", "dewikt": ["[ˈzaxlɪç]"], "enwikt": []}
 {"lemma": "sagen", "dewikt": ["[ˈzaːɡn̩]", "[ˈzaːɡŋ̩]"], "enwikt": ["/zaːɡən/", "/zaːɡŋ̩/", "/saːɡɛn/", "/saːɡŋ̩/", "[-ɡ̥ɛn]", "[-ɡ̥ŋ̩]", "[sɑːʔŋ̩]"]}
 {"lemma": "salzen", "dewikt": ["[ˈzalt͡sn̩]"], "enwikt": ["[ˈzalt͡sn̩]"]}
+{"lemma": "salzig", "dewikt": ["[ˈzalt͡sɪç]", "[ˈzalt͡sɪk]"], "enwikt": ["/ˈzaltsɪç/", "/ˈzaltsɪk/"]}
 {"lemma": "sammeln", "dewikt": ["[ˈzaml̩n]"], "enwikt": ["/ˈzaml̩n/", "/ˈzaməln/", "/ˈsɑml̩n/", "/ˈsɑmɛln/"]}
+{"lemma": "sanft", "dewikt": ["[zanft]"], "enwikt": ["/zanft/", "[zaɱft]", "/sɑnft/"]}
 {"lemma": "sanieren", "dewikt": ["[zaˈniːʁən]"], "enwikt": ["[zaˈniːʁən]"]}
+{"lemma": "satt", "dewikt": ["[zat]"], "enwikt": ["/zat/"]}
+{"lemma": "sauber", "dewikt": ["[ˈzaʊ̯bɐ]"], "enwikt": ["/ˈzaʊ̯bɐ/", "/ˈsɑɔ̯bɐ/"]}
 {"lemma": "saubermachen", "dewikt": ["[ˈzaʊ̯bɐˌmaxn̩]"], "enwikt": ["/ˈzaʊ̯bɐˌmaχn̩/"]}
+{"lemma": "sauer", "dewikt": ["[ˈzaʊ̯ɐ]"], "enwikt": ["/ˈzaʊ̯ər/", "[ˈzaʊ̯ɐ]", "/ˈsaʊ̯ɐ/", "[ˈsaɔ̯-]", "[-ɛɐ̯]"]}
 {"lemma": "saufen", "dewikt": ["[ˈzaʊ̯fn̩]", "[ˈzaʊ̯fm̩]"], "enwikt": ["/ˈzaʊ̯fən/", "[ˈzäo̯fn̩]", "/ˈsao̯fn̩/"]}
 {"lemma": "saugen", "dewikt": ["[ˈzaʊ̯ɡn̩]", "[ˈzaʊ̯ɡŋ̩]"], "enwikt": ["[ˈzaʊ̯ɡn̩]", "[-ɡŋ̩]", "/ˈsɑɔ̯ɡn̩/"]}
 {"lemma": "scannen", "dewikt": ["[ˈskɛnən]"], "enwikt": ["/ˈskɛnən/"]}
+{"lemma": "schade", "dewikt": ["[ˈʃaːdə]"], "enwikt": ["/ˈʃaːdə/"]}
 {"lemma": "schaden", "dewikt": ["[ˈʃaːdn̩]"], "enwikt": ["/ˈʃaːdn̩/"]}
 {"lemma": "schaffen", "dewikt": ["[ˈʃafn̩]"], "enwikt": ["/ˈʃafən/", "[ˈʃa.fɱ̍]", "[-fn̩]", "[-fən]"]}
 {"lemma": "schalten", "dewikt": ["[ˈʃaltn̩]"], "enwikt": ["/ˈʃaltən/", "[ˈʃaltn̩]", "[ˈʃaltən]"]}
+{"lemma": "scharf", "dewikt": ["[ʃaʁf]"], "enwikt": ["/ʃarf/", "[ʃaʁf]", "[ʃaɾf]", "[ʃaɐ̯f]", "[ʃaːf]"]}
 {"lemma": "schauen", "dewikt": ["[ˈʃaʊ̯ən]", "[ʃaʊ̯n]"], "enwikt": ["/ˈʃaʊ̯ən/"]}
 {"lemma": "scheiden", "dewikt": ["[ˈʃaɪ̯dn̩]"], "enwikt": ["/ˈʃaɪ̯dən/", "[ˈʃaɪ̯dən]", "[ˈʃaɪ̯dn̩]"]}
 {"lemma": "scheinen", "dewikt": ["[ˈʃaɪ̯nən]"], "enwikt": ["/ˈʃaɪnən/", "/ˈʃaɪnɛn/", "[ˈʃaɛ̯-]"]}
@@ -3163,6 +3472,7 @@
 {"lemma": "scheren", "dewikt": ["[ˈʃeːʁən]"], "enwikt": ["/ˈʃeːrən/", "[ˈʃeːʁən]", "[ˈʃeː.ɐn]", "[ˈʃeːɐ̯n]", "[ʃɛ(ː)ɐ̯n]"]}
 {"lemma": "scherzen", "dewikt": ["[ˈʃɛʁt͡sn̩]"], "enwikt": ["/ˈʃɛʁt͡sn̩/"]}
 {"lemma": "scheuen", "dewikt": ["[ˈʃɔɪ̯ən]", "[ʃɔɪ̯n]"], "enwikt": ["/ˈʃɔɪ̯ən/"]}
+{"lemma": "schick", "dewikt": ["[ʃɪk]"], "enwikt": ["/ʃɪk/"]}
 {"lemma": "schicken", "dewikt": ["[ˈʃɪkn̩]"], "enwikt": ["/ˈʃɪkən/", "[ˈʃɪkŋ̩]"]}
 {"lemma": "schieben", "dewikt": ["[ˈʃiːbn̩]"], "enwikt": ["/ˈʃiːbən/", "[ˈʃiːbm̩]"]}
 {"lemma": "schiefgehen", "dewikt": ["[ˈʃiːfˌɡeːən]"], "enwikt": ["[ˈʃiːfˌɡeːən]"]}
@@ -3171,49 +3481,66 @@
 {"lemma": "schinden", "dewikt": ["[ˈʃɪndn̩]"], "enwikt": ["[ˈʃɪndn̩]"]}
 {"lemma": "schlafen", "dewikt": ["[ˈʃlaːfn̩]"], "enwikt": ["[ˈʃlaːfn̩]", "[ˈʃlaːfən]", "[ˈʃlaːfɱ̩]"]}
 {"lemma": "schlagen", "dewikt": ["[ˈʃlaːɡn̩]", "[ˈʃlaːɡŋ̍]"], "enwikt": ["/ˈʃlaːɡŋ̩/", "/ˈʃlaːɡn̩/"]}
+{"lemma": "schlank", "dewikt": ["[ʃlaŋk]"], "enwikt": ["/ʃlaŋk/"]}
+{"lemma": "schlecht", "dewikt": ["[ʃlɛçt]"], "enwikt": ["/ʃlɛçt/"]}
 {"lemma": "schleichen", "dewikt": ["[ˈʃlaɪ̯çn̩]"], "enwikt": ["/ˈʃlaɪ̯çən/"]}
 {"lemma": "schleifen", "dewikt": ["[ˈʃlaɪ̯fn̩]"], "enwikt": ["/ˈʃlaɪ̯fən/", "[ˈʃlaɪ̯.fɱ̍]", "[-f(ə)n]"]}
 {"lemma": "schlichten", "dewikt": ["[ˈʃlɪçtn̩]"], "enwikt": ["/ˈʃlɪçtn̩/"]}
 {"lemma": "schliefen", "dewikt": ["[ˈʃliːfn̩]", "[ˈʃliːfm̩]", "[…]"], "enwikt": ["/ˈʃliːfn̩/"]}
 {"lemma": "schließen", "dewikt": ["[ˈʃliːsn̩]"], "enwikt": ["[ˈʃliːsn̩]", "[ˈʃliːsən]", "[ˈʃliːsɛn]"]}
+{"lemma": "schlimm", "dewikt": ["[ʃlɪm]"], "enwikt": ["/ʃlɪm/"]}
 {"lemma": "schlingen", "dewikt": ["[ˈʃlɪŋən]"], "enwikt": ["/ˈʃlɪŋən/", "[ˈʃlɪŋən]", "[ˈʃlɪŋŋ̩]"]}
 {"lemma": "schlucken", "dewikt": ["[ˈʃlʊkn̩]"], "enwikt": ["/ˈʃlʊkən/", "[ˈʃlʊkŋ̍]"]}
 {"lemma": "schlüpfen", "dewikt": ["[ˈʃlʏp͡fn̩]", "[ˈʃlʏp͡fm̩]"], "enwikt": ["/ˈʃlʏpfən/"]}
+{"lemma": "schmal", "dewikt": ["[ʃmaːl]"], "enwikt": ["/ʃmaːl/"]}
 {"lemma": "schmecken", "dewikt": ["[ˈʃmɛkn̩]", "[ˈʃmɛkŋ̩]"], "enwikt": ["[ˈʃmɛkn̩]", "[ˈʃmɛkŋ̩]"]}
 {"lemma": "schmeicheln", "dewikt": ["[ˈʃmaɪ̯çl̩n]"], "enwikt": ["/ˈʃmaɪ̯çəln/", "[ˈʃmaɪ̯çl̩n]"]}
 {"lemma": "schmeißen", "dewikt": ["[ˈʃmaɪ̯sn̩]"], "enwikt": ["/ˈʃmaɪ̯sən/", "[ˈʃmäɪ̯sn̩]", "/ˈʃmɑɛ̯sɛn/", "[ˈʃmɑɛ̯sn̩]"]}
 {"lemma": "schmelzen", "dewikt": ["[ˈʃmɛlt͡sn̩]"], "enwikt": ["/ˈʃmɛl.t͡sn̩/", "/ˈʃmɛl.t͡sən/"]}
 {"lemma": "schmerzen", "dewikt": ["[ˈʃmɛʁt͡sn̩]"], "enwikt": ["/ˈʃmɛʁtsn/"]}
 {"lemma": "schminken", "dewikt": ["[ˈʃmɪŋkn̩]"], "enwikt": ["/ˈʃmɪŋkən/"]}
+{"lemma": "schmutzig", "dewikt": ["[ˈʃmʊt͡sɪç]", "[ˈʃmʊt͡sɪk]"], "enwikt": ["/ˈʃmʊt͡sɪç/", "/ˈʃmʊt͡sɪk/"]}
 {"lemma": "schmücken", "dewikt": ["[ˈʃmʏkn̩]", "[ˈʃmʏkŋ̍]"], "enwikt": ["/ˈʃmʏkŋ̩/", "/ˈʃmʏkən/"]}
 {"lemma": "schnappen", "dewikt": ["[ˈʃnapn̩]", "[ˈʃnapm̩]"], "enwikt": ["/ˈʃnapən/", "[ˈʃnapən]", "[ˈʃnapm̩]"]}
 {"lemma": "schnarchen", "dewikt": ["[ˈʃnaʁçn̩]"], "enwikt": ["/ˈʃnaʁçən/", "[ˈʃnaɐ̯çn̩]"]}
 {"lemma": "schnauben", "dewikt": ["[ˈʃnaʊ̯bn̩]"], "enwikt": ["/ʃnaʊ̯bən/", "[ʃnaʊ̯bən]", "[ʃnaʊ̯bm̩]"]}
 {"lemma": "schneiden", "dewikt": ["[ˈʃnaɪ̯dn̩]"], "enwikt": ["/ˈʃnaɪ̯dən/", "[ˈʃnaɪ̯.d̚n̩]"]}
 {"lemma": "schneien", "dewikt": ["[ˈʃnaɪ̯ən]"], "enwikt": ["[ˈʃnaɪən]"]}
+{"lemma": "schnell", "dewikt": ["[ʃnɛl]"], "enwikt": ["/ʃnɛl/"]}
 {"lemma": "schockieren", "dewikt": ["[ʃɔˈkiːʁən]"], "enwikt": ["[ʃɔˈkiːʁən]"]}
 {"lemma": "schrauben", "dewikt": ["[ˈʃʁaʊ̯bn̩]", "[ˈʃʁaʊ̯bm̩]"], "enwikt": ["[ˈʃraʊ̯bən]", "[ˈʃraʊ̯bm̩]", "[ˈʃʁaʊ̯bən]", "[ˈʃʁaʊ̯bm̩]"]}
 {"lemma": "schrecken", "dewikt": ["[ˈʃʁɛkn̩]", "[ˈʃʁɛkŋ̍]"], "enwikt": ["/ˈʃʁɛkən/", "[ˈʃʁɛkŋ̍]"]}
+{"lemma": "schrecklich", "dewikt": ["[ˈʃʁɛklɪç]"], "enwikt": ["/ˈʃʁɛklɪç/"]}
 {"lemma": "schreiben", "dewikt": ["[ˈʃʁaɪ̯bn̩]", "[ˈʃʁaɪ̯bm̩]"], "enwikt": ["/ˈʃraɪ̯bən/", "[ˈʃʁaɪ̯.bm̩]", "[-bən]"]}
 {"lemma": "schreien", "dewikt": ["[ˈʃʁaɪ̯ən]"], "enwikt": ["/ˈʃʁaɪ̯ən/"]}
 {"lemma": "schreiten", "dewikt": ["[ˈʃʁaɪ̯tn̩]"], "enwikt": ["/ˈʃʁaɪ̯.tn̩/"]}
+{"lemma": "schriftlich", "dewikt": ["[ˈʃʁɪftlɪç]"], "enwikt": ["/ˈʃʁɪftlɪç/"]}
 {"lemma": "schubsen", "dewikt": ["[ˈʃʊpsn̩]"], "enwikt": ["/ˈʃʊpsən/", "[ˈʃʊpsn̩]"]}
 {"lemma": "schulden", "dewikt": ["[ˈʃʊldn̩]"], "enwikt": ["[ˈʃʊldn̩]"]}
 {"lemma": "schummeln", "dewikt": ["[ˈʃʊml̩n]"], "enwikt": ["/ˈʃʊməln/"]}
+{"lemma": "schwach", "dewikt": ["[ʃvax]"], "enwikt": ["/ˈʃvax/", "[ˈʃʋaχ]"]}
+{"lemma": "schwanger", "dewikt": ["[ˈʃvaŋɐ]"], "enwikt": ["/ˈʃvaŋər/", "[ˈʃʋäŋɐ]"]}
+{"lemma": "schwarz", "dewikt": ["[ʃvaʁt͡s]"], "enwikt": ["/ʃvarts/", "[ʃʋaʁts]", "[ʃʋaɐ̯ts]", "[ʃʋaːts]", "[ʃʋaχts]"]}
 {"lemma": "schweben", "dewikt": ["[ˈʃveːbn̩]"], "enwikt": ["/ˈʃveːbən/", "[ˈʃveː.bm̩]", "[-bən]"]}
 {"lemma": "schweigen", "dewikt": ["[ˈʃvaɪ̯ɡn̩]"], "enwikt": ["/ˈʃvaɪ̯ɡən/", "[ˈʃʋaɪ̯ɡən]", "[ˈʃʋaɪ̯ɡŋ̍]"]}
 {"lemma": "schwellen", "dewikt": ["[ˈʃvɛlən]"], "enwikt": ["/ˈʃvɛlən/", "[ˈʃʋɛl̩n]"]}
+{"lemma": "schwer", "dewikt": ["[ʃveːɐ̯]"], "enwikt": ["/ʃveːr/", "[ʃveːɐ̯]", "[ʃvɛɐ̯]", "[ʃveːʁ]", "[ʃveːr]"]}
 {"lemma": "schwerfallen", "dewikt": ["[ˈʃveːɐ̯ˌfalən]"], "enwikt": ["[ˈʃveːɐ̯ˌfalən]"]}
+{"lemma": "schwierig", "dewikt": ["[ˈʃviːʁɪç]", "[ˈʃviːʁɪk]"], "enwikt": ["/ˈʃviːrɪç/", "[ˈʃʋiːʁɪç]", "/ˈʃviːrik/"]}
 {"lemma": "schwimmen", "dewikt": ["[ˈʃvɪmən]", "[ˈʃvʏmən]", "[ˈʒ̊vime̝n]", "[ˈʃvɪmːən]", "[ˈʃvimːən]"], "enwikt": ["/ˈʃvɪmən/", "[ˈʃʋɪ.mən]", "[-mn̩]", "[-mm̩]"]}
+{"lemma": "schwindelig", "dewikt": ["[ˈʃvɪndəlɪç]", "[ˈʃvɪndəlɪk]"], "enwikt": ["/ˈʃvɪndəlɪç/", "[ˈʃʋɪn-]", "/ˈʃvindɛlik/"]}
 {"lemma": "schwinden", "dewikt": ["[ˈʃvɪndn̩]"], "enwikt": ["/ˈʃvɪndən/", "[ˈʃvɪndn̩]"]}
 {"lemma": "schwingen", "dewikt": ["[ˈʃvɪŋən]"], "enwikt": ["[ˈʃvɪŋən]"]}
 {"lemma": "schwitzen", "dewikt": ["[ˈʃvɪt͡sn̩]"], "enwikt": ["/ˈʃvɪtsən/", "[ˈʃʋɪtsən]", "[ˈʃʋɪtsn̩]"]}
 {"lemma": "schwänzen", "dewikt": ["[ˈʃvɛnt͡sn̩]"], "enwikt": ["/ˈʃvɛntsn̩/", "/ˈʃvɛntsən/"]}
 {"lemma": "schwören", "dewikt": ["[ˈʃvøːʁən]"], "enwikt": ["/ʃvøːʁən/"]}
+{"lemma": "schwül", "dewikt": ["[ʃvyːl]"], "enwikt": ["/ʃvyːl/"]}
 {"lemma": "schälen", "dewikt": ["[ˈʃɛːlən]"], "enwikt": ["/ˈʃɛːlən/", "/ˈʃeːlən/"]}
 {"lemma": "schämen", "dewikt": ["[ˈʃɛːmən]"], "enwikt": ["/ˈʃɛːmən/", "[ˈʃɛː.mən]", "[ˈʃeː-]", "[-mn̩]", "[-mm̩]"]}
 {"lemma": "schärfen", "dewikt": ["[ˈʃɛʁfn̩]"], "enwikt": []}
 {"lemma": "schätzen", "dewikt": ["[ˈʃɛt͡sn̩]"], "enwikt": ["/ˈʃɛtsn̩/"]}
+{"lemma": "schön", "dewikt": ["[ʃøːn]"], "enwikt": ["/ʃøːn/"]}
+{"lemma": "schüchtern", "dewikt": ["[ˈʃʏçtɐn]"], "enwikt": ["/ˈʃʏçtɐn/"]}
 {"lemma": "schütteln", "dewikt": ["[ˈʃʏtl̩n]"], "enwikt": ["/ˈʃʏtl̩n/", "/ˈʃʏtəln/"]}
 {"lemma": "schütten", "dewikt": ["[ˈʃʏtn̩]"], "enwikt": ["/ˈʃʏtən/", "[ˈʃʏtən]", "[ˈʃʏtn̩]"]}
 {"lemma": "schützen", "dewikt": ["[ˈʃʏt͡sn̩]"], "enwikt": ["/ˈʃʏ.t͡sn̩/", "/ˈʃʏ.t͡sən/"]}
@@ -3222,12 +3549,16 @@
 {"lemma": "sehen", "dewikt": ["[ˈzeːən]", "[zeːn]", "[seːn]"], "enwikt": ["/ˈzeː.ən/", "/zeːn/", "/ˈseː.hɛn/", "/ˈseː.ɛn/", "/seːn/"]}
 {"lemma": "sehnen", "dewikt": ["[ˈzeːnən]"], "enwikt": ["[ˈzeːnən]"]}
 {"lemma": "sein", "dewikt": ["[zaɪ̯n]"], "enwikt": ["/zaɪ̯n/", "/saɪ̯n/", "[saɛ̯n]"]}
+{"lemma": "selbstständig", "dewikt": ["[ˈzɛlpstʃtɛndɪç]", "[ˈzɛlpstʃtɛndɪk]"], "enwikt": ["/ˈzɛlpstˌʃtɛndɪç/", "/ˈzɛlpˌʃtɛndɪç/", "/-ˌʃtɛndɪk/"]}
+{"lemma": "selten", "dewikt": ["[ˈzɛltn̩]"], "enwikt": ["/ˈzɛltən/", "[ˈzɛltən]", "[ˈzɛltn̩]"]}
+{"lemma": "seltsam", "dewikt": ["[ˈzɛltzaːm]"], "enwikt": ["/ˈzɛltˌzaːm/"]}
 {"lemma": "senden", "dewikt": ["[ˈzɛndn̩]"], "enwikt": ["/ˈzɛndən/", "[ˈzɛndən]", "[ˈzɛndn̩]"]}
 {"lemma": "senken", "dewikt": ["[ˈzɛŋkn̩]"], "enwikt": ["/ˈzɛŋkən/", "[ˈzɛŋkŋ]"]}
 {"lemma": "servieren", "dewikt": ["[zɛʁˈviːʁən]"], "enwikt": ["[zɛʁˈviːʁən]"]}
 {"lemma": "setzen", "dewikt": ["[ˈzɛt͡sn̩]"], "enwikt": ["/ˈzɛtsən/", "[ˈzɛtsn̩]", "/ˈsɛtsɛn/", "[ˈsɛtsn̩]"]}
 {"lemma": "seufzen", "dewikt": ["[ˈzɔɪ̯ft͡sn̩]"], "enwikt": ["/ˈzɔʏ̯ftsən/", "[ˈzɔø̯f.t͡sn̩]"]}
 {"lemma": "shoppen", "dewikt": ["[ˈʃɔpn̩]"], "enwikt": ["/ˈʃɔpən/", "[ˈʃɔpm̩]"]}
+{"lemma": "sicher", "dewikt": ["[ˈzɪçɐ]"], "enwikt": ["/ˈzɪçər/", "[ˈzɪçɐ]", "[ˈziça]", "[ˈzija]", "[ˈzɪɕɐ]", "[ˈzɪʃɐ]", "[ˈze-]", "/ˈsɪçɐ/", "[ˈsiçɐ]", "[ˈsiχər]"]}
 {"lemma": "sichern", "dewikt": ["[ˈzɪçɐn]"], "enwikt": ["/ˈzɪçɐn/"]}
 {"lemma": "sicherstellen", "dewikt": ["[ˈzɪçɐˌʃtɛlən]"], "enwikt": ["/ˈzɪçɐʃtɛln̩/", "/ˈzɪçɐˌʃtɛlən/"]}
 {"lemma": "sieden", "dewikt": ["[ˈziːdn̩]"], "enwikt": ["/ˈziːdən/", "[ˈziːdn̩]", "/ˈsiːdən/", "[ˈsiːdn̩]"]}
@@ -3237,27 +3568,40 @@
 {"lemma": "sinken", "dewikt": ["[ˈzɪŋkn̩]"], "enwikt": ["/ˈzɪŋkən/", "[ˈzɪŋkŋ̍]"]}
 {"lemma": "sinnen", "dewikt": ["[ˈzɪnən]"], "enwikt": ["/zɪnən/", "/zɪnn̩/"]}
 {"lemma": "sitzen", "dewikt": ["[ˈzɪt͡sn̩]"], "enwikt": ["/ˈzɪtsn̩/", "/ˈzɪtsən/", "/ˈsitsn̩/"]}
+{"lemma": "skeptisch", "dewikt": ["[ˈskɛptɪʃ]"], "enwikt": []}
 {"lemma": "sollen", "dewikt": ["[ˈzɔlən]"], "enwikt": ["/ˈzɔlən/", "[zɔln̩]", "/ˈsɔlɛn/", "[sɔln̩]"]}
 {"lemma": "sonnen", "dewikt": ["[ˈzɔnən]"], "enwikt": ["[ˈzɔnən]"]}
+{"lemma": "sonnig", "dewikt": ["[ˈzɔnɪç]", "[ˈzɔnɪk]"], "enwikt": ["/ˈzɔnɪç/", "/ˈsɔnɪk/"]}
 {"lemma": "sorgen", "dewikt": ["[ˈzɔʁɡn̩]", "[ˈzɔʁɡŋ̩]"], "enwikt": ["/ˈzɔrɡən/", "[ˈzɔʁ-]", "[ˈzɔɐ̯-]", "[ˈzɔː-]", "[-ɡən]", "[-ɡŋ̍]"]}
+{"lemma": "sozial", "dewikt": ["[zoˈt͡si̯aːl]"], "enwikt": ["/zoˈtsi̯aːl/"]}
 {"lemma": "spalten", "dewikt": ["[ˈʃpaltn̩]"], "enwikt": ["/ˈʃpaltn̩/", "/ˈʃpaltən/"]}
+{"lemma": "spanisch", "dewikt": ["[ˈʃpaːnɪʃ]"], "enwikt": ["/ˈʃpaːnɪʃ/"]}
+{"lemma": "spannend", "dewikt": ["[ˈʃpanənt]"], "enwikt": ["/ˈʃpanənt/"]}
 {"lemma": "sparen", "dewikt": ["[ˈʃpaːʁən]"], "enwikt": ["/ˈʃpaːrən/", "[ˈʃpaː.ʁən]", "[ʃpaː(ɐ̯)n]"]}
+{"lemma": "sparsam", "dewikt": ["[ˈʃpaːɐ̯zaːm]"], "enwikt": ["/ˈʃpaːʁzam/", "/ˈʃpaːʁzaːm/"]}
 {"lemma": "spazieren", "dewikt": ["[ʃpaˈt͡siːʁən]"], "enwikt": ["/ʃpaˈtsiːʁən/"]}
 {"lemma": "speichern", "dewikt": ["[ˈʃpaɪ̯çɐn]"], "enwikt": ["/ˈʃpaɪ̯çɐn/"]}
 {"lemma": "speien", "dewikt": ["[ˈʃpaɪ̯ən]"], "enwikt": ["/ˈʃpaɪ̯ən/"]}
 {"lemma": "spenden", "dewikt": ["[ˈʃpɛndn̩]"], "enwikt": ["/ˈʃpɛndən/"]}
 {"lemma": "sperren", "dewikt": ["[ˈʃpɛʁən]"], "enwikt": ["/ˈʃpɛʁən/", "[ˈʃpɛʁn]"]}
+{"lemma": "sperrig", "dewikt": ["[ˈʃpɛʁɪç]", "[ˈʃpɛʁɪk]"], "enwikt": ["/ˈʃpɛʁɪç/", "/ˈʃpɛʁɪk/"]}
 {"lemma": "spielen", "dewikt": ["[ˈʃpiːlən]"], "enwikt": ["/ˈʃpiːlən/"]}
 {"lemma": "spinnen", "dewikt": ["[ˈʃpɪnən]"], "enwikt": ["/ˈʃpɪnən/"]}
+{"lemma": "spitz", "dewikt": ["[ʃpɪt͡s]"], "enwikt": ["/ʃpɪt͡s/"]}
 {"lemma": "spleißen", "dewikt": ["[ˈʃplaɪ̯sn̩]"], "enwikt": ["/ˈʃplaɪ̯sən/"]}
+{"lemma": "sportlich", "dewikt": ["[ˈʃpɔʁtlɪç]"], "enwikt": []}
 {"lemma": "sprechen", "dewikt": ["[ˈʃpʁɛçn̩]"], "enwikt": ["/ˈʃprɛçən/", "[ˈʃpʁɛ-]", "[ʃprɛ-]", "[-çn̩]", "[-çən]", "[-xn̩]", "[-xən]"]}
 {"lemma": "sprießen", "dewikt": ["[ˈʃpʁiːsn̩]"], "enwikt": ["/ˈʃpʁiːsən/", "[ˈʃpʁiːsn̩]"]}
 {"lemma": "springen", "dewikt": ["[ˈʃpʁɪŋən]"], "enwikt": ["/ˈʃpʁɪŋən/"]}
 {"lemma": "spucken", "dewikt": ["[ˈʃpʊkn̩]"], "enwikt": ["/ˈʃpʊkən/", "[ˈʃpʊ.kŋ̍]", "[-k(ə)n]"]}
 {"lemma": "spuken", "dewikt": ["[ˈʃpuːkn̩]"], "enwikt": ["/ˈʃpuːkən/"]}
+{"lemma": "spät", "dewikt": ["[ʃpɛːt]", "[ʃpeːt]"], "enwikt": ["/ʃpɛːt/", "/ʃpeːt/"]}
 {"lemma": "spülen", "dewikt": ["[ˈʃpyːlən]"], "enwikt": ["/ˈʃpyːln̩/", "/ˈʃpyːlən/"]}
 {"lemma": "spüren", "dewikt": ["[ˈʃpyːʁən]"], "enwikt": ["/ˈʃpyːʁən/", "[ˈʃpyːʁən]", "[ˈʃpyːɐn]"]}
+{"lemma": "staatlich", "dewikt": ["[ˈʃtaːtlɪç]"], "enwikt": []}
+{"lemma": "stabil", "dewikt": ["[ʃtaˈbiːl]"], "enwikt": ["[ʃtaˈbiːl]"]}
 {"lemma": "stammen", "dewikt": ["[ˈʃtamən]"], "enwikt": ["/ˈʃtamən/", "[ˈʃtamn̩]"]}
+{"lemma": "stark", "dewikt": ["[ʃtaʁk]"], "enwikt": ["/ʃtark/", "[ʃtaʁk]", "[ʃtaɐ̯k]", "[ʃtaːk]"]}
 {"lemma": "starren", "dewikt": ["[ˈʃtaʁən]"], "enwikt": ["/ˈʃtarən/", "[ˈʃta.ʁən]", "[-ʁn̩]", "[-ʁɴ̩]", "[ʃtaː(ɐ̯)n]"]}
 {"lemma": "starten", "dewikt": ["[ˈʃtaʁtn̩]"], "enwikt": ["/ˈʃtartən/", "[ˈʃtaʁ.tn̩]", "[ˈʃtaɐ̯-]", "[ˈʃtaː-]", "[-tən]"]}
 {"lemma": "stattfinden", "dewikt": ["[ˈʃtatˌfɪndn̩]"], "enwikt": ["[ˈʃtatfɪndn̩]"]}
@@ -3271,10 +3615,12 @@
 {"lemma": "stellen", "dewikt": ["[ˈʃtɛlən]"], "enwikt": ["/ˈʃtɛlən/", "[ˈʃtɛ.l̩n]", "[-lən]"]}
 {"lemma": "sterben", "dewikt": ["[ˈʃtɛʁbn̩]", "[ˈʃtɛʁbm̩]"], "enwikt": ["/ˈʃtɛrbən/", "[ˈʃtɛʁ.bm̩]", "[ˈʃtɛɐ̯-]", "[-bən]"]}
 {"lemma": "stieben", "dewikt": ["[ˈʃtiːbn̩]"], "enwikt": ["/ˈʃtiːbən/", "[ˈʃtiː.bn̩]"]}
+{"lemma": "still", "dewikt": ["[ʃtɪl]"], "enwikt": ["/ʃtɪl/"]}
 {"lemma": "stillen", "dewikt": ["[ˈʃtɪlən]"], "enwikt": ["/ˈʃtɪlən/"]}
 {"lemma": "stimmen", "dewikt": ["[ˈʃtɪmən]"], "enwikt": ["/ˈʃtɪmən/", "[ˈʃtimɛn]", "[ˈʃtɪmn̩]"]}
 {"lemma": "stinken", "dewikt": ["[ˈʃtɪŋkn̩]"], "enwikt": ["/ˈʃtɪŋkən/", "[ˈʃtɪŋ.kn̩]", "[ˈʃtɪŋ.k̚ʔŋ̍]"]}
 {"lemma": "stolpern", "dewikt": ["[ˈʃtɔlpɐn]"], "enwikt": ["[ˈʃtɔlpɐn]"]}
+{"lemma": "stolz", "dewikt": ["[ʃtɔlt͡s]"], "enwikt": ["/ʃtɔlt͡s/"]}
 {"lemma": "stoppen", "dewikt": ["[ˈʃtɔpn̩]"], "enwikt": ["/ˈʃtɔpən/", "[ˈʃtɔpən]", "[ˈʃtɔpm̩]"]}
 {"lemma": "stornieren", "dewikt": ["[ʃtɔʁˈniːʁən]"], "enwikt": ["/ʃtɔʁˈniːʁən/"]}
 {"lemma": "stoßen", "dewikt": ["[ˈʃtoːsn̩]"], "enwikt": ["/ˈʃtoːsn̩/", "/ˈʃtoːsən/"]}
@@ -3283,20 +3629,29 @@
 {"lemma": "streicheln", "dewikt": ["[ˈʃtʁaɪ̯çl̩n]"], "enwikt": ["/ˈʃtʁaɪ̯çln̩/"]}
 {"lemma": "streichen", "dewikt": ["[ˈʃtʁaɪ̯çn̩]"], "enwikt": ["/ˈʃtʁaɪ̯çn̩/", "/ˈʃtʁaɪ̯çən/"]}
 {"lemma": "streiten", "dewikt": ["[ˈʃtʁaɪ̯tn̩]"], "enwikt": ["/ˈʃtʁaɪ̯tən/", "[ˈʃtʁaɪ̯tn̩]"]}
+{"lemma": "streng", "dewikt": ["[ʃtʁɛŋ]"], "enwikt": ["/ʃtʁɛŋ/"]}
 {"lemma": "stricken", "dewikt": ["[ˈʃtʁɪkn̩]"], "enwikt": ["/ˈʃtrɪkən/", "[ˈʃtʁɪ.kŋ̍]", "[ˈʃtʁɪ.kən]"]}
+{"lemma": "strittig", "dewikt": ["[ˈʃtʁɪtɪç]", "[ˈʃtʁɪtɪk]"], "enwikt": ["/ˈʃtʁɪtɪç/", "/ˈʃtʁɪtɪk/"]}
 {"lemma": "studieren", "dewikt": ["[ʃtuˈdiːʁən]"], "enwikt": ["/ʃtuˈdiːrən/", "[-ˈdiːʁən]", "[-ˈdiː.ɐn]", "[-ˈdiɐ̯n]"]}
+{"lemma": "ständig", "dewikt": ["[ˈʃtɛndɪç]", "[ˈʃtɛndɪk]"], "enwikt": ["/ˈʃtɛndɪç/", "/ˈʃtɛndɪk/"]}
 {"lemma": "stören", "dewikt": ["[ˈʃtøːʁən]"], "enwikt": ["/ʃtøːɐ̯n/", "/ˈʃtøːʁən/"]}
 {"lemma": "stürmen", "dewikt": ["[ˈʃtʏʁmən]"], "enwikt": ["/ˈʃtʏrmən/", "[ˈʃtʏʁ.mən]", "[ˈʃtʏɐ̯-]", "[-mn̩]", "[-mm̩]"]}
+{"lemma": "stürmisch", "dewikt": ["[ˈʃtʏʁmɪʃ]"], "enwikt": ["/ˈʃtʏʁmɪʃ/"]}
 {"lemma": "stürzen", "dewikt": ["[ˈʃtʏʁt͡sn̩]"], "enwikt": ["/ˈʃtyʁtsən/", "[ˈʃtʏɐtsn̩]"]}
+{"lemma": "subjektiv", "dewikt": ["[zʊpjɛkˈtiːf]"], "enwikt": []}
 {"lemma": "suchen", "dewikt": ["[ˈzuːxn̩]"], "enwikt": ["/ˈzuːxən/", "[ˈzuː.xn̩]", "[-xən]", "[-χ(ə)n]", "[ˈs-]"]}
 {"lemma": "summen", "dewikt": ["[ˈzʊmən]"], "enwikt": ["/ˈzʊmən/"]}
 {"lemma": "surfen", "dewikt": ["[ˈsœːɐ̯fn̩]"], "enwikt": ["/ˈsœʁfn̩/", "/ˈzøːɐ̯fn̩/"]}
+{"lemma": "sympathisch", "dewikt": ["[zʏmˈpaːtɪʃ]"], "enwikt": ["/zʏmˈpaːtɪʃ/"]}
 {"lemma": "säen", "dewikt": ["[ˈzɛːən]"], "enwikt": ["/ˈzɛːən/", "[ˈzɛː.ən]", "[ˈzeː.ən]", "[-n̩]", "/ˈseːɛn/", "[ˈseːn]"]}
 {"lemma": "sägen", "dewikt": ["[ˈzɛːɡn̩]"], "enwikt": ["/ˈzɛːɡən/", "[ˈzɛː.ɡŋ̍]", "[ˈzeː-]", "[-ɡən]", "/ˈseːɡɛn/", "[ˈseː.ɡŋ̍]"]}
 {"lemma": "säubern", "dewikt": ["[ˈzɔɪ̯bɐn]"], "enwikt": ["/ˈzɔʏ̯bəʁn/", "[ˈzɔʏ̯bɐn]", "/ˈsɔʏ̯bɛʁn/", "[ˈsɔɛ̯-]", "[-bɐn]"]}
+{"lemma": "südlich", "dewikt": ["[ˈzyːtlɪç]"], "enwikt": ["/ˈzyːtlɪç/"]}
+{"lemma": "süß", "dewikt": ["[zyːs]"], "enwikt": ["/zyːs/", "/syːs/"]}
 {"lemma": "tanken", "dewikt": ["[ˈtaŋkn̩]", "[ˈtaŋkŋ̩]"], "enwikt": ["/ˈtaŋkən/", "[ˈtaŋkən]", "[ˈtaŋkn̩]", "[ˈtaŋkŋ̍]"]}
 {"lemma": "tanzen", "dewikt": ["[ˈtant͡sn̩]"], "enwikt": ["/ˈtan(t)sən/", "[-t͡sn̩]", "[-sn̩]"]}
 {"lemma": "tapezieren", "dewikt": ["[tapeˈt͡siːʁən]"], "enwikt": ["/ˌtapeˈtsiːʁən/", "/-pə-/"]}
+{"lemma": "tatsächlich", "dewikt": ["[ˈtaːtˌzɛçlɪç]", "[ˌtaːtˈzɛçlɪç]"], "enwikt": ["/taːtˈzɛçlɪç/", "[ˈtaːd͡zɛçlɪç]"]}
 {"lemma": "tauchen", "dewikt": ["[ˈtaʊ̯xn̩]"], "enwikt": ["/ˈtaʊ̯xən/", "[ˈtaʊ̯xən]", "[ˈtaʊ̯xn̩]"]}
 {"lemma": "taufen", "dewikt": ["[ˈtaʊ̯fn̩]"], "enwikt": ["/ˈtaʊ̯fn̩/"]}
 {"lemma": "taugen", "dewikt": ["[ˈtaʊ̯ɡn̩]"], "enwikt": ["[ˈtaʊ̯ɡn̩]"]}
@@ -3305,27 +3660,41 @@
 {"lemma": "teilnehmen", "dewikt": ["[ˈtaɪ̯lˌneːmən]"], "enwikt": ["[ˈtaɪ̯lneːmən]"]}
 {"lemma": "telefonieren", "dewikt": ["[teləfoˈniːʁən]"], "enwikt": ["/telefoˈniːʁən/", "[tʰelefoˈniːɐ̯n]"]}
 {"lemma": "testen", "dewikt": ["[ˈtɛstn̩]"], "enwikt": ["/ˈtɛstən/", "[ˈtɛstn̩]"]}
+{"lemma": "teuer", "dewikt": ["[ˈtɔɪ̯ɐ]"], "enwikt": ["/tɔʏ̯ɐ/"]}
+{"lemma": "tief", "dewikt": ["[tiːf]"], "enwikt": ["/tiːf/"]}
 {"lemma": "tilgen", "dewikt": ["[ˈtɪlɡn̩]"], "enwikt": ["[ˈtɪlɡn̩]"]}
 {"lemma": "tippen", "dewikt": ["[ˈtɪpn̩]", "[ˈtɪpm̩]"], "enwikt": ["/ˈtɪpən/", "[ˈtɪp(ə)n]", "[ˈtɪpm̩]"]}
+{"lemma": "toll", "dewikt": ["[tɔl]"], "enwikt": ["/tɔl/", "[tʰɔl]"]}
+{"lemma": "tot", "dewikt": ["[toːt]"], "enwikt": ["/toːt/"]}
+{"lemma": "total", "dewikt": ["[toˈtaːl]"], "enwikt": ["/toˈtaːl/"]}
 {"lemma": "totschlagen", "dewikt": ["[ˈtoːtˌʃlaːɡn̩]"], "enwikt": ["[ˈtoːtˌʃlaːɡn̩]"]}
+{"lemma": "touristisch", "dewikt": ["[tuˈʁɪstɪʃ]"], "enwikt": ["/tuˈʁɪstɪʃ/"]}
+{"lemma": "traditionell", "dewikt": ["[tʁadit͡si̯oˈnɛl]"], "enwikt": ["[tʁaditsi̯oˈnɛl]"]}
+{"lemma": "tragbar", "dewikt": ["[ˈtʁaːkbaːɐ̯]"], "enwikt": ["/ˈtʁaːkbaːɐ̯/"]}
 {"lemma": "tragen", "dewikt": ["[ˈtʁaːɡn̩]", "[ˈtʁaːɡŋ̍]"], "enwikt": ["/ˈtʁaːɡn̩/", "/ˈtʁaːɡŋ̩/", "[ˈtʰʁ̥aːɡŋ̩]"]}
 {"lemma": "trainieren", "dewikt": ["[tʁɛˈniːʁən]", "[tʁeˈniːʁən]", "[tʁəˈniːʁən]"], "enwikt": ["/tʁɛˈniːʁən/", "[tʁɛˈniːɐ̯n]"]}
+{"lemma": "trainiert", "dewikt": ["[tʁɛˈniːɐ̯t]", "[tʁeˈniːɐ̯t]", "[tʁəˈniːɐ̯t]"], "enwikt": []}
 {"lemma": "transportieren", "dewikt": ["[ˌtʁanspɔʁˈtiːʁən]"], "enwikt": ["[ˌtʁanspɔʁˈtiːʁən]"]}
 {"lemma": "trauen", "dewikt": ["[ˈtʁaʊ̯ən]"], "enwikt": ["/ˈtʁaʊ̯ən/"]}
+{"lemma": "traurig", "dewikt": ["[ˈtʁaʊ̯ʁɪç]", "[ˈtʁaʊ̯ʁɪk]"], "enwikt": ["/ˈtʁaʊ̯.ʁɪç/", "/ˈtʁaʊ̯.ʁɪk/"]}
 {"lemma": "treffen", "dewikt": ["[ˈtʁɛfn̩]"], "enwikt": ["/ˈtʁɛfən/", "[ˈtʰʁ̥ɛfɱ̩]"]}
 {"lemma": "treiben", "dewikt": ["[ˈtʁaɪ̯bn̩]", "[ˈtʁaɪ̯bm̩]"], "enwikt": ["/ˈtʁaɪ̯bm̩/", "/ˈtʁaɪ̯bən/"]}
 {"lemma": "trennen", "dewikt": ["[ˈtʁɛnən]"], "enwikt": ["/ˈtʁɛnən/", "[ˈtʁɛnː]", "[ˈtʁɛnɛn]"]}
 {"lemma": "treten", "dewikt": ["[ˈtʁeːtn̩]"], "enwikt": ["[ˈtʰʁ̥eːtn̩]", "[ˈtʰʁ̥eːtən]", "[ˈtʰʁ̥eːʔ̩n]", "/ˈtʁeːtɛn/", "[ˈd̥ʁeː-]"]}
+{"lemma": "treu", "dewikt": ["[tʁɔɪ̯]"], "enwikt": ["/tʁɔɪ̯/"]}
 {"lemma": "triefen", "dewikt": ["[ˈtʁiːfn̩]"], "enwikt": ["/ˈtʁiːfən/", "[ˈtʁiːfn̩]"]}
 {"lemma": "trinken", "dewikt": ["[ˈtʁɪŋkn̩]", "[ˈtʁɪŋkŋ̩]"], "enwikt": ["/ˈtʁɪŋkən/", "[ˈtʰʁ̥ɪŋʔŋ̩]", "[ˈtʰʁ̥ɪŋkŋ̩]", "/ˈtrɪŋkən/", "[ˈtʰr̥ɪŋkən]", "[ˈtʰr̥ɪŋkŋ̩]"]}
+{"lemma": "trocken", "dewikt": ["[ˈtʁɔkn̩]", "[ˈtʁɔkŋ̩]"], "enwikt": ["/ˈtʁɔkən/", "[ˈtʁɔkən]", "[ˈtʁɔkŋ̩]"]}
 {"lemma": "trocknen", "dewikt": ["[ˈtʁɔknən]"], "enwikt": ["/ˈtʁɔknən/"]}
 {"lemma": "träumen", "dewikt": ["[ˈtʁɔɪ̯mən]"], "enwikt": ["/ˈtʁɔɪ̯mən/"]}
 {"lemma": "trösten", "dewikt": ["[ˈtʁøːstn̩]"], "enwikt": ["/ˈtrøːstən/", "[ˈtʰʁøːst(ə)n]", "[ˈtrøːst(ə)n]", "/ˈtrøːstɛn/", "[ˈd̥røː-]", "[-stn̩]"]}
 {"lemma": "trügen", "dewikt": ["[ˈtʁyːɡn̩]", "[ˈtʁyːɡŋ̩]"], "enwikt": ["/ˈtʁyː.ɡən/", "[ˈtʁyː.ɡən]", "[ˈtʁyː.ɡŋ̍]"]}
 {"lemma": "tun", "dewikt": ["[tuːn]", "[tjuːn]"], "enwikt": ["/tuːn/", "[tuːn]"]}
+{"lemma": "täglich", "dewikt": ["[ˈtɛːklɪç]"], "enwikt": ["/ˈtɛːklɪç/", "/ˈteːklɪç/"]}
 {"lemma": "tätigen", "dewikt": ["[ˈtɛːtɪɡn̩]", "[ˈtɛːtɪɡŋ̩]"], "enwikt": ["/ˈtɛːtɪɡn̩/", "/ˈteːtɪɡn̩/"]}
 {"lemma": "täuschen", "dewikt": ["[ˈtɔɪ̯ʃn̩]"], "enwikt": ["/ˈtɔɪ̯ʃən/", "[ˈtʰɔɪ̯ʃn̩]"]}
 {"lemma": "töten", "dewikt": ["[ˈtøːtn̩]"], "enwikt": ["/ˈtøːtən/", "[ˈtøː.tn̩]"]}
+{"lemma": "türkisch", "dewikt": ["[ˈtʏʁkɪʃ]"], "enwikt": ["/ˈtyːʁkɪʃ/"]}
 {"lemma": "umarmen", "dewikt": ["[ʊmˈʔaʁmən]"], "enwikt": ["/ʊmˈʔaʁmən/"]}
 {"lemma": "umbringen", "dewikt": ["[ˈʊmˌbʁɪŋən]"], "enwikt": ["/ˈʔʊmˌbʁɪŋən/"]}
 {"lemma": "umdrehen", "dewikt": ["[ˈʊmˌdʁeːən]"], "enwikt": ["/ˈʔʊmdʁeːən/"]}
@@ -3343,18 +3712,31 @@
 {"lemma": "umsetzen", "dewikt": ["[ˈʊmˌzɛt͡sn̩]"], "enwikt": ["[ˈʔʊmˌzɛtsn̩]", "[ˈʔʊmˌzɛtsən]"]}
 {"lemma": "umsteigen", "dewikt": ["[ˈʊmˌʃtaɪ̯ɡn̩]"], "enwikt": ["/ˈʔʊmʃtaɪ̯ɡŋ̩/", "/ˈʔʊmʃtaɪ̯ɡən/"]}
 {"lemma": "umstellen", "dewikt": ["[ʊmˈʃtɛlən]", "[ˈʊmˌʃtɛlən]"], "enwikt": ["/ʊmˈʃtɛlən/", "/ˈʊmˌʃtɛlən/"]}
+{"lemma": "umstritten", "dewikt": ["[ʊmˈʃtʁɪtn̩]"], "enwikt": []}
 {"lemma": "umtauschen", "dewikt": ["[ˈʊmˌtaʊ̯ʃn̩]"], "enwikt": ["[ˈʊmˌtaʊ̯ʃn̩]"]}
+{"lemma": "umweltfreundlich", "dewikt": ["[ˈʊmvɛltˌfʁɔɪ̯ntlɪç]"], "enwikt": ["/ˈʊmvɛltˌfʁɔɪ̯ntlɪç/"]}
 {"lemma": "umziehen", "dewikt": ["[ˈʊmˌt͡siːən]", "[ˌʊmˈt͡siːən]"], "enwikt": ["[ˈʊmˌt͡siːən]"]}
+{"lemma": "unbefristet", "dewikt": ["[ˈʊnbəfʁɪstət]", "[ʊnbəˈfʁɪstət]"], "enwikt": ["/ˈʊnbəfʁɪstət/"]}
+{"lemma": "unbekannt", "dewikt": ["[ˈʊnbəkant]"], "enwikt": ["/ˈʊnbəkant/"]}
+{"lemma": "unberechtigt", "dewikt": ["[ˈʊnbəˌʁɛçtɪçt]", "[ˈʊnbəˌʁɛçtɪkt]"], "enwikt": []}
+{"lemma": "undicht", "dewikt": ["[ˈʊndɪçt]"], "enwikt": []}
+{"lemma": "ungefähr", "dewikt": ["[ˈʊnɡəfɛːɐ̯]", "[ʊnɡəˈfɛːɐ̯]"], "enwikt": ["/ˈʊnɡəfɛːɐ̯/", "/ˈʊnɡəfeːɐ̯/"]}
+{"lemma": "ungepflegt", "dewikt": ["[ˈʊnɡəˌp͡fleːkt]"], "enwikt": ["[ˈʊnɡəˈpfleːkt]"]}
+{"lemma": "unglücklich", "dewikt": ["[ˈʊnˌɡlʏklɪç]"], "enwikt": ["/ˈʊnˌɡlʏklɪç/"]}
+{"lemma": "unhöflich", "dewikt": ["[ˈʊnˌhøːflɪç]"], "enwikt": ["/ˈʔʊnhøːflɪç/"]}
+{"lemma": "unmöglich", "dewikt": ["[ˈʊnmøːklɪç]", "[ʊnˈmøːklɪç]"], "enwikt": ["/ʔʊn.ˈmøː.klɪç/", "[ʔʊm.ˈmøː.klɪç]"]}
 {"lemma": "unterbrechen", "dewikt": ["[ˌʊntɐˈbʁɛçn̩]"], "enwikt": ["/ʊntərˈbrɛçən/", "[ˌʔʊn.tɐˈbʁɛ.çn̩]"]}
 {"lemma": "unterdrücken", "dewikt": ["[ʊntɐˈdʁʏkn̩]", "[ʊntɐˈdʁʏkŋ̩]"], "enwikt": ["/ˌʊntəʁˈdʁʏkən/", "[ˌʔʊntʰɐˈdʁʏkŋ]"]}
 {"lemma": "untergehen", "dewikt": ["[ˈʊntɐˌɡeːən]"], "enwikt": ["/ˈʔʊntɐˌɡeːən/"]}
 {"lemma": "unterhalten", "dewikt": ["[ˌʊntɐˈhaltn̩]", "[ˈʊntɐˌhaltn̩]"], "enwikt": ["/ˌʊntəʁˈhaltən/", "[ˌʔʊntɐˈhaltn̩]"]}
+{"lemma": "unterhaltsam", "dewikt": ["[ˌʊntɐˈhaltzaːm]"], "enwikt": ["/ˌʊntɐˈhaltzaːm/"]}
 {"lemma": "unterkommen", "dewikt": ["[ˈʊntɐˌkɔmən]"], "enwikt": ["/ˈʊntəɐ̯kɔmən/", "/ˈʊntɐ-/", "[-kɔmː]", "/ˈʊntɛɐ̯kɔmɛn/"]}
 {"lemma": "unterlassen", "dewikt": ["[ˌʊntɐˈlasn̩]"], "enwikt": ["/ˌʊntəʁˈlasən/", "[ˌʔʊntɐˈlasn̩]"]}
 {"lemma": "unterlaufen", "dewikt": ["[ˌʊntɐˈlaʊ̯fn̩]", "[ˈʊntɐˌlaʊ̯fn̩]"], "enwikt": ["/ˌʊntəʁˈlaʊ̯fən/", "[ˌʔʊn.tɐˈlaʊ̯.fn̩]"]}
 {"lemma": "unternehmen", "dewikt": ["[ˌʊntɐˈneːmən]", "[ˈʊntɐˌneːmən]"], "enwikt": ["/ˌʊntɐˈneːmən/"]}
 {"lemma": "unterrichten", "dewikt": ["[ˌʊntɐˈʁɪçtn̩]"], "enwikt": ["[ˌʊntɐˈʁɪçtn̩]"]}
 {"lemma": "unterscheiden", "dewikt": ["[ˌʊntɐˈʃaɪ̯dn̩]"], "enwikt": ["/ʊntərˈʃaɪ̯dən/", "[ˌʔʊn.tɐˈʃaɪ̯.dn̩]", "[-dən]"]}
+{"lemma": "unterschiedlich", "dewikt": ["[ˈʊntɐˌʃiːtlɪç]"], "enwikt": ["/ˈʊntɐˌʃiːtlɪç/"]}
 {"lemma": "unterschreiben", "dewikt": ["[ˌʊntɐˈʃʁaɪ̯bn̩]", "[ˌʊntɐˈʃʁaɪ̯bm̩]"], "enwikt": ["[ˌʊn.tɐˈʃʁaɪ̯.bn̩]", "[-ˈʃʁaɪ̯.bm̩]", "/ˌʊntəʁˈʃʁaɪ̯bən/", "/ˈʊntəʁˌʃʁaɪ̯bən/", "[ˈʔʊn.tɐˌʃʁaɪ̯.bən]", "[-ˌʃʁaɪ̯.bm̩]"]}
 {"lemma": "unterschätzen", "dewikt": ["[ˌʊntɐˈʃɛt͡sn̩]"], "enwikt": ["/ˌʊntɐˈʃɛtsən/", "[ˌʊntɐˈʃɛtsn̩]"]}
 {"lemma": "unterstellen", "dewikt": ["[ˌʊntɐˈʃtɛlən]", "[ˈʊntɐˌʃtɛlən]"], "enwikt": ["/ˈʊntɐˌʃtɛlən/", "/ˌʊntɐˈʃtɛlən/"]}
@@ -3362,11 +3744,14 @@
 {"lemma": "untersuchen", "dewikt": ["[ˌʊntɐˈzuːxn̩]"], "enwikt": ["/ʊntərˈzuːxən/", "[ʔʊn.tɐˈzuː.xn̩]", "/ʊntɛrˈsuːxɛn/", "[ʔʊn.tɐˈsuː.xn̩]"]}
 {"lemma": "unterzeichnen", "dewikt": ["[ʊntɐˈt͡saɪ̯çnən]"], "enwikt": ["[ˌʔʊntɐˈtsaɪ̯çnən]"]}
 {"lemma": "unterziehen", "dewikt": ["[ˌʊntɐˈt͡siːən]", "[ˈʊntɐˌt͡siːən]"], "enwikt": ["/ˌʊntɐˈtsiːən/", "[ˌʊntɐˈtsiːn]"]}
+{"lemma": "unzufrieden", "dewikt": ["[ˈʊnt͡suˌfʁiːdn̩]"], "enwikt": ["[ˈʔʊntsuˌfʁiːdn̩]", "[ˈʔʊntsuˌfʁiːdən]"]}
 {"lemma": "urteilen", "dewikt": ["[ˈuːɐ̯ˌtaɪ̯lən]", "[ˈʊʁˌtaɪ̯lən]"], "enwikt": ["/ˈʊʁtaɪ̯lən/", "[ˈʔʊɐ̯ˌtʰaɪ̯ln]"]}
+{"lemma": "vegetarisch", "dewikt": ["[veɡeˈtaːʁɪʃ]"], "enwikt": ["/ˌveːɡeˈtaːʁɪʃ/", "/-ɡə-/"]}
 {"lemma": "verabreden", "dewikt": ["[fɛɐ̯ˈʔapˌʁeːdn̩]"], "enwikt": []}
 {"lemma": "verabscheuen", "dewikt": ["[fɛɐ̯ˈʔapʃɔɪ̯ən]"], "enwikt": ["/fɛɐ̯ˈʔapʃɔɪ̯ən/"]}
 {"lemma": "verabschieden", "dewikt": ["[fɛɐ̯ˈʔapˌʃiːdn̩]"], "enwikt": ["[fɛʁˈʔapˌʃiːdn̩]"]}
 {"lemma": "verachten", "dewikt": ["[fɛɐ̯ˈʔaxtn̩]"], "enwikt": ["/fɛɐ̯ˈaχtən/"]}
+{"lemma": "veraltet", "dewikt": ["[fɛɐ̯ˈʔaltət]"], "enwikt": ["/fɛɐ̯ˈʔaltət/"]}
 {"lemma": "veranlassen", "dewikt": ["[fɛɐ̯ˈʔanˌlasn̩]"], "enwikt": ["[fɛɐ̯ˈʔanlasn̩]", "[fɛɐ̯ˈʔanlasən]"]}
 {"lemma": "veranstalten", "dewikt": ["[fɛɐ̯ˈʔanʃtaltn̩]"], "enwikt": ["[fɛʁˈʔanʃtaltn̩]"]}
 {"lemma": "verbergen", "dewikt": ["[fɛɐ̯ˈbɛʁɡn̩]"], "enwikt": ["/fɛɐ̯ˈbɛʁɡn̩/"]}
@@ -3375,6 +3760,7 @@
 {"lemma": "verbieten", "dewikt": ["[fɛɐ̯ˈbiːtn̩]"], "enwikt": ["[fɛɐ̯ˈbiːtn̩]"]}
 {"lemma": "verbinden", "dewikt": ["[fɛɐ̯ˈbɪndn̩]"], "enwikt": ["[fɛɐ̯ˈbɪndn̩]", "[fɛɐ̯ˈbɪndən]"]}
 {"lemma": "verblüffen", "dewikt": ["[fɛɐ̯ˈblʏfn̩]"], "enwikt": ["/fɛɐ̯ˈblʏfn̩/"]}
+{"lemma": "verboten", "dewikt": ["[fɛɐ̯ˈboːtn̩]"], "enwikt": ["/fɛɐ̯ˈboːtn̩/", "/fɛɐ̯ˈboːtən/"]}
 {"lemma": "verbrauchen", "dewikt": ["[fɛɐ̯ˈbʁaʊ̯xn̩]"], "enwikt": ["/fɐˈbʁaʊ̯χən/"]}
 {"lemma": "verbreiten", "dewikt": ["[fɛɐ̯ˈbʁaɪ̯tn̩]"], "enwikt": ["/fɛɐ̯ˈbʁaɪ̯.tn̩/"]}
 {"lemma": "verbrennen", "dewikt": ["[fɛɐ̯ˈbʁɛnən]"], "enwikt": ["/fɛɐ̯ˈbʁɛnən/"]}
@@ -3406,11 +3792,13 @@
 {"lemma": "verhandeln", "dewikt": ["[fɛɐ̯ˈhandl̩n]"], "enwikt": ["/fɛɐ̯ˈhandl̩n/", "/fɛɐ̯ˈhandəln/"]}
 {"lemma": "verheimlichen", "dewikt": ["[fɛɐ̯ˈhaɪ̯mlɪçn̩]"], "enwikt": ["[fɛɐ̯ˈhaɪ̯mlɪçn̩]"]}
 {"lemma": "verheiraten", "dewikt": ["[fɛɐ̯ˈhaɪ̯ʁaːtn̩]"], "enwikt": ["/fərˈhaɪ̯ˌraːtən/", "/fɛr-/", "/-ˈhaɪ̯.ra.tən/", "[fɐˈhaɪ̯ˌʁaːtn̩]", "[fɛɐ̯-]", "[-ˈhaɪ̯.ʁa-]", "[-tən]"]}
+{"lemma": "verheiratet", "dewikt": ["[fɛɐ̯ˈhaɪ̯ʁaːtət]"], "enwikt": ["/fɛɐ̯ˈhaɪ̯ʁaːtət/"]}
 {"lemma": "verhindern", "dewikt": ["[fɛɐ̯ˈhɪndɐn]"], "enwikt": ["/fɛɐ̯ˈhɪndɐn/"]}
 {"lemma": "verhungern", "dewikt": ["[fɛɐ̯ˈhʊŋɐn]"], "enwikt": ["[fɛɐ̯ˈhʊŋɐ]"]}
 {"lemma": "verirren", "dewikt": ["[fɛɐ̯ˈʔɪʁən]"], "enwikt": ["/fɛɐ̯ˈʔɪʁən/"]}
 {"lemma": "verkaufen", "dewikt": ["[fɛɐ̯ˈkaʊ̯fn̩]"], "enwikt": ["/fɛɐ̯ˈkaʊ̯fən/"]}
 {"lemma": "verkehren", "dewikt": ["[fɛɐ̯ˈkeːʁən]"], "enwikt": ["/fɛrˈkeːrən/", "[fɛrˈkeːrən]", "[fɛɐ̯ˈkeːɐ̯n]", "[fɛɐ̯ˈkeːʁən]", "[fɛrˈkeːʁən]"]}
+{"lemma": "verkehrssicher", "dewikt": ["[fɛɐ̯ˈkeːɐ̯sˌzɪçɐ]"], "enwikt": ["/fɛɐ̯ˈkeːɐ̯sˌzɪçɐ/"]}
 {"lemma": "verklagen", "dewikt": ["[fɛɐ̯ˈklaːɡn̩]"], "enwikt": ["/fɛʁˈklaːɡən/", "[fɛɐ̯ˈklaːɡŋ̩]"]}
 {"lemma": "verkleiden", "dewikt": ["[fɛɐ̯ˈklaɪ̯dn̩]"], "enwikt": ["/fɛʁˈklaɪ̯dn̩/"]}
 {"lemma": "verknallen", "dewikt": ["[fɛɐ̯ˈknalən]"], "enwikt": ["[fɛɐ̯ˈknalən]"]}
@@ -3421,7 +3809,10 @@
 {"lemma": "verlegen", "dewikt": ["[fɛɐ̯ˈleːɡn̩]"], "enwikt": ["/fɛɐˈleːɡən/", "/fɛɐˈleːɡn̩/"]}
 {"lemma": "verleihen", "dewikt": ["[fɛɐ̯ˈlaɪ̯ən]"], "enwikt": ["/fɛɐ̯ˈlaɪ̯ən/"]}
 {"lemma": "verletzen", "dewikt": ["[fɛɐ̯ˈlɛt͡sn̩]"], "enwikt": ["/fɛɐ̯ˈlɛt͡sn̩/"]}
+{"lemma": "verletzlich", "dewikt": ["[fɛɐ̯ˈlɛt͡slɪç]"], "enwikt": []}
+{"lemma": "verletzt", "dewikt": ["[fɛɐ̯ˈlɛt͡st]"], "enwikt": ["/fɐˈlɛt͡st/"]}
 {"lemma": "verlieben", "dewikt": ["[fɛɐ̯ˈliːbn̩]", "[fɛɐ̯ˈliːbm̩]"], "enwikt": ["/fərˈliːbən/", "[fɐˈliːbm̩]", "/fɛr-/", "[fɛɐ̯-]"]}
+{"lemma": "verliebt", "dewikt": ["[fɛɐ̯ˈliːpt]"], "enwikt": []}
 {"lemma": "verlieren", "dewikt": ["[fɛɐ̯ˈliːʁən]"], "enwikt": ["/fɛrˈliːrən/", "[fɛɐ̯ˈliː.ʁən]"]}
 {"lemma": "verloben", "dewikt": ["[fɛɐ̯ˈloːbn̩]"], "enwikt": []}
 {"lemma": "verlorengehen", "dewikt": ["[fɛɐ̯ˈloːʁənˌɡeːən]"], "enwikt": ["[fɛɐ̯ˈloːʁənˌɡeːən]"]}
@@ -3436,6 +3827,7 @@
 {"lemma": "vernachlässigen", "dewikt": ["[fɛɐ̯ˈnaːxlɛsɪɡn̩]"], "enwikt": ["/fɛʁˈnaːχlɛsiɡən/", "[fɛɐ̯ˈnaːχlɛsiɡŋ̍]"]}
 {"lemma": "vernehmen", "dewikt": ["[fɛɐ̯ˈneːmən]"], "enwikt": ["/fɛʁˈneːmən/"]}
 {"lemma": "vernichten", "dewikt": ["[fɛɐ̯ˈnɪçtn̩]"], "enwikt": ["/fɛɐ̯ˈnɪçtən/", "[fɛɐ̯ˈnɪçtn̩]"]}
+{"lemma": "vernünftig", "dewikt": ["[fɛɐ̯ˈnʏnftɪç]", "[fɛɐ̯ˈnʏnftɪk]"], "enwikt": ["/fɛɐ̯ˈnʏnftɪç/", "/fɛɐ̯ˈnʏnftɪk/"]}
 {"lemma": "verpacken", "dewikt": ["[fɛɐ̯ˈpakn̩]"], "enwikt": ["/fɛʁˈpakən/"]}
 {"lemma": "verpassen", "dewikt": ["[fɛɐ̯ˈpasn̩]"], "enwikt": []}
 {"lemma": "verpflichten", "dewikt": ["[fɛɐ̯ˈp͡flɪçtn̩]"], "enwikt": ["[fɛɐ̯ˈpflɪçtn̩]"]}
@@ -3448,6 +3840,7 @@
 {"lemma": "verscheuchen", "dewikt": ["[fɛɐ̯ˈʃɔɪ̯çn̩]"], "enwikt": ["/fɛɐ̯ˈʃɔɪçən/"]}
 {"lemma": "verschicken", "dewikt": ["[fɛɐ̯ˈʃɪkn̩]"], "enwikt": ["/fɛɐ̯ˈʃɪkŋ̩/", "/fɛɐ̯ˈʃɪkən/"]}
 {"lemma": "verschieben", "dewikt": ["[fɛɐ̯ˈʃiːbn̩]"], "enwikt": ["/fɛrˈʃiːbən/", "[fɛɐ̯ˈʃiːbn̩]", "[fɛɐ̯ˈʃiː(b)m̩]", "[fɛɐ̯ˈʃiːb(ə)n]", "[ferˈʃiːb̥ɛn]"]}
+{"lemma": "verschieden", "dewikt": ["[fɛɐ̯ˈʃiːdn̩]"], "enwikt": ["/fɛɐ̯ˈʃiːdn̩/"]}
 {"lemma": "verschlafen", "dewikt": ["[fɛɐ̯ˈʃlaːfn̩]"], "enwikt": ["/fɛɐ̯ˈʃlaːfn̩/", "/fɛɐ̯ˈʃlaːfən/"]}
 {"lemma": "verschlagen", "dewikt": ["[fɛɐ̯ˈʃlaːɡn̩]", "[fɛɐ̯ˈʃlaːɡŋ̩]"], "enwikt": ["/fɛɐ̯ˈʃlaːɡn̩/"]}
 {"lemma": "verschlechtern", "dewikt": ["[fɛɐ̯ˈʃlɛçtɐn]"], "enwikt": ["/fɛɐ̯ˈʃlɛçtɐn/"]}
@@ -3460,6 +3853,7 @@
 {"lemma": "verschulden", "dewikt": ["[fɛɐ̯ˈʃʊldn̩]"], "enwikt": ["/fɛɐ̯ˈʃʊldn̩/"]}
 {"lemma": "verschweigen", "dewikt": ["[fɛɐ̯ˈʃvaɪ̯ɡn̩]"], "enwikt": ["/fɛʁˈʃvaɪ̯ɡən/", "[fɛɐ̯ˈʃvaɪ̯ɡŋ̍]"]}
 {"lemma": "verschwenden", "dewikt": ["[fɛɐ̯ˈʃvɛndn̩]"], "enwikt": ["/fɛʁˈʃvɛndən/", "[fɛɐ̯ˈʃvɛndn̩]"]}
+{"lemma": "verschwenderisch", "dewikt": ["[fɛɐ̯ˈʃvɛndəʁɪʃ]"], "enwikt": []}
 {"lemma": "verschwinden", "dewikt": ["[fɛɐ̯ˈʃvɪndn̩]"], "enwikt": ["/fɛɐ̯ˈʃvɪndn̩/", "/fɛɐ̯ˈʃvɪndən/"]}
 {"lemma": "verschütten", "dewikt": ["[fɛɐ̯ˈʃʏtn̩]"], "enwikt": ["[fɛɐ̯ˈʃʏtn̩]"]}
 {"lemma": "versenden", "dewikt": ["[fɛɐ̯ˈzɛndn̩]"], "enwikt": ["/fɛɐˈzɛndn̩/"]}
@@ -3496,16 +3890,22 @@
 {"lemma": "verwickeln", "dewikt": ["[fɛɐ̯ˈvɪkl̩n]"], "enwikt": ["/fɛɐ̯ˈvɪkəln/"]}
 {"lemma": "verwirklichen", "dewikt": ["[fɛɐ̯ˈvɪʁklɪçn̩]"], "enwikt": ["[fɛɐ̯ˈvɪʁklɪçn̩]", "[fɛɐ̯ˈvɪɐ̯klɪçn̩]", "[fɛɐ̯ˈvɪʁklɪçən]", "[fɛɐ̯ˈvɪɐ̯klɪçən]"]}
 {"lemma": "verwirren", "dewikt": ["[fɛɐ̯ˈvɪʁən]"], "enwikt": ["/fərˈvɪ.rən/", "/fɛr-/", "[fɐˈvɪʁən]", "[fɛɐ̯-]", "[-ˈʋɪ-]", "[-ʁn̩]", "[-ʁɴ̩]", "[-ˈvɪɐ̯n]", "[-ˈʋɪɐ̯n]"]}
+{"lemma": "verwitwet", "dewikt": ["[fɛɐ̯ˈvɪtvət]"], "enwikt": []}
 {"lemma": "verwunden", "dewikt": ["[fɛɐ̯ˈvʊndn̩]"], "enwikt": ["/fərˈvʊn.dən/", "[fɐˈvʊn.dn̩]", "[-ˈʋʊn-]", "[-dən]", "/fɛr-/", "[fɛɐ̯-]"]}
 {"lemma": "verwöhnen", "dewikt": ["[fɛɐ̯ˈvøːnən]"], "enwikt": ["[fɛɐ̯ˈvøːnən]"]}
 {"lemma": "verzeihen", "dewikt": ["[fɛɐ̯ˈt͡saɪ̯ən]"], "enwikt": ["/fɛɐ̯ˈtsaɪ̯ən/"]}
 {"lemma": "verzichten", "dewikt": ["[fɛɐ̯ˈt͡sɪçtn̩]"], "enwikt": ["/ferˈtsɪçtən/", "[fɐˈt͡sɪç.tn̩]", "[fɛɐ̯-]"]}
 {"lemma": "verziehen", "dewikt": ["[fɛɐ̯ˈt͡siːən]"], "enwikt": ["/fɛʁˈt͡siːən/"]}
 {"lemma": "verzollen", "dewikt": ["[fɛɐ̯ˈt͡sɔlən]"], "enwikt": ["[fɛɐ̯ˈt͡sɔlən]"]}
+{"lemma": "verzweifelt", "dewikt": ["[fɛɐ̯ˈt͡svaɪ̯fl̩t]"], "enwikt": []}
 {"lemma": "verändern", "dewikt": ["[fɛɐ̯ˈʔɛndɐn]"], "enwikt": ["/fərˈɛndərn/", "[fɐˈʔɛn.dɐn]", "/fɛr-/", "[fɛɐ̯-]"]}
 {"lemma": "verärgern", "dewikt": ["[fɛɐ̯ˈʔɛʁɡɐn]"], "enwikt": ["/fɛʁˈʔɛʁɡɐn/"]}
+{"lemma": "verärgert", "dewikt": ["[fɛɐ̯ˈʔɛʁɡɐt]"], "enwikt": ["/fɛɐ̯ˈʔɛʁɡɐt/", "/fɐ-/"]}
 {"lemma": "veröffentlichen", "dewikt": ["[fɛɐ̯ˈʔœfn̩tlɪçn̩]"], "enwikt": ["/fɛɐ̯ˈœfn̩tlɪçn/", "/fɛɐ̯ˈœfən̩tlɪçən/"]}
 {"lemma": "verüben", "dewikt": ["[fɛɐ̯ˈʔyːbn̩]", "[fɛɐ̯ˈʔyːbm̩]"], "enwikt": ["/fɛɐ̯ˈʔyːbn̩/"]}
+{"lemma": "vielfältig", "dewikt": ["[ˈfiːlˌfɛltɪç]", "[ˈfiːlˌfɛltɪk]"], "enwikt": ["/ˈfiːlfɛltɪç/", "/ˈfiːlfɛltɪk/"]}
+{"lemma": "voll", "dewikt": ["[fɔl]"], "enwikt": ["/fɔl/", "[fɔl]", "[fɔ̟l]"]}
+{"lemma": "vollständig", "dewikt": ["[ˈfɔlˌʃtɛndɪç]", "[ˈfɔlˌʃtɛndɪk]"], "enwikt": ["/ˈfɔlˌʃtɛndɪç/", "/ˈfɔlˌʃtɛndɪk/"]}
 {"lemma": "vorankommen", "dewikt": ["[foˈʁanˌkɔmən]"], "enwikt": ["[foːˈʁanˌkɔmən]"]}
 {"lemma": "voraussagen", "dewikt": ["[foˈʁaʊ̯sˌzaːɡn̩]"], "enwikt": ["/foˈʁaʊ̯sˌzaːɡən/"]}
 {"lemma": "vorbeifahren", "dewikt": ["[foːɐ̯ˈbaɪ̯ˌfaːʁən]"], "enwikt": ["[foːɐ̯ˈbaɪ̯ˌfaːʁən]"]}
@@ -3525,23 +3925,32 @@
 {"lemma": "vorlegen", "dewikt": ["[ˈfoːɐ̯ˌleːɡn̩]"], "enwikt": ["/ˈfoːʁˌleːɡən/", "[ˈfoːɐ̯ˌleːɡŋ]"]}
 {"lemma": "vorlesen", "dewikt": ["[ˈfoːɐ̯ˌleːzn̩]"], "enwikt": ["/ˈfoːɐ̯ˌleːzn̩/"]}
 {"lemma": "vorliegen", "dewikt": ["[ˈfoːɐ̯ˌliːɡn̩]"], "enwikt": ["[ˈfoːɐ̯ˌliːɡŋ̩]", "[ˈfoːɐ̯ˌliːɡən]"]}
+{"lemma": "vorläufig", "dewikt": ["[ˈfoːɐ̯lɔɪ̯fɪç]", "[ˈfoːɐ̯lɔɪ̯fɪk]"], "enwikt": ["/ˈfoːɐ̯lɔɪ̯fɪç/", "/ˈfoːɐ̯lɔɪ̯fɪk/"]}
 {"lemma": "vormachen", "dewikt": ["[ˈfoːɐ̯ˌmaxn̩]"], "enwikt": ["[ˈfoːɐ̯maxn̩]", "[ˈfoːɐ̯maxən]"]}
 {"lemma": "vornehmen", "dewikt": ["[ˈfoːɐ̯ˌneːmən]"], "enwikt": ["/ˈfoːɐ̯neːmən/"]}
 {"lemma": "vorschlagen", "dewikt": ["[ˈfoːɐ̯ˌʃlaːɡn̩]", "[ˈfoːɐ̯ˌʃlaːɡŋ̩]"], "enwikt": ["/ˈfoːɐ̯ˌʃlaːɡŋ/"]}
 {"lemma": "vorsehen", "dewikt": ["[ˈfoːɐ̯ˌzeːən]"], "enwikt": ["[ˈfoːɐ̯ˌzeːən]", "[ˈfoːɐ̯ˌseːn]", "[fɔɐ̯-]"]}
+{"lemma": "vorsichtig", "dewikt": ["[ˈfoːɐ̯ˌzɪçtɪç]", "[ˈfoːɐ̯ˌzɪçtɪk]"], "enwikt": ["/ˈfoːɐ̯ˌzɪçtɪç/", "/ˈfoːɐ̯ˌzɪçtɪk/"]}
 {"lemma": "vorsingen", "dewikt": ["[ˈfoːɐ̯ˌzɪŋən]"], "enwikt": []}
 {"lemma": "vorstellen", "dewikt": ["[ˈfoːɐ̯ˌʃtɛlən]"], "enwikt": ["[ˈfoːɐ̯ʃtɛln̩]", "[ˈfoːɐ̯ʃtɛlən]"]}
 {"lemma": "vortäuschen", "dewikt": ["[ˈfoːɐ̯ˌtɔɪ̯ʃn̩]"], "enwikt": ["/ˈfoːɐ̯ˌtɔʏ̯ʃən/", "[ˈfoːɐ̯ˌtʰɔʏ̯ʃn̩]"]}
 {"lemma": "vorwerfen", "dewikt": ["[ˈfoːɐ̯ˌvɛʁfn̩]"], "enwikt": ["/ˈfoːʁˌvɛʁfən/", "[ˈfoːɐ̯ˌvɛɐ̯fn̩]"]}
 {"lemma": "vorziehen", "dewikt": ["[ˈfoːɐ̯ˌt͡siːən]"], "enwikt": ["/ˈfoːʁˌt͡siːən/", "[ˈfoːɐ̯ˌt͡siːn]"]}
+{"lemma": "vorübergehend", "dewikt": ["[foˈʁyːbɐˌɡeːənt]"], "enwikt": ["/foˈʁyːbɐɡeːənt/"]}
+{"lemma": "völlig", "dewikt": ["[ˈfœlɪç]", "[ˈfœlɪk]"], "enwikt": ["/ˈfœlɪç/", "/ˈfœlɪk/"]}
 {"lemma": "wachsen", "dewikt": ["[ˈvaksn̩]"], "enwikt": ["/ˈvaksn̩/", "/ˈvaksən/"]}
+{"lemma": "wackelig", "dewikt": ["[ˈvakəlɪç]", "[ˈvakəlɪk]"], "enwikt": ["/ˈvakəlɪç/", "/ˈvakəlɪk/"]}
 {"lemma": "wagen", "dewikt": ["[ˈvaːɡn̩]"], "enwikt": ["/ˈvaːɡən/", "[ˈvaːɡŋ̩]"]}
+{"lemma": "wahr", "dewikt": ["[vaːɐ̯]"], "enwikt": ["/vaːr/", "[vaː(ɐ̯)]", "[vaːʁ]", "[ʋ-]"]}
 {"lemma": "wahrnehmen", "dewikt": ["[ˈvaːɐ̯ˌneːmən]"], "enwikt": []}
+{"lemma": "wahrscheinlich", "dewikt": ["[vaːɐ̯ˈʃaɪ̯nlɪç]"], "enwikt": ["/vaː(ɐ̯)ˈʃaɪ̯nlɪç/", "/vaˈʃaɪ̯n(l)ɪç/", "/və-/"]}
 {"lemma": "wandeln", "dewikt": ["[ˈvandl̩n]"], "enwikt": ["/ˈvandl̩n/"]}
 {"lemma": "wandern", "dewikt": ["[ˈvandɐn]"], "enwikt": ["/ˈvandɐn/"]}
+{"lemma": "warm", "dewikt": ["[vaʁm]"], "enwikt": ["/varm/", "[vaʁm]", "[vaɐ̯m]", "[vaːm]", "[ʋ-]"]}
 {"lemma": "warnen", "dewikt": ["[ˈvaʁnən]"], "enwikt": ["/ˈvaʁnən/", "/ˈvaːnən/", "/ˈvaːnn̩/"]}
 {"lemma": "warten", "dewikt": ["[ˈvaʁtn̩]"], "enwikt": ["/ˈvartən/", "[ˈvaʁ.tn̩]", "[ˈvaɐ̯-]", "[ˈvaː-]", "[ʋ-]", "[-tən]"]}
 {"lemma": "waschen", "dewikt": ["[ˈvaʃn̩]"], "enwikt": ["/ˈvaʃən/", "/ˈvaʃn̩/"]}
+{"lemma": "wasserfest", "dewikt": ["[ˈvasɐˌfɛst]"], "enwikt": ["/ˈvasɐˌfɛst/"]}
 {"lemma": "weben", "dewikt": ["[ˈveːbn̩]", "[ˈveːbm̩]"], "enwikt": ["/ˈveːbən/", "[ˈveː.bm̩]"]}
 {"lemma": "wechseln", "dewikt": ["[ˈvɛksl̩n]"], "enwikt": ["[ˈvɛksl̩n]"]}
 {"lemma": "wecken", "dewikt": ["[ˈvɛkn̩]"], "enwikt": ["/ˈvɛkŋ̩/", "/ˈvɛkən/"]}
@@ -3559,19 +3968,28 @@
 {"lemma": "wehen", "dewikt": ["[ˈveːən]", "[veːn]"], "enwikt": ["/ˈveːən/"]}
 {"lemma": "wehren", "dewikt": ["[ˈveːʁən]"], "enwikt": ["/ˈveːʁən/", "[ˈveːʁən]", "[ˈveːɐ̯n]"]}
 {"lemma": "wehtun", "dewikt": ["[ˈveːˌtuːn]"], "enwikt": ["[ˈveːtuːn]"]}
+{"lemma": "weich", "dewikt": ["[vaɪ̯ç]"], "enwikt": ["/vaɪ̯ç/"]}
 {"lemma": "weichen", "dewikt": ["[ˈvaɪ̯çn̩]"], "enwikt": ["/ˈvaɪ̯çn̩/", "/ˈvaɪ̯çən/"]}
 {"lemma": "weigern", "dewikt": ["[ˈvaɪ̯ɡɐn]"], "enwikt": ["[ˈvaiɡɐn]"]}
 {"lemma": "weinen", "dewikt": ["[ˈvaɪ̯nən]"], "enwikt": ["/ˈvaɪ̯nən/", "[ˈvaɪ̯-]", "[ˈʋaɪ̯-]", "[-nən]", "[-nn̩]"]}
 {"lemma": "weisen", "dewikt": ["[ˈvaɪ̯zn̩]"], "enwikt": ["/ˈvaɪ̯zn̩/", "/ˈvaɪ̯zən/"]}
+{"lemma": "weit", "dewikt": ["[vaɪ̯t]"], "enwikt": ["/vaɪ̯t/"]}
 {"lemma": "weiterarbeiten", "dewikt": ["[ˈvaɪ̯tɐˌʔaʁbaɪ̯tn̩]"], "enwikt": ["/ˈvaɪ̯tɐˌʔaʁbaɪ̯tn̩/"]}
 {"lemma": "weitergehen", "dewikt": ["[ˈvaɪ̯tɐˌɡeːən]"], "enwikt": ["[ˈvaɪ̯tɐˌɡeːən]"]}
 {"lemma": "weiterleben", "dewikt": ["[ˈvaɪ̯tɐˌleːbn̩]", "[ˈvaɪ̯tɐˌleːbm̩]"], "enwikt": ["[ˈvaɪ̯tɐˌleːbn̩]", "[ˈvaɪ̯tɐˌleːbm̩]"]}
 {"lemma": "weitermachen", "dewikt": ["[ˈvaɪ̯tɐˌmaxn̩]"], "enwikt": []}
+{"lemma": "weiß", "dewikt": ["[vaɪ̯s]"], "enwikt": ["/vaɪ̯s/"]}
+{"lemma": "weltlich", "dewikt": ["[ˈvɛltlɪç]"], "enwikt": ["/ˈvɛltˌlɪç/"]}
+{"lemma": "weltweit", "dewikt": ["[ˈvɛltvaɪ̯t]"], "enwikt": ["/ˈvɛltvaɪ̯t/"]}
 {"lemma": "wenden", "dewikt": ["[ˈvɛndn̩]"], "enwikt": ["/ˈvɛndən/", "[ˈvɛndən]", "[ˈvɛndn̩]"]}
 {"lemma": "werben", "dewikt": ["[ˈvɛʁbn̩]", "[ˈvɛʁbm̩]"], "enwikt": ["/ˈvɛʁbən/", "[ˈvɛʁbm̩]"]}
 {"lemma": "werden", "dewikt": ["[ˈveːɐ̯dn̩]"], "enwikt": ["/ˈveːʁdən/", "[ˈveːɐ̯.dn̩]", "[ˈvɛɐ̯-]", "[ʋ-]", "[-dən]"]}
 {"lemma": "werfen", "dewikt": ["[ˈvɛʁfn̩]"], "enwikt": ["/ˈvɛrfən/", "[ˈvɛʁ-]", "[ˈvɛɐ̯-]", "[ˈʋɛʁ-]", "[ˈʋɛɐ̯-]", "[-fən]", "[-fn̩]", "[-fɱ̍]"]}
+{"lemma": "wert", "dewikt": ["[veːɐ̯t]", "[vɛʁt]"], "enwikt": ["/veːrt/", "[veːɐ̯t]", "[vɛɐ̯t]", "/vɛrt/", "[vɛʁt]"]}
+{"lemma": "wertvoll", "dewikt": ["[ˈveːɐ̯tˌfɔl]"], "enwikt": ["[ˈvɛɐ̯tfɔl]"]}
+{"lemma": "westlich", "dewikt": ["[ˈvɛstlɪç]"], "enwikt": ["/ˈvɛstlɪç/"]}
 {"lemma": "wetten", "dewikt": ["[ˈvɛtn̩]"], "enwikt": ["/ˈvɛtən/", "[ˈvɛtn̩]"]}
+{"lemma": "wichtig", "dewikt": ["[ˈvɪçtɪç]", "[ˈvɪçtɪk]", "[ˈvɪʃtɪç]", "[ˈvɪçtɪʃ]", "[ˈvɪʃtʃ]"], "enwikt": ["/ˈvɪçtɪç/", "/ˈvɪʃtɪʃ/", "/ˈvɪçtɪk/"]}
 {"lemma": "wickeln", "dewikt": ["[ˈvɪkl̩n]"], "enwikt": ["/ˈvɪkəln/", "[ˈvɪ.kl̩n]", "[ˈʋɪ-]", "[-kəln]"]}
 {"lemma": "widerfahren", "dewikt": ["[ˌvidɐˈfaːʁən]"], "enwikt": ["[ˌvidɐˈfaːʁən]"]}
 {"lemma": "widerlegen", "dewikt": ["[ˌviːdɐˈleːɡn̩]"], "enwikt": []}
@@ -3588,26 +4006,41 @@
 {"lemma": "wiederkommen", "dewikt": ["[ˈviːdɐˌkɔmən]"], "enwikt": ["/ˈviːdɐˌkɔmən/"]}
 {"lemma": "wiedersehen", "dewikt": ["[ˈviːdɐˌzeːən]"], "enwikt": ["/ˈviːdəʁˌzeːn/", "[ˈviːdɐˌzeːn]"]}
 {"lemma": "wiegen", "dewikt": ["[ˈviːɡn̩]", "[ˈviːɡŋ̍]"], "enwikt": ["/ˈviːɡən/", "[ˈviː.ɡŋ̍]", "[ˈʋiː-]", "[-ɡən]"]}
+{"lemma": "wild", "dewikt": ["[vɪlt]"], "enwikt": ["/vɪlt/"]}
+{"lemma": "willkommen", "dewikt": ["[vɪlˈkɔmən]"], "enwikt": ["/vɪlˈkɔmən/", "[vɪl-]", "[ʋɪl-]", "[-mən]", "[-mn̩]", "[-mm̩]"]}
 {"lemma": "wimmeln", "dewikt": ["[ˈvɪml̩n]"], "enwikt": ["/ˈvɪməln/", "[ˈvɪ.ml̩n]"]}
 {"lemma": "winden", "dewikt": ["[ˈvɪndn̩]"], "enwikt": ["/ˈvɪndən/", "[ˈvɪn.dn̩]", "[ˈʋɪn-]", "[-dən]"]}
+{"lemma": "windig", "dewikt": ["[ˈvɪndɪç]", "[ˈvɪndɪk]"], "enwikt": ["/ˈvɪndɪç/", "/ˈvɪndɪk/"]}
 {"lemma": "wirken", "dewikt": ["[ˈvɪʁkn̩]", "[ˈvɪʁkŋ̩]"], "enwikt": ["/ˈvɪrkən/", "[ˈvɪʁ.kŋ̍]", "[ˈvɪɐ̯-]", "[ʋ-]", "[-kən]"]}
+{"lemma": "wirklich", "dewikt": ["[ˈvɪʁklɪç]"], "enwikt": ["/ˈvɪʁklɪç/", "[ˈvɪɐ̯kʰlɪç]"]}
 {"lemma": "wischen", "dewikt": ["[ˈvɪʃn̩]"], "enwikt": ["/ˈvɪʃn̩/", "/ˈvɪʃən/"]}
 {"lemma": "wissen", "dewikt": ["[ˈvɪsn̩]"], "enwikt": ["/ˈvɪsn̩/", "/ˈvɪsən/"]}
+{"lemma": "wissenschaftlich", "dewikt": ["[ˈvɪsn̩ʃaftlɪç]"], "enwikt": ["/ˈvɪsn̩ʃaftlɪç/", "/ˈvɪsənʃaftlɪç/"]}
+{"lemma": "witzig", "dewikt": ["[ˈvɪt͡sɪç]", "[ˈvɪt͡sɪk]"], "enwikt": ["/ˈvɪtsɪç/", "/ˈvɪtsɪk/"]}
 {"lemma": "wohnen", "dewikt": ["[ˈvoːnən]"], "enwikt": ["/ˈvoːnən/"]}
+{"lemma": "wolkig", "dewikt": ["[ˈvɔlkɪç]", "[ˈvɔlkɪk]"], "enwikt": ["/ˈvɔlkɪç/", "/ˈvɔlkɪk/"]}
 {"lemma": "wollen", "dewikt": ["[ˈvɔlən]"], "enwikt": ["/ˈvɔlən/"]}
 {"lemma": "wringen", "dewikt": ["[ˈvʁɪŋən]"], "enwikt": ["/vʁɪŋən/", "[vʁɪŋən]", "[vʁɪŋŋ̩]"]}
+{"lemma": "wunderbar", "dewikt": ["[ˈvʊndɐbaːɐ̯]"], "enwikt": ["/ˈvʊndəʁˌbaːʁ/", "[ˈvʊndɐˌbaːɐ̯]"]}
 {"lemma": "wundern", "dewikt": ["[ˈvʊndɐn]"], "enwikt": ["/ˈvʊndɐn/"]}
+{"lemma": "wunderschön", "dewikt": ["[ˌvʊndɐˈʃøːn]"], "enwikt": ["[ˌvʊndɐˈʃøːn]"]}
 {"lemma": "wägen", "dewikt": ["[ˈvɛːɡn̩]"], "enwikt": ["/vɛːɡən/", "/vɛːɡn̩/", "/veːɡən/", "/veːɡn̩/"]}
 {"lemma": "wählen", "dewikt": ["[ˈvɛːlən]"], "enwikt": ["/ˈvɛːlən/", "/ˈvɛː.ln̩/", "/ˈveːlən/", "/ˈveː.ln̩/"]}
 {"lemma": "währen", "dewikt": ["[ˈvɛːʁən]"], "enwikt": ["/ˈvɛːʁən/", "/ˈveːʁən/"]}
 {"lemma": "wärmen", "dewikt": ["[ˈvɛʁmən]"], "enwikt": ["/ˈvɛʁmən/"]}
+{"lemma": "wöchentlich", "dewikt": ["[ˈvœçn̩tlɪç]"], "enwikt": ["/ˈvœçn̩tlɪç/"]}
 {"lemma": "wünschen", "dewikt": ["[ˈvʏnʃn̩]"], "enwikt": ["/ˈvʏnʃən/", "[ˈvʏnʃn̩]"]}
 {"lemma": "würzen", "dewikt": ["[ˈvʏʁt͡sn̩]"], "enwikt": ["/ˈvʏʁt͡sən/"]}
+{"lemma": "wütend", "dewikt": ["[ˈvyːtn̩t]"], "enwikt": ["/ˈvyːtənt/", "[ˈvyːtn̩t]"]}
 {"lemma": "zahlen", "dewikt": ["[ˈt͡saːlən]"], "enwikt": ["/ˈtsaːln̩/", "/ˈtsaːlən/", "/ˈtsaːlɛn/"]}
+{"lemma": "zahlungsfähig", "dewikt": ["[ˈt͡saːlʊŋsˌfɛːɪç]", "[ˈt͡saːlʊŋsˌfɛːɪk]"], "enwikt": []}
+{"lemma": "zahm", "dewikt": ["[t͡saːm]"], "enwikt": ["/t͡saːm/"]}
 {"lemma": "zeichnen", "dewikt": ["[ˈt͡saɪ̯çnən]"], "enwikt": ["/ˈt͡saɪ̯çnən/"]}
 {"lemma": "zeigen", "dewikt": ["[ˈt͡saɪ̯ɡn̩]", "[ˈt͡saɪ̯ɡŋ̩]"], "enwikt": ["/ˈt͡saɪ̯ɡən/", "[ˈt͡saɪ̯ɡŋ̍]"]}
 {"lemma": "zelten", "dewikt": ["[ˈt͡sɛltn̩]"], "enwikt": []}
+{"lemma": "zentral", "dewikt": ["[t͡sɛnˈtʁaːl]"], "enwikt": ["/t͡sɛnˈtʁaːl/"]}
 {"lemma": "zerbrechen", "dewikt": ["[t͡sɛɐ̯ˈbʁɛçn̩]"], "enwikt": ["[tsɐˈbʁɛçn̩]", "[tsɐˈbʁɛçən]"]}
+{"lemma": "zerbrechlich", "dewikt": ["[t͡sɛɐ̯ˈbʁɛçlɪç]"], "enwikt": ["/t͡sɛʁˈbʁɛçlɪç/"]}
 {"lemma": "zerreißen", "dewikt": ["[t͡sɛɐ̯ˈʁaɪ̯sn̩]"], "enwikt": ["/t͡sɛɐ̯ˈʁaɪ̯sn̩/", "/t͡sɛɐ̯ˈʁaɪ̯sən/"]}
 {"lemma": "zerstören", "dewikt": ["[t͡sɛɐ̯ˈʃtøːʁən]"], "enwikt": ["/t͡sɛɐ̯ˈʃtøːʁən/"]}
 {"lemma": "ziehen", "dewikt": ["[ˈt͡siːən]", "[t͡siːn]"], "enwikt": ["/ˈt͡siːən/", "/t͡siːn/"]}
@@ -3618,8 +4051,10 @@
 {"lemma": "zubringen", "dewikt": ["[ˈt͡suːˌbʁɪŋən]"], "enwikt": ["/ˈt͡suːˌbʁɪŋən/"]}
 {"lemma": "zucken", "dewikt": ["[ˈt͡sʊkn̩]"], "enwikt": ["[ˈt͡sʊkn̩]"]}
 {"lemma": "zuflüstern", "dewikt": ["[ˈt͡suːˌflʏstɐn]"], "enwikt": ["[ˈt͡suːˌflʏstɐn]"]}
+{"lemma": "zufrieden", "dewikt": ["[t͡suˈfʁiːdn̩]"], "enwikt": ["[t͡suˈfʁiːdn̩]", "[-dən]", "[t͡sə-]"]}
 {"lemma": "zufriedenstellen", "dewikt": ["[t͡suˈfʁiːdn̩ˌʃtɛlən]"], "enwikt": ["/t͡suˈfʁiːdn̩ˌʃtɛlən/"]}
 {"lemma": "zufrieren", "dewikt": ["[ˈt͡suːˌfʁiːʁən]"], "enwikt": ["/ˈtsuːfʁiːɐ̯n/", "/ˈtsuːfʁiːʁən/"]}
+{"lemma": "zufällig", "dewikt": ["[ˈt͡suːfɛlɪç]", "[ˈt͡suːfɛlɪk]"], "enwikt": ["/ˈt͡suːfɛlɪç/", "/ˈt͡suːfɛlɪk/"]}
 {"lemma": "zugeben", "dewikt": ["[ˈt͡suːˌɡeːbn̩]"], "enwikt": ["/ˈt͡suː.ɡeːbən/", "/ˈt͡suːɡeːbm/"]}
 {"lemma": "zugehen", "dewikt": ["[ˈt͡suːˌɡeːən]"], "enwikt": ["/ˈtsuːɡeːən/", "[-ɡeːn]"]}
 {"lemma": "zuhören", "dewikt": ["[ˈt͡suːˌhøːʁən]"], "enwikt": ["/ˈt͡suːˌhøːʁən/"]}
@@ -3664,12 +4099,17 @@
 {"lemma": "zustellen", "dewikt": ["[ˈt͡suːˌʃtɛlən]"], "enwikt": []}
 {"lemma": "zustimmen", "dewikt": ["[ˈt͡suːˌʃtɪmən]"], "enwikt": ["/ˈt͡suːˌʃtɪmən/"]}
 {"lemma": "zustoßen", "dewikt": ["[ˈt͡suːˌʃtoːsn̩]"], "enwikt": ["[ˈtsuːʃtoːsn̩]", "/ˈtsuːʃtoːsən/"]}
+{"lemma": "zuständig", "dewikt": ["[ˈt͡suːˌʃtɛndɪç]", "[ˈt͡suːˌʃtɛndɪk]"], "enwikt": ["/ˈt͡suːˌʃtɛndɪç/", "/ˈt͡suːˌʃtɛndɪk/"]}
+{"lemma": "zusätzlich", "dewikt": ["[ˈt͡suːˌzɛt͡slɪç]"], "enwikt": ["[ˈt͡suːˌzɛt͡slɪç]"]}
 {"lemma": "zutragen", "dewikt": ["[ˈt͡suːˌtʁaːɡŋ̍]", "[ˈt͡suːˌtʁaːɡn̩]"], "enwikt": []}
+{"lemma": "zuverlässig", "dewikt": ["[ˈt͡suːfɛɐ̯ˌlɛsɪç]", "[ˈt͡suːfɛɐ̯ˌlɛsɪk]"], "enwikt": ["/ˈt͡suːfɛɐ̯ˌlɛsɪç/", "/-ˌlɛsɪk/"]}
+{"lemma": "zuversichtlich", "dewikt": ["[ˈt͡suːfɛɐ̯ˌzɪçtlɪç]"], "enwikt": []}
 {"lemma": "zuwerfen", "dewikt": ["[ˈt͡suːˌvɛʁfn̩]"], "enwikt": []}
 {"lemma": "zuwinken", "dewikt": ["[ˈt͡suːˌvɪŋkn̩]"], "enwikt": ["/ˈt͡suːˌvɪŋkn̩/"]}
 {"lemma": "zuziehen", "dewikt": ["[ˈt͡suːˌt͡siːən]"], "enwikt": []}
 {"lemma": "zuzwinkern", "dewikt": ["[ˈt͡suːˌt͡svɪŋkɐn]"], "enwikt": ["/ˈt͡suːˌt͡svɪŋkɐn/"]}
 {"lemma": "zweifeln", "dewikt": ["[ˈt͡svaɪ̯fl̩n]"], "enwikt": ["/ˈtsvaɪ̯fəln/", "[ˈt͡sʋaɪ̯.fl̩n]", "[-fəln]"]}
+{"lemma": "zweisprachig", "dewikt": ["[ˈt͡svaɪ̯ˌʃpʁaːxɪç]", "[ˈt͡svaɪ̯ˌʃpʁaːxɪk]"], "enwikt": ["/ˈt͡svaɪ̯ˌʃpʁaːxɪç/", "/-xɪk/"]}
 {"lemma": "zwingen", "dewikt": ["[ˈt͡svɪŋən]"], "enwikt": ["/ˈtsvɪŋən/", "[ˈtsʋɪŋən]", "[ˈtsʋɪŋŋ̩]"]}
 {"lemma": "zählen", "dewikt": ["[ˈt͡sɛːlən]"], "enwikt": ["/ˈtsɛːlən/", "[ˈt͡sɛː.l̩n]", "[ˈt͡seː-]", "[-lən]"]}
 {"lemma": "zögern", "dewikt": ["[ˈt͡søːɡɐn]"], "enwikt": ["/ˈtsøːɡərn/", "[ˈt͡søː.ɡɐn]"]}
@@ -3694,10 +4134,13 @@
 {"lemma": "Übung", "dewikt": ["[ˈyːbʊŋ]"], "enwikt": ["/ˈyːbʊŋ/"]}
 {"lemma": "ähneln", "dewikt": ["[ˈɛːnl̩n]"], "enwikt": ["/ˈɛːnəln/", "[ˈʔɛː.nl̩n]", "[ˈʔeː-]", "[-nəln]"]}
 {"lemma": "ändern", "dewikt": ["[ˈɛndɐn]"], "enwikt": ["/ˈʔɛndɐn/"]}
+{"lemma": "ängstlich", "dewikt": ["[ˈɛŋstlɪç]"], "enwikt": ["/ˈɛŋstlɪç/", "[ˈʔɛŋstlɪç]"]}
 {"lemma": "ärgern", "dewikt": ["[ˈɛʁɡɐn]"], "enwikt": ["/ˈʔɛɐ̯ɡɐn/"]}
 {"lemma": "äußern", "dewikt": ["[ˈɔɪ̯sɐn]"], "enwikt": ["/ˈɔi̯sɐn/", "[ˈʔɔi̯sɐn]"]}
+{"lemma": "öffentlich", "dewikt": ["[ˈœfn̩tlɪç]"], "enwikt": ["/ˈœfəntlɪç/", "[ˈœfn̩tlɪç]"]}
 {"lemma": "öffnen", "dewikt": ["[ˈœfnən]"], "enwikt": ["/ˈœfnən/", "[ˈʔœf.nən]"]}
 {"lemma": "ölen", "dewikt": ["[ˈøːlən]"], "enwikt": ["/øːlen/", "[ʔøːln]"]}
+{"lemma": "östlich", "dewikt": ["[ˈœstlɪç]"], "enwikt": ["/ˈœstlɪç/"]}
 {"lemma": "üben", "dewikt": ["[ˈyːbn̩]"], "enwikt": ["/ˈyːbən/"]}
 {"lemma": "überarbeiten", "dewikt": ["[ˌyːbɐˈʔaʁbaɪ̯tn̩]"], "enwikt": []}
 {"lemma": "überdenken", "dewikt": ["[yːbɐˈdɛŋkn̩]"], "enwikt": ["/yːbɐdɛŋkn̩/"]}
@@ -3716,6 +4159,7 @@
 {"lemma": "überprüfen", "dewikt": ["[yːbɐˈpʁyːfn̩]"], "enwikt": ["[yːbɐˈpʁyːfn̩]"]}
 {"lemma": "überqueren", "dewikt": ["[ˌyːbɐˈkveːʁən]"], "enwikt": ["/ˌʔyːbɐˈkveːʁən/", "/ˌʔyːbɐˈkveːɐ̯n/"]}
 {"lemma": "überraschen", "dewikt": ["[yːbɐˈʁaʃn̩]"], "enwikt": ["/ˌyːbɐˈʁaʃn̩/", "/ˌyːbɐˈʁaʃən/"]}
+{"lemma": "überrascht", "dewikt": ["[yːbɐˈʁaʃt]"], "enwikt": ["/yːbɐˈʁaʃt/"]}
 {"lemma": "überreden", "dewikt": ["[yːbɐˈʁeːdn̩]"], "enwikt": ["/yːbərˈreːdən/", "[ˌʔyː.bɐˈʁeː.dn̩]", "[-dən]"]}
 {"lemma": "überreichen", "dewikt": ["[ˌyːbɐˈʁaɪ̯çn̩]"], "enwikt": ["/ˌyːbɐˈʁaɪ̯çən/", "[ˌyːbɐˈʁaɪ̯çn̩]"]}
 {"lemma": "überschreiten", "dewikt": ["[ˌyːbɐˈʃʁaɪ̯tn̩]"], "enwikt": ["/ˌyːbəʁˈʃʁaɪ̯tən/", "[ˌʔyːbaˈʃʁaɪ̯tn̩]"]}

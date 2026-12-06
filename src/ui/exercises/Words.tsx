@@ -8,9 +8,10 @@ import { NounSg } from '../answer/NounForms.tsx'
 import type { View } from '../answer/view.ts'
 
 const title = (w: Lexeme) => (w.pos === 'verb' ? lemmaOf(w) : w.lemma)
-// немецкое слово целиком: «der Tisch», «die Leute», «sich freuen»
-const de = (w: Lexeme) => (w.pos === 'verb' ? lemmaOf(w) : `${w.number === 'pl' ? 'die' : ARTICLE[w.gender[0]!]} ${w.lemma}`)
-const tone = (w: Lexeme) => (w.pos === 'verb' ? null : w.number === 'pl' ? 'pl' : w.gender[0]!)
+// немецкое слово целиком: «der Tisch», «die Leute», «sich freuen», «gut»
+const de = (w: Lexeme) =>
+  w.pos === 'verb' ? lemmaOf(w) : w.pos === 'adj' ? w.lemma : `${w.number === 'pl' ? 'die' : ARTICLE[w.gender[0]!]} ${w.lemma}`
+const tone = (w: Lexeme) => (w.pos !== 'noun' ? null : w.number === 'pl' ? 'pl' : w.gender[0]!)
 
 function Whole({ w }: { w: Lexeme }) {
   return w.pos === 'noun' && w.number === 'sg' ? <NounSg word={w} /> : <span className="mono">{de(w)}</span>
@@ -39,8 +40,8 @@ export const words: View<string, Lexeme> = {
       // чьё значение нажато: «стул — это der Stuhl»
       note: was ? { text: `${first(was)} — это ${de(was)}`, kind: 'answer' } : undefined,
       rule: null,
-      example: w.pos === 'verb' ? 'pres:3s' : 'sg',
-      mark: w.pos === 'verb' ? 'v' : w.number === 'pl' ? 'g-pl' : `g-${w.gender[0]}`,
+      example: w.pos === 'verb' ? 'pres:3s' : w.pos === 'adj' ? 'adj' : 'sg',
+      mark: w.pos !== 'noun' ? 'v' : w.number === 'pl' ? 'g-pl' : `g-${w.gender[0]}`,
     }
   },
   said: (w) => (w.pos === 'noun' && w.number === 'sg' ? spoken(w, '') : de(w)),

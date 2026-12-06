@@ -1,0 +1,24 @@
+- id: a:japanisch
+  lemma: japanisch
+  ru: японский
+  en: Japanese
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:jung
+  lemma: jung
+  ru: молодой
+  en: young
+  freq: 400
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:jährlich
+  lemma: jährlich
+  ru: ежегодный
+  en: annual, yearly
+  freq: 8000
+  level: B1
+  decided: {}
+  skip: {}

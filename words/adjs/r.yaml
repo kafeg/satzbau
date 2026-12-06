@@ -1,0 +1,136 @@
+- id: a:rau
+  lemma: rau
+  ru: шершавый, грубый
+  en: rough
+  freq: 400
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:recht
+  lemma: recht
+  ru: правый
+  en: right
+  freq: 500
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:rechtlich
+  lemma: rechtlich
+  ru: правовой, юридический
+  en: legal, lawful
+  freq: 8000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:rechtzeitig
+  lemma: rechtzeitig
+  ru: своевременный
+  en: duly, opportune
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:regelmäßig
+  lemma: regelmäßig
+  ru: регулярный
+  en: regular, at regular intervals
+  freq: 5000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:regional
+  lemma: regional
+  ru: региональный
+  en: regional
+  freq: 15000
+  level: B1
+  decided: {ru: 'llm:claude-opus-5-5:2026-12-06 — в словарях перевода нет'}
+  skip: {}
+- id: a:regnerisch
+  lemma: regnerisch
+  ru: дождливый
+  en: rainy
+  freq: 26000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:reich
+  lemma: reich
+  ru: богатый
+  en: rich
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:religiös
+  lemma: religiös
+  ru: религиозный
+  en: religious
+  freq: 5000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:rezeptfrei
+  lemma: rezeptfrei
+  ru: безрецептурный
+  en: non-prescription, over-the-counter
+  freq: null
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:richtig
+  lemma: richtig
+  ru: правильный, верный
+  en: right, correct
+  freq: 200
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:riesig
+  lemma: riesig
+  ru: огромный
+  en: gigantic, huge
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:rostig
+  lemma: rostig
+  ru: ржавый, заржавевший
+  en: rusty
+  freq: 13000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:rot
+  lemma: rot
+  ru: красный
+  en: red
+  freq: 900
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:ruhig
+  lemma: ruhig
+  ru: спокойный
+  en: quiet, silent
+  freq: 400
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:rund
+  lemma: rund
+  ru: круглый
+  en: round
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:russisch
+  lemma: russisch
+  ru: русский
+  en: Russian
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}

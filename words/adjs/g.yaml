@@ -1,0 +1,280 @@
+- id: a:ganz
+  lemma: ganz
+  ru: целый, весь
+  en: intact
+  freq: 200
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:gebraucht
+  lemma: gebraucht
+  ru: подержанный
+  en: secondhand, second-hand
+  freq: 5000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:geduldig
+  lemma: geduldig
+  ru: терпеливый
+  en: patient, stoic
+  freq: 6000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:gefährlich
+  lemma: gefährlich
+  ru: опасный
+  en: dangerous, hazardous
+  freq: 700
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:gegenseitig
+  lemma: gegenseitig
+  ru: взаимный
+  en: mutual, reciprocal
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:geheim
+  lemma: geheim
+  ru: тайный, секретный
+  en: secret, confidential
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:gelassen
+  lemma: gelassen
+  ru: невозмутимый
+  en: serene, calm
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:gelb
+  lemma: gelb
+  ru: жёлтый
+  en: yellow
+  freq: 4000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:gemeinsam
+  lemma: gemeinsam
+  ru: совместный
+  en: common, mutual
+  freq: 1000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:gemütlich
+  lemma: gemütlich
+  ru: уютный
+  en: cosy, comfortable
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:genau
+  lemma: genau
+  ru: точно
+  en: truly, strictly
+  freq: 200
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:gepflegt
+  lemma: gepflegt
+  ru: ухоженный, опрятный
+  en: neat, trim
+  freq: 13000
+  level: A2
+  decided: {ru: 'llm:claude-opus-5-5:2026-12-06 — в словарях перевода нет'}
+  skip: {}
+- id: a:geräumig
+  lemma: geräumig
+  ru: просторный
+  en: spacious, roomy
+  freq: 22000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:gesamt
+  lemma: gesamt
+  ru: весь, общий
+  en: entire, total
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:geschieden
+  lemma: geschieden
+  ru: разведённый
+  en: divorced
+  freq: 6000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:geschlossen
+  lemma: geschlossen
+  ru: закрытый
+  en: closed
+  freq: 3000
+  level: A1
+  decided: {ru: 'llm:claude-opus-5-5:2026-12-06 — в словарях перевода нет'}
+  skip: {}
+- id: a:gesetzlich
+  lemma: gesetzlich
+  ru: законный
+  en: lawful, legal
+  freq: 10000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:gestreift
+  lemma: gestreift
+  ru: полосатый
+  en: striped, belted
+  freq: 16000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:gesund
+  lemma: gesund
+  ru: здоровый
+  en: healthy, well
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:gewöhnlich
+  lemma: gewöhnlich
+  ru: обычный
+  en: usual
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:giftig
+  lemma: giftig
+  ru: ядовитый, отравленный
+  en: poisonous, toxic
+  freq: 6000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:glatt
+  lemma: glatt
+  ru: гладкий
+  en: smooth
+  freq: 4000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:glaubwürdig
+  lemma: glaubwürdig
+  ru: достоверный
+  en: credible, authentic
+  freq: 9000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:gleich
+  lemma: gleich
+  ru: равный, одинаковый
+  en: equal, like
+  freq: 400
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:gleichgültig
+  lemma: gleichgültig
+  ru: безразличный, безучастный, равнодушный
+  en: indifferent, apathetic
+  freq: 9000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:glänzend
+  lemma: glänzend
+  ru: блестящий, сияющий
+  en: shiny, glossy
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:glücklich
+  lemma: glücklich
+  ru: счастливый
+  en: lucky
+  freq: 600
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:grau
+  lemma: grau
+  ru: серый
+  en: grey, gray
+  freq: 5000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:groß
+  lemma: groß
+  ru: большой
+  en: big, large
+  freq: 300
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:großartig
+  lemma: großartig
+  ru: великолепный
+  en: brilliant, awesome
+  freq: 700
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:großzügig
+  lemma: großzügig
+  ru: щедрый, великодушный
+  en: generous
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:grün
+  lemma: grün
+  ru: зелёный
+  en: green
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:gut
+  lemma: gut
+  ru: хороший
+  en: good
+  freq: 100
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:gültig
+  lemma: gültig
+  ru: действительный
+  en: valid
+  freq: 11000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:günstig
+  lemma: günstig
+  ru: недорого, дёшево
+  en: cheap
+  freq: 5000
+  level: A2
+  decided: {}
+  skip: {}

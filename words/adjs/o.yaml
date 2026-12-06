@@ -1,0 +1,72 @@
+- id: a:objektiv
+  lemma: objektiv
+  ru: объективный
+  en: objective
+  freq: 9000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:offen
+  lemma: offen
+  ru: открытый
+  en: open
+  freq: 800
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:offensichtlich
+  lemma: offensichtlich
+  ru: очевидный
+  en: apparent, apparently
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:offiziell
+  lemma: offiziell
+  ru: должностной, служебный
+  en: official, officially
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:online
+  lemma: online
+  ru: онлайн
+  en: online
+  freq: 4000
+  level: A2
+  decided: {ru: 'llm:claude-opus-5-5:2026-12-06 — в словарях перевода нет'}
+  skip: {}
+- id: a:ordentlich
+  lemma: ordentlich
+  ru: аккуратный, порядочный
+  en: tidy, orderly
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:oval
+  lemma: oval
+  ru: овальный
+  en: oval
+  freq: 19000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:öffentlich
+  lemma: öffentlich
+  ru: публичный
+  en: public
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:östlich
+  lemma: östlich
+  ru: восточный
+  en: eastern
+  freq: 6000
+  level: A2
+  decided: {}
+  skip: {}

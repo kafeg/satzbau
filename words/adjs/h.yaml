@@ -1,0 +1,144 @@
+- id: a:halb
+  lemma: halb
+  ru: пол-, наполовину
+  en: half
+  freq: 900
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:haltbar
+  lemma: haltbar
+  ru: прочный
+  en: durable
+  freq: 31000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:hart
+  lemma: hart
+  ru: твёрдый
+  en: hard, unyielding
+  freq: 600
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:hausgemacht
+  lemma: hausgemacht
+  ru: домашний, домашнего приготовления
+  en: homemade
+  freq: 15000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:heftig
+  lemma: heftig
+  ru: сильный, ожесточённый
+  en: violent, heavy
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:heilig
+  lemma: heilig
+  ru: святой
+  en: holy, sacred
+  freq: 3000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:heiß
+  lemma: heiß
+  ru: жаркий
+  en: hot
+  freq: 800
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:hell
+  lemma: hell
+  ru: светлый
+  en: light bright
+  freq: 4000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:hellhörig
+  lemma: hellhörig
+  ru: обладающий тонким слухом, звукопроницаемый
+  en: poorly soundproofed, having thin walls
+  freq: null
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:hervorragend
+  lemma: hervorragend
+  ru: выдающийся, замечательный
+  en: outstanding, superb
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:herzlich
+  lemma: herzlich
+  ru: сердечный
+  en: hearty, cordial
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:hoch
+  lemma: hoch
+  ru: высокий
+  en: high, tall
+  freq: 400
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:hochwertig
+  lemma: hochwertig
+  ru: высококачественный
+  en: high-quality, upmarket
+  freq: 16000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:hungrig
+  lemma: hungrig
+  ru: голодный
+  en: hungry
+  freq: 3000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:hygienisch
+  lemma: hygienisch
+  ru: гигиеничный
+  en: hygienic
+  freq: 27000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:häufig
+  lemma: häufig
+  ru: частый
+  en: frequent, common
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:höflich
+  lemma: höflich
+  ru: вежливый, учтивый
+  en: polite, suave
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:hübsch
+  lemma: hübsch
+  ru: красивый, прелестный, милый
+  en: nice, pretty
+  freq: 700
+  level: A1
+  decided: {}
+  skip: {}

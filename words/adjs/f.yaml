@@ -1,0 +1,224 @@
+- id: a:fachgerecht
+  lemma: fachgerecht
+  ru: специальный, специализированный
+  en: professional, expert
+  freq: null
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:fahrbereit
+  lemma: fahrbereit
+  ru: готовый к поездке
+  en: ready to drive
+  freq: null
+  level: B1
+  decided: {ru: 'llm:claude-opus-5-5:2026-12-06 — в словарях перевода нет', en: 'llm:claude-opus-5-5:2026-12-06 — в словарях перевода нет'}
+  skip: {}
+- id: a:fair
+  lemma: fair
+  ru: честный
+  en: fair
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:falsch
+  lemma: falsch
+  ru: неправильный
+  en: wrong
+  freq: 500
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:faul
+  lemma: faul
+  ru: ленивый
+  en: rotten
+  freq: 6000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:fehlerhaft
+  lemma: fehlerhaft
+  ru: ошибочный, неверный
+  en: faulty, flawed
+  freq: 12000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:feierlich
+  lemma: feierlich
+  ru: торжественный
+  en: solemn, ceremonious
+  freq: 8000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:fertig
+  lemma: fertig
+  ru: готовый
+  en: done, ready
+  freq: 600
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:festlich
+  lemma: festlich
+  ru: праздничный
+  en: festive
+  freq: 15000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:fettig
+  lemma: fettig
+  ru: жирный
+  en: greasy, fatty
+  freq: 14000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:feucht
+  lemma: feucht
+  ru: влажный
+  en: moist, wet
+  freq: 7000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:finanziell
+  lemma: finanziell
+  ru: финансовый
+  en: financial
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:fit
+  lemma: fit
+  ru: в хорошей форме
+  en: fit
+  freq: 5000
+  level: A2
+  decided: {ru: 'llm:claude-opus-5-5:2026-12-06 — в словарях перевода нет'}
+  skip: {}
+- id: a:fleißig
+  lemma: fleißig
+  ru: прилежный, старательный
+  en: assiduous, diligent
+  freq: 6000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:fließend
+  lemma: fließend
+  ru: текущий, текучий
+  en: fluent
+  freq: 13000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:flüssig
+  lemma: flüssig
+  ru: жидкий
+  en: liquid, runny
+  freq: 8000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:fraglich
+  lemma: fraglich
+  ru: сомнительный, спорный
+  en: questionable, doubtful
+  freq: 13000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:französisch
+  lemma: französisch
+  ru: французский
+  en: French
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:frei
+  lemma: frei
+  ru: свободный, независимый
+  en: free, emancipated
+  freq: 800
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:fremd
+  lemma: fremd
+  ru: чужой, незнакомый
+  en: strange
+  freq: 3000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:fremdsprachig
+  lemma: fremdsprachig
+  ru: иноязычный
+  en: foreign-language
+  freq: null
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:freundlich
+  lemma: freundlich
+  ru: приветливый, любезный
+  en: friendly, pleasant
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:frisch
+  lemma: frisch
+  ru: свежий
+  en: fresh
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:froh
+  lemma: froh
+  ru: рад
+  en: happy, merry
+  freq: 600
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:frostig
+  lemma: frostig
+  ru: морозный
+  en: frosty
+  freq: 28000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:fröhlich
+  lemma: fröhlich
+  ru: весёлый, радостный
+  en: merry, cheerful
+  freq: 3000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:früh
+  lemma: früh
+  ru: ранний
+  en: early
+  freq: 400
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:furchtbar
+  lemma: furchtbar
+  ru: ужасный, страшный
+  en: terrible
+  freq: 1000
+  level: A1
+  decided: {}
+  skip: {}

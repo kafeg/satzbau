@@ -1,0 +1,241 @@
+- id: a:echt
+  lemma: echt
+  ru: настоящий, подлинный
+  en: real, genuine
+  freq: 300
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:egoistisch
+  lemma: egoistisch
+  ru: эгоистичный, эгоистический
+  en: selfish, egotistical
+  freq: 4000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:ehrgeizig
+  lemma: ehrgeizig
+  ru: честолюбивый, тщеславный
+  en: ambitious
+  freq: 8000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:ehrlich
+  lemma: ehrlich
+  ru: честный, порядочный
+  en: real, really
+  freq: 600
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:eifersüchtig
+  lemma: eifersüchtig
+  ru: ревнивый
+  en: jealous
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:eigen
+  lemma: eigen
+  ru: собственный
+  en: own
+  freq: 400
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:eindeutig
+  lemma: eindeutig
+  ru: однозначный
+  en: unequivocal, unambiguous
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:einfach
+  lemma: einfach
+  ru: простой
+  en: simple, easy
+  freq: 200
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:einheimisch
+  lemma: einheimisch
+  ru: местный
+  en: native, local
+  freq: 13000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:einsam
+  lemma: einsam
+  ru: одинокий
+  en: lonely, alone
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:einverstanden
+  lemma: einverstanden
+  ru: согласный
+  en: agreed, agreement
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:einzig
+  lemma: einzig
+  ru: единственный
+  en: only, sole
+  freq: 400
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:einzigartig
+  lemma: einzigartig
+  ru: неповторимый, единственный
+  en: unique
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:eisig
+  lemma: eisig
+  ru: ледяной
+  en: icy, frosty
+  freq: 12000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:elegant
+  lemma: elegant
+  ru: изящный
+  en: elegant
+  freq: 5000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:empfindlich
+  lemma: empfindlich
+  ru: чувствительный, восприимчивый
+  en: sensitive, susceptible
+  freq: 5000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:energisch
+  lemma: energisch
+  ru: энергичный
+  en: energetic
+  freq: 14000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:eng
+  lemma: eng
+  ru: узкий, тесный
+  en: tight, narrow
+  freq: 3000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:englisch
+  lemma: englisch
+  sense: английский
+  ru: английский
+  en: English
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
+- id: a:englisch:2
+  lemma: englisch
+  ru: null
+  en: angelic
+  freq: 2000
+  level: null
+  decided: {}
+  skip: {}
+- id: a:entfernt
+  lemma: entfernt
+  ru: отдалённый, далёкий
+  en: distant, far
+  freq: 2000
+  level: A1
+  decided: {ru: 'llm:claude-opus-5-5:2026-12-06 — в словарях перевода нет'}
+  skip: {}
+- id: a:enttäuscht
+  lemma: enttäuscht
+  ru: разочарованный
+  en: disappointed, crestfallen
+  freq: 4000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:erfolgreich
+  lemma: erfolgreich
+  ru: успешный
+  en: successful
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:erholsam
+  lemma: erholsam
+  ru: содействующий отдыху
+  en: relaxing, refreshing
+  freq: 28000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:erleichtert
+  lemma: erleichtert
+  ru: облегчённый
+  en: alleviated, facilitated
+  freq: 7000
+  level: B1
+  decided: {}
+  skip: {}
+- id: a:ernst
+  lemma: ernst
+  ru: серьёзный
+  en: serious
+  freq: 500
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:erschöpft
+  lemma: erschöpft
+  ru: истощённый, утомлённый
+  en: exhausted
+  freq: 6000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:erwachsen
+  lemma: erwachsen
+  ru: взрослый
+  en: adult, grown
+  freq: 2000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:europäisch
+  lemma: europäisch
+  ru: европейский
+  en: European
+  freq: 7000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:ewig
+  lemma: ewig
+  ru: вечный
+  en: eternal
+  freq: 1000
+  level: A1
+  decided: {}
+  skip: {}

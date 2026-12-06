@@ -3,7 +3,8 @@
 Выбирается при сборке, как фраза для пропуска (tools/clozes.py): таблица EXAMPLES — «поле → часть речи, как найти
 токен слова и что предпочесть». Поля: sg и pl — существительное в ед. и мн. ч. (разбор рода и множественного),
 pres:2s — глагол в Präsens этим лицом, imp:du — Imperativ к этому лицу (тот же отбор, что у фразы для пропуска,
-clozes.imp_gap; у отделяемого выделена и приставка), perf — Perfekt (clozes.perfekt: выделены Partizip II и aux).
+clozes.imp_gap; у отделяемого выделена и приставка), perf — Perfekt (clozes.perfekt: выделены Partizip II и aux),
+adj — прилагательное в любой форме (пример в «Словах»).
 
 - Существительное: токен этой записи с Number=Sing или Plur. С заглавной в начале фразы или после знака — только если
   это не форма глагола: «Bitte beruhige dich.», «Rauchen ist ungesund.», «Grüße deine Eltern.» — глагол, а не Bitte,
@@ -104,8 +105,13 @@ def perf(word, s, verbs):
     return min(i, j), max(i, j), (s['tok'][j][1] != word['aux'][0]) + (s['tok'][i][0] != clozes.participles(word)[0])
 
 
+def adj(word, s, verbs):
+    """Токен этой записи в любой форме: при существительном или сказуемым."""
+    return next(((i, None, 0) for i, t in enumerate(s['tok']) if t[4] == word['id']), None)
+
+
 # поле → (часть речи, как найти)
-EXAMPLES = {'sg': ('noun', noun('Sing')), 'pl': ('noun', noun('Plur')), **{f'pres:{p}': ('verb', pres(p)) for p in clozes.PERSONS},
+EXAMPLES = {'adj': ('adj', adj), 'sg': ('noun', noun('Sing')), 'pl': ('noun', noun('Plur')), **{f'pres:{p}': ('verb', pres(p)) for p in clozes.PERSONS},
             **{f'imp:{p}': ('verb', imp(p)) for p in clozes.IMP}, 'perf': ('verb', perf)}
 
 

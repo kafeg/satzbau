@@ -1,0 +1,16 @@
+- id: a:chinesisch
+  lemma: chinesisch
+  ru: китайский
+  en: Chinese
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}
+- id: a:chronisch
+  lemma: chronisch
+  ru: хронический
+  en: chronic
+  freq: 13000
+  level: B1
+  decided: {}
+  skip: {}
