@@ -23,9 +23,11 @@ export function howOf(x: unknown): How | undefined {
 export const LEVELS: Level[] = ['A1', 'A2', 'B1']
 
 // Элемент базы — карточка «упражнение + элемент»: слово (запись words с полями своей части речи, docs/data-model.md,
-// «Слово»), буква алфавита (letters) или клетка правила (cells, docs/app.md, «Карточка и элемент»). Различает pos.
-export type Word = Lexeme | Letter | Cell
+// «Слово»), буква алфавита (letters), клетка правила (cells, docs/app.md, «Карточка и элемент») или ступень чисел
+// (numbers). Различает pos.
+export type Word = Lexeme | Letter | Cell | Num
 export type Lexeme = Noun | Verb | Adj
+export const isLexeme = (w: Word): w is Lexeme => w.pos === 'noun' || w.pos === 'verb' || w.pos === 'adj'
 
 export type Noun = {
   id: string
@@ -136,6 +138,24 @@ export type Cell = {
   pairs: [string, string][]
   why: string[]
   frames: Frame[]
+  // порядок новых
+  n: number
+  ru: null
+  level: Level
+  freq: null
+  skip: Record<string, string>
+}
+
+// Ступень чисел (docs/ex-num.md): одна ступень правила сложения — 0–12, 13–19, десятки, 21–99, сотни. lemma — крупно на
+// знакомстве («21–99»); text — правило ступени; shown — числа знакомства; words — числа ступени и их написания, первое —
+// основное (hundert; einhundert тоже верно). Вопрос карточки — число
+export type Num = {
+  id: string
+  pos: 'num'
+  lemma: string
+  text: string
+  shown: number[]
+  words: [number, string[]][]
   // порядок новых
   n: number
   ru: null

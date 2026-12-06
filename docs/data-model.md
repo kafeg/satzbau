@@ -574,6 +574,7 @@ SQLite, собирается `tools/build.py` из текста, в git не х�
 | `letters` | id, n (порядок новых), glyph, name, name_ipa, sound, ipa, graph, cond, near, similar, words (JSON: слова курса со звуком на месте), total, ok (доля звука), sources — `tools/letters.py`, `docs/ex-alphabet.md` |
 | `cells` | id, n (порядок новых), rule, title, answer, text, pairs (JSON), why (JSON: варианты), sources — клетки правила (`cells/`, `tools/cells.py`, `docs/ex-neg.md`, `docs/ex-case.md`) |
 | `frames` | cell, i (порядок: первые — знакомство), sentence, gap_at, gap_len, mark_at, mark_len (пропуск и решающее в тексте), words (JSON: слова курса фразы), pair (JSON: кнопки фразы, NULL — кнопки правила), right (верная кнопка фразы — окончание, NULL — по клетке), why (вариант правила) |
+| `numbers` | id, n (порядок новых), title, text, shown (JSON: числа знакомства), words (JSON: числа ступени и написания), sources — ступени чисел (`numbers/`, `tools/nums.py`, `docs/ex-num.md`) |
 | `rules` | id, field, value, text, n, ok (доля на словаре), sources — `docs/rules.md` |
 | `hints` | word_id, field, rule_id, ok (верно ли правило для слова), head — подсказка по полю слова |
 | `clozes` | word_id, field, sentence, gap, part — фраза для подачи «во фразе» (`docs/app.md`, «Подача»); part — вторая часть рамки у глагола (приставка, инфинитив модального) или NULL |
@@ -685,9 +686,11 @@ Perfekt. Самая частая подача в таких курсах — в�
 
 26. **Прилагательные** — сделан: новая часть речи (`Adj`, «Прилагательное: список»): отбор v1 и частые по Tatoeba,
     вход «Слова» (без артикля, пример — фраза с ним в любой форме); во фразах — и сказуемым (`Adj.takes`).
+27. **Числа** 0–1000 (`docs/ex-num.md`) — сделан: свой вход, карточка — ступень правила сложения (`numbers/`); правило —
+    из двух источников, проверено на словаре (`tools/nums.py`: значение из глоссы `dewikt` у каждого слова, что там есть);
+    кнопками словом, на слух цифрами, письмом словом.
 
 Дальше, по урокам курса A1.1:
-27. **Числа** 0–1000: записи `dewikt` (num) и правило сложения с источником; своё упражнение — на слух и письмом.
 28. **ein, mein, dieser по роду** в Nominativ — клетки, как окончания прилагательных.
 29. **Präteritum sein и haben** (war, hatte) — вопрос показа в спряжении.
 30. **Предлоги по правилу:** am, um, im (время — после 25 и 27), für, ohne, durch, gegen + Akkusativ.

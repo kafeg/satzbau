@@ -73,7 +73,7 @@ export function App() {
   const words = useMemo(() => (data ? pool(data.words, level, theme) : []), [data, level, theme])
   const where = useMemo(() => {
     const of = new Map(data?.themes.flatMap((t) => t.words.map((id) => [id, t.title] as const)))
-    const lv = new Map(data?.words.map((w) => [w.id, w.pos === 'letter' ? 'Алфавит' : w.pos === 'cell' ? 'Фразы' : w.level]))
+    const lv = new Map(data?.words.map((w) => [w.id, w.pos === 'letter' ? 'Алфавит' : w.pos === 'cell' ? 'Фразы' : w.pos === 'num' ? 'Числа' : w.level]))
     return (id: string) => [of.get(id), lv.get(id)].filter(Boolean).join(' · ')
   }, [data])
   const all = useMemo(() => data?.words ?? [], [data])

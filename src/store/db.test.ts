@@ -9,6 +9,7 @@ import { IMP, imp } from '../core/exercises/imp.ts'
 import { EXERCISES } from '../core/exercises/index.ts'
 import { counter, perf, pps } from '../core/exercises/perf.ts'
 import { parse, plural, typeLabel } from '../core/exercises/plural.ts'
+import { answerOf, formsOf, near, num } from '../core/exercises/num.ts'
 import { words } from '../core/exercises/words.ts'
 import { pool } from '../core/pool.ts'
 import { around } from '../core/text.ts'
@@ -391,4 +392,20 @@ test('окончания прилагательных: пропуск — око
     expect(/\p{L}/u.test(f.de[f.gap[0] - 1] ?? ''), f.id).toBe(true)
     expect(f.why, f.id).toBeLessThan(5)
   })
+})
+
+test('числа: ступени покрывают 0–1000 по разу, у каждого числа слово; вопрос и варианты — числа базы', () => {
+  const ns = data.words.filter((w) => w.pos === 'num')
+  const all = ns.flatMap((w) => w.words.map(([n]) => n)).sort((a, b) => a - b)
+  expect(all).toEqual([...Array(1001).keys()])
+  num.use!(data.words, data.themes)
+  for (const w of ns) {
+    expect(w.shown.every((n) => w.words.some(([x]) => x === n)), w.id).toBe(true)
+    for (const [n, fs] of w.words) {
+      expect(fs.length, `${n}`).toBeGreaterThan(0)
+      expect(near(n), `${n}`).toHaveLength(3)
+    }
+  }
+  expect(formsOf(47)[0]).toBe('siebenundvierzig')
+  expect(num.check(ns[0]!, answerOf('101', 'hundertundeins'), 'word+write')).toBe(true)
 })

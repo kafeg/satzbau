@@ -1,0 +1,55 @@
+# Числа 0–1000 (docs/ex-num.md): ступени, из которых складывается слово-число. Порядок записей — порядок новых.
+# rule — как ступень собирает слово (tools/nums.py); words — слова, которые учат наизусть: база и особые формы
+# (их написание — в выписке dewikt, evidence/numbers.jsonl); text — правило на экране; shown — числа знакомства.
+- id: z:0-12
+  title: 0–12
+  rule: words
+  words: {0: 'null', 1: eins, 2: zwei, 3: drei, 4: vier, 5: fünf, 6: sechs, 7: sieben, 8: acht, 9: neun, 10: zehn, 11: elf, 12: zwölf}
+  text: у каждого числа своё слово
+  shown: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  sources:
+    - {src: de-wp-zahlennamen, at: Null bis neun, find: "''[[null]]'', ''[[eins]]'', ''[[zwei]]'', ''[[drei]]''"}
+    - {src: de-wp-zahlennamen, at: Elf und zwölf als Ausnahmen, find: "Die Zahlwörter ''[[elf]]'' und ''[[zwölf]]''"}
+    - {src: de-wp-zahlwort, at: Bildung der Kardinalzahlen im Deutschen, find: "| ''2'' || zwei || zwölf || zwanzig"}
+
+- id: z:13-19
+  title: 13–19
+  rule: teens
+  words: {16: sechzehn, 17: siebzehn}
+  text: единицы + zehn, без und; у 16 и 17 единицы короче
+  shown: [13, 14, 15, 16, 17, 18, 19]
+  sources:
+    - {src: de-wp-zahlennamen, at: Dreizehn bis neunzehn, find: "''sechzehn'' statt „sechszehn“ und ''siebzehn'' statt „siebenzehn“"}
+    - {src: de-wp-zahlwort, at: Bildung der Kardinalzahlen im Deutschen, find: "| ''4'' || vier || vierzehn || vierzig"}
+
+- id: z:20-90
+  title: 20, 30 … 90
+  rule: tens
+  words: {20: zwanzig, 30: dreißig, 60: sechzig, 70: siebzig}
+  text: единицы + zig; 20, 30, 60 и 70 — особые
+  shown: [20, 30, 40, 50, 60, 70, 80, 90]
+  sources:
+    - {src: de-wp-zahlennamen, at: Zwanzig bis neunundneunzig, find: "Eine Ausnahme bildet die Verwendung von ''[[dreißig]]'' (statt „dreizig“)"}
+    - {src: de-wp-zahlennamen, at: Zusammenstellung der Unregelmäßigkeiten (deutsche Sprache), find: "Die Zahl 20 heißt „zwanzig“ (statt „zweizig“)."}
+    - {src: de-wp-zahlwort, at: Bildung der Kardinalzahlen im Deutschen, find: "| ''6'' || sechs || <u>sech</u>zehn || <u>sech</u>zig"}
+
+- id: z:21-99
+  title: 21–99
+  rule: units-tens
+  text: сначала единицы, потом und и десятки — слитно; eins → ein
+  shown: [21, 34, 47, 99]
+  sources:
+    - {src: de-wp-zahlwort, at: Bildung der Kardinalzahlen im Deutschen, find: "Bei Zusammensetzungen aus Zehnern und Einern stehen zuerst die Einer, dann folgt ''und'', dann kommen die Zehner"}
+    - {src: de-wp-zahlennamen, at: Zwanzig bis neunundneunzig, find: "Die Einereinheit wird zuerst genannt, dabei wird ''eins'' zu ''ein-'' verkürzt."}
+    - {src: en-wp-grammar, at: '', find: "units are placed before tens"}
+
+- id: z:100-1000
+  title: 100–1000
+  rule: hundreds
+  words: {100: hundert, 1000: tausend}
+  text: сотни, потом остальное — всё слитно; можно einhundert, eintausend, hundertundeins
+  shown: [100, 101, 345, 1000]
+  sources:
+    - {src: de-wp-zahlennamen, at: Hunderter, find: "So ist der Zahlname für das Dreifache von hundert ''dreihundert.''"}
+    - {src: de-wp-zahlwort, at: Bildung der Kardinalzahlen im Deutschen, find: "dreihundert(und)einundzwanzig (321)"}
+    - {src: de-wp-zahlwort, at: Bildung der Kardinalzahlen im Deutschen, find: "Schreibt man Zahlen in Buchstaben, so schreibt man sie zusammen und klein"}

@@ -2,7 +2,7 @@
 import { type AnyExercise, quiz } from './exercises/exercise.ts'
 import { type Memory, begunToday, dueIn, last, learned, seen, startedToday } from './srs.ts'
 import { type Prefs, VARIES, type Vary } from './settings.ts'
-import { type How, LEVELS, type Word, askOf, speaks, texted, writes } from './types.ts'
+import { type How, LEVELS, type Word, askOf, isLexeme, speaks, texted, writes } from './types.ts'
 
 // q — вопрос показа (у спряжения — лицо, Exercise.ask), у рода и множественного его нет; open — вопросы, которые
 // можно задать сейчас (Exercise.ready: у «nicht или kein» — фразы из слов, прошедших вход)
@@ -78,8 +78,8 @@ export function overview(pool: Word[], all: Word[], exs: AnyExercise[], m: Memor
       const asked = mine.filter((ex) => seen(m, ex.id, word.id))
       const k = asked.length === 0 ? 'untouched' : asked.length === mine.length && mine.every((ex) => learned(m, ex.id, word.id)) ? 'learned' : 'learning'
       items[k]++
-      // буква и клетка правила — не слова: в числах темы их нет (иначе у всех тем одна и та же прибавка)
-      if (word.pos !== 'letter' && word.pos !== 'cell') words[k]++
+      // буква, клетка правила и ступень чисел — не слова: в числах темы их нет (иначе у всех тем одна и та же прибавка)
+      if (isLexeme(word)) words[k]++
     }
     for (const ex of mine) {
       if (ex.entry && begunToday(m, ex.id, word.id, now)) today.set(qk(ex, word), (today.get(qk(ex, word)) ?? 0) + 1)

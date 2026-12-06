@@ -2456,3 +2456,70 @@ button.srow:active {
   font-size: 15px;
   color: var(--text-2);
 }
+
+/* «Числа» (ui/exercises/Num.tsx): правило ступени, числа строками на знакомстве */
+.num-text {
+  margin: 8px 0 0;
+  color: var(--text-2);
+  font-size: var(--fs-caption);
+  text-align: center;
+}
+
+.num-rows {
+  display: grid;
+  gap: 6px;
+}
+
+.num-rows.two {
+  grid-template-columns: 1fr 1fr;
+}
+
+.num-rows.three {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+/* в столбцах число над словом: слово не рвётся на узком экране */
+.num-rows.two .num-row,
+.num-rows.three .num-row {
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px;
+}
+
+.num-rows.two .num-n,
+.num-rows.three .num-n {
+  min-width: 0;
+}
+
+.num-rows.two .num-w,
+.num-rows.three .num-w {
+  white-space: nowrap;
+}
+
+.num-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+}
+
+.num-n {
+  min-width: 2.5em;
+  color: var(--accent);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.num-w {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  /* dreihundertfünfundvierzig — в строку и на узком экране */
+  font-size: clamp(12px, 3.6vw, 17px);
+}

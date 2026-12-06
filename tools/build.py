@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""База приложения build/satzbau.sqlite из words/, themes/, sentences/, letters/ и cells/. Пересобирается целиком.
+"""База приложения build/satzbau.sqlite из words/, themes/, sentences/, letters/, cells/ и numbers/. Пересобирается целиком.
 
   python3 -I tools/build.py
 
@@ -10,7 +10,7 @@ import glob, gzip, json, os, re, shutil, sqlite3, sys
 import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import cells, clozes, examples, hints, letters, lexicon, ru_report  # noqa: E402
+import cells, clozes, examples, hints, letters, lexicon, nums, ru_report  # noqa: E402
 from checks.verbs import verb_class  # noqa: E402
 from verb_facts import verb_facts  # noqa: E402
 
@@ -67,6 +67,10 @@ CREATE TABLE cells (id TEXT PRIMARY KEY, n INTEGER NOT NULL, rule TEXT NOT NULL,
 CREATE TABLE frames (cell TEXT NOT NULL, i INTEGER NOT NULL, sentence INTEGER NOT NULL, gap_at INTEGER NOT NULL,
   gap_len INTEGER NOT NULL, mark_at INTEGER NOT NULL, mark_len INTEGER NOT NULL, words TEXT NOT NULL, pair TEXT,
   right TEXT, why INTEGER NOT NULL, PRIMARY KEY (cell, i)) WITHOUT ROWID;
+-- числа (numbers/, tools/nums.py): ступень правила сложения; n — порядок новых; text — правило на знакомстве; shown —
+-- числа знакомства; words — числа ступени и написания [[47, ["siebenundvierzig"]]], первое — основное
+CREATE TABLE numbers (id TEXT PRIMARY KEY, n INTEGER NOT NULL, title TEXT NOT NULL, text TEXT NOT NULL,
+  shown TEXT NOT NULL, words TEXT NOT NULL, sources TEXT NOT NULL);
 ''' % ', '.join(HEAD + [f'{c} {"INTEGER" if k == "bool" else "TEXT"}' for c, k in COLUMNS.items()] + TAIL)
 
 
@@ -168,10 +172,10 @@ def main():
     n, morphs, gaps, exs = 0, {}, {}, {}
     # порог простоты фразы пропуска по уровню слова (clozes.limits)
     limit = clozes.limits(w for _, w in course.values())
-    tatoeba, nums = [], {}
+    tatoeba, row_of = [], {}
     for s in sentences():
         n += 1
-        nums[s['id']] = n
+        row_of[s['id']] = n
         if s['id'].startswith('t:'):
             tatoeba.append(s)
         # пропуск по полю: каждое слово курса во фразе × строка таблицы clozes.GAPS своей части речи
@@ -222,9 +226,14 @@ def main():
         db.execute('INSERT INTO cells VALUES (?,?,?,?,?,?,?,?,?)', (r['id'], k, r['rule'], r['title'], r['answer'], r['text'],
                    json.dumps(r['pairs'], ensure_ascii=False), json.dumps(r['why'], ensure_ascii=False), json.dumps(refs, ensure_ascii=False)))
         db.executemany('INSERT INTO frames VALUES (?,?,?,?,?,?,?,?,?,?,?)', [
-            (r['id'], i, nums[f['id']], *f['gap'], *f['mark'], json.dumps(f['words']),
+            (r['id'], i, row_of[f['id']], *f['gap'], *f['mark'], json.dumps(f['words']),
              json.dumps(f['pair'], ensure_ascii=False) if 'pair' in f else None, f.get('right'), f.get('why', 0)) for i, f in enumerate(fs)])
         n_frames += len(fs)
+    num = nums.build()
+    for k, (r, ws) in enumerate(num):
+        refs = [{'url': src[x['src']]['url'], 'at': x['at']} for x in r['sources']]
+        db.execute('INSERT INTO numbers VALUES (?,?,?,?,?,?,?)', (r['id'], k, r['title'], r['text'], json.dumps(r['shown']),
+                   json.dumps(ws, ensure_ascii=False), json.dumps(refs, ensure_ascii=False)))
     db.commit()
     db.execute('VACUUM')
     db.close()
@@ -233,7 +242,7 @@ def main():
     with open(OUT, 'rb') as f, open(OUT + '.gz', 'wb') as raw, \
             gzip.GzipFile(fileobj=raw, mode='wb', compresslevel=9, mtime=0) as g:
         shutil.copyfileobj(f, g)
-    print(f'{os.path.relpath(OUT, ROOT)}: слов {len(ids)}, подсказок {n_hints}, фраз {n}, для пропуска {", ".join(f"{f} {sum(k[1] == f for k in gaps)}" for f in clozes.GAPS)}, примеров {len(exs)}, букв и сочетаний {len(abc)}, фраз клеток правила {n_frames}, возвратных {sum(f['refl'] for f in facts.values())}, безличных {sum(bool(f['asked']) for f in facts.values())}, '
+    print(f'{os.path.relpath(OUT, ROOT)}: слов {len(ids)}, подсказок {n_hints}, фраз {n}, для пропуска {", ".join(f"{f} {sum(k[1] == f for k in gaps)}" for f in clozes.GAPS)}, примеров {len(exs)}, букв и сочетаний {len(abc)}, фраз клеток правила {n_frames}, чисел {sum(len(ws) for _, ws in num)}, возвратных {sum(f['refl'] for f in facts.values())}, безличных {sum(bool(f['asked']) for f in facts.values())}, '
           f'{os.path.getsize(OUT) / 1e6:.1f} МБ, сжатая {os.path.getsize(OUT + ".gz") / 1e6:.1f} МБ')
     # перевод — ответ «Слов»: сколько из LLM и с общим первым переводом (списком — tools/ru_report.py -v)
     ru_report.main(False)

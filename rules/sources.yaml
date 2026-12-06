@@ -90,3 +90,12 @@ de-wp-imperativ:
 en-wp-verbs:
   url: https://en.wikipedia.org/wiki/German_verbs
   license: CC BY-SA 4.0
+de-wp-zahlennamen:
+  url: https://de.wikipedia.org/wiki/Zahlennamen
+  license: CC BY-SA 4.0
+de-wp-zahlwort:
+  url: https://de.wikipedia.org/wiki/Zahlwort
+  license: CC BY-SA 4.0
+en-wp-grammar:
+  url: https://en.wikipedia.org/wiki/German_grammar
+  license: CC BY-SA 4.0

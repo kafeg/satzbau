@@ -8,6 +8,7 @@ import { expect, test } from 'vitest'
 import { type AnyExercise, quiz } from './core/exercises/exercise.ts'
 import { EXERCISES } from './core/exercises/index.ts'
 import { NAME, answerOf } from './core/exercises/alphabet.ts'
+import { answerOf as numAnswer, near, wordOf } from './core/exercises/num.ts'
 import { answerOf as cellOf, frameOf, rightOf } from './core/cell.ts'
 import { ANSWERS } from './core/exercises/neg.ts'
 import { ENDINGS } from './core/exercises/adj.ts'
@@ -54,6 +55,11 @@ function reply({ card: c, q }: Question, ok: boolean, how: How): unknown {
   if (c.ex.id === 'perf' && w.pos === 'verb') return { aux: AUX.find((x) => perfRight(w, { aux: x, pp: null }, how) === ok) ?? w.aux[0], pp: null }
   // алфавит: неверно — первый вариант не той буквы (на слух другой; у названия — похожее название)
   if (c.ex.id === 'alphabet' && w.pos === 'letter') return answerOf(q!, ok ? w.lemma : q === NAME ? w.like[0]! : w.near[0]!)
+  // числа: на слух — цифры, кнопками — слово; неверно — первое похожее число
+  if (c.ex.id === 'num' && w.pos === 'num') {
+    const n = ok ? Number(q) : near(Number(q))[0]!
+    return numAnswer(q!, askOf(how) === 'listen' ? String(n) : wordOf(n))
+  }
   // nicht или kein: неверно — другая кнопка
   if (c.ex.id === 'neg' && w.pos === 'cell') return cellOf(q!, ok ? w.answer : ANSWERS.find((x) => x !== w.answer)!)
   // Nominativ или Akkusativ: неверно — другая форма пары
@@ -276,9 +282,9 @@ test('ученик 120 дней с другими настройками: без
   SQL ??= await initSqlJs()
   const { journal, issues, days } = simulate(open(base()), EXERCISES, { perDay: 30, size: 20, vary: [], write: false, speak: false })
   expect(issues).toEqual([])
-  // без подач в повторах — только основная, кнопками; у «Слов» вопросы переводом и на слух не выключаются
+  // без подач в повторах — только основная, кнопками; у «Слов» вопросы переводом и на слух не выключаются, у «Чисел» — на слух
   // у «Алфавита» основная — на слух
-  const main: Record<string, How[]> = { words: ['intro', 'word', 'ru', 'listen'], alphabet: ['intro', 'listen'], neg: ['intro', 'word'], case: ['intro', 'word'], adj: ['intro', 'word'] }
+  const main: Record<string, How[]> = { words: ['intro', 'word', 'ru', 'listen'], alphabet: ['intro', 'listen'], num: ['intro', 'word', 'listen'], neg: ['intro', 'word'], case: ['intro', 'word'], adj: ['intro', 'word'] }
   expect(journal.every((a) => (main[a.ex] ?? ['word']).includes(a.how!))).toBe(true)
   // новых в день — до 30 (сверх — только «ещё 10 новых»), урок — до 20 карточек и бывает больше 10
   expect(Math.max(...days.map((d) => d.fresh as number))).toBe(30)

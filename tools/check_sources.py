@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Источники правил говорят то, на что ссылаются: открыть страницу, найти раздел, найти строку.
 
-  python3 -I tools/check_sources.py      нужна сеть; в CI не входит, запускать при правке rules/, letters/ и cells/
+  python3 -I tools/check_sources.py      нужна сеть; в CI не входит, запускать при правке rules/, letters/, cells/ и numbers/
 
 Берёт вики-текст страницы (action=raw): раздел — от заголовка `at` (с шаблонами {{…}} или без)
 до следующего заголовка того же или более высокого уровня, `at: ''` — вводная часть до первого заголовка; строка
@@ -38,9 +38,9 @@ def section(text, at):
 def main():
     sources = yaml.safe_load(open(os.path.join(ROOT, 'rules', 'sources.yaml'), encoding='utf-8'))
     pages, bad, n = {}, [], 0
-    # правила (rules/), записи алфавита (letters/) и клетки (cells/) ссылаются на один список источников
+    # правила (rules/), записи алфавита (letters/), клетки (cells/) и ступени чисел (numbers/) ссылаются на один список источников
     for path in sorted(glob.glob(os.path.join(ROOT, 'rules', '*.yaml')) + glob.glob(os.path.join(ROOT, 'letters', '*.yaml'))
-                         + glob.glob(os.path.join(ROOT, 'cells', '*.yaml'))):
+                         + glob.glob(os.path.join(ROOT, 'cells', '*.yaml')) + glob.glob(os.path.join(ROOT, 'numbers', '*.yaml'))):
         if path.endswith('sources.yaml'):
             continue
         for r in yaml.safe_load(open(path, encoding='utf-8')):

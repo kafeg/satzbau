@@ -2,12 +2,12 @@
 // База только читается: sql.js держит её в памяти, офлайн — в кэше поставленной версии (store/offline.ts).
 import initSqlJs, { type Database, type SqlValue } from 'sql.js'
 import wasmUrl from 'sql.js/dist/sql-wasm.wasm?url'
-import type { Cell, Cloze, Example, Frame, Hint, Letter, Level, Noun, Spot, Theme, Verb, Word } from '../core/types.ts'
+import type { Cell, Cloze, Example, Frame, Hint, Letter, Level, Noun, Num, Spot, Theme, Verb, Word } from '../core/types.ts'
 import { cached } from './offline.ts'
 
 export type Data = {
   meta: Record<string, string>
-  // слова курса всех частей речи (таблица words), буквы алфавита (letters) и клетки правила (cells); кому какое
+  // слова курса всех частей речи (таблица words), буквы алфавита (letters), клетки правила (cells) и ступени чисел (numbers); кому какое
   // упражнение подходит — решает fits
   words: Word[]
   // существительные из words — экранам, которые пока знают только их
@@ -150,6 +150,21 @@ export function open(db: Database): Data {
     skip: {},
   }))
   words.push(...cells)
+  // ступень чисел (numbers, tools/nums.py): числа и написания
+  const nums: Num[] = rows(db, 'SELECT * FROM numbers ORDER BY n').map((r) => ({
+    id: r.id as string,
+    pos: 'num',
+    lemma: r.title as string,
+    text: r.text as string,
+    shown: json(r.shown) as number[],
+    words: json(r.words) as [number, string[]][],
+    n: r.n as number,
+    ru: null,
+    level: 'A1',
+    freq: null,
+    skip: {},
+  }))
+  words.push(...nums)
   const nouns = words.filter((w): w is Noun => w.pos === 'noun')
   const themes: Theme[] = rows(db, 'SELECT id, title FROM themes ORDER BY n').map((r) => ({
     id: r.id as string,
