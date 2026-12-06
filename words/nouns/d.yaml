@@ -198,6 +198,17 @@
   level: A2
   decided: {}
   skip: {}
+- id: n:Deutsch
+  lemma: Deutsch
+  gender: [n]
+  plural: []
+  gen_sg: []
+  ru: немецкий язык
+  en: German
+  freq: 2000
+  level: A1
+  decided: {gen_sg: 'dewikt: без генитива (язык обычно без артикля); ruwikt: Deutschs — верим dewikt'}
+  skip: {}
 - id: n:Deutschland
   lemma: Deutschland
   gender: [n]
@@ -218,6 +229,17 @@
   en: analysis, interpretation
   freq: 39000
   level: B1
+  decided: {}
+  skip: {}
+- id: n:Dezember
+  lemma: Dezember
+  gender: [m]
+  plural: [Dezember]
+  gen_sg: [Dezembers]
+  ru: декабрь
+  en: December
+  freq: 5000
+  level: A1
   decided: {}
   skip: {}
 - id: n:Diagnose

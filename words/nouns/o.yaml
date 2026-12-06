@@ -53,6 +53,17 @@
   level: B1
   decided: {}
   skip: {}
+- id: n:Oktober
+  lemma: Oktober
+  gender: [m]
+  plural: [Oktober]
+  gen_sg: [Oktobers, Oktober]
+  ru: октябрь
+  en: October
+  freq: 5000
+  level: A1
+  decided: {}
+  skip: {}
 - id: n:Oma
   lemma: Oma
   gender: [f]

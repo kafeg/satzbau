@@ -551,6 +551,17 @@
   level: B1
   decided: {}
   skip: {}
+- id: n:Englisch
+  lemma: Englisch
+  gender: [n]
+  plural: []
+  gen_sg: []
+  ru: английский язык
+  en: English
+  freq: 2000
+  level: A1
+  decided: {gen_sg: 'dewikt: без генитива (язык обычно без артикля); ruwikt: Englischs — верим dewikt'}
+  skip: {}
 - id: n:Enkel
   lemma: Enkel
   sense: внук

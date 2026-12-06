@@ -3,7 +3,7 @@
 
   python3 -I tools/import_nouns.py      выписки — заново, в words/nouns — только новые записи (lexicon.merge)
 
-Список лемм — существительные ручного отбора v1 (`git show v1:content/build/nouns.json`).
+Список лемм — существительные ручного отбора v1 (`git show v1:content/build/nouns.json`) и `tools/nouns_seed.yaml`.
 """
 import os, sys
 from typing import Any
@@ -28,7 +28,12 @@ class Noun(lexicon.Pos):
     dewikt_keys = ('gender', 'plural', 'gen_sg', 'number', 'ru', 'en', 'de_gloss', 'marks', 'gender_marks')
 
     def seed(self):
-        return lexicon.v1('content/build/nouns.json')
+        """Отбор v1, потом tools/nouns_seed.yaml: уровень и подсказка значения — решения (docs/data-model.md)."""
+        out = lexicon.v1('content/build/nouns.json')
+        for lv, ws in lexicon.seed_yaml('nouns_seed.yaml').items():
+            for w, ru in ws.items():
+                out.setdefault(w, {'w': w, 'lv': lv})['ru'] = ru
+        return out
 
     def wanted(self, lemmas):
         return lemmas | heads(lemmas)

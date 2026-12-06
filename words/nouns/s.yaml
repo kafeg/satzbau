@@ -1216,6 +1216,17 @@
   level: A1
   decided: {}
   skip: {}
+- id: n:September
+  lemma: September
+  gender: [m]
+  plural: [September]
+  gen_sg: [Septembers, September]
+  ru: сентябрь
+  en: September
+  freq: 5000
+  level: A1
+  decided: {}
+  skip: {}
 - id: n:Serie
   lemma: Serie
   gender: [f]
@@ -1590,6 +1601,17 @@
   freq: 30000
   level: B1
   decided: {}
+  skip: {}
+- id: n:Spanisch
+  lemma: Spanisch
+  gender: [n]
+  plural: []
+  gen_sg: []
+  ru: испанский язык
+  en: Spanish
+  freq: 3000
+  level: A1
+  decided: {gen_sg: 'dewikt: без генитива (язык обычно без артикля); ruwikt: Spanischs — верим dewikt'}
   skip: {}
 - id: n:Spanne
   lemma: Spanne

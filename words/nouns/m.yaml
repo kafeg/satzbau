@@ -9,6 +9,17 @@
   level: A2
   decided: {}
   skip: {}
+- id: n:Mai
+  lemma: Mai
+  gender: [m]
+  plural: [Maie]
+  gen_sg: [Mai, Mais, Maien]
+  ru: май
+  en: May
+  freq: 2000
+  level: A1
+  decided: {}
+  skip: {}
 - id: n:Makler
   lemma: Makler
   gender: [m]
@@ -1353,6 +1364,17 @@
   en: fairy tale
   freq: 4000
   level: A2
+  decided: {}
+  skip: {}
+- id: n:März
+  lemma: März
+  gender: [m]
+  plural: [Märze]
+  gen_sg: [Märzes, März, Märzen]
+  ru: март
+  en: March
+  freq: 6000
+  level: A1
   decided: {}
   skip: {}
 - id: n:Möbel

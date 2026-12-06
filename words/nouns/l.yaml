@@ -209,6 +209,17 @@
   level: A2
   decided: {}
   skip: {}
+- id: n:Latein
+  lemma: Latein
+  gender: [n]
+  plural: []
+  gen_sg: [Lateins]
+  ru: латынь
+  en: Latin
+  freq: 13000
+  level: A2
+  decided: {}
+  skip: {}
 - id: n:Latte
   lemma: Latte
   sense: рейка

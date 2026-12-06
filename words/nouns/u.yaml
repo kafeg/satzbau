@@ -53,6 +53,17 @@
   level: A2
   decided: {}
   skip: {}
+- id: n:Ukrainisch
+  lemma: Ukrainisch
+  gender: [n]
+  plural: []
+  gen_sg: []
+  ru: украинский язык
+  en: Ukrainian
+  freq: 21000
+  level: A2
+  decided: {}
+  skip: {}
 - id: n:Umarmung
   lemma: Umarmung
   gender: [f]

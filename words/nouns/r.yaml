@@ -929,6 +929,17 @@
   level: B1
   decided: {}
   skip: {}
+- id: n:Russisch
+  lemma: Russisch
+  gender: [n]
+  plural: []
+  gen_sg: []
+  ru: русский язык
+  en: Russian
+  freq: 2000
+  level: A1
+  decided: {gen_sg: 'dewikt: без генитива (язык обычно без артикля); ruwikt: Russischs — верим dewikt'}
+  skip: {}
 - id: n:Russland
   lemma: Russland
   gender: [n]

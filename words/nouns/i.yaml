@@ -207,3 +207,14 @@
   level: A2
   decided: {}
   skip: {}
+- id: n:Italienisch
+  lemma: Italienisch
+  gender: [n]
+  plural: []
+  gen_sg: []
+  ru: итальянский язык
+  en: Italian
+  freq: 3000
+  level: A2
+  decided: {}
+  skip: {}

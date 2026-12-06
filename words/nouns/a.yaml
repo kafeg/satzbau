@@ -917,6 +917,28 @@
   level: A1
   decided: {}
   skip: {}
+- id: n:April
+  lemma: April
+  gender: [m]
+  plural: [Aprile]
+  gen_sg: [Aprils, April]
+  ru: апрель
+  en: April
+  freq: 3000
+  level: A1
+  decided: {}
+  skip: {}
+- id: n:Arabisch
+  lemma: Arabisch
+  gender: [n]
+  plural: []
+  gen_sg: []
+  ru: арабский язык
+  en: Arabic
+  freq: 5000
+  level: A2
+  decided: {}
+  skip: {}
 - id: n:Arbeit
   lemma: Arbeit
   gender: [f]
@@ -1245,6 +1267,17 @@
   en: eyewitness
   freq: 9000
   level: B1
+  decided: {}
+  skip: {}
+- id: n:August
+  lemma: August
+  gender: [m]
+  plural: [Auguste]
+  gen_sg: [Augusts, Augustes]
+  ru: август
+  en: August
+  freq: 4000
+  level: A1
   decided: {}
   skip: {}
 - id: n:Ausbildung

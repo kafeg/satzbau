@@ -31,6 +31,28 @@
   level: A2
   decided: {}
   skip: {}
+- id: n:Januar
+  lemma: Januar
+  gender: [m]
+  plural: [Januare]
+  gen_sg: [Januars, Januar]
+  ru: январь
+  en: January
+  freq: 6000
+  level: A1
+  decided: {}
+  skip: {}
+- id: n:Japanisch
+  lemma: Japanisch
+  gender: [n]
+  plural: []
+  gen_sg: []
+  ru: японский язык
+  en: Japanese
+  freq: 4000
+  level: A1
+  decided: {}
+  skip: {}
 - id: n:Jeans
   lemma: Jeans
   sense: джинсы
@@ -120,6 +142,17 @@
   level: A2
   decided: {}
   skip: {}
+- id: n:Juli
+  lemma: Juli
+  gender: [m]
+  plural: [Julis]
+  gen_sg: [Julis, Juli]
+  ru: июль
+  en: July
+  freq: 4000
+  level: A1
+  decided: {}
+  skip: {}
 - id: n:Junge
   lemma: Junge
   gender: [m]
@@ -128,6 +161,17 @@
   ru: мальчик
   en: boy
   freq: 300
+  level: A1
+  decided: {}
+  skip: {}
+- id: n:Juni
+  lemma: Juni
+  gender: [m]
+  plural: [Junis]
+  gen_sg: [Junis, Juni]
+  ru: июнь
+  en: June
+  freq: 5000
   level: A1
   decided: {}
   skip: {}

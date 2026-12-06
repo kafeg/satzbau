@@ -559,7 +559,7 @@
   gen_sg: [Pickels]
   ru: прыщ
   en: pimple, blain
-  freq: 12000
+  freq: 11000
   level: A2
   decided: {}
   skip: {}
@@ -805,6 +805,17 @@
   level: A1
   decided: {}
   skip: {}
+- id: n:Polnisch
+  lemma: Polnisch
+  gender: [n]
+  plural: []
+  gen_sg: []
+  ru: польский язык
+  en: Polish
+  freq: 8000
+  level: A1
+  decided: {}
+  skip: {}
 - id: n:Popcorn
   lemma: Popcorn
   gender: [n]
@@ -847,6 +858,17 @@
   en: postage
   freq: 28000
   level: A1
+  decided: {}
+  skip: {}
+- id: n:Portugiesisch
+  lemma: Portugiesisch
+  gender: [n]
+  plural: []
+  gen_sg: []
+  ru: португальский язык
+  en: Portuguese
+  freq: 13000
+  level: A2
   decided: {}
   skip: {}
 - id: n:Post

@@ -682,6 +682,17 @@
   level: A1
   decided: {ru: 'llm:claude-opus-5-5:2026-11-26 — в словарях перевода нет'}
   skip: {}
+- id: n:November
+  lemma: November
+  gender: [m]
+  plural: [November]
+  gen_sg: [Novembers]
+  ru: ноябрь
+  en: November
+  freq: 5000
+  level: A1
+  decided: {}
+  skip: {}
 - id: n:Nudel
   lemma: Nudel
   gender: [f]

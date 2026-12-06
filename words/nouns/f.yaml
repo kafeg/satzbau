@@ -318,6 +318,17 @@
   level: B1
   decided: {}
   skip: {}
+- id: n:Februar
+  lemma: Februar
+  gender: [m]
+  plural: [Februare]
+  gen_sg: [Februars, Februar]
+  ru: февраль
+  en: February
+  freq: 6000
+  level: A1
+  decided: {}
+  skip: {}
 - id: n:Feder
   lemma: Feder
   gender: [f]
@@ -1058,6 +1069,17 @@
   freq: null
   level: B1
   decided: {ru: 'llm:claude-opus-5-5:2026-11-26 — в словарях перевода нет', en: 'llm:claude-opus-5-5:2026-11-26 — в словарях перевода нет'}
+  skip: {}
+- id: n:Französisch
+  lemma: Französisch
+  gender: [n]
+  plural: []
+  gen_sg: []
+  ru: французский язык
+  en: French
+  freq: 2000
+  level: A1
+  decided: {gen_sg: 'dewikt: без генитива (язык обычно без артикля); ruwikt: Französischs — верим dewikt'}
   skip: {}
 - id: n:Frau
   lemma: Frau
