@@ -171,8 +171,8 @@ Kinderzimmer, Tisch, Charakter; исключения Hand, Käse, Garten, Rucksa
 нужен список глаголов (шаг 14), чтобы отличить его от -en у мужского рода (der Kuchen).
 
 **Употребление и падеж — правила на клетках:** nicht или kein (`docs/ex-neg.md`), Nominativ или Akkusativ
-(`docs/ex-case.md`), окончания прилагательных (`docs/ex-adj.md`), ein, mein, dieser (`docs/ex-det.md`), am, um, im (`docs/ex-time.md`). Клетки — в `cells/<правило>.yaml` (не в `rules/`: правило не о поле слова), отбор фраз — модуль
-правила (`tools/cells_neg.py`, `tools/cells_case.py`, `tools/cells_adj.py`, `tools/cells_det.py`, `tools/cells_time.py`), источники проверяет `tools/check_sources.py`, долю — `tools/cells.py` на фразах курса (там,
+(`docs/ex-case.md`), окончания прилагательных (`docs/ex-adj.md`), ein, mein, dieser (`docs/ex-det.md`), am, um, im (`docs/ex-time.md`), aber или sondern (`docs/ex-sondern.md`). Клетки — в `cells/<правило>.yaml` (не в `rules/`: правило не о поле слова), отбор фраз — модуль
+правила (`tools/cells_neg.py`, `tools/cells_case.py`, `tools/cells_adj.py`, `tools/cells_det.py`, `tools/cells_time.py`, `tools/cells_sondern.py`), источники проверяет `tools/check_sources.py`, долю — `tools/cells.py` на фразах курса (там,
 где выбор есть), проверку держит `verify.py`. Подсказка — правило клетки строкой в разборе; `hints` его не касается.
 
 **Сложение чисел — правило на ступенях** (`docs/ex-num.md`): ступени — в `numbers/numbers.yaml` (13–19 — единицы +

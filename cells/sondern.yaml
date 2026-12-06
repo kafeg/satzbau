@@ -1,0 +1,31 @@
+# «aber или sondern» (docs/ex-sondern.md): клетки правила «sondern — только после отрицания, второе встаёт вместо
+# отрицаемого; без отрицания — aber». Рамки строит tools/cells_sondern.py: пропуск — союз после запятой, кнопки — оба
+# (Frame.buttons), верный — союз из фразы (Frame.right). aber после отрицания (nicht groß, aber gemütlich) — по смыслу,
+# такие фразы не берём. title — крупно на знакомстве; text и pairs — знакомство; why — правило строкой в разборе, {} —
+# решающее во фразе, *…* — жирным. Каждой клетке — два источника (rules/sources.yaml).
+
+- id: sondern-neg
+  title: sondern
+  answer: sondern
+  text: 'sondern — «а» после отрицания: не A, а B, второе встаёт вместо первого'
+  pairs: [[nicht schwarz, 'nicht schwarz, sondern grün'], [kein Land, 'kein Land, sondern ein Kontinent'], [nicht nur, 'nicht nur …, sondern auch']]
+  why:
+    - '{} — отрицание, второе встаёт вместо него: *sondern*'
+    - '{} …, sondern auch — «не только…, но и»: *sondern*'
+  sources:
+    - {src: de-wp-konjunktion, at: "''aber, sondern''", find: "''sondern'' kann nur nach einem negativen Vor-Satz stehen"}
+    - {src: de-wp-konjunktion, at: Bedeutungstypen, find: 'nicht nur – sondern auch'}
+    - {src: de-wikt-sondern, at: '{{Wortart|Konjunktion|Deutsch}}', find: "''den Gegensatz nach einem negierten Satzteil einleitend''"}
+    - {src: de-wikt-sondern, at: '{{Wortart|Konjunktion|Deutsch}}', find: "Die Ware ist nicht nur gut, ''sondern'' auch noch billig."}
+    - {src: en-wikt-sondern, at: Conjunction, find: 'with a negative in the preceding clause}} [[rather]], [[but]] ([[instead]])'}
+
+# без отрицания sondern не бывает — значит aber: оба источника о sondern, первый называет и aber
+- id: sondern-aber
+  title: aber
+  answer: aber
+  text: 'aber — «но»: перед ним нет отрицания — значит aber, sondern без отрицания не бывает'
+  pairs: [[Traurig, 'Traurig, aber wahr'], [Ich lausche, 'Ich lausche, aber ich höre nichts']]
+  why: '{} — отрицания нет: *aber*, sondern бывает только после него'
+  sources:
+    - {src: de-wp-konjunktion, at: "''aber, sondern''", find: "bei der Umkehrung dieses Satzes wäre daher ''aber'' anzuwenden"}
+    - {src: en-wikt-sondern, at: Conjunction, find: 'with a negative in the preceding clause}} [[rather]], [[but]] ([[instead]])'}

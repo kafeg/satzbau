@@ -390,7 +390,7 @@ test('подсказка окончаний: у слабых и сильных �
 })
 
 // фразы клеток правила: ответ клетки по порядку, у каждой фразы — form (что в пропуске) и проверка правила
-// min — рамок у клетки не меньше: у правил на словах времени фраз мало (месяцы, часы)
+// min — рамок у клетки не меньше: у правил на словах времени (месяцы, часы) и у sondern фраз мало
 function frames(rule: string, answers: string[], each: (c: Cell, f: Cell['frames'][number], form: string) => void, min = 100) {
   const cells = data.words.filter((w): w is Cell => w.pos === 'cell' && w.rule === rule)
   expect(cells.map((c) => c.answer)).toEqual(answers)
@@ -450,6 +450,23 @@ test('am, um, im: пропуск — предлог перед словом вр
       expect(f.buttons).toEqual(['am', 'um', 'im'])
       expect(f.mark[0], f.id).toBeGreaterThan(f.gap[0] + f.gap[1])
       expect(f.why, f.id).toBeLessThan(c.why.length)
+    },
+    20,
+  )
+})
+
+test('aber или sondern: пропуск — союз после запятой, верный — он же; sondern — после отрицания, aber — без него', () => {
+  frames(
+    'sondern',
+    ['sondern', 'aber'],
+    (c, f, form) => {
+      expect(f.right, `${f.id} ${f.de}`).toBe(form)
+      expect(form, `${f.id} ${f.de}`).toBe(c.answer)
+      expect(f.buttons).toEqual(['aber', 'sondern'])
+      // решающее — до пропуска: отрицание с тем, что оно отрицает, или часть фразы без отрицания
+      expect(f.mark[0] + f.mark[1], f.id).toBeLessThan(f.gap[0])
+      const before = f.de.slice(0, f.gap[0])
+      expect(/\b(nicht|kein\w*|nie|niemals|nichts|niemand)\b/i.test(before), `${f.id} ${f.de}`).toBe(form === 'sondern')
     },
     20,
   )

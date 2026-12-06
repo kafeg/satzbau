@@ -114,3 +114,12 @@ de-wp-praeposition:
 en-wb-time:
   url: https://en.wikibooks.org/wiki/German/Level_I/Geburtstag
   license: CC BY-SA 4.0
+de-wp-konjunktion:
+  url: https://de.wikipedia.org/wiki/Konjunktion_(Wortart)
+  license: CC BY-SA 4.0
+de-wikt-sondern:
+  url: https://de.wiktionary.org/wiki/sondern
+  license: CC BY-SA 4.0
+en-wikt-sondern:
+  url: https://en.wiktionary.org/wiki/sondern
+  license: CC BY-SA 4.0
