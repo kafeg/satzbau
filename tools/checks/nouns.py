@@ -20,6 +20,23 @@ MARKED = ('plural', 'gender')
 
 own_dewikt = words.own_dewikt
 
+# мн. ч. в речи почти нет (docs/ex-plural.md, «Какие слова»): ед. ч. в корпусе не реже RARE_SG, формы мн. ч. (с дательным)
+# вместе — реже RARE_SHARE от него: Musik 59500 — Musiken 3, Polizei 40572 — Polizeien 0
+RARE_SG, RARE_SHARE = 1000, 0.001
+
+
+def rare_plural(w, ev):
+    """Причина не спрашивать множественное записи w по счёту корпуса выписки (lexicon.corpus) или None. Не меряем, если
+    форма мн. ч. совпадает с ед. ч. (Zimmer) или у какой-то формы нет счёта (омоним: Reise — и Reis, и Reise)."""
+    use, lemma = (ev or {}).get('corpus', {}), w['lemma']
+    pl = [x for x in w.get('plural', []) if x not in {lemma, *w.get('gen_sg', [])}]
+    if not pl or lemma not in use or any(x not in use for x in pl):
+        return None
+    n = sum(use.get(x, 0) for x in {*pl, *(x + 'n' for x in pl)})
+    if use[lemma] < RARE_SG or n >= use[lemma] * RARE_SHARE:
+        return None
+    return f'мн. ч. в речи почти нет: {n} на {use[lemma]} ед. ч. (FrequencyWords)'
+
 
 def align(entry, cands):
     """Запись другого источника, которая описывает то же значение: род и множественное."""

@@ -53,6 +53,7 @@ class Pos:
     ru_labels = False     # снять пометы ruwikt («разг.», «sich ~») у переводов в выписке
     dewikt_keys = None    # поля записи dewikt в выписке; None — все
     taught_first_word = False        # запись отбора — по первому слову его перевода («снимать деньги» → снимать)
+    counted = ()          # клетки, у которых счёт в корпусе нужен всегда, с леммой (мн. ч. в речи — checks/nouns.rare_plural)
 
     def dump_pos(self):
         return self.wikts or (self.wikt,)
@@ -125,6 +126,11 @@ class Pos:
     def fields(self, rid, e: Extract, lemma, line: Evidence, ctx) -> dict[str, Any]:
         """Поля-факты записи в порядке схемы."""
         raise NotImplementedError
+
+    def skips(self, w, line) -> dict[str, str]:
+        """Выводы сборки к skip слова курса по его выписке: упражнение → причина (у существительного — мн. ч. в речи
+        почти нет). В words/ не пишутся."""
+        return {}
 
 
 class Bare(Pos):
@@ -388,13 +394,17 @@ def build(pos) -> tuple[list[Word], list[Evidence], list[str], list[str]]:
 
 def corpus(pos, line, counts, owners):
     """Счёт в корпусе (FrequencyWords, в нём всё строчными) у форм клеток pos.check.MARKED, где у источников больше
-    одной формы: по нему основная форма (words.corpus_first). Только однозначные формы — по таблице форм dewikt они
-    только этой леммы (schale — ещё и Schale, schal; «ball an» — Ball): у омонима счёт ничего не говорит."""
+    одной формы: по нему основная форма (words.corpus_first); у клеток pos.counted — всегда, с леммой и дательным мн. ч.
+    (Musik 59500, Musiken 3). Только однозначные формы — по таблице форм dewikt они только этой леммы (schale — ещё и
+    Schale, schal; «ball an» — Ball): у омонима счёт ничего не говорит."""
     out = {}
+    mine = {line['lemma']}
     for cell in pos.check.MARKED:
         xs = {x for src in ('dewikt',) + pos.sources for e in line.get(src, []) for x in e.get(cell, [])}
+        if cell in pos.counted:
+            xs |= mine | {x + 'n' for x in xs if not x.endswith(('n', 's'))}
         if len(xs) > 1:
-            out.update({x: counts.get(k, 0) for x in xs if owners.get(k := x.split()[0].lower()) == {line['lemma']}})
+            out.update({x: counts.get(k, 0) for x in xs if owners.get(k := x.split()[0].lower()) == mine})
     return dict(sorted(out.items()))
 
 

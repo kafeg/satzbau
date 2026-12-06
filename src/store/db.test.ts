@@ -85,6 +85,13 @@ test('в каждом примере подсвечивается именно �
   expect(miss).toEqual([])
 })
 
+test('множественное, которого в речи почти нет, не спрашиваем: Musik, Polizei — нет; Zimmer, Garten — да', () => {
+  const noun = (id: string) => data.nouns.find((w) => w.id === id)!
+  for (const id of ['n:Musik', 'n:Polizei', 'n:Milch']) expect(plural.fits(noun(id)), id).toBe(false)
+  for (const id of ['n:Zimmer', 'n:Garten', 'n:Abend']) expect(plural.fits(noun(id)), id).toBe(true)
+  expect(noun('n:Musik').skip['plural']).toMatch(/в речи почти нет/)
+})
+
 test('множественное: почти все формы в пяти типах; пример — со словом во множественном', () => {
   const fit = data.nouns.filter(plural.fits)
   expect(fit.length).toBeGreaterThan(1900)

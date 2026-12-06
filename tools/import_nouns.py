@@ -25,6 +25,7 @@ class Noun(lexicon.Pos):
     columns = {'compound': 'text', 'gender': 'json', 'plural': 'json', 'gen_sg': 'json', 'number': 'text'}
     defaults = {'number': 'sg'}
     keep = ('gender', 'plural')
+    counted = ('plural',)
     dewikt_keys = ('gender', 'plural', 'gen_sg', 'number', 'ru', 'en', 'de_gloss', 'marks', 'gender_marks')
 
     def seed(self):
@@ -120,6 +121,10 @@ class Noun(lexicon.Pos):
         if e['number'] == 'pl':
             out['number'] = 'pl'
         return out
+
+    def skips(self, w, line):
+        r = nouns.rare_plural(w, line)
+        return {'plural': r} if r else {}
 
 
 POS = Noun()

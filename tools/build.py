@@ -11,6 +11,7 @@ import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cells, clozes, examples, hints, letters, lexicon, nums, past, ru_report  # noqa: E402
+from checks import words as wordcheck  # noqa: E402
 from checks.verbs import verb_class  # noqa: E402
 from verb_facts import verb_facts  # noqa: E402
 
@@ -112,6 +113,11 @@ def words():
                 yield pos, w
 
 
+def skip(pos, w, ev):
+    """skip слова: решения из words/ и выводы сборки у слов курса (Pos.skips); решение главнее."""
+    return {**(pos.skips(w, ev[pos.name].get(w['lemma'])) if w.get('level') else {}), **w.get('skip', {})}
+
+
 def sentences():
     # Tatoeba, примеры Викисловаря, фразы LLM — один формат (docs/data-model.md, «Фраза»)
     for p in sorted(glob.glob(os.path.join(ROOT, 'sentences', '*', '*.jsonl'))):
@@ -145,6 +151,7 @@ def main():
     n_hints = 0
     # free — слова курса, к которым токены фраз не привязаны (Pos.linked): их ищет во фразе сам поиск примера
     course, verbs, freq, free = {}, set(), {}, []
+    ev = {pos.name: wordcheck.load_evidence(pos.name) for pos in PARTS}
     for pos, w in words():
         ids.add(w['id'])
         freq[w['id']] = w.get('freq')
@@ -163,7 +170,7 @@ def main():
                     db.execute('INSERT INTO hints VALUES (?,?,?,?,?)', (w['id'], name, h['rule'], int(h['ok']), h['head']))
         vclass = ' '.join(sorted(verb_class(w['lemma'], w['pres'], w['past'][2], w['pp']))) if verb else None
         row = [w['id'], pos.db_pos(), w['lemma'], w.get('sense'), *(cell(pos, w, c) for c in COLUMNS),
-               w['ru'], llm(w, 'ru'), w['en'], llm(w, 'en'), w['freq'], w['level'], json.dumps(w.get('skip', {}), ensure_ascii=False),
+               w['ru'], llm(w, 'ru'), w['en'], llm(w, 'en'), w['freq'], w['level'], json.dumps(skip(pos, w, ev), ensure_ascii=False),
                0 if verb else None, None, vclass, int(w['lemma'] in past.SPOKEN and bool(w['level'])) if verb else None]
         db.execute(f'INSERT INTO words VALUES ({",".join("?" * len(row))})', row)
     for p in sorted(glob.glob(os.path.join(ROOT, 'themes', '*.yaml'))):
