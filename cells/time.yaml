@@ -1,0 +1,44 @@
+# «am, um, im» (docs/ex-time.md): клетки правила — какой предлог у слова времени. Рамки строит tools/cells_time.py:
+# пропуск — am, um или im прямо перед словом времени (день недели, часть суток, дата; время на часах; месяц, время
+# года), кнопки — все три (Frame.buttons), верная — предлог из фразы (Frame.right). title — крупно на знакомстве; text
+# и pairs — знакомство; why — правило строкой в разборе по виду слова, {} — слово времени, *…* — жирным. Каждой
+# клетке — два источника (rules/sources.yaml).
+
+- id: time-am
+  title: am
+  answer: am
+  text: 'am (an + dem) — день недели, часть суток, дата'
+  pairs: [[Montag, am Montag], [Abend, am Abend], [22. März, am 22. März]]
+  why:
+    - '{} — день недели: *am*'
+    - '{} — часть суток: *am*'
+    - '{} — дата: *am*'
+  sources:
+    - {src: de-wp-praeposition, at: Bedeutungseigenschaften, find: "zur Angabe des Zeitpunkts, des Tages oder der Tageszeit: ''an'' mit Dativ"}
+    - {src: de-wp-praeposition, at: Bedeutungseigenschaften, find: "*** ''am'' Sonntag"}
+    - {src: en-wb-time, at: Days and Months, find: "To say \"on Monday\", say ''\"am Montag\"'' or whatever applies."}
+    - {src: en-wb-time, at: A Number or Times, find: "|Weekend||''am'' Wochenende"}
+    - {src: en-wb-time, at: Birthdays, find: 'To say, "My birthday is on November 13th", say, "Ich habe am dreizehnten November Geburtstag."'}
+
+- id: time-um
+  title: um
+  answer: um
+  text: um — время на часах
+  pairs: [[acht Uhr, um acht Uhr], [halb drei, um halb drei], [Mitternacht, um Mitternacht]]
+  why: ['{} — время на часах: *um*']
+  sources:
+    - {src: de-wp-praeposition, at: Bedeutungseigenschaften, find: "zur Angabe des Zeitpunkts und der Uhrzeit: ''um'' mit Akkusativ"}
+    - {src: en-wb-time, at: Saying When You Do Something, find: "This is all the same in German, with the translation of 'at' being ''um''."}
+
+- id: time-im
+  title: im
+  answer: im
+  text: 'im (in + dem) — месяц, время года'
+  pairs: [[Mai, im Mai], [Sommer, im Sommer], [Januar, im Januar]]
+  why:
+    - '{} — месяц: *im*'
+    - '{} — время года: *im*'
+  sources:
+    - {src: de-wp-praeposition, at: Bedeutungseigenschaften, find: "zur Angabe des Zeitpunkts, der Jahreszeit und des Monats: ''in'' mit Dativ"}
+    - {src: en-wb-time, at: Days and Months, find: "To say \"in January\", say ''\"im Januar\"'' or whatever applies."}
+    - {src: en-wb-time, at: Seasons, find: 'To say "in Summer", say "im Sommer".'}

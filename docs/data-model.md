@@ -580,7 +580,7 @@ SQLite, собирается `tools/build.py` из текста, в git не х�
 | `themes` | id, title, n (порядок тем) |
 | `theme_words` | theme, i (порядок показа), word_id — индекс по word_id |
 | `letters` | id, n (порядок новых), glyph, name, name_ipa, sound, ipa, graph, cond, near, similar, words (JSON: слова курса со звуком на месте), total, ok (доля звука), sources — `tools/letters.py`, `docs/ex-alphabet.md` |
-| `cells` | id, n (порядок новых), rule, title, answer, text, pairs (JSON), why (JSON: варианты), sources — клетки правила (`cells/`, `tools/cells.py`, `docs/ex-neg.md`, `docs/ex-case.md`) |
+| `cells` | id, n (порядок новых), rule, title, answer, text, pairs (JSON), why (JSON: варианты), sources — клетки правила (`cells/`, `tools/cells.py`, `docs/ex-neg.md`, `docs/ex-case.md`, `docs/ex-det.md`, `docs/ex-time.md`) |
 | `frames` | cell, i (порядок: первые — знакомство), sentence, gap_at, gap_len, mark_at, mark_len (пропуск и решающее в тексте), words (JSON: слова курса фразы), buttons (JSON: кнопки фразы, NULL — кнопки правила), right (верная кнопка фразы — окончание или форма, NULL — по клетке), why (вариант правила) |
 | `numbers` | id, n (порядок новых), title, text, shown (JSON: числа знакомства), words (JSON: числа ступени и написания), sources — ступени чисел (`numbers/`, `tools/nums.py`, `docs/ex-num.md`) |
 | `rules` | id, field, value, text, n, ok (доля на словаре), sources — `docs/rules.md` |
@@ -704,9 +704,11 @@ Perfekt. Самая частая подача в таких курсах — в�
 29. **Präteritum sein и haben** (`docs/ex-pret.md`) — сделан: своё упражнение, карточка — глагол, вопрос — лицо с меткой
     «Präteritum»; `past` — шесть лиц, как `pres`; какие глаголы — правило `past-spoken` (два источника, во фразах
     Präteritum ≥ 75 %, `tools/past.py`); правила окончаний к форме er (`rules/past.yaml`); фраза и пример — по лицу.
+30. **am, um, im** перед словом времени (`docs/ex-time.md`) — сделан: клетки — вид слова (день, часть суток, дата —
+    am; время на часах — um; месяц, время года — im), пропуск — предлог, кнопки — все три; фраза — только если предлог
+    тот, что даёт правило. für, ohne, durch, gegen + Akkusativ — уже клетка `case-acc-prep` (шаг 21).
 
 Дальше, по урокам курса A1.1:
-30. **Предлоги по правилу:** am, um, im (время — после 25 и 27), für, ohne, durch, gegen + Akkusativ.
 31. **Обороты и служебные слова:** приветствия, вежливость, вопросительные слова, союзы — новые виды записи во «Словах».
 32. **aber или sondern** — клетки.
 

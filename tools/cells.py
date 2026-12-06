@@ -1,6 +1,6 @@
 """Клетки правила (docs/app.md, «Карточка и элемент»): записи cells/<правило>.yaml и рамки — фразы курса, где клетка
 стоит на месте пропуска. Какие пропуски у правила — его модуль (RULES: cells_neg — «nicht или kein», cells_case —
-«Nominativ или Akkusativ», cells_adj — «Окончания прилагательных», cells_det — «ein, mein, dieser»): gaps(фразы, слова) → (фраза, клетка, пропуск, решающее [от, до], поля рамки), share(фразы) →
+«Nominativ или Akkusativ», cells_adj — «Окончания прилагательных», cells_det — «ein, mein, dieser», cells_time — «am, um, im»): gaps(фразы, слова) → (фраза, клетка, пропуск, решающее [от, до], поля рамки), share(фразы) →
 доля правила на разметке, ANSWERS — допустимые ответы клеток. Здесь — общее: фраза с переводом, до MAX слов, все
 существительные и глаголы привязаны к словам курса; места пропуска и решающего в тексте; порядок рамок. Работает без
 data/raw: в CI и в сборке.
@@ -10,10 +10,10 @@ import collections, glob, json, os, sys
 import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import cells_adj, cells_case, cells_det, cells_neg  # noqa: E402
+import cells_adj, cells_case, cells_det, cells_neg, cells_time  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RULES = {'neg': cells_neg, 'case': cells_case, 'adj': cells_adj, 'det': cells_det}
+RULES = {'neg': cells_neg, 'case': cells_case, 'adj': cells_adj, 'det': cells_det, 'time': cells_time}
 # доля правила на фразах курса: слабее — не правило (verify.py)
 MIN_SHARE = 0.75
 # фраз клетки на знакомстве; рамок у клетки — не меньше

@@ -116,6 +116,7 @@ src/
       neg.ts          «nicht или kein» — вход для клеток правила (общее — core/cell.ts)
       case.ts         «Nominativ или Akkusativ» — тоже
       det.ts          «ein, mein, dieser» — тоже
+      time.ts         «am, um, im» — тоже
       adj.ts          «Окончания прилагательных» — тоже
   store/
     db.ts             база: load, nouns, themes, example
@@ -141,7 +142,7 @@ src/
       fit.ts          шрифт по длине: одно правило для слова, строк раскладки и форм
     exercises/        данные упражнений для общих частей
       index.ts        реестр: только собирает
-      Words.tsx Alphabet.tsx Num.tsx Gender.tsx Plural.tsx Conj.tsx Imp.tsx Perf.tsx Pret.tsx Neg.tsx Case.tsx Det.tsx Adj.tsx
+      Words.tsx Alphabet.tsx Num.tsx Gender.tsx Plural.tsx Conj.tsx Imp.tsx Perf.tsx Pret.tsx Neg.tsx Case.tsx Det.tsx Time.tsx Adj.tsx
     styles.css
   main.tsx
   env.d.ts            типы констант сборки: __VERSION__, __DB__
@@ -414,9 +415,9 @@ SQLite: `words`, `themes`, `sentences`, `tokens`, `rules`, `hints`, `clozes` (ф
 
 **Клетка правила** — один случай правила, который тренируют, а слово и фраза его только наполняют: «nicht или kein» —
 три клетки (`docs/ex-neg.md`), «Nominativ или Akkusativ» — три (`docs/ex-case.md`), окончания прилагательных — три (`docs/ex-adj.md`: склонение;
-род и падеж фразы называет правило строкой), «ein, mein, dieser» — две (`docs/ex-det.md`: тип слова). Упражнение на клетки одного правила — `cellExercise` (`core/cell.ts`),
+род и падеж фразы называет правило строкой), «ein, mein, dieser» — две (`docs/ex-det.md`: тип слова), «am, um, im» — три (`docs/ex-time.md`: вид слова времени). Упражнение на клетки одного правила — `cellExercise` (`core/cell.ts`),
 его экран — `cellView` (`ui/answer/Cell.tsx`): у упражнения свои только id, название, правило и кнопки (у «nicht или
-kein» — nicht и kein, у падежа — пара форм фразы, `Frame.buttons`, у окончаний — -e, -en, -er, -es, у ein, mein, dieser — формы слова по роду, тоже `Frame.buttons`); ответ — «фраза|кнопка»,
+kein» — nicht и kein, у падежа — пара форм фразы, `Frame.buttons`, у окончаний — -e, -en, -er, -es, у ein, mein, dieser — формы слова по роду, у am, um, im — все три, тоже `Frame.buttons`); ответ — «фраза|кнопка»,
 верная кнопка — `rightOf` (своя у фразы — `Frame.right`, иначе по клетке). Пропуск бывает и внутри слова (окончание) —
 тогда он узкий. У клетки — свои фразы (`Cell.frames`), вопрос показа — id фразы. Какие фразы можно спросить, решает
 упражнение по словам, прошедшим вход (`Exercise.ready`); `overview` кладёт их в карточку (`Card.open`), и `steps`

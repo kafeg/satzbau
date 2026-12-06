@@ -375,12 +375,13 @@ test('подсказка окончаний: у слабых и сильных �
 })
 
 // фразы клеток правила: ответ клетки по порядку, у каждой фразы — form (что в пропуске) и проверка правила
-function frames(rule: string, answers: string[], each: (c: Cell, f: Cell['frames'][number], form: string) => void) {
+// min — рамок у клетки не меньше: у правил на словах времени фраз мало (месяцы, часы)
+function frames(rule: string, answers: string[], each: (c: Cell, f: Cell['frames'][number], form: string) => void, min = 100) {
   const cells = data.words.filter((w): w is Cell => w.pos === 'cell' && w.rule === rule)
   expect(cells.map((c) => c.answer)).toEqual(answers)
   const course = new Set(data.words.map((w) => w.id))
   for (const c of cells) {
-    expect(c.frames.length, c.id).toBeGreaterThan(100)
+    expect(c.frames.length, c.id).toBeGreaterThan(min)
     for (const f of c.frames) {
       expect(f.words.length > 0 && f.words.every((w) => course.has(w)), f.id).toBe(true)
       expect(f.tr, f.id).toBeTruthy()
@@ -422,6 +423,21 @@ test('ein, mein, dieser: пропуск — слово целиком, верн�
     expect(f.mark[0], f.id).toBeGreaterThan(f.gap[0] + f.gap[1])
     expect(f.why, f.id).toBeLessThan(4)
   })
+})
+
+test('am, um, im: пропуск — предлог перед словом времени, верный — он же; кнопки — все три; решающее — за пропуском', () => {
+  frames(
+    'time',
+    ['am', 'um', 'im'],
+    (c, f, form) => {
+      expect(f.right, `${f.id} ${f.de}`).toBe(form)
+      expect(form, `${f.id} ${f.de}`).toBe(c.answer)
+      expect(f.buttons).toEqual(['am', 'um', 'im'])
+      expect(f.mark[0], f.id).toBeGreaterThan(f.gap[0] + f.gap[1])
+      expect(f.why, f.id).toBeLessThan(c.why.length)
+    },
+    20,
+  )
 })
 
 test('числа: ступени покрывают 0–1000 по разу, у каждого числа слово; вопрос и варианты — числа базы', () => {
