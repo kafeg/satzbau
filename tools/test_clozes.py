@@ -6,7 +6,7 @@
 import os, sys, unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import clozes, examples  # noqa: E402
+import clozes, examples, srcs  # noqa: E402
 
 LAMPE = {'id': 'n:Lampe', 'lemma': 'Lampe', 'gender': ['f']}
 TISCH = {'id': 'n:Tisch', 'lemma': 'Tisch', 'gender': ['m']}
@@ -473,8 +473,20 @@ class Example(unittest.TestCase):
         tok = ('Jahr', 'Jahr', 'NOUN', 'Number=Sing', 'n:Jahr')
         self.assertEqual([find(jahr, s(('Ein', 'ein', 'DET', '', None), tok, END), set())[2],
                           find(jahr, s(('Das', 'der', 'DET', '', None), tok, END), set())[2]], [1, 0])
-        self.assertLess(examples.rank(s(ICH, eine, NOUN, ('kaufe', 'kaufen', 'VERB', '', None), END, END, END), good[2]),
-                        examples.rank(s(NOUN, END), bare[2]))
+        self.assertLess(examples.rank(s(ICH, eine, NOUN, ('kaufe', 'kaufen', 'VERB', '', None), END, END, END), good[2], LAMPE),
+                        examples.rank(s(NOUN, END), bare[2], LAMPE))
+
+    def test_translation_shows_the_meaning(self):
+        # пример показывает значение карточки: перевод фразы называет перевод слова — раньше, чем короче
+        geben = {'id': 'v:geben', 'lemma': 'geben', 'ru': 'давать', 'en': 'give'}
+        gibt = ('gibt', 'geben', 'VERB', '', 'v:geben')
+        odd = s(gibt, ('es', 'es', 'PRON', '', None), ('uns', 'wir', 'PRON', '', None), END, ru='Мы существуем?')
+        good = s(('Er', 'er', 'PRON', '', None), gibt, ('mir', 'ich', 'PRON', '', None), ('das', 'der', 'PRON', '', None),
+                 ('Buch', 'Buch', 'NOUN', '', None), END, ru='Он даёт мне эту книгу.')
+        good['en'] = 'He gives me this book.'
+        self.assertLess(examples.rank(good, 0, geben), examples.rank(odd, 0, geben))
+        self.assertTrue(srcs.translates('добрый день', 'Всем добрый день!', 'ru', phrases=True))
+        self.assertFalse(srcs.translates('добрый день', 'Всем добрый день!', 'ru'))
 
     def test_verb_at_the_start_is_not_the_noun(self):
         # «Bitte beruhige dich.» — Bitte привязано к die Bitte, а это глагол

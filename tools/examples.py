@@ -18,10 +18,11 @@ adj, conjunction, question, formula — слово без форм (прилаг
   значении: во фразе нет Partizip II и Infinitiv другого глагола («Ich habe zugenommen», «Du wirst duschen» —
   вспомогательные; clozes.helper).
 
-Порядок: есть русский перевод (английский — только когда русского нет ни у одной фразы), предпочтение поля (артикль
-рода), перевод человека, короче, раньше в базе.
+Порядок: есть русский перевод (английский — только когда русского нет ни у одной фразы), перевод фразы называет перевод
+слова (srcs.translates), предпочтение поля (артикль рода), перевод человека, короче, раньше в базе.
 """
 import clozes
+import srcs
 
 # артикль рода прямо перед словом: однозначный (der у m, das у n, die, eine, keine у f) и ein, kein — у m и n одинаковый
 GENDER_ART = {'m': {'der'}, 'f': {'die', 'eine', 'keine'}, 'n': {'das'}}
@@ -121,6 +122,10 @@ EXAMPLES = {**{p: (p, token) for p in ('adj', 'conjunction', 'question')}, 'form
             **{f'imp:{p}': ('verb', imp(p)) for p in clozes.IMP}, 'perf': ('verb', perf)}
 
 
-def rank(s, pref):
-    """Чем меньше, тем лучше: есть русский перевод, предпочтение поля, перевод человека, короче."""
-    return (not s.get('ru'), pref, not str(s.get('ru_by', '')).startswith('tatoeba:'), len(s['tok']))
+def rank(s, pref, word):
+    """Чем меньше, тем лучше: есть русский перевод, перевод фразы (русский или английский: «даёт» не похоже на «давать»,
+    «gives» на «give» — да) называет перевод слова — пример показывает значение карточки, не «Gibt es uns? — Мы
+    существуем?» к geben «давать»; предпочтение поля, перевод человека, короче."""
+    shows = any(srcs.translates(word.get(x), s.get(x), x, phrases=True) for x in ('ru', 'en'))
+    return (not s.get('ru'), not shows, pref,
+            not str(s.get('ru_by', '')).startswith('tatoeba:'), len(s['tok']))

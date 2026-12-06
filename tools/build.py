@@ -206,7 +206,7 @@ def main():
                 e = find(w, s, verbs) if part == pos else None
                 if e is None:
                     continue
-                er, key = examples.rank(s, e[2]), (w['id'], field)
+                er, key = examples.rank(s, e[2], w), (w['id'], field)
                 if key not in exs or er < exs[key][0]:
                     exs[key] = (er, n, e[0], e[1])
         db.execute('INSERT INTO sentences VALUES (?,?,?,?,?,?,?,?)', (

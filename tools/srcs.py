@@ -74,6 +74,31 @@ def strip_labels(text):
     return ', '.join(out) or None
 
 
+def bare(x):
+    return re.sub(r'(ся|сь)$', '', norm(x))
+
+
+def names(x, t, lang):
+    """Слово перевода t — форма перевода x. По-русски — та же основа (без -ся и двух последних букв) и не длиннее x
+    больше чем на три буквы: «матери» ~ «мать», «двигайся» ~ «двигаться», но «который» не «кот». По-английски — слово
+    целиком или с правильным окончанием (-s, -es, -d, -ed, -ing; move → moving): «couldn't» не «court»."""
+    if lang != 'ru':
+        return t in {x + e for e in ('', 's', 'es', 'd', 'ed', 'ing')} or (x.endswith('e') and t == x[:-1] + 'ing')
+    x, t = bare(x), bare(t)
+    return t.startswith(x[:max(3, len(x) - 2)]) and len(t) <= len(x) + 3
+
+
+def translates(tr_word, tr, lang, phrases=False):
+    """Называет ли перевод фразы tr (на lang) перевод слова tr_word («скамья, скамейка»): слово — по names; из нескольких
+    слов («добрый день») — подстрокой, если phrases, иначе не в счёт."""
+    if not tr or not tr_word:
+        return False
+    low = tr.lower().replace('ё', 'е')
+    ws = set(re.findall(r'\w+', low))
+    return any(any(names(norm(x), t, lang) for t in ws) if ' ' not in x else phrases and norm(x) in low
+               for x in ru_items(tr_word))
+
+
 def ru_items(text, labels=False):
     """«скамья, скамейка; парта» → ['скамья', 'скамейка', 'парта']: только короткие слова. labels — снять пометы
     ruwikt перед переводом («разг.», «ж.-д.», «sich ~», управление «G», «auf A») и лишние пробелы."""

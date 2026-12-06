@@ -174,24 +174,9 @@ def round_robin(by):
 GENDER = {'Masc': 'm', 'Fem': 'f', 'Neut': 'n'}
 
 
-def bare(x):
-    return re.sub(r'(ся|сь)$', '', srcs.norm(x))
-
-
-def names(x, t, lang):
-    """Слово перевода t — форма перевода x. По-русски — та же основа (без -ся и двух последних букв) и не длиннее x
-    больше чем на три буквы: «матери» ~ «мать», «двигайся» ~ «двигаться», но «который» не «кот». По-английски — слово
-    целиком или с правильным окончанием (-s, -es, -d, -ed, -ing; move → moving): «couldn't» не «court»."""
-    if lang != 'ru':
-        return t in {x + e for e in ('', 's', 'es', 'd', 'ed', 'ing')} or (x.endswith('e') and t == x[:-1] + 'ing')
-    x, t = bare(x), bare(t)
-    return t.startswith(x[:max(3, len(x) - 2)]) and len(t) <= len(x) + 3
-
-
 def in_translation(w, tr, lang):
-    """Есть ли в человеческом переводе фразы на lang перевод этой записи (names)."""
-    words = set(re.findall(r'\w+', tr.lower().replace('ё', 'е')))
-    return any(any(names(srcs.norm(x), t, lang) for t in words) for x in srcs.ru_items(w.get(lang) or '') if ' ' not in x)
+    """Есть ли в человеческом переводе фразы на lang перевод этой записи (srcs.translates)."""
+    return srcs.translates(w.get(lang), tr, lang)
 
 
 def link(cands, text, morph, tr):
