@@ -1,7 +1,8 @@
-// Вкладка «Курс» (docs/course.md, «Экраны»): выбранный модуль — цель, сколько начато, три шага; ниже — все модули,
-// любой можно выбрать. Выбранный модуль — настройка: тренажёр гоняет модули 1…N.
+// Вкладка «Курс» (docs/course.md, «Модуль»): выбранный модуль — цель, сколько начато, шаги: диалог, части «теория →
+// занятие», домашка, итог; ниже — все модули, любой можно выбрать. Выбранный модуль — настройка: тренажёр гоняет модули 1…N.
 import type { Module } from '../../core/course.ts'
 import type { Counts } from '../../core/lesson.ts'
+import { plural } from '../../core/text.ts'
 import { LearnIcon, WideIcons } from '../Nav.tsx'
 
 type Props = {
@@ -9,12 +10,15 @@ type Props = {
   module: Module
   // числа элементов по модулям (открытые упражнения): начато = выучено + в работе
   counts: Map<string, Counts>
-  // подпись урока «Заниматься» — та же, что в тренажёре; null — заниматься пока нечем
-  lesson: string | null
+  // части модуля: название, подпись (страницы, элементы занятия, сколько начато), всё начато
+  parts: { title: string; sub: string; done: boolean }[]
+  // счёт последнего итога: [верно с первого раза, вопросов]
+  score: [number, number] | undefined
   onPick: (n: number) => void
   onDialog: () => void
-  onExplain: () => void
-  onStart: () => void
+  onPart: (i: number) => void
+  onPractice: () => void
+  onCheck: () => void
   onDrill: () => void
   onProgress: () => void
   onSettings: () => void
@@ -24,9 +28,23 @@ type Props = {
 const begun = (c?: Counts) => (c ? c.learned + c.learning : 0)
 const total = (c?: Counts) => (c ? c.learned + c.learning + c.untouched : 0)
 
-function Step({ n, title, sub, on, off }: { n: number; title: string; sub: string; on: () => void; off?: boolean }) {
+function Step({
+  n,
+  title,
+  sub,
+  on,
+  off,
+  done,
+}: {
+  n: number
+  title: string
+  sub: string
+  on: () => void
+  off?: boolean
+  done?: boolean
+}) {
   return (
-    <li>
+    <li className={done ? 'done' : ''}>
       <button className="exr" onClick={on} disabled={off}>
         <span>
           <span className="n">{n}</span>
@@ -48,11 +66,13 @@ export function Course({
   modules,
   module: m,
   counts,
-  lesson,
+  parts,
+  score,
   onPick,
   onDialog,
-  onExplain,
-  onStart,
+  onPart,
+  onPractice,
+  onCheck,
   onDrill,
   onProgress,
   onSettings,
@@ -89,8 +109,30 @@ export function Course({
           sub={`${m.dialog.map((s) => `«${s.title}»`).join(', ')} · ${lines} реплик`}
           on={onDialog}
         />
-        <Step n={2} title="Объяснение" sub={`${m.sections.length} разделов, по странице на раздел`} on={onExplain} />
-        <Step n={3} title="Занятие" sub={lesson ?? 'повторять пока нечего'} on={onStart} off={lesson === null} />
+        {parts.map((p, i) => (
+          <Step
+            key={i}
+            n={i + 2}
+            title={`Часть ${i + 1} · ${p.title}`}
+            sub={p.sub}
+            done={p.done}
+            on={() => onPart(i)}
+          />
+        ))}
+        <Step
+          n={parts.length + 2}
+          title="Домашка"
+          sub={`все ${total(c)} ${plural(total(c), ['элемент', 'элемента', 'элементов'])} модуля вперемешку, разными подачами`}
+          on={onPractice}
+          off={begun(c) === 0}
+        />
+        <Step
+          n={parts.length + 3}
+          title="Итог модуля"
+          sub={`каждый элемент один раз${score ? ` · последний итог: ${score[0]} из ${score[1]}` : ''}`}
+          on={onCheck}
+          off={begun(c) === 0}
+        />
       </ul>
       <div>
         <div className="section">Модули</div>

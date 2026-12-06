@@ -5,6 +5,16 @@ goal: поздороваться и попрощаться, спросить «�
 items: [f:hallo, f:guten Morgen, f:guten Tag, f:guten Abend, f:gute Nacht, f:tschüss, f:auf Wiedersehen, f:danke, f:bitte,
         f:ja, f:nein, n:Herr, n:Frau, 'l:*']
 opens: [words, alphabet]
+# части: страницы теории, потом занятие по всем элементам, которые они объясняют (docs/course.md, «Части»)
+steps:
+  - [abc, vowels]
+  - [umlaut, diph]
+  - [final, ch, hj]
+  - [s, r]
+  - [fv]
+  - [plain, more, ipa, stress]
+  - [greet]
+  - [address, meet]
 dialog:
   - title: Два студента
     lead: "Послушай запись и прочитай. Понимать всё не нужно — слушай, как читаются буквы."
@@ -430,7 +440,7 @@ sections:
       - {src: en-wb-hallo, at: "Replies to ''Wie geht's?''", find: "The more formal form is ''Wie geht es Ihnen?''"}
       - {src: en-wb-hallo, at: "Replies to ''Wie geht's?''", find: "(or: Und selbst?; or formal: Und Ihnen?)"}
   - id: meet
-    title: "Знакомство: ты или Вы"
+    title: "Знакомство, «спасибо», «да» и «нет»"
     text: >-
       du — «ты»: с друзьями и с теми, кого зовёшь по имени. Sie — вежливое «Вы»: с теми, к кому обратился бы
       «господин» или «госпожа». Sie всегда пишут с большой буквы.
@@ -445,7 +455,11 @@ sections:
         - ["Nett, dich kennenzulernen.", "приятно познакомиться", "просто"]
         - ["Nett, Sie kennenzulernen.", "приятно познакомиться", "вежливо"]
         - ["Entschuldigung!", "извините!"]
-    explains: []
+        - ["Danke!", "спасибо!"]
+        - ["Bitte!", "пожалуйста!"]
+        - ["Ja.", "да"]
+        - ["Nein.", "нет"]
+    explains: [f:danke, f:bitte, f:ja, f:nein]
     sources:
       - {src: en-wv-phrases, at: Grammar, find: "To express familiarity, one uses the ''du'' form; for formality, the ''Sie'' form."}
       - {src: en-wv-phrases, at: Grammar, find: "As a general rule the ''Sie'' form is used when one might address someone as \"Madam\" or \"Sir\". If on first name terms, one uses the ''du'' form."}
@@ -458,3 +472,7 @@ sections:
       - {src: en-wv-phrases, at: Basics, find: "; Nice to meet you. (formal) : Nett, Sie kennen zu lernen."}
       - {src: en-wv-phrases, at: Basics, find: "; Nice to meet you. (informal) : Nett, dich kennen zu lernen."}
       - {src: en-wv-phrases, at: Basics, find: "; Excuse me. (''begging pardon'') : Entschuldigung."}
+      - {src: en-wv-phrases, at: Basics, find: "; Thanks. : Danke."}
+      - {src: en-wv-phrases, at: Basics, find: "; Please. : Bitte."}
+      - {src: en-wv-phrases, at: Basics, find: "; Yes. : Ja."}
+      - {src: en-wv-phrases, at: Basics, find: "; No. : Nein."}

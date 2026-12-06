@@ -10,6 +10,14 @@ const flag = (def: boolean): Spec<boolean> => ({ def, read: (v) => (typeof v ===
 const text = (def: string): Spec<string> => ({ def, read: (v) => (typeof v === 'string' ? v : undefined) })
 const time = (def: number): Spec<number> => ({ def, read: (v) => (typeof v === 'number' && Number.isFinite(v) ? v : undefined) })
 const whole = (def: number): Spec<number> => ({ def, read: (v) => (Number.isInteger(v) && (v as number) >= 1 ? (v as number) : undefined) })
+// итоги модулей: id модуля → [верно с первого раза, вопросов] последней проверки
+const scores = (): Spec<Record<string, [number, number]>> => ({
+  def: {},
+  read: (v) =>
+    v && typeof v === 'object' && !Array.isArray(v) && Object.values(v).every((x) => Array.isArray(x) && x.length === 2 && x.every(Number.isInteger))
+      ? (v as Record<string, [number, number]>)
+      : undefined,
+})
 // подмножество списка: неизвестные элементы отбрасываются, остальные остаются
 const some = <T extends string>(def: readonly T[], xs: readonly T[]) => ({
   def,
@@ -42,6 +50,8 @@ export const SPEC = {
   autoCheck: flag(false),
   // модуль курса, номер с 1 — выбирается на вкладке «Курс» (docs/course.md); больше курса — последний модуль
   module: whole(1),
+  // итог модуля — счёт последней проверки (docs/course.md, «Модуль»): удобство, а не прогресс
+  scores: scores(),
   // состояние: подсказку про беззвучный режим уже показали; версия прошлого запуска; время последней проверки обновлений;
   // когда первая установка версии на устройство не удалась (повтор — не чаще раза в сутки)
   said: flag(false),

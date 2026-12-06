@@ -90,7 +90,8 @@ test('форма каждой записи базы — та, что обеща�
   const MODULE = { id: isStr, n: isNum, title: isStr, goal: isStr, items: all(isStr), opens: all(isStr),
     dialog: all(obj({ title: isStr, lead: (x) => x === undefined || isStr(x), audio: (x) => x === undefined || isStr(x), refs: all(REF),
       lines: all(obj({ who: isStr, de: isStr, ru: isStr, id: (x) => x === undefined || isStr(x) })) })),
-    sections: all(obj({ id: isStr, title: isStr, text: isStr, table: (x) => x === undefined || TABLE(x), note: (x) => x === undefined || isStr(x), explains: all(isStr), refs: all(REF) })) }
+    sections: all(obj({ id: isStr, title: isStr, text: isStr, table: (x) => x === undefined || TABLE(x), note: (x) => x === undefined || isStr(x), explains: all(isStr), refs: all(REF) })),
+    steps: all(all(isStr)) }
   out.push(...data.modules.flatMap((m) => bad(m, MODULE).map((k) => `модуль ${m.id}: ${k}`)))
   expect(out.slice(0, 20)).toEqual([])
 })

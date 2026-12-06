@@ -37,7 +37,21 @@ def check(words, letters, sources, errors):
             scene(s, sources, err)
         for s in m['sections']:
             section(s, known, lemmas, sources, sections, explained, m['id'], err)
+        steps(m, course.items(m, letters), err)
     return len(mods)
+
+
+def steps(m, items, err):
+    """Части: разделы по порядку, каждый один раз; каждый элемент модуля объясняет раздел модуля — иначе он не попадёт
+    ни в одно занятие части (docs/course.md, «Части»)."""
+    ids = [s.get('id') for s in m['sections']]
+    flat = [x for st in m['steps'] for x in (st if isinstance(st, list) else [st])]
+    if not all(isinstance(st, list) and st for st in m['steps']) or flat != ids:
+        err('steps', f'steps {m["steps"]}: части — непустые списки id разделов, все разделы по порядку {ids}')
+    told = {x for s in m['sections'] for x in s.get('explains', [])}
+    alone = [i for i in items if i not in told]
+    if alone:
+        err('steps', f'{", ".join(alone)}: не объясняет ни один раздел модуля — в занятие части не попадёт')
 
 
 def scene(s, sources, err):

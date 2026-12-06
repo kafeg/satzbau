@@ -6,7 +6,7 @@ import yaml
 
 from srcs import ROOT
 
-KEYS = ['id', 'title', 'goal', 'items', 'opens', 'dialog', 'sections']
+KEYS = ['id', 'title', 'goal', 'items', 'opens', 'steps', 'dialog', 'sections']
 TABLES = ('letters', 'gloss', 'rules', 'phrases')
 ALL_LETTERS = 'l:*'
 

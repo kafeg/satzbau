@@ -123,7 +123,7 @@ export function Dialog({ module, onExplain, onBack }: Props) {
       <div className="bottom">
         <Sources scene={s} />
         <button className="primary" onClick={() => (last ? onExplain() : setI(i + 1))}>
-          {last ? 'Дальше: объяснение' : `Дальше: «${module.dialog[i + 1]!.title}»`}
+          {last ? 'Дальше: часть 1' : `Дальше: «${module.dialog[i + 1]!.title}»`}
         </button>
       </div>
     </main>

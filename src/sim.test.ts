@@ -19,9 +19,9 @@ import { type ImpPerson, impOptions, right as impRight } from './core/exercises/
 import { AUX, right as perfRight } from './core/exercises/perf.ts'
 import { right as plRight, typesFor, plural as plEx } from './core/exercises/plural.ts'
 import { words as wordsEx } from './core/exercises/words.ts'
-import { type Card, type Question, type Step, arrange, build, fieldOf, freshToday, overview, questions, results, steps, varyOf } from './core/lesson.ts'
+import { type Card, type Question, type Step, arrange, build, checkup, fieldOf, freshToday, overview, practice, questions, results, steps, varyOf, whole } from './core/lesson.ts'
 import { pool } from './core/pool.ts'
-import { current as moduleOf, upTo } from './core/course.ts'
+import { current as moduleOf, parts, upTo } from './core/course.ts'
 import { answer, cards as lessonCards, count, current, done, next, start } from './core/run.ts'
 import { type Memory, apply, dueIn, empty, init, replay } from './core/srs.ts'
 import { type Answer, type How, type Theme, type Word, askOf, texted } from './core/types.ts'
@@ -236,6 +236,53 @@ function simulate(data: Data, exercises: AnyExercise[] = EXERCISES, set: Pick<Pr
 }
 
 let SQL: Awaited<ReturnType<typeof initSqlJs>>
+// ученик проходит модуль 1 по шагам курса (App): каждая часть — занятие по всем её элементам, потом домашка и итог;
+// отвечает верно
+test('модуль 1 по частям: занятие части — все её элементы, домашка и итог — каждый элемент модуля один раз', async () => {
+  await init()
+  SQL ??= await initSqlJs()
+  const data = open(base())
+  for (const ex of EXERCISES) ex.use?.(data.words, data.themes)
+  const byId = new Map(data.words.map((w) => [w.id, w]))
+  const m1 = data.modules[0]!
+  const { opens } = upTo(data.modules, 1)
+  const isOpen = (ex: AnyExercise) => opens.has(ex.id)
+  const gate = EXERCISES.filter((e) => e.entry)
+  const can = (how: How, c: Card) => askOf(how) !== 'phrase' || !!data.cloze(c.word.id, fieldOf(c))
+  let seed = 7
+  const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2 ** 31) / 2 ** 31)
+  let mem: Memory = empty()
+  let t = new Date(2026, 6, 1, 19, 0).getTime()
+  const run = (ss: Step[]) => {
+    let l = start(ss)
+    while (!done(l)) {
+      const s = current(l)!
+      const res = results(s, questions(s).map((q) => reply(q, true, s.how)))
+      for (const r of res) mem = apply(mem, { t: (t += 6000), ex: r.card.ex.id, word: r.card.word.id, ok: r.ok ? 1 : 0, given: r.given, how: s.how })
+      l = next(answer(l, res.map((r) => r.ok), res.map((r) => r.q)))
+    }
+    return l
+  }
+  // части в один день: лимит новых в день занятию части не мешает
+  const ps = parts(m1)
+  expect(ps.flatMap((p) => p.items).sort()).toEqual([...m1.items].sort())
+  for (const p of ps) {
+    const ws = p.items.map((id) => byId.get(id)!)
+    const cards = whole(overview(ws, ws, EXERCISES, mem, t, ws.length, gate, isOpen))
+    expect(cards.filter((c) => c.fresh).map((c) => c.word.id).sort(), p.sections[0]!.id).toEqual([...p.items].sort())
+    run(steps(cards, mem, can, varyOf(DEFAULTS), rnd))
+  }
+  // домашка и итог: каждый элемент — одна карточка; в итоге без знакомства, основной подачей с вопросом
+  const ws = m1.items.map((id) => byId.get(id)!)
+  const cards = practice(ws, EXERCISES, mem, isOpen, rnd)
+  expect(cards.map((c) => c.word.id).sort()).toEqual([...m1.items].sort())
+  expect(cards.every((c) => !c.fresh)).toBe(true)
+  const ss = checkup(cards, can, rnd)
+  expect(ss.length).toBe(cards.length)
+  expect(ss.filter((s) => s.how !== quiz(s.cards[0]!.ex))).toEqual([])
+  expect(lessonCards(run(ss)).length).toBe(m1.items.length)
+}, 120_000)
+
 const base = (): Database => new SQL.Database(gunzipSync(readFileSync('build/satzbau.sqlite.gz')))
 
 test('ученик 120 дней по курсу: новое — только из открытых модулей, упражнения — только открытые, повторы идут', async () => {

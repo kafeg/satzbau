@@ -4,7 +4,8 @@ import { type Memory, dueIn } from '../core/srs.ts'
 import { when } from '../core/text.ts'
 import { viewOf } from './exercises/index.ts'
 
-type Props = { lesson: Lesson; mem: Memory; now: number; onMore: () => void; onHome: () => void }
+// onMore нет — урок курса: после него только «Готово» (к модулю)
+type Props = { lesson: Lesson; mem: Memory; now: number; onMore?: () => void; onHome: () => void }
 
 export function Result({ lesson, mem, now, onMore, onHome }: Props) {
   const cards = all(lesson)
@@ -65,10 +66,12 @@ export function Result({ lesson, mem, now, onMore, onHome }: Props) {
         </div>
       </div>
       <div className="row">
-        <button className="primary" onClick={onMore} autoFocus>
-          Ещё урок
-        </button>
-        <button className="secondary" onClick={onHome}>
+        {onMore && (
+          <button className="primary" onClick={onMore} autoFocus>
+            Ещё урок
+          </button>
+        )}
+        <button className={onMore ? 'secondary' : 'primary'} onClick={onHome} autoFocus={!onMore}>
           Готово
         </button>
       </div>

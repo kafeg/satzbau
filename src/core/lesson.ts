@@ -1,7 +1,7 @@
 // Сборка урока (docs/app.md, «Урок»): сначала пора повторить, потом новые по порядку пула.
 import { pick } from './asked.ts'
 import { type AnyExercise, quiz } from './exercises/exercise.ts'
-import { type Memory, begunToday, dueIn, last, learned, seen, startedToday } from './srs.ts'
+import { type Memory, begunToday, dueIn, empty, last, learned, seen, startedToday } from './srs.ts'
 import { type Prefs, VARIES, type Vary } from './settings.ts'
 import { type How, LEVELS, type Word, askOf, isLexeme, speaks, texted, writes } from './types.ts'
 
@@ -133,6 +133,15 @@ export function upcoming(o: Overview, size: number, extra: number): { due: numbe
   return { due: cs.length - fresh, fresh }
 }
 
+// Фишер–Йетс на месте
+function shuffle<T>(xs: T[], rnd: () => number): T[] {
+  for (let i = xs.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1))
+    ;[xs[i], xs[j]] = [xs[j]!, xs[i]!]
+  }
+  return xs
+}
+
 // size — карточек в уроке (настройка); extra > 0 — «ещё N новых» сверх дневного лимита, когда повторять нечего.
 export function build(o: Overview, size: number, rnd: () => number, extra = 0): Card[] {
   const out: Card[] = []
@@ -156,12 +165,39 @@ export function build(o: Overview, size: number, rnd: () => number, extra = 0): 
     } else if (more > 0 && take(c)) more--
   }
   for (const c of o.due) take(c)
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(rnd() * (i + 1))
-    ;[out[i], out[j]] = [out[j]!, out[i]!]
-  }
-  return out
+  return shuffle(out, rnd)
 }
+
+// занятие части модуля (docs/course.md, «Части»): все её новые карточки по порядку и повторы, без лимита дня и размера
+export function whole(o: Overview): Card[] {
+  const used = new Set<string>()
+  return [...o.fresh, ...o.due].filter((c) => !used.has(c.word.id) && used.add(c.word.id))
+}
+
+// домашка модуля (docs/course.md, «Модуль»): каждый элемент — одна карточка открытого упражнения, перемешаны. Начатый —
+// упражнением, где он ещё не выучен (иначе первым начатым), повторной подачей; не начатый — знакомством у входа
+export function practice(words: Word[], exs: AnyExercise[], m: Memory, open: (ex: AnyExercise) => boolean, rnd: () => number): Card[] {
+  const known = (id: string) => exs.some((e) => e.entry && seen(m, e.id, id))
+  const out: Card[] = []
+  for (const word of words) {
+    const on = exs.filter((ex) => open(ex) && ex.fits(word))
+    const begun = on.filter((ex) => seen(m, ex.id, word.id))
+    const ex = begun.find((x) => !learned(m, x.id, word.id)) ?? begun[0] ?? on.find((x) => x.entry)
+    const o = ex?.ready ? { open: ex.ready(word, known) } : {}
+    if (ex && o.open?.length !== 0) out.push({ ex, word, fresh: !seen(m, ex.id, word.id), ...o })
+  }
+  return shuffle(out, rnd)
+}
+
+// итог модуля: те же карточки без знакомства — каждая один раз основной подачей с вопросом (quiz); счёт — на экране итога
+export const checkup = (cards: Card[], can: (how: How, c: Card) => boolean, rnd: () => number): Step[] =>
+  steps(
+    cards.map((c) => ({ ...c, fresh: false })),
+    empty(),
+    can,
+    [],
+    rnd,
+  )
 
 // ответить этой подачей у карточки можно: письмом и голосом — если есть верная форма (у «kein Pl.» нет). Микрофон и
 // распознавание заранее не проверяем: не сработали — это видно на самой карточке

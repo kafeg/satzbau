@@ -54,10 +54,14 @@ test('курс: новое — только из модулей 1…N и отк�
   expect(ov.fresh.every((c) => items.includes(c.word.id))).toBe(true)
   expect(ov.due.map((c) => `${c.ex.id} ${c.word.id}`)).toContain(`gender ${noun.id}`)
   const course = renderToStaticMarkup(
-    <Course modules={data.modules} module={m1} counts={new Map([[m1.id, ov.items]])} lesson="5 новых" onPick={noop} onDialog={noop} onExplain={noop} onStart={noop} onDrill={noop} onProgress={noop} onSettings={noop} dot={false} />,
+    <Course modules={data.modules} module={m1} counts={new Map([[m1.id, ov.items]])} parts={[{ title: 'Алфавит', sub: '2 стр.', done: true }]} score={[40, 54]} onPick={noop} onDialog={noop} onPart={noop} onPractice={noop} onCheck={noop} onDrill={noop} onProgress={noop} onSettings={noop} dot={false} />,
   )
   expect(course).toContain(`начато 1 из ${items.length}`)
   expect(course).toContain(m1.goal)
+  // шаги модуля: диалог, части, домашка, итог со счётом последней проверки
+  expect(course).toContain('<li class="done">')
+  expect(course).toContain('Часть 1 · Алфавит')
+  expect(course).toContain('последний итог: 40 из 54')
   // «Прогресс» — слова (без букв), тот же обзор
   const progress = renderToStaticMarkup(<Progress title="Модуль 1 · Привет" ov={ov} each={[]} stored onBack={noop} />)
   expect(progress).toContain(`Модуль 1 · Привет · ${ws.filter(isLexeme).length} слов`)

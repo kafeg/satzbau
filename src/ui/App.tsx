@@ -2,9 +2,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { AnyExercise } from '../core/exercises/exercise.ts'
 import { EXERCISES } from '../core/exercises/index.ts'
-import { current, opener, sectionOf, upTo } from '../core/course.ts'
-import { type Card, type Counts, type Overview, build, fieldOf, overview, steps, upcoming, varyOf } from '../core/lesson.ts'
-import { type Lesson as L, start } from '../core/run.ts'
+import { current, opener, parts, sectionOf, upTo } from '../core/course.ts'
+import { type Card, type Counts, type Overview, build, checkup, fieldOf, overview, practice, steps, varyOf, whole } from '../core/lesson.ts'
+import { type Lesson as L, asked as questionsOf, firstTry, start } from '../core/run.ts'
 import { type Memory, apply, empty, init, replay } from '../core/srs.ts'
 import { type Answer, type How, type Lexeme, type Word, askOf, isLexeme } from '../core/types.ts'
 import { type Data, load } from '../store/db.ts'
@@ -14,7 +14,7 @@ import { download, parse } from '../store/transfer.ts'
 import { Course } from './course/Course.tsx'
 import { Dialog } from './course/Dialog.tsx'
 import { Explain } from './course/Explain.tsx'
-import { Home, lessonOf as label } from './Home.tsx'
+import { Home } from './Home.tsx'
 import { Lesson } from './Lesson.tsx'
 import { Loading } from './Loading.tsx'
 import { TabBar } from './Nav.tsx'
@@ -31,7 +31,9 @@ const KIND: Record<Exclude<Word['pos'], Lexeme['pos']>, string> = { letter: 'А�
 const heardOnly = (ex: AnyExercise) => ex.hows.every((h) => askOf(h) === 'intro' || askOf(h) === 'listen')
 
 // home — «Тренажёр»; only — урок одного упражнения; без него — все вперемешку
-type Screen = { k: 'course' } | { k: 'dialog' } | { k: 'explain' } | { k: 'home' } | { k: 'progress' } | { k: 'settings' } | { k: 'lesson'; lesson: L; only?: string } | { k: 'result'; lesson: L; only?: string }
+// course — урок курса (часть, домашка, итог): после него — к модулю; check — итог модуля, его счёт запоминается
+type From = { only?: string; course?: 'part' | 'practice' | 'check' }
+type Screen = { k: 'course' } | { k: 'dialog' } | { k: 'explain'; part: number } | { k: 'home' } | { k: 'progress' } | { k: 'settings' } | ({ k: 'lesson'; lesson: L } & From) | ({ k: 'result'; lesson: L } & From)
 
 export function App() {
   const [data, setData] = useState<Data | null>(null)
@@ -119,10 +121,44 @@ export function App() {
     return out
   }, [mods, byId, exs, mem, at, p.perDay, gate, isOpen])
   const why = useCallback((id: string) => sectionOf(mods, id), [mods])
+  // части выбранного модуля (docs/course.md, «Модуль»): занятие — все элементы части, без лимита дня
+  const ps = useMemo(() => (mod ? parts(mod) : []), [mod])
+  const partRows = useMemo(
+    () =>
+      ps.map((pt) => {
+        const ws = pt.items.flatMap((id) => byId.get(id) ?? [])
+        const c = overview(ws, ws, exs, mem ?? empty(), at, ws.length, gate, isOpen).items
+        const n = c.learned + c.learning + c.untouched
+        const shown = ws.slice(0, 8).map((w) => w.lemma).join(', ') + (ws.length > 8 ? ' …' : '')
+        const pages = `${pt.sections.length} стр.`
+        return {
+          title: pt.sections.map((s) => s.title).join(' · '),
+          sub: n === 0 ? pages : `${pages} · занятие: ${shown} · начато ${n - c.untouched} из ${n}`,
+          done: n > 0 && c.untouched === 0,
+        }
+      }),
+    [ps, byId, exs, mem, at, gate, isOpen],
+  )
 
   // подачи урока (docs/app.md, «Подача»): для «во фразе» нужна фраза с пропуском по полю упражнения, на слух — звук
   const can = (how: How, c: Card) => (askOf(how) === 'phrase' ? !!data?.cloze(c.word.id, fieldOf(c)) : askOf(how) === 'listen' ? heard : true)
   const lessonOf = (cards: Card[]) => start(steps(cards, mem ?? empty(), can, varyOf(p), Math.random))
+
+  const modWords = () => (mod?.items ?? []).flatMap((id) => byId.get(id) ?? [])
+  const go = (lesson: L | null, course: From['course']) => setScreen(lesson ? { k: 'lesson', lesson, course } : { k: 'course' })
+  const beginPart = (i: number) => {
+    const ws = ps[i]!.items.flatMap((id) => byId.get(id) ?? [])
+    const cards = whole(overview(ws, ws, exs, mem ?? empty(), Date.now(), ws.length, gate, isOpen))
+    go(cards.length > 0 ? lessonOf(cards) : null, 'part')
+  }
+  const beginPractice = () => {
+    const cards = practice(modWords(), exs, mem ?? empty(), isOpen, Math.random)
+    go(cards.length > 0 ? lessonOf(cards) : null, 'practice')
+  }
+  const beginCheck = () => {
+    const cards = practice(modWords(), exs, mem ?? empty(), isOpen, Math.random)
+    go(cards.length > 0 ? start(checkup(cards, can, Math.random)) : null, 'check')
+  }
 
   const begin = (extra: number, only?: string) => {
     const cards = build(each.find(([ex]) => ex.id === only)?.[1] ?? ov, p.size, Math.random, extra)
@@ -189,8 +225,11 @@ export function App() {
         where={where}
         why={why}
         onRecord={record}
-        onDone={(l) => setScreen({ k: 'result', lesson: l, only: screen.only })}
-        onClose={() => setScreen({ k: 'home' })}
+        onDone={(l) => {
+          if (screen.course === 'check' && mod) setPref('scores', { ...p.scores, [mod.id]: [firstTry(l), questionsOf(l).length] })
+          setScreen({ k: 'result', lesson: l, only: screen.only, course: screen.course })
+        }}
+        onClose={() => setScreen({ k: screen.course ? 'course' : 'home' })}
       />
     )
 
@@ -200,12 +239,12 @@ export function App() {
         lesson={screen.lesson}
         mem={mem}
         now={at}
-        onMore={() => {
+        onMore={screen.course ? undefined : () => {
           const mine = exs.filter((ex) => !screen.only || ex.id === screen.only)
           const cards = build(overview(words, all, mine, mem, Date.now(), p.perDay, gate, isOpen), p.size, Math.random)
           setScreen(cards.length > 0 ? { k: 'lesson', lesson: lessonOf(cards), only: screen.only } : { k: 'home' })
         }}
-        onHome={() => setScreen({ k: 'home' })}
+        onHome={() => setScreen({ k: screen.course ? 'course' : 'home' })}
       />
     )
 
@@ -213,10 +252,14 @@ export function App() {
   const title = mod.n === 1 ? `Модуль 1 · ${mod.title}` : `Модули 1–${mod.n}`
   const tab = screen.k === 'progress' || screen.k === 'settings' ? screen.k : screen.k === 'home' ? 'learn' : 'course'
   const tabs = <TabBar tab={tab} dot={fresh} onTab={(t) => setScreen({ k: t === 'learn' ? 'home' : t })} />
-  const next = upcoming(ov, p.size, 0)
+  const toCourse = () => setScreen({ k: 'course' })
 
-  if (screen.k === 'dialog') return <Dialog module={mod} onExplain={() => setScreen({ k: 'explain' })} onBack={() => setScreen({ k: 'course' })} />
-  if (screen.k === 'explain') return <Explain module={mod} words={byId} onStart={() => begin(0)} onBack={() => setScreen({ k: 'course' })} />
+  if (screen.k === 'dialog') return <Dialog module={mod} onExplain={() => (ps.length > 0 ? setScreen({ k: 'explain', part: 0 }) : toCourse())} onBack={toCourse} />
+  if (screen.k === 'explain') {
+    const i = screen.part
+    const first = ps.slice(0, i).reduce((n, pt) => n + pt.sections.length, 0)
+    return <Explain key={i} part={ps[i]!} n={i + 1} first={first} words={byId} onStart={() => (ps[i]!.items.length > 0 ? beginPart(i) : toCourse())} onBack={toCourse} />
+  }
   if (screen.k === 'course')
     return (
       <>
@@ -224,11 +267,13 @@ export function App() {
           modules={mods}
           module={mod}
           counts={counts}
-          lesson={next.due + next.fresh > 0 ? label(next) : null}
+          parts={partRows}
+          score={p.scores[mod.id]}
           onPick={(n) => setPref('module', n)}
           onDialog={() => setScreen({ k: 'dialog' })}
-          onExplain={() => setScreen({ k: 'explain' })}
-          onStart={() => begin(0)}
+          onPart={(part) => setScreen({ k: 'explain', part })}
+          onPractice={beginPractice}
+          onCheck={beginCheck}
           onDrill={() => setScreen({ k: 'home' })}
           onProgress={() => setScreen({ k: 'progress' })}
           onSettings={() => setScreen({ k: 'settings' })}

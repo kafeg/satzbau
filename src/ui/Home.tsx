@@ -35,7 +35,7 @@ type Props = {
 
 // состав урока, который начнёт кнопка: «13 повторов · 2 новых» — единственное число на главной (долг повторов не
 // показываем: большие числа пугали учеников, а урок их и так разбирает)
-export function lessonOf(n: { due: number; fresh: number }): string {
+function lessonOf(n: { due: number; fresh: number }): string {
   const parts = [n.due > 0 && `${n.due} ${plural(n.due, ['повтор', 'повтора', 'повторов'])}`, n.fresh > 0 && `${n.fresh} ${plural(n.fresh, ['новое', 'новых', 'новых'])}`]
   return parts.filter(Boolean).join(' · ')
 }

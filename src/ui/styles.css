@@ -2585,6 +2585,11 @@ main.course > * + * {
   display: block;
 }
 
+.steps li.done .exr .n {
+  background: var(--accent);
+  color: var(--surface);
+}
+
 .mods .theme .name .n {
   display: inline-block;
   width: 26px;

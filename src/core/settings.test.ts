@@ -4,7 +4,7 @@ import { DEFAULTS, SPEC, parse } from './settings.ts'
 test('значения по умолчанию — из описания: 20 новых, 10 карточек, все подачи, «послушать», тема авто, автопроверка выкл.', () => {
   expect(DEFAULTS).toEqual({
     perDay: 20, size: 10, vary: ['phrase', 'board'], write: true, speak: true, say: true, voice: '', scheme: 'auto', keys: true, autoCheck: false,
-    module: 1, said: false, version: '', checked: 0, failed: 0,
+    module: 1, scores: {}, said: false, version: '', checked: 0, failed: 0,
   })
   expect(parse(undefined)).toEqual(DEFAULTS)
 })
@@ -21,6 +21,8 @@ test('неизвестное или битое значение — по умо�
   expect(parse({ vary: 'board' }).vary).toEqual(['phrase', 'board'])
   expect(parse({ vary: [] }).vary).toEqual([])
   expect(parse('{')).toEqual(DEFAULTS)
+  // итоги модулей: битая запись — всё по умолчанию
+  expect([parse({ scores: { m1: [3, 5] } }).scores, parse({ scores: { m1: [3] } }).scores]).toEqual([{ m1: [3, 5] }, {}])
   expect([parse({ module: 3 }).module, parse({ module: 1.5 }).module, parse({ module: '2' }).module]).toEqual([3, 1, 1])
 })
 

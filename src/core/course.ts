@@ -11,8 +11,19 @@ export type Table =
   | { kind: 'rules'; rows: string[][] }
   | { kind: 'phrases'; rows: string[][] }
 export type Section = { id: string; title: string; text: string; table?: Table; note?: string; explains: string[]; refs: Ref[] }
-// n — номер с 1; items — элементы по порядку показа; opens — id упражнений
-export type Module = { id: string; n: number; title: string; goal: string; items: string[]; opens: string[]; dialog: Scene[]; sections: Section[] }
+// n — номер с 1; items — элементы по порядку показа; opens — id упражнений; steps — части: id разделов по порядку
+export type Module = { id: string; n: number; title: string; goal: string; items: string[]; opens: string[]; dialog: Scene[]; sections: Section[]; steps: string[][] }
+
+// часть модуля (docs/course.md, «Части»): страницы теории, потом занятие по всем элементам, которые они объясняют
+export type Part = { sections: Section[]; items: string[] }
+export function parts(m: Module): Part[] {
+  const byId = new Map(m.sections.map((s) => [s.id, s]))
+  return m.steps.map((ids) => {
+    const sections = ids.flatMap((id) => byId.get(id) ?? [])
+    const told = new Set(sections.flatMap((s) => s.explains))
+    return { sections, items: m.items.filter((i) => told.has(i)) }
+  })
+}
 
 // выбранный модуль в пределах курса: настройка могла остаться от курса длиннее
 export const current = (mods: Module[], n: number): Module | undefined => mods[Math.min(Math.max(1, n), mods.length) - 1]
