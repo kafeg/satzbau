@@ -7,7 +7,13 @@
   - [fahren]
   - [fahrt]
   - [fahren]
-  past: [fuhr]
+  past:
+  - [fuhr]
+  - [fuhrst]
+  - [fuhr]
+  - [fuhren]
+  - [fuhrt]
+  - [fuhren]
   pp: [gefahren]
   aux: [sein, haben]
   sep: false
@@ -30,7 +36,13 @@
   - [fallen]
   - [fallt]
   - [fallen]
-  past: [fiel]
+  past:
+  - [fiel]
+  - [fielst]
+  - [fiel]
+  - [fielen]
+  - [fielt]
+  - [fielen]
   pp: [gefallen]
   aux: [sein]
   sep: false
@@ -53,7 +65,13 @@
   - [lassen fallen]
   - [lasst fallen]
   - [lassen fallen]
-  past: [ließ fallen]
+  past:
+  - [ließ fallen]
+  - [ließest fallen, ließt fallen]
+  - [ließ fallen]
+  - [ließen fallen]
+  - [ließt fallen]
+  - [ließen fallen]
   pp: [fallengelassen, fallenlassen]
   aux: [haben]
   sep: true
@@ -76,7 +94,13 @@
   - [falten]
   - [faltet]
   - [falten]
-  past: [faltete]
+  past:
+  - [faltete]
+  - [faltetest]
+  - [faltete]
+  - [falteten]
+  - [faltetet]
+  - [falteten]
   pp: [gefaltet, gefalten]
   aux: [haben]
   sep: false
@@ -99,7 +123,13 @@
   - [fangen]
   - [fangt]
   - [fangen]
-  past: [fing]
+  past:
+  - [fing]
+  - [fingst]
+  - [fing]
+  - [fingen]
+  - [fingt]
+  - [fingen]
   pp: [gefangen]
   aux: [haben]
   sep: false
@@ -122,7 +152,13 @@
   - [fassen]
   - [fasst]
   - [fassen]
-  past: [fasste]
+  past:
+  - [fasste]
+  - [fasstest]
+  - [fasste]
+  - [fassten]
+  - [fasstet]
+  - [fassten]
   pp: [gefasst]
   aux: [haben]
   sep: false
@@ -145,7 +181,13 @@
   - [faszinieren]
   - [fasziniert]
   - [faszinieren]
-  past: [faszinierte]
+  past:
+  - [faszinierte]
+  - [fasziniertest]
+  - [faszinierte]
+  - [faszinierten]
+  - [fasziniertet]
+  - [faszinierten]
   pp: [fasziniert]
   aux: [haben]
   sep: false
@@ -168,7 +210,13 @@
   - [fechten]
   - [fechtet]
   - [fechten]
-  past: [focht]
+  past:
+  - [focht]
+  - [fochtest]
+  - [focht]
+  - [fochten]
+  - [fochtet]
+  - [fochten]
   pp: [gefochten]
   aux: [haben]
   sep: false
@@ -191,7 +239,13 @@
   - [fegen]
   - [fegt]
   - [fegen]
-  past: [fegte]
+  past:
+  - [fegte]
+  - [fegtest]
+  - [fegte]
+  - [fegten]
+  - [fegtet]
+  - [fegten]
   pp: [gefegt]
   aux: [haben, sein]
   sep: false
@@ -214,7 +268,13 @@
   - [fehlen]
   - [fehlt]
   - [fehlen]
-  past: [fehlte]
+  past:
+  - [fehlte]
+  - [fehltest]
+  - [fehlte]
+  - [fehlten]
+  - [fehltet]
+  - [fehlten]
   pp: [gefehlt]
   aux: [haben]
   sep: false
@@ -237,7 +297,13 @@
   - [feiern]
   - [feiert]
   - [feiern]
-  past: [feierte]
+  past:
+  - [feierte]
+  - [feiertest]
+  - [feierte]
+  - [feierten]
+  - [feiertet]
+  - [feierten]
   pp: [gefeiert]
   aux: [haben]
   sep: false
@@ -260,7 +326,13 @@
   - [halten fern]
   - [haltet fern]
   - [halten fern]
-  past: [hielt fern]
+  past:
+  - [hielt fern]
+  - [hieltest fern, hieltst fern]
+  - [hielt fern]
+  - [hielten fern]
+  - [hieltet fern]
+  - [hielten fern]
   pp: [ferngehalten]
   aux: [haben]
   sep: true
@@ -283,7 +355,13 @@
   - [sehen fern]
   - [seht fern]
   - [sehen fern]
-  past: [sah fern]
+  past:
+  - [sah fern]
+  - [sahst fern]
+  - [sah fern]
+  - [sahen fern]
+  - [saht fern]
+  - [sahen fern]
   pp: [ferngesehen]
   aux: [haben]
   sep: true
@@ -306,7 +384,13 @@
   - [machen fertig]
   - [macht fertig]
   - [machen fertig]
-  past: [machte fertig]
+  past:
+  - [machte fertig]
+  - [machtest fertig]
+  - [machte fertig]
+  - [machten fertig]
+  - [machtet fertig]
+  - [machten fertig]
   pp: [fertiggemacht]
   aux: [haben]
   sep: true
@@ -329,7 +413,13 @@
   - [stellen fertig]
   - [stellt fertig]
   - [stellen fertig]
-  past: [stellte fertig]
+  past:
+  - [stellte fertig]
+  - [stelltest fertig]
+  - [stellte fertig]
+  - [stellten fertig]
+  - [stelltet fertig]
+  - [stellten fertig]
   pp: [fertiggestellt]
   aux: [haben]
   sep: true
@@ -352,7 +442,13 @@
   - [fesseln]
   - [fesselt]
   - [fesseln]
-  past: [fesselte]
+  past:
+  - [fesselte]
+  - [fesseltest]
+  - [fesselte]
+  - [fesselten]
+  - [fesseltet]
+  - [fesselten]
   pp: [gefesselt]
   aux: [haben]
   sep: false
@@ -375,7 +471,13 @@
   - [halten fest]
   - [haltet fest]
   - [halten fest]
-  past: [hielt fest]
+  past:
+  - [hielt fest]
+  - [hieltest fest, hieltst fest]
+  - [hielt fest]
+  - [hielten fest]
+  - [hieltet fest]
+  - [hielten fest]
   pp: [festgehalten]
   aux: [haben]
   sep: true
@@ -398,7 +500,13 @@
   - [nehmen fest]
   - [nehmt fest]
   - [nehmen fest]
-  past: [nahm fest]
+  past:
+  - [nahm fest]
+  - [nahmst fest]
+  - [nahm fest]
+  - [nahmen fest]
+  - [nahmt fest]
+  - [nahmen fest]
   pp: [festgenommen]
   aux: [haben]
   sep: true
@@ -421,7 +529,13 @@
   - [sitzen fest]
   - [sitzt fest]
   - [sitzen fest]
-  past: [saß fest]
+  past:
+  - [saß fest]
+  - [saßt fest, saßest fest]
+  - [saß fest]
+  - [saßen fest]
+  - [saßt fest]
+  - [saßen fest]
   pp: [festgesessen]
   aux: [haben]
   sep: true
@@ -444,7 +558,13 @@
   - [stecken fest]
   - [steckt fest]
   - [stecken fest]
-  past: [steckte fest]
+  past:
+  - [steckte fest]
+  - [stecktest fest]
+  - [steckte fest]
+  - [steckten fest]
+  - [stecktet fest]
+  - [steckten fest]
   pp: [festgesteckt]
   aux: [haben]
   sep: true
@@ -467,7 +587,13 @@
   - [stellen fest]
   - [stellt fest]
   - [stellen fest]
-  past: [stellte fest]
+  past:
+  - [stellte fest]
+  - [stelltest fest]
+  - [stellte fest]
+  - [stellten fest]
+  - [stelltet fest]
+  - [stellten fest]
   pp: [festgestellt]
   aux: [haben]
   sep: true
@@ -490,7 +616,13 @@
   - [feuern]
   - [feuert]
   - [feuern]
-  past: [feuerte]
+  past:
+  - [feuerte]
+  - [feuertest]
+  - [feuerte]
+  - [feuerten]
+  - [feuertet]
+  - [feuerten]
   pp: [gefeuert]
   aux: [haben]
   sep: false
@@ -513,7 +645,13 @@
   - [finden]
   - [findet]
   - [finden]
-  past: [fand]
+  past:
+  - [fand]
+  - [fandest, fandst]
+  - [fand]
+  - [fanden]
+  - [fandet]
+  - [fanden]
   pp: [gefunden]
   aux: [haben]
   sep: false
@@ -536,7 +674,13 @@
   - [fischen]
   - [fischt]
   - [fischen]
-  past: [fischte]
+  past:
+  - [fischte]
+  - [fischtest]
+  - [fischte]
+  - [fischten]
+  - [fischtet]
+  - [fischten]
   pp: [gefischt]
   aux: [haben]
   sep: false
@@ -559,7 +703,13 @@
   - [flechten]
   - [flechtet]
   - [flechten]
-  past: [flocht, flechtete]
+  past:
+  - [flocht, flechtete]
+  - [flechtetest, flochtst]
+  - [flocht, flechtete]
+  - [flochten, flechteten]
+  - [flochtet, flechtetet]
+  - [flochten, flechteten]
   pp: [geflochten, geflechtet]
   aux: [haben]
   sep: false
@@ -582,7 +732,13 @@
   - [flicken]
   - [flickt]
   - [flicken]
-  past: [flickte]
+  past:
+  - [flickte]
+  - [flicktest]
+  - [flickte]
+  - [flickten]
+  - [flicktet]
+  - [flickten]
   pp: [geflickt]
   aux: [haben]
   sep: false
@@ -605,7 +761,13 @@
   - [fliegen]
   - [fliegt]
   - [fliegen]
-  past: [flog]
+  past:
+  - [flog]
+  - [flogst]
+  - [flog]
+  - [flogen]
+  - [flogt]
+  - [flogen]
   pp: [geflogen]
   aux: [sein, haben]
   sep: false
@@ -628,7 +790,13 @@
   - [fliehen]
   - [flieht]
   - [fliehen]
-  past: [floh]
+  past:
+  - [floh]
+  - [flohst]
+  - [floh]
+  - [flohen]
+  - [floht]
+  - [flohen]
   pp: [geflohen]
   aux: [sein]
   sep: false
@@ -651,7 +819,13 @@
   - [fließen]
   - [fließt]
   - [fließen]
-  past: [floss]
+  past:
+  - [floss]
+  - [flossest, flosst]
+  - [floss]
+  - [flossen]
+  - [flosst]
+  - [flossen]
   pp: [geflossen]
   aux: [sein]
   sep: false
@@ -674,7 +848,13 @@
   - [flirten]
   - [flirtet]
   - [flirten]
-  past: [flirtete]
+  past:
+  - [flirtete]
+  - [flirtetest]
+  - [flirtete]
+  - [flirteten]
+  - [flirtetet]
+  - [flirteten]
   pp: [geflirtet]
   aux: [haben]
   sep: false
@@ -697,7 +877,13 @@
   - [fluchen]
   - [flucht]
   - [fluchen]
-  past: [fluchte]
+  past:
+  - [fluchte]
+  - [fluchtest]
+  - [fluchte]
+  - [fluchten]
+  - [fluchtet]
+  - [fluchten]
   pp: [geflucht]
   aux: [haben]
   sep: false
@@ -720,7 +906,13 @@
   - [flüchten]
   - [flüchtet]
   - [flüchten]
-  past: [flüchtete]
+  past:
+  - [flüchtete]
+  - [flüchtetest]
+  - [flüchtete]
+  - [flüchteten]
+  - [flüchtetet]
+  - [flüchteten]
   pp: [geflüchtet]
   aux: [sein]
   sep: false
@@ -743,7 +935,13 @@
   - [flüstern]
   - [flüstert]
   - [flüstern]
-  past: [flüsterte]
+  past:
+  - [flüsterte]
+  - [flüstertest]
+  - [flüsterte]
+  - [flüsterten]
+  - [flüstertet]
+  - [flüsterten]
   pp: [geflüstert]
   aux: [haben]
   sep: false
@@ -766,7 +964,13 @@
   - [folgen]
   - [folgt]
   - [folgen]
-  past: [folgte]
+  past:
+  - [folgte]
+  - [folgtest]
+  - [folgte]
+  - [folgten]
+  - [folgtet]
+  - [folgten]
   pp: [gefolgt]
   aux: [sein, haben]
   sep: false
@@ -789,7 +993,13 @@
   - [foltern]
   - [foltert]
   - [foltern]
-  past: [folterte]
+  past:
+  - [folterte]
+  - [foltertest]
+  - [folterte]
+  - [folterten]
+  - [foltertet]
+  - [folterten]
   pp: [gefoltert]
   aux: [haben]
   sep: false
@@ -812,7 +1022,13 @@
   - [fordern]
   - [fordert]
   - [fordern]
-  past: [forderte]
+  past:
+  - [forderte]
+  - [fordertest]
+  - [forderte]
+  - [forderten]
+  - [fordertet]
+  - [forderten]
   pp: [gefordert]
   aux: [haben]
   sep: false
@@ -835,7 +1051,13 @@
   - [formulieren]
   - [formuliert]
   - [formulieren]
-  past: [formulierte]
+  past:
+  - [formulierte]
+  - [formuliertest]
+  - [formulierte]
+  - [formulierten]
+  - [formuliertet]
+  - [formulierten]
   pp: [formuliert]
   aux: [haben]
   sep: false
@@ -858,7 +1080,13 @@
   - [fahren fort]
   - [fahrt fort]
   - [fahren fort]
-  past: [fuhr fort]
+  past:
+  - [fuhr fort]
+  - [fuhrst fort]
+  - [fuhr fort]
+  - [fuhren fort]
+  - [fuhrt fort]
+  - [fuhren fort]
   pp: [fortgefahren]
   aux: [sein, haben]
   sep: true
@@ -881,7 +1109,13 @@
   - [gehen fort]
   - [geht fort]
   - [gehen fort]
-  past: [ging fort]
+  past:
+  - [ging fort]
+  - [gingst fort]
+  - [ging fort]
+  - [gingen fort]
+  - [gingt fort]
+  - [gingen fort]
   pp: [fortgegangen]
   aux: [sein]
   sep: true
@@ -904,7 +1138,13 @@
   - [setzen fort]
   - [setzt fort]
   - [setzen fort]
-  past: [setzte fort]
+  past:
+  - [setzte fort]
+  - [setztest fort]
+  - [setzte fort]
+  - [setzten fort]
+  - [setztet fort]
+  - [setzten fort]
   pp: [fortgesetzt]
   aux: [haben]
   sep: true
@@ -927,7 +1167,13 @@
   - [fotografieren]
   - [fotografiert]
   - [fotografieren]
-  past: [fotografierte]
+  past:
+  - [fotografierte]
+  - [fotografiertest]
+  - [fotografierte]
+  - [fotografierten]
+  - [fotografiertet]
+  - [fotografierten]
   pp: [fotografiert]
   aux: [haben]
   sep: false
@@ -950,7 +1196,13 @@
   - [fragen]
   - [fragt]
   - [fragen]
-  past: [fragte]
+  past:
+  - [fragte]
+  - [fragtest, frugst]
+  - [fragte, frug]
+  - [fragten]
+  - [fragtet, frugt]
+  - [fragten, frugen]
   pp: [gefragt]
   aux: [haben]
   sep: false
@@ -973,7 +1225,13 @@
   - [frankieren]
   - [frankiert]
   - [frankieren]
-  past: [frankierte]
+  past:
+  - [frankierte]
+  - [frankiertest]
+  - [frankierte]
+  - [frankierten]
+  - [frankiertet]
+  - [frankierten]
   pp: [frankiert]
   aux: [haben]
   sep: false
@@ -996,7 +1254,13 @@
   - [halten frei]
   - [haltet frei]
   - [halten frei]
-  past: [hielt frei]
+  past:
+  - [hielt frei]
+  - [hieltest frei, hieltst frei]
+  - [hielt frei]
+  - [hielten frei]
+  - [hieltet frei]
+  - [hielten frei]
   pp: [freigehalten]
   aux: [haben]
   sep: true
@@ -1019,7 +1283,13 @@
   - [lassen frei]
   - [lasst frei]
   - [lassen frei]
-  past: [ließ frei]
+  past:
+  - [ließ frei]
+  - [ließt frei, ließest frei]
+  - [ließ frei]
+  - [ließen frei]
+  - [ließt frei]
+  - [ließen frei]
   pp: [freigelassen]
   aux: [haben]
   sep: true
@@ -1042,7 +1312,13 @@
   - [nehmen frei]
   - [nehmt frei]
   - [nehmen frei]
-  past: [nahm frei]
+  past:
+  - [nahm frei]
+  - [nahmst frei]
+  - [nahm frei]
+  - [nahmen frei]
+  - [nahmt frei]
+  - [nahmen frei]
   pp: [freigenommen]
   aux: [haben]
   sep: true
@@ -1065,7 +1341,13 @@
   - [fressen]
   - [fresst]
   - [fressen]
-  past: [fraß]
+  past:
+  - [fraß]
+  - [fraßest, fraßt]
+  - [fraß]
+  - [fraßen]
+  - [fraßt]
+  - [fraßen]
   pp: [gefressen]
   aux: [haben]
   sep: false
@@ -1088,7 +1370,13 @@
   - [freuen]
   - [freut]
   - [freuen]
-  past: [freute]
+  past:
+  - [freute]
+  - [freutest]
+  - [freute]
+  - [freuten]
+  - [freutet]
+  - [freuten]
   pp: [gefreut]
   aux: [haben]
   sep: false
@@ -1111,7 +1399,13 @@
   - [frieren]
   - [friert]
   - [frieren]
-  past: [fror]
+  past:
+  - [fror]
+  - [frorst]
+  - [fror]
+  - [froren]
+  - [frort]
+  - [froren]
   pp: [gefroren]
   aux: [haben]
   sep: false
@@ -1134,7 +1428,13 @@
   - [frühstücken]
   - [frühstückt]
   - [frühstücken]
-  past: [frühstückte]
+  past:
+  - [frühstückte]
+  - [frühstücktest]
+  - [frühstückte]
+  - [frühstückten]
+  - [frühstücktet]
+  - [frühstückten]
   pp: [gefrühstückt]
   aux: [haben]
   sep: false
@@ -1157,7 +1457,13 @@
   - [funkeln]
   - [funkelt]
   - [funkeln]
-  past: [funkelte]
+  past:
+  - [funkelte]
+  - [funkeltest]
+  - [funkelte]
+  - [funkelten]
+  - [funkeltet]
+  - [funkelten]
   pp: [gefunkelt]
   aux: [haben]
   sep: false
@@ -1180,7 +1486,13 @@
   - [funktionieren]
   - [funktioniert]
   - [funktionieren]
-  past: [funktionierte]
+  past:
+  - [funktionierte]
+  - [funktioniertest]
+  - [funktionierte]
+  - [funktionierten]
+  - [funktioniertet]
+  - [funktionierten]
   pp: [funktioniert]
   aux: [haben]
   sep: false
@@ -1203,7 +1515,13 @@
   - [fällen]
   - [fällt]
   - [fällen]
-  past: [fällte]
+  past:
+  - [fällte]
+  - [fälltest]
+  - [fällte]
+  - [fällten]
+  - [fälltet]
+  - [fällten]
   pp: [gefällt]
   aux: [haben]
   sep: false
@@ -1226,7 +1544,13 @@
   - [fälschen]
   - [fälscht]
   - [fälschen]
-  past: [fälschte]
+  past:
+  - [fälschte]
+  - [fälschtest]
+  - [fälschte]
+  - [fälschten]
+  - [fälschtet]
+  - [fälschten]
   pp: [gefälscht]
   aux: [haben]
   sep: false
@@ -1249,7 +1573,13 @@
   - [färben]
   - [färbt]
   - [färben]
-  past: [färbte]
+  past:
+  - [färbte]
+  - [färbtest]
+  - [färbte]
+  - [färbten]
+  - [färbtet]
+  - [färbten]
   pp: [gefärbt]
   aux: [haben]
   sep: false
@@ -1272,7 +1602,13 @@
   - [föhnen]
   - [föhnt]
   - [föhnen]
-  past: [föhnte]
+  past:
+  - [föhnte]
+  - [föhntest]
+  - [föhnte]
+  - [föhnten]
+  - [föhntet]
+  - [föhnten]
   pp: [geföhnt]
   aux: [haben]
   sep: false
@@ -1295,7 +1631,13 @@
   - [fördern]
   - [fördert]
   - [fördern]
-  past: [förderte]
+  past:
+  - [förderte]
+  - [fördertest]
+  - [förderte]
+  - [förderten]
+  - [fördertet]
+  - [förderten]
   pp: [gefördert]
   aux: [haben]
   sep: false
@@ -1318,7 +1660,13 @@
   - [fühlen]
   - [fühlt]
   - [fühlen]
-  past: [fühlte]
+  past:
+  - [fühlte]
+  - [fühltest]
+  - [fühlte]
+  - [fühlten]
+  - [fühltet]
+  - [fühlten]
   pp: [gefühlt]
   aux: [haben]
   sep: false
@@ -1341,7 +1689,13 @@
   - [führen]
   - [führt]
   - [führen]
-  past: [führte]
+  past:
+  - [führte]
+  - [führtest]
+  - [führte]
+  - [führten]
+  - [führtet]
+  - [führten]
   pp: [geführt]
   aux: [haben]
   sep: false
@@ -1364,7 +1718,13 @@
   - [füllen]
   - [füllt]
   - [füllen]
-  past: [füllte]
+  past:
+  - [füllte]
+  - [fülltest]
+  - [füllte]
+  - [füllten]
+  - [fülltet]
+  - [füllten]
   pp: [gefüllt]
   aux: [haben]
   sep: false
@@ -1387,7 +1747,13 @@
   - [fürchten]
   - [fürchtet]
   - [fürchten]
-  past: [fürchtete]
+  past:
+  - [fürchtete]
+  - [fürchtetest]
+  - [fürchtete]
+  - [fürchteten]
+  - [fürchtetet]
+  - [fürchteten]
   pp: [gefürchtet]
   aux: [haben]
   sep: false
@@ -1411,7 +1777,13 @@
   - [füttern]
   - [füttert]
   - [füttern]
-  past: [fütterte]
+  past:
+  - [fütterte]
+  - [füttertest]
+  - [fütterte]
+  - [fütterten]
+  - [füttertet]
+  - [fütterten]
   pp: [gefüttert]
   aux: [haben]
   sep: false
@@ -1435,7 +1807,13 @@
   - [füttern]
   - [füttert]
   - [füttern]
-  past: [fütterte]
+  past:
+  - [fütterte]
+  - [füttertest]
+  - [fütterte]
+  - [fütterten]
+  - [füttertet]
+  - [fütterten]
   pp: [gefüttert]
   aux: [haben]
   sep: false

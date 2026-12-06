@@ -7,7 +7,13 @@
   - [haben dabei]
   - [habt dabei]
   - [haben dabei]
-  past: [hatte dabei]
+  past:
+  - [hatte dabei]
+  - [hattest dabei]
+  - [hatte dabei]
+  - [hatten dabei]
+  - [hattet dabei]
+  - [hatten dabei]
   pp: [dabeigehabt]
   aux: [haben]
   sep: true
@@ -30,7 +36,13 @@
   - [bleiben da]
   - [bleibt da]
   - [bleiben da]
-  past: [blieb da]
+  past:
+  - [blieb da]
+  - [bliebst da]
+  - [blieb da]
+  - [blieben da]
+  - [bliebt da]
+  - [blieben da]
   pp: [dageblieben]
   aux: [sein]
   sep: true
@@ -53,7 +65,13 @@
   - [kommen dahinter]
   - [kommt dahinter]
   - [kommen dahinter]
-  past: [kam dahinter]
+  past:
+  - [kam dahinter]
+  - [kamst dahinter]
+  - [kam dahinter]
+  - [kamen dahinter]
+  - [kamt dahinter]
+  - [kamen dahinter]
   pp: [dahintergekommen]
   aux: [sein]
   sep: true
@@ -76,7 +94,13 @@
   - [lassen da]
   - [lasst da]
   - [lassen da]
-  past: [ließ da]
+  past:
+  - [ließ da]
+  - [ließt da, ließest da]
+  - [ließ da]
+  - [ließen da]
+  - [ließt da]
+  - [ließen da]
   pp: [dagelassen]
   aux: [haben]
   sep: true
@@ -99,7 +123,13 @@
   - [danken]
   - [dankt]
   - [danken]
-  past: [dankte]
+  past:
+  - [dankte]
+  - [danktest]
+  - [dankte]
+  - [dankten]
+  - [danktet]
+  - [dankten]
   pp: [gedankt]
   aux: [haben]
   sep: false
@@ -122,7 +152,13 @@
   - [stellen dar]
   - [stellt dar]
   - [stellen dar]
-  past: [stellte dar]
+  past:
+  - [stellte dar]
+  - [stelltest dar]
+  - [stellte dar]
+  - [stellten dar]
+  - [stelltet dar]
+  - [stellten dar]
   pp: [dargestellt]
   aux: [haben]
   sep: true
@@ -145,7 +181,13 @@
   - [sitzen da]
   - [sitzt da]
   - [sitzen da]
-  past: [saß da]
+  past:
+  - [saß da]
+  - [saßt da, saßest da]
+  - [saß da]
+  - [saßen da]
+  - [saßt da]
+  - [saßen da]
   pp: [dagesessen]
   aux: [haben, sein]
   sep: true
@@ -168,7 +210,13 @@
   - [stehen da]
   - [steht da]
   - [stehen da]
-  past: [stand da]
+  past:
+  - [stand da]
+  - [standest da, standst da]
+  - [stand da]
+  - [standen da]
+  - [standet da]
+  - [standen da]
   pp: [dagestanden]
   aux: [haben, sein]
   sep: true
@@ -178,7 +226,7 @@
   - [stehen Sie da]
   ru: стоять
   en: to stand there
-  freq: 7000
+  freq: 6000
   level: B1
   decided: {}
   skip: {}
@@ -191,7 +239,13 @@
   - [dauern]
   - [dauert]
   - [dauern]
-  past: [dauerte]
+  past:
+  - [dauerte]
+  - [dauertest]
+  - [dauerte]
+  - [dauerten]
+  - [dauertet]
+  - [dauerten]
   pp: [gedauert]
   aux: [haben]
   sep: false
@@ -214,7 +268,13 @@
   - [kommen davon]
   - [kommt davon]
   - [kommen davon]
-  past: [kam davon]
+  past:
+  - [kam davon]
+  - [kamst davon]
+  - [kam davon]
+  - [kamen davon]
+  - [kamt davon]
+  - [kamen davon]
   pp: [davongekommen]
   aux: [sein]
   sep: true
@@ -237,7 +297,13 @@
   - [laufen davon]
   - [lauft davon]
   - [laufen davon]
-  past: [lief davon]
+  past:
+  - [lief davon]
+  - [liefst davon]
+  - [lief davon]
+  - [liefen davon]
+  - [lieft davon]
+  - [liefen davon]
   pp: [davongelaufen]
   aux: [sein]
   sep: true
@@ -260,7 +326,13 @@
   - [geben dazu]
   - [gebt dazu]
   - [geben dazu]
-  past: [gab dazu]
+  past:
+  - [gab dazu]
+  - [gabst dazu]
+  - [gab dazu]
+  - [gaben dazu]
+  - [gabt dazu]
+  - [gaben dazu]
   pp: [dazugegeben]
   aux: [haben]
   sep: true
@@ -283,7 +355,13 @@
   - [decken]
   - [deckt]
   - [decken]
-  past: [deckte]
+  past:
+  - [deckte]
+  - [decktest]
+  - [deckte]
+  - [deckten]
+  - [decktet]
+  - [deckten]
   pp: [gedeckt]
   aux: [haben]
   sep: false
@@ -306,7 +384,13 @@
   - [dehnen]
   - [dehnt]
   - [dehnen]
-  past: [dehnte]
+  past:
+  - [dehnte]
+  - [dehntest]
+  - [dehnte]
+  - [dehnten]
+  - [dehntet]
+  - [dehnten]
   pp: [gedehnt]
   aux: [haben]
   sep: false
@@ -329,7 +413,13 @@
   - [dekorieren]
   - [dekoriert]
   - [dekorieren]
-  past: [dekorierte]
+  past:
+  - [dekorierte]
+  - [dekoriertest]
+  - [dekorierte]
+  - [dekorierten]
+  - [dekoriertet]
+  - [dekorierten]
   pp: [dekoriert]
   aux: [haben]
   sep: false
@@ -352,7 +442,13 @@
   - [demonstrieren]
   - [demonstriert]
   - [demonstrieren]
-  past: [demonstrierte]
+  past:
+  - [demonstrierte]
+  - [demonstriertest]
+  - [demonstrierte]
+  - [demonstrierten]
+  - [demonstriertet]
+  - [demonstrierten]
   pp: [demonstriert]
   aux: [haben]
   sep: false
@@ -375,7 +471,13 @@
   - [demontieren]
   - [demontiert]
   - [demontieren]
-  past: [demontierte]
+  past:
+  - [demontierte]
+  - [demontiertest]
+  - [demontierte]
+  - [demontierten]
+  - [demontiertet]
+  - [demontierten]
   pp: [demontiert]
   aux: [haben]
   sep: false
@@ -398,7 +500,13 @@
   - [demütigen]
   - [demütigt]
   - [demütigen]
-  past: [demütigte]
+  past:
+  - [demütigte]
+  - [demütigtest]
+  - [demütigte]
+  - [demütigten]
+  - [demütigtet]
+  - [demütigten]
   pp: [gedemütigt]
   aux: [haben]
   sep: false
@@ -421,7 +529,13 @@
   - [denken]
   - [denkt]
   - [denken]
-  past: [dachte]
+  past:
+  - [dachte]
+  - [dachtest]
+  - [dachte]
+  - [dachten]
+  - [dachtet]
+  - [dachten]
   pp: [gedacht]
   aux: [haben]
   sep: false
@@ -444,7 +558,13 @@
   - [deprimieren]
   - [deprimiert]
   - [deprimieren]
-  past: [deprimierte]
+  past:
+  - [deprimierte]
+  - [deprimiertest]
+  - [deprimierte]
+  - [deprimierten]
+  - [deprimiertet]
+  - [deprimierten]
   pp: [deprimiert]
   aux: [haben]
   sep: false
@@ -467,7 +587,13 @@
   - [dienen]
   - [dient]
   - [dienen]
-  past: [diente]
+  past:
+  - [diente]
+  - [dientest]
+  - [diente]
+  - [dienten]
+  - [dientet]
+  - [dienten]
   pp: [gedient]
   aux: [haben]
   sep: false
@@ -490,7 +616,13 @@
   - [dingen]
   - [dingt]
   - [dingen]
-  past: [dang, dingte]
+  past:
+  - [dingte, dang]
+  - [dingtest, dangst]
+  - [dang, dingte]
+  - [dingten, dangen]
+  - [dingtet, dangt]
+  - [dingten, dangen]
   pp: [gedungen, gedingt]
   aux: [haben]
   sep: false
@@ -513,7 +645,13 @@
   - [diskutieren]
   - [diskutiert]
   - [diskutieren]
-  past: [diskutierte]
+  past:
+  - [diskutierte]
+  - [diskutiertest]
+  - [diskutierte]
+  - [diskutierten]
+  - [diskutiertet]
+  - [diskutierten]
   pp: [diskutiert]
   aux: [haben]
   sep: false
@@ -536,7 +674,13 @@
   - [dolmetschen]
   - [dolmetscht]
   - [dolmetschen]
-  past: [dolmetschte]
+  past:
+  - [dolmetschte]
+  - [dolmetschtest]
+  - [dolmetschte]
+  - [dolmetschten]
+  - [dolmetschtet]
+  - [dolmetschten]
   pp: [gedolmetscht]
   aux: [haben]
   sep: false
@@ -559,7 +703,13 @@
   - [drehen]
   - [dreht]
   - [drehen]
-  past: [drehte]
+  past:
+  - [drehte]
+  - [drehtest]
+  - [drehte]
+  - [drehten]
+  - [drehtet]
+  - [drehten]
   pp: [gedreht]
   aux: [haben]
   sep: false
@@ -582,7 +732,13 @@
   - [dreschen]
   - [drescht]
   - [dreschen]
-  past: [drosch, dreschte]
+  past:
+  - [drosch, dreschte]
+  - [droschst, droscht, dreschtest]
+  - [drosch, dreschte]
+  - [droschen, dreschten]
+  - [droscht, dreschtet]
+  - [droschen, dreschten]
   pp: [gedroschen, gedrescht]
   aux: [haben]
   sep: false
@@ -605,7 +761,13 @@
   - [dringen]
   - [dringt]
   - [dringen]
-  past: [drang]
+  past:
+  - [drang]
+  - [drangst]
+  - [drang]
+  - [drangen]
+  - [drangt]
+  - [drangen]
   pp: [gedrungen]
   aux: [sein]
   sep: false
@@ -628,7 +790,13 @@
   - [drohen]
   - [droht]
   - [drohen]
-  past: [drohte]
+  past:
+  - [drohte]
+  - [drohtest]
+  - [drohte]
+  - [drohten]
+  - [drohtet]
+  - [drohten]
   pp: [gedroht]
   aux: [haben]
   sep: false
@@ -651,7 +819,13 @@
   - [drucken]
   - [druckt]
   - [drucken]
-  past: [druckte]
+  past:
+  - [druckte]
+  - [drucktest]
+  - [druckte]
+  - [druckten]
+  - [drucktet]
+  - [druckten]
   pp: [gedruckt]
   aux: [haben]
   sep: false
@@ -674,7 +848,13 @@
   - [drängen]
   - [drängt]
   - [drängen]
-  past: [drängte]
+  past:
+  - [drängte]
+  - [drängtest]
+  - [drängte]
+  - [drängten]
+  - [drängtet]
+  - [drängten]
   pp: [gedrängt]
   aux: [haben]
   sep: false
@@ -697,7 +877,13 @@
   - [drücken]
   - [drückt]
   - [drücken]
-  past: [drückte]
+  past:
+  - [drückte]
+  - [drücktest]
+  - [drückte]
+  - [drückten]
+  - [drücktet]
+  - [drückten]
   pp: [gedrückt]
   aux: [haben]
   sep: false
@@ -720,7 +906,13 @@
   - [duften]
   - [duftet]
   - [duften]
-  past: [duftete]
+  past:
+  - [duftete]
+  - [duftetest]
+  - [duftete]
+  - [dufteten]
+  - [duftetet]
+  - [dufteten]
   pp: [geduftet]
   aux: [haben]
   sep: false
@@ -743,7 +935,13 @@
   - [drehen durch]
   - [dreht durch]
   - [drehen durch]
-  past: [drehte durch]
+  past:
+  - [drehte durch]
+  - [drehtest durch]
+  - [drehte durch]
+  - [drehten durch]
+  - [drehtet durch]
+  - [drehten durch]
   pp: [durchgedreht]
   aux: [sein, haben]
   sep: true
@@ -766,7 +964,13 @@
   - [fallen durch]
   - [fallt durch]
   - [fallen durch]
-  past: [fiel durch]
+  past:
+  - [fiel durch]
+  - [fielst durch]
+  - [fiel durch]
+  - [fielen durch]
+  - [fielt durch]
+  - [fielen durch]
   pp: [durchgefallen]
   aux: [sein]
   sep: true
@@ -790,7 +994,13 @@
   - [durchfallen]
   - [durchfallt]
   - [durchfallen]
-  past: [durchfiel]
+  past:
+  - [durchfiel]
+  - [durchfielst]
+  - [durchfiel]
+  - [durchfielen]
+  - [durchfielt]
+  - [durchfielen]
   pp: [durchfallen]
   aux: [haben]
   sep: false
@@ -813,7 +1023,13 @@
   - [führen durch]
   - [führt durch]
   - [führen durch]
-  past: [führte durch]
+  past:
+  - [führte durch]
+  - [führtest durch]
+  - [führte durch]
+  - [führten durch]
+  - [führtet durch]
+  - [führten durch]
   pp: [durchgeführt]
   aux: [haben]
   sep: true
@@ -836,7 +1052,13 @@
   - [gehen durch]
   - [geht durch]
   - [gehen durch]
-  past: [ging durch]
+  past:
+  - [ging durch]
+  - [gingst durch]
+  - [ging durch]
+  - [gingen durch]
+  - [gingt durch]
+  - [gingen durch]
   pp: [durchgegangen]
   aux: [sein]
   sep: true
@@ -860,7 +1082,13 @@
   - [durchgehen]
   - [durchgeht]
   - [durchgehen]
-  past: [durchging]
+  past:
+  - [durchging]
+  - [durchgingst]
+  - [durchging]
+  - [durchgingen]
+  - [durchgingt]
+  - [durchgingen]
   pp: [durchgangen]
   aux: [haben]
   sep: false
@@ -883,7 +1111,13 @@
   - [halten durch]
   - [haltet durch]
   - [halten durch]
-  past: [hielt durch]
+  past:
+  - [hielt durch]
+  - [hieltest durch, hieltst durch]
+  - [hielt durch]
+  - [hielten durch]
+  - [hieltet durch]
+  - [hielten durch]
   pp: [durchgehalten]
   aux: [haben]
   sep: true
@@ -906,7 +1140,13 @@
   - [kommen durch]
   - [kommt durch]
   - [kommen durch]
-  past: [kam durch]
+  past:
+  - [kam durch]
+  - [kamst durch]
+  - [kam durch]
+  - [kamen durch]
+  - [kamt durch]
+  - [kamen durch]
   pp: [durchgekommen]
   aux: [sein]
   sep: true
@@ -929,7 +1169,13 @@
   - [lesen durch]
   - [lest durch]
   - [lesen durch]
-  past: [las durch]
+  past:
+  - [las durch]
+  - [lasest durch, last durch]
+  - [las durch]
+  - [lasen durch]
+  - [last durch]
+  - [lasen durch]
   pp: [durchgelesen]
   aux: [haben]
   sep: true
@@ -952,7 +1198,13 @@
   - [machen durch]
   - [macht durch]
   - [machen durch]
-  past: [machte durch]
+  past:
+  - [machte durch]
+  - [machtest durch]
+  - [machte durch]
+  - [machten durch]
+  - [machtet durch]
+  - [machten durch]
   pp: [durchgemacht]
   aux: [haben]
   sep: true
@@ -975,7 +1227,13 @@
   - [durchqueren]
   - [durchquert]
   - [durchqueren]
-  past: [durchquerte]
+  past:
+  - [durchquerte]
+  - [durchquertest]
+  - [durchquerte]
+  - [durchquerten]
+  - [durchquertet]
+  - [durchquerten]
   pp: [durchquert]
   aux: [haben]
   sep: false
@@ -998,7 +1256,13 @@
   - [durchschneiden]
   - [durchschneidet]
   - [durchschneiden]
-  past: [durchschnitt]
+  past:
+  - [durchschnitt]
+  - [durchschnittest, durchschnittst]
+  - [durchschnitt]
+  - [durchschnitten]
+  - [durchschnittet]
+  - [durchschnitten]
   pp: [durchschnitten]
   aux: [haben]
   sep: false
@@ -1022,7 +1286,13 @@
   - [schneiden durch]
   - [schneidet durch]
   - [schneiden durch]
-  past: [schnitt durch]
+  past:
+  - [schnitt durch]
+  - [schnittest durch, schnittst durch]
+  - [schnitt durch]
+  - [schnitten durch]
+  - [schnittet durch]
+  - [schnitten durch]
   pp: [durchgeschnitten]
   aux: [haben]
   sep: true
@@ -1045,7 +1315,13 @@
   - [setzen durch]
   - [setzt durch]
   - [setzen durch]
-  past: [setzte durch]
+  past:
+  - [setzte durch]
+  - [setztest durch]
+  - [setzte durch]
+  - [setzten durch]
+  - [setztet durch]
+  - [setzten durch]
   pp: [durchgesetzt]
   aux: [haben]
   sep: true
@@ -1069,7 +1345,13 @@
   - [durchsetzen]
   - [durchsetzt]
   - [durchsetzen]
-  past: [durchsetzte]
+  past:
+  - [durchsetzte]
+  - [durchsetztest]
+  - [durchsetzte]
+  - [durchsetzten]
+  - [durchsetztet]
+  - [durchsetzten]
   pp: [durchsetzt]
   aux: [haben]
   sep: false
@@ -1092,7 +1374,13 @@
   - [durchsuchen]
   - [durchsucht]
   - [durchsuchen]
-  past: [durchsuchte]
+  past:
+  - [durchsuchte]
+  - [durchsuchtest]
+  - [durchsuchte]
+  - [durchsuchten]
+  - [durchsuchtet]
+  - [durchsuchten]
   pp: [durchsucht]
   aux: [haben]
   sep: false
@@ -1115,7 +1403,13 @@
   - [duschen]
   - [duscht]
   - [duschen]
-  past: [duschte]
+  past:
+  - [duschte]
+  - [duschtest]
+  - [duschte]
+  - [duschten]
+  - [duschtet]
+  - [duschten]
   pp: [geduscht]
   aux: [haben]
   sep: false
@@ -1138,7 +1432,13 @@
   - [duzen]
   - [duzt]
   - [duzen]
-  past: [duzte]
+  past:
+  - [duzte]
+  - [duztest]
+  - [duzte]
+  - [duzten]
+  - [duztet]
+  - [duzten]
   pp: [geduzt]
   aux: [haben]
   sep: false
@@ -1161,7 +1461,13 @@
   - [dürfen]
   - [dürft]
   - [dürfen]
-  past: [durfte]
+  past:
+  - [durfte]
+  - [durftest]
+  - [durfte]
+  - [durften]
+  - [durftet]
+  - [durften]
   pp: [gedurft, dürfen]
   aux: [haben]
   sep: false

@@ -83,7 +83,7 @@ export function open(db: Database): Data {
       case 'noun':
         return { ...base, pos: 'noun', gender: json(r.gender) as Noun['gender'], plural: json(r.plural) as Noun['plural'], number: r.number as Noun['number'] }
       case 'verb':
-        return { ...base, pos: 'verb', pres: json(r.pres) as Verb['pres'], past: json(r.past) as Verb['past'], pp: json(r.pp) as Verb['pp'], aux: json(r.aux) as Verb['aux'], sep: r.sep === 1, imp: json(r.imp) as Verb['imp'], refl: r.refl === 1, asked: r.asked ? (json(r.asked) as Verb['asked']) : null }
+        return { ...base, pos: 'verb', pres: json(r.pres) as Verb['pres'], past: json(r.past) as Verb['past'], pp: json(r.pp) as Verb['pp'], aux: json(r.aux) as Verb['aux'], sep: r.sep === 1, imp: json(r.imp) as Verb['imp'], refl: r.refl === 1, asked: r.asked ? (json(r.asked) as Verb['asked']) : null, preterite: r.preterite === 1 }
       case 'adj':
         return { ...base, pos: 'adj' }
       default:

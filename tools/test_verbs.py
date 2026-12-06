@@ -233,7 +233,7 @@ class Sie(unittest.TestCase):
 
 
 def verb(lemma, pres, pp=(), level: str | None = 'A1', id_=None):
-    return {'id': id_ or f'v:{lemma}', 'lemma': lemma, 'pres': [[x] for x in pres], 'past': [], 'pp': list(pp),
+    return {'id': id_ or f'v:{lemma}', 'lemma': lemma, 'pres': [[x] for x in pres], 'past': [[]] * 6, 'pp': list(pp),
             'imp': [[], [], []], 'level': level, 'ru': None, 'en': None}
 
 
@@ -380,11 +380,11 @@ class Classes(unittest.TestCase):
         self.assertEqual(cls('wissen', 'weiß, weißt, weiß, wissen, wisst, wissen', 'wusste', 'gewusst'), ['irregular'])
 
 # выписка schaffen, как у источников: таблица перевода dewikt и глоссы enwikt — у каждой записи со своими формами
-SCHAFFEN = {'dewikt': [{'past': ['schuf'], 'ru': {'1': ['создать / создавать']}, 'en': {'1': ['create', 'shape']}},
-                       {'past': ['schaffte'], 'ru': {'1': ['справляться / справиться']}, 'en': {'1': ['make', 'manage']}}],
-            'enwikt': [{'past': ['schuf'], 'en': ['to create, make, form, shape']},
-                       {'past': ['schaffte'], 'en': ['to get done, to accomplish', 'to manage, to make it']}],
-            'ruwikt': [{'past': [], 'ru': ['создавать', 'справиться']}], 'freedict': ['справиться', 'создать']}
+SCHAFFEN = {'dewikt': [{'past3s': ['schuf'], 'ru': {'1': ['создать / создавать']}, 'en': {'1': ['create', 'shape']}},
+                       {'past3s': ['schaffte'], 'ru': {'1': ['справляться / справиться']}, 'en': {'1': ['make', 'manage']}}],
+            'enwikt': [{'past3s': ['schuf'], 'en': ['to create, make, form, shape']},
+                       {'past3s': ['schaffte'], 'en': ['to get done, to accomplish', 'to manage, to make it']}],
+            'ruwikt': [{'past3s': [], 'ru': ['создавать', 'справиться']}], 'freedict': ['справиться', 'создать']}
 
 
 def pair_errors(w):
@@ -393,20 +393,25 @@ def pair_errors(w):
     return out
 
 
+def er(xs):
+    """Präteritum записи по лицам: известна только форма er."""
+    return [[], [], xs, [], [], []]
+
+
 class Homonyms(unittest.TestCase):
     """Омоним с другим Präteritum: перевод — из записей источников с теми же формами (docs/data-model.md,
     «Глагол: омонимы»); ruwikt без форм и FreeDict значение не выбирают."""
     def test_pair_from_one_entry(self):
-        self.assertEqual(pair_errors({'past': ['schaffte'], 'ru': 'справиться', 'en': 'manage'}), [])
-        self.assertEqual(pair_errors({'past': ['schuf'], 'ru': 'создавать', 'en': 'create, shape'}), [])
+        self.assertEqual(pair_errors({'past': er(['schaffte']), 'ru': 'справиться', 'en': 'manage'}), [])
+        self.assertEqual(pair_errors({'past': er(['schuf']), 'ru': 'создавать', 'en': 'create, shape'}), [])
 
     def test_forms_of_one_meaning_of_other(self):
         # schuf с «справиться»: перевод знают FreeDict и ruwikt без форм, но не записи с формами schuf
-        self.assertEqual(pair_errors({'past': ['schuf'], 'ru': 'справиться', 'en': 'shape, make'}), ['ru-sense'])
-        self.assertEqual(pair_errors({'past': ['schaffte'], 'ru': 'справиться', 'en': 'create'}), ['en-sense'])
+        self.assertEqual(pair_errors({'past': er(['schuf']), 'ru': 'справиться', 'en': 'shape, make'}), ['ru-sense'])
+        self.assertEqual(pair_errors({'past': er(['schaffte']), 'ru': 'справиться', 'en': 'create'}), ['en-sense'])
 
     def test_decided_and_no_homonym_pass(self):
-        self.assertEqual(pair_errors({'past': ['schuf'], 'ru': 'справиться', 'en': 'make',
+        self.assertEqual(pair_errors({'past': er(['schuf']), 'ru': 'справиться', 'en': 'make',
                                       'decided': {'ru': 'причина'}}), [])
         one = {**SCHAFFEN, 'dewikt': SCHAFFEN['dewikt'][:1]}
         self.assertFalse(verbs.homonym(one))
@@ -431,13 +436,13 @@ class Homonyms(unittest.TestCase):
                'hinziehen': (['zog hin'], ['sein'], 'тащить, тянуть', 'move in')}
         for lemma, (past, aux, ru, en) in old.items():
             out = []
-            verbs.sense_pair({'level': 'A1', 'decided': {}, 'past': past, 'aux': aux, 'ru': ru, 'en': en},
+            verbs.sense_pair({'level': 'A1', 'decided': {}, 'past': er(past), 'aux': aux, 'ru': ru, 'en': en},
                              ev[lemma], lambda k, w, m, out=out: out.append(k))
             self.assertIn('ru-sense', out, lemma)
         # schleifen проверка не видит: у dewikt «точить» стоит в записи schleifte рядом с en drag — ошибка его
         # таблицы перевода; исправлено решением (decided), см. docs/data-model.md, «Глагол: омонимы»
         out = []
-        verbs.sense_pair({'level': 'B1', 'decided': {}, 'past': ['schleifte'], 'aux': ['haben'], 'ru': 'точить',
+        verbs.sense_pair({'level': 'B1', 'decided': {}, 'past': er(['schleifte']), 'aux': ['haben'], 'ru': 'точить',
                           'en': 'drag'}, ev['schleifen'], lambda k, w, m: out.append(k))
         self.assertEqual(out, [])
 

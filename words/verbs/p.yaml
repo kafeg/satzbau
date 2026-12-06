@@ -7,7 +7,13 @@
   - [packen]
   - [packt]
   - [packen]
-  past: [packte]
+  past:
+  - [packte]
+  - [packtest]
+  - [packte]
+  - [packten]
+  - [packtet]
+  - [packten]
   pp: [gepackt]
   aux: [haben]
   sep: false
@@ -30,7 +36,13 @@
   - [parken]
   - [parkt]
   - [parken]
-  past: [parkte]
+  past:
+  - [parkte]
+  - [parktest]
+  - [parkte]
+  - [parkten]
+  - [parktet]
+  - [parkten]
   pp: [geparkt]
   aux: [haben]
   sep: false
@@ -53,7 +65,13 @@
   - [passen]
   - [passt]
   - [passen]
-  past: [passte]
+  past:
+  - [passte]
+  - [passtest]
+  - [passte]
+  - [passten]
+  - [passtet]
+  - [passten]
   pp: [gepasst]
   aux: [haben]
   sep: false
@@ -76,7 +94,13 @@
   - [passieren]
   - [passiert]
   - [passieren]
-  past: [passierte]
+  past:
+  - [passierte]
+  - [passiertest]
+  - [passierte]
+  - [passierten]
+  - [passiertet]
+  - [passierten]
   pp: [passiert]
   aux: [sein, haben]
   sep: false
@@ -99,7 +123,13 @@
   - [pfeifen]
   - [pfeift]
   - [pfeifen]
-  past: [pfiff]
+  past:
+  - [pfiff]
+  - [pfiffst]
+  - [pfiff]
+  - [pfiffen]
+  - [pfifft]
+  - [pfiffen]
   pp: [gepfiffen]
   aux: [haben]
   sep: false
@@ -122,7 +152,13 @@
   - [pflanzen]
   - [pflanzt]
   - [pflanzen]
-  past: [pflanzte]
+  past:
+  - [pflanzte]
+  - [pflanztest]
+  - [pflanzte]
+  - [pflanzten]
+  - [pflanztet]
+  - [pflanzten]
   pp: [gepflanzt]
   aux: [haben]
   sep: false
@@ -145,7 +181,13 @@
   - [pflegen]
   - [pflegt]
   - [pflegen]
-  past: [pflegte, pflog]
+  past:
+  - [pflegte, pflog]
+  - [pflegtest, pflogst]
+  - [pflegte, pflog]
+  - [pflegten, pflogen]
+  - [pflegtet, pflogt]
+  - [pflegten, pflogen]
   pp: [gepflegt, gepflogen]
   aux: [haben]
   sep: false
@@ -168,7 +210,13 @@
   - [pflücken]
   - [pflückt]
   - [pflücken]
-  past: [pflückte]
+  past:
+  - [pflückte]
+  - [pflücktest]
+  - [pflückte]
+  - [pflückten]
+  - [pflücktet]
+  - [pflückten]
   pp: [gepflückt]
   aux: [haben]
   sep: false
@@ -191,7 +239,13 @@
   - [picknicken]
   - [picknickt]
   - [picknicken]
-  past: [picknickte]
+  past:
+  - [picknickte]
+  - [picknicktest]
+  - [picknickte]
+  - [picknickten]
+  - [picknicktet]
+  - [picknickten]
   pp: [gepicknickt]
   aux: [haben]
   sep: false
@@ -214,7 +268,13 @@
   - [planen]
   - [plant]
   - [planen]
-  past: [plante]
+  past:
+  - [plante]
+  - [plantest]
+  - [plante]
+  - [planten]
+  - [plantet]
+  - [planten]
   pp: [geplant]
   aux: [haben]
   sep: false
@@ -237,7 +297,13 @@
   - [platzen]
   - [platzt]
   - [platzen]
-  past: [platzte]
+  past:
+  - [platzte]
+  - [platztest]
+  - [platzte]
+  - [platzten]
+  - [platztet]
+  - [platzten]
   pp: [geplatzt]
   aux: [sein]
   sep: false
@@ -261,7 +327,13 @@
   - [platzen]
   - [platzt]
   - [platzen]
-  past: [platzte]
+  past:
+  - [platzte]
+  - [platztest]
+  - [platzte]
+  - [platzten]
+  - [platztet]
+  - [platzten]
   pp: [geplatzt]
   aux: [haben]
   sep: false
@@ -284,7 +356,13 @@
   - [preisen]
   - [preist]
   - [preisen]
-  past: [pries]
+  past:
+  - [pries]
+  - [priest, priesest]
+  - [pries]
+  - [priesen]
+  - [priest]
+  - [priesen]
   pp: [gepriesen]
   aux: [haben]
   sep: false
@@ -307,7 +385,13 @@
   - [probieren]
   - [probiert]
   - [probieren]
-  past: [probierte]
+  past:
+  - [probierte]
+  - [probiertest]
+  - [probierte]
+  - [probierten]
+  - [probiertet]
+  - [probierten]
   pp: [probiert]
   aux: [haben]
   sep: false
@@ -330,7 +414,13 @@
   - [produzieren]
   - [produziert]
   - [produzieren]
-  past: [produzierte]
+  past:
+  - [produzierte]
+  - [produziertest]
+  - [produzierte]
+  - [produzierten]
+  - [produziertet]
+  - [produzierten]
   pp: [produziert]
   aux: [haben]
   sep: false
@@ -353,7 +443,13 @@
   - [programmieren]
   - [programmiert]
   - [programmieren]
-  past: [programmierte]
+  past:
+  - [programmierte]
+  - [programmiertest]
+  - [programmierte]
+  - [programmierten]
+  - [programmiertet]
+  - [programmierten]
   pp: [programmiert]
   aux: [haben]
   sep: false
@@ -376,7 +472,13 @@
   - [protestieren]
   - [protestiert]
   - [protestieren]
-  past: [protestierte]
+  past:
+  - [protestierte]
+  - [protestiertest]
+  - [protestierte]
+  - [protestierten]
+  - [protestiertet]
+  - [protestierten]
   pp: [protestiert]
   aux: [haben]
   sep: false
@@ -399,7 +501,13 @@
   - [provozieren]
   - [provoziert]
   - [provozieren]
-  past: [provozierte]
+  past:
+  - [provozierte]
+  - [provoziertest]
+  - [provozierte]
+  - [provozierten]
+  - [provoziertet]
+  - [provozierten]
   pp: [provoziert]
   aux: [haben]
   sep: false
@@ -422,7 +530,13 @@
   - [prüfen]
   - [prüft]
   - [prüfen]
-  past: [prüfte]
+  past:
+  - [prüfte]
+  - [prüftest]
+  - [prüfte]
+  - [prüften]
+  - [prüftet]
+  - [prüften]
   pp: [geprüft]
   aux: [haben]
   sep: false
@@ -445,7 +559,13 @@
   - [pudern]
   - [pudert]
   - [pudern]
-  past: [puderte]
+  past:
+  - [puderte]
+  - [pudertest]
+  - [puderte]
+  - [puderten]
+  - [pudertet]
+  - [puderten]
   pp: [gepudert]
   aux: [haben]
   sep: false
@@ -468,7 +588,13 @@
   - [putzen]
   - [putzt]
   - [putzen]
-  past: [putzte]
+  past:
+  - [putzte]
+  - [putztest]
+  - [putzte]
+  - [putzten]
+  - [putztet]
+  - [putzten]
   pp: [geputzt]
   aux: [haben]
   sep: false

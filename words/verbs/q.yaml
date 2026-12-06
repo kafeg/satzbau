@@ -8,7 +8,13 @@
   - [quellen]
   - [quellt]
   - [quellen]
-  past: [quoll]
+  past:
+  - [quoll, quellte]
+  - [quollst, quelltest]
+  - [quoll]
+  - [quollen, quellten]
+  - [quollt, quelltet]
+  - [quollen, quellten]
   pp: [gequollen]
   aux: [sein]
   sep: false
@@ -31,7 +37,13 @@
   - [quellen]
   - [quellt]
   - [quellen]
-  past: [quellte]
+  past:
+  - [quoll, quellte]
+  - [quollst, quelltest]
+  - [quellte]
+  - [quollen, quellten]
+  - [quollt, quelltet]
+  - [quollen, quellten]
   pp: [gequellt]
   aux: [haben]
   sep: false
@@ -54,7 +66,13 @@
   - [quälen]
   - [quält]
   - [quälen]
-  past: [quälte]
+  past:
+  - [quälte]
+  - [quältest]
+  - [quälte]
+  - [quälten]
+  - [quältet]
+  - [quälten]
   pp: [gequält]
   aux: [haben]
   sep: false

@@ -7,7 +7,13 @@
   - [ehren]
   - [ehrt]
   - [ehren]
-  past: [ehrte]
+  past:
+  - [ehrte]
+  - [ehrtest]
+  - [ehrte]
+  - [ehrten]
+  - [ehrtet]
+  - [ehrten]
   pp: [geehrt]
   aux: [haben]
   sep: false
@@ -30,7 +36,13 @@
   - [eignen]
   - [eignet]
   - [eignen]
-  past: [eignete]
+  past:
+  - [eignete]
+  - [eignetest]
+  - [eignete]
+  - [eigneten]
+  - [eignetet]
+  - [eigneten]
   pp: [geeignet]
   aux: [haben]
   sep: false
@@ -53,7 +65,13 @@
   - [eilen]
   - [eilt]
   - [eilen]
-  past: [eilte]
+  past:
+  - [eilte]
+  - [eiltest]
+  - [eilte]
+  - [eilten]
+  - [eiltet]
+  - [eilten]
   pp: [geeilt]
   aux: [sein, haben]
   sep: false
@@ -76,7 +94,13 @@
   - [atmen ein]
   - [atmet ein]
   - [atmen ein]
-  past: [atmete ein]
+  past:
+  - [atmete ein]
+  - [atmetest ein]
+  - [atmete ein]
+  - [atmeten ein]
+  - [atmetet ein]
+  - [atmeten ein]
   pp: [eingeatmet]
   aux: [haben]
   sep: true
@@ -99,7 +123,13 @@
   - [bilden ein]
   - [bildet ein]
   - [bilden ein]
-  past: [bildete ein]
+  past:
+  - [bildete ein]
+  - [bildetest ein]
+  - [bildete ein]
+  - [bildeten ein]
+  - [bildetet ein]
+  - [bildeten ein]
   pp: [eingebildet]
   aux: [haben]
   sep: true
@@ -122,7 +152,13 @@
   - [brechen ein]
   - [brecht ein]
   - [brechen ein]
-  past: [brach ein]
+  past:
+  - [brach ein]
+  - [brachst ein]
+  - [brach ein]
+  - [brachen ein]
+  - [bracht ein]
+  - [brachen ein]
   pp: [eingebrochen]
   aux: [sein]
   sep: true
@@ -145,7 +181,13 @@
   - [bringen ein]
   - [bringt ein]
   - [bringen ein]
-  past: [brachte ein]
+  past:
+  - [brachte ein]
+  - [brachtest ein]
+  - [brachte ein]
+  - [brachten ein]
+  - [brachtet ein]
+  - [brachten ein]
   pp: [eingebracht]
   aux: [haben]
   sep: true
@@ -168,7 +210,13 @@
   - [bürgern ein]
   - [bürgert ein]
   - [bürgern ein]
-  past: [bürgerte ein]
+  past:
+  - [bürgerte ein]
+  - [bürgertest ein]
+  - [bürgerte ein]
+  - [bürgerten ein]
+  - [bürgertet ein]
+  - [bürgerten ein]
   pp: [eingebürgert]
   aux: [haben]
   sep: true
@@ -191,7 +239,13 @@
   - [fallen ein]
   - [fallt ein]
   - [fallen ein]
-  past: [fiel ein]
+  past:
+  - [fiel ein]
+  - [fielst ein]
+  - [fiel ein]
+  - [fielen ein]
+  - [fielt ein]
+  - [fielen ein]
   pp: [eingefallen]
   aux: [sein]
   sep: true
@@ -214,7 +268,13 @@
   - [fangen ein]
   - [fangt ein]
   - [fangen ein]
-  past: [fing ein]
+  past:
+  - [fing ein]
+  - [fingst ein]
+  - [fing ein]
+  - [fingen ein]
+  - [fingt ein]
+  - [fingen ein]
   pp: [eingefangen]
   aux: [haben]
   sep: true
@@ -237,7 +297,13 @@
   - [führen ein]
   - [führt ein]
   - [führen ein]
-  past: [führte ein]
+  past:
+  - [führte ein]
+  - [führtest ein]
+  - [führte ein]
+  - [führten ein]
+  - [führtet ein]
+  - [führten ein]
   pp: [eingeführt]
   aux: [haben]
   sep: true
@@ -261,7 +327,13 @@
   - [geben ein]
   - [gebt ein]
   - [geben ein]
-  past: [gab ein]
+  past:
+  - [gab ein]
+  - [gabst ein]
+  - [gab ein]
+  - [gaben ein]
+  - [gabt ein]
+  - [gaben ein]
   pp: [eingegeben]
   aux: [haben]
   sep: true
@@ -284,7 +356,13 @@
   - [geben ein]
   - [gebt ein]
   - [geben ein]
-  past: [gab ein]
+  past:
+  - [gab ein]
+  - [gabst ein]
+  - [gab ein]
+  - [gaben ein]
+  - [gabt ein]
+  - [gaben ein]
   pp: [eingegeben]
   aux: [haben]
   sep: true
@@ -307,7 +385,13 @@
   - [geben ein]
   - [gebt ein]
   - [geben ein]
-  past: [gab ein]
+  past:
+  - [gab ein]
+  - [gabst ein]
+  - [gab ein]
+  - [gaben ein]
+  - [gabt ein]
+  - [gaben ein]
   pp: [eingegeben]
   aux: [haben]
   sep: true
@@ -330,7 +414,13 @@
   - [gehen ein]
   - [geht ein]
   - [gehen ein]
-  past: [ging ein]
+  past:
+  - [ging ein]
+  - [gingst ein]
+  - [ging ein]
+  - [gingen ein]
+  - [gingt ein]
+  - [gingen ein]
   pp: [eingegangen]
   aux: [sein]
   sep: true
@@ -353,7 +443,13 @@
   - [gestehen ein]
   - [gesteht ein]
   - [gestehen ein]
-  past: [gestand ein]
+  past:
+  - [gestand ein]
+  - [gestandest ein, gestandst ein]
+  - [gestand ein]
+  - [gestanden ein]
+  - [gestandet ein]
+  - [gestanden ein]
   pp: [eingestanden]
   aux: [haben]
   sep: true
@@ -376,7 +472,13 @@
   - [gießen ein]
   - [gießt ein]
   - [gießen ein]
-  past: [goss ein]
+  past:
+  - [goss ein]
+  - [gossest ein, gosst ein]
+  - [goss ein]
+  - [gossen ein]
+  - [gosst ein]
+  - [gossen ein]
   pp: [eingegossen]
   aux: [haben]
   sep: true
@@ -399,7 +501,13 @@
   - [greifen ein]
   - [greift ein]
   - [greifen ein]
-  past: [griff ein]
+  past:
+  - [griff ein]
+  - [griffst ein]
+  - [griff ein]
+  - [griffen ein]
+  - [grifft ein]
+  - [griffen ein]
   pp: [eingegriffen]
   aux: [haben]
   sep: true
@@ -422,7 +530,13 @@
   - [halten ein]
   - [haltet ein]
   - [halten ein]
-  past: [hielt ein]
+  past:
+  - [hielt ein]
+  - [hieltest ein, hieltst ein]
+  - [hielt ein]
+  - [hielten ein]
+  - [hieltet ein]
+  - [hielten ein]
   pp: [eingehalten]
   aux: [haben]
   sep: true
@@ -445,7 +559,13 @@
   - [holen ein]
   - [holt ein]
   - [holen ein]
-  past: [holte ein]
+  past:
+  - [holte ein]
+  - [holtest ein]
+  - [holte ein]
+  - [holten ein]
+  - [holtet ein]
+  - [holten ein]
   pp: [eingeholt]
   aux: [haben]
   sep: true
@@ -468,7 +588,13 @@
   - [einigen]
   - [einigt]
   - [einigen]
-  past: [einigte]
+  past:
+  - [einigte]
+  - [einigtest]
+  - [einigte]
+  - [einigten]
+  - [einigtet]
+  - [einigten]
   pp: [geeinigt]
   aux: [haben]
   sep: false
@@ -491,7 +617,13 @@
   - [kaufen ein]
   - [kauft ein]
   - [kaufen ein]
-  past: [kaufte ein]
+  past:
+  - [kaufte ein]
+  - [kauftest ein]
+  - [kaufte ein]
+  - [kauften ein]
+  - [kauftet ein]
+  - [kauften ein]
   pp: [eingekauft]
   aux: [haben]
   sep: true
@@ -514,7 +646,13 @@
   - [laden ein]
   - [ladet ein]
   - [laden ein]
-  past: [lud ein]
+  past:
+  - [lud ein]
+  - [ludest ein, ludst ein]
+  - [lud ein]
+  - [luden ein]
+  - [ludet ein]
+  - [luden ein]
   pp: [eingeladen]
   aux: [haben]
   sep: true
@@ -537,7 +675,13 @@
   - [lassen ein]
   - [lasst ein]
   - [lassen ein]
-  past: [ließ ein]
+  past:
+  - [ließ ein]
+  - [ließt ein, ließest ein]
+  - [ließ ein]
+  - [ließen ein]
+  - [ließt ein]
+  - [ließen ein]
   pp: [eingelassen]
   aux: [haben]
   sep: true
@@ -560,7 +704,13 @@
   - [laufen ein]
   - [lauft ein]
   - [laufen ein]
-  past: [lief ein]
+  past:
+  - [lief ein]
+  - [liefst ein]
+  - [lief ein]
+  - [liefen ein]
+  - [lieft ein]
+  - [liefen ein]
   pp: [eingelaufen]
   aux: [sein]
   sep: true
@@ -583,7 +733,13 @@
   - [legen ein]
   - [legt ein]
   - [legen ein]
-  past: [legte ein]
+  past:
+  - [legte ein]
+  - [legtest ein]
+  - [legte ein]
+  - [legten ein]
+  - [legtet ein]
+  - [legten ein]
   pp: [eingelegt]
   aux: [haben]
   sep: true
@@ -606,7 +762,13 @@
   - [mischen ein]
   - [mischt ein]
   - [mischen ein]
-  past: [mischte ein]
+  past:
+  - [mischte ein]
+  - [mischtest ein]
+  - [mischte ein]
+  - [mischten ein]
+  - [mischtet ein]
+  - [mischten ein]
   pp: [eingemischt]
   aux: [haben]
   sep: true
@@ -629,7 +791,13 @@
   - [nehmen ein]
   - [nehmt ein]
   - [nehmen ein]
-  past: [nahm ein]
+  past:
+  - [nahm ein]
+  - [nahmst ein]
+  - [nahm ein]
+  - [nahmen ein]
+  - [nahmt ein]
+  - [nahmen ein]
   pp: [eingenommen]
   aux: [haben]
   sep: true
@@ -652,7 +820,13 @@
   - [packen ein]
   - [packt ein]
   - [packen ein]
-  past: [packte ein]
+  past:
+  - [packte ein]
+  - [packtest ein]
+  - [packte ein]
+  - [packten ein]
+  - [packtet ein]
+  - [packten ein]
   pp: [eingepackt]
   aux: [haben]
   sep: true
@@ -675,7 +849,13 @@
   - [parken ein]
   - [parkt ein]
   - [parken ein]
-  past: [parkte ein]
+  past:
+  - [parkte ein]
+  - [parktest ein]
+  - [parkte ein]
+  - [parkten ein]
+  - [parktet ein]
+  - [parkten ein]
   pp: [eingeparkt]
   aux: [haben]
   sep: true
@@ -698,7 +878,13 @@
   - [planen ein]
   - [plant ein]
   - [planen ein]
-  past: [plante ein]
+  past:
+  - [plante ein]
+  - [plantest ein]
+  - [plante ein]
+  - [planten ein]
+  - [plantet ein]
+  - [planten ein]
   pp: [eingeplant]
   aux: [haben]
   sep: true
@@ -721,7 +907,13 @@
   - [reichen ein]
   - [reicht ein]
   - [reichen ein]
-  past: [reichte ein]
+  past:
+  - [reichte ein]
+  - [reichtest ein]
+  - [reichte ein]
+  - [reichten ein]
+  - [reichtet ein]
+  - [reichten ein]
   pp: [eingereicht]
   aux: [haben]
   sep: true
@@ -744,7 +936,13 @@
   - [reisen ein]
   - [reist ein]
   - [reisen ein]
-  past: [reiste ein]
+  past:
+  - [reiste ein]
+  - [reistest ein]
+  - [reiste ein]
+  - [reisten ein]
+  - [reistet ein]
+  - [reisten ein]
   pp: [eingereist]
   aux: [sein]
   sep: true
@@ -767,7 +965,13 @@
   - [richten ein]
   - [richtet ein]
   - [richten ein]
-  past: [richtete ein]
+  past:
+  - [richtete ein]
+  - [richtetest ein]
+  - [richtete ein]
+  - [richteten ein]
+  - [richtetet ein]
+  - [richteten ein]
   pp: [eingerichtet]
   aux: [haben]
   sep: true
@@ -790,7 +994,13 @@
   - [räumen ein]
   - [räumt ein]
   - [räumen ein]
-  past: [räumte ein]
+  past:
+  - [räumte ein]
+  - [räumtest ein]
+  - [räumte ein]
+  - [räumten ein]
+  - [räumtet ein]
+  - [räumten ein]
   pp: [eingeräumt]
   aux: [haben]
   sep: true
@@ -813,7 +1023,13 @@
   - [schalten ein]
   - [schaltet ein]
   - [schalten ein]
-  past: [schaltete ein]
+  past:
+  - [schaltete ein]
+  - [schaltetest ein]
+  - [schaltete ein]
+  - [schalteten ein]
+  - [schaltetet ein]
+  - [schalteten ein]
   pp: [eingeschaltet]
   aux: [haben]
   sep: true
@@ -836,7 +1052,13 @@
   - [schenken ein]
   - [schenkt ein]
   - [schenken ein]
-  past: [schenkte ein]
+  past:
+  - [schenkte ein]
+  - [schenktest ein]
+  - [schenkte ein]
+  - [schenkten ein]
+  - [schenktet ein]
+  - [schenkten ein]
   pp: [eingeschenkt]
   aux: [haben]
   sep: true
@@ -859,7 +1081,13 @@
   - [schlafen ein]
   - [schlaft ein]
   - [schlafen ein]
-  past: [schlief ein]
+  past:
+  - [schlief ein]
+  - [schliefst ein]
+  - [schlief ein]
+  - [schliefen ein]
+  - [schlieft ein]
+  - [schliefen ein]
   pp: [eingeschlafen]
   aux: [sein]
   sep: true
@@ -882,7 +1110,13 @@
   - [schlagen ein]
   - [schlagt ein]
   - [schlagen ein]
-  past: [schlug ein]
+  past:
+  - [schlug ein]
+  - [schlugst ein]
+  - [schlug ein]
+  - [schlugen ein]
+  - [schlugt ein]
+  - [schlugen ein]
   pp: [eingeschlagen]
   aux: [haben]
   sep: true
@@ -905,7 +1139,13 @@
   - [schließen ein]
   - [schließt ein]
   - [schließen ein]
-  past: [schloss ein]
+  past:
+  - [schloss ein]
+  - [schlosst ein, schlossest ein]
+  - [schloss ein]
+  - [schlossen ein]
+  - [schlosst ein]
+  - [schlossen ein]
   pp: [eingeschlossen]
   aux: [haben]
   sep: true
@@ -928,7 +1168,13 @@
   - [schätzen ein]
   - [schätzt ein]
   - [schätzen ein]
-  past: [schätzte ein]
+  past:
+  - [schätzte ein]
+  - [schätztest ein]
+  - [schätzte ein]
+  - [schätzten ein]
+  - [schätztet ein]
+  - [schätzten ein]
   pp: [eingeschätzt]
   aux: [haben]
   sep: true
@@ -951,7 +1197,13 @@
   - [schüchtern ein]
   - [schüchtert ein]
   - [schüchtern ein]
-  past: [schüchterte ein]
+  past:
+  - [schüchterte ein]
+  - [schüchtertest ein]
+  - [schüchterte ein]
+  - [schüchterten ein]
+  - [schüchtertet ein]
+  - [schüchterten ein]
   pp: [eingeschüchtert]
   aux: [haben]
   sep: true
@@ -974,7 +1226,13 @@
   - [sehen ein]
   - [seht ein]
   - [sehen ein]
-  past: [sah ein]
+  past:
+  - [sah ein]
+  - [sahst ein]
+  - [sah ein]
+  - [sahen ein]
+  - [saht ein]
+  - [sahen ein]
   pp: [eingesehen]
   aux: [haben]
   sep: true
@@ -997,7 +1255,13 @@
   - [setzen ein]
   - [setzt ein]
   - [setzen ein]
-  past: [setzte ein]
+  past:
+  - [setzte ein]
+  - [setztest ein]
+  - [setzte ein]
+  - [setzten ein]
+  - [setztet ein]
+  - [setzten ein]
   pp: [eingesetzt]
   aux: [haben]
   sep: true
@@ -1020,7 +1284,13 @@
   - [sperren ein]
   - [sperrt ein]
   - [sperren ein]
-  past: [sperrte ein]
+  past:
+  - [sperrte ein]
+  - [sperrtest ein]
+  - [sperrte ein]
+  - [sperrten ein]
+  - [sperrtet ein]
+  - [sperrten ein]
   pp: [eingesperrt]
   aux: [haben]
   sep: true
@@ -1043,7 +1313,13 @@
   - [steigen ein]
   - [steigt ein]
   - [steigen ein]
-  past: [stieg ein]
+  past:
+  - [stieg ein]
+  - [stiegst ein]
+  - [stieg ein]
+  - [stiegen ein]
+  - [stiegt ein]
+  - [stiegen ein]
   pp: [eingestiegen]
   aux: [sein]
   sep: true
@@ -1066,7 +1342,13 @@
   - [stellen ein]
   - [stellt ein]
   - [stellen ein]
-  past: [stellte ein]
+  past:
+  - [stellte ein]
+  - [stelltest ein]
+  - [stellte ein]
+  - [stellten ein]
+  - [stelltet ein]
+  - [stellten ein]
   pp: [eingestellt]
   aux: [haben]
   sep: true
@@ -1089,7 +1371,13 @@
   - [stürzen ein]
   - [stürzt ein]
   - [stürzen ein]
-  past: [stürzte ein]
+  past:
+  - [stürzte ein]
+  - [stürztest ein]
+  - [stürzte ein]
+  - [stürzten ein]
+  - [stürztet ein]
+  - [stürzten ein]
   pp: [eingestürzt]
   aux: [sein, haben]
   sep: true
@@ -1112,7 +1400,13 @@
   - [tragen ein]
   - [tragt ein]
   - [tragen ein]
-  past: [trug ein]
+  past:
+  - [trug ein]
+  - [trugst ein]
+  - [trug ein]
+  - [trugen ein]
+  - [trugt ein]
+  - [trugen ein]
   pp: [eingetragen]
   aux: [haben]
   sep: true
@@ -1135,7 +1429,13 @@
   - [treffen ein]
   - [trefft ein]
   - [treffen ein]
-  past: [traf ein]
+  past:
+  - [traf ein]
+  - [trafst ein]
+  - [traf ein]
+  - [trafen ein]
+  - [traft ein]
+  - [trafen ein]
   pp: [eingetroffen]
   aux: [sein]
   sep: true
@@ -1158,7 +1458,13 @@
   - [treten ein]
   - [tretet ein]
   - [treten ein]
-  past: [trat ein]
+  past:
+  - [trat ein]
+  - [tratest ein, tratst ein]
+  - [trat ein]
+  - [traten ein]
+  - [tratet ein]
+  - [traten ein]
   pp: [eingetreten]
   aux: [sein, haben]
   sep: true
@@ -1181,7 +1487,13 @@
   - [wandern ein]
   - [wandert ein]
   - [wandern ein]
-  past: [wanderte ein]
+  past:
+  - [wanderte ein]
+  - [wandertest ein]
+  - [wanderte ein]
+  - [wanderten ein]
+  - [wandertet ein]
+  - [wanderten ein]
   pp: [eingewandert]
   aux: [sein]
   sep: true
@@ -1204,7 +1516,13 @@
   - [weisen ein]
   - [weist ein]
   - [weisen ein]
-  past: [wies ein]
+  past:
+  - [wies ein]
+  - [wiest ein, wiesest ein]
+  - [wies ein]
+  - [wiesen ein]
+  - [wiest ein]
+  - [wiesen ein]
   pp: [eingewiesen]
   aux: [haben]
   sep: true
@@ -1227,7 +1545,13 @@
   - [werfen ein]
   - [werft ein]
   - [werfen ein]
-  past: [warf ein]
+  past:
+  - [warf ein]
+  - [warfst ein]
+  - [warf ein]
+  - [warfen ein]
+  - [warft ein]
+  - [warfen ein]
   pp: [eingeworfen]
   aux: [haben]
   sep: true
@@ -1250,7 +1574,13 @@
   - [willigen ein]
   - [willigt ein]
   - [willigen ein]
-  past: [willigte ein]
+  past:
+  - [willigte ein]
+  - [willigtest ein]
+  - [willigte ein]
+  - [willigten ein]
+  - [willigtet ein]
+  - [willigten ein]
   pp: [eingewilligt]
   aux: [haben]
   sep: true
@@ -1273,7 +1603,13 @@
   - [zahlen ein]
   - [zahlt ein]
   - [zahlen ein]
-  past: [zahlte ein]
+  past:
+  - [zahlte ein]
+  - [zahltest ein]
+  - [zahlte ein]
+  - [zahlten ein]
+  - [zahltet ein]
+  - [zahlten ein]
   pp: [eingezahlt]
   aux: [haben]
   sep: true
@@ -1296,7 +1632,13 @@
   - [ziehen ein]
   - [zieht ein]
   - [ziehen ein]
-  past: [zog ein]
+  past:
+  - [zog ein]
+  - [zogst ein]
+  - [zog ein]
+  - [zogen ein]
+  - [zogt ein]
+  - [zogen ein]
   pp: [eingezogen]
   aux: [haben]
   sep: true
@@ -1319,7 +1661,13 @@
   - [empfangen]
   - [empfangt]
   - [empfangen]
-  past: [empfing]
+  past:
+  - [empfing]
+  - [empfingst]
+  - [empfing]
+  - [empfingen]
+  - [empfingt]
+  - [empfingen]
   pp: [empfangen]
   aux: [haben]
   sep: false
@@ -1342,7 +1690,13 @@
   - [empfehlen]
   - [empfehlt]
   - [empfehlen]
-  past: [empfahl]
+  past:
+  - [empfahl]
+  - [empfahlst]
+  - [empfahl]
+  - [empfahlen]
+  - [empfahlt]
+  - [empfahlen]
   pp: [empfohlen]
   aux: [haben]
   sep: false
@@ -1365,7 +1719,13 @@
   - [empfinden]
   - [empfindet]
   - [empfinden]
-  past: [empfand]
+  past:
+  - [empfand]
+  - [empfandest, empfandst]
+  - [empfand]
+  - [empfanden]
+  - [empfandet]
+  - [empfanden]
   pp: [empfunden]
   aux: [haben]
   sep: false
@@ -1388,7 +1748,13 @@
   - [enden]
   - [endet]
   - [enden]
-  past: [endete]
+  past:
+  - [endete]
+  - [endetest]
+  - [endete]
+  - [endeten]
+  - [endetet]
+  - [endeten]
   pp: [geendet]
   aux: [haben]
   sep: false
@@ -1411,7 +1777,13 @@
   - [engagieren]
   - [engagiert]
   - [engagieren]
-  past: [engagierte]
+  past:
+  - [engagierte]
+  - [engagiertest]
+  - [engagierte]
+  - [engagierten]
+  - [engagiertet]
+  - [engagierten]
   pp: [engagiert]
   aux: [haben]
   sep: false
@@ -1434,7 +1806,13 @@
   - [entdecken]
   - [entdeckt]
   - [entdecken]
-  past: [entdeckte]
+  past:
+  - [entdeckte]
+  - [entdecktest]
+  - [entdeckte]
+  - [entdeckten]
+  - [entdecktet]
+  - [entdeckten]
   pp: [entdeckt]
   aux: [haben]
   sep: false
@@ -1457,7 +1835,13 @@
   - [entfallen]
   - [entfallt]
   - [entfallen]
-  past: [entfiel]
+  past:
+  - [entfiel]
+  - [entfielst]
+  - [entfiel]
+  - [entfielen]
+  - [entfielt]
+  - [entfielen]
   pp: [entfallen]
   aux: [sein]
   sep: false
@@ -1480,7 +1864,13 @@
   - [entfernen]
   - [entfernt]
   - [entfernen]
-  past: [entfernte]
+  past:
+  - [entfernte]
+  - [entferntest]
+  - [entfernte]
+  - [entfernten]
+  - [entferntet]
+  - [entfernten]
   pp: [entfernt]
   aux: [haben]
   sep: false
@@ -1503,7 +1893,13 @@
   - [entführen]
   - [entführt]
   - [entführen]
-  past: [entführte]
+  past:
+  - [entführte]
+  - [entführtest]
+  - [entführte]
+  - [entführten]
+  - [entführtet]
+  - [entführten]
   pp: [entführt]
   aux: [haben]
   sep: false
@@ -1526,7 +1922,13 @@
   - [entgehen]
   - [entgeht]
   - [entgehen]
-  past: [entging]
+  past:
+  - [entging]
+  - [entgingst]
+  - [entging]
+  - [entgingen]
+  - [entgingt]
+  - [entgingen]
   pp: [entgangen]
   aux: [sein]
   sep: false
@@ -1549,7 +1951,13 @@
   - [enthalten]
   - [enthaltet]
   - [enthalten]
-  past: [enthielt]
+  past:
+  - [enthielt]
+  - [enthieltest, enthieltst]
+  - [enthielt]
+  - [enthielten]
+  - [enthieltet]
+  - [enthielten]
   pp: [enthalten]
   aux: [haben]
   sep: false
@@ -1572,7 +1980,13 @@
   - [entkommen]
   - [entkommt]
   - [entkommen]
-  past: [entkam]
+  past:
+  - [entkam]
+  - [entkamst]
+  - [entkam]
+  - [entkamen]
+  - [entkamt]
+  - [entkamen]
   pp: [entkommen]
   aux: [sein]
   sep: false
@@ -1595,7 +2009,13 @@
   - [gehen entlang]
   - [geht entlang]
   - [gehen entlang]
-  past: [ging entlang]
+  past:
+  - [ging entlang]
+  - [gingst entlang]
+  - [ging entlang]
+  - [gingen entlang]
+  - [gingt entlang]
+  - [gingen entlang]
   pp: [entlanggegangen]
   aux: [sein]
   sep: true
@@ -1618,7 +2038,13 @@
   - [entlassen]
   - [entlasst]
   - [entlassen]
-  past: [entließ]
+  past:
+  - [entließ]
+  - [entließt, entließest]
+  - [entließ]
+  - [entließen]
+  - [entließt]
+  - [entließen]
   pp: [entlassen]
   aux: [haben]
   sep: false
@@ -1641,7 +2067,13 @@
   - [entmutigen]
   - [entmutigt]
   - [entmutigen]
-  past: [entmutigte]
+  past:
+  - [entmutigte]
+  - [entmutigtest]
+  - [entmutigte]
+  - [entmutigten]
+  - [entmutigtet]
+  - [entmutigten]
   pp: [entmutigt]
   aux: [haben]
   sep: false
@@ -1664,7 +2096,13 @@
   - [entscheiden]
   - [entscheidet]
   - [entscheiden]
-  past: [entschied]
+  past:
+  - [entschied]
+  - [entschiedest, entschiedst]
+  - [entschied]
+  - [entschieden]
+  - [entschiedet]
+  - [entschieden]
   pp: [entschieden]
   aux: [haben]
   sep: false
@@ -1687,7 +2125,13 @@
   - [entschließen]
   - [entschließt]
   - [entschließen]
-  past: [entschloss]
+  past:
+  - [entschloss]
+  - [entschlosst, entschlossest]
+  - [entschloss]
+  - [entschlossen]
+  - [entschlosst]
+  - [entschlossen]
   pp: [entschlossen]
   aux: [haben]
   sep: false
@@ -1710,7 +2154,13 @@
   - [entschuldigen]
   - [entschuldigt]
   - [entschuldigen]
-  past: [entschuldigte]
+  past:
+  - [entschuldigte]
+  - [entschuldigtest]
+  - [entschuldigte]
+  - [entschuldigten]
+  - [entschuldigtet]
+  - [entschuldigten]
   pp: [entschuldigt]
   aux: [haben]
   sep: false
@@ -1733,7 +2183,13 @@
   - [entschädigen]
   - [entschädigt]
   - [entschädigen]
-  past: [entschädigte]
+  past:
+  - [entschädigte]
+  - [entschädigtest]
+  - [entschädigte]
+  - [entschädigten]
+  - [entschädigtet]
+  - [entschädigten]
   pp: [entschädigt]
   aux: [haben]
   sep: false
@@ -1756,7 +2212,13 @@
   - [entsinnen]
   - [entsinnt]
   - [entsinnen]
-  past: [entsann]
+  past:
+  - [entsann]
+  - [entsannst]
+  - [entsann]
+  - [entsannen]
+  - [entsannt]
+  - [entsannen]
   pp: [entsonnen]
   aux: [haben]
   sep: false
@@ -1779,7 +2241,13 @@
   - [entspannen]
   - [entspannt]
   - [entspannen]
-  past: [entspannte]
+  past:
+  - [entspannte]
+  - [entspanntest]
+  - [entspannte]
+  - [entspannten]
+  - [entspanntet]
+  - [entspannten]
   pp: [entspannt]
   aux: [haben]
   sep: false
@@ -1802,7 +2270,13 @@
   - [entsprechen]
   - [entsprecht]
   - [entsprechen]
-  past: [entsprach]
+  past:
+  - [entsprach]
+  - [entsprachst]
+  - [entsprach]
+  - [entsprachen]
+  - [entspracht]
+  - [entsprachen]
   pp: [entsprochen]
   aux: [haben]
   sep: false
@@ -1825,7 +2299,13 @@
   - [entstehen]
   - [entsteht]
   - [entstehen]
-  past: [entstand]
+  past:
+  - [entstand]
+  - [entstandest, entstandst]
+  - [entstand]
+  - [entstanden]
+  - [entstandet]
+  - [entstanden]
   pp: [entstanden]
   aux: [sein]
   sep: false
@@ -1848,7 +2328,13 @@
   - [enttäuschen]
   - [enttäuscht]
   - [enttäuschen]
-  past: [enttäuschte]
+  past:
+  - [enttäuschte]
+  - [enttäuschtest]
+  - [enttäuschte]
+  - [enttäuschten]
+  - [enttäuschtet]
+  - [enttäuschten]
   pp: [enttäuscht]
   aux: [haben]
   sep: false
@@ -1871,7 +2357,13 @@
   - [entwerfen]
   - [entwerft]
   - [entwerfen]
-  past: [entwarf]
+  past:
+  - [entwarf]
+  - [entwarfst]
+  - [entwarf]
+  - [entwarfen]
+  - [entwarft]
+  - [entwarfen]
   pp: [entworfen]
   aux: [haben]
   sep: false
@@ -1894,7 +2386,13 @@
   - [entwerten]
   - [entwertet]
   - [entwerten]
-  past: [entwertete]
+  past:
+  - [entwertete]
+  - [entwertetest]
+  - [entwertete]
+  - [entwerteten]
+  - [entwertetet]
+  - [entwerteten]
   pp: [entwertet]
   aux: [haben]
   sep: false
@@ -1917,7 +2415,13 @@
   - [entwickeln]
   - [entwickelt]
   - [entwickeln]
-  past: [entwickelte]
+  past:
+  - [entwickelte]
+  - [entwickeltest]
+  - [entwickelte]
+  - [entwickelten]
+  - [entwickeltet]
+  - [entwickelten]
   pp: [entwickelt]
   aux: [haben]
   sep: false
@@ -1940,7 +2444,13 @@
   - [entziehen]
   - [entzieht]
   - [entziehen]
-  past: [entzog]
+  past:
+  - [entzog]
+  - [entzogst]
+  - [entzog]
+  - [entzogen]
+  - [entzogt]
+  - [entzogen]
   pp: [entzogen]
   aux: [haben]
   sep: false
@@ -1963,7 +2473,13 @@
   - [entzünden]
   - [entzündet]
   - [entzünden]
-  past: [entzündete]
+  past:
+  - [entzündete]
+  - [entzündetest]
+  - [entzündete]
+  - [entzündeten]
+  - [entzündetet]
+  - [entzündeten]
   pp: [entzündet]
   aux: [haben]
   sep: false
@@ -1986,7 +2502,13 @@
   - [erachten]
   - [erachtet]
   - [erachten]
-  past: [erachtete]
+  past:
+  - [erachtete]
+  - [erachtetest]
+  - [erachtete]
+  - [erachteten]
+  - [erachtetet]
+  - [erachteten]
   pp: [erachtet]
   aux: [haben]
   sep: false
@@ -2009,7 +2531,13 @@
   - [erbauen]
   - [erbaut]
   - [erbauen]
-  past: [erbaute]
+  past:
+  - [erbaute]
+  - [erbautest]
+  - [erbaute]
+  - [erbauten]
+  - [erbautet]
+  - [erbauten]
   pp: [erbaut]
   aux: [haben]
   sep: false
@@ -2032,7 +2560,13 @@
   - [erben]
   - [erbt]
   - [erben]
-  past: [erbte]
+  past:
+  - [erbte]
+  - [erbtest]
+  - [erbte]
+  - [erbten]
+  - [erbtet]
+  - [erbten]
   pp: [geerbt]
   aux: [haben]
   sep: false
@@ -2055,7 +2589,13 @@
   - [erblicken]
   - [erblickt]
   - [erblicken]
-  past: [erblickte]
+  past:
+  - [erblickte]
+  - [erblicktest]
+  - [erblickte]
+  - [erblickten]
+  - [erblicktet]
+  - [erblickten]
   pp: [erblickt]
   aux: [haben]
   sep: false
@@ -2078,7 +2618,13 @@
   - [ereignen]
   - [ereignet]
   - [ereignen]
-  past: [ereignete]
+  past:
+  - [ereignete]
+  - [ereignetest]
+  - [ereignete]
+  - [ereigneten]
+  - [ereignetet]
+  - [ereigneten]
   pp: [ereignet]
   aux: [haben]
   sep: false
@@ -2101,7 +2647,13 @@
   - [erfahren]
   - [erfahrt]
   - [erfahren]
-  past: [erfuhr]
+  past:
+  - [erfuhr]
+  - [erfuhrst]
+  - [erfuhr]
+  - [erfuhren]
+  - [erfuhrt]
+  - [erfuhren]
   pp: [erfahren]
   aux: [haben]
   sep: false
@@ -2124,7 +2676,13 @@
   - [erfinden]
   - [erfindet]
   - [erfinden]
-  past: [erfand]
+  past:
+  - [erfand]
+  - [erfandest, erfandst]
+  - [erfand]
+  - [erfanden]
+  - [erfandet]
+  - [erfanden]
   pp: [erfunden]
   aux: [haben]
   sep: false
@@ -2147,7 +2705,13 @@
   - [erfordern]
   - [erfordert]
   - [erfordern]
-  past: [erforderte]
+  past:
+  - [erforderte]
+  - [erfordertest]
+  - [erforderte]
+  - [erforderten]
+  - [erfordertet]
+  - [erforderten]
   pp: [erfordert]
   aux: [haben]
   sep: false
@@ -2170,7 +2734,13 @@
   - [erforschen]
   - [erforscht]
   - [erforschen]
-  past: [erforschte]
+  past:
+  - [erforschte]
+  - [erforschtest]
+  - [erforschte]
+  - [erforschten]
+  - [erforschtet]
+  - [erforschten]
   pp: [erforscht]
   aux: [haben]
   sep: false
@@ -2193,7 +2763,13 @@
   - [erfreuen]
   - [erfreut]
   - [erfreuen]
-  past: [erfreute]
+  past:
+  - [erfreute]
+  - [erfreutest]
+  - [erfreute]
+  - [erfreuten]
+  - [erfreutet]
+  - [erfreuten]
   pp: [erfreut]
   aux: [haben]
   sep: false
@@ -2216,7 +2792,13 @@
   - [erfüllen]
   - [erfüllt]
   - [erfüllen]
-  past: [erfüllte]
+  past:
+  - [erfüllte]
+  - [erfülltest]
+  - [erfüllte]
+  - [erfüllten]
+  - [erfülltet]
+  - [erfüllten]
   pp: [erfüllt]
   aux: [haben]
   sep: false
@@ -2239,7 +2821,13 @@
   - [ergeben]
   - [ergebt]
   - [ergeben]
-  past: [ergab]
+  past:
+  - [ergab]
+  - [ergabst]
+  - [ergab]
+  - [ergaben]
+  - [ergabt]
+  - [ergaben]
   pp: [ergeben]
   aux: [haben]
   sep: false
@@ -2262,7 +2850,13 @@
   - [ergreifen]
   - [ergreift]
   - [ergreifen]
-  past: [ergriff]
+  past:
+  - [ergriff]
+  - [ergriffst]
+  - [ergriff]
+  - [ergriffen]
+  - [ergrifft]
+  - [ergriffen]
   pp: [ergriffen]
   aux: [haben]
   sep: false
@@ -2285,7 +2879,13 @@
   - [erhalten]
   - [erhaltet]
   - [erhalten]
-  past: [erhielt]
+  past:
+  - [erhielt]
+  - [erhieltest, erhieltst]
+  - [erhielt]
+  - [erhielten]
+  - [erhieltet]
+  - [erhielten]
   pp: [erhalten]
   aux: [haben]
   sep: false
@@ -2308,7 +2908,13 @@
   - [erheben]
   - [erhebt]
   - [erheben]
-  past: [erhob, erhub]
+  past:
+  - [erhob, erhub]
+  - [erhobst, erhubst]
+  - [erhob, erhub]
+  - [erhoben, erhuben]
+  - [erhobt, erhubt]
+  - [erhoben, erhuben]
   pp: [erhoben]
   aux: [haben]
   sep: false
@@ -2331,7 +2937,13 @@
   - [erholen]
   - [erholt]
   - [erholen]
-  past: [erholte]
+  past:
+  - [erholte]
+  - [erholtest]
+  - [erholte]
+  - [erholten]
+  - [erholtet]
+  - [erholten]
   pp: [erholt]
   aux: [haben]
   sep: false
@@ -2354,7 +2966,13 @@
   - [erhöhen]
   - [erhöht]
   - [erhöhen]
-  past: [erhöhte]
+  past:
+  - [erhöhte]
+  - [erhöhtest]
+  - [erhöhte]
+  - [erhöhten]
+  - [erhöhtet]
+  - [erhöhten]
   pp: [erhöht]
   aux: [haben]
   sep: false
@@ -2377,7 +2995,13 @@
   - [erinnern]
   - [erinnert]
   - [erinnern]
-  past: [erinnerte]
+  past:
+  - [erinnerte]
+  - [erinnertest]
+  - [erinnerte]
+  - [erinnerten]
+  - [erinnertet]
+  - [erinnerten]
   pp: [erinnert]
   aux: [haben]
   sep: false
@@ -2400,7 +3024,13 @@
   - [erkennen]
   - [erkennt]
   - [erkennen]
-  past: [erkannte]
+  past:
+  - [erkannte]
+  - [erkanntest]
+  - [erkannte]
+  - [erkannten]
+  - [erkanntet]
+  - [erkannten]
   pp: [erkannt]
   aux: [haben]
   sep: false
@@ -2423,7 +3053,13 @@
   - [erklären]
   - [erklärt]
   - [erklären]
-  past: [erklärte]
+  past:
+  - [erklärte]
+  - [erklärtest]
+  - [erklärte]
+  - [erklärten]
+  - [erklärtet]
+  - [erklärten]
   pp: [erklärt]
   aux: [haben]
   sep: false
@@ -2446,7 +3082,13 @@
   - [erkunden]
   - [erkundet]
   - [erkunden]
-  past: [erkundete]
+  past:
+  - [erkundete]
+  - [erkundetest]
+  - [erkundete]
+  - [erkundeten]
+  - [erkundetet]
+  - [erkundeten]
   pp: [erkundet]
   aux: [haben]
   sep: false
@@ -2469,7 +3111,13 @@
   - [erkundigen]
   - [erkundigt]
   - [erkundigen]
-  past: [erkundigte]
+  past:
+  - [erkundigte]
+  - [erkundigtest]
+  - [erkundigte]
+  - [erkundigten]
+  - [erkundigtet]
+  - [erkundigten]
   pp: [erkundigt]
   aux: [haben]
   sep: false
@@ -2492,7 +3140,13 @@
   - [erkälten]
   - [erkältet]
   - [erkälten]
-  past: [erkältete]
+  past:
+  - [erkältete]
+  - [erkältetest]
+  - [erkältete]
+  - [erkälteten]
+  - [erkältetet]
+  - [erkälteten]
   pp: [erkältet]
   aux: [haben]
   sep: false
@@ -2515,7 +3169,13 @@
   - [erlangen]
   - [erlangt]
   - [erlangen]
-  past: [erlangte]
+  past:
+  - [erlangte]
+  - [erlangtest]
+  - [erlangte]
+  - [erlangten]
+  - [erlangtet]
+  - [erlangten]
   pp: [erlangt]
   aux: [haben]
   sep: false
@@ -2538,7 +3198,13 @@
   - [erlauben]
   - [erlaubt]
   - [erlauben]
-  past: [erlaubte]
+  past:
+  - [erlaubte]
+  - [erlaubtest]
+  - [erlaubte]
+  - [erlaubten]
+  - [erlaubtet]
+  - [erlaubten]
   pp: [erlaubt]
   aux: [haben]
   sep: false
@@ -2561,7 +3227,13 @@
   - [erleben]
   - [erlebt]
   - [erleben]
-  past: [erlebte]
+  past:
+  - [erlebte]
+  - [erlebtest]
+  - [erlebte]
+  - [erlebten]
+  - [erlebtet]
+  - [erlebten]
   pp: [erlebt]
   aux: [haben]
   sep: false
@@ -2584,7 +3256,13 @@
   - [erledigen]
   - [erledigt]
   - [erledigen]
-  past: [erledigte]
+  past:
+  - [erledigte]
+  - [erledigtest]
+  - [erledigte]
+  - [erledigten]
+  - [erledigtet]
+  - [erledigten]
   pp: [erledigt]
   aux: [haben]
   sep: false
@@ -2607,7 +3285,13 @@
   - [erlegen]
   - [erlegt]
   - [erlegen]
-  past: [erlegte]
+  past:
+  - [erlegte]
+  - [erlegtest]
+  - [erlegte]
+  - [erlegten]
+  - [erlegtet]
+  - [erlegten]
   pp: [erlegt]
   aux: [haben]
   sep: false
@@ -2630,7 +3314,13 @@
   - [erleiden]
   - [erleidet]
   - [erleiden]
-  past: [erlitt]
+  past:
+  - [erlitt]
+  - [erlittest, erlittst]
+  - [erlitt]
+  - [erlitten]
+  - [erlittet]
+  - [erlitten]
   pp: [erlitten]
   aux: [haben]
   sep: false
@@ -2653,7 +3343,13 @@
   - [erlernen]
   - [erlernt]
   - [erlernen]
-  past: [erlernte]
+  past:
+  - [erlernte]
+  - [erlerntest]
+  - [erlernte]
+  - [erlernten]
+  - [erlerntet]
+  - [erlernten]
   pp: [erlernt]
   aux: [haben]
   sep: false
@@ -2676,7 +3372,13 @@
   - [erläutern]
   - [erläutert]
   - [erläutern]
-  past: [erläuterte]
+  past:
+  - [erläuterte]
+  - [erläutertest]
+  - [erläuterte]
+  - [erläuterten]
+  - [erläutertet]
+  - [erläuterten]
   pp: [erläutert]
   aux: [haben]
   sep: false
@@ -2699,7 +3401,13 @@
   - [ermorden]
   - [ermordet]
   - [ermorden]
-  past: [ermordete]
+  past:
+  - [ermordete]
+  - [ermordetest]
+  - [ermordete]
+  - [ermordeten]
+  - [ermordetet]
+  - [ermordeten]
   pp: [ermordet]
   aux: [haben]
   sep: false
@@ -2722,7 +3430,13 @@
   - [ermutigen]
   - [ermutigt]
   - [ermutigen]
-  past: [ermutigte]
+  past:
+  - [ermutigte]
+  - [ermutigtest]
+  - [ermutigte]
+  - [ermutigten]
+  - [ermutigtet]
+  - [ermutigten]
   pp: [ermutigt]
   aux: [haben]
   sep: false
@@ -2745,7 +3459,13 @@
   - [ermöglichen]
   - [ermöglicht]
   - [ermöglichen]
-  past: [ermöglichte]
+  past:
+  - [ermöglichte]
+  - [ermöglichtest]
+  - [ermöglichte]
+  - [ermöglichten]
+  - [ermöglichtet]
+  - [ermöglichten]
   pp: [ermöglicht]
   aux: [haben]
   sep: false
@@ -2768,7 +3488,13 @@
   - [ernennen]
   - [ernennt]
   - [ernennen]
-  past: [ernannte]
+  past:
+  - [ernannte]
+  - [ernanntest]
+  - [ernannte]
+  - [ernannten]
+  - [ernanntet]
+  - [ernannten]
   pp: [ernannt]
   aux: [haben]
   sep: false
@@ -2791,7 +3517,13 @@
   - [ernten]
   - [erntet]
   - [ernten]
-  past: [erntete]
+  past:
+  - [erntete]
+  - [erntetest]
+  - [erntete]
+  - [ernteten]
+  - [erntetet]
+  - [ernteten]
   pp: [geerntet]
   aux: [haben]
   sep: false
@@ -2814,7 +3546,13 @@
   - [ernähren]
   - [ernährt]
   - [ernähren]
-  past: [ernährte]
+  past:
+  - [ernährte]
+  - [ernährtest]
+  - [ernährte]
+  - [ernährten]
+  - [ernährtet]
+  - [ernährten]
   pp: [ernährt]
   aux: [haben]
   sep: false
@@ -2837,7 +3575,13 @@
   - [erraten]
   - [erratet]
   - [erraten]
-  past: [erriet]
+  past:
+  - [erriet]
+  - [errietest, errietst]
+  - [erriet]
+  - [errieten]
+  - [errietet]
+  - [errieten]
   pp: [erraten]
   aux: [haben]
   sep: false
@@ -2860,7 +3604,13 @@
   - [erregen]
   - [erregt]
   - [erregen]
-  past: [erregte]
+  past:
+  - [erregte]
+  - [erregtest]
+  - [erregte]
+  - [erregten]
+  - [erregtet]
+  - [erregten]
   pp: [erregt]
   aux: [haben]
   sep: false
@@ -2883,7 +3633,13 @@
   - [erreichen]
   - [erreicht]
   - [erreichen]
-  past: [erreichte]
+  past:
+  - [erreichte]
+  - [erreichtest]
+  - [erreichte]
+  - [erreichten]
+  - [erreichtet]
+  - [erreichten]
   pp: [erreicht]
   aux: [haben]
   sep: false
@@ -2906,7 +3662,13 @@
   - [errichten]
   - [errichtet]
   - [errichten]
-  past: [errichtete]
+  past:
+  - [errichtete]
+  - [errichtetest]
+  - [errichtete]
+  - [errichteten]
+  - [errichtetet]
+  - [errichteten]
   pp: [errichtet]
   aux: [haben]
   sep: false
@@ -2929,7 +3691,13 @@
   - [erröten]
   - [errötet]
   - [erröten]
-  past: [errötete]
+  past:
+  - [errötete]
+  - [errötetest]
+  - [errötete]
+  - [erröteten]
+  - [errötetet]
+  - [erröteten]
   pp: [errötet]
   aux: [sein]
   sep: false
@@ -2952,7 +3720,13 @@
   - [erschaffen]
   - [erschafft]
   - [erschaffen]
-  past: [erschuf]
+  past:
+  - [erschuf]
+  - [erschufst]
+  - [erschuf]
+  - [erschufen]
+  - [erschuft]
+  - [erschufen]
   pp: [erschaffen]
   aux: [haben]
   sep: false
@@ -2975,7 +3749,13 @@
   - [erscheinen]
   - [erscheint]
   - [erscheinen]
-  past: [erschien]
+  past:
+  - [erschien]
+  - [erschienst]
+  - [erschien]
+  - [erschienen]
+  - [erschient]
+  - [erschienen]
   pp: [erschienen]
   aux: [sein]
   sep: false
@@ -2998,7 +3778,13 @@
   - [erschießen]
   - [erschießt]
   - [erschießen]
-  past: [erschoss]
+  past:
+  - [erschoss]
+  - [erschosst, erschossest]
+  - [erschoss]
+  - [erschossen]
+  - [erschosst]
+  - [erschossen]
   pp: [erschossen]
   aux: [haben]
   sep: false
@@ -3021,7 +3807,13 @@
   - [erschlagen]
   - [erschlagt]
   - [erschlagen]
-  past: [erschlug]
+  past:
+  - [erschlug]
+  - [erschlugst]
+  - [erschlug]
+  - [erschlugen]
+  - [erschlugt]
+  - [erschlugen]
   pp: [erschlagen]
   aux: [haben]
   sep: false
@@ -3045,7 +3837,13 @@
   - [erschrecken]
   - [erschreckt]
   - [erschrecken]
-  past: [erschreckte]
+  past:
+  - [erschrak, erschreckte]
+  - [erschrakst, erschrecktest]
+  - [erschreckte]
+  - [erschraken, erschreckten]
+  - [erschrakt, erschrecktet]
+  - [erschraken, erschreckten]
   pp: [erschreckt]
   aux: [haben]
   sep: false
@@ -3069,7 +3867,13 @@
   - [erschrecken]
   - [erschreckt]
   - [erschrecken]
-  past: [erschrak]
+  past:
+  - [erschrak, erschreckte]
+  - [erschrakst, erschrecktest]
+  - [erschrak]
+  - [erschraken, erschreckten]
+  - [erschrakt, erschrecktet]
+  - [erschraken, erschreckten]
   pp: [erschrocken]
   aux: [sein]
   sep: false
@@ -3092,7 +3896,13 @@
   - [erschrecken]
   - [erschreckt]
   - [erschrecken]
-  past: [erschrak, erschreckte]
+  past:
+  - [erschrak, erschreckte]
+  - [erschrakst, erschrecktest]
+  - [erschrak, erschreckte]
+  - [erschraken, erschreckten]
+  - [erschrakt, erschrecktet]
+  - [erschraken, erschreckten]
   pp: [erschrocken, erschreckt]
   aux: [haben]
   sep: false
@@ -3115,7 +3925,13 @@
   - [erschöpfen]
   - [erschöpft]
   - [erschöpfen]
-  past: [erschöpfte]
+  past:
+  - [erschöpfte]
+  - [erschöpftest]
+  - [erschöpfte]
+  - [erschöpften]
+  - [erschöpftet]
+  - [erschöpften]
   pp: [erschöpft]
   aux: [haben]
   sep: false
@@ -3138,7 +3954,13 @@
   - [ersetzen]
   - [ersetzt]
   - [ersetzen]
-  past: [ersetzte]
+  past:
+  - [ersetzte]
+  - [ersetztest]
+  - [ersetzte]
+  - [ersetzten]
+  - [ersetztet]
+  - [ersetzten]
   pp: [ersetzt]
   aux: [haben]
   sep: false
@@ -3161,7 +3983,13 @@
   - [ersparen]
   - [erspart]
   - [ersparen]
-  past: [ersparte]
+  past:
+  - [ersparte]
+  - [erspartest]
+  - [ersparte]
+  - [ersparten]
+  - [erspartet]
+  - [ersparten]
   pp: [erspart]
   aux: [haben]
   sep: false
@@ -3184,7 +4012,13 @@
   - [erstatten]
   - [erstattet]
   - [erstatten]
-  past: [erstattete]
+  past:
+  - [erstattete]
+  - [erstattetest]
+  - [erstattete]
+  - [erstatteten]
+  - [erstattetet]
+  - [erstatteten]
   pp: [erstattet]
   aux: [haben]
   sep: false
@@ -3207,7 +4041,13 @@
   - [erstaunen]
   - [erstaunt]
   - [erstaunen]
-  past: [erstaunte]
+  past:
+  - [erstaunte]
+  - [erstauntest]
+  - [erstaunte]
+  - [erstaunten]
+  - [erstauntet]
+  - [erstaunten]
   pp: [erstaunt]
   aux: [haben, sein]
   sep: false
@@ -3230,7 +4070,13 @@
   - [erstehen]
   - [ersteht]
   - [erstehen]
-  past: [erstand]
+  past:
+  - [erstand]
+  - [erstandest, erstandst]
+  - [erstand]
+  - [erstanden]
+  - [erstandet]
+  - [erstanden]
   pp: [erstanden]
   aux: [haben, sein]
   sep: false
@@ -3253,7 +4099,13 @@
   - [erstellen]
   - [erstellt]
   - [erstellen]
-  past: [erstellte]
+  past:
+  - [erstellte]
+  - [erstelltest]
+  - [erstellte]
+  - [erstellten]
+  - [erstelltet]
+  - [erstellten]
   pp: [erstellt]
   aux: [haben]
   sep: false
@@ -3276,7 +4128,13 @@
   - [ersticken]
   - [erstickt]
   - [ersticken]
-  past: [erstickte]
+  past:
+  - [erstickte]
+  - [ersticktest]
+  - [erstickte]
+  - [erstickten]
+  - [ersticktet]
+  - [erstickten]
   pp: [erstickt]
   aux: [sein, haben]
   sep: false
@@ -3299,7 +4157,13 @@
   - [erteilen]
   - [erteilt]
   - [erteilen]
-  past: [erteilte]
+  past:
+  - [erteilte]
+  - [erteiltest]
+  - [erteilte]
+  - [erteilten]
+  - [erteiltet]
+  - [erteilten]
   pp: [erteilt]
   aux: [haben]
   sep: false
@@ -3322,7 +4186,13 @@
   - [ertragen]
   - [ertragt]
   - [ertragen]
-  past: [ertrug]
+  past:
+  - [ertrug]
+  - [ertrugst]
+  - [ertrug]
+  - [ertrugen]
+  - [ertrugt]
+  - [ertrugen]
   pp: [ertragen]
   aux: [haben]
   sep: false
@@ -3345,7 +4215,13 @@
   - [ertrinken]
   - [ertrinkt]
   - [ertrinken]
-  past: [ertrank]
+  past:
+  - [ertrank]
+  - [ertrankst]
+  - [ertrank]
+  - [ertranken]
+  - [ertrankt]
+  - [ertranken]
   pp: [ertrunken]
   aux: [sein]
   sep: false
@@ -3368,7 +4244,13 @@
   - [erwachen]
   - [erwacht]
   - [erwachen]
-  past: [erwachte]
+  past:
+  - [erwachte]
+  - [erwachtest]
+  - [erwachte]
+  - [erwachten]
+  - [erwachtet]
+  - [erwachten]
   pp: [erwacht]
   aux: [sein]
   sep: false
@@ -3391,7 +4273,13 @@
   - [erwachsen]
   - [erwachst]
   - [erwachsen]
-  past: [erwuchs]
+  past:
+  - [erwuchs]
+  - [erwuchst, erwuchsest]
+  - [erwuchs]
+  - [erwuchsen]
+  - [erwuchst]
+  - [erwuchsen]
   pp: [erwachsen]
   aux: [sein]
   sep: false
@@ -3414,7 +4302,13 @@
   - [erwarten]
   - [erwartet]
   - [erwarten]
-  past: [erwartete]
+  past:
+  - [erwartete]
+  - [erwartetest]
+  - [erwartete]
+  - [erwarteten]
+  - [erwartetet]
+  - [erwarteten]
   pp: [erwartet]
   aux: [haben]
   sep: false
@@ -3437,7 +4331,13 @@
   - [erwecken]
   - [erweckt]
   - [erwecken]
-  past: [erweckte]
+  past:
+  - [erweckte]
+  - [erwecktest]
+  - [erweckte]
+  - [erweckten]
+  - [erwecktet]
+  - [erweckten]
   pp: [erweckt]
   aux: [haben]
   sep: false
@@ -3460,7 +4360,13 @@
   - [erweisen]
   - [erweist]
   - [erweisen]
-  past: [erwies]
+  past:
+  - [erwies]
+  - [erwiest, erwiesest]
+  - [erwies]
+  - [erwiesen]
+  - [erwiest]
+  - [erwiesen]
   pp: [erwiesen]
   aux: [haben]
   sep: false
@@ -3483,7 +4389,13 @@
   - [erweitern]
   - [erweitert]
   - [erweitern]
-  past: [erweiterte]
+  past:
+  - [erweiterte]
+  - [erweitertest]
+  - [erweiterte]
+  - [erweiterten]
+  - [erweitertet]
+  - [erweiterten]
   pp: [erweitert]
   aux: [haben]
   sep: false
@@ -3506,7 +4418,13 @@
   - [erwerben]
   - [erwerbt]
   - [erwerben]
-  past: [erwarb]
+  past:
+  - [erwarb]
+  - [erwarbst]
+  - [erwarb]
+  - [erwarben]
+  - [erwarbt]
+  - [erwarben]
   pp: [erworben]
   aux: [haben]
   sep: false
@@ -3529,7 +4447,13 @@
   - [erwidern]
   - [erwidert]
   - [erwidern]
-  past: [erwiderte]
+  past:
+  - [erwiderte]
+  - [erwidertest]
+  - [erwiderte]
+  - [erwiderten]
+  - [erwidertet]
+  - [erwiderten]
   pp: [erwidert]
   aux: [haben]
   sep: false
@@ -3552,7 +4476,13 @@
   - [erwischen]
   - [erwischt]
   - [erwischen]
-  past: [erwischte]
+  past:
+  - [erwischte]
+  - [erwischtest]
+  - [erwischte]
+  - [erwischten]
+  - [erwischtet]
+  - [erwischten]
   pp: [erwischt]
   aux: [haben]
   sep: false
@@ -3575,7 +4505,13 @@
   - [erwägen]
   - [erwägt]
   - [erwägen]
-  past: [erwog]
+  past:
+  - [erwog]
+  - [erwogst]
+  - [erwog]
+  - [erwogen]
+  - [erwogt]
+  - [erwogen]
   pp: [erwogen]
   aux: [haben]
   sep: false
@@ -3598,7 +4534,13 @@
   - [erwähnen]
   - [erwähnt]
   - [erwähnen]
-  past: [erwähnte]
+  past:
+  - [erwähnte]
+  - [erwähntest]
+  - [erwähnte]
+  - [erwähnten]
+  - [erwähntet]
+  - [erwähnten]
   pp: [erwähnt]
   aux: [haben]
   sep: false
@@ -3621,7 +4563,13 @@
   - [erzeugen]
   - [erzeugt]
   - [erzeugen]
-  past: [erzeugte]
+  past:
+  - [erzeugte]
+  - [erzeugtest]
+  - [erzeugte]
+  - [erzeugten]
+  - [erzeugtet]
+  - [erzeugten]
   pp: [erzeugt]
   aux: [haben]
   sep: false
@@ -3644,7 +4592,13 @@
   - [erziehen]
   - [erzieht]
   - [erziehen]
-  past: [erzog]
+  past:
+  - [erzog]
+  - [erzogst]
+  - [erzog]
+  - [erzogen]
+  - [erzogt]
+  - [erzogen]
   pp: [erzogen]
   aux: [haben]
   sep: false
@@ -3667,7 +4621,13 @@
   - [erzielen]
   - [erzielt]
   - [erzielen]
-  past: [erzielte]
+  past:
+  - [erzielte]
+  - [erzieltest]
+  - [erzielte]
+  - [erzielten]
+  - [erzieltet]
+  - [erzielten]
   pp: [erzielt]
   aux: [haben]
   sep: false
@@ -3690,7 +4650,13 @@
   - [erzählen]
   - [erzählt]
   - [erzählen]
-  past: [erzählte]
+  past:
+  - [erzählte]
+  - [erzähltest]
+  - [erzählte]
+  - [erzählten]
+  - [erzähltet]
+  - [erzählten]
   pp: [erzählt]
   aux: [haben]
   sep: false
@@ -3713,7 +4679,13 @@
   - [eröffnen]
   - [eröffnet]
   - [eröffnen]
-  past: [eröffnete]
+  past:
+  - [eröffnete]
+  - [eröffnetest]
+  - [eröffnete]
+  - [eröffneten]
+  - [eröffnetet]
+  - [eröffneten]
   pp: [eröffnet]
   aux: [haben]
   sep: false
@@ -3736,7 +4708,13 @@
   - [essen]
   - [esst]
   - [essen]
-  past: [aß]
+  past:
+  - [aß]
+  - [aßt, aßest]
+  - [aß]
+  - [aßen]
+  - [aßt]
+  - [aßen]
   pp: [gegessen]
   aux: [haben]
   sep: false
@@ -3759,7 +4737,13 @@
   - [evakuieren]
   - [evakuiert]
   - [evakuieren]
-  past: [evakuierte]
+  past:
+  - [evakuierte]
+  - [evakuiertest]
+  - [evakuierte]
+  - [evakuierten]
+  - [evakuiertet]
+  - [evakuierten]
   pp: [evakuiert]
   aux: [haben]
   sep: false
@@ -3782,7 +4766,13 @@
   - [existieren]
   - [existiert]
   - [existieren]
-  past: [existierte]
+  past:
+  - [existierte]
+  - [existiertest]
+  - [existierte]
+  - [existierten]
+  - [existiertet]
+  - [existierten]
   pp: [existiert]
   aux: [haben]
   sep: false
@@ -3805,7 +4795,13 @@
   - [explodieren]
   - [explodiert]
   - [explodieren]
-  past: [explodierte]
+  past:
+  - [explodierte]
+  - [explodiertest]
+  - [explodierte]
+  - [explodierten]
+  - [explodiertet]
+  - [explodierten]
   pp: [explodiert]
   aux: [sein]
   sep: false

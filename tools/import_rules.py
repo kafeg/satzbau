@@ -16,20 +16,12 @@ import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import srcs  # noqa: E402
-from hints import IMP, PERSONS, TRUTH, applies, field, holds, plural_type, stem_ends  # noqa: E402
+from hints import IMP, PERSONS, TRUTH, applies, field, holds, plural_type, rule_list, stem_ends  # noqa: E402
 
 ROOT = srcs.ROOT
 # «Determinativkompositum aus … und X»: X — последняя часть; служебные слова разбора — не она
 DE_HEAD = re.compile(r'Determinativkompositum[^.]*?\bund\s+(?:dem\s+|den\s+|der\s+)?(?:Substantiv(?:en)?\s+)?„?([A-ZÄÖÜ][a-zäöüß]+)')
 NOT_HEAD = {'Nomen', 'Fugenelement', 'Konversion', 'Substantiv', 'Stamm', 'Verb', 'Adjektiv', 'Wort'}
-
-
-def rules():
-    out = []
-    for p in sorted(glob.glob(os.path.join(ROOT, 'rules', '*.yaml'))):
-        if not p.endswith('sources.yaml'):
-            out += yaml.safe_load(open(p, encoding='utf-8'))
-    return out
 
 
 def de_head(entry):
@@ -51,7 +43,7 @@ def main():
     words = set()
     for p in glob.glob(os.path.join(ROOT, 'words', 'nouns', '*.yaml')):
         words |= {w['lemma'] for w in yaml.safe_load(open(p, encoding='utf-8')) or []}
-    rs = rules()
+    rs = rule_list()
     # значения полей у слов словаря: род — все записи, тип множественного — по первой форме каждой записи
     values = {'gender': {}, 'plural': {}}
     plurals, compounds, de_heads = {}, [], {}
@@ -66,7 +58,7 @@ def main():
                 if v['pres'][p] and r['word'] not in pres[p]:
                     pres[p][r['word']] = v['pres'][p][0].split()[0]
             verbs.setdefault(r['word'], {'lemma': r['word'], 'pres': [v['pres'][p] for p in PERSONS], 'imp': [v['imp'][k] for k in IMP],
-                                         'past': v['past'], 'pp': v['pp'], 'aux': v['aux']})
+                                         'past': [v['past'][p] for p in PERSONS], 'pp': v['pp'], 'aux': v['aux']})
             continue
         if r.get('pos') != 'noun' or 'form-of' in (r.get('tags') or []):
             continue
@@ -97,6 +89,10 @@ def main():
             name, claim = field(rule)
             if 'perf' in rule['when']:
                 name = f'perf:{rule["when"]["perf"]}'
+                hit = [TRUTH[name](v) for v in verbs.values() if applies(rule, v, name)]
+                n, ok = len(hit), sum(holds(name, claim, x) for x in hit)
+            elif 'past' in rule['when']:
+                name = f'past:{rule["when"]["past"]}'
                 hit = [TRUTH[name](v) for v in verbs.values() if applies(rule, v, name)]
                 n, ok = len(hit), sum(holds(name, claim, x) for x in hit)
             elif 'imp' in rule['when']:

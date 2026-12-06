@@ -2,7 +2,7 @@
 
 Выбирается при сборке, как фраза для пропуска (tools/clozes.py): таблица EXAMPLES — «поле → часть речи, как найти
 токен слова и что предпочесть». Поля: sg и pl — существительное в ед. и мн. ч. (разбор рода и множественного),
-pres:2s — глагол в Präsens этим лицом, imp:du — Imperativ к этому лицу (тот же отбор, что у фразы для пропуска,
+pres:2s — глагол в Präsens этим лицом (past:2s — в Präteritum), imp:du — Imperativ к этому лицу (тот же отбор, что у фразы для пропуска,
 clozes.imp_gap; у отделяемого выделена и приставка), perf — Perfekt (clozes.perfekt: выделены Partizip II и aux),
 adj — прилагательное в любой форме (пример в «Словах»).
 
@@ -50,22 +50,17 @@ def noun(number):
     return find
 
 
-def pres(p):
-    person, number = p[0], 'Sing' if p[1] == 's' else 'Plur'
+def finite(field, p):
+    """Пример формы лица p в Präsens (field pres) или Präteritum (past; только у глаголов, у которых его спрашиваем)."""
     def find(word, s, verbs):
         tok = s['tok']
-        if s['de'].endswith('!') or clozes.helper(word, tok):
+        if s['de'].endswith('!') or clozes.helper(word, tok) or field == 'past' and word['lemma'] not in clozes.SPOKEN:
             return None
         part = particle(word)
-        forms = [x.split(' ')[0] for x in word['pres'][clozes.PERSONS.index(p)]]
         for i, (text, _, _, morph, ref) in enumerate(tok):
-            f = clozes.feats(morph)
-            if ref != word['id'] or (f.get('Mood'), f.get('Tense'), f.get('VerbForm'), f.get('Person'), f.get('Number')) != \
-                    ('Ind', 'Pres', 'Fin', person, number):
+            # форма — из записи этого лица, разметка согласна или форма однозначна (clozes.finite)
+            if ref != word['id'] or not clozes.finite(word, field, p, text if i else text[0].lower() + text[1:], morph):
                 continue
-            # разметка ошибается в лице («Möchtest du …» как ihr): форма — из записи этого лица
-            if (text if i else text[0].lower() + text[1:]) not in forms:
-                return None
             if i == 0 and not s['de'].endswith('?'):
                 return None
             also = next((k for k in range(len(tok) - 1, i, -1) if tok[k][0] == part), None) if part else None
@@ -111,7 +106,7 @@ def adj(word, s, verbs):
 
 
 # поле → (часть речи, как найти)
-EXAMPLES = {'adj': ('adj', adj), 'sg': ('noun', noun('Sing')), 'pl': ('noun', noun('Plur')), **{f'pres:{p}': ('verb', pres(p)) for p in clozes.PERSONS},
+EXAMPLES = {'adj': ('adj', adj), 'sg': ('noun', noun('Sing')), 'pl': ('noun', noun('Plur')), **{f'{f}:{p}': ('verb', finite(f, p)) for f in clozes.TENSE for p in clozes.PERSONS},
             **{f'imp:{p}': ('verb', imp(p)) for p in clozes.IMP}, 'perf': ('verb', perf)}
 
 

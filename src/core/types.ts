@@ -49,7 +49,8 @@ export type Verb = {
   lemma: string
   // Präsens: ich, du, er/sie/es, wir, ihr, sie/Sie; пустой список — лица нет (es hagelt)
   pres: string[][]
-  past: string[]
+  // Präteritum по лицам, как pres: war, warst, war, waren, wart, waren
+  past: string[][]
   pp: string[]
   aux: ('haben' | 'sein')[]
   // отделяемая приставка: формы «stehe auf»
@@ -60,6 +61,8 @@ export type Verb = {
   refl: boolean
   // лица, о которых спрашиваем, у безличных (es regnet: только 3s); null — все лица с формой (вывод сборки)
   asked: string[] | null
+  // Präteritum спрашиваем: в разговоре прошедшее у глагола — Präteritum (sein, haben; rules/past.yaml, вывод сборки)
+  preterite: boolean
   ru: string | null
   level: Level
   freq: number | null

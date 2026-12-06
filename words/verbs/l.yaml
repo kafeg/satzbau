@@ -7,7 +7,13 @@
   - [lachen]
   - [lacht]
   - [lachen]
-  past: [lachte]
+  past:
+  - [lachte]
+  - [lachtest]
+  - [lachte]
+  - [lachten]
+  - [lachtet]
+  - [lachten]
   pp: [gelacht]
   aux: [haben]
   sep: false
@@ -31,7 +37,13 @@
   - [laden]
   - [ladet]
   - [laden]
-  past: [lud]
+  past:
+  - [lud]
+  - [ludest, ludst]
+  - [lud]
+  - [luden]
+  - [ludet]
+  - [luden]
   pp: [geladen]
   aux: [haben]
   sep: false
@@ -55,7 +67,13 @@
   - [laden]
   - [ladet]
   - [laden]
-  past: [lud]
+  past:
+  - [lud]
+  - [ludest, ludst]
+  - [lud]
+  - [luden]
+  - [ludet]
+  - [luden]
   pp: [geladen]
   aux: [haben]
   sep: false
@@ -78,7 +96,13 @@
   - [landen]
   - [landet]
   - [landen]
-  past: [landete]
+  past:
+  - [landete]
+  - [landetest]
+  - [landete]
+  - [landeten]
+  - [landetet]
+  - [landeten]
   pp: [gelandet]
   aux: [sein]
   sep: false
@@ -101,7 +125,13 @@
   - [langweilen]
   - [langweilt]
   - [langweilen]
-  past: [langweilte]
+  past:
+  - [langweilte]
+  - [langweiltest]
+  - [langweilte]
+  - [langweilten]
+  - [langweiltet]
+  - [langweilten]
   pp: [gelangweilt]
   aux: [haben]
   sep: false
@@ -124,7 +154,13 @@
   - [lassen]
   - [lasst]
   - [lassen]
-  past: [ließ]
+  past:
+  - [ließ]
+  - [ließt, ließest]
+  - [ließ]
+  - [ließen]
+  - [ließt]
+  - [ließen]
   pp: [gelassen, lassen]
   aux: [haben]
   sep: false
@@ -147,7 +183,13 @@
   - [laufen]
   - [lauft]
   - [laufen]
-  past: [lief]
+  past:
+  - [lief]
+  - [liefst]
+  - [lief]
+  - [liefen]
+  - [lieft]
+  - [liefen]
   pp: [gelaufen]
   aux: [sein, haben]
   sep: false
@@ -170,7 +212,13 @@
   - [lauschen]
   - [lauscht]
   - [lauschen]
-  past: [lauschte]
+  past:
+  - [lauschte]
+  - [lauschtest]
+  - [lauschte]
+  - [lauschten]
+  - [lauschtet]
+  - [lauschten]
   pp: [gelauscht]
   aux: [haben]
   sep: false
@@ -193,7 +241,13 @@
   - [lauten]
   - [lautet]
   - [lauten]
-  past: [lautete]
+  past:
+  - [lautete]
+  - [lautetest]
+  - [lautete]
+  - [lauteten]
+  - [lautetet]
+  - [lauteten]
   pp: [gelautet]
   aux: [haben]
   sep: false
@@ -216,7 +270,13 @@
   - [leben]
   - [lebt]
   - [leben]
-  past: [lebte]
+  past:
+  - [lebte]
+  - [lebtest]
+  - [lebte]
+  - [lebten]
+  - [lebtet]
+  - [lebten]
   pp: [gelebt]
   aux: [haben]
   sep: false
@@ -239,7 +299,13 @@
   - [lecken]
   - [leckt]
   - [lecken]
-  past: [leckte]
+  past:
+  - [leckte]
+  - [lecktest]
+  - [leckte]
+  - [leckten]
+  - [lecktet]
+  - [leckten]
   pp: [geleckt]
   aux: [haben]
   sep: false
@@ -262,7 +328,13 @@
   - [leeren]
   - [leert]
   - [leeren]
-  past: [leerte]
+  past:
+  - [leerte]
+  - [leertest]
+  - [leerte]
+  - [leerten]
+  - [leertet]
+  - [leerten]
   pp: [geleert]
   aux: [haben]
   sep: false
@@ -285,7 +357,13 @@
   - [legen]
   - [legt]
   - [legen]
-  past: [legte]
+  past:
+  - [legte]
+  - [legtest]
+  - [legte]
+  - [legten]
+  - [legtet]
+  - [legten]
   pp: [gelegt]
   aux: [haben]
   sep: false
@@ -308,7 +386,13 @@
   - [lehnen]
   - [lehnt]
   - [lehnen]
-  past: [lehnte]
+  past:
+  - [lehnte]
+  - [lehntest]
+  - [lehnte]
+  - [lehnten]
+  - [lehntet]
+  - [lehnten]
   pp: [gelehnt]
   aux: [haben]
   sep: false
@@ -331,7 +415,13 @@
   - [lehren]
   - [lehrt]
   - [lehren]
-  past: [lehrte]
+  past:
+  - [lehrte]
+  - [lehrtest]
+  - [lehrte]
+  - [lehrten]
+  - [lehrtet]
+  - [lehrten]
   pp: [gelehrt]
   aux: [haben]
   sep: false
@@ -354,7 +444,13 @@
   - [fallen leicht]
   - [fallt leicht]
   - [fallen leicht]
-  past: [fiel leicht]
+  past:
+  - [fiel leicht]
+  - [fielst leicht]
+  - [fiel leicht]
+  - [fielen leicht]
+  - [fielt leicht]
+  - [fielen leicht]
   pp: [leichtgefallen]
   aux: [sein]
   sep: true
@@ -377,7 +473,13 @@
   - [leiden]
   - [leidet]
   - [leiden]
-  past: [litt]
+  past:
+  - [litt]
+  - [littest, littst]
+  - [litt]
+  - [litten]
+  - [littet]
+  - [litten]
   pp: [gelitten]
   aux: [haben]
   sep: false
@@ -400,7 +502,13 @@
   - [tun leid]
   - [tut leid]
   - [tun leid]
-  past: [tat leid]
+  past:
+  - [tat leid]
+  - [tatest leid, tatst leid]
+  - [tat leid]
+  - [taten leid]
+  - [tatet leid]
+  - [taten leid]
   pp: [leidgetan]
   aux: [haben]
   sep: true
@@ -423,7 +531,13 @@
   - [leihen]
   - [leiht]
   - [leihen]
-  past: [lieh]
+  past:
+  - [lieh]
+  - [liehst]
+  - [lieh]
+  - [liehen]
+  - [lieht]
+  - [liehen]
   pp: [geliehen]
   aux: [haben]
   sep: false
@@ -446,7 +560,13 @@
   - [leisten]
   - [leistet]
   - [leisten]
-  past: [leistete]
+  past:
+  - [leistete]
+  - [leistetest]
+  - [leistete]
+  - [leisteten]
+  - [leistetet]
+  - [leisteten]
   pp: [geleistet]
   aux: [haben]
   sep: false
@@ -469,7 +589,13 @@
   - [leiten]
   - [leitet]
   - [leiten]
-  past: [leitete]
+  past:
+  - [leitete]
+  - [leitetest]
+  - [leitete]
+  - [leiteten]
+  - [leitetet]
+  - [leiteten]
   pp: [geleitet]
   aux: [haben]
   sep: false
@@ -492,7 +618,13 @@
   - [lenken]
   - [lenkt]
   - [lenken]
-  past: [lenkte]
+  past:
+  - [lenkte]
+  - [lenktest]
+  - [lenkte]
+  - [lenkten]
+  - [lenktet]
+  - [lenkten]
   pp: [gelenkt]
   aux: [haben]
   sep: false
@@ -515,7 +647,13 @@
   - [lernen]
   - [lernt]
   - [lernen]
-  past: [lernte]
+  past:
+  - [lernte]
+  - [lerntest]
+  - [lernte]
+  - [lernten]
+  - [lerntet]
+  - [lernten]
   pp: [gelernt]
   aux: [haben]
   sep: false
@@ -538,7 +676,13 @@
   - [lesen]
   - [lest]
   - [lesen]
-  past: [las]
+  past:
+  - [las]
+  - [lasest, last]
+  - [las]
+  - [lasen]
+  - [last]
+  - [lasen]
   pp: [gelesen]
   aux: [haben]
   sep: false
@@ -561,7 +705,13 @@
   - [leuchten]
   - [leuchtet]
   - [leuchten]
-  past: [leuchtete]
+  past:
+  - [leuchtete]
+  - [leuchtetest]
+  - [leuchtete]
+  - [leuchteten]
+  - [leuchtetet]
+  - [leuchteten]
   pp: [geleuchtet]
   aux: [haben]
   sep: false
@@ -584,7 +734,13 @@
   - [leugnen]
   - [leugnet]
   - [leugnen]
-  past: [leugnete]
+  past:
+  - [leugnete]
+  - [leugnetest]
+  - [leugnete]
+  - [leugneten]
+  - [leugnetet]
+  - [leugneten]
   pp: [geleugnet]
   aux: [haben]
   sep: false
@@ -607,7 +763,13 @@
   - [lieben]
   - [liebt]
   - [lieben]
-  past: [liebte]
+  past:
+  - [liebte]
+  - [liebtest]
+  - [liebte]
+  - [liebten]
+  - [liebtet]
+  - [liebten]
   pp: [geliebt]
   aux: [haben]
   sep: false
@@ -630,7 +792,13 @@
   - [haben lieb]
   - [habt lieb]
   - [haben lieb]
-  past: [hatte lieb]
+  past:
+  - [hatte lieb]
+  - [hattest lieb]
+  - [hatte lieb]
+  - [hatten lieb]
+  - [hattet lieb]
+  - [hatten lieb]
   pp: [liebgehabt]
   aux: [haben]
   sep: true
@@ -653,7 +821,13 @@
   - [liefern]
   - [liefert]
   - [liefern]
-  past: [lieferte]
+  past:
+  - [lieferte]
+  - [liefertest]
+  - [lieferte]
+  - [lieferten]
+  - [liefertet]
+  - [lieferten]
   pp: [geliefert]
   aux: [haben]
   sep: false
@@ -676,7 +850,13 @@
   - [liegen]
   - [liegt]
   - [liegen]
-  past: [lag]
+  past:
+  - [lag]
+  - [lagst]
+  - [lag]
+  - [lagen]
+  - [lagt]
+  - [lagen]
   pp: [gelegen]
   aux: [haben, sein]
   sep: false
@@ -699,7 +879,13 @@
   - [lindern]
   - [lindert]
   - [lindern]
-  past: [linderte]
+  past:
+  - [linderte]
+  - [lindertest]
+  - [linderte]
+  - [linderten]
+  - [lindertet]
+  - [linderten]
   pp: [gelindert]
   aux: [haben]
   sep: false
@@ -722,7 +908,13 @@
   - [loben]
   - [lobt]
   - [loben]
-  past: [lobte]
+  past:
+  - [lobte]
+  - [lobtest]
+  - [lobte]
+  - [lobten]
+  - [lobtet]
+  - [lobten]
   pp: [gelobt]
   aux: [haben]
   sep: false
@@ -745,7 +937,13 @@
   - [lohnen]
   - [lohnt]
   - [lohnen]
-  past: [lohnte]
+  past:
+  - [lohnte]
+  - [lohntest]
+  - [lohnte]
+  - [lohnten]
+  - [lohntet]
+  - [lohnten]
   pp: [gelohnt]
   aux: [haben]
   sep: false
@@ -768,7 +966,13 @@
   - [fahren los]
   - [fahrt los]
   - [fahren los]
-  past: [fuhr los]
+  past:
+  - [fuhr los]
+  - [fuhrst los]
+  - [fuhr los]
+  - [fuhren los]
+  - [fuhrt los]
+  - [fuhren los]
   pp: [losgefahren]
   aux: [sein]
   sep: true
@@ -791,7 +995,13 @@
   - [gehen los]
   - [geht los]
   - [gehen los]
-  past: [ging los]
+  past:
+  - [ging los]
+  - [gingst los]
+  - [ging los]
+  - [gingen los]
+  - [gingt los]
+  - [gingen los]
   pp: [losgegangen]
   aux: [sein]
   sep: true
@@ -814,7 +1024,13 @@
   - [lassen los]
   - [lasst los]
   - [lassen los]
-  past: [ließ los]
+  past:
+  - [ließ los]
+  - [ließt los, ließest los]
+  - [ließ los]
+  - [ließen los]
+  - [ließt los]
+  - [ließen los]
   pp: [losgelassen]
   aux: [haben]
   sep: true
@@ -837,7 +1053,13 @@
   - [legen los]
   - [legt los]
   - [legen los]
-  past: [legte los]
+  past:
+  - [legte los]
+  - [legtest los]
+  - [legte los]
+  - [legten los]
+  - [legtet los]
+  - [legten los]
   pp: [losgelegt]
   aux: [haben]
   sep: true
@@ -860,7 +1082,13 @@
   - [werden los]
   - [werdet los]
   - [werden los]
-  past: [wurde los]
+  past:
+  - [wurde los]
+  - [wurdest los]
+  - [wurde los]
+  - [wurden los]
+  - [wurdet los]
+  - [wurden los]
   pp: [losgeworden]
   aux: [sein]
   sep: true
@@ -883,7 +1111,13 @@
   - [lächeln]
   - [lächelt]
   - [lächeln]
-  past: [lächelte]
+  past:
+  - [lächelte]
+  - [lächeltest]
+  - [lächelte]
+  - [lächelten]
+  - [lächeltet]
+  - [lächelten]
   pp: [gelächelt]
   aux: [haben]
   sep: false
@@ -906,7 +1140,13 @@
   - [läuten]
   - [läutet]
   - [läuten]
-  past: [läutete]
+  past:
+  - [läutete]
+  - [läutetest]
+  - [läutete]
+  - [läuteten]
+  - [läutetet]
+  - [läuteten]
   pp: [geläutet]
   aux: [haben]
   sep: false
@@ -930,7 +1170,13 @@
   - [löschen]
   - [löscht]
   - [löschen]
-  past: [löschte]
+  past:
+  - [löschte, losch]
+  - [löschtest, loschst, loscht]
+  - [löschte]
+  - [löschten, loschen]
+  - [löschtet, loscht]
+  - [löschten, loschen]
   pp: [gelöscht]
   aux: [haben]
   sep: false
@@ -953,7 +1199,13 @@
   - [löschen]
   - [löscht]
   - [löschen]
-  past: [losch]
+  past:
+  - [löschte, losch]
+  - [löschtest, loschst, loscht]
+  - [losch]
+  - [löschten, loschen]
+  - [löschtet, loscht]
+  - [löschten, loschen]
   pp: [geloschen]
   aux: [sein]
   sep: false
@@ -976,7 +1228,13 @@
   - [löschen]
   - [löscht]
   - [löschen]
-  past: [löschte]
+  past:
+  - [löschte, losch]
+  - [löschtest, loschst, loscht]
+  - [löschte]
+  - [löschten, loschen]
+  - [löschtet, loscht]
+  - [löschten, loschen]
   pp: [gelöscht]
   aux: [haben]
   sep: false
@@ -999,7 +1257,13 @@
   - [lösen]
   - [löst]
   - [lösen]
-  past: [löste]
+  past:
+  - [löste]
+  - [löstest]
+  - [löste]
+  - [lösten]
+  - [löstet]
+  - [lösten]
   pp: [gelöst]
   aux: [haben]
   sep: false
@@ -1022,7 +1286,13 @@
   - [lüften]
   - [lüftet]
   - [lüften]
-  past: [lüftete]
+  past:
+  - [lüftete]
+  - [lüftetest]
+  - [lüftete]
+  - [lüfteten]
+  - [lüftetet]
+  - [lüfteten]
   pp: [gelüftet]
   aux: [haben]
   sep: false
@@ -1045,7 +1315,13 @@
   - [lügen]
   - [lügt]
   - [lügen]
-  past: [log]
+  past:
+  - [log]
+  - [logst]
+  - [log]
+  - [logen]
+  - [logt]
+  - [logen]
   pp: [gelogen]
   aux: [haben]
   sep: false

@@ -145,7 +145,7 @@ class PluralGap(unittest.TestCase):
         # «Gefahren bin ich.» — Partizip II от fahren, разметка приняла за мн. ч. от Gefahr
         gefahr = {'id': 'n:Gefahr', 'lemma': 'Gefahr', 'gender': ['f'], 'plural': ['Gefahren']}
         tok = s(('Gefahren', 'Gefahr', 'NOUN', 'Case=Nom|Number=Plur', 'n:Gefahr'), ('bin', 'sein', 'AUX', '', None), ICH, END)
-        verbs = clozes.verb_forms({'lemma': 'fahren', 'pres': [['fahre']], 'imp': [['fahr']], 'past': ['fuhr'], 'pp': ['gefahren']})
+        verbs = clozes.verb_forms({'lemma': 'fahren', 'pres': [['fahre']], 'imp': [['fahr']], 'past': [[], [], ['fuhr'], [], [], []], 'pp': ['gefahren']})
         self.assertIsNone(clozes.plural_gap(gefahr, tok, verbs))
         # после кавычки — тоже начало: «„Gefahren?“»
         quote = ('„', '--', 'PUNCT', '', None)
@@ -293,7 +293,7 @@ class PresGap(unittest.TestCase):
         self.assertFalse(clozes.modal(FAHREN))
 
 
-IMP_FAHREN = dict(FAHREN, imp=[['fahr', 'fahre'], ['fahrt'], ['fahren Sie']], past=['fuhr'], pp=['gefahren'])
+IMP_FAHREN = dict(FAHREN, imp=[['fahr', 'fahre'], ['fahrt'], ['fahren Sie']], past=[[], [], ['fuhr'], [], [], []], pp=['gefahren'])
 EXCL = ('!', '--', 'PUNCT', '', None)
 LANGSAM = ('langsam', 'langsam', 'ADV', '', None)
 
@@ -342,7 +342,7 @@ class ImpGap(unittest.TestCase):
         self.assertIsNone(self.gap('du', IMP_FAHREN, s(imp('Fahr'), ('und', 'und', 'CCONJ', '', None), imp('fahre'), EXCL)))
 
     def test_separable_needs_prefix_at_the_end(self):
-        auf = {'id': 'v:aufstehen', 'lemma': 'aufstehen', 'sep': True, 'past': ['stand auf'], 'pp': ['aufgestanden'],
+        auf = {'id': 'v:aufstehen', 'lemma': 'aufstehen', 'sep': True, 'past': [[], [], ['stand auf'], [], [], []], 'pp': ['aufgestanden'],
                'pres': [['stehe auf'], ['stehst auf'], ['steht auf'], ['stehen auf'], ['steht auf'], ['stehen auf']],
                'imp': [['steh auf', 'stehe auf'], ['steht auf'], ['stehen Sie auf']]}
         steh = ('Steh', 'aufstehen', 'VERB', 'Mood=Imp|VerbForm=Fin', 'v:aufstehen')
@@ -392,9 +392,9 @@ def part(text, lemma, ref):
     return (text, lemma, 'VERB', 'VerbForm=Part', ref)
 
 
-GEHEN = {'id': 'v:gehen', 'lemma': 'gehen', 'sep': False, 'past': ['ging'], 'pp': ['gegangen'], 'aux': ['sein'],
+GEHEN = {'id': 'v:gehen', 'lemma': 'gehen', 'sep': False, 'past': [[], [], ['ging'], [], [], []], 'pp': ['gegangen'], 'aux': ['sein'],
          'pres': [['gehe'], ['gehst'], ['geht'], ['gehen'], ['geht'], ['gehen']]}
-FAHREN = {'id': 'v:fahren', 'lemma': 'fahren', 'sep': False, 'past': ['fuhr'], 'pp': ['gefahren'], 'aux': ['sein', 'haben'],
+FAHREN = {'id': 'v:fahren', 'lemma': 'fahren', 'sep': False, 'past': [[], [], ['fuhr'], [], [], []], 'pp': ['gefahren'], 'aux': ['sein', 'haben'],
           'pres': [['fahre'], ['fährst'], ['fährt'], ['fahren'], ['fahrt'], ['fahren']]}
 SIND = fin('sind', 'sein', '1p', 'v:sein', 'AUX')
 WIR = ('Wir', 'wir', 'PRON', 'Case=Nom|Number=Plur|Person=1', None)

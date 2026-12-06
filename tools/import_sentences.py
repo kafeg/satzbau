@@ -88,7 +88,7 @@ def verb_index(words):
             continue
         for w in ws:
             forms = [(x, PERSONS[i]) for i, xs in enumerate(w['pres']) for x in xs]
-            forms += [(x, None) for k in ('past', 'pp') for x in w[k]] + [(x, None) for xs in w['imp'][:2] for x in xs]
+            forms += [(x, None) for x in [*(y for xs in w['past'] for y in xs), *w['pp']]] + [(x, None) for xs in w['imp'][:2] for x in xs]
             forms.append((lemma, None))
             for x, slot in forms:
                 if (w, slot) not in out[x]:

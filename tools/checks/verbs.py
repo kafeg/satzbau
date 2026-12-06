@@ -1,15 +1,15 @@
 """Глаголы: что объявляет часть речи общей проверке (checks/words.py, check_word).
 
-Поля форм в выписке плоские: 1s…3p (Präsens по лицам), past (3 л. ед. ч.), pp, aux, du, ihr, Sie (Imperativ).
-В записи слова: pres — шесть списков (ich, du, er, wir, ihr, sie), imp — три (du, ihr, Sie); первое
+Поля форм в выписке плоские: 1s…3p (Präsens по лицам), past1s…past3p (Präteritum), pp, aux, du, ihr, Sie (Imperativ).
+В записи слова: pres и past — шесть списков (ich, du, er, wir, ihr, sie), imp — три (du, ihr, Sie); первое
 значение каждого списка — основное (docs/data-model.md, «Глагол»).
 """
 import collections, glob, json, os, re
 
-from srcs import IMP, PERSONS, ROOT, norm, ru_items
+from srcs import IMP, PAST, PERSONS, ROOT, norm, ru_items
 import clozes
 from checks import words
-from morph import Morph, cell, one, particle, verb_key
+from morph import cell, particle, verb_key
 
 KEY = 'v'
 KEYS = ['id', 'lemma', 'pres', 'past', 'pp', 'aux', 'sep', 'imp', 'ru', 'en', 'freq', 'level', 'decided', 'skip']
@@ -18,16 +18,17 @@ OPT = {'sense'}
 FORM_SOURCES = words.WIKT + ('ltdict',)
 AUX_SOURCES = ('dewikt', 'enwikt')
 # поле → источники (docs/data-model.md, «Подтверждение»); Imperativ Sie и sep — в own
-VOICES = {**{f: FORM_SOURCES for f in PERSONS + ('past', 'pp') + IMP[:2]}, 'aux': AUX_SOURCES}
+VOICES = {**{f: FORM_SOURCES for f in PERSONS + PAST + ('pp',) + IMP[:2]}, 'aux': AUX_SOURCES}
 # клетки с пометами (words.marked): форма с пометой без decided в запись не идёт (frägst, frug, beutst, Imperativ beut)
-MARKED = PERSONS + ('past', 'du', 'ihr')
+MARKED = PERSONS + PAST + ('du', 'ihr')
 
 
 def fields(w: words.Word) -> dict[str, list[str]]:
     """Запись слова → {поле выписки: список форм}."""
     out: dict[str, list[str]] = dict(zip(PERSONS, w['pres']))
+    out.update(zip(PAST, w['past']))
     out.update(zip(IMP, w['imp']))
-    out.update(past=w['past'], pp=w['pp'], aux=w['aux'])
+    out.update(pp=w['pp'], aux=w['aux'])
     return out
 
 
@@ -80,20 +81,14 @@ def phrase_forms(ws):
                     if hit and hit[1] == i:
                         out[ref]['pp'][text] += 1
                         out[ref]['aux'][tok[hit[0]][1]] += 1
-                elif f in PERSONS or f in ('du', 'ihr') or f is None and _past(morph):
-                    out[ref][f or 'past'][verb_key(text, i, particle(w, text))] += 1
+                elif f in PERSONS or f in PAST or f in ('du', 'ihr'):
+                    out[ref][f][verb_key(text, i, particle(w, text))] += 1
     return out
 
 
-def _past(morph):
-    """Präteritum 1 и 3 л. ед. ч. — форма поля past (sandte, stand auf)."""
-    m = Morph(morph)
-    return one(m, 'Mood') == 'Ind' and one(m, 'Tense') == 'Past' and one(m, 'Number') == 'Sing' and one(m, 'Person') in ('1', '3')
-
-
 def shape(w, err):
-    if not (isinstance(w['pres'], list) and len(w['pres']) == 6 and isinstance(w['imp'], list) and len(w['imp']) == 3):
-        err('schema', w, 'pres — шесть списков, imp — три')
+    if not all(isinstance(w[k], list) and len(w[k]) == n for k, n in (('pres', 6), ('past', 6), ('imp', 3))):
+        err('schema', w, 'pres и past — шесть списков, imp — три')
         return False
     if not set(w['aux']) <= {'haben', 'sein'} or not isinstance(w['sep'], bool):
         err('schema', w, f'aux {w["aux"]}, sep {w["sep"]}')
@@ -127,14 +122,14 @@ def own(w, ev, err, warn):
 
 def main_forms(e):
     """Основные формы записи, по которым различаются омонимы: Präteritum и вспомогательный глагол."""
-    return (e.get('past') or [''])[0], (e.get('aux') or [''])[0]
+    return (e.get('past3s') or [''])[0], (e.get('aux') or [''])[0]
 
 
 def homonym(ev):
     """У леммы записи dewikt с разными основными формами: у каждой своё значение — schuf «создавать» и schaffte
     «справиться»; zog hin с sein «направляться» и с haben «тянуть». Таблица спряжения у dewikt на все записи
     одна, а Präteritum и aux у записи — свои."""
-    return len({main_forms(e) for e in ev.get('dewikt', []) if e.get('past')}) > 1
+    return len({main_forms(e) for e in ev.get('dewikt', []) if e.get('past3s')}) > 1
 
 
 def same_forms(forms, es):
@@ -142,7 +137,7 @@ def same_forms(forms, es):
     формами; запись без Präteritum (ruwikt без таблицы) о значении омонима ничего не говорит, без aux — aux не
     различает (enwikt: одна этимология с haben и sein)."""
     past, aux = forms
-    return [e for e in es if past and past in e.get('past', []) and (not aux or not e.get('aux') or aux in e['aux'])]
+    return [e for e in es if past and past in e.get('past3s', []) and (not aux or not e.get('aux') or aux in e['aux'])]
 
 
 def _items(xs):
@@ -151,11 +146,11 @@ def _items(xs):
 
 
 def sense_pair(w, ev, err):
-    """У записи курса с омонимом ru и en — из записей источников с теми же основными формами (past[0], aux[0]):
+    """У записи курса с омонимом ru и en — из записей источников с теми же основными формами (Präteritum er, aux):
     у dewikt и ruwikt — переводы, у enwikt — глоссы. FreeDict формы не знает и не голосует."""
-    if not w['level'] or not w['past'] or not homonym(ev):
+    if not w['level'] or not w['past'][2] or not homonym(ev):
         return
-    forms = main_forms(w)
+    forms = w['past'][2][0], (w.get('aux') or [''])[0]
     de = same_forms(forms, ev.get('dewikt', []))
     known = {'ru': _items([x for e in de for v in e['ru'].values() for x in v] +
                           [x for e in same_forms(forms, ev.get('ruwikt', [])) for x in e['ru']]),

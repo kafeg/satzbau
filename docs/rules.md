@@ -7,7 +7,7 @@
 ## Файлы
 | что | где |
 |---|---|
-| правила по полям слова | `rules/gender.yaml` (род), `rules/plural.yaml` (тип множественного), `rules/pres.yaml` (окончание Präsens по лицу), `rules/imp.yaml` (Imperativ по лицу), `rules/perf.yaml` (Perfekt: aux, Partizip II, ge) |
+| правила по полям слова | `rules/gender.yaml` (род), `rules/plural.yaml` (тип множественного), `rules/pres.yaml` (окончание Präsens по лицу), `rules/imp.yaml` (Imperativ по лицу), `rules/perf.yaml` (Perfekt: aux, Partizip II, ge), `rules/past.yaml` (окончание Präteritum по лицу; `past-spoken` — какие глаголы спрашиваем) |
 | источники | `rules/sources.yaml`: адрес и лицензия |
 | доля правила на всём словаре | `evidence/rules.jsonl` — `tools/import_rules.py` по `data/raw` |
 | последняя часть сложных слов базы | `evidence/heads.jsonl` — тот же скрипт, `dewikt` и `enwikt`; её род и тип множественного |
@@ -33,6 +33,11 @@
   или -ieren, `sep` — отделяемая перед основой без них) у `ge`. Утверждения: `haben` (aux[0]), `ge-er` (Partizip II =
   приставка + ge + форма er, у insep без ge), `-en`, `no-ge`, `prt-ge`. Значение слова — основные формы; у модальных
   его нет. Строка правила — `title`. Имена подсказок — `perf:aux`, `perf:pp`, `perf:ge` (`docs/ex-perf.md`).
+- `past` — лицо Präteritum (`1s`, `2s`, `1p`, `2p`, `3p`), только у правил окончаний Präteritum (`rules/past.yaml`,
+  `then: {past: …}`): окончание к основной форме er — `—` (ich = er), `-st`, `-en` (после -e — -n: hatten), `-t`.
+  Значение слова — основные формы er и лица; у er правила нет (форму er учат). Строка правила — `title`. Имя подсказки —
+  `past:2s` (`docs/ex-pret.md`). Правило без `then` — `past-spoken` (`verbs`: sein, haben): не подсказка, а список
+  глаголов упражнения; его источники и долю во фразах проверяет `tools/past.py`.
 - `person` — лицо Präsens (`1s` … `3p`), только у правил окончаний (`then: {pres: -st}`): «du → -st». Значение слова —
   его основная форма лица без приставки; правило верно, если форма кончается окончанием правила (liest → -t; du heißt —
   исключение из -st, wir wandern — из -en). У неправильного глагола (sein, kann; класс — `verb_class`) значения нет:
@@ -124,7 +129,7 @@ en.wikipedia «German verbs» и «German conjugation». sein — «движен
 подсказки: короткие частые слова (der Tisch) учат с артиклем, das Regal → Regale — с формой.
 Подсказка показывается и при верном, и при неверном ответе.
 
-В `hints` у слова до одной строки на поле: `field` — `gender`, `plural`, `pres:2s`, `imp:du` (по лицу) или `perf:aux`; приложение берёт её
+В `hints` у слова до одной строки на поле: `field` — `gender`, `plural`, `pres:2s`, `past:2s`, `imp:du` (по лицу) или `perf:aux`; приложение берёт её
 так: `data.hint(word.id, 'plural')`.
 
 ## Проверки

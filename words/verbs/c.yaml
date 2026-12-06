@@ -7,7 +7,13 @@
   - [chatten]
   - [chattet]
   - [chatten]
-  past: [chattete]
+  past:
+  - [chattete]
+  - [chattetest]
+  - [chattete]
+  - [chatteten]
+  - [chattetet]
+  - [chatteten]
   pp: [gechattet]
   aux: [haben]
   sep: false

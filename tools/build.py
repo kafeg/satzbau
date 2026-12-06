@@ -10,7 +10,7 @@ import glob, gzip, json, os, re, shutil, sqlite3, sys
 import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import cells, clozes, examples, hints, letters, lexicon, nums, ru_report  # noqa: E402
+import cells, clozes, examples, hints, letters, lexicon, nums, past, ru_report  # noqa: E402
 from checks.verbs import verb_class  # noqa: E402
 from verb_facts import verb_facts  # noqa: E402
 
@@ -19,9 +19,10 @@ OUT = os.path.join(ROOT, 'build', 'satzbau.sqlite')
 PARTS = lexicon.parts()
 # колонки words: общие, потом колонки частей речи (Pos.columns, в порядке lexicon.PARTS), потом общие
 HEAD = ['id TEXT PRIMARY KEY', 'pos TEXT NOT NULL', 'lemma TEXT NOT NULL', 'sense TEXT']
-# выводы сборки, не поля words/: refl и asked — по фразам (tools/verb_facts.py), vclass — класс глагола по формам
+# выводы сборки, не поля words/: refl и asked — по фразам (tools/verb_facts.py), vclass — класс глагола по формам,
+# preterite — Präteritum спрашиваем (tools/past.py)
 TAIL = ['ru TEXT', 'ru_llm INTEGER NOT NULL', 'en TEXT', 'en_llm INTEGER NOT NULL', 'freq INTEGER', 'level TEXT',
-        'skip TEXT NOT NULL', 'refl INTEGER', 'asked TEXT', 'vclass TEXT']
+        'skip TEXT NOT NULL', 'refl INTEGER', 'asked TEXT', 'vclass TEXT', 'preterite INTEGER']
 COLUMNS = {c: k for p in PARTS for c, k in p.columns.items()}
 
 SCHEMA = '''
@@ -157,10 +158,10 @@ def main():
                 if h:
                     n_hints += 1
                     db.execute('INSERT INTO hints VALUES (?,?,?,?,?)', (w['id'], name, h['rule'], int(h['ok']), h['head']))
-        vclass = ' '.join(sorted(verb_class(w['lemma'], w['pres'], w['past'], w['pp']))) if verb else None
+        vclass = ' '.join(sorted(verb_class(w['lemma'], w['pres'], w['past'][2], w['pp']))) if verb else None
         row = [w['id'], pos.wikt, w['lemma'], w.get('sense'), *(cell(pos, w, c) for c in COLUMNS),
                w['ru'], llm(w, 'ru'), w['en'], llm(w, 'en'), w['freq'], w['level'], json.dumps(w.get('skip', {}), ensure_ascii=False),
-               0 if verb else None, None, vclass]
+               0 if verb else None, None, vclass, int(w['lemma'] in past.SPOKEN and bool(w['level'])) if verb else None]
         db.execute(f'INSERT INTO words VALUES ({",".join("?" * len(row))})', row)
     for p in sorted(glob.glob(os.path.join(ROOT, 'themes', '*.yaml'))):
         t = yaml.safe_load(open(p, encoding='utf-8'))

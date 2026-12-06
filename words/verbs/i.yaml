@@ -7,7 +7,13 @@
   - [identifizieren]
   - [identifiziert]
   - [identifizieren]
-  past: [identifizierte]
+  past:
+  - [identifizierte]
+  - [identifiziertest]
+  - [identifizierte]
+  - [identifizierten]
+  - [identifiziertet]
+  - [identifizierten]
   pp: [identifiziert]
   aux: [haben]
   sep: false
@@ -30,7 +36,13 @@
   - [ignorieren]
   - [ignoriert]
   - [ignorieren]
-  past: [ignorierte]
+  past:
+  - [ignorierte]
+  - [ignoriertest]
+  - [ignorierte]
+  - [ignorierten]
+  - [ignoriertet]
+  - [ignorierten]
   pp: [ignoriert]
   aux: [haben]
   sep: false
@@ -53,7 +65,13 @@
   - [impfen]
   - [impft]
   - [impfen]
-  past: [impfte]
+  past:
+  - [impfte]
+  - [impftest]
+  - [impfte]
+  - [impften]
+  - [impftet]
+  - [impften]
   pp: [geimpft]
   aux: [haben]
   sep: false
@@ -76,7 +94,13 @@
   - [infizieren]
   - [infiziert]
   - [infizieren]
-  past: [infizierte]
+  past:
+  - [infizierte]
+  - [infiziertest]
+  - [infizierte]
+  - [infizierten]
+  - [infiziertet]
+  - [infizierten]
   pp: [infiziert]
   aux: [haben]
   sep: false
@@ -99,7 +123,13 @@
   - [informieren]
   - [informiert]
   - [informieren]
-  past: [informierte]
+  past:
+  - [informierte]
+  - [informiertest]
+  - [informierte]
+  - [informierten]
+  - [informiertet]
+  - [informierten]
   pp: [informiert]
   aux: [haben]
   sep: false
@@ -122,7 +152,13 @@
   - [halten inne]
   - [haltet inne]
   - [halten inne]
-  past: [hielt inne]
+  past:
+  - [hielt inne]
+  - [hieltest inne, hieltst inne]
+  - [hielt inne]
+  - [hielten inne]
+  - [hieltet inne]
+  - [hielten inne]
   pp: [innegehalten]
   aux: [haben]
   sep: true
@@ -145,7 +181,13 @@
   - [inspirieren]
   - [inspiriert]
   - [inspirieren]
-  past: [inspirierte]
+  past:
+  - [inspirierte]
+  - [inspiriertest]
+  - [inspirierte]
+  - [inspirierten]
+  - [inspiriertet]
+  - [inspirierten]
   pp: [inspiriert]
   aux: [haben]
   sep: false
@@ -168,7 +210,13 @@
   - [installieren]
   - [installiert]
   - [installieren]
-  past: [installierte]
+  past:
+  - [installierte]
+  - [installiertest]
+  - [installierte]
+  - [installierten]
+  - [installiertet]
+  - [installierten]
   pp: [installiert]
   aux: [haben]
   sep: false
@@ -191,7 +239,13 @@
   - [integrieren]
   - [integriert]
   - [integrieren]
-  past: [integrierte]
+  past:
+  - [integrierte]
+  - [integriertest]
+  - [integrierte]
+  - [integrierten]
+  - [integriertet]
+  - [integrierten]
   pp: [integriert]
   aux: [haben]
   sep: false
@@ -214,7 +268,13 @@
   - [interessieren]
   - [interessiert]
   - [interessieren]
-  past: [interessierte]
+  past:
+  - [interessierte]
+  - [interessiertest]
+  - [interessierte]
+  - [interessierten]
+  - [interessiertet]
+  - [interessierten]
   pp: [interessiert]
   aux: [haben]
   sep: false
@@ -237,7 +297,13 @@
   - [investieren]
   - [investiert]
   - [investieren]
-  past: [investierte]
+  past:
+  - [investierte]
+  - [investiertest]
+  - [investierte]
+  - [investierten]
+  - [investiertet]
+  - [investierten]
   pp: [investiert]
   aux: [haben]
   sep: false
@@ -260,7 +326,13 @@
   - [irren]
   - [irrt]
   - [irren]
-  past: [irrte]
+  past:
+  - [irrte]
+  - [irrtest]
+  - [irrte]
+  - [irrten]
+  - [irrtet]
+  - [irrten]
   pp: [geirrt]
   aux: [haben, sein]
   sep: false

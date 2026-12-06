@@ -67,7 +67,7 @@ def _pres(p):
     его формы учат наизусть, правило окончаний к нему не прикладывают."""
     def get(w):
         pres = w.get('pres')
-        if not pres or not pres[PERSONS.index(p)] or 'irregular' in verb_class(w['lemma'], pres, w['past'], w['pp']):
+        if not pres or not pres[PERSONS.index(p)] or 'irregular' in verb_class(w['lemma'], pres, w['past'][2], w['pp']):
             return None
         return pres[PERSONS.index(p)][0].split()[0]
     return get
@@ -90,6 +90,31 @@ def _imp(p):
 
 def _first(x):
     return x.split(' ')[0]
+
+
+# окончание Präteritum по лицу: к форме er (war, hatte) — ich без окончания, du -st, wir и sie -en, ihr -t; значение
+# слова — основные формы er и лица без приставки; у безличного (es hagelte) лиц нет — None
+PAST_CLAIMS = ('—', '-st', '-en', '-t')
+
+
+def _past(p):
+    def get(w):
+        past = w.get('past')
+        if not past or not past[2] or not past[PERSONS.index(p)]:
+            return None
+        return {'er': _first(past[2][0]), 'f': _first(past[PERSONS.index(p)][0])}
+    return get
+
+
+def past_holds(claim, v):
+    """Верно ли правило Präteritum для значения слова v (_past): вставное e (fandest, fandet) и -n после -e (hatten) —
+    то же окончание."""
+    er, f = v['er'], v['f']
+    if claim == '—':
+        return f == er
+    if claim == '-en':
+        return f == er + ('n' if er.endswith('e') else 'en')
+    return f in (er + claim[1:], er + 'e' + claim[1:])
 
 
 def du_stem(pres):
@@ -164,7 +189,8 @@ def ieren(body):
 
 def _perf(part):
     def get(w):
-        pres, past, pp, aux = w.get('pres'), w.get('past') or [], w.get('pp') or [], w.get('aux') or []
+        pres, pp, aux = w.get('pres'), w.get('pp') or [], w.get('aux') or []
+        past = (w.get('past') or [[]] * 3)[2]
         pp = [x for x in pp if x != w['lemma']]
         if not pres or not pres[2] or not pp or not aux or (pres[0] and _first(pres[0][0]) == _first(pres[2][0])):
             return None
@@ -208,10 +234,11 @@ def perf_holds(claim, v):
 
 # поле → значения, которые правило может утверждать; head — «как у последней части сложного слова»
 FIELDS = {'gender': {'m', 'f', 'n', 'head'}, 'plural': {*PLURAL, 'head'}, 'pres': set(ENDINGS), 'imp': set(IMP_CLAIMS),
-          'perf': set(PERF_CLAIMS)}
+          'perf': set(PERF_CLAIMS), 'past': set(PAST_CLAIMS)}
 # имя подсказки → значение у слова (то, что учим); у множественного — тип первой формы, у Präsens — форма лица
 TRUTH = {'gender': lambda w: (w.get('gender') or [None])[0], 'plural': _plural,
-         **{f'pres:{p}': _pres(p) for p in PERSONS}, **{f'imp:{p}': _imp(p) for p in IMP}, **{f'perf:{p}': _perf(p) for p in PERF}}
+         **{f'pres:{p}': _pres(p) for p in PERSONS}, **{f'imp:{p}': _imp(p) for p in IMP}, **{f'perf:{p}': _perf(p) for p in PERF},
+         **{f'past:{p}': _past(p) for p in PERSONS if p != '3s'}}
 # подсказки слова: у Präsens по одной на лицо
 NAMES = tuple(TRUTH)
 HEAD_TEXT = {'gender': 'род последней части', 'plural': 'множественное как у последней части'}
@@ -228,14 +255,22 @@ def holds(name, claim, value):
         return imp_holds(claim, value)
     if base(name) == 'perf':
         return perf_holds(claim, value)
+    if base(name) == 'past':
+        return past_holds(claim, value)
     return value.endswith(claim[1:]) if base(name) == 'pres' else value == claim
 
 
-def load():
-    rules = []
+def rule_list():
+    """Правила-подсказки rules/*.yaml; правило без then — не подсказка (past-spoken: какие глаголы спрашиваем, tools/past.py)."""
+    out = []
     for p in sorted(glob.glob(os.path.join(ROOT, 'rules', '*.yaml'))):
         if not p.endswith('sources.yaml'):
-            rules += yaml.safe_load(open(p, encoding='utf-8'))
+            out += [r for r in yaml.safe_load(open(p, encoding='utf-8')) if 'then' in r]
+    return out
+
+
+def load():
+    rules = rule_list()
     stats = {x['id']: x for x in map(json.loads, open(os.path.join(ROOT, 'evidence', 'rules.jsonl'), encoding='utf-8'))}
     heads = {x['lemma']: x for x in map(json.loads, open(os.path.join(ROOT, 'evidence', 'heads.jsonl'), encoding='utf-8'))}
     sources = yaml.safe_load(open(os.path.join(ROOT, 'rules', 'sources.yaml'), encoding='utf-8'))
@@ -254,7 +289,7 @@ def share(stats, rid):
 
 def applies(rule, word, name=None):
     """word — lemma и gender. Условие gender (род слова из списка) — само или добавка к suffix или list;
-    person — правило о лице подсказки name (pres:2s); imp — Imperativ лица (imp:du), umlaut — у du Präsens умлаут, которого нет у ich."""
+    person — правило о лице подсказки name (pres:2s); past — окончание Präteritum лица (past:2s); imp — Imperativ лица (imp:du), umlaut — у du Präsens умлаут, которого нет у ich."""
     w, lemma = rule['when'], word['lemma']
     if 'perf' in w:
         v = TRUTH[name](word) if name is not None and name == f'perf:{w["perf"]}' else None
@@ -263,6 +298,8 @@ def applies(rule, word, name=None):
         # слабый — «ge + форма er» — только у глагола с ge: без ge (besuchen) — правило ge
         cls = 'class' not in w or perf_class(v) == w['class'] and not (w['class'] == 'weak' and v['noge'])
         return cls and ('prefix' not in w or perf_prefix(v, w['prefix']))
+    if 'past' in w:
+        return name is not None and name == f'past:{w["past"]}' and TRUTH[name](word) is not None
     if 'imp' in w:
         v = TRUTH.get(name, lambda _: None)(word) if name is not None and name == f'imp:{w["imp"]}' else None
         return v is not None and (not w.get('umlaut') or umlauted(v['pres']))
@@ -300,7 +337,7 @@ def head_of(lemma, name, value, heads):
 def text(rule):
     f, v = field(rule)
     w = rule['when']
-    if f in ('imp', 'perf'):
+    if f in ('imp', 'perf', 'past'):
         return rule['title']
     if v == 'head':
         return HEAD_TEXT[f]

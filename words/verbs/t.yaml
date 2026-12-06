@@ -7,7 +7,13 @@
   - [tanken]
   - [tankt]
   - [tanken]
-  past: [tankte]
+  past:
+  - [tankte]
+  - [tanktest]
+  - [tankte]
+  - [tankten]
+  - [tanktet]
+  - [tankten]
   pp: [getankt]
   aux: [haben]
   sep: false
@@ -30,7 +36,13 @@
   - [tanzen]
   - [tanzt]
   - [tanzen]
-  past: [tanzte]
+  past:
+  - [tanzte]
+  - [tanztest]
+  - [tanzte]
+  - [tanzten]
+  - [tanztet]
+  - [tanzten]
   pp: [getanzt]
   aux: [haben]
   sep: false
@@ -53,7 +65,13 @@
   - [tapezieren]
   - [tapeziert]
   - [tapezieren]
-  past: [tapezierte]
+  past:
+  - [tapezierte]
+  - [tapeziertest]
+  - [tapezierte]
+  - [tapezierten]
+  - [tapeziertet]
+  - [tapezierten]
   pp: [tapeziert]
   aux: [haben]
   sep: false
@@ -76,7 +94,13 @@
   - [tauchen]
   - [taucht]
   - [tauchen]
-  past: [tauchte]
+  past:
+  - [tauchte]
+  - [tauchtest]
+  - [tauchte]
+  - [tauchten]
+  - [tauchtet]
+  - [tauchten]
   pp: [getaucht]
   aux: [sein, haben]
   sep: false
@@ -99,7 +123,13 @@
   - [taufen]
   - [tauft]
   - [taufen]
-  past: [taufte]
+  past:
+  - [taufte]
+  - [tauftest]
+  - [taufte]
+  - [tauften]
+  - [tauftet]
+  - [tauften]
   pp: [getauft]
   aux: [haben]
   sep: false
@@ -122,7 +152,13 @@
   - [taugen]
   - [taugt]
   - [taugen]
-  past: [taugte]
+  past:
+  - [taugte]
+  - [taugtest]
+  - [taugte]
+  - [taugten]
+  - [taugtet]
+  - [taugten]
   pp: [getaugt]
   aux: [haben]
   sep: false
@@ -145,7 +181,13 @@
   - [tauschen]
   - [tauscht]
   - [tauschen]
-  past: [tauschte]
+  past:
+  - [tauschte]
+  - [tauschtest]
+  - [tauschte]
+  - [tauschten]
+  - [tauschtet]
+  - [tauschten]
   pp: [getauscht]
   aux: [haben]
   sep: false
@@ -168,7 +210,13 @@
   - [teilen]
   - [teilt]
   - [teilen]
-  past: [teilte]
+  past:
+  - [teilte]
+  - [teiltest]
+  - [teilte]
+  - [teilten]
+  - [teiltet]
+  - [teilten]
   pp: [geteilt]
   aux: [haben]
   sep: false
@@ -191,7 +239,13 @@
   - [nehmen teil]
   - [nehmt teil]
   - [nehmen teil]
-  past: [nahm teil]
+  past:
+  - [nahm teil]
+  - [nahmst teil]
+  - [nahm teil]
+  - [nahmen teil]
+  - [nahmt teil]
+  - [nahmen teil]
   pp: [teilgenommen]
   aux: [haben]
   sep: true
@@ -214,7 +268,13 @@
   - [telefonieren]
   - [telefoniert]
   - [telefonieren]
-  past: [telefonierte]
+  past:
+  - [telefonierte]
+  - [telefoniertest]
+  - [telefonierte]
+  - [telefonierten]
+  - [telefoniertet]
+  - [telefonierten]
   pp: [telefoniert]
   aux: [haben]
   sep: false
@@ -237,7 +297,13 @@
   - [testen]
   - [testet]
   - [testen]
-  past: [testete]
+  past:
+  - [testete]
+  - [testetest]
+  - [testete]
+  - [testeten]
+  - [testetet]
+  - [testeten]
   pp: [getestet]
   aux: [haben]
   sep: false
@@ -260,7 +326,13 @@
   - [tilgen]
   - [tilgt]
   - [tilgen]
-  past: [tilgte]
+  past:
+  - [tilgte]
+  - [tilgtest]
+  - [tilgte]
+  - [tilgten]
+  - [tilgtet]
+  - [tilgten]
   pp: [getilgt]
   aux: [haben]
   sep: false
@@ -283,7 +355,13 @@
   - [tippen]
   - [tippt]
   - [tippen]
-  past: [tippte]
+  past:
+  - [tippte]
+  - [tipptest]
+  - [tippte]
+  - [tippten]
+  - [tipptet]
+  - [tippten]
   pp: [getippt]
   aux: [haben]
   sep: false
@@ -306,7 +384,13 @@
   - [schlagen tot]
   - [schlagt tot]
   - [schlagen tot]
-  past: [schlug tot]
+  past:
+  - [schlug tot]
+  - [schlugst tot]
+  - [schlug tot]
+  - [schlugen tot]
+  - [schlugt tot]
+  - [schlugen tot]
   pp: [totgeschlagen]
   aux: [haben]
   sep: true
@@ -329,7 +413,13 @@
   - [tragen]
   - [tragt]
   - [tragen]
-  past: [trug]
+  past:
+  - [trug]
+  - [trugst]
+  - [trug]
+  - [trugen]
+  - [trugt]
+  - [trugen]
   pp: [getragen]
   aux: [haben]
   sep: false
@@ -352,7 +442,13 @@
   - [trainieren]
   - [trainiert]
   - [trainieren]
-  past: [trainierte]
+  past:
+  - [trainierte]
+  - [trainiertest]
+  - [trainierte]
+  - [trainierten]
+  - [trainiertet]
+  - [trainierten]
   pp: [trainiert]
   aux: [haben]
   sep: false
@@ -375,7 +471,13 @@
   - [transportieren]
   - [transportiert]
   - [transportieren]
-  past: [transportierte]
+  past:
+  - [transportierte]
+  - [transportiertest]
+  - [transportierte]
+  - [transportierten]
+  - [transportiertet]
+  - [transportierten]
   pp: [transportiert]
   aux: [haben]
   sep: false
@@ -398,7 +500,13 @@
   - [trauen]
   - [traut]
   - [trauen]
-  past: [traute]
+  past:
+  - [traute]
+  - [trautest]
+  - [traute]
+  - [trauten]
+  - [trautet]
+  - [trauten]
   pp: [getraut]
   aux: [haben]
   sep: false
@@ -421,7 +529,13 @@
   - [treffen]
   - [trefft]
   - [treffen]
-  past: [traf]
+  past:
+  - [traf]
+  - [trafst]
+  - [traf]
+  - [trafen]
+  - [traft]
+  - [trafen]
   pp: [getroffen]
   aux: [haben]
   sep: false
@@ -444,7 +558,13 @@
   - [treiben]
   - [treibt]
   - [treiben]
-  past: [trieb]
+  past:
+  - [trieb]
+  - [triebst]
+  - [trieb]
+  - [trieben]
+  - [triebt]
+  - [trieben]
   pp: [getrieben]
   aux: [haben, sein]
   sep: false
@@ -467,7 +587,13 @@
   - [trennen]
   - [trennt]
   - [trennen]
-  past: [trennte]
+  past:
+  - [trennte]
+  - [trenntest]
+  - [trennte]
+  - [trennten]
+  - [trenntet]
+  - [trennten]
   pp: [getrennt]
   aux: [haben]
   sep: false
@@ -490,7 +616,13 @@
   - [treten]
   - [tretet]
   - [treten]
-  past: [trat]
+  past:
+  - [trat]
+  - [tratest, tratst]
+  - [trat]
+  - [traten]
+  - [tratet]
+  - [traten]
   pp: [getreten]
   aux: [haben, sein]
   sep: false
@@ -513,7 +645,13 @@
   - [triefen]
   - [trieft]
   - [triefen]
-  past: [troff, triefte]
+  past:
+  - [triefte, troff]
+  - [trieftest, troffst]
+  - [troff, triefte]
+  - [trieften, troffen]
+  - [trieftet, trofft]
+  - [trieften, troffen]
   pp: [getroffen, getrieft]
   aux: [haben]
   sep: false
@@ -536,7 +674,13 @@
   - [trinken]
   - [trinkt]
   - [trinken]
-  past: [trank]
+  past:
+  - [trank]
+  - [trankst]
+  - [trank]
+  - [tranken]
+  - [trankt]
+  - [tranken]
   pp: [getrunken]
   aux: [haben]
   sep: false
@@ -559,7 +703,13 @@
   - [trocknen]
   - [trocknet]
   - [trocknen]
-  past: [trocknete]
+  past:
+  - [trocknete]
+  - [trocknetest]
+  - [trocknete]
+  - [trockneten]
+  - [trocknetet]
+  - [trockneten]
   pp: [getrocknet]
   aux: [sein, haben]
   sep: false
@@ -582,7 +732,13 @@
   - [träumen]
   - [träumt]
   - [träumen]
-  past: [träumte]
+  past:
+  - [träumte]
+  - [träumtest]
+  - [träumte]
+  - [träumten]
+  - [träumtet]
+  - [träumten]
   pp: [geträumt]
   aux: [haben]
   sep: false
@@ -605,7 +761,13 @@
   - [trösten]
   - [tröstet]
   - [trösten]
-  past: [tröstete]
+  past:
+  - [tröstete]
+  - [tröstetest]
+  - [tröstete]
+  - [trösteten]
+  - [tröstetet]
+  - [trösteten]
   pp: [getröstet]
   aux: [haben]
   sep: false
@@ -628,7 +790,13 @@
   - [trügen]
   - [trügt]
   - [trügen]
-  past: [trog]
+  past:
+  - [trog]
+  - [trogst]
+  - [trog]
+  - [trogen]
+  - [trogt]
+  - [trogen]
   pp: [getrogen]
   aux: [haben]
   sep: false
@@ -652,7 +820,13 @@
   - [tun]
   - [tut]
   - [tun]
-  past: [tat]
+  past:
+  - [tat]
+  - [tatest, tatst]
+  - [tat]
+  - [taten]
+  - [tatet]
+  - [taten]
   pp: [getan]
   aux: [haben]
   sep: false
@@ -675,7 +849,13 @@
   - [tun]
   - [tut]
   - [tun]
-  past: [tat]
+  past:
+  - [tat]
+  - [tatest, tatst]
+  - [tat]
+  - [taten]
+  - [tatet]
+  - [taten]
   pp: [getan]
   aux: [haben]
   sep: false
@@ -698,7 +878,13 @@
   - [tätigen]
   - [tätigt]
   - [tätigen]
-  past: [tätigte]
+  past:
+  - [tätigte]
+  - [tätigtest]
+  - [tätigte]
+  - [tätigten]
+  - [tätigtet]
+  - [tätigten]
   pp: [getätigt]
   aux: [haben]
   sep: false
@@ -721,7 +907,13 @@
   - [täuschen]
   - [täuscht]
   - [täuschen]
-  past: [täuschte]
+  past:
+  - [täuschte]
+  - [täuschtest]
+  - [täuschte]
+  - [täuschten]
+  - [täuschtet]
+  - [täuschten]
   pp: [getäuscht]
   aux: [haben]
   sep: false
@@ -744,7 +936,13 @@
   - [töten]
   - [tötet]
   - [töten]
-  past: [tötete]
+  past:
+  - [tötete]
+  - [tötetest]
+  - [tötete]
+  - [töteten]
+  - [tötetet]
+  - [töteten]
   pp: [getötet]
   aux: [haben]
   sep: false

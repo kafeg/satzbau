@@ -23,7 +23,8 @@ Präsens по лицу: пропуск — токен этой записи в P
 предложения (там это и sie). sie не берём — она и 3 л. ед. ч., и мн. ч.: форма в пропуске не однозначна. Imperativ не подходит: «Bitte iss
 etwas!» — без подлежащего, а «Lesen Sie weiter!», «Fahren wir!» разметка путает с Präsens — глагол первым в
 предложении (в начале фразы, после знака или bitte), подлежащее за ним, и это не вопрос. Глагол во фразе один раз, и ни один другой токен не равен
-форме Präsens этого глагола — иначе он выдал бы ответ.
+форме Präsens этого глагола — иначе он выдал бы ответ. Präteritum по лицу (past:2s) — так же, формы из past записи, и
+только у глаголов, у которых его спрашиваем (tools/past.py): «Wo ___ du gestern?».
 
 Вторая часть рамки (second) — подчёркнута во фразе: у отделяемого пропуск — основа («Wann ___ du auf?»), а приставка —
 токен после пропуска, ровно один, в конце предложения (дальше знак или конец фразы); без неё фраза не годится
@@ -52,6 +53,8 @@ zugenommen», «Du wirst duschen», «Er ist gefahren» спрашивали б�
 Порядок: сначала русский перевод человека, потом любой русский; потом проще — самое редкое слово фразы
 (сущ. и глаголы, по freq слов базы, слово не из базы — редкое; спрашиваемое слово не считается); потом Tatoeba, потом короче.
 """
+from past import SPOKEN
+
 ART = {'m': 'Der', 'f': 'Die', 'n': 'Das'}
 GIVES = {'er', 'ihn', 'ihm', 'sie', 'es', 'sein', 'seine', 'seinen', 'seinem', 'seiner', 'seines',
          'ihr', 'ihre', 'ihren', 'ihrem', 'ihrer', 'ihres', 'dessen', 'deren'}
@@ -77,7 +80,7 @@ def verb_forms(verb):
     """Формы глагола в нижнем регистре, первым словом: инфинитив, Präsens, Imperativ, Präteritum, Partizip II
     («grüße», «antworten», «gefahren»)."""
     out = {verb['lemma'].lower()}
-    for xs in verb.get('pres', []) + verb.get('imp', []) + [verb.get('past', []), verb.get('pp', [])]:
+    for xs in verb.get('pres', []) + verb.get('imp', []) + verb.get('past', []) + [verb.get('pp', [])]:
         out.update(x.split(' ')[0].lower() for x in xs)
     return out
 
@@ -171,22 +174,43 @@ def second(word, tok, i):
     return k if k + 1 == len(tok) or tok[k + 1][0] in END else None
 
 
-def pres_gap(p):
+TENSE = {'pres': 'Pres', 'past': 'Past'}
+
+
+def cells_of(word, x):
+    """Клетки (время, лицо) глагола с этой формой: warst — только (past, 2s), war — (past, 1s) и (past, 3s), warte —
+    (pres, 1s) и Imperativ du."""
+    cells = [(f, q, xs) for f in TENSE for q, xs in zip(PERSONS, word.get(f) or [])] + \
+        [('imp', q, xs) for q, xs in zip(IMP, word.get('imp') or [])]
+    return {(f, q) for f, q, xs in cells if x in [y.split(' ')[0] for y in xs]}
+
+
+def finite(word, field, p, text, morph):
+    """Токен — форма лица p в этом времени: форма записи этого лица; по разметке — изъявительное, личная форма, это
+    лицо и число; время — по разметке или по форме, если она однозначна (только в этой клетке: spaCy размечает
+    warst, wart как Präsens)."""
+    cs = cells_of(word, text)
+    if (field, p) not in cs or (_feat(morph, 'VerbForm'), _feat(morph, 'Mood'), _feat(morph, 'Person'), _feat(morph, 'Number')) != \
+            ('Fin', 'Ind', p[0], 'Sing' if p[1] == 's' else 'Plur'):
+        return False
+    return cs == {(field, p)} or _feat(morph, 'Tense') == TENSE[field]
+
+
+def finite_gap(field, p):
+    """Пропуск формы лица p в Präsens (field pres) или Präteritum (past); Präteritum — только у глаголов, у которых его
+    спрашиваем (tools/past.py)."""
     def gap(word, s, verbs: set[str] | frozenset[str] = frozenset()):
-        """Номер токена-пропуска во фразе s для формы Präsens лица p глагола word или None."""
+        """Номер токена-пропуска во фразе s для формы лица p глагола word или None."""
         tok = s['tok']
-        if len(tok) < 3 or helper(word, tok):
+        if len(tok) < 3 or helper(word, tok) or field == 'past' and word['lemma'] not in SPOKEN:
             return None
         i = _once(word, tok)
         if i is None:
             return None
         text, _, upos, morph, _ = tok[i]
-        if upos not in ('VERB', 'AUX') or _feat(morph, 'Mood') != 'Ind' or _feat(morph, 'Tense') != 'Pres' \
-                or _feat(morph, 'VerbForm') != 'Fin' or (_feat(morph, 'Person'), _feat(morph, 'Number')) != (p[0], 'Sing' if p[1] == 's' else 'Plur'):
+        if upos not in ('VERB', 'AUX') or not finite(word, field, p, text if i else text[0].lower() + text[1:], morph):
             return None
-        forms = {x.split(' ')[0] for xs in word['pres'] for x in xs}
-        if (text if i else text[0].lower() + text[1:]) not in [x.split(' ')[0] for x in word['pres'][PERSONS.index(p)]]:
-            return None
+        forms = {x.split(' ')[0] for xs in word[field] for x in xs}
         if word.get('sep') and second(word, tok, i) is None:
             return None
         if any(t[0].lower() in {f.lower() for f in forms} for k, t in enumerate(tok) if k != i):
@@ -292,7 +316,7 @@ def perf_gap(part):
 
 
 # поле → (часть речи, как найти пропуск)
-GAPS = {'gender': ('noun', gender_gap), 'plural': ('noun', plural_gap), **{f'pres:{p}': ('verb', pres_gap(p)) for p in PERSONS},
+GAPS = {'gender': ('noun', gender_gap), 'plural': ('noun', plural_gap), **{f'{f}:{p}': ('verb', finite_gap(f, p)) for f in TENSE for p in PERSONS},
         **{f'imp:{p}': ('verb', imp_gap(p)) for p in IMP}, 'perf:aux': ('verb', perf_gap('aux')), 'perf:pp': ('verb', perf_gap('pp'))}
 
 

@@ -3,13 +3,9 @@
 import { Fragment } from 'react'
 import { type Conj as A, phrased, right } from '../../core/exercises/conj.ts'
 import type { Verb } from '../../core/types.ts'
-import { PERSONS, type Person, PRONOUN, at, gapForm, infinitive, lemmaOf, modal, persons, presForms, stem, verbClass, vowelChange, withPronoun } from '../../core/verb.ts'
-import { FormsTable, hits } from '../answer/FormsTable.tsx'
+import { ASK, PERSONS, type Person, SHORT, at, formsOf, gapForm, infinitive, lemmaOf, modal, persons, stem, verbClass, vowelChange, withPronoun } from '../../core/verb.ts'
+import { personBoard, personsTable } from '../answer/Persons.tsx'
 import type { Note, View } from '../answer/view.ts'
-
-// лицо в вопросе, заметке и озвучке: коротко; «sie/Sie» — чтобы не спутать с «sie» 3 л. ед. ч.
-const ASK: Record<Person, string> = { '1s': 'ich', '2s': 'du', '3s': 'er', '1p': 'wir', '2p': 'ihr', '3p': 'sie/Sie' }
-const SHORT: Record<Person, string> = { ...ASK, '3p': 'sie' }
 
 const main = (w: Verb, p: Person) => w.pres[at(p)]![0]!
 // форма лица в разборе: вариант, который выбран и верен (bäckst), иначе основная
@@ -83,22 +79,17 @@ const spoken = (w: Verb, p: Person) => `${SHORT[p]} ${full(w, p, main(w, p))}`
 export const conj: View<A, Verb> = {
   title: lemmaOf,
   // во фразе у отделяемого — без приставки: она уже стоит в конце фразы
-  options: (w, q, how) => presForms(w).map((f) => ({ a: { p: q as Person, f }, label: how && phrased(w, how) ? gapForm(w, f) : f })),
+  options: (w, q, how) => formsOf(w).map((f) => ({ a: { p: q as Person, f }, label: how && phrased(w, how) ? gapForm(w, f) : f })),
   art: () => null,
   ask: (_, q) => (q ? `${ASK[q as Person]} …?` : null),
   // в пропуске — форма из фразы; какой глагол — под фразой
   phrase: { fill: () => 'v', cue: lemmaOf },
-  board: { title: null, tag: () => 'все лица', place: 'after', row: (_, q) => PRONOUN[q as Person], sub: () => null, said: (w, q) => spoken(w, q as Person) },
+  board: personBoard('все лица', spoken),
   facts: (w, got, q, _how, phrase) => {
     const ps = persons(w)
     const p = (q as Person | undefined) ?? got[0]?.p ?? ps[0]!
     return {
-      forms: (
-        <FormsTable
-          rows={ps.map((x) => ({ label: PRONOUN[x], text: full(w, x, shown(w, x, got)), show: <Form w={w} p={x} f={shown(w, x, got)} /> }))}
-          hit={hits(got, (a) => right(w, a), ps)}
-        />
-      ),
+      forms: personsTable({ ps, got, ok: (a) => right(w, a), text: (x) => full(w, x, shown(w, x, got)), show: (x) => <Form w={w} p={x} f={shown(w, x, got)} /> }),
       note: note(w, got, phrase?.word?.text),
       label: label(w),
       // у неправильного правила окончаний нет: подсказки в базе тоже нет (tools/hints.py)

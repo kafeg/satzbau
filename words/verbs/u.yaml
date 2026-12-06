@@ -7,7 +7,13 @@
   - [umarmen]
   - [umarmt]
   - [umarmen]
-  past: [umarmte]
+  past:
+  - [umarmte]
+  - [umarmtest]
+  - [umarmte]
+  - [umarmten]
+  - [umarmtet]
+  - [umarmten]
   pp: [umarmt]
   aux: [haben]
   sep: false
@@ -30,7 +36,13 @@
   - [bringen um]
   - [bringt um]
   - [bringen um]
-  past: [brachte um]
+  past:
+  - [brachte um]
+  - [brachtest um]
+  - [brachte um]
+  - [brachten um]
+  - [brachtet um]
+  - [brachten um]
   pp: [umgebracht]
   aux: [haben]
   sep: true
@@ -53,7 +65,13 @@
   - [drehen um]
   - [dreht um]
   - [drehen um]
-  past: [drehte um]
+  past:
+  - [drehte um]
+  - [drehtest um]
+  - [drehte um]
+  - [drehten um]
+  - [drehtet um]
+  - [drehten um]
   pp: [umgedreht]
   aux: [haben]
   sep: true
@@ -77,7 +95,13 @@
   - [umfassen]
   - [umfasst]
   - [umfassen]
-  past: [umfasste]
+  past:
+  - [umfasste]
+  - [umfasstest]
+  - [umfasste]
+  - [umfassten]
+  - [umfasstet]
+  - [umfassten]
   pp: [umfasst]
   aux: [haben]
   sep: false
@@ -101,7 +125,13 @@
   - [fassen um]
   - [fasst um]
   - [fassen um]
-  past: [fasste um]
+  past:
+  - [fasste um]
+  - [fasstest um]
+  - [fasste um]
+  - [fassten um]
+  - [fasstet um]
+  - [fassten um]
   pp: [umgefasst]
   aux: [haben]
   sep: true
@@ -124,7 +154,13 @@
   - [geben um]
   - [gebt um]
   - [geben um]
-  past: [gab um]
+  past:
+  - [gab um]
+  - [gabst um]
+  - [gab um]
+  - [gaben um]
+  - [gabt um]
+  - [gaben um]
   pp: [umgegeben]
   aux: [haben]
   sep: true
@@ -147,7 +183,13 @@
   - [umgeben]
   - [umgebt]
   - [umgeben]
-  past: [umgab]
+  past:
+  - [umgab]
+  - [umgabst]
+  - [umgab]
+  - [umgaben]
+  - [umgabt]
+  - [umgaben]
   pp: [umgeben]
   aux: [haben]
   sep: false
@@ -172,7 +214,13 @@
   - [umgehen]
   - [umgeht]
   - [umgehen]
-  past: [umging]
+  past:
+  - [umging]
+  - [umgingst]
+  - [umging]
+  - [umgingen]
+  - [umgingt]
+  - [umgingen]
   pp: [umgangen]
   aux: [haben]
   sep: false
@@ -196,7 +244,13 @@
   - [gehen um]
   - [geht um]
   - [gehen um]
-  past: [ging um]
+  past:
+  - [ging um]
+  - [gingst um]
+  - [ging um]
+  - [gingen um]
+  - [gingt um]
+  - [gingen um]
   pp: [umgegangen]
   aux: [sein]
   sep: true
@@ -219,7 +273,13 @@
   - [können umhin]
   - [könnt umhin]
   - [können umhin]
-  past: [konnte umhin]
+  past:
+  - [konnte umhin]
+  - [konntest umhin]
+  - [konnte umhin]
+  - [konnten umhin]
+  - [konntet umhin]
+  - [konnten umhin]
   pp: [umhingekonnt]
   aux: [haben]
   sep: true
@@ -242,7 +302,13 @@
   - [kehren um]
   - [kehrt um]
   - [kehren um]
-  past: [kehrte um]
+  past:
+  - [kehrte um]
+  - [kehrtest um]
+  - [kehrte um]
+  - [kehrten um]
+  - [kehrtet um]
+  - [kehrten um]
   pp: [umgekehrt]
   aux: [sein, haben]
   sep: true
@@ -265,7 +331,13 @@
   - [kommen um]
   - [kommt um]
   - [kommen um]
-  past: [kam um]
+  past:
+  - [kam um]
+  - [kamst um]
+  - [kam um]
+  - [kamen um]
+  - [kamt um]
+  - [kamen um]
   pp: [umgekommen]
   aux: [sein]
   sep: true
@@ -288,7 +360,13 @@
   - [umkreisen]
   - [umkreist]
   - [umkreisen]
-  past: [umkreiste]
+  past:
+  - [umkreiste]
+  - [umkreistest]
+  - [umkreiste]
+  - [umkreisten]
+  - [umkreistet]
+  - [umkreisten]
   pp: [umkreist]
   aux: [haben]
   sep: false
@@ -311,7 +389,13 @@
   - [melden um]
   - [meldet um]
   - [melden um]
-  past: [meldete um]
+  past:
+  - [meldete um]
+  - [meldetest um]
+  - [meldete um]
+  - [meldeten um]
+  - [meldetet um]
+  - [meldeten um]
   pp: [umgemeldet]
   aux: [haben]
   sep: true
@@ -335,7 +419,13 @@
   - [rühren um]
   - [rührt um]
   - [rühren um]
-  past: [rührte um]
+  past:
+  - [rührte um]
+  - [rührtest um]
+  - [rührte um]
+  - [rührten um]
+  - [rührtet um]
+  - [rührten um]
   pp: [umgerührt]
   aux: [haben]
   sep: true
@@ -358,7 +448,13 @@
   - [schauen um]
   - [schaut um]
   - [schauen um]
-  past: [schaute um]
+  past:
+  - [schaute um]
+  - [schautest um]
+  - [schaute um]
+  - [schauten um]
+  - [schautet um]
+  - [schauten um]
   pp: [umgeschaut]
   aux: [haben]
   sep: true
@@ -381,7 +477,13 @@
   - [sehen um]
   - [seht um]
   - [sehen um]
-  past: [sah um]
+  past:
+  - [sah um]
+  - [sahst um]
+  - [sah um]
+  - [sahen um]
+  - [saht um]
+  - [sahen um]
   pp: [umgesehen]
   aux: [haben]
   sep: true
@@ -404,7 +506,13 @@
   - [setzen um]
   - [setzt um]
   - [setzen um]
-  past: [setzte um]
+  past:
+  - [setzte um]
+  - [setztest um]
+  - [setzte um]
+  - [setzten um]
+  - [setztet um]
+  - [setzten um]
   pp: [umgesetzt]
   aux: [haben]
   sep: true
@@ -427,7 +535,13 @@
   - [steigen um]
   - [steigt um]
   - [steigen um]
-  past: [stieg um]
+  past:
+  - [stieg um]
+  - [stiegst um]
+  - [stieg um]
+  - [stiegen um]
+  - [stiegt um]
+  - [stiegen um]
   pp: [umgestiegen]
   aux: [sein]
   sep: true
@@ -451,7 +565,13 @@
   - [umstellen, stellen um]
   - [umstellt, stellt um]
   - [umstellen, stellen um]
-  past: [umstellte]
+  past:
+  - [umstellte, stellte um]
+  - [umstelltest, stelltest um]
+  - [umstellte]
+  - [umstellten, stellten um]
+  - [umstelltet, stelltet um]
+  - [umstellten, stellten um]
   pp: [umstellt]
   aux: [haben]
   sep: false
@@ -475,7 +595,13 @@
   - [umstellen, stellen um]
   - [umstellt, stellt um]
   - [umstellen, stellen um]
-  past: [stellte um]
+  past:
+  - [umstellte, stellte um]
+  - [umstelltest, stelltest um]
+  - [stellte um]
+  - [umstellten, stellten um]
+  - [umstelltet, stelltet um]
+  - [umstellten, stellten um]
   pp: [umgestellt]
   aux: [haben]
   sep: true
@@ -498,7 +624,13 @@
   - [tauschen um]
   - [tauscht um]
   - [tauschen um]
-  past: [tauschte um]
+  past:
+  - [tauschte um]
+  - [tauschtest um]
+  - [tauschte um]
+  - [tauschten um]
+  - [tauschtet um]
+  - [tauschten um]
   pp: [umgetauscht]
   aux: [haben]
   sep: true
@@ -522,7 +654,13 @@
   - [ziehen um]
   - [zieht um]
   - [ziehen um]
-  past: [zog um]
+  past:
+  - [zog um]
+  - [zogst um]
+  - [zog um]
+  - [zogen um]
+  - [zogt um]
+  - [zogen um]
   pp: [umgezogen]
   aux: [sein, haben]
   sep: true
@@ -545,7 +683,13 @@
   - [umziehen]
   - [umzieht]
   - [umziehen]
-  past: [umzog]
+  past:
+  - [umzog]
+  - [umzogst]
+  - [umzog]
+  - [umzogen]
+  - [umzogt]
+  - [umzogen]
   pp: [umzogen]
   aux: [haben]
   sep: false
@@ -568,7 +712,13 @@
   - [unterbrechen]
   - [unterbrecht]
   - [unterbrechen]
-  past: [unterbrach]
+  past:
+  - [unterbrach]
+  - [unterbrachst]
+  - [unterbrach]
+  - [unterbrachen]
+  - [unterbracht]
+  - [unterbrachen]
   pp: [unterbrochen]
   aux: [haben]
   sep: false
@@ -591,7 +741,13 @@
   - [unterdrücken]
   - [unterdrückt]
   - [unterdrücken]
-  past: [unterdrückte]
+  past:
+  - [unterdrückte]
+  - [unterdrücktest]
+  - [unterdrückte]
+  - [unterdrückten]
+  - [unterdrücktet]
+  - [unterdrückten]
   pp: [unterdrückt]
   aux: [haben]
   sep: false
@@ -614,7 +770,13 @@
   - [gehen unter]
   - [geht unter]
   - [gehen unter]
-  past: [ging unter]
+  past:
+  - [ging unter]
+  - [gingst unter]
+  - [ging unter]
+  - [gingen unter]
+  - [gingt unter]
+  - [gingen unter]
   pp: [untergegangen]
   aux: [sein]
   sep: true
@@ -638,7 +800,13 @@
   - [unterhalten]
   - [unterhaltet]
   - [unterhalten]
-  past: [unterhielt]
+  past:
+  - [unterhielt]
+  - [unterhieltest, unterhieltst]
+  - [unterhielt]
+  - [unterhielten]
+  - [unterhieltet]
+  - [unterhielten]
   pp: [unterhalten]
   aux: [haben]
   sep: false
@@ -661,7 +829,13 @@
   - [halten unter]
   - [haltet unter]
   - [halten unter]
-  past: [hielt unter]
+  past:
+  - [hielt unter]
+  - [hieltest unter, hieltst unter]
+  - [hielt unter]
+  - [hielten unter]
+  - [hieltet unter]
+  - [hielten unter]
   pp: [untergehalten]
   aux: [haben]
   sep: true
@@ -684,7 +858,13 @@
   - [kommen unter]
   - [kommt unter]
   - [kommen unter]
-  past: [kam unter]
+  past:
+  - [kam unter]
+  - [kamst unter]
+  - [kam unter]
+  - [kamen unter]
+  - [kamt unter]
+  - [kamen unter]
   pp: [untergekommen]
   aux: [sein]
   sep: true
@@ -707,7 +887,13 @@
   - [unterlassen]
   - [unterlasst]
   - [unterlassen]
-  past: [unterließ]
+  past:
+  - [unterließ]
+  - [unterließt, unterließest]
+  - [unterließ]
+  - [unterließen]
+  - [unterließt]
+  - [unterließen]
   pp: [unterlassen]
   aux: [haben]
   sep: false
@@ -730,7 +916,13 @@
   - [unterlaufen]
   - [unterlauft]
   - [unterlaufen]
-  past: [unterlief]
+  past:
+  - [unterlief]
+  - [unterliefst]
+  - [unterlief]
+  - [unterliefen]
+  - [unterlieft]
+  - [unterliefen]
   pp: [unterlaufen]
   aux: [haben, sein]
   sep: false
@@ -755,7 +947,13 @@
   - [unterlaufen, laufen unter]
   - [unterlauft, lauft unter]
   - [laufen unter]
-  past: [lief unter]
+  past:
+  - [unterlief, lief unter]
+  - [unterliefst, liefst unter]
+  - [lief unter]
+  - [unterliefen, liefen unter]
+  - [unterlieft, lieft unter]
+  - [liefen unter]
   pp: [untergelaufen]
   aux: [sein]
   sep: true
@@ -779,7 +977,13 @@
   - [unternehmen]
   - [unternehmt]
   - [unternehmen]
-  past: [unternahm]
+  past:
+  - [unternahm]
+  - [unternahmst]
+  - [unternahm]
+  - [unternahmen]
+  - [unternahmt]
+  - [unternahmen]
   pp: [unternommen]
   aux: [haben]
   sep: false
@@ -802,7 +1006,13 @@
   - [nehmen unter]
   - [nehmt unter]
   - [nehmen unter]
-  past: [nahm unter]
+  past:
+  - [nahm unter]
+  - [nahmst unter]
+  - [nahm unter]
+  - [nahmen unter]
+  - [nahmt unter]
+  - [nahmen unter]
   pp: [untergenommen]
   aux: [haben]
   sep: true
@@ -825,7 +1035,13 @@
   - [unterrichten]
   - [unterrichtet]
   - [unterrichten]
-  past: [unterrichtete]
+  past:
+  - [unterrichtete]
+  - [unterrichtetest]
+  - [unterrichtete]
+  - [unterrichteten]
+  - [unterrichtetet]
+  - [unterrichteten]
   pp: [unterrichtet]
   aux: [haben]
   sep: false
@@ -848,7 +1064,13 @@
   - [unterscheiden]
   - [unterscheidet]
   - [unterscheiden]
-  past: [unterschied]
+  past:
+  - [unterschied]
+  - [unterschiedest, unterschiedst]
+  - [unterschied]
+  - [unterschieden]
+  - [unterschiedet]
+  - [unterschieden]
   pp: [unterschieden]
   aux: [haben]
   sep: false
@@ -871,7 +1093,13 @@
   - [unterschreiben]
   - [unterschreibt]
   - [unterschreiben]
-  past: [unterschrieb]
+  past:
+  - [unterschrieb]
+  - [unterschriebst]
+  - [unterschrieb]
+  - [unterschrieben]
+  - [unterschriebt]
+  - [unterschrieben]
   pp: [unterschrieben]
   aux: [haben]
   sep: false
@@ -894,7 +1122,13 @@
   - [unterschätzen]
   - [unterschätzt]
   - [unterschätzen]
-  past: [unterschätzte]
+  past:
+  - [unterschätzte]
+  - [unterschätztest]
+  - [unterschätzte]
+  - [unterschätzten]
+  - [unterschätztet]
+  - [unterschätzten]
   pp: [unterschätzt]
   aux: [haben]
   sep: false
@@ -918,7 +1152,13 @@
   - [unterstellen]
   - [unterstellt]
   - [unterstellen]
-  past: [unterstellte]
+  past:
+  - [unterstellte]
+  - [unterstelltest]
+  - [unterstellte]
+  - [unterstellten]
+  - [unterstelltet]
+  - [unterstellten]
   pp: [unterstellt]
   aux: [haben]
   sep: false
@@ -941,7 +1181,13 @@
   - [stellen unter]
   - [stellt unter]
   - [stellen unter]
-  past: [stellte unter]
+  past:
+  - [stellte unter]
+  - [stelltest unter]
+  - [stellte unter]
+  - [stellten unter]
+  - [stelltet unter]
+  - [stellten unter]
   pp: [untergestellt]
   aux: [haben]
   sep: true
@@ -965,7 +1211,13 @@
   - [unterstützen]
   - [unterstützt]
   - [unterstützen]
-  past: [unterstützte]
+  past:
+  - [unterstützte]
+  - [unterstütztest]
+  - [unterstützte]
+  - [unterstützten]
+  - [unterstütztet]
+  - [unterstützten]
   pp: [unterstützt]
   aux: [haben]
   sep: false
@@ -988,7 +1240,13 @@
   - [stützen unter]
   - [stützt unter]
   - [stützen unter]
-  past: [stützte unter]
+  past:
+  - [stützte unter]
+  - [stütztest unter]
+  - [stützte unter]
+  - [stützten unter]
+  - [stütztet unter]
+  - [stützten unter]
   pp: [untergestützt]
   aux: [haben]
   sep: true
@@ -1011,7 +1269,13 @@
   - [untersuchen]
   - [untersucht]
   - [untersuchen]
-  past: [untersuchte]
+  past:
+  - [untersuchte]
+  - [untersuchtest]
+  - [untersuchte]
+  - [untersuchten]
+  - [untersuchtet]
+  - [untersuchten]
   pp: [untersucht]
   aux: [haben]
   sep: false
@@ -1034,7 +1298,13 @@
   - [unterzeichnen]
   - [unterzeichnet]
   - [unterzeichnen]
-  past: [unterzeichnete]
+  past:
+  - [unterzeichnete]
+  - [unterzeichnetest]
+  - [unterzeichnete]
+  - [unterzeichneten]
+  - [unterzeichnetet]
+  - [unterzeichneten]
   pp: [unterzeichnet]
   aux: [haben]
   sep: false
@@ -1057,7 +1327,13 @@
   - [unterziehen]
   - [unterzieht]
   - [unterziehen]
-  past: [unterzog]
+  past:
+  - [unterzog]
+  - [unterzogst]
+  - [unterzog]
+  - [unterzogen]
+  - [unterzogt]
+  - [unterzogen]
   pp: [unterzogen]
   aux: [haben]
   sep: false
@@ -1081,7 +1357,13 @@
   - [ziehen unter]
   - [zieht unter]
   - [ziehen unter]
-  past: [zog unter]
+  past:
+  - [zog unter]
+  - [zogst unter]
+  - [zog unter]
+  - [zogen unter]
+  - [zogt unter]
+  - [zogen unter]
   pp: [untergezogen]
   aux: [haben]
   sep: true
@@ -1104,7 +1386,13 @@
   - [urteilen]
   - [urteilt]
   - [urteilen]
-  past: [urteilte]
+  past:
+  - [urteilte]
+  - [urteiltest]
+  - [urteilte]
+  - [urteilten]
+  - [urteiltet]
+  - [urteilten]
   pp: [geurteilt]
   aux: [haben]
   sep: false
@@ -1127,7 +1415,13 @@
   - [üben]
   - [übt]
   - [üben]
-  past: [übte]
+  past:
+  - [übte]
+  - [übtest]
+  - [übte]
+  - [übten]
+  - [übtet]
+  - [übten]
   pp: [geübt]
   aux: [haben]
   sep: false
@@ -1150,7 +1444,13 @@
   - [überarbeiten]
   - [überarbeitet]
   - [überarbeiten]
-  past: [überarbeitete]
+  past:
+  - [überarbeitete]
+  - [überarbeitetest]
+  - [überarbeitete]
+  - [überarbeiteten]
+  - [überarbeitetet]
+  - [überarbeiteten]
   pp: [überarbeitet]
   aux: [haben]
   sep: false
@@ -1173,7 +1473,13 @@
   - [überdenken]
   - [überdenkt]
   - [überdenken]
-  past: [überdachte]
+  past:
+  - [überdachte]
+  - [überdachtest]
+  - [überdachte]
+  - [überdachten]
+  - [überdachtet]
+  - [überdachten]
   pp: [überdacht]
   aux: [haben]
   sep: false
@@ -1196,7 +1502,13 @@
   - [stimmen überein]
   - [stimmt überein]
   - [stimmen überein]
-  past: [stimmte überein]
+  past:
+  - [stimmte überein]
+  - [stimmtest überein]
+  - [stimmte überein]
+  - [stimmten überein]
+  - [stimmtet überein]
+  - [stimmten überein]
   pp: [übereingestimmt]
   aux: [haben]
   sep: true
@@ -1220,7 +1532,13 @@
   - [überfahren]
   - [überfahrt]
   - [überfahren]
-  past: [überfuhr]
+  past:
+  - [überfuhr]
+  - [überfuhrst]
+  - [überfuhr]
+  - [überfuhren]
+  - [überfuhrt]
+  - [überfuhren]
   pp: [überfahren]
   aux: [haben]
   sep: false
@@ -1243,7 +1561,13 @@
   - [fahren über]
   - [fahrt über]
   - [fahren über]
-  past: [fuhr über]
+  past:
+  - [fuhr über]
+  - [fuhrst über]
+  - [fuhr über]
+  - [fuhren über]
+  - [fuhrt über]
+  - [fuhren über]
   pp: [übergefahren]
   aux: [sein, haben]
   sep: true
@@ -1267,7 +1591,13 @@
   - [überfallen]
   - [überfallt]
   - [überfallen]
-  past: [überfiel]
+  past:
+  - [überfiel]
+  - [überfielst]
+  - [überfiel]
+  - [überfielen]
+  - [überfielt]
+  - [überfielen]
   pp: [überfallen]
   aux: [haben]
   sep: false
@@ -1290,7 +1620,13 @@
   - [fallen über]
   - [fallt über]
   - [fallen über]
-  past: [fiel über]
+  past:
+  - [fiel über]
+  - [fielst über]
+  - [fiel über]
+  - [fielen über]
+  - [fielt über]
+  - [fielen über]
   pp: [übergefallen]
   aux: [sein]
   sep: true
@@ -1313,7 +1649,13 @@
   - [überfliegen]
   - [überfliegt]
   - [überfliegen]
-  past: [überflog]
+  past:
+  - [überflog]
+  - [überflogst]
+  - [überflog]
+  - [überflogen]
+  - [überflogt]
+  - [überflogen]
   pp: [überflogen]
   aux: [haben]
   sep: false
@@ -1337,7 +1679,13 @@
   - [übergeben]
   - [übergebt]
   - [übergeben]
-  past: [übergab]
+  past:
+  - [übergab]
+  - [übergabst]
+  - [übergab]
+  - [übergaben]
+  - [übergabt]
+  - [übergaben]
   pp: [übergeben]
   aux: [haben]
   sep: false
@@ -1360,7 +1708,13 @@
   - [geben über]
   - [gebt über]
   - [geben über]
-  past: [gab über]
+  past:
+  - [gab über]
+  - [gabst über]
+  - [gab über]
+  - [gaben über]
+  - [gabt über]
+  - [gaben über]
   pp: [übergegeben]
   aux: [haben]
   sep: true
@@ -1384,7 +1738,13 @@
   - [gehen über]
   - [geht über]
   - [gehen über]
-  past: [ging über]
+  past:
+  - [ging über]
+  - [gingst über]
+  - [ging über]
+  - [gingen über]
+  - [gingt über]
+  - [gingen über]
   pp: [übergegangen]
   aux: [sein]
   sep: true
@@ -1407,7 +1767,13 @@
   - [übergehen]
   - [übergeht]
   - [übergehen]
-  past: [überging]
+  past:
+  - [überging]
+  - [übergingst]
+  - [überging]
+  - [übergingen]
+  - [übergingt]
+  - [übergingen]
   pp: [übergangen]
   aux: [haben]
   sep: false
@@ -1431,7 +1797,13 @@
   - [überholen]
   - [überholt]
   - [überholen]
-  past: [überholte]
+  past:
+  - [überholte]
+  - [überholtest]
+  - [überholte]
+  - [überholten]
+  - [überholtet]
+  - [überholten]
   pp: [überholt]
   aux: [haben]
   sep: false
@@ -1454,7 +1826,13 @@
   - [holen über]
   - [holt über]
   - [holen über]
-  past: [holte über]
+  past:
+  - [holte über]
+  - [holtest über]
+  - [holte über]
+  - [holten über]
+  - [holtet über]
+  - [holten über]
   pp: [übergeholt]
   aux: [haben]
   sep: true
@@ -1477,7 +1855,13 @@
   - [überlassen]
   - [überlasst]
   - [überlassen]
-  past: [überließ]
+  past:
+  - [überließ]
+  - [überließt, überließest]
+  - [überließ]
+  - [überließen]
+  - [überließt]
+  - [überließen]
   pp: [überlassen]
   aux: [haben]
   sep: false
@@ -1501,7 +1885,13 @@
   - [lassen über]
   - [lasst über]
   - [lassen über]
-  past: [ließ über]
+  past:
+  - [ließ über]
+  - [ließest über, ließt über]
+  - [ließ über]
+  - [ließen über]
+  - [ließt über]
+  - [ließen über]
   pp: [übergelassen]
   aux: [haben]
   sep: true
@@ -1524,7 +1914,13 @@
   - [überleben]
   - [überlebt]
   - [überleben]
-  past: [überlebte]
+  past:
+  - [überlebte]
+  - [überlebtest]
+  - [überlebte]
+  - [überlebten]
+  - [überlebtet]
+  - [überlebten]
   pp: [überlebt]
   aux: [haben]
   sep: false
@@ -1547,7 +1943,13 @@
   - [legen über]
   - [legt über]
   - [legen über]
-  past: [legte über]
+  past:
+  - [legte über]
+  - [legtest über]
+  - [legte über]
+  - [legten über]
+  - [legtet über]
+  - [legten über]
   pp: [übergelegt]
   aux: [haben]
   sep: true
@@ -1571,7 +1973,13 @@
   - [überlegen]
   - [überlegt]
   - [überlegen]
-  past: [überlegte]
+  past:
+  - [überlegte]
+  - [überlegtest]
+  - [überlegte]
+  - [überlegten]
+  - [überlegtet]
+  - [überlegten]
   pp: [überlegt]
   aux: [haben]
   sep: false
@@ -1594,7 +2002,13 @@
   - [übernachten]
   - [übernachtet]
   - [übernachten]
-  past: [übernachtete]
+  past:
+  - [übernachtete]
+  - [übernachtetest]
+  - [übernachtete]
+  - [übernachteten]
+  - [übernachtetet]
+  - [übernachteten]
   pp: [übernachtet]
   aux: [haben]
   sep: false
@@ -1617,7 +2031,13 @@
   - [übernehmen]
   - [übernehmt]
   - [übernehmen]
-  past: [übernahm]
+  past:
+  - [übernahm]
+  - [übernahmst]
+  - [übernahm]
+  - [übernahmen]
+  - [übernahmt]
+  - [übernahmen]
   pp: [übernommen]
   aux: [haben]
   sep: false
@@ -1640,7 +2060,13 @@
   - [überprüfen]
   - [überprüft]
   - [überprüfen]
-  past: [überprüfte]
+  past:
+  - [überprüfte]
+  - [überprüftest]
+  - [überprüfte]
+  - [überprüften]
+  - [überprüftet]
+  - [überprüften]
   pp: [überprüft]
   aux: [haben]
   sep: false
@@ -1663,7 +2089,13 @@
   - [überqueren]
   - [überquert]
   - [überqueren]
-  past: [überquerte]
+  past:
+  - [überquerte]
+  - [überquertest]
+  - [überquerte]
+  - [überquerten]
+  - [überquertet]
+  - [überquerten]
   pp: [überquert]
   aux: [haben]
   sep: false
@@ -1686,7 +2118,13 @@
   - [überraschen]
   - [überrascht]
   - [überraschen]
-  past: [überraschte]
+  past:
+  - [überraschte]
+  - [überraschtest]
+  - [überraschte]
+  - [überraschten]
+  - [überraschtet]
+  - [überraschten]
   pp: [überrascht]
   aux: [haben]
   sep: false
@@ -1709,7 +2147,13 @@
   - [überreden]
   - [überredet]
   - [überreden]
-  past: [überredete]
+  past:
+  - [überredete]
+  - [überredetest]
+  - [überredete]
+  - [überredeten]
+  - [überredetet]
+  - [überredeten]
   pp: [überredet]
   aux: [haben]
   sep: false
@@ -1732,7 +2176,13 @@
   - [überreichen]
   - [überreicht]
   - [überreichen]
-  past: [überreichte]
+  past:
+  - [überreichte]
+  - [überreichtest]
+  - [überreichte]
+  - [überreichten]
+  - [überreichtet]
+  - [überreichten]
   pp: [überreicht]
   aux: [haben]
   sep: false
@@ -1755,7 +2205,13 @@
   - [überschreiten]
   - [überschreitet]
   - [überschreiten]
-  past: [überschritt]
+  past:
+  - [überschritt]
+  - [überschrittest, überschrittst]
+  - [überschritt]
+  - [überschritten]
+  - [überschrittet]
+  - [überschritten]
   pp: [überschritten]
   aux: [haben]
   sep: false
@@ -1778,7 +2234,13 @@
   - [übersehen]
   - [überseht]
   - [übersehen]
-  past: [übersah]
+  past:
+  - [übersah]
+  - [übersahst]
+  - [übersah]
+  - [übersahen]
+  - [übersaht]
+  - [übersahen]
   pp: [übersehen]
   aux: [haben]
   sep: false
@@ -1802,7 +2264,13 @@
   - [sehen über]
   - [seht über]
   - [sehen über]
-  past: [sah über]
+  past:
+  - [sah über]
+  - [sahst über]
+  - [sah über]
+  - [sahen über]
+  - [saht über]
+  - [sahen über]
   pp: [übergesehen]
   aux: [haben]
   sep: true
@@ -1826,7 +2294,13 @@
   - [übersetzen]
   - [übersetzt]
   - [übersetzen]
-  past: [übersetzte]
+  past:
+  - [übersetzte]
+  - [übersetztest]
+  - [übersetzte]
+  - [übersetzten]
+  - [übersetztet]
+  - [übersetzten]
   pp: [übersetzt]
   aux: [haben]
   sep: false
@@ -1850,7 +2324,13 @@
   - [setzen über]
   - [setzt über]
   - [setzen über]
-  past: [setzte über]
+  past:
+  - [setzte über]
+  - [setztest über]
+  - [setzte über]
+  - [setzten über]
+  - [setztet über]
+  - [setzten über]
   pp: [übergesetzt]
   aux: [haben, sein]
   sep: true
@@ -1874,7 +2354,13 @@
   - [überstehen]
   - [übersteht]
   - [überstehen]
-  past: [überstand]
+  past:
+  - [überstand]
+  - [überstandest, überstandst]
+  - [überstand]
+  - [überstanden]
+  - [überstandet]
+  - [überstanden]
   pp: [überstanden]
   aux: [haben]
   sep: false
@@ -1898,7 +2384,13 @@
   - [stehen über]
   - [steht über]
   - [stehen über]
-  past: [stand über]
+  past:
+  - [stand über]
+  - [standest über, standst über]
+  - [stand über]
+  - [standen über]
+  - [standet über]
+  - [standen über]
   pp: [übergestanden]
   aux: [haben, sein]
   sep: true
@@ -1921,7 +2413,13 @@
   - [übersteigen]
   - [übersteigt]
   - [übersteigen]
-  past: [überstieg]
+  past:
+  - [überstieg]
+  - [überstiegst]
+  - [überstieg]
+  - [überstiegen]
+  - [überstiegt]
+  - [überstiegen]
   pp: [überstiegen]
   aux: [haben]
   sep: false
@@ -1945,7 +2443,13 @@
   - [steigen über]
   - [steigt über]
   - [steigen über]
-  past: [stieg über]
+  past:
+  - [stieg über]
+  - [stiegst über]
+  - [stieg über]
+  - [stiegen über]
+  - [stiegt über]
+  - [stiegen über]
   pp: [übergestiegen]
   aux: [sein]
   sep: true
@@ -1968,7 +2472,13 @@
   - [übertragen]
   - [übertragt]
   - [übertragen]
-  past: [übertrug]
+  past:
+  - [übertrug]
+  - [übertrugst]
+  - [übertrug]
+  - [übertrugen]
+  - [übertrugt]
+  - [übertrugen]
   pp: [übertragen]
   aux: [haben]
   sep: false
@@ -1991,7 +2501,13 @@
   - [übertreffen]
   - [übertrefft]
   - [übertreffen]
-  past: [übertraf]
+  past:
+  - [übertraf]
+  - [übertrafst]
+  - [übertraf]
+  - [übertrafen]
+  - [übertraft]
+  - [übertrafen]
   pp: [übertroffen]
   aux: [haben]
   sep: false
@@ -2014,7 +2530,13 @@
   - [übertreiben]
   - [übertreibt]
   - [übertreiben]
-  past: [übertrieb]
+  past:
+  - [übertrieb]
+  - [übertriebst]
+  - [übertrieb]
+  - [übertrieben]
+  - [übertriebt]
+  - [übertrieben]
   pp: [übertrieben]
   aux: [haben]
   sep: false
@@ -2037,7 +2559,13 @@
   - [überweisen]
   - [überweist]
   - [überweisen]
-  past: [überwies]
+  past:
+  - [überwies]
+  - [überwiest, überwiesest]
+  - [überwies]
+  - [überwiesen]
+  - [überwiest]
+  - [überwiesen]
   pp: [überwiesen]
   aux: [haben]
   sep: false
@@ -2060,7 +2588,13 @@
   - [überwinden]
   - [überwindet]
   - [überwinden]
-  past: [überwand]
+  past:
+  - [überwand]
+  - [überwandest, überwandst]
+  - [überwand]
+  - [überwanden]
+  - [überwandet]
+  - [überwanden]
   pp: [überwunden]
   aux: [haben]
   sep: false
@@ -2083,7 +2617,13 @@
   - [überzeugen]
   - [überzeugt]
   - [überzeugen]
-  past: [überzeugte]
+  past:
+  - [überzeugte]
+  - [überzeugtest]
+  - [überzeugte]
+  - [überzeugten]
+  - [überzeugtet]
+  - [überzeugten]
   pp: [überzeugt]
   aux: [haben]
   sep: false
@@ -2106,7 +2646,13 @@
   - [ziehen über]
   - [zieht über]
   - [ziehen über]
-  past: [zog über]
+  past:
+  - [zog über]
+  - [zogst über]
+  - [zog über]
+  - [zogen über]
+  - [zogt über]
+  - [zogen über]
   pp: [übergezogen]
   aux: [haben]
   sep: true
@@ -2129,7 +2675,13 @@
   - [überziehen]
   - [überzieht]
   - [überziehen]
-  past: [überzog]
+  past:
+  - [überzog]
+  - [überzogst]
+  - [überzog]
+  - [überzogen]
+  - [überzogt]
+  - [überzogen]
   pp: [überzogen]
   aux: [haben]
   sep: false
@@ -2153,7 +2705,13 @@
   - [bleiben übrig]
   - [bleibt übrig]
   - [bleiben übrig]
-  past: [blieb übrig]
+  past:
+  - [blieb übrig]
+  - [bliebst übrig]
+  - [blieb übrig]
+  - [blieben übrig]
+  - [bliebt übrig]
+  - [blieben übrig]
   pp: [übriggeblieben]
   aux: [sein]
   sep: true
@@ -2176,7 +2734,13 @@
   - [lassen übrig]
   - [lasst übrig]
   - [lassen übrig]
-  past: [ließ übrig]
+  past:
+  - [ließ übrig]
+  - [ließest übrig, ließt übrig]
+  - [ließ übrig]
+  - [ließen übrig]
+  - [ließt übrig]
+  - [ließen übrig]
   pp: [übriggelassen]
   aux: [haben]
   sep: true

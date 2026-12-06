@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { AUFSTEHEN, BRINGEN, FAHREN, GEBEN, GEHEN, HABEN, KOENNEN, LERNEN, SEIN, verb } from './test-words.ts'
-import { infinitive, order, presForms, verbClass, vowelChange, withPronoun } from './verb.ts'
+import { formsOf, infinitive, order, verbClass, vowelChange, withPronoun } from './verb.ts'
 
 test('класс по формам: слабый, сильный, смешанный, неправильный; смена гласной — отдельно', () => {
   expect(verbClass(LERNEN)).toEqual({ cls: 'weak', vowel: false })
@@ -29,8 +29,8 @@ test('форма равна инфинитиву у wir и sie, с приста�
 })
 
 test('варианты — все разные формы; возвратное местоимение — после глагола, до приставки', () => {
-  expect(presForms(FAHREN)).toEqual(['fahre', 'fährst', 'fährt', 'fahren', 'fahrt'])
-  expect(presForms(AUFSTEHEN)).toEqual(['stehe auf', 'stehst auf', 'steht auf', 'stehen auf'])
+  expect(formsOf(FAHREN)).toEqual(['fahre', 'fährst', 'fährt', 'fahren', 'fahrt'])
+  expect(formsOf(AUFSTEHEN)).toEqual(['stehe auf', 'stehst auf', 'steht auf', 'stehen auf'])
   expect(withPronoun('freue', '1s')).toBe('freue mich')
   expect(withPronoun('ziehe an', '2s')).toBe('ziehe dich an')
 })

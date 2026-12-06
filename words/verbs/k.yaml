@@ -7,7 +7,13 @@
   - [kandidieren]
   - [kandidiert]
   - [kandidieren]
-  past: [kandidierte]
+  past:
+  - [kandidierte]
+  - [kandidiertest]
+  - [kandidierte]
+  - [kandidierten]
+  - [kandidiertet]
+  - [kandidierten]
   pp: [kandidiert]
   aux: [haben]
   sep: false
@@ -30,7 +36,13 @@
   - [kapieren]
   - [kapiert]
   - [kapieren]
-  past: [kapierte]
+  past:
+  - [kapierte]
+  - [kapiertest]
+  - [kapierte]
+  - [kapierten]
+  - [kapiertet]
+  - [kapierten]
   pp: [kapiert]
   aux: [haben]
   sep: false
@@ -53,7 +65,13 @@
   - [gehen kaputt]
   - [geht kaputt]
   - [gehen kaputt]
-  past: [ging kaputt]
+  past:
+  - [ging kaputt]
+  - [gingst kaputt]
+  - [ging kaputt]
+  - [gingen kaputt]
+  - [gingt kaputt]
+  - [gingen kaputt]
   pp: [kaputtgegangen]
   aux: [sein]
   sep: true
@@ -76,7 +94,13 @@
   - [machen kaputt]
   - [macht kaputt]
   - [machen kaputt]
-  past: [machte kaputt]
+  past:
+  - [machte kaputt]
+  - [machtest kaputt]
+  - [machte kaputt]
+  - [machten kaputt]
+  - [machtet kaputt]
+  - [machten kaputt]
   pp: [kaputtgemacht]
   aux: [haben]
   sep: true
@@ -99,7 +123,13 @@
   - [kauen]
   - [kaut]
   - [kauen]
-  past: [kaute]
+  past:
+  - [kaute]
+  - [kautest]
+  - [kaute]
+  - [kauten]
+  - [kautet]
+  - [kauten]
   pp: [gekaut]
   aux: [haben]
   sep: false
@@ -122,7 +152,13 @@
   - [kaufen]
   - [kauft]
   - [kaufen]
-  past: [kaufte]
+  past:
+  - [kaufte]
+  - [kauftest]
+  - [kaufte]
+  - [kauften]
+  - [kauftet]
+  - [kauften]
   pp: [gekauft]
   aux: [haben]
   sep: false
@@ -145,7 +181,13 @@
   - [kennen]
   - [kennt]
   - [kennen]
-  past: [kannte]
+  past:
+  - [kannte]
+  - [kanntest]
+  - [kannte]
+  - [kannten]
+  - [kanntet]
+  - [kannten]
   pp: [gekannt]
   aux: [haben]
   sep: false
@@ -168,7 +210,13 @@
   - [lernen kennen]
   - [lernt kennen]
   - [lernen kennen]
-  past: [lernte kennen]
+  past:
+  - [lernte kennen]
+  - [lerntest kennen]
+  - [lernte kennen]
+  - [lernten kennen]
+  - [lerntet kennen]
+  - [lernten kennen]
   pp: [kennengelernt]
   aux: [haben]
   sep: true
@@ -191,7 +239,13 @@
   - [klagen]
   - [klagt]
   - [klagen]
-  past: [klagte]
+  past:
+  - [klagte]
+  - [klagtest]
+  - [klagte]
+  - [klagten]
+  - [klagtet]
+  - [klagten]
   pp: [geklagt]
   aux: [haben]
   sep: false
@@ -214,7 +268,13 @@
   - [klappen]
   - [klappt]
   - [klappen]
-  past: [klappte]
+  past:
+  - [klappte]
+  - [klapptest]
+  - [klappte]
+  - [klappten]
+  - [klapptet]
+  - [klappten]
   pp: [geklappt]
   aux: [haben]
   sep: false
@@ -237,7 +297,13 @@
   - [kommen klar]
   - [kommt klar]
   - [kommen klar]
-  past: [kam klar]
+  past:
+  - [kam klar]
+  - [kamst klar]
+  - [kam klar]
+  - [kamen klar]
+  - [kamt klar]
+  - [kamen klar]
   pp: [klargekommen]
   aux: [sein]
   sep: true
@@ -260,7 +326,13 @@
   - [klatschen]
   - [klatscht]
   - [klatschen]
-  past: [klatschte]
+  past:
+  - [klatschte]
+  - [klatschtest]
+  - [klatschte]
+  - [klatschten]
+  - [klatschtet]
+  - [klatschten]
   pp: [geklatscht]
   aux: [haben]
   sep: false
@@ -283,7 +355,13 @@
   - [klauen]
   - [klaut]
   - [klauen]
-  past: [klaute]
+  past:
+  - [klaute]
+  - [klautest]
+  - [klaute]
+  - [klauten]
+  - [klautet]
+  - [klauten]
   pp: [geklaut]
   aux: [haben]
   sep: false
@@ -306,7 +384,13 @@
   - [kleben]
   - [klebt]
   - [kleben]
-  past: [klebte]
+  past:
+  - [klebte]
+  - [klebtest]
+  - [klebte]
+  - [klebten]
+  - [klebtet]
+  - [klebten]
   pp: [geklebt]
   aux: [haben]
   sep: false
@@ -329,7 +413,13 @@
   - [kleiden]
   - [kleidet]
   - [kleiden]
-  past: [kleidete]
+  past:
+  - [kleidete]
+  - [kleidetest]
+  - [kleidete]
+  - [kleideten]
+  - [kleidetet]
+  - [kleideten]
   pp: [gekleidet]
   aux: [haben]
   sep: false
@@ -352,7 +442,13 @@
   - [klettern]
   - [klettert]
   - [klettern]
-  past: [kletterte]
+  past:
+  - [kletterte]
+  - [klettertest]
+  - [kletterte]
+  - [kletterten]
+  - [klettertet]
+  - [kletterten]
   pp: [geklettert]
   aux: [sein]
   sep: false
@@ -375,7 +471,13 @@
   - [klicken]
   - [klickt]
   - [klicken]
-  past: [klickte]
+  past:
+  - [klickte]
+  - [klicktest]
+  - [klickte]
+  - [klickten]
+  - [klicktet]
+  - [klickten]
   pp: [geklickt]
   aux: [haben]
   sep: false
@@ -398,7 +500,13 @@
   - [klingeln]
   - [klingelt]
   - [klingeln]
-  past: [klingelte]
+  past:
+  - [klingelte]
+  - [klingeltest]
+  - [klingelte]
+  - [klingelten]
+  - [klingeltet]
+  - [klingelten]
   pp: [geklingelt]
   aux: [haben]
   sep: false
@@ -421,7 +529,13 @@
   - [klingen]
   - [klingt]
   - [klingen]
-  past: [klang]
+  past:
+  - [klang]
+  - [klangst]
+  - [klang]
+  - [klangen]
+  - [klangt]
+  - [klangen]
   pp: [geklungen]
   aux: [haben]
   sep: false
@@ -444,7 +558,13 @@
   - [klopfen]
   - [klopft]
   - [klopfen]
-  past: [klopfte]
+  past:
+  - [klopfte]
+  - [klopftest]
+  - [klopfte]
+  - [klopften]
+  - [klopftet]
+  - [klopften]
   pp: [geklopft]
   aux: [haben]
   sep: false
@@ -467,7 +587,13 @@
   - [klären]
   - [klärt]
   - [klären]
-  past: [klärte]
+  past:
+  - [klärte]
+  - [klärtest]
+  - [klärte]
+  - [klärten]
+  - [klärtet]
+  - [klärten]
   pp: [geklärt]
   aux: [haben]
   sep: false
@@ -490,7 +616,13 @@
   - [knacken]
   - [knackt]
   - [knacken]
-  past: [knackte]
+  past:
+  - [knackte]
+  - [knacktest]
+  - [knackte]
+  - [knackten]
+  - [knacktet]
+  - [knackten]
   pp: [geknackt]
   aux: [haben]
   sep: false
@@ -513,7 +645,13 @@
   - [kneifen]
   - [kneift]
   - [kneifen]
-  past: [kniff]
+  past:
+  - [kniff]
+  - [kniffst]
+  - [kniff]
+  - [kniffen]
+  - [knifft]
+  - [kniffen]
   pp: [gekniffen]
   aux: [haben]
   sep: false
@@ -536,7 +674,13 @@
   - [kochen]
   - [kocht]
   - [kochen]
-  past: [kochte]
+  past:
+  - [kochte]
+  - [kochtest]
+  - [kochte]
+  - [kochten]
+  - [kochtet]
+  - [kochten]
   pp: [gekocht]
   aux: [haben]
   sep: false
@@ -559,7 +703,13 @@
   - [kommen]
   - [kommt]
   - [kommen]
-  past: [kam]
+  past:
+  - [kam]
+  - [kamst]
+  - [kam]
+  - [kamen]
+  - [kamt]
+  - [kamen]
   pp: [gekommen]
   aux: [sein]
   sep: false
@@ -582,7 +732,13 @@
   - [kommentieren]
   - [kommentiert]
   - [kommentieren]
-  past: [kommentierte]
+  past:
+  - [kommentierte]
+  - [kommentiertest]
+  - [kommentierte]
+  - [kommentierten]
+  - [kommentiertet]
+  - [kommentierten]
   pp: [kommentiert]
   aux: [haben]
   sep: false
@@ -605,7 +761,13 @@
   - [kommunizieren]
   - [kommuniziert]
   - [kommunizieren]
-  past: [kommunizierte]
+  past:
+  - [kommunizierte]
+  - [kommuniziertest]
+  - [kommunizierte]
+  - [kommunizierten]
+  - [kommuniziertet]
+  - [kommunizierten]
   pp: [kommuniziert]
   aux: [haben]
   sep: false
@@ -628,7 +790,13 @@
   - [komponieren]
   - [komponiert]
   - [komponieren]
-  past: [komponierte]
+  past:
+  - [komponierte]
+  - [komponiertest]
+  - [komponierte]
+  - [komponierten]
+  - [komponiertet]
+  - [komponierten]
   pp: [komponiert]
   aux: [haben]
   sep: false
@@ -651,7 +819,13 @@
   - [konsultieren]
   - [konsultiert]
   - [konsultieren]
-  past: [konsultierte]
+  past:
+  - [konsultierte]
+  - [konsultiertest]
+  - [konsultierte]
+  - [konsultierten]
+  - [konsultiertet]
+  - [konsultierten]
   pp: [konsultiert]
   aux: [haben]
   sep: false
@@ -674,7 +848,13 @@
   - [kontaktieren]
   - [kontaktiert]
   - [kontaktieren]
-  past: [kontaktierte]
+  past:
+  - [kontaktierte]
+  - [kontaktiertest]
+  - [kontaktierte]
+  - [kontaktierten]
+  - [kontaktiertet]
+  - [kontaktierten]
   pp: [kontaktiert]
   aux: [haben]
   sep: false
@@ -697,7 +877,13 @@
   - [kontrollieren]
   - [kontrolliert]
   - [kontrollieren]
-  past: [kontrollierte]
+  past:
+  - [kontrollierte]
+  - [kontrolliertest]
+  - [kontrollierte]
+  - [kontrollierten]
+  - [kontrolliertet]
+  - [kontrollierten]
   pp: [kontrolliert]
   aux: [haben]
   sep: false
@@ -720,7 +906,13 @@
   - [konzentrieren]
   - [konzentriert]
   - [konzentrieren]
-  past: [konzentrierte]
+  past:
+  - [konzentrierte]
+  - [konzentriertest]
+  - [konzentrierte]
+  - [konzentrierten]
+  - [konzentriertet]
+  - [konzentrierten]
   pp: [konzentriert]
   aux: [haben]
   sep: false
@@ -743,7 +935,13 @@
   - [kopieren]
   - [kopiert]
   - [kopieren]
-  past: [kopierte]
+  past:
+  - [kopierte]
+  - [kopiertest]
+  - [kopierte]
+  - [kopierten]
+  - [kopiertet]
+  - [kopierten]
   pp: [kopiert]
   aux: [haben]
   sep: false
@@ -766,7 +964,13 @@
   - [korrigieren]
   - [korrigiert]
   - [korrigieren]
-  past: [korrigierte]
+  past:
+  - [korrigierte]
+  - [korrigiertest]
+  - [korrigierte]
+  - [korrigierten]
+  - [korrigiertet]
+  - [korrigierten]
   pp: [korrigiert]
   aux: [haben]
   sep: false
@@ -790,7 +994,13 @@
   - [kosten]
   - [kostet]
   - [kosten]
-  past: [kostete]
+  past:
+  - [kostete]
+  - [kostetest]
+  - [kostete]
+  - [kosteten]
+  - [kostetet]
+  - [kosteten]
   pp: [gekostet]
   aux: [haben]
   sep: false
@@ -814,7 +1024,13 @@
   - [kosten]
   - [kostet]
   - [kosten]
-  past: [kostete]
+  past:
+  - [kostete]
+  - [kostetest]
+  - [kostete]
+  - [kosteten]
+  - [kostetet]
+  - [kosteten]
   pp: [gekostet]
   aux: [haben]
   sep: false
@@ -837,7 +1053,13 @@
   - [kratzen]
   - [kratzt]
   - [kratzen]
-  past: [kratzte]
+  past:
+  - [kratzte]
+  - [kratztest]
+  - [kratzte]
+  - [kratzten]
+  - [kratztet]
+  - [kratzten]
   pp: [gekratzt]
   aux: [haben]
   sep: false
@@ -860,7 +1082,13 @@
   - [kreischen]
   - [kreischt]
   - [kreischen]
-  past: [kreischte]
+  past:
+  - [kreischte]
+  - [kreischtest, krischst, krischt]
+  - [kreischte]
+  - [kreischten, krischen]
+  - [kreischtet, krischt]
+  - [kreischten, krischen]
   pp: [gekreischt, gekrischen]
   aux: [haben]
   sep: false
@@ -883,7 +1111,13 @@
   - [kriechen]
   - [kriecht]
   - [kriechen]
-  past: [kroch]
+  past:
+  - [kroch]
+  - [krochst]
+  - [kroch]
+  - [krochen]
+  - [krocht]
+  - [krochen]
   pp: [gekrochen]
   aux: [sein, haben]
   sep: false
@@ -906,7 +1140,13 @@
   - [kriegen]
   - [kriegt]
   - [kriegen]
-  past: [kriegte]
+  past:
+  - [kriegte]
+  - [kriegtest]
+  - [kriegte]
+  - [kriegten]
+  - [kriegtet]
+  - [kriegten]
   pp: [gekriegt]
   aux: [haben]
   sep: false
@@ -929,7 +1169,13 @@
   - [kritisieren]
   - [kritisiert]
   - [kritisieren]
-  past: [kritisierte]
+  past:
+  - [kritisierte]
+  - [kritisiertest]
+  - [kritisierte]
+  - [kritisierten]
+  - [kritisiertet]
+  - [kritisierten]
   pp: [kritisiert]
   aux: [haben]
   sep: false
@@ -952,7 +1198,13 @@
   - [kämmen]
   - [kämmt]
   - [kämmen]
-  past: [kämmte]
+  past:
+  - [kämmte]
+  - [kämmtest]
+  - [kämmte]
+  - [kämmten]
+  - [kämmtet]
+  - [kämmten]
   pp: [gekämmt]
   aux: [haben]
   sep: false
@@ -975,7 +1227,13 @@
   - [kämpfen]
   - [kämpft]
   - [kämpfen]
-  past: [kämpfte]
+  past:
+  - [kämpfte]
+  - [kämpftest]
+  - [kämpfte]
+  - [kämpften]
+  - [kämpftet]
+  - [kämpften]
   pp: [gekämpft]
   aux: [haben]
   sep: false
@@ -999,7 +1257,13 @@
   - [können]
   - [könnt]
   - [können]
-  past: [konnte]
+  past:
+  - [konnte]
+  - [konntest]
+  - [konnte]
+  - [konnten]
+  - [konntet]
+  - [konnten]
   pp: [gekonnt, können]
   aux: [haben]
   sep: false
@@ -1023,7 +1287,13 @@
   - [können]
   - [könnt]
   - [können]
-  past: [konnte]
+  past:
+  - [konnte]
+  - [konntest]
+  - [konnte]
+  - [konnten]
+  - [konntet]
+  - [konnten]
   pp: [gekonnt]
   aux: [haben]
   sep: false
@@ -1046,7 +1316,13 @@
   - [kümmern]
   - [kümmert]
   - [kümmern]
-  past: [kümmerte]
+  past:
+  - [kümmerte]
+  - [kümmertest]
+  - [kümmerte]
+  - [kümmerten]
+  - [kümmertet]
+  - [kümmerten]
   pp: [gekümmert]
   aux: [haben]
   sep: false
@@ -1069,7 +1345,13 @@
   - [kündigen]
   - [kündigt]
   - [kündigen]
-  past: [kündigte]
+  past:
+  - [kündigte]
+  - [kündigtest]
+  - [kündigte]
+  - [kündigten]
+  - [kündigtet]
+  - [kündigten]
   pp: [gekündigt]
   aux: [haben]
   sep: false
@@ -1092,7 +1374,13 @@
   - [küren]
   - [kürt]
   - [küren]
-  past: [kürte, kor]
+  past:
+  - [kürte, kor]
+  - [kürtest, korst]
+  - [kürte, kor]
+  - [kürten, koren]
+  - [kürtet, kort]
+  - [kürten, koren]
   pp: [gekürt, gekoren]
   aux: [haben]
   sep: false
@@ -1115,7 +1403,13 @@
   - [küssen]
   - [küsst]
   - [küssen]
-  past: [küsste]
+  past:
+  - [küsste]
+  - [küsstest]
+  - [küsste]
+  - [küssten]
+  - [küsstet]
+  - [küssten]
   pp: [geküsst]
   aux: [haben]
   sep: false

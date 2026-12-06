@@ -6,6 +6,9 @@ import type { Verb } from './types.ts'
 export const PERSONS = ['1s', '2s', '3s', '1p', '2p', '3p'] as const
 export type Person = (typeof PERSONS)[number]
 export const PRONOUN: Record<Person, string> = { '1s': 'ich', '2s': 'du', '3s': 'er/sie/es', '1p': 'wir', '2p': 'ihr', '3p': 'sie/Sie' }
+// лицо в вопросе, заметке и озвучке: коротко; «sie/Sie» — чтобы не спутать с «sie» 3 л. ед. ч.
+export const ASK: Record<Person, string> = { '1s': 'ich', '2s': 'du', '3s': 'er', '1p': 'wir', '2p': 'ihr', '3p': 'sie/Sie' }
+export const SHORT: Record<Person, string> = { ...ASK, '3p': 'sie' }
 // возвратное местоимение лица: ich freue mich, du freust dich
 export const REFLEXIVE: Record<Person, string> = { '1s': 'mich', '2s': 'dich', '3s': 'sich', '1p': 'uns', '2p': 'euch', '3p': 'sich' }
 
@@ -44,7 +47,7 @@ function parts(w: Pick<Verb, 'lemma' | 'pres' | 'past' | 'pp'>) {
   const first = w.pres.map((xs) => xs[0] ?? '')
   const prt = first[2]!.split(' ').slice(1).join('')
   const base = prt && w.lemma.startsWith(prt) ? w.lemma.slice(prt.length) : w.lemma
-  return { word: first.map((x) => x.split(' ')[0] ?? ''), base, s: stem(base), past: (w.past[0] ?? '').split(' ')[0] ?? '', pp: w.pp[0] ?? '' }
+  return { word: first.map((x) => x.split(' ')[0] ?? ''), base, s: stem(base), past: (w.past[2]?.[0] ?? '').split(' ')[0] ?? '', pp: w.pp[0] ?? '' }
 }
 
 export function verbClass(w: Pick<Verb, 'lemma' | 'pres' | 'past' | 'pp'>): VerbClass {
@@ -92,14 +95,17 @@ export function infinitive(w: Verb, p: Person): boolean {
   return word[at(p)] === base
 }
 
-// все разные формы Präsens без повторов, по порядку лиц: варианты ответа
-export function presForms(w: Verb): string[] {
-  return [...new Set(w.pres.flat())]
+// время форм: Präsens (спряжение) или Präteritum (docs/ex-pret.md) — таблица w.pres или w.past по лицам
+export type Tense = 'pres' | 'past'
+
+// все разные формы времени без повторов, по порядку лиц: варианты ответа
+export function formsOf(w: Verb, t: Tense = 'pres'): string[] {
+  return [...new Set(w[t].flat())]
 }
 
 // лица, о которых спрашиваем: у которых есть форма, а у безличных — только те, что во фразах (es regnet: 3s; Verb.asked)
-export function persons(w: Verb): Person[] {
-  return PERSONS.filter((p) => w.pres[at(p)]!.length > 0 && (!w.asked || w.asked.includes(p)))
+export function persons(w: Verb, t: Tense = 'pres'): Person[] {
+  return PERSONS.filter((p) => w[t][at(p)]!.length > 0 && (!w.asked || w.asked.includes(p)))
 }
 
 // форма с возвратным местоимением после глагола: «freue mich», «ziehe mich an»

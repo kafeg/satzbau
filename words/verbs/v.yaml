@@ -7,7 +7,13 @@
   - [verabreden]
   - [verabredet]
   - [verabreden]
-  past: [verabredete]
+  past:
+  - [verabredete]
+  - [verabredetest]
+  - [verabredete]
+  - [verabredeten]
+  - [verabredetet]
+  - [verabredeten]
   pp: [verabredet]
   aux: [haben]
   sep: false
@@ -30,7 +36,13 @@
   - [verabscheuen]
   - [verabscheut]
   - [verabscheuen]
-  past: [verabscheute]
+  past:
+  - [verabscheute]
+  - [verabscheutest]
+  - [verabscheute]
+  - [verabscheuten]
+  - [verabscheutet]
+  - [verabscheuten]
   pp: [verabscheut]
   aux: [haben]
   sep: false
@@ -53,7 +65,13 @@
   - [verabschieden]
   - [verabschiedet]
   - [verabschieden]
-  past: [verabschiedete]
+  past:
+  - [verabschiedete]
+  - [verabschiedetest]
+  - [verabschiedete]
+  - [verabschiedeten]
+  - [verabschiedetet]
+  - [verabschiedeten]
   pp: [verabschiedet]
   aux: [haben]
   sep: false
@@ -76,7 +94,13 @@
   - [verachten]
   - [verachtet]
   - [verachten]
-  past: [verachtete]
+  past:
+  - [verachtete]
+  - [verachtetest]
+  - [verachtete]
+  - [verachteten]
+  - [verachtetet]
+  - [verachteten]
   pp: [verachtet]
   aux: [haben]
   sep: false
@@ -99,7 +123,13 @@
   - [veranlassen]
   - [veranlasst]
   - [veranlassen]
-  past: [veranlasste]
+  past:
+  - [veranlasste]
+  - [veranlasstest]
+  - [veranlasste]
+  - [veranlassten]
+  - [veranlasstet]
+  - [veranlassten]
   pp: [veranlasst]
   aux: [haben]
   sep: false
@@ -122,7 +152,13 @@
   - [veranstalten]
   - [veranstaltet]
   - [veranstalten]
-  past: [veranstaltete]
+  past:
+  - [veranstaltete]
+  - [veranstaltetest]
+  - [veranstaltete]
+  - [veranstalteten]
+  - [veranstaltetet]
+  - [veranstalteten]
   pp: [veranstaltet]
   aux: [haben]
   sep: false
@@ -145,7 +181,13 @@
   - [verbergen]
   - [verbergt]
   - [verbergen]
-  past: [verbarg]
+  past:
+  - [verbarg]
+  - [verbargst]
+  - [verbarg]
+  - [verbargen]
+  - [verbargt]
+  - [verbargen]
   pp: [verborgen]
   aux: [haben]
   sep: false
@@ -168,7 +210,13 @@
   - [verbessern]
   - [verbessert]
   - [verbessern]
-  past: [verbesserte]
+  past:
+  - [verbesserte]
+  - [verbessertest]
+  - [verbesserte]
+  - [verbesserten]
+  - [verbessertet]
+  - [verbesserten]
   pp: [verbessert]
   aux: [haben]
   sep: false
@@ -191,7 +239,13 @@
   - [verbeugen]
   - [verbeugt]
   - [verbeugen]
-  past: [verbeugte]
+  past:
+  - [verbeugte]
+  - [verbeugtest]
+  - [verbeugte]
+  - [verbeugten]
+  - [verbeugtet]
+  - [verbeugten]
   pp: [verbeugt]
   aux: [haben]
   sep: false
@@ -214,7 +268,13 @@
   - [verbieten]
   - [verbietet]
   - [verbieten]
-  past: [verbot]
+  past:
+  - [verbot]
+  - [verbotest, verbotst]
+  - [verbot]
+  - [verboten]
+  - [verbotet]
+  - [verboten]
   pp: [verboten]
   aux: [haben]
   sep: false
@@ -237,7 +297,13 @@
   - [verbinden]
   - [verbindet]
   - [verbinden]
-  past: [verband]
+  past:
+  - [verband]
+  - [verbandest, verbandst]
+  - [verband]
+  - [verbanden]
+  - [verbandet]
+  - [verbanden]
   pp: [verbunden]
   aux: [haben]
   sep: false
@@ -260,7 +326,13 @@
   - [verblüffen]
   - [verblüfft]
   - [verblüffen]
-  past: [verblüffte]
+  past:
+  - [verblüffte]
+  - [verblüfftest]
+  - [verblüffte]
+  - [verblüfften]
+  - [verblüfftet]
+  - [verblüfften]
   pp: [verblüfft]
   aux: [haben]
   sep: false
@@ -283,7 +355,13 @@
   - [verbrauchen]
   - [verbraucht]
   - [verbrauchen]
-  past: [verbrauchte]
+  past:
+  - [verbrauchte]
+  - [verbrauchtest]
+  - [verbrauchte]
+  - [verbrauchten]
+  - [verbrauchtet]
+  - [verbrauchten]
   pp: [verbraucht]
   aux: [haben]
   sep: false
@@ -306,7 +384,13 @@
   - [verbreiten]
   - [verbreitet]
   - [verbreiten]
-  past: [verbreitete]
+  past:
+  - [verbreitete]
+  - [verbreitetest]
+  - [verbreitete]
+  - [verbreiteten]
+  - [verbreitetet]
+  - [verbreiteten]
   pp: [verbreitet]
   aux: [haben]
   sep: false
@@ -329,7 +413,13 @@
   - [verbrennen]
   - [verbrennt]
   - [verbrennen]
-  past: [verbrannte]
+  past:
+  - [verbrannte]
+  - [verbranntest]
+  - [verbrannte]
+  - [verbrannten]
+  - [verbranntet]
+  - [verbrannten]
   pp: [verbrannt]
   aux: [haben, sein]
   sep: false
@@ -352,7 +442,13 @@
   - [verbringen]
   - [verbringt]
   - [verbringen]
-  past: [verbrachte]
+  past:
+  - [verbrachte]
+  - [verbrachtest]
+  - [verbrachte]
+  - [verbrachten]
+  - [verbrachtet]
+  - [verbrachten]
   pp: [verbracht]
   aux: [haben]
   sep: false
@@ -375,7 +471,13 @@
   - [verdanken]
   - [verdankt]
   - [verdanken]
-  past: [verdankte]
+  past:
+  - [verdankte]
+  - [verdanktest]
+  - [verdankte]
+  - [verdankten]
+  - [verdanktet]
+  - [verdankten]
   pp: [verdankt]
   aux: [haben]
   sep: false
@@ -398,7 +500,13 @@
   - [verderben]
   - [verderbt]
   - [verderben]
-  past: [verdarb]
+  past:
+  - [verdarb]
+  - [verdarbst]
+  - [verdarb]
+  - [verdarben]
+  - [verdarbt]
+  - [verdarben]
   pp: [verdorben, verderbt]
   aux: [haben]
   sep: false
@@ -421,7 +529,13 @@
   - [verdienen]
   - [verdient]
   - [verdienen]
-  past: [verdiente]
+  past:
+  - [verdiente]
+  - [verdientest]
+  - [verdiente]
+  - [verdienten]
+  - [verdientet]
+  - [verdienten]
   pp: [verdient]
   aux: [haben]
   sep: false
@@ -444,7 +558,13 @@
   - [verdoppeln]
   - [verdoppelt]
   - [verdoppeln]
-  past: [verdoppelte]
+  past:
+  - [verdoppelte]
+  - [verdoppeltest]
+  - [verdoppelte]
+  - [verdoppelten]
+  - [verdoppeltet]
+  - [verdoppelten]
   pp: [verdoppelt]
   aux: [haben]
   sep: false
@@ -467,7 +587,13 @@
   - [verdrießen]
   - [verdrießt]
   - [verdrießen]
-  past: [verdross]
+  past:
+  - [verdross]
+  - [verdrosst, verdrossest]
+  - [verdross]
+  - [verdrossen]
+  - [verdrosst]
+  - [verdrossen]
   pp: [verdrossen]
   aux: [haben]
   sep: false
@@ -490,7 +616,13 @@
   - [verdächtigen]
   - [verdächtigt]
   - [verdächtigen]
-  past: [verdächtigte]
+  past:
+  - [verdächtigte]
+  - [verdächtigtest]
+  - [verdächtigte]
+  - [verdächtigten]
+  - [verdächtigtet]
+  - [verdächtigten]
   pp: [verdächtigt]
   aux: [haben]
   sep: false
@@ -513,7 +645,13 @@
   - [verehren]
   - [verehrt]
   - [verehren]
-  past: [verehrte]
+  past:
+  - [verehrte]
+  - [verehrtest]
+  - [verehrte]
+  - [verehrten]
+  - [verehrtet]
+  - [verehrten]
   pp: [verehrt]
   aux: [haben]
   sep: false
@@ -536,7 +674,13 @@
   - [vereinbaren]
   - [vereinbart]
   - [vereinbaren]
-  past: [vereinbarte]
+  past:
+  - [vereinbarte]
+  - [vereinbartest]
+  - [vereinbarte]
+  - [vereinbarten]
+  - [vereinbartet]
+  - [vereinbarten]
   pp: [vereinbart]
   aux: [haben]
   sep: false
@@ -559,7 +703,13 @@
   - [vereinfachen]
   - [vereinfacht]
   - [vereinfachen]
-  past: [vereinfachte]
+  past:
+  - [vereinfachte]
+  - [vereinfachtest]
+  - [vereinfachte]
+  - [vereinfachten]
+  - [vereinfachtet]
+  - [vereinfachten]
   pp: [vereinfacht]
   aux: [haben]
   sep: false
@@ -582,7 +732,13 @@
   - [verfallen]
   - [verfallt]
   - [verfallen]
-  past: [verfiel]
+  past:
+  - [verfiel]
+  - [verfielst]
+  - [verfiel]
+  - [verfielen]
+  - [verfielt]
+  - [verfielen]
   pp: [verfallen]
   aux: [sein]
   sep: false
@@ -605,7 +761,13 @@
   - [verfassen]
   - [verfasst]
   - [verfassen]
-  past: [verfasste]
+  past:
+  - [verfasste]
+  - [verfasstest]
+  - [verfasste]
+  - [verfassten]
+  - [verfasstet]
+  - [verfassten]
   pp: [verfasst]
   aux: [haben]
   sep: false
@@ -628,7 +790,13 @@
   - [verfehlen]
   - [verfehlt]
   - [verfehlen]
-  past: [verfehlte]
+  past:
+  - [verfehlte]
+  - [verfehltest]
+  - [verfehlte]
+  - [verfehlten]
+  - [verfehltet]
+  - [verfehlten]
   pp: [verfehlt]
   aux: [haben]
   sep: false
@@ -651,7 +819,13 @@
   - [verfolgen]
   - [verfolgt]
   - [verfolgen]
-  past: [verfolgte]
+  past:
+  - [verfolgte]
+  - [verfolgtest]
+  - [verfolgte]
+  - [verfolgten]
+  - [verfolgtet]
+  - [verfolgten]
   pp: [verfolgt]
   aux: [haben]
   sep: false
@@ -674,7 +848,13 @@
   - [verfügen]
   - [verfügt]
   - [verfügen]
-  past: [verfügte]
+  past:
+  - [verfügte]
+  - [verfügtest]
+  - [verfügte]
+  - [verfügten]
+  - [verfügtet]
+  - [verfügten]
   pp: [verfügt]
   aux: [haben]
   sep: false
@@ -697,7 +877,13 @@
   - [vergeben]
   - [vergebt]
   - [vergeben]
-  past: [vergab]
+  past:
+  - [vergab]
+  - [vergabst]
+  - [vergab]
+  - [vergaben]
+  - [vergabt]
+  - [vergaben]
   pp: [vergeben]
   aux: [haben]
   sep: false
@@ -720,7 +906,13 @@
   - [vergehen]
   - [vergeht]
   - [vergehen]
-  past: [verging]
+  past:
+  - [verging]
+  - [vergingst]
+  - [verging]
+  - [vergingen]
+  - [vergingt]
+  - [vergingen]
   pp: [vergangen]
   aux: [sein, haben]
   sep: false
@@ -743,7 +935,13 @@
   - [vergessen]
   - [vergesst]
   - [vergessen]
-  past: [vergaß]
+  past:
+  - [vergaß]
+  - [vergaßt, vergaßest]
+  - [vergaß]
+  - [vergaßen]
+  - [vergaßt]
+  - [vergaßen]
   pp: [vergessen]
   aux: [haben]
   sep: false
@@ -766,7 +964,13 @@
   - [vergeuden]
   - [vergeudet]
   - [vergeuden]
-  past: [vergeudete]
+  past:
+  - [vergeudete]
+  - [vergeudetest]
+  - [vergeudete]
+  - [vergeudeten]
+  - [vergeudetet]
+  - [vergeudeten]
   pp: [vergeudet]
   aux: [haben]
   sep: false
@@ -789,7 +993,13 @@
   - [vergewissern]
   - [vergewissert]
   - [vergewissern]
-  past: [vergewisserte]
+  past:
+  - [vergewisserte]
+  - [vergewissertest]
+  - [vergewisserte]
+  - [vergewisserten]
+  - [vergewissertet]
+  - [vergewisserten]
   pp: [vergewissert]
   aux: [haben]
   sep: false
@@ -812,7 +1022,13 @@
   - [vergiften]
   - [vergiftet]
   - [vergiften]
-  past: [vergiftete]
+  past:
+  - [vergiftete]
+  - [vergiftetest]
+  - [vergiftete]
+  - [vergifteten]
+  - [vergiftetet]
+  - [vergifteten]
   pp: [vergiftet]
   aux: [haben]
   sep: false
@@ -835,7 +1051,13 @@
   - [vergleichen]
   - [vergleicht]
   - [vergleichen]
-  past: [verglich]
+  past:
+  - [verglich]
+  - [verglichst]
+  - [verglich]
+  - [verglichen]
+  - [verglicht]
+  - [verglichen]
   pp: [verglichen]
   aux: [haben]
   sep: false
@@ -858,7 +1080,13 @@
   - [vergraben]
   - [vergrabt]
   - [vergraben]
-  past: [vergrub]
+  past:
+  - [vergrub]
+  - [vergrubst]
+  - [vergrub]
+  - [vergruben]
+  - [vergrubt]
+  - [vergruben]
   pp: [vergraben]
   aux: [haben]
   sep: false
@@ -881,7 +1109,13 @@
   - [verhaften]
   - [verhaftet]
   - [verhaften]
-  past: [verhaftete]
+  past:
+  - [verhaftete]
+  - [verhaftetest]
+  - [verhaftete]
+  - [verhafteten]
+  - [verhaftetet]
+  - [verhafteten]
   pp: [verhaftet]
   aux: [haben, sein]
   sep: false
@@ -904,7 +1138,13 @@
   - [verhalten]
   - [verhaltet]
   - [verhalten]
-  past: [verhielt]
+  past:
+  - [verhielt]
+  - [verhieltest, verhieltst]
+  - [verhielt]
+  - [verhielten]
+  - [verhieltet]
+  - [verhielten]
   pp: [verhalten]
   aux: [haben]
   sep: false
@@ -927,7 +1167,13 @@
   - [verhandeln]
   - [verhandelt]
   - [verhandeln]
-  past: [verhandelte]
+  past:
+  - [verhandelte]
+  - [verhandeltest]
+  - [verhandelte]
+  - [verhandelten]
+  - [verhandeltet]
+  - [verhandelten]
   pp: [verhandelt]
   aux: [haben]
   sep: false
@@ -950,7 +1196,13 @@
   - [verheimlichen]
   - [verheimlicht]
   - [verheimlichen]
-  past: [verheimlichte]
+  past:
+  - [verheimlichte]
+  - [verheimlichtest]
+  - [verheimlichte]
+  - [verheimlichten]
+  - [verheimlichtet]
+  - [verheimlichten]
   pp: [verheimlicht]
   aux: [haben]
   sep: false
@@ -973,7 +1225,13 @@
   - [verheiraten]
   - [verheiratet]
   - [verheiraten]
-  past: [verheiratete]
+  past:
+  - [verheiratete]
+  - [verheiratetest]
+  - [verheiratete]
+  - [verheirateten]
+  - [verheiratetet]
+  - [verheirateten]
   pp: [verheiratet]
   aux: [haben]
   sep: false
@@ -996,7 +1254,13 @@
   - [verhindern]
   - [verhindert]
   - [verhindern]
-  past: [verhinderte]
+  past:
+  - [verhinderte]
+  - [verhindertest]
+  - [verhinderte]
+  - [verhinderten]
+  - [verhindertet]
+  - [verhinderten]
   pp: [verhindert]
   aux: [haben]
   sep: false
@@ -1019,7 +1283,13 @@
   - [verhungern]
   - [verhungert]
   - [verhungern]
-  past: [verhungerte]
+  past:
+  - [verhungerte]
+  - [verhungertest]
+  - [verhungerte]
+  - [verhungerten]
+  - [verhungertet]
+  - [verhungerten]
   pp: [verhungert]
   aux: [sein]
   sep: false
@@ -1042,7 +1312,13 @@
   - [verirren]
   - [verirrt]
   - [verirren]
-  past: [verirrte]
+  past:
+  - [verirrte]
+  - [verirrtest]
+  - [verirrte]
+  - [verirrten]
+  - [verirrtet]
+  - [verirrten]
   pp: [verirrt]
   aux: [haben]
   sep: false
@@ -1065,7 +1341,13 @@
   - [verkaufen]
   - [verkauft]
   - [verkaufen]
-  past: [verkaufte]
+  past:
+  - [verkaufte]
+  - [verkauftest]
+  - [verkaufte]
+  - [verkauften]
+  - [verkauftet]
+  - [verkauften]
   pp: [verkauft]
   aux: [haben]
   sep: false
@@ -1088,7 +1370,13 @@
   - [verkehren]
   - [verkehrt]
   - [verkehren]
-  past: [verkehrte]
+  past:
+  - [verkehrte]
+  - [verkehrtest]
+  - [verkehrte]
+  - [verkehrten]
+  - [verkehrtet]
+  - [verkehrten]
   pp: [verkehrt]
   aux: [haben, sein]
   sep: false
@@ -1111,7 +1399,13 @@
   - [verklagen]
   - [verklagt]
   - [verklagen]
-  past: [verklagte]
+  past:
+  - [verklagte]
+  - [verklagtest]
+  - [verklagte]
+  - [verklagten]
+  - [verklagtet]
+  - [verklagten]
   pp: [verklagt]
   aux: [haben]
   sep: false
@@ -1134,7 +1428,13 @@
   - [verkleiden]
   - [verkleidet]
   - [verkleiden]
-  past: [verkleidete]
+  past:
+  - [verkleidete]
+  - [verkleidetest]
+  - [verkleidete]
+  - [verkleideten]
+  - [verkleidetet]
+  - [verkleideten]
   pp: [verkleidet]
   aux: [haben]
   sep: false
@@ -1157,7 +1457,13 @@
   - [verknallen]
   - [verknallt]
   - [verknallen]
-  past: [verknallte]
+  past:
+  - [verknallte]
+  - [verknalltest]
+  - [verknallte]
+  - [verknallten]
+  - [verknalltet]
+  - [verknallten]
   pp: [verknallt]
   aux: [haben]
   sep: false
@@ -1180,7 +1486,13 @@
   - [verkünden]
   - [verkündet]
   - [verkünden]
-  past: [verkündete]
+  past:
+  - [verkündete]
+  - [verkündetest]
+  - [verkündete]
+  - [verkündeten]
+  - [verkündetet]
+  - [verkündeten]
   pp: [verkündet]
   aux: [haben]
   sep: false
@@ -1203,7 +1515,13 @@
   - [verlangen]
   - [verlangt]
   - [verlangen]
-  past: [verlangte]
+  past:
+  - [verlangte]
+  - [verlangtest]
+  - [verlangte]
+  - [verlangten]
+  - [verlangtet]
+  - [verlangten]
   pp: [verlangt]
   aux: [haben]
   sep: false
@@ -1226,7 +1544,13 @@
   - [verlassen]
   - [verlasst]
   - [verlassen]
-  past: [verließ]
+  past:
+  - [verließ]
+  - [verließt, verließest]
+  - [verließ]
+  - [verließen]
+  - [verließt]
+  - [verließen]
   pp: [verlassen]
   aux: [haben]
   sep: false
@@ -1249,7 +1573,13 @@
   - [verlaufen]
   - [verlauft]
   - [verlaufen]
-  past: [verlief]
+  past:
+  - [verlief]
+  - [verliefst]
+  - [verlief]
+  - [verliefen]
+  - [verlieft]
+  - [verliefen]
   pp: [verlaufen]
   aux: [sein, haben]
   sep: false
@@ -1272,7 +1602,13 @@
   - [verlegen]
   - [verlegt]
   - [verlegen]
-  past: [verlegte]
+  past:
+  - [verlegte]
+  - [verlegtest]
+  - [verlegte]
+  - [verlegten]
+  - [verlegtet]
+  - [verlegten]
   pp: [verlegt]
   aux: [haben]
   sep: false
@@ -1295,7 +1631,13 @@
   - [verleihen]
   - [verleiht]
   - [verleihen]
-  past: [verlieh]
+  past:
+  - [verlieh]
+  - [verliehst]
+  - [verlieh]
+  - [verliehen]
+  - [verlieht]
+  - [verliehen]
   pp: [verliehen]
   aux: [haben]
   sep: false
@@ -1318,7 +1660,13 @@
   - [verletzen]
   - [verletzt]
   - [verletzen]
-  past: [verletzte]
+  past:
+  - [verletzte]
+  - [verletztest]
+  - [verletzte]
+  - [verletzten]
+  - [verletztet]
+  - [verletzten]
   pp: [verletzt]
   aux: [haben]
   sep: false
@@ -1341,7 +1689,13 @@
   - [verlieben]
   - [verliebt]
   - [verlieben]
-  past: [verliebte]
+  past:
+  - [verliebte]
+  - [verliebtest]
+  - [verliebte]
+  - [verliebten]
+  - [verliebtet]
+  - [verliebten]
   pp: [verliebt]
   aux: [haben]
   sep: false
@@ -1364,7 +1718,13 @@
   - [verlieren]
   - [verliert]
   - [verlieren]
-  past: [verlor]
+  past:
+  - [verlor]
+  - [verlorst]
+  - [verlor]
+  - [verloren]
+  - [verlort]
+  - [verloren]
   pp: [verloren]
   aux: [haben]
   sep: false
@@ -1387,7 +1747,13 @@
   - [verloben]
   - [verlobt]
   - [verloben]
-  past: [verlobte]
+  past:
+  - [verlobte]
+  - [verlobtest]
+  - [verlobte]
+  - [verlobten]
+  - [verlobtet]
+  - [verlobten]
   pp: [verlobt]
   aux: [haben]
   sep: false
@@ -1410,7 +1776,13 @@
   - [gehen verloren]
   - [geht verloren]
   - [gehen verloren]
-  past: [ging verloren]
+  past:
+  - [ging verloren]
+  - [gingst verloren]
+  - [ging verloren]
+  - [gingen verloren]
+  - [gingt verloren]
+  - [gingen verloren]
   pp: [verlorengegangen]
   aux: [sein]
   sep: true
@@ -1433,7 +1805,13 @@
   - [verlängern]
   - [verlängert]
   - [verlängern]
-  past: [verlängerte]
+  past:
+  - [verlängerte]
+  - [verlängertest]
+  - [verlängerte]
+  - [verlängerten]
+  - [verlängertet]
+  - [verlängerten]
   pp: [verlängert]
   aux: [haben]
   sep: false
@@ -1456,7 +1834,13 @@
   - [vermeiden]
   - [vermeidet]
   - [vermeiden]
-  past: [vermied]
+  past:
+  - [vermied]
+  - [vermiedest, vermiedst]
+  - [vermied]
+  - [vermieden]
+  - [vermiedet]
+  - [vermieden]
   pp: [vermieden]
   aux: [haben]
   sep: false
@@ -1479,7 +1863,13 @@
   - [vermessen]
   - [vermesst]
   - [vermessen]
-  past: [vermaß]
+  past:
+  - [vermaß]
+  - [vermaßt, vermaßest]
+  - [vermaß]
+  - [vermaßen]
+  - [vermaßt]
+  - [vermaßen]
   pp: [vermessen]
   aux: [haben]
   sep: false
@@ -1502,7 +1892,13 @@
   - [vermieten]
   - [vermietet]
   - [vermieten]
-  past: [vermietete]
+  past:
+  - [vermietete]
+  - [vermietetest]
+  - [vermietete]
+  - [vermieteten]
+  - [vermietetet]
+  - [vermieteten]
   pp: [vermietet]
   aux: [haben]
   sep: false
@@ -1525,7 +1921,13 @@
   - [vermissen]
   - [vermisst]
   - [vermissen]
-  past: [vermisste]
+  past:
+  - [vermisste]
+  - [vermisstest]
+  - [vermisste]
+  - [vermissten]
+  - [vermisstet]
+  - [vermissten]
   pp: [vermisst]
   aux: [haben]
   sep: false
@@ -1548,7 +1950,13 @@
   - [vermitteln]
   - [vermittelt]
   - [vermitteln]
-  past: [vermittelte]
+  past:
+  - [vermittelte]
+  - [vermitteltest]
+  - [vermittelte]
+  - [vermittelten]
+  - [vermitteltet]
+  - [vermittelten]
   pp: [vermittelt]
   aux: [haben]
   sep: false
@@ -1571,7 +1979,13 @@
   - [vermuten]
   - [vermutet]
   - [vermuten]
-  past: [vermutete]
+  past:
+  - [vermutete]
+  - [vermutetest]
+  - [vermutete]
+  - [vermuteten]
+  - [vermutetet]
+  - [vermuteten]
   pp: [vermutet]
   aux: [haben]
   sep: false
@@ -1594,7 +2008,13 @@
   - [vermögen]
   - [vermögt]
   - [vermögen]
-  past: [vermochte]
+  past:
+  - [vermochte]
+  - [vermochtest]
+  - [vermochte]
+  - [vermochten]
+  - [vermochtet]
+  - [vermochten]
   pp: [vermocht]
   aux: [haben]
   sep: false
@@ -1617,7 +2037,13 @@
   - [vernachlässigen]
   - [vernachlässigt]
   - [vernachlässigen]
-  past: [vernachlässigte]
+  past:
+  - [vernachlässigte]
+  - [vernachlässigtest]
+  - [vernachlässigte]
+  - [vernachlässigten]
+  - [vernachlässigtet]
+  - [vernachlässigten]
   pp: [vernachlässigt]
   aux: [haben]
   sep: false
@@ -1640,7 +2066,13 @@
   - [vernehmen]
   - [vernehmt]
   - [vernehmen]
-  past: [vernahm]
+  past:
+  - [vernahm]
+  - [vernahmst]
+  - [vernahm]
+  - [vernahmen]
+  - [vernahmt]
+  - [vernahmen]
   pp: [vernommen]
   aux: [haben]
   sep: false
@@ -1663,7 +2095,13 @@
   - [vernichten]
   - [vernichtet]
   - [vernichten]
-  past: [vernichtete]
+  past:
+  - [vernichtete]
+  - [vernichtetest]
+  - [vernichtete]
+  - [vernichteten]
+  - [vernichtetet]
+  - [vernichteten]
   pp: [vernichtet]
   aux: [haben]
   sep: false
@@ -1686,7 +2124,13 @@
   - [verpacken]
   - [verpackt]
   - [verpacken]
-  past: [verpackte]
+  past:
+  - [verpackte]
+  - [verpacktest]
+  - [verpackte]
+  - [verpackten]
+  - [verpacktet]
+  - [verpackten]
   pp: [verpackt]
   aux: [haben]
   sep: false
@@ -1709,7 +2153,13 @@
   - [verpassen]
   - [verpasst]
   - [verpassen]
-  past: [verpasste]
+  past:
+  - [verpasste]
+  - [verpasstest]
+  - [verpasste]
+  - [verpassten]
+  - [verpasstet]
+  - [verpassten]
   pp: [verpasst]
   aux: [haben]
   sep: false
@@ -1732,7 +2182,13 @@
   - [verpflichten]
   - [verpflichtet]
   - [verpflichten]
-  past: [verpflichtete]
+  past:
+  - [verpflichtete]
+  - [verpflichtetest]
+  - [verpflichtete]
+  - [verpflichteten]
+  - [verpflichtetet]
+  - [verpflichteten]
   pp: [verpflichtet]
   aux: [haben]
   sep: false
@@ -1755,7 +2211,13 @@
   - [verraten]
   - [verratet]
   - [verraten]
-  past: [verriet]
+  past:
+  - [verriet]
+  - [verrietest, verrietst]
+  - [verriet]
+  - [verrieten]
+  - [verrietet]
+  - [verrieten]
   pp: [verraten]
   aux: [haben]
   sep: false
@@ -1778,7 +2240,13 @@
   - [verreisen]
   - [verreist]
   - [verreisen]
-  past: [verreiste]
+  past:
+  - [verreiste]
+  - [verreistest]
+  - [verreiste]
+  - [verreisten]
+  - [verreistet]
+  - [verreisten]
   pp: [verreist]
   aux: [sein]
   sep: false
@@ -1801,7 +2269,13 @@
   - [verrichten]
   - [verrichtet]
   - [verrichten]
-  past: [verrichtete]
+  past:
+  - [verrichtete]
+  - [verrichtetest]
+  - [verrichtete]
+  - [verrichteten]
+  - [verrichtetet]
+  - [verrichteten]
   pp: [verrichtet]
   aux: [haben]
   sep: false
@@ -1824,7 +2298,13 @@
   - [versagen]
   - [versagt]
   - [versagen]
-  past: [versagte]
+  past:
+  - [versagte]
+  - [versagtest]
+  - [versagte]
+  - [versagten]
+  - [versagtet]
+  - [versagten]
   pp: [versagt]
   aux: [haben]
   sep: false
@@ -1847,7 +2327,13 @@
   - [versammeln]
   - [versammelt]
   - [versammeln]
-  past: [versammelte]
+  past:
+  - [versammelte]
+  - [versammeltest]
+  - [versammelte]
+  - [versammelten]
+  - [versammeltet]
+  - [versammelten]
   pp: [versammelt]
   aux: [haben]
   sep: false
@@ -1870,7 +2356,13 @@
   - [verschaffen]
   - [verschafft]
   - [verschaffen]
-  past: [verschaffte]
+  past:
+  - [verschaffte]
+  - [verschafftest]
+  - [verschaffte]
+  - [verschafften]
+  - [verschafftet]
+  - [verschafften]
   pp: [verschafft]
   aux: [haben]
   sep: false
@@ -1893,7 +2385,13 @@
   - [verscheuchen]
   - [verscheucht]
   - [verscheuchen]
-  past: [verscheuchte]
+  past:
+  - [verscheuchte]
+  - [verscheuchtest]
+  - [verscheuchte]
+  - [verscheuchten]
+  - [verscheuchtet]
+  - [verscheuchten]
   pp: [verscheucht]
   aux: [haben]
   sep: false
@@ -1916,7 +2414,13 @@
   - [verschicken]
   - [verschickt]
   - [verschicken]
-  past: [verschickte]
+  past:
+  - [verschickte]
+  - [verschicktest]
+  - [verschickte]
+  - [verschickten]
+  - [verschicktet]
+  - [verschickten]
   pp: [verschickt]
   aux: [haben]
   sep: false
@@ -1939,7 +2443,13 @@
   - [verschieben]
   - [verschiebt]
   - [verschieben]
-  past: [verschob]
+  past:
+  - [verschob]
+  - [verschobst]
+  - [verschob]
+  - [verschoben]
+  - [verschobt]
+  - [verschoben]
   pp: [verschoben]
   aux: [haben]
   sep: false
@@ -1962,7 +2472,13 @@
   - [verschlafen]
   - [verschlaft]
   - [verschlafen]
-  past: [verschlief]
+  past:
+  - [verschlief]
+  - [verschliefst]
+  - [verschlief]
+  - [verschliefen]
+  - [verschlieft]
+  - [verschliefen]
   pp: [verschlafen]
   aux: [haben]
   sep: false
@@ -1985,7 +2501,13 @@
   - [verschlagen]
   - [verschlagt]
   - [verschlagen]
-  past: [verschlug]
+  past:
+  - [verschlug]
+  - [verschlugst]
+  - [verschlug]
+  - [verschlugen]
+  - [verschlugt]
+  - [verschlugen]
   pp: [verschlagen]
   aux: [haben]
   sep: false
@@ -2008,7 +2530,13 @@
   - [verschlechtern]
   - [verschlechtert]
   - [verschlechtern]
-  past: [verschlechterte]
+  past:
+  - [verschlechterte]
+  - [verschlechtertest]
+  - [verschlechterte]
+  - [verschlechterten]
+  - [verschlechtertet]
+  - [verschlechterten]
   pp: [verschlechtert]
   aux: [haben]
   sep: false
@@ -2031,7 +2559,13 @@
   - [verschließen]
   - [verschließt]
   - [verschließen]
-  past: [verschloss]
+  past:
+  - [verschloss]
+  - [verschlosst, verschlossest]
+  - [verschloss]
+  - [verschlossen]
+  - [verschlosst]
+  - [verschlossen]
   pp: [verschlossen]
   aux: [haben]
   sep: false
@@ -2054,7 +2588,13 @@
   - [verschlimmern]
   - [verschlimmert]
   - [verschlimmern]
-  past: [verschlimmerte]
+  past:
+  - [verschlimmerte]
+  - [verschlimmertest]
+  - [verschlimmerte]
+  - [verschlimmerten]
+  - [verschlimmertet]
+  - [verschlimmerten]
   pp: [verschlimmert]
   aux: [haben]
   sep: false
@@ -2077,7 +2617,13 @@
   - [verschlingen]
   - [verschlingt]
   - [verschlingen]
-  past: [verschlang]
+  past:
+  - [verschlang]
+  - [verschlangst]
+  - [verschlang]
+  - [verschlangen]
+  - [verschlangt]
+  - [verschlangen]
   pp: [verschlungen]
   aux: [haben]
   sep: false
@@ -2100,7 +2646,13 @@
   - [verschlucken]
   - [verschluckt]
   - [verschlucken]
-  past: [verschluckte]
+  past:
+  - [verschluckte]
+  - [verschlucktest]
+  - [verschluckte]
+  - [verschluckten]
+  - [verschlucktet]
+  - [verschluckten]
   pp: [verschluckt]
   aux: [haben]
   sep: false
@@ -2123,7 +2675,13 @@
   - [verschmutzen]
   - [verschmutzt]
   - [verschmutzen]
-  past: [verschmutzte]
+  past:
+  - [verschmutzte]
+  - [verschmutztest]
+  - [verschmutzte]
+  - [verschmutzten]
+  - [verschmutztet]
+  - [verschmutzten]
   pp: [verschmutzt]
   aux: [haben]
   sep: false
@@ -2146,7 +2704,13 @@
   - [verschreiben]
   - [verschreibt]
   - [verschreiben]
-  past: [verschrieb]
+  past:
+  - [verschrieb]
+  - [verschriebst]
+  - [verschrieb]
+  - [verschrieben]
+  - [verschriebt]
+  - [verschrieben]
   pp: [verschrieben]
   aux: [haben]
   sep: false
@@ -2169,7 +2733,13 @@
   - [verschulden]
   - [verschuldet]
   - [verschulden]
-  past: [verschuldete]
+  past:
+  - [verschuldete]
+  - [verschuldetest]
+  - [verschuldete]
+  - [verschuldeten]
+  - [verschuldetet]
+  - [verschuldeten]
   pp: [verschuldet]
   aux: [haben]
   sep: false
@@ -2192,7 +2762,13 @@
   - [verschweigen]
   - [verschweigt]
   - [verschweigen]
-  past: [verschwieg]
+  past:
+  - [verschwieg]
+  - [verschwiegst]
+  - [verschwieg]
+  - [verschwiegen]
+  - [verschwiegt]
+  - [verschwiegen]
   pp: [verschwiegen]
   aux: [haben]
   sep: false
@@ -2215,7 +2791,13 @@
   - [verschwenden]
   - [verschwendet]
   - [verschwenden]
-  past: [verschwendete]
+  past:
+  - [verschwendete]
+  - [verschwendetest]
+  - [verschwendete]
+  - [verschwendeten]
+  - [verschwendetet]
+  - [verschwendeten]
   pp: [verschwendet]
   aux: [haben]
   sep: false
@@ -2238,7 +2820,13 @@
   - [verschwinden]
   - [verschwindet]
   - [verschwinden]
-  past: [verschwand]
+  past:
+  - [verschwand]
+  - [verschwandest, verschwandst]
+  - [verschwand]
+  - [verschwanden]
+  - [verschwandet]
+  - [verschwanden]
   pp: [verschwunden]
   aux: [sein]
   sep: false
@@ -2261,7 +2849,13 @@
   - [verschütten]
   - [verschüttet]
   - [verschütten]
-  past: [verschüttete]
+  past:
+  - [verschüttete]
+  - [verschüttetest]
+  - [verschüttete]
+  - [verschütteten]
+  - [verschüttetet]
+  - [verschütteten]
   pp: [verschüttet]
   aux: [haben]
   sep: false
@@ -2284,7 +2878,13 @@
   - [versenden]
   - [versendet]
   - [versenden]
-  past: [versandte, versendete]
+  past:
+  - [versendete, versandte]
+  - [versendetest, versandtest]
+  - [versandte, versendete]
+  - [versendeten, versandten]
+  - [versendetet, versandtet]
+  - [versendeten, versandten]
   pp: [versandt, versendet]
   aux: [haben]
   sep: false
@@ -2307,7 +2907,13 @@
   - [versetzen]
   - [versetzt]
   - [versetzen]
-  past: [versetzte]
+  past:
+  - [versetzte]
+  - [versetztest]
+  - [versetzte]
+  - [versetzten]
+  - [versetztet]
+  - [versetzten]
   pp: [versetzt]
   aux: [haben]
   sep: false
@@ -2330,7 +2936,13 @@
   - [versichern]
   - [versichert]
   - [versichern]
-  past: [versicherte]
+  past:
+  - [versicherte]
+  - [versichertest]
+  - [versicherte]
+  - [versicherten]
+  - [versichertet]
+  - [versicherten]
   pp: [versichert]
   aux: [haben]
   sep: false
@@ -2353,7 +2965,13 @@
   - [versinken]
   - [versinkt]
   - [versinken]
-  past: [versank]
+  past:
+  - [versank]
+  - [versankst]
+  - [versank]
+  - [versanken]
+  - [versankt]
+  - [versanken]
   pp: [versunken]
   aux: [sein]
   sep: false
@@ -2376,7 +2994,13 @@
   - [versorgen]
   - [versorgt]
   - [versorgen]
-  past: [versorgte]
+  past:
+  - [versorgte]
+  - [versorgtest]
+  - [versorgte]
+  - [versorgten]
+  - [versorgtet]
+  - [versorgten]
   pp: [versorgt]
   aux: [haben]
   sep: false
@@ -2399,7 +3023,13 @@
   - [versprechen]
   - [versprecht]
   - [versprechen]
-  past: [versprach]
+  past:
+  - [versprach]
+  - [versprachst]
+  - [versprach]
+  - [versprachen]
+  - [verspracht]
+  - [versprachen]
   pp: [versprochen]
   aux: [haben]
   sep: false
@@ -2422,7 +3052,13 @@
   - [verspäten]
   - [verspätet]
   - [verspäten]
-  past: [verspätete]
+  past:
+  - [verspätete]
+  - [verspätetest]
+  - [verspätete]
+  - [verspäteten]
+  - [verspätetet]
+  - [verspäteten]
   pp: [verspätet]
   aux: [haben]
   sep: false
@@ -2445,7 +3081,13 @@
   - [verspüren]
   - [verspürt]
   - [verspüren]
-  past: [verspürte]
+  past:
+  - [verspürte]
+  - [verspürtest]
+  - [verspürte]
+  - [verspürten]
+  - [verspürtet]
+  - [verspürten]
   pp: [verspürt]
   aux: [haben]
   sep: false
@@ -2468,7 +3110,13 @@
   - [verstecken]
   - [versteckt]
   - [verstecken]
-  past: [versteckte]
+  past:
+  - [versteckte]
+  - [verstecktest]
+  - [versteckte]
+  - [versteckten]
+  - [verstecktet]
+  - [versteckten]
   pp: [versteckt]
   aux: [haben]
   sep: false
@@ -2492,7 +3140,13 @@
   - [verstehen]
   - [versteht]
   - [verstehen]
-  past: [verstand]
+  past:
+  - [verstand]
+  - [verstandest, verstandst]
+  - [verstand]
+  - [verstanden]
+  - [verstandet]
+  - [verstanden]
   pp: [verstanden]
   aux: [haben]
   sep: false
@@ -2516,7 +3170,13 @@
   - [verstehen]
   - [versteht]
   - [verstehen]
-  past: [verstand]
+  past:
+  - [verstand]
+  - [verstandest, verstandst]
+  - [verstand]
+  - [verstanden]
+  - [verstandet]
+  - [verstanden]
   pp: [verstanden]
   aux: [haben]
   sep: false
@@ -2539,7 +3199,13 @@
   - [versterben]
   - [versterbt]
   - [versterben]
-  past: [verstarb]
+  past:
+  - [verstarb]
+  - [verstarbst]
+  - [verstarb]
+  - [verstarben]
+  - [verstarbt]
+  - [verstarben]
   pp: [verstorben]
   aux: [sein]
   sep: false
@@ -2562,7 +3228,13 @@
   - [verstopfen]
   - [verstopft]
   - [verstopfen]
-  past: [verstopfte]
+  past:
+  - [verstopfte]
+  - [verstopftest]
+  - [verstopfte]
+  - [verstopften]
+  - [verstopftet]
+  - [verstopften]
   pp: [verstopft]
   aux: [haben]
   sep: false
@@ -2585,7 +3257,13 @@
   - [verstoßen]
   - [verstoßt]
   - [verstoßen]
-  past: [verstieß]
+  past:
+  - [verstieß]
+  - [verstießt, verstießest]
+  - [verstieß]
+  - [verstießen]
+  - [verstießt]
+  - [verstießen]
   pp: [verstoßen]
   aux: [haben]
   sep: false
@@ -2608,7 +3286,13 @@
   - [verstummen]
   - [verstummt]
   - [verstummen]
-  past: [verstummte]
+  past:
+  - [verstummte]
+  - [verstummtest]
+  - [verstummte]
+  - [verstummten]
+  - [verstummtet]
+  - [verstummten]
   pp: [verstummt]
   aux: [sein]
   sep: false
@@ -2631,7 +3315,13 @@
   - [verständigen]
   - [verständigt]
   - [verständigen]
-  past: [verständigte]
+  past:
+  - [verständigte]
+  - [verständigtest]
+  - [verständigte]
+  - [verständigten]
+  - [verständigtet]
+  - [verständigten]
   pp: [verständigt]
   aux: [haben]
   sep: false
@@ -2654,7 +3344,13 @@
   - [versuchen]
   - [versucht]
   - [versuchen]
-  past: [versuchte]
+  past:
+  - [versuchte]
+  - [versuchtest]
+  - [versuchte]
+  - [versuchten]
+  - [versuchtet]
+  - [versuchten]
   pp: [versucht]
   aux: [haben]
   sep: false
@@ -2677,7 +3373,13 @@
   - [versäumen]
   - [versäumt]
   - [versäumen]
-  past: [versäumte]
+  past:
+  - [versäumte]
+  - [versäumtest]
+  - [versäumte]
+  - [versäumten]
+  - [versäumtet]
+  - [versäumten]
   pp: [versäumt]
   aux: [haben]
   sep: false
@@ -2700,7 +3402,13 @@
   - [verteidigen]
   - [verteidigt]
   - [verteidigen]
-  past: [verteidigte]
+  past:
+  - [verteidigte]
+  - [verteidigtest]
+  - [verteidigte]
+  - [verteidigten]
+  - [verteidigtet]
+  - [verteidigten]
   pp: [verteidigt]
   aux: [haben]
   sep: false
@@ -2723,7 +3431,13 @@
   - [verteilen]
   - [verteilt]
   - [verteilen]
-  past: [verteilte]
+  past:
+  - [verteilte]
+  - [verteiltest]
+  - [verteilte]
+  - [verteilten]
+  - [verteiltet]
+  - [verteilten]
   pp: [verteilt]
   aux: [haben]
   sep: false
@@ -2746,7 +3460,13 @@
   - [vertiefen]
   - [vertieft]
   - [vertiefen]
-  past: [vertiefte]
+  past:
+  - [vertiefte]
+  - [vertieftest]
+  - [vertiefte]
+  - [vertieften]
+  - [vertieftet]
+  - [vertieften]
   pp: [vertieft]
   aux: [haben]
   sep: false
@@ -2769,7 +3489,13 @@
   - [vertragen]
   - [vertragt]
   - [vertragen]
-  past: [vertrug]
+  past:
+  - [vertrug]
+  - [vertrugst]
+  - [vertrug]
+  - [vertrugen]
+  - [vertrugt]
+  - [vertrugen]
   pp: [vertragen]
   aux: [haben]
   sep: false
@@ -2792,7 +3518,13 @@
   - [vertrauen]
   - [vertraut]
   - [vertrauen]
-  past: [vertraute]
+  past:
+  - [vertraute]
+  - [vertrautest]
+  - [vertraute]
+  - [vertrauten]
+  - [vertrautet]
+  - [vertrauten]
   pp: [vertraut]
   aux: [haben]
   sep: false
@@ -2815,7 +3547,13 @@
   - [vertreiben]
   - [vertreibt]
   - [vertreiben]
-  past: [vertrieb]
+  past:
+  - [vertrieb]
+  - [vertriebst]
+  - [vertrieb]
+  - [vertrieben]
+  - [vertriebt]
+  - [vertrieben]
   pp: [vertrieben]
   aux: [haben]
   sep: false
@@ -2838,7 +3576,13 @@
   - [vertreten]
   - [vertretet]
   - [vertreten]
-  past: [vertrat]
+  past:
+  - [vertrat]
+  - [vertratest, vertratst]
+  - [vertrat]
+  - [vertraten]
+  - [vertratet]
+  - [vertraten]
   pp: [vertreten]
   aux: [haben]
   sep: false
@@ -2861,7 +3605,13 @@
   - [verursachen]
   - [verursacht]
   - [verursachen]
-  past: [verursachte]
+  past:
+  - [verursachte]
+  - [verursachtest]
+  - [verursachte]
+  - [verursachten]
+  - [verursachtet]
+  - [verursachten]
   pp: [verursacht]
   aux: [haben]
   sep: false
@@ -2884,7 +3634,13 @@
   - [verurteilen]
   - [verurteilt]
   - [verurteilen]
-  past: [verurteilte]
+  past:
+  - [verurteilte]
+  - [verurteiltest]
+  - [verurteilte]
+  - [verurteilten]
+  - [verurteiltet]
+  - [verurteilten]
   pp: [verurteilt]
   aux: [haben]
   sep: false
@@ -2907,7 +3663,13 @@
   - [verwandeln]
   - [verwandelt]
   - [verwandeln]
-  past: [verwandelte]
+  past:
+  - [verwandelte]
+  - [verwandeltest]
+  - [verwandelte]
+  - [verwandelten]
+  - [verwandeltet]
+  - [verwandelten]
   pp: [verwandelt]
   aux: [haben]
   sep: false
@@ -2930,7 +3692,13 @@
   - [verwechseln]
   - [verwechselt]
   - [verwechseln]
-  past: [verwechselte]
+  past:
+  - [verwechselte]
+  - [verwechseltest]
+  - [verwechselte]
+  - [verwechselten]
+  - [verwechseltet]
+  - [verwechselten]
   pp: [verwechselt]
   aux: [haben]
   sep: false
@@ -2953,7 +3721,13 @@
   - [verweigern]
   - [verweigert]
   - [verweigern]
-  past: [verweigerte]
+  past:
+  - [verweigerte]
+  - [verweigertest]
+  - [verweigerte]
+  - [verweigerten]
+  - [verweigertet]
+  - [verweigerten]
   pp: [verweigert]
   aux: [haben]
   sep: false
@@ -2976,7 +3750,13 @@
   - [verweisen]
   - [verweist]
   - [verweisen]
-  past: [verwies]
+  past:
+  - [verwies]
+  - [verwiest, verwiesest]
+  - [verwies]
+  - [verwiesen]
+  - [verwiest]
+  - [verwiesen]
   pp: [verwiesen]
   aux: [haben]
   sep: false
@@ -2999,7 +3779,13 @@
   - [verwenden]
   - [verwendet]
   - [verwenden]
-  past: [verwendete, verwandte]
+  past:
+  - [verwendete, verwandte]
+  - [verwendetest, verwandtest]
+  - [verwendete, verwandte]
+  - [verwendeten, verwandten]
+  - [verwendetet, verwandtet]
+  - [verwendeten, verwandten]
   pp: [verwendet, verwandt]
   aux: [haben]
   sep: false
@@ -3022,7 +3808,13 @@
   - [verwickeln]
   - [verwickelt]
   - [verwickeln]
-  past: [verwickelte]
+  past:
+  - [verwickelte]
+  - [verwickeltest]
+  - [verwickelte]
+  - [verwickelten]
+  - [verwickeltet]
+  - [verwickelten]
   pp: [verwickelt]
   aux: [haben]
   sep: false
@@ -3045,7 +3837,13 @@
   - [verwirklichen]
   - [verwirklicht]
   - [verwirklichen]
-  past: [verwirklichte]
+  past:
+  - [verwirklichte]
+  - [verwirklichtest]
+  - [verwirklichte]
+  - [verwirklichten]
+  - [verwirklichtet]
+  - [verwirklichten]
   pp: [verwirklicht]
   aux: [haben]
   sep: false
@@ -3068,7 +3866,13 @@
   - [verwirren]
   - [verwirrt]
   - [verwirren]
-  past: [verwirrte]
+  past:
+  - [verwirrte]
+  - [verwirrtest]
+  - [verwirrte]
+  - [verwirrten]
+  - [verwirrtet]
+  - [verwirrten]
   pp: [verwirrt]
   aux: [haben]
   sep: false
@@ -3091,7 +3895,13 @@
   - [verwunden]
   - [verwundet]
   - [verwunden]
-  past: [verwundete]
+  past:
+  - [verwundete]
+  - [verwundetest]
+  - [verwundete]
+  - [verwundeten]
+  - [verwundetet]
+  - [verwundeten]
   pp: [verwundet]
   aux: [haben]
   sep: false
@@ -3114,7 +3924,13 @@
   - [verwöhnen]
   - [verwöhnt]
   - [verwöhnen]
-  past: [verwöhnte]
+  past:
+  - [verwöhnte]
+  - [verwöhntest]
+  - [verwöhnte]
+  - [verwöhnten]
+  - [verwöhntet]
+  - [verwöhnten]
   pp: [verwöhnt]
   aux: [haben]
   sep: false
@@ -3137,7 +3953,13 @@
   - [verzeihen]
   - [verzeiht]
   - [verzeihen]
-  past: [verzieh]
+  past:
+  - [verzieh]
+  - [verziehst]
+  - [verzieh]
+  - [verziehen]
+  - [verzieht]
+  - [verziehen]
   pp: [verziehen]
   aux: [haben]
   sep: false
@@ -3160,7 +3982,13 @@
   - [verzichten]
   - [verzichtet]
   - [verzichten]
-  past: [verzichtete]
+  past:
+  - [verzichtete]
+  - [verzichtetest]
+  - [verzichtete]
+  - [verzichteten]
+  - [verzichtetet]
+  - [verzichteten]
   pp: [verzichtet]
   aux: [haben]
   sep: false
@@ -3183,7 +4011,13 @@
   - [verziehen]
   - [verzieht]
   - [verziehen]
-  past: [verzog]
+  past:
+  - [verzog]
+  - [verzogst]
+  - [verzog]
+  - [verzogen]
+  - [verzogt]
+  - [verzogen]
   pp: [verzogen]
   aux: [haben]
   sep: false
@@ -3206,7 +4040,13 @@
   - [verzollen]
   - [verzollt]
   - [verzollen]
-  past: [verzollte]
+  past:
+  - [verzollte]
+  - [verzolltest]
+  - [verzollte]
+  - [verzollten]
+  - [verzolltet]
+  - [verzollten]
   pp: [verzollt]
   aux: [haben]
   sep: false
@@ -3229,7 +4069,13 @@
   - [verändern]
   - [verändert]
   - [verändern]
-  past: [veränderte]
+  past:
+  - [veränderte]
+  - [verändertest]
+  - [veränderte]
+  - [veränderten]
+  - [verändertet]
+  - [veränderten]
   pp: [verändert]
   aux: [haben]
   sep: false
@@ -3252,7 +4098,13 @@
   - [verärgern]
   - [verärgert]
   - [verärgern]
-  past: [verärgerte]
+  past:
+  - [verärgerte]
+  - [verärgertest]
+  - [verärgerte]
+  - [verärgerten]
+  - [verärgertet]
+  - [verärgerten]
   pp: [verärgert]
   aux: [haben]
   sep: false
@@ -3275,7 +4127,13 @@
   - [veröffentlichen]
   - [veröffentlicht]
   - [veröffentlichen]
-  past: [veröffentlichte]
+  past:
+  - [veröffentlichte]
+  - [veröffentlichtest]
+  - [veröffentlichte]
+  - [veröffentlichten]
+  - [veröffentlichtet]
+  - [veröffentlichten]
   pp: [veröffentlicht]
   aux: [haben]
   sep: false
@@ -3298,7 +4156,13 @@
   - [verüben]
   - [verübt]
   - [verüben]
-  past: [verübte]
+  past:
+  - [verübte]
+  - [verübtest]
+  - [verübte]
+  - [verübten]
+  - [verübtet]
+  - [verübten]
   pp: [verübt]
   aux: [haben]
   sep: false
@@ -3321,7 +4185,13 @@
   - [kommen voran]
   - [kommt voran]
   - [kommen voran]
-  past: [kam voran]
+  past:
+  - [kam voran]
+  - [kamst voran]
+  - [kam voran]
+  - [kamen voran]
+  - [kamt voran]
+  - [kamen voran]
   pp: [vorangekommen]
   aux: [sein]
   sep: true
@@ -3344,7 +4214,13 @@
   - [sagen voraus]
   - [sagt voraus]
   - [sagen voraus]
-  past: [sagte voraus]
+  past:
+  - [sagte voraus]
+  - [sagtest voraus]
+  - [sagte voraus]
+  - [sagten voraus]
+  - [sagtet voraus]
+  - [sagten voraus]
   pp: [vorausgesagt]
   aux: [haben]
   sep: true
@@ -3367,7 +4243,13 @@
   - [fahren vorbei]
   - [fahrt vorbei]
   - [fahren vorbei]
-  past: [fuhr vorbei]
+  past:
+  - [fuhr vorbei]
+  - [fuhrst vorbei]
+  - [fuhr vorbei]
+  - [fuhren vorbei]
+  - [fuhrt vorbei]
+  - [fuhren vorbei]
   pp: [vorbeigefahren]
   aux: [sein]
   sep: true
@@ -3390,7 +4272,13 @@
   - [gehen vorbei]
   - [geht vorbei]
   - [gehen vorbei]
-  past: [ging vorbei]
+  past:
+  - [ging vorbei]
+  - [gingst vorbei]
+  - [ging vorbei]
+  - [gingen vorbei]
+  - [gingt vorbei]
+  - [gingen vorbei]
   pp: [vorbeigegangen]
   aux: [sein]
   sep: true
@@ -3413,7 +4301,13 @@
   - [kommen vorbei]
   - [kommt vorbei]
   - [kommen vorbei]
-  past: [kam vorbei]
+  past:
+  - [kam vorbei]
+  - [kamst vorbei]
+  - [kam vorbei]
+  - [kamen vorbei]
+  - [kamt vorbei]
+  - [kamen vorbei]
   pp: [vorbeigekommen]
   aux: [sein]
   sep: true
@@ -3436,7 +4330,13 @@
   - [schauen vorbei]
   - [schaut vorbei]
   - [schauen vorbei]
-  past: [schaute vorbei]
+  past:
+  - [schaute vorbei]
+  - [schautest vorbei]
+  - [schaute vorbei]
+  - [schauten vorbei]
+  - [schautet vorbei]
+  - [schauten vorbei]
   pp: [vorbeigeschaut]
   aux: [haben]
   sep: true
@@ -3459,7 +4359,13 @@
   - [bereiten vor]
   - [bereitet vor]
   - [bereiten vor]
-  past: [bereitete vor]
+  past:
+  - [bereitete vor]
+  - [bereitetest vor]
+  - [bereitete vor]
+  - [bereiteten vor]
+  - [bereitetet vor]
+  - [bereiteten vor]
   pp: [vorbereitet]
   aux: [haben]
   sep: true
@@ -3482,7 +4388,13 @@
   - [beugen vor]
   - [beugt vor]
   - [beugen vor]
-  past: [beugte vor]
+  past:
+  - [beugte vor]
+  - [beugtest vor]
+  - [beugte vor]
+  - [beugten vor]
+  - [beugtet vor]
+  - [beugten vor]
   pp: [vorgebeugt]
   aux: [haben]
   sep: true
@@ -3505,7 +4417,13 @@
   - [enthalten vor]
   - [enthaltet vor]
   - [enthalten vor]
-  past: [enthielt vor]
+  past:
+  - [enthielt vor]
+  - [enthieltest vor, enthieltst vor]
+  - [enthielt vor]
+  - [enthielten vor]
+  - [enthieltet vor]
+  - [enthielten vor]
   pp: [vorenthalten]
   aux: [haben]
   sep: true
@@ -3528,7 +4446,13 @@
   - []
   - []
   - [fallen vor]
-  past: [fiel vor]
+  past:
+  - []
+  - []
+  - [fiel vor]
+  - []
+  - []
+  - [fielen vor]
   pp: [vorgefallen]
   aux: [sein]
   sep: true
@@ -3551,7 +4475,13 @@
   - [finden vor]
   - [findet vor]
   - [finden vor]
-  past: [fand vor]
+  past:
+  - [fand vor]
+  - [fandest vor, fandst vor]
+  - [fand vor]
+  - [fanden vor]
+  - [fandet vor]
+  - [fanden vor]
   pp: [vorgefunden]
   aux: [haben]
   sep: true
@@ -3574,7 +4504,13 @@
   - [geben vor]
   - [gebt vor]
   - [geben vor]
-  past: [gab vor]
+  past:
+  - [gab vor]
+  - [gabst vor]
+  - [gab vor]
+  - [gaben vor]
+  - [gabt vor]
+  - [gaben vor]
   pp: [vorgegeben]
   aux: [haben]
   sep: true
@@ -3597,7 +4533,13 @@
   - [gehen vor]
   - [geht vor]
   - [gehen vor]
-  past: [ging vor]
+  past:
+  - [ging vor]
+  - [gingst vor]
+  - [ging vor]
+  - [gingen vor]
+  - [gingt vor]
+  - [gingen vor]
   pp: [vorgegangen]
   aux: [sein]
   sep: true
@@ -3620,7 +4562,13 @@
   - [haben vor]
   - [habt vor]
   - [haben vor]
-  past: [hatte vor]
+  past:
+  - [hatte vor]
+  - [hattest vor]
+  - [hatte vor]
+  - [hatten vor]
+  - [hattet vor]
+  - [hatten vor]
   pp: [vorgehabt]
   aux: [haben]
   sep: true
@@ -3643,7 +4591,13 @@
   - [sagen vorher]
   - [sagt vorher]
   - [sagen vorher]
-  past: [sagte vorher]
+  past:
+  - [sagte vorher]
+  - [sagtest vorher]
+  - [sagte vorher]
+  - [sagten vorher]
+  - [sagtet vorher]
+  - [sagten vorher]
   pp: [vorhergesagt]
   aux: [haben]
   sep: true
@@ -3666,7 +4620,13 @@
   - [kommen vor]
   - [kommt vor]
   - [kommen vor]
-  past: [kam vor]
+  past:
+  - [kam vor]
+  - [kamst vor]
+  - [kam vor]
+  - [kamen vor]
+  - [kamt vor]
+  - [kamen vor]
   pp: [vorgekommen]
   aux: [sein]
   sep: true
@@ -3689,7 +4649,13 @@
   - [legen vor]
   - [legt vor]
   - [legen vor]
-  past: [legte vor]
+  past:
+  - [legte vor]
+  - [legtest vor]
+  - [legte vor]
+  - [legten vor]
+  - [legtet vor]
+  - [legten vor]
   pp: [vorgelegt]
   aux: [haben]
   sep: true
@@ -3712,7 +4678,13 @@
   - [lesen vor]
   - [lest vor]
   - [lesen vor]
-  past: [las vor]
+  past:
+  - [las vor]
+  - [lasest vor, last vor]
+  - [las vor]
+  - [lasen vor]
+  - [last vor]
+  - [lasen vor]
   pp: [vorgelesen]
   aux: [haben]
   sep: true
@@ -3735,7 +4707,13 @@
   - [liegen vor]
   - [liegt vor]
   - [liegen vor]
-  past: [lag vor]
+  past:
+  - [lag vor]
+  - [lagst vor]
+  - [lag vor]
+  - [lagen vor]
+  - [lagt vor]
+  - [lagen vor]
   pp: [vorgelegen]
   aux: [haben, sein]
   sep: true
@@ -3758,7 +4736,13 @@
   - [machen vor]
   - [macht vor]
   - [machen vor]
-  past: [machte vor]
+  past:
+  - [machte vor]
+  - [machtest vor]
+  - [machte vor]
+  - [machten vor]
+  - [machtet vor]
+  - [machten vor]
   pp: [vorgemacht]
   aux: [haben]
   sep: true
@@ -3781,7 +4765,13 @@
   - [nehmen vor]
   - [nehmt vor]
   - [nehmen vor]
-  past: [nahm vor]
+  past:
+  - [nahm vor]
+  - [nahmst vor]
+  - [nahm vor]
+  - [nahmen vor]
+  - [nahmt vor]
+  - [nahmen vor]
   pp: [vorgenommen]
   aux: [haben]
   sep: true
@@ -3804,7 +4794,13 @@
   - [schlagen vor]
   - [schlagt vor]
   - [schlagen vor]
-  past: [schlug vor]
+  past:
+  - [schlug vor]
+  - [schlugst vor]
+  - [schlug vor]
+  - [schlugen vor]
+  - [schlugt vor]
+  - [schlugen vor]
   pp: [vorgeschlagen]
   aux: [haben]
   sep: true
@@ -3827,7 +4823,13 @@
   - [sehen vor]
   - [seht vor]
   - [sehen vor]
-  past: [sah vor]
+  past:
+  - [sah vor]
+  - [sahst vor]
+  - [sah vor]
+  - [sahen vor]
+  - [saht vor]
+  - [sahen vor]
   pp: [vorgesehen]
   aux: [haben]
   sep: true
@@ -3850,7 +4852,13 @@
   - [singen vor]
   - [singt vor]
   - [singen vor]
-  past: [sang vor]
+  past:
+  - [sang vor]
+  - [sangst vor]
+  - [sang vor]
+  - [sangen vor]
+  - [sangt vor]
+  - [sangen vor]
   pp: [vorgesungen]
   aux: [haben]
   sep: true
@@ -3873,7 +4881,13 @@
   - [stellen vor]
   - [stellt vor]
   - [stellen vor]
-  past: [stellte vor]
+  past:
+  - [stellte vor]
+  - [stelltest vor]
+  - [stellte vor]
+  - [stellten vor]
+  - [stelltet vor]
+  - [stellten vor]
   pp: [vorgestellt]
   aux: [haben]
   sep: true
@@ -3896,7 +4910,13 @@
   - [täuschen vor]
   - [täuscht vor]
   - [täuschen vor]
-  past: [täuschte vor]
+  past:
+  - [täuschte vor]
+  - [täuschtest vor]
+  - [täuschte vor]
+  - [täuschten vor]
+  - [täuschtet vor]
+  - [täuschten vor]
   pp: [vorgetäuscht]
   aux: [haben]
   sep: true
@@ -3919,7 +4939,13 @@
   - [werfen vor]
   - [werft vor]
   - [werfen vor]
-  past: [warf vor]
+  past:
+  - [warf vor]
+  - [warfst vor]
+  - [warf vor]
+  - [warfen vor]
+  - [warft vor]
+  - [warfen vor]
   pp: [vorgeworfen]
   aux: [haben]
   sep: true
@@ -3942,7 +4968,13 @@
   - [ziehen vor]
   - [zieht vor]
   - [ziehen vor]
-  past: [zog vor]
+  past:
+  - [zog vor]
+  - [zogst vor]
+  - [zog vor]
+  - [zogen vor]
+  - [zogt vor]
+  - [zogen vor]
   pp: [vorgezogen]
   aux: [haben]
   sep: true

@@ -7,7 +7,13 @@
   - [denken nach]
   - [denkt nach]
   - [denken nach]
-  past: [dachte nach]
+  past:
+  - [dachte nach]
+  - [dachtest nach]
+  - [dachte nach]
+  - [dachten nach]
+  - [dachtet nach]
+  - [dachten nach]
   pp: [nachgedacht]
   aux: [haben]
   sep: true
@@ -30,7 +36,13 @@
   - [füllen nach]
   - [füllt nach]
   - [füllen nach]
-  past: [füllte nach]
+  past:
+  - [füllte nach]
+  - [fülltest nach]
+  - [füllte nach]
+  - [füllten nach]
+  - [fülltet nach]
+  - [füllten nach]
   pp: [nachgefüllt]
   aux: [haben]
   sep: true
@@ -53,7 +65,13 @@
   - [geben nach]
   - [gebt nach]
   - [geben nach]
-  past: [gab nach]
+  past:
+  - [gab nach]
+  - [gabst nach]
+  - [gab nach]
+  - [gaben nach]
+  - [gabt nach]
+  - [gaben nach]
   pp: [nachgegeben]
   aux: [haben]
   sep: true
@@ -76,7 +94,13 @@
   - [gehen nach]
   - [geht nach]
   - [gehen nach]
-  past: [ging nach]
+  past:
+  - [ging nach]
+  - [gingst nach]
+  - [ging nach]
+  - [gingen nach]
+  - [gingt nach]
+  - [gingen nach]
   pp: [nachgegangen]
   aux: [sein]
   sep: true
@@ -99,7 +123,13 @@
   - [kommen nach]
   - [kommt nach]
   - [kommen nach]
-  past: [kam nach]
+  past:
+  - [kam nach]
+  - [kamst nach]
+  - [kam nach]
+  - [kamen nach]
+  - [kamt nach]
+  - [kamen nach]
   pp: [nachgekommen]
   aux: [sein]
   sep: true
@@ -122,7 +152,13 @@
   - [lassen nach]
   - [lasst nach]
   - [lassen nach]
-  past: [ließ nach]
+  past:
+  - [ließ nach]
+  - [ließt nach, ließest nach]
+  - [ließ nach]
+  - [ließen nach]
+  - [ließt nach]
+  - [ließen nach]
   pp: [nachgelassen]
   aux: [haben]
   sep: true
@@ -145,7 +181,13 @@
   - [machen nach]
   - [macht nach]
   - [machen nach]
-  past: [machte nach]
+  past:
+  - [machte nach]
+  - [machtest nach]
+  - [machte nach]
+  - [machten nach]
+  - [machtet nach]
+  - [machten nach]
   pp: [nachgemacht]
   aux: [haben]
   sep: true
@@ -168,7 +210,13 @@
   - [schauen nach]
   - [schaut nach]
   - [schauen nach]
-  past: [schaute nach]
+  past:
+  - [schaute nach]
+  - [schautest nach]
+  - [schaute nach]
+  - [schauten nach]
+  - [schautet nach]
+  - [schauten nach]
   pp: [nachgeschaut]
   aux: [haben]
   sep: true
@@ -191,7 +239,13 @@
   - [schlagen nach]
   - [schlagt nach]
   - [schlagen nach]
-  past: [schlug nach]
+  past:
+  - [schlug nach]
+  - [schlugst nach]
+  - [schlug nach]
+  - [schlugen nach]
+  - [schlugt nach]
+  - [schlugen nach]
   pp: [nachgeschlagen]
   aux: [haben, sein]
   sep: true
@@ -214,7 +268,13 @@
   - [sehen nach]
   - [seht nach]
   - [sehen nach]
-  past: [sah nach]
+  past:
+  - [sah nach]
+  - [sahst nach]
+  - [sah nach]
+  - [sahen nach]
+  - [saht nach]
+  - [sahen nach]
   pp: [nachgesehen]
   aux: [haben]
   sep: true
@@ -237,7 +297,13 @@
   - [weisen nach]
   - [weist nach]
   - [weisen nach]
-  past: [wies nach]
+  past:
+  - [wies nach]
+  - [wiest nach, wiesest nach]
+  - [wies nach]
+  - [wiesen nach]
+  - [wiest nach]
+  - [wiesen nach]
   pp: [nachgewiesen]
   aux: [haben]
   sep: true
@@ -260,7 +326,13 @@
   - [stehen nahe]
   - [steht nahe]
   - [stehen nahe]
-  past: [stand nahe]
+  past:
+  - [stand nahe]
+  - [standest nahe, standst nahe]
+  - [stand nahe]
+  - [standen nahe]
+  - [standet nahe]
+  - [standen nahe]
   pp: [nahegestanden]
   aux: [haben, sein]
   sep: true
@@ -283,7 +355,13 @@
   - [necken]
   - [neckt]
   - [necken]
-  past: [neckte]
+  past:
+  - [neckte]
+  - [necktest]
+  - [neckte]
+  - [neckten]
+  - [necktet]
+  - [neckten]
   pp: [geneckt]
   aux: [haben]
   sep: false
@@ -306,7 +384,13 @@
   - [nehmen]
   - [nehmt]
   - [nehmen]
-  past: [nahm]
+  past:
+  - [nahm]
+  - [nahmst]
+  - [nahm]
+  - [nahmen]
+  - [nahmt]
+  - [nahmen]
   pp: [genommen]
   aux: [haben]
   sep: false
@@ -329,7 +413,13 @@
   - [neigen]
   - [neigt]
   - [neigen]
-  past: [neigte]
+  past:
+  - [neigte]
+  - [neigtest]
+  - [neigte]
+  - [neigten]
+  - [neigtet]
+  - [neigten]
   pp: [geneigt]
   aux: [haben]
   sep: false
@@ -352,7 +442,13 @@
   - [nennen]
   - [nennt]
   - [nennen]
-  past: [nannte]
+  past:
+  - [nannte]
+  - [nanntest]
+  - [nannte]
+  - [nannten]
+  - [nanntet]
+  - [nannten]
   pp: [genannt]
   aux: [haben]
   sep: false
@@ -375,7 +471,13 @@
   - [nerven]
   - [nervt]
   - [nerven]
-  past: [nervte]
+  past:
+  - [nervte]
+  - [nervtest]
+  - [nervte]
+  - [nervten]
+  - [nervtet]
+  - [nervten]
   pp: [genervt]
   aux: [haben]
   sep: false
@@ -399,7 +501,13 @@
   - [nicken]
   - [nickt]
   - [nicken]
-  past: [nickte]
+  past:
+  - [nickte]
+  - [nicktest]
+  - [nickte]
+  - [nickten]
+  - [nicktet]
+  - [nickten]
   pp: [genickt]
   aux: [haben]
   sep: false
@@ -422,7 +530,13 @@
   - [nicken]
   - [nickt]
   - [nicken]
-  past: [nickte]
+  past:
+  - [nickte]
+  - [nicktest]
+  - [nickte]
+  - [nickten]
+  - [nicktet]
+  - [nickten]
   pp: [genickt]
   aux: [haben]
   sep: false
@@ -445,7 +559,13 @@
   - [nicken]
   - [nickt]
   - [nicken]
-  past: [nickte]
+  past:
+  - [nickte]
+  - [nicktest]
+  - [nickte]
+  - [nickten]
+  - [nicktet]
+  - [nickten]
   pp: [genickt]
   aux: [haben]
   sep: false
@@ -468,7 +588,13 @@
   - [lassen nieder]
   - [lasst nieder]
   - [lassen nieder]
-  past: [ließ nieder]
+  past:
+  - [ließ nieder]
+  - [ließt nieder, ließest nieder]
+  - [ließ nieder]
+  - [ließen nieder]
+  - [ließt nieder]
+  - [ließen nieder]
   pp: [niedergelassen]
   aux: [haben]
   sep: true
@@ -491,7 +617,13 @@
   - [legen nieder]
   - [legt nieder]
   - [legen nieder]
-  past: [legte nieder]
+  past:
+  - [legte nieder]
+  - [legtest nieder]
+  - [legte nieder]
+  - [legten nieder]
+  - [legtet nieder]
+  - [legten nieder]
   pp: [niedergelegt]
   aux: [haben]
   sep: true
@@ -514,7 +646,13 @@
   - [schlagen nieder]
   - [schlagt nieder]
   - [schlagen nieder]
-  past: [schlug nieder]
+  past:
+  - [schlug nieder]
+  - [schlugst nieder]
+  - [schlug nieder]
+  - [schlugen nieder]
+  - [schlugt nieder]
+  - [schlugen nieder]
   pp: [niedergeschlagen]
   aux: [haben]
   sep: true
@@ -537,7 +675,13 @@
   - []
   - []
   - [nieseln]
-  past: [nieselte]
+  past:
+  - []
+  - []
+  - [nieselte]
+  - []
+  - []
+  - [nieselten]
   pp: [genieselt]
   aux: [haben]
   sep: false
@@ -560,7 +704,13 @@
   - [niesen]
   - [niest]
   - [niesen]
-  past: [nieste]
+  past:
+  - [nieste]
+  - [niestest]
+  - [nieste]
+  - [niesten]
+  - [niestet]
+  - [niesten]
   pp: [geniest]
   aux: [haben]
   sep: false
@@ -583,7 +733,13 @@
   - [nippen]
   - [nippt]
   - [nippen]
-  past: [nippte]
+  past:
+  - [nippte]
+  - [nipptest]
+  - [nippte]
+  - [nippten]
+  - [nipptet]
+  - [nippten]
   pp: [genippt]
   aux: [haben]
   sep: false
@@ -606,7 +762,13 @@
   - [notieren]
   - [notiert]
   - [notieren]
-  past: [notierte]
+  past:
+  - [notierte]
+  - [notiertest]
+  - [notierte]
+  - [notierten]
+  - [notiertet]
+  - [notierten]
   pp: [notiert]
   aux: [haben]
   sep: false
@@ -629,7 +791,13 @@
   - [nutzen]
   - [nutzt]
   - [nutzen]
-  past: [nutzte]
+  past:
+  - [nutzte]
+  - [nutztest]
+  - [nutzte]
+  - [nutzten]
+  - [nutztet]
+  - [nutzten]
   pp: [genutzt]
   aux: [haben]
   sep: false
@@ -652,7 +820,13 @@
   - [nähen]
   - [näht]
   - [nähen]
-  past: [nähte]
+  past:
+  - [nähte]
+  - [nähtest]
+  - [nähte]
+  - [nähten]
+  - [nähtet]
+  - [nähten]
   pp: [genäht]
   aux: [haben]
   sep: false
@@ -675,7 +849,13 @@
   - [nähern]
   - [nähert]
   - [nähern]
-  past: [näherte]
+  past:
+  - [näherte]
+  - [nähertest]
+  - [näherte]
+  - [näherten]
+  - [nähertet]
+  - [näherten]
   pp: [genähert]
   aux: [haben]
   sep: false
@@ -698,7 +878,13 @@
   - [nützen]
   - [nützt]
   - [nützen]
-  past: [nützte]
+  past:
+  - [nützte]
+  - [nütztest]
+  - [nützte]
+  - [nützten]
+  - [nütztet]
+  - [nützten]
   pp: [genützt]
   aux: [haben]
   sep: false

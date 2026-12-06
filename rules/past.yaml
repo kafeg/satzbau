@@ -1,0 +1,59 @@
+# Präteritum (docs/rules.md, docs/ex-pret.md). Окончание по лицу: к форме er (war, hatte) — ich без окончания, du -st,
+# wir и sie -en (после -e — -n: hatten), ihr -t; вставное e (fandest) — то же окончание. Значение слова — основные формы
+# er и лица (tools/hints.py, _past); у er правила нет: форму er (war, ging, machte) учат. Доля — tools/import_rules.py
+# по глаголам dewikt.
+
+- id: past-1s
+  when: {past: 1s}
+  then: {past: —}
+  title: ich → как er, без окончания
+  sources:
+    - {src: de-wp-konj, at: Bildung der Tempusformen, find: "Da sie bei allen Verben in der 1. und 3. Person Singular entfallen, sind diese beiden Formen im Präteritum – anders als im Präsens – auch im Singular immer gleich."}
+    - {src: en-wp-conj, at: "Irregular verbs ''sein'' (to be)", find: "|Präteritum||''{{color|maroon|'''war'''}}''||''{{color|maroon|'''war'''}}'''st'''''||''{{color|maroon|'''war'''}}''||"}
+
+- id: past-2s
+  when: {past: 2s}
+  then: {past: -st}
+  title: du → форма er + -st
+  sources:
+    - {src: en-wp-conj, at: "''haben'' (to have)", find: "|Präteritum||''ha'''tte'''''||''ha'''ttest'''''||''ha'''tte'''''||''ha'''tten'''''||''ha'''ttet'''''||''ha'''tten'''''"}
+    - {src: en-wp-conj, at: "Irregular verbs ''sein'' (to be)", find: "''{{color|maroon|'''war'''}}'''st'''''"}
+    - {src: de-wp-konj, at: Finite Verbformen, find: "''gehen → gingst'' (2. Person Singular, Indikativ Präteritum Aktiv)"}
+
+- id: past-1p
+  when: {past: 1p}
+  then: {past: -en}
+  title: wir → форма er + -en (после -e — -n)
+  sources:
+    - {src: en-wp-conj, at: "''haben'' (to have)", find: "|Präteritum||''ha'''tte'''''||''ha'''ttest'''''||''ha'''tte'''''||''ha'''tten'''''||''ha'''ttet'''''||''ha'''tten'''''"}
+    - {src: en-wp-conj, at: "Irregular verbs ''sein'' (to be)", find: "''{{color|maroon|'''war'''}}'''en'''''"}
+    - {src: de-wp-konj, at: Bildung der Tempusformen, find: "Die Personalendungen werden, ähnlich wie bei schwachen Verben, nach stets gleichen Regeln hinzugefügt."}
+
+- id: past-2p
+  when: {past: 2p}
+  then: {past: -t}
+  title: ihr → форма er + -t
+  sources:
+    - {src: en-wp-conj, at: "''haben'' (to have)", find: "|Präteritum||''ha'''tte'''''||''ha'''ttest'''''||''ha'''tte'''''||''ha'''tten'''''||''ha'''ttet'''''||''ha'''tten'''''"}
+    - {src: en-wp-conj, at: "Irregular verbs ''sein'' (to be)", find: "''{{color|maroon|'''war'''}}'''t'''''"}
+    - {src: de-wp-konj, at: Bildung der Tempusformen, find: "Die Personalendungen werden, ähnlich wie bei schwachen Verben, nach stets gleichen Regeln hinzugefügt."}
+
+- id: past-3p
+  when: {past: 3p}
+  then: {past: -en}
+  title: sie/Sie → форма er + -en (после -e — -n)
+  sources:
+    - {src: en-wp-conj, at: "''haben'' (to have)", find: "|Präteritum||''ha'''tte'''''||''ha'''ttest'''''||''ha'''tte'''''||''ha'''tten'''''||''ha'''ttet'''''||''ha'''tten'''''"}
+    - {src: en-wp-conj, at: "Irregular verbs ''sein'' (to be)", find: "''{{color|maroon|'''war'''}}'''en'''''"}
+    - {src: de-wp-konj, at: Bildung der Tempusformen, find: "Die Personalendungen werden, ähnlich wie bei schwachen Verben, nach stets gleichen Regeln hinzugefügt."}
+
+# Какие глаголы спрашиваем в Präteritum: в разговоре прошедшее — Perfekt, а у этих глаголов — Präteritum. Глагол — в
+# обоих источниках и во фразах Tatoeba его прошедшее — Präteritum хотя бы в трёх случаях из четырёх (tools/past.py).
+# Модальные — в обоих источниках тоже: своим шагом позже.
+- id: past-spoken
+  verbs: [sein, haben]
+  title: в разговоре прошедшее у sein и haben — Präteritum (war, hatte), у других — Perfekt
+  sources:
+    - {src: de-wp-praeteritum, at: '', find: "In der [[Gesprochene Sprache|gesprochenen Sprache]] wird das Präteritum meist nur für die Verben „haben“, „sein“, „wissen“, „heißen“, „finden“ (im Sinne von „empfinden“), „denken“ und die [[Modalverb]]en verwendet, ansonsten das [[Perfekt im Deutschen|Perfekt]]"}
+    - {src: en-wp-verbs, at: Tenses, find: "except for some frequent verbs whose preterite forms are common colloquially (such as ''ich war, ich hatte, ich kam'')"}
+    - {src: en-wp-preterite, at: German, find: "beyond the auxiliary verbs ''sein'' (to be), ''werden'' (to become), ''können'' (to be able), ''wollen'' (to want), ''haben'' (to have), the Präteritum is rarely used in the spoken language"}

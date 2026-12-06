@@ -11,7 +11,8 @@ import { neg } from './neg.ts'
 import { num } from './num.ts'
 import { perf } from './perf.ts'
 import { plural } from './plural.ts'
+import { pret } from './pret.ts'
 import { words } from './words.ts'
 
 // первыми — входы «Алфавит», «Слова» и «Числа» (так и в учебнике: сначала буквы, потом слова и числа): раздел «Основы» на главной первый; «Фразы» — последний
-export const EXERCISES: AnyExercise[] = [alphabet, words, num, gender, plural, conj, imp, perf, neg, cases, det, adj]
+export const EXERCISES: AnyExercise[] = [alphabet, words, num, gender, plural, conj, imp, perf, pret, neg, cases, det, adj]

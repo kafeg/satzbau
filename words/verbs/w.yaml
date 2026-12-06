@@ -8,7 +8,13 @@
   - [wachsen]
   - [wachst]
   - [wachsen]
-  past: [wuchs]
+  past:
+  - [wuchs, wachste]
+  - [wachstest, wuchst, wuchsest]
+  - [wuchs]
+  - [wuchsen, wachsten]
+  - [wuchst, wachstet]
+  - [wuchsen, wachsten]
   pp: [gewachsen]
   aux: [sein]
   sep: false
@@ -32,7 +38,13 @@
   - [wachsen]
   - [wachst]
   - [wachsen]
-  past: [wachste]
+  past:
+  - [wuchs, wachste]
+  - [wachstest, wuchst, wuchsest]
+  - [wachste]
+  - [wuchsen, wachsten]
+  - [wuchst, wachstet]
+  - [wuchsen, wachsten]
   pp: [gewachst]
   aux: [haben]
   sep: false
@@ -55,7 +67,13 @@
   - [wagen]
   - [wagt]
   - [wagen]
-  past: [wagte]
+  past:
+  - [wagte]
+  - [wagtest]
+  - [wagte]
+  - [wagten]
+  - [wagtet]
+  - [wagten]
   pp: [gewagt]
   aux: [haben]
   sep: false
@@ -78,7 +96,13 @@
   - [nehmen wahr]
   - [nehmt wahr]
   - [nehmen wahr]
-  past: [nahm wahr]
+  past:
+  - [nahm wahr]
+  - [nahmst wahr]
+  - [nahm wahr]
+  - [nahmen wahr]
+  - [nahmt wahr]
+  - [nahmen wahr]
   pp: [wahrgenommen]
   aux: [haben]
   sep: true
@@ -101,7 +125,13 @@
   - [wandeln]
   - [wandelt]
   - [wandeln]
-  past: [wandelte]
+  past:
+  - [wandelte]
+  - [wandeltest]
+  - [wandelte]
+  - [wandelten]
+  - [wandeltet]
+  - [wandelten]
   pp: [gewandelt]
   aux: [haben, sein]
   sep: false
@@ -124,7 +154,13 @@
   - [wandern]
   - [wandert]
   - [wandern]
-  past: [wanderte]
+  past:
+  - [wanderte]
+  - [wandertest]
+  - [wanderte]
+  - [wanderten]
+  - [wandertet]
+  - [wanderten]
   pp: [gewandert]
   aux: [sein]
   sep: false
@@ -147,7 +183,13 @@
   - [warnen]
   - [warnt]
   - [warnen]
-  past: [warnte]
+  past:
+  - [warnte]
+  - [warntest]
+  - [warnte]
+  - [warnten]
+  - [warntet]
+  - [warnten]
   pp: [gewarnt]
   aux: [haben]
   sep: false
@@ -170,7 +212,13 @@
   - [warten]
   - [wartet]
   - [warten]
-  past: [wartete]
+  past:
+  - [wartete]
+  - [wartetest]
+  - [wartete]
+  - [warteten]
+  - [wartetet]
+  - [warteten]
   pp: [gewartet]
   aux: [haben]
   sep: false
@@ -193,7 +241,13 @@
   - [waschen]
   - [wascht]
   - [waschen]
-  past: [wusch]
+  past:
+  - [wusch]
+  - [wuschst, wuscht]
+  - [wusch]
+  - [wuschen]
+  - [wuscht]
+  - [wuschen]
   pp: [gewaschen]
   aux: [haben]
   sep: false
@@ -216,7 +270,13 @@
   - [weben]
   - [webt]
   - [weben]
-  past: [webte, wob]
+  past:
+  - [wob, webte]
+  - [wobst, webtest]
+  - [webte, wob]
+  - [woben, webten]
+  - [wobt, webtet]
+  - [woben, webten]
   pp: [gewebt, gewoben]
   aux: [haben]
   sep: false
@@ -239,7 +299,13 @@
   - [wechseln]
   - [wechselt]
   - [wechseln]
-  past: [wechselte]
+  past:
+  - [wechselte]
+  - [wechseltest]
+  - [wechselte]
+  - [wechselten]
+  - [wechseltet]
+  - [wechselten]
   pp: [gewechselt]
   aux: [haben, sein]
   sep: false
@@ -262,7 +328,13 @@
   - [wecken]
   - [weckt]
   - [wecken]
-  past: [weckte]
+  past:
+  - [weckte]
+  - [wecktest]
+  - [weckte]
+  - [weckten]
+  - [wecktet]
+  - [weckten]
   pp: [geweckt]
   aux: [haben]
   sep: false
@@ -285,7 +357,13 @@
   - [bleiben weg]
   - [bleibt weg]
   - [bleiben weg]
-  past: [blieb weg]
+  past:
+  - [blieb weg]
+  - [bliebst weg]
+  - [blieb weg]
+  - [blieben weg]
+  - [bliebt weg]
+  - [blieben weg]
   pp: [weggeblieben]
   aux: [sein]
   sep: true
@@ -308,7 +386,13 @@
   - [fahren weg]
   - [fahrt weg]
   - [fahren weg]
-  past: [fuhr weg]
+  past:
+  - [fuhr weg]
+  - [fuhrst weg]
+  - [fuhr weg]
+  - [fuhren weg]
+  - [fuhrt weg]
+  - [fuhren weg]
   pp: [weggefahren]
   aux: [sein, haben]
   sep: true
@@ -331,7 +415,13 @@
   - [gehen weg]
   - [geht weg]
   - [gehen weg]
-  past: [ging weg]
+  past:
+  - [ging weg]
+  - [gingst weg]
+  - [ging weg]
+  - [gingen weg]
+  - [gingt weg]
+  - [gingen weg]
   pp: [weggegangen]
   aux: [sein]
   sep: true
@@ -354,7 +444,13 @@
   - [lassen weg]
   - [lasst weg]
   - [lassen weg]
-  past: [ließ weg]
+  past:
+  - [ließ weg]
+  - [ließt weg, ließest weg]
+  - [ließ weg]
+  - [ließen weg]
+  - [ließt weg]
+  - [ließen weg]
   pp: [weggelassen]
   aux: [haben]
   sep: true
@@ -377,7 +473,13 @@
   - [laufen weg]
   - [lauft weg]
   - [laufen weg]
-  past: [lief weg]
+  past:
+  - [lief weg]
+  - [liefst weg]
+  - [lief weg]
+  - [liefen weg]
+  - [lieft weg]
+  - [liefen weg]
   pp: [weggelaufen]
   aux: [sein]
   sep: true
@@ -400,7 +502,13 @@
   - [nehmen weg]
   - [nehmt weg]
   - [nehmen weg]
-  past: [nahm weg]
+  past:
+  - [nahm weg]
+  - [nahmst weg]
+  - [nahm weg]
+  - [nahmen weg]
+  - [nahmt weg]
+  - [nahmen weg]
   pp: [weggenommen]
   aux: [haben]
   sep: true
@@ -423,7 +531,13 @@
   - [rennen weg]
   - [rennt weg]
   - [rennen weg]
-  past: [rannte weg]
+  past:
+  - [rannte weg]
+  - [ranntest weg]
+  - [rannte weg]
+  - [rannten weg]
+  - [ranntet weg]
+  - [rannten weg]
   pp: [weggerannt]
   aux: [sein]
   sep: true
@@ -446,7 +560,13 @@
   - [räumen weg]
   - [räumt weg]
   - [räumen weg]
-  past: [räumte weg]
+  past:
+  - [räumte weg]
+  - [räumtest weg]
+  - [räumte weg]
+  - [räumten weg]
+  - [räumtet weg]
+  - [räumten weg]
   pp: [weggeräumt]
   aux: [haben]
   sep: true
@@ -469,7 +589,13 @@
   - [schmeißen weg]
   - [schmeißt weg]
   - [schmeißen weg]
-  past: [schmiss weg]
+  past:
+  - [schmiss weg]
+  - [schmissest weg, schmisst weg]
+  - [schmiss weg]
+  - [schmissen weg]
+  - [schmisst weg]
+  - [schmissen weg]
   pp: [weggeschmissen]
   aux: [haben]
   sep: true
@@ -492,7 +618,13 @@
   - [werfen weg]
   - [werft weg]
   - [werfen weg]
-  past: [warf weg]
+  past:
+  - [warf weg]
+  - [warfst weg]
+  - [warf weg]
+  - [warfen weg]
+  - [warft weg]
+  - [warfen weg]
   pp: [weggeworfen]
   aux: [haben]
   sep: true
@@ -515,7 +647,13 @@
   - [wollen weg]
   - [wollt weg]
   - [wollen weg]
-  past: [wollte weg]
+  past:
+  - [wollte weg]
+  - [wolltest weg]
+  - [wollte weg]
+  - [wollten weg]
+  - [wolltet weg]
+  - [wollten weg]
   pp: [weggewollt, wegwollen]
   aux: [haben]
   sep: true
@@ -538,7 +676,13 @@
   - [wehen]
   - [weht]
   - [wehen]
-  past: [wehte]
+  past:
+  - [wehte]
+  - [wehtest]
+  - [wehte]
+  - [wehten]
+  - [wehtet]
+  - [wehten]
   pp: [geweht]
   aux: [haben, sein]
   sep: false
@@ -561,7 +705,13 @@
   - [wehren]
   - [wehrt]
   - [wehren]
-  past: [wehrte]
+  past:
+  - [wehrte]
+  - [wehrtest]
+  - [wehrte]
+  - [wehrten]
+  - [wehrtet]
+  - [wehrten]
   pp: [gewehrt]
   aux: [haben]
   sep: false
@@ -584,7 +734,13 @@
   - [tun weh]
   - [tut weh]
   - [tun weh]
-  past: [tat weh]
+  past:
+  - [tat weh]
+  - [tatest weh, tatst weh]
+  - [tat weh]
+  - [taten weh]
+  - [tatet weh]
+  - [taten weh]
   pp: [wehgetan]
   aux: [haben]
   sep: true
@@ -607,7 +763,13 @@
   - [weichen]
   - [weicht]
   - [weichen]
-  past: [wich]
+  past:
+  - [wich, weichte]
+  - [wichst, weichtest]
+  - [wich]
+  - [wichen, weichten]
+  - [wicht, weichtet]
+  - [wichen, weichten]
   pp: [gewichen]
   aux: [sein]
   sep: false
@@ -632,7 +794,13 @@
   - [weichen]
   - [weicht]
   - [weichen]
-  past: [weichte]
+  past:
+  - [wich, weichte]
+  - [wichst, weichtest]
+  - [weichte]
+  - [wichen, weichten]
+  - [wicht, weichtet]
+  - [wichen, weichten]
   pp: [geweicht]
   aux: [haben, sein]
   sep: false
@@ -655,7 +823,13 @@
   - [weigern]
   - [weigert]
   - [weigern]
-  past: [weigerte]
+  past:
+  - [weigerte]
+  - [weigertest]
+  - [weigerte]
+  - [weigerten]
+  - [weigertet]
+  - [weigerten]
   pp: [geweigert]
   aux: [haben]
   sep: false
@@ -678,7 +852,13 @@
   - [weinen]
   - [weint]
   - [weinen]
-  past: [weinte]
+  past:
+  - [weinte]
+  - [weintest]
+  - [weinte]
+  - [weinten]
+  - [weintet]
+  - [weinten]
   pp: [geweint]
   aux: [haben]
   sep: false
@@ -701,7 +881,13 @@
   - [weisen]
   - [weist]
   - [weisen]
-  past: [wies]
+  past:
+  - [wies]
+  - [wiest, wiesest]
+  - [wies]
+  - [wiesen]
+  - [wiest]
+  - [wiesen]
   pp: [gewiesen]
   aux: [haben]
   sep: false
@@ -724,7 +910,13 @@
   - [arbeiten weiter]
   - [arbeitet weiter]
   - [arbeiten weiter]
-  past: [arbeitete weiter]
+  past:
+  - [arbeitete weiter]
+  - [arbeitetest weiter]
+  - [arbeitete weiter]
+  - [arbeiteten weiter]
+  - [arbeitetet weiter]
+  - [arbeiteten weiter]
   pp: [weitergearbeitet]
   aux: [haben]
   sep: true
@@ -747,7 +939,13 @@
   - [gehen weiter]
   - [geht weiter]
   - [gehen weiter]
-  past: [ging weiter]
+  past:
+  - [ging weiter]
+  - [gingst weiter]
+  - [ging weiter]
+  - [gingen weiter]
+  - [gingt weiter]
+  - [gingen weiter]
   pp: [weitergegangen]
   aux: [sein]
   sep: true
@@ -770,7 +968,13 @@
   - [leben weiter]
   - [lebt weiter]
   - [leben weiter]
-  past: [lebte weiter]
+  past:
+  - [lebte weiter]
+  - [lebtest weiter]
+  - [lebte weiter]
+  - [lebten weiter]
+  - [lebtet weiter]
+  - [lebten weiter]
   pp: [weitergelebt]
   aux: [haben]
   sep: true
@@ -793,7 +997,13 @@
   - [machen weiter]
   - [macht weiter]
   - [machen weiter]
-  past: [machte weiter]
+  past:
+  - [machte weiter]
+  - [machtest weiter]
+  - [machte weiter]
+  - [machten weiter]
+  - [machtet weiter]
+  - [machten weiter]
   pp: [weitergemacht]
   aux: [haben]
   sep: true
@@ -816,7 +1026,13 @@
   - [wenden]
   - [wendet]
   - [wenden]
-  past: [wandte, wendete]
+  past:
+  - [wandte, wendete]
+  - [wandtest, wendetest]
+  - [wandte, wendete]
+  - [wandten, wendeten]
+  - [wandtet, wendetet]
+  - [wandten, wendeten]
   pp: [gewendet, gewandt]
   aux: [haben]
   sep: false
@@ -839,7 +1055,13 @@
   - [werben]
   - [werbt]
   - [werben]
-  past: [warb]
+  past:
+  - [warb]
+  - [warbst]
+  - [warb]
+  - [warben]
+  - [warbt]
+  - [warben]
   pp: [geworben]
   aux: [haben]
   sep: false
@@ -862,7 +1084,13 @@
   - [werden]
   - [werdet]
   - [werden]
-  past: [wurde]
+  past:
+  - [wurde]
+  - [wurdest]
+  - [wurde]
+  - [wurden]
+  - [wurdet]
+  - [wurden]
   pp: [geworden, worden]
   aux: [sein]
   sep: false
@@ -885,7 +1113,13 @@
   - [werfen]
   - [werft]
   - [werfen]
-  past: [warf]
+  past:
+  - [warf]
+  - [warfst]
+  - [warf]
+  - [warfen]
+  - [warft]
+  - [warfen]
   pp: [geworfen]
   aux: [haben]
   sep: false
@@ -908,7 +1142,13 @@
   - [wetten]
   - [wettet]
   - [wetten]
-  past: [wettete]
+  past:
+  - [wettete]
+  - [wettetest]
+  - [wettete]
+  - [wetteten]
+  - [wettetet]
+  - [wetteten]
   pp: [gewettet]
   aux: [haben]
   sep: false
@@ -931,7 +1171,13 @@
   - [wickeln]
   - [wickelt]
   - [wickeln]
-  past: [wickelte]
+  past:
+  - [wickelte]
+  - [wickeltest]
+  - [wickelte]
+  - [wickelten]
+  - [wickeltet]
+  - [wickelten]
   pp: [gewickelt]
   aux: [haben]
   sep: false
@@ -954,7 +1200,13 @@
   - []
   - []
   - [widerfahren]
-  past: [widerfuhr]
+  past:
+  - []
+  - []
+  - [widerfuhr]
+  - []
+  - []
+  - [widerfuhren]
   pp: [widerfahren]
   aux: [sein]
   sep: false
@@ -977,7 +1229,13 @@
   - [widerlegen]
   - [widerlegt]
   - [widerlegen]
-  past: [widerlegte]
+  past:
+  - [widerlegte]
+  - [widerlegtest]
+  - [widerlegte]
+  - [widerlegten]
+  - [widerlegtet]
+  - [widerlegten]
   pp: [widerlegt]
   aux: [haben]
   sep: false
@@ -1000,7 +1258,13 @@
   - [widersprechen]
   - [widersprecht]
   - [widersprechen]
-  past: [widersprach]
+  past:
+  - [widersprach]
+  - [widersprachst]
+  - [widersprach]
+  - [widersprachen]
+  - [widerspracht]
+  - [widersprachen]
   pp: [widersprochen]
   aux: [haben]
   sep: false
@@ -1023,7 +1287,13 @@
   - [widerstehen]
   - [widersteht]
   - [widerstehen]
-  past: [widerstand]
+  past:
+  - [widerstand]
+  - [widerstandest, widerstandst]
+  - [widerstand]
+  - [widerstanden]
+  - [widerstandet]
+  - [widerstanden]
   pp: [widerstanden]
   aux: [haben]
   sep: false
@@ -1046,7 +1316,13 @@
   - [widmen]
   - [widmet]
   - [widmen]
-  past: [widmete]
+  past:
+  - [widmete]
+  - [widmetest]
+  - [widmete]
+  - [widmeten]
+  - [widmetet]
+  - [widmeten]
   pp: [gewidmet]
   aux: [haben]
   sep: false
@@ -1069,7 +1345,13 @@
   - [erkennen wieder]
   - [erkennt wieder]
   - [erkennen wieder]
-  past: [erkannte wieder]
+  past:
+  - [erkannte wieder]
+  - [erkanntest wieder]
+  - [erkannte wieder]
+  - [erkannten wieder]
+  - [erkanntet wieder]
+  - [erkannten wieder]
   pp: [wiedererkannt]
   aux: [haben]
   sep: true
@@ -1092,7 +1374,13 @@
   - [finden wieder]
   - [findet wieder]
   - [finden wieder]
-  past: [fand wieder]
+  past:
+  - [fand wieder]
+  - [fandest wieder, fandst wieder]
+  - [fand wieder]
+  - [fanden wieder]
+  - [fandet wieder]
+  - [fanden wieder]
   pp: [wiedergefunden]
   aux: [haben]
   sep: true
@@ -1115,7 +1403,13 @@
   - [geben wieder]
   - [gebt wieder]
   - [geben wieder]
-  past: [gab wieder]
+  past:
+  - [gab wieder]
+  - [gabst wieder]
+  - [gab wieder]
+  - [gaben wieder]
+  - [gabt wieder]
+  - [gaben wieder]
   pp: [wiedergegeben]
   aux: [haben]
   sep: true
@@ -1138,7 +1432,13 @@
   - [machen wieder gut]
   - [macht wieder gut]
   - [machen wieder gut]
-  past: [machte wieder gut]
+  past:
+  - [machte wieder gut]
+  - [machtest wieder gut]
+  - [machte wieder gut]
+  - [machten wieder gut]
+  - [machtet wieder gut]
+  - [machten wieder gut]
   pp: [wiedergutgemacht]
   aux: [haben]
   sep: true
@@ -1161,7 +1461,13 @@
   - [haben wieder]
   - [habt wieder]
   - [haben wieder]
-  past: [hatte wieder]
+  past:
+  - [hatte wieder]
+  - [hattest wieder]
+  - [hatte wieder]
+  - [hatten wieder]
+  - [hattet wieder]
+  - [hatten wieder]
   pp: [wiedergehabt]
   aux: [haben]
   sep: true
@@ -1184,7 +1490,13 @@
   - [stellen wieder her]
   - [stellt wieder her]
   - [stellen wieder her]
-  past: [stellte wieder her]
+  past:
+  - [stellte wieder her]
+  - [stelltest wieder her]
+  - [stellte wieder her]
+  - [stellten wieder her]
+  - [stelltet wieder her]
+  - [stellten wieder her]
   pp: [wiederhergestellt]
   aux: [haben]
   sep: true
@@ -1208,7 +1520,13 @@
   - [wiederholen]
   - [wiederholt]
   - [wiederholen]
-  past: [wiederholte]
+  past:
+  - [wiederholte]
+  - [wiederholtest]
+  - [wiederholte]
+  - [wiederholten]
+  - [wiederholtet]
+  - [wiederholten]
   pp: [wiederholt]
   aux: [haben]
   sep: false
@@ -1231,7 +1549,13 @@
   - [holen wieder]
   - [holt wieder]
   - [holen wieder]
-  past: [holte wieder]
+  past:
+  - [holte wieder]
+  - [holtest wieder]
+  - [holte wieder]
+  - [holten wieder]
+  - [holtet wieder]
+  - [holten wieder]
   pp: [wiedergeholt]
   aux: [haben]
   sep: true
@@ -1254,7 +1578,13 @@
   - [kommen wieder]
   - [kommt wieder]
   - [kommen wieder]
-  past: [kam wieder]
+  past:
+  - [kam wieder]
+  - [kamst wieder]
+  - [kam wieder]
+  - [kamen wieder]
+  - [kamt wieder]
+  - [kamen wieder]
   pp: [wiedergekommen]
   aux: [sein]
   sep: true
@@ -1277,7 +1607,13 @@
   - [sehen wieder]
   - [seht wieder]
   - [sehen wieder]
-  past: [sah wieder]
+  past:
+  - [sah wieder]
+  - [sahst wieder]
+  - [sah wieder]
+  - [sahen wieder]
+  - [saht wieder]
+  - [sahen wieder]
   pp: [wiedergesehen]
   aux: [haben]
   sep: true
@@ -1301,7 +1637,13 @@
   - [wiegen]
   - [wiegt]
   - [wiegen]
-  past: [wog]
+  past:
+  - [wog, wiegte]
+  - [wogst, wiegtest]
+  - [wog]
+  - [wogen, wiegten]
+  - [wogt, wiegtet]
+  - [wogen, wiegten]
   pp: [gewogen]
   aux: [haben]
   sep: false
@@ -1324,7 +1666,13 @@
   - [wiegen]
   - [wiegt]
   - [wiegen]
-  past: [wiegte]
+  past:
+  - [wog, wiegte]
+  - [wogst, wiegtest]
+  - [wiegte]
+  - [wogen, wiegten]
+  - [wogt, wiegtet]
+  - [wogen, wiegten]
   pp: [gewiegt]
   aux: [haben]
   sep: false
@@ -1347,7 +1695,13 @@
   - [wimmeln]
   - [wimmelt]
   - [wimmeln]
-  past: [wimmelte]
+  past:
+  - [wimmelte]
+  - [wimmeltest]
+  - [wimmelte]
+  - [wimmelten]
+  - [wimmeltet]
+  - [wimmelten]
   pp: [gewimmelt]
   aux: [haben]
   sep: false
@@ -1371,7 +1725,13 @@
   - [winden]
   - [windet]
   - [winden]
-  past: [wand]
+  past:
+  - [wand]
+  - [wandest, wandst]
+  - [wand]
+  - [wanden]
+  - [wandet]
+  - [wanden, windeten]
   pp: [gewunden]
   aux: [haben]
   sep: false
@@ -1394,7 +1754,13 @@
   - [winden]
   - [windet]
   - [winden]
-  past: [windete]
+  past:
+  - [wand]
+  - [wandest, wandst]
+  - [windete]
+  - [wanden]
+  - [wandet]
+  - [wanden, windeten]
   pp: [gewindet]
   aux: [haben]
   sep: false
@@ -1417,7 +1783,13 @@
   - [wirken]
   - [wirkt]
   - [wirken]
-  past: [wirkte]
+  past:
+  - [wirkte]
+  - [wirktest]
+  - [wirkte]
+  - [wirkten]
+  - [wirktet]
+  - [wirkten]
   pp: [gewirkt]
   aux: [haben]
   sep: false
@@ -1440,7 +1812,13 @@
   - [wischen]
   - [wischt]
   - [wischen]
-  past: [wischte]
+  past:
+  - [wischte]
+  - [wischtest]
+  - [wischte]
+  - [wischten]
+  - [wischtet]
+  - [wischten]
   pp: [gewischt]
   aux: [haben]
   sep: false
@@ -1463,7 +1841,13 @@
   - [wissen]
   - [wisst]
   - [wissen]
-  past: [wusste]
+  past:
+  - [wusste]
+  - [wusstest]
+  - [wusste]
+  - [wussten]
+  - [wusstet]
+  - [wussten]
   pp: [gewusst]
   aux: [haben]
   sep: false
@@ -1486,7 +1870,13 @@
   - [wohnen]
   - [wohnt]
   - [wohnen]
-  past: [wohnte]
+  past:
+  - [wohnte]
+  - [wohntest]
+  - [wohnte]
+  - [wohnten]
+  - [wohntet]
+  - [wohnten]
   pp: [gewohnt]
   aux: [haben]
   sep: false
@@ -1509,7 +1899,13 @@
   - [wollen]
   - [wollt]
   - [wollen]
-  past: [wollte]
+  past:
+  - [wollte]
+  - [wolltest]
+  - [wollte]
+  - [wollten]
+  - [wolltet]
+  - [wollten]
   pp: [gewollt, wollen]
   aux: [haben]
   sep: false
@@ -1532,7 +1928,13 @@
   - [wringen]
   - [wringt]
   - [wringen]
-  past: [wrang]
+  past:
+  - [wrang]
+  - [wrangst]
+  - [wrang]
+  - [wrangen]
+  - [wrangt]
+  - [wrangen]
   pp: [gewrungen]
   aux: [haben]
   sep: false
@@ -1555,7 +1957,13 @@
   - [wundern]
   - [wundert]
   - [wundern]
-  past: [wunderte]
+  past:
+  - [wunderte]
+  - [wundertest]
+  - [wunderte]
+  - [wunderten]
+  - [wundertet]
+  - [wunderten]
   pp: [gewundert]
   aux: [haben]
   sep: false
@@ -1578,7 +1986,13 @@
   - [wägen]
   - [wägt]
   - [wägen]
-  past: [wog, wägte]
+  past:
+  - [wog, wägte]
+  - [wogst, wägtest]
+  - [wog, wägte]
+  - [wogen, wägten]
+  - [wogt, wägtet]
+  - [wogen, wägten]
   pp: [gewogen, gewägt]
   aux: [haben]
   sep: false
@@ -1601,7 +2015,13 @@
   - [wählen]
   - [wählt]
   - [wählen]
-  past: [wählte]
+  past:
+  - [wählte]
+  - [wähltest]
+  - [wählte]
+  - [wählten]
+  - [wähltet]
+  - [wählten]
   pp: [gewählt]
   aux: [haben]
   sep: false
@@ -1624,7 +2044,13 @@
   - [währen]
   - [währt]
   - [währen]
-  past: [währte]
+  past:
+  - [währte]
+  - [währtest]
+  - [währte]
+  - [währten]
+  - [währtet]
+  - [währten]
   pp: [gewährt]
   aux: [haben]
   sep: false
@@ -1647,7 +2073,13 @@
   - [wärmen]
   - [wärmt]
   - [wärmen]
-  past: [wärmte]
+  past:
+  - [wärmte]
+  - [wärmtest]
+  - [wärmte]
+  - [wärmten]
+  - [wärmtet]
+  - [wärmten]
   pp: [gewärmt]
   aux: [haben]
   sep: false
@@ -1670,7 +2102,13 @@
   - [wünschen]
   - [wünscht]
   - [wünschen]
-  past: [wünschte]
+  past:
+  - [wünschte]
+  - [wünschtest]
+  - [wünschte]
+  - [wünschten]
+  - [wünschtet]
+  - [wünschten]
   pp: [gewünscht]
   aux: [haben]
   sep: false
@@ -1693,7 +2131,13 @@
   - [würzen]
   - [würzt]
   - [würzen]
-  past: [würzte]
+  past:
+  - [würzte]
+  - [würztest]
+  - [würzte]
+  - [würzten]
+  - [würztet]
+  - [würzten]
   pp: [gewürzt]
   aux: [haben]
   sep: false

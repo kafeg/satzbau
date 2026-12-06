@@ -90,7 +90,8 @@ src/
   core/
     types.ts          Word (Noun | Verb), Level, Answer
     settings.ts       настройки и состояние приложения: ключ, по умолчанию, допустимые; разбор сохранённого
-    verb.ts           лица Präsens, класс глагола по формам, смена гласной
+    verb.ts           лица и формы по времени (Präsens, Präteritum), класс глагола по формам, смена гласной
+    finite.ts         ответ о личной форме: выбор лица, проверка, чтение написанного (спряжение, Präteritum)
     pool.ts           уровень (+ тема) → слова, порядок новых
     srs.ts            журнал → карточки FSRS; «пора», «в работе», «выучено»
     lesson.ts         сборка урока из карточек, подачи и шаги
@@ -111,6 +112,7 @@ src/
       conj.ts         спряжение в Präsens
       imp.ts          Imperativ
       perf.ts         Perfekt
+      pret.ts         Präteritum
       neg.ts          «nicht или kein» — вход для клеток правила (общее — core/cell.ts)
       case.ts         «Nominativ или Akkusativ» — тоже
       det.ts          «ein, mein, dieser» — тоже
@@ -135,10 +137,11 @@ src/
       AnswerPanel.tsx WordFacts.tsx NounForms.tsx FormsTable.tsx Rule.tsx Example.tsx  разбор
       Art.tsx Say.tsx  цвет рода в тексте, «послушать»
       Cell.tsx        карточка упражнений на клетки правила
+      Persons.tsx     глагол по лицам: таблица лиц в разборе и раскладка «все лица» (спряжение, Präteritum)
       fit.ts          шрифт по длине: одно правило для слова, строк раскладки и форм
     exercises/        данные упражнений для общих частей
       index.ts        реестр: только собирает
-      Words.tsx Alphabet.tsx Num.tsx Gender.tsx Plural.tsx Conj.tsx Imp.tsx Perf.tsx Neg.tsx Case.tsx Det.tsx Adj.tsx
+      Words.tsx Alphabet.tsx Num.tsx Gender.tsx Plural.tsx Conj.tsx Imp.tsx Perf.tsx Pret.tsx Neg.tsx Case.tsx Det.tsx Adj.tsx
     styles.css
   main.tsx
   env.d.ts            типы констант сборки: __VERSION__, __DB__
@@ -226,7 +229,7 @@ type Exercise<A, W extends Word = Noun> = {
 | слова | `intro`, `word`, `ru`, `listen`, `ru+write`, `ru+speak` (`docs/ex-words.md`) |
 | род | `word`, `phrase`, `board` — всё кнопками; письма нет: der, die, das полем — тот же выбор из трёх |
 | множественное | `word`, `phrase`, `word+write`, `phrase+write`, `word+speak`, `phrase+speak`; форма вне восьми типов не спрашивается (`docs/ex-plural.md`) |
-| спряжение | `word`, `phrase`, `board`, `word+write`, `phrase+write`, `word+speak`, `phrase+speak`; раскладки письмом и голосом нет: шесть полей на телефоне |
+| спряжение, Präteritum | `word`, `phrase`, `board`, `word+write`, `phrase+write`, `word+speak`, `phrase+speak`; раскладки письмом и голосом нет: шесть полей на телефоне |
 | Perfekt | `word`, `phrase`, `word+write`, `phrase+write`, `word+speak`, `phrase+speak`: кнопками — aux, письмом и голосом — Partizip II (`docs/ex-perf.md`) |
 
 - **Строка `How`:** вопрос, у ответа не кнопками — `+write` или `+speak`. В журнале так же; старые `word`,
@@ -290,6 +293,8 @@ type Exercise<A, W extends Word = Noun> = {
   - `pres:2s` (и другие лица): пропуск — токен записи в Präsens с этим лицом, местоимение-подлежащее прямо рядом, не
     Imperativ; у отделяемого пропуск — основа, приставка в конце подчёркнута (`clozes.part`), у модального подчёркнут
     инфинитив в конце — `docs/ex-conj.md`, «Подачи».
+  - `past:2s` (и другие лица, только у sein и haben): пропуск — изъявительная личная форма этого лица и числа по
+    разметке, Präteritum по разметке или форма только этой клетки (warst) — `docs/ex-pret.md`, «Подачи».
   - `imp:du` (и ihr, Sie): пропуск — Imperativ этого лица, глагол первым в предложении, не вопрос; у Sie за ним Sie, у
     du и ihr — не подлежащее; у отделяемого подчёркнута приставка в конце — `docs/ex-imp.md`, «Подачи».
   - `perf:aux` и `perf:pp`: фраза с Perfekt глагола (`clozes.perfekt`: одна форма haben или sein в Präsens и Partizip II,
@@ -342,7 +347,7 @@ type Exercise<A, W extends Word = Noun> = {
   проверка — не ниже 65 % и 75 %), `pl` — во мн. ч., `pres:2s` — эта форма
   лица в Präsens (без «!» и не глаголом первым в утверждении: там Imperativ; форма — из записи этого лица: разметка
   ошибается в лице), у отделяемого выделена и приставка после глагола, у модального — инфинитив в конце, если он есть;
-  `imp:du` — Imperativ этого лица, тем же отбором, что фраза для пропуска (`docs/ex-imp.md`); `perf` — Perfekt, выделены
+  `past:2s` — Präteritum этого лица тем же отбором (`docs/ex-pret.md`); `imp:du` — Imperativ этого лица, тем же отбором, что фраза для пропуска (`docs/ex-imp.md`); `perf` — Perfekt, выделены
   Partizip II и aux, с основными первыми (`docs/ex-perf.md`). Токен существительного с заглавной в начале фразы или после знака, равный форме глагола, — не пример
   («Bitte beruhige dich.» у die Bitte). У haben, sein, werden — без Partizip II и Infinitiv во фразе: пример и фраза для
   пропуска в значении с карточки, а не «Ich habe zugenommen», «Du wirst duschen». Порядок: есть русский перевод, потом

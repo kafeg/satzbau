@@ -7,7 +7,13 @@
   - [biegen ab]
   - [biegt ab]
   - [biegen ab]
-  past: [bog ab]
+  past:
+  - [bog ab]
+  - [bogst ab]
+  - [bog ab]
+  - [bogen ab]
+  - [bogt ab]
+  - [bogen ab]
   pp: [abgebogen]
   aux: [sein, haben]
   sep: true
@@ -30,7 +36,13 @@
   - [brechen ab]
   - [brecht ab]
   - [brechen ab]
-  past: [brach ab]
+  past:
+  - [brach ab]
+  - [brachst ab]
+  - [brach ab]
+  - [brachen ab]
+  - [bracht ab]
+  - [brachen ab]
   pp: [abgebrochen]
   aux: [haben]
   sep: true
@@ -53,7 +65,13 @@
   - [brennen ab]
   - [brennt ab]
   - [brennen ab]
-  past: [brannte ab]
+  past:
+  - [brannte ab]
+  - [branntest ab]
+  - [brannte ab]
+  - [brannten ab]
+  - [branntet ab]
+  - [brannten ab]
   pp: [abgebrannt]
   aux: [haben]
   sep: true
@@ -76,7 +94,13 @@
   - [bringen ab]
   - [bringt ab]
   - [bringen ab]
-  past: [brachte ab]
+  past:
+  - [brachte ab]
+  - [brachtest ab]
+  - [brachte ab]
+  - [brachten ab]
+  - [brachtet ab]
+  - [brachten ab]
   pp: [abgebracht]
   aux: [haben]
   sep: true
@@ -99,7 +123,13 @@
   - [buchen ab]
   - [bucht ab]
   - [buchen ab]
-  past: [buchte ab]
+  past:
+  - [buchte ab]
+  - [buchtest ab]
+  - [buchte ab]
+  - [buchten ab]
+  - [buchtet ab]
+  - [buchten ab]
   pp: [abgebucht]
   aux: [haben]
   sep: true
@@ -122,7 +152,13 @@
   - [dichten ab]
   - [dichtet ab]
   - [dichten ab]
-  past: [dichtete ab]
+  past:
+  - [dichtete ab]
+  - [dichtetest ab]
+  - [dichtete ab]
+  - [dichteten ab]
+  - [dichtetet ab]
+  - [dichteten ab]
   pp: [abgedichtet]
   aux: [haben]
   sep: true
@@ -145,7 +181,13 @@
   - [fahren ab]
   - [fahrt ab]
   - [fahren ab]
-  past: [fuhr ab]
+  past:
+  - [fuhr ab]
+  - [fuhrst ab]
+  - [fuhr ab]
+  - [fuhren ab]
+  - [fuhrt ab]
+  - [fuhren ab]
   pp: [abgefahren]
   aux: [sein, haben]
   sep: true
@@ -168,7 +210,13 @@
   - [fliegen ab]
   - [fliegt ab]
   - [fliegen ab]
-  past: [flog ab]
+  past:
+  - [flog ab]
+  - [flogst ab]
+  - [flog ab]
+  - [flogen ab]
+  - [flogt ab]
+  - [flogen ab]
   pp: [abgeflogen]
   aux: [sein, haben]
   sep: true
@@ -191,7 +239,13 @@
   - [geben ab]
   - [gebt ab]
   - [geben ab]
-  past: [gab ab]
+  past:
+  - [gab ab]
+  - [gabst ab]
+  - [gab ab]
+  - [gaben ab]
+  - [gabt ab]
+  - [gaben ab]
   pp: [abgegeben]
   aux: [haben]
   sep: true
@@ -214,7 +268,13 @@
   - [gehen ab]
   - [geht ab]
   - [gehen ab]
-  past: [ging ab]
+  past:
+  - [ging ab]
+  - [gingst ab]
+  - [ging ab]
+  - [gingen ab]
+  - [gingt ab]
+  - [gingen ab]
   pp: [abgegangen]
   aux: [sein]
   sep: true
@@ -237,7 +297,13 @@
   - [halten ab]
   - [haltet ab]
   - [halten ab]
-  past: [hielt ab]
+  past:
+  - [hielt ab]
+  - [hieltest ab, hieltst ab]
+  - [hielt ab]
+  - [hielten ab]
+  - [hieltet ab]
+  - [hielten ab]
   pp: [abgehalten]
   aux: [haben]
   sep: true
@@ -260,7 +326,13 @@
   - [hauen ab]
   - [haut ab]
   - [hauen ab]
-  past: [haute ab, hieb ab]
+  past:
+  - [haute ab, hieb ab]
+  - [hautest ab, hiebst ab]
+  - [haute ab, hieb ab]
+  - [hauten ab, hieben ab]
+  - [hautet ab, hiebt ab]
+  - [hauten ab, hieben ab]
   pp: [abgehauen, abgehaut]
   aux: [sein, haben]
   sep: true
@@ -283,7 +355,13 @@
   - [heben ab]
   - [hebt ab]
   - [heben ab]
-  past: [hob ab]
+  past:
+  - [hob ab, hub ab]
+  - [hobst ab, hubst ab]
+  - [hob ab]
+  - [hoben ab, huben ab]
+  - [hobt ab, hubt ab]
+  - [hoben ab, huben ab]
   pp: [abgehoben]
   aux: [haben]
   sep: true
@@ -306,7 +384,13 @@
   - [holen ab]
   - [holt ab]
   - [holen ab]
-  past: [holte ab]
+  past:
+  - [holte ab]
+  - [holtest ab]
+  - [holte ab]
+  - [holten ab]
+  - [holtet ab]
+  - [holten ab]
   pp: [abgeholt]
   aux: [haben]
   sep: true
@@ -330,7 +414,13 @@
   - [hängen ab]
   - [hängt ab]
   - [hängen ab]
-  past: [hing ab]
+  past:
+  - [hing ab, hängte ab]
+  - [hingst ab, hängtest ab]
+  - [hing ab]
+  - [hingen ab, hängten ab]
+  - [hingt ab, hängtet ab]
+  - [hingen ab, hängten ab]
   pp: [abgehangen]
   aux: [haben]
   sep: true
@@ -354,7 +444,13 @@
   - [hängen ab]
   - [hängt ab]
   - [hängen ab]
-  past: [hängte ab]
+  past:
+  - [hing ab, hängte ab]
+  - [hingst ab, hängtest ab]
+  - [hängte ab]
+  - [hingen ab, hängten ab]
+  - [hingt ab, hängtet ab]
+  - [hingen ab, hängten ab]
   pp: [abgehängt]
   aux: [haben]
   sep: true
@@ -377,7 +473,13 @@
   - [kühlen ab]
   - [kühlt ab]
   - [kühlen ab]
-  past: [kühlte ab]
+  past:
+  - [kühlte ab]
+  - [kühltest ab]
+  - [kühlte ab]
+  - [kühlten ab]
+  - [kühltet ab]
+  - [kühlten ab]
   pp: [abgekühlt]
   aux: [haben, sein]
   sep: true
@@ -400,7 +502,13 @@
   - [laufen ab]
   - [lauft ab]
   - [laufen ab]
-  past: [lief ab]
+  past:
+  - [lief ab]
+  - [liefst ab]
+  - [lief ab]
+  - [liefen ab]
+  - [lieft ab]
+  - [liefen ab]
   pp: [abgelaufen]
   aux: [sein, haben]
   sep: true
@@ -423,7 +531,13 @@
   - [legen ab]
   - [legt ab]
   - [legen ab]
-  past: [legte ab]
+  past:
+  - [legte ab]
+  - [legtest ab]
+  - [legte ab]
+  - [legten ab]
+  - [legtet ab]
+  - [legten ab]
   pp: [abgelegt]
   aux: [haben]
   sep: true
@@ -446,7 +560,13 @@
   - [lehnen ab]
   - [lehnt ab]
   - [lehnen ab]
-  past: [lehnte ab]
+  past:
+  - [lehnte ab]
+  - [lehntest ab]
+  - [lehnte ab]
+  - [lehnten ab]
+  - [lehntet ab]
+  - [lehnten ab]
   pp: [abgelehnt]
   aux: [haben]
   sep: true
@@ -469,7 +589,13 @@
   - [lenken ab]
   - [lenkt ab]
   - [lenken ab]
-  past: [lenkte ab]
+  past:
+  - [lenkte ab]
+  - [lenktest ab]
+  - [lenkte ab]
+  - [lenkten ab]
+  - [lenktet ab]
+  - [lenkten ab]
   pp: [abgelenkt]
   aux: [haben]
   sep: true
@@ -492,7 +618,13 @@
   - [melden ab]
   - [meldet ab]
   - [melden ab]
-  past: [meldete ab]
+  past:
+  - [meldete ab]
+  - [meldetest ab]
+  - [meldete ab]
+  - [meldeten ab]
+  - [meldetet ab]
+  - [meldeten ab]
   pp: [abgemeldet]
   aux: [haben]
   sep: true
@@ -515,7 +647,13 @@
   - [nehmen ab]
   - [nehmt ab]
   - [nehmen ab]
-  past: [nahm ab]
+  past:
+  - [nahm ab]
+  - [nahmst ab]
+  - [nahm ab]
+  - [nahmen ab]
+  - [nahmt ab]
+  - [nahmen ab]
   pp: [abgenommen]
   aux: [haben]
   sep: true
@@ -538,7 +676,13 @@
   - [abonnieren]
   - [abonniert]
   - [abonnieren]
-  past: [abonnierte]
+  past:
+  - [abonnierte]
+  - [abonniertest]
+  - [abonnierte]
+  - [abonnierten]
+  - [abonniertet]
+  - [abonnierten]
   pp: [abonniert]
   aux: [haben]
   sep: false
@@ -561,7 +705,13 @@
   - [raten ab]
   - [ratet ab]
   - [raten ab]
-  past: [riet ab]
+  past:
+  - [riet ab]
+  - [rietest ab, rietst ab]
+  - [riet ab]
+  - [rieten ab]
+  - [rietet ab]
+  - [rieten ab]
   pp: [abgeraten]
   aux: [haben]
   sep: true
@@ -584,7 +734,13 @@
   - [rechnen ab]
   - [rechnet ab]
   - [rechnen ab]
-  past: [rechnete ab]
+  past:
+  - [rechnete ab]
+  - [rechnetest ab]
+  - [rechnete ab]
+  - [rechneten ab]
+  - [rechnetet ab]
+  - [rechneten ab]
   pp: [abgerechnet]
   aux: [haben]
   sep: true
@@ -607,7 +763,13 @@
   - [reisen ab]
   - [reist ab]
   - [reisen ab]
-  past: [reiste ab]
+  past:
+  - [reiste ab]
+  - [reistest ab]
+  - [reiste ab]
+  - [reisten ab]
+  - [reistet ab]
+  - [reisten ab]
   pp: [abgereist]
   aux: [sein]
   sep: true
@@ -630,7 +792,13 @@
   - [reißen ab]
   - [reißt ab]
   - [reißen ab]
-  past: [riss ab]
+  past:
+  - [riss ab]
+  - [rissest ab, risst ab]
+  - [riss ab]
+  - [rissen ab]
+  - [risst ab]
+  - [rissen ab]
   pp: [abgerissen]
   aux: [haben]
   sep: true
@@ -653,7 +821,13 @@
   - [räumen ab]
   - [räumt ab]
   - [räumen ab]
-  past: [räumte ab]
+  past:
+  - [räumte ab]
+  - [räumtest ab]
+  - [räumte ab]
+  - [räumten ab]
+  - [räumtet ab]
+  - [räumten ab]
   pp: [abgeräumt]
   aux: [haben]
   sep: true
@@ -676,7 +850,13 @@
   - [sagen ab]
   - [sagt ab]
   - [sagen ab]
-  past: [sagte ab]
+  past:
+  - [sagte ab]
+  - [sagtest ab]
+  - [sagte ab]
+  - [sagten ab]
+  - [sagtet ab]
+  - [sagten ab]
   pp: [abgesagt]
   aux: [haben]
   sep: true
@@ -699,7 +879,13 @@
   - [schaffen ab]
   - [schafft ab]
   - [schaffen ab]
-  past: [schaffte ab]
+  past:
+  - [schaffte ab]
+  - [schafftest ab]
+  - [schaffte ab]
+  - [schafften ab]
+  - [schafftet ab]
+  - [schafften ab]
   pp: [abgeschafft]
   aux: [haben]
   sep: true
@@ -722,7 +908,13 @@
   - [schalten ab]
   - [schaltet ab]
   - [schalten ab]
-  past: [schaltete ab]
+  past:
+  - [schaltete ab]
+  - [schaltetest ab]
+  - [schaltete ab]
+  - [schalteten ab]
+  - [schaltetet ab]
+  - [schalteten ab]
   pp: [abgeschaltet]
   aux: [haben]
   sep: true
@@ -745,7 +937,13 @@
   - [schicken ab]
   - [schickt ab]
   - [schicken ab]
-  past: [schickte ab]
+  past:
+  - [schickte ab]
+  - [schicktest ab]
+  - [schickte ab]
+  - [schickten ab]
+  - [schicktet ab]
+  - [schickten ab]
   pp: [abgeschickt]
   aux: [haben]
   sep: true
@@ -768,7 +966,13 @@
   - [schieben ab]
   - [schiebt ab]
   - [schieben ab]
-  past: [schob ab]
+  past:
+  - [schob ab]
+  - [schobst ab]
+  - [schob ab]
+  - [schoben ab]
+  - [schobt ab]
+  - [schoben ab]
   pp: [abgeschoben]
   aux: [haben]
   sep: true
@@ -793,7 +997,13 @@
   - [schieben ab]
   - [schiebt ab]
   - [schieben ab]
-  past: [schob ab]
+  past:
+  - [schob ab]
+  - [schobst ab]
+  - [schob ab]
+  - [schoben ab]
+  - [schobt ab]
+  - [schoben ab]
   pp: [abgeschoben]
   aux: [sein]
   sep: true
@@ -816,7 +1026,13 @@
   - [schleppen ab]
   - [schleppt ab]
   - [schleppen ab]
-  past: [schleppte ab]
+  past:
+  - [schleppte ab]
+  - [schlepptest ab]
+  - [schleppte ab]
+  - [schleppten ab]
+  - [schlepptet ab]
+  - [schleppten ab]
   pp: [abgeschleppt]
   aux: [haben]
   sep: true
@@ -839,7 +1055,13 @@
   - [schließen ab]
   - [schließt ab]
   - [schließen ab]
-  past: [schloss ab]
+  past:
+  - [schloss ab]
+  - [schlossest ab, schlosst ab]
+  - [schloss ab]
+  - [schlossen ab]
+  - [schlosst ab]
+  - [schlossen ab]
   pp: [abgeschlossen]
   aux: [haben]
   sep: true
@@ -862,7 +1084,13 @@
   - [schminken ab]
   - [schminkt ab]
   - [schminken ab]
-  past: [schminkte ab]
+  past:
+  - [schminkte ab]
+  - [schminktest ab]
+  - [schminkte ab]
+  - [schminkten ab]
+  - [schminktet ab]
+  - [schminkten ab]
   pp: [abgeschminkt]
   aux: [haben]
   sep: true
@@ -885,7 +1113,13 @@
   - [schneiden ab]
   - [schneidet ab]
   - [schneiden ab]
-  past: [schnitt ab]
+  past:
+  - [schnitt ab]
+  - [schnittest ab, schnittst ab]
+  - [schnitt ab]
+  - [schnitten ab]
+  - [schnittet ab]
+  - [schnitten ab]
   pp: [abgeschnitten]
   aux: [haben]
   sep: true
@@ -908,7 +1142,13 @@
   - [schreiben ab]
   - [schreibt ab]
   - [schreiben ab]
-  past: [schrieb ab]
+  past:
+  - [schrieb ab]
+  - [schriebst ab]
+  - [schrieb ab]
+  - [schrieben ab]
+  - [schriebt ab]
+  - [schrieben ab]
   pp: [abgeschrieben]
   aux: [haben]
   sep: true
@@ -931,7 +1171,13 @@
   - [sehen ab]
   - [seht ab]
   - [sehen ab]
-  past: [sah ab]
+  past:
+  - [sah ab]
+  - [sahst ab]
+  - [sah ab]
+  - [sahen ab]
+  - [saht ab]
+  - [sahen ab]
   pp: [abgesehen]
   aux: [haben]
   sep: true
@@ -954,7 +1200,13 @@
   - [setzen ab]
   - [setzt ab]
   - [setzen ab]
-  past: [setzte ab]
+  past:
+  - [setzte ab]
+  - [setztest ab]
+  - [setzte ab]
+  - [setzten ab]
+  - [setztet ab]
+  - [setzten ab]
   pp: [abgesetzt]
   aux: [haben]
   sep: true
@@ -977,7 +1229,13 @@
   - [spülen ab]
   - [spült ab]
   - [spülen ab]
-  past: [spülte ab]
+  past:
+  - [spülte ab]
+  - [spültest ab]
+  - [spülte ab]
+  - [spülten ab]
+  - [spültet ab]
+  - [spülten ab]
   pp: [abgespült]
   aux: [haben]
   sep: true
@@ -1000,7 +1258,13 @@
   - [stellen ab]
   - [stellt ab]
   - [stellen ab]
-  past: [stellte ab]
+  past:
+  - [stellte ab]
+  - [stelltest ab]
+  - [stellte ab]
+  - [stellten ab]
+  - [stelltet ab]
+  - [stellten ab]
   pp: [abgestellt]
   aux: [haben]
   sep: true
@@ -1023,7 +1287,13 @@
   - [stimmen ab]
   - [stimmt ab]
   - [stimmen ab]
-  past: [stimmte ab]
+  past:
+  - [stimmte ab]
+  - [stimmtest ab]
+  - [stimmte ab]
+  - [stimmten ab]
+  - [stimmtet ab]
+  - [stimmten ab]
   pp: [abgestimmt]
   aux: [haben]
   sep: true
@@ -1035,7 +1305,10 @@
   en: vote
   freq: 7000
   level: A1
-  decided: {}
+  decided: {past1s: 'enwikt: таблица Präteritum съехала — stimme ab, stimmest ab (Konjunktiv I); ltdict stimmte ab, stimmtest ab, как у dewikt (stimmte ab у er)', past2s: 'enwikt: таблица Präteritum съехала
+      — stimme ab, stimmest ab (Konjunktiv I); ltdict stimmte ab, stimmtest ab, как у dewikt (stimmte ab у er)', past1p: 'enwikt: таблица Präteritum съехала — stimme ab, stimmest ab (Konjunktiv I); ltdict
+      stimmte ab, stimmtest ab, как у dewikt (stimmte ab у er)', past2p: 'enwikt: таблица Präteritum съехала — stimme ab, stimmest ab (Konjunktiv I); ltdict stimmte ab, stimmtest ab, как у dewikt (stimmte
+      ab у er)', past3p: 'enwikt: таблица Präteritum съехала — stimme ab, stimmest ab (Konjunktiv I); ltdict stimmte ab, stimmtest ab, как у dewikt (stimmte ab у er)'}
   skip: {}
 - id: v:abstreiten
   lemma: abstreiten
@@ -1046,7 +1319,13 @@
   - [streiten ab]
   - [streitet ab]
   - [streiten ab]
-  past: [stritt ab]
+  past:
+  - [stritt ab]
+  - [strittest ab, strittst ab]
+  - [stritt ab]
+  - [stritten ab]
+  - [strittet ab]
+  - [stritten ab]
   pp: [abgestritten]
   aux: [haben]
   sep: true
@@ -1069,7 +1348,13 @@
   - [stürzen ab]
   - [stürzt ab]
   - [stürzen ab]
-  past: [stürzte ab]
+  past:
+  - [stürzte ab]
+  - [stürztest ab]
+  - [stürzte ab]
+  - [stürzten ab]
+  - [stürztet ab]
+  - [stürzten ab]
   pp: [abgestürzt]
   aux: [sein]
   sep: true
@@ -1092,7 +1377,13 @@
   - [trocknen ab]
   - [trocknet ab]
   - [trocknen ab]
-  past: [trocknete ab]
+  past:
+  - [trocknete ab]
+  - [trocknetest ab]
+  - [trocknete ab]
+  - [trockneten ab]
+  - [trocknetet ab]
+  - [trockneten ab]
   pp: [abgetrocknet]
   aux: [haben, sein]
   sep: true
@@ -1115,7 +1406,13 @@
   - [warten ab]
   - [wartet ab]
   - [warten ab]
-  past: [wartete ab]
+  past:
+  - [wartete ab]
+  - [wartetest ab]
+  - [wartete ab]
+  - [warteten ab]
+  - [wartetet ab]
+  - [warteten ab]
   pp: [abgewartet]
   aux: [haben]
   sep: true
@@ -1138,7 +1435,13 @@
   - [waschen ab]
   - [wascht ab]
   - [waschen ab]
-  past: [wusch ab]
+  past:
+  - [wusch ab]
+  - [wuschst ab, wuscht ab]
+  - [wusch ab]
+  - [wuschen ab]
+  - [wuscht ab]
+  - [wuschen ab]
   pp: [abgewaschen]
   aux: [haben]
   sep: true
@@ -1161,7 +1464,13 @@
   - [wenden ab]
   - [wendet ab]
   - [wenden ab]
-  past: [wandte ab, wendete ab]
+  past:
+  - [wandte ab, wendete ab]
+  - [wandtest ab, wendetest ab]
+  - [wandte ab, wendete ab]
+  - [wandten ab, wendeten ab]
+  - [wandtet ab, wendetet ab]
+  - [wandten ab, wendeten ab]
   pp: [abgewandt, abgewendet]
   aux: [haben]
   sep: true
@@ -1184,7 +1493,13 @@
   - [wischen ab]
   - [wischt ab]
   - [wischen ab]
-  past: [wischte ab]
+  past:
+  - [wischte ab]
+  - [wischtest ab]
+  - [wischte ab]
+  - [wischten ab]
+  - [wischtet ab]
+  - [wischten ab]
   pp: [abgewischt]
   aux: [haben]
   sep: true
@@ -1207,7 +1522,13 @@
   - [wägen ab]
   - [wägt ab]
   - [wägen ab]
-  past: [wog ab, wägte ab]
+  past:
+  - [wog ab, wägte ab]
+  - [wogst ab, wägtest ab]
+  - [wog ab, wägte ab]
+  - [wogen ab, wägten ab]
+  - [wogt ab, wägtet ab]
+  - [wogen ab, wägten ab]
   pp: [abgewogen, abgewägt]
   aux: [haben]
   sep: true
@@ -1230,7 +1551,13 @@
   - [achten]
   - [achtet]
   - [achten]
-  past: [achtete]
+  past:
+  - [achtete]
+  - [achtetest]
+  - [achtete]
+  - [achteten]
+  - [achtetet]
+  - [achteten]
   pp: [geachtet]
   aux: [haben]
   sep: false
@@ -1253,7 +1580,13 @@
   - [geben acht]
   - [gebt acht]
   - [geben acht]
-  past: [gab acht]
+  past:
+  - [gab acht]
+  - [gabst acht]
+  - [gab acht]
+  - [gaben acht]
+  - [gabt acht]
+  - [gaben acht]
   pp: [achtgegeben]
   aux: [haben]
   sep: true
@@ -1276,7 +1609,13 @@
   - [adoptieren]
   - [adoptiert]
   - [adoptieren]
-  past: [adoptierte]
+  past:
+  - [adoptierte]
+  - [adoptiertest]
+  - [adoptierte]
+  - [adoptierten]
+  - [adoptiertet]
+  - [adoptierten]
   pp: [adoptiert]
   aux: [haben]
   sep: false
@@ -1299,7 +1638,13 @@
   - [adressieren]
   - [adressiert]
   - [adressieren]
-  past: [adressierte]
+  past:
+  - [adressierte]
+  - [adressiertest]
+  - [adressierte]
+  - [adressierten]
+  - [adressiertet]
+  - [adressierten]
   pp: [adressiert]
   aux: [haben]
   sep: false
@@ -1322,7 +1667,13 @@
   - [ahnen]
   - [ahnt]
   - [ahnen]
-  past: [ahnte]
+  past:
+  - [ahnte]
+  - [ahntest]
+  - [ahnte]
+  - [ahnten]
+  - [ahntet]
+  - [ahnten]
   pp: [geahnt]
   aux: [haben]
   sep: false
@@ -1345,7 +1696,13 @@
   - [aktualisieren]
   - [aktualisiert]
   - [aktualisieren]
-  past: [aktualisierte]
+  past:
+  - [aktualisierte]
+  - [aktualisiertest]
+  - [aktualisierte]
+  - [aktualisierten]
+  - [aktualisiertet]
+  - [aktualisierten]
   pp: [aktualisiert]
   aux: [haben]
   sep: false
@@ -1368,7 +1725,13 @@
   - [akzeptieren]
   - [akzeptiert]
   - [akzeptieren]
-  past: [akzeptierte]
+  past:
+  - [akzeptierte]
+  - [akzeptiertest]
+  - [akzeptierte]
+  - [akzeptierten]
+  - [akzeptiertet]
+  - [akzeptierten]
   pp: [akzeptiert]
   aux: [haben]
   sep: false
@@ -1391,7 +1754,13 @@
   - [alarmieren]
   - [alarmiert]
   - [alarmieren]
-  past: [alarmierte]
+  past:
+  - [alarmierte]
+  - [alarmiertest]
+  - [alarmierte]
+  - [alarmierten]
+  - [alarmiertet]
+  - [alarmierten]
   pp: [alarmiert]
   aux: [haben]
   sep: false
@@ -1414,7 +1783,13 @@
   - [amüsieren]
   - [amüsiert]
   - [amüsieren]
-  past: [amüsierte]
+  past:
+  - [amüsierte]
+  - [amüsiertest]
+  - [amüsierte]
+  - [amüsierten]
+  - [amüsiertet]
+  - [amüsierten]
   pp: [amüsiert]
   aux: [haben]
   sep: false
@@ -1437,7 +1812,13 @@
   - [analysieren]
   - [analysiert]
   - [analysieren]
-  past: [analysierte]
+  past:
+  - [analysierte]
+  - [analysiertest]
+  - [analysierte]
+  - [analysierten]
+  - [analysiertet]
+  - [analysierten]
   pp: [analysiert]
   aux: [haben]
   sep: false
@@ -1460,7 +1841,13 @@
   - [bauen an]
   - [baut an]
   - [bauen an]
-  past: [baute an]
+  past:
+  - [baute an]
+  - [bautest an]
+  - [baute an]
+  - [bauten an]
+  - [bautet an]
+  - [bauten an]
   pp: [angebaut]
   aux: [haben]
   sep: true
@@ -1484,7 +1871,13 @@
   - [bellen an]
   - [bellt an]
   - [bellen an]
-  past: [bellte an, ball an, boll an]
+  past:
+  - [bellte an]
+  - [belltest an]
+  - [bellte an, ball an, boll an]
+  - [bellten an]
+  - [belltet an]
+  - [bellten an]
   pp: [angebellt, angebollen]
   aux: [haben]
   sep: true
@@ -1507,7 +1900,13 @@
   - [bellen an]
   - [bellt an]
   - [bellen an]
-  past: [bellte an]
+  past:
+  - [bellte an]
+  - [belltest an]
+  - [bellte an]
+  - [bellten an]
+  - [belltet an]
+  - [bellten an]
   pp: [angebellt]
   aux: [haben]
   sep: true
@@ -1530,7 +1929,13 @@
   - [bieten an]
   - [bietet an]
   - [bieten an]
-  past: [bot an]
+  past:
+  - [bot an]
+  - [botest an, botst an]
+  - [bot an]
+  - [boten an]
+  - [botet an]
+  - [boten an]
   pp: [angeboten]
   aux: [haben]
   sep: true
@@ -1553,7 +1958,13 @@
   - [erkennen an]
   - [erkennt an]
   - [erkennen an]
-  past: [erkannte an, anerkannte]
+  past:
+  - [erkannte an]
+  - [erkanntest an]
+  - [erkannte an, anerkannte]
+  - [erkannten an]
+  - [erkanntet an]
+  - [erkannten an]
   pp: [anerkannt]
   aux: [haben]
   sep: true
@@ -1576,7 +1987,13 @@
   - [fahren an]
   - [fahrt an]
   - [fahren an]
-  past: [fuhr an]
+  past:
+  - [fuhr an]
+  - [fuhrst an]
+  - [fuhr an]
+  - [fuhren an]
+  - [fuhrt an]
+  - [fuhren an]
   pp: [angefahren]
   aux: [haben, sein]
   sep: true
@@ -1599,7 +2016,13 @@
   - [fangen an]
   - [fangt an]
   - [fangen an]
-  past: [fing an]
+  past:
+  - [fing an]
+  - [fingst an]
+  - [fing an]
+  - [fingen an]
+  - [fingt an]
+  - [fingen an]
   pp: [angefangen]
   aux: [haben, sein]
   sep: true
@@ -1622,7 +2045,13 @@
   - [fassen an]
   - [fasst an]
   - [fassen an]
-  past: [fasste an]
+  past:
+  - [fasste an]
+  - [fasstest an]
+  - [fasste an]
+  - [fassten an]
+  - [fasstet an]
+  - [fassten an]
   pp: [angefasst]
   aux: [haben]
   sep: true
@@ -1645,7 +2074,13 @@
   - [fertigen an]
   - [fertigt an]
   - [fertigen an]
-  past: [fertigte an]
+  past:
+  - [fertigte an]
+  - [fertigtest an]
+  - [fertigte an]
+  - [fertigten an]
+  - [fertigtet an]
+  - [fertigten an]
   pp: [angefertigt]
   aux: [haben]
   sep: true
@@ -1668,7 +2103,13 @@
   - [feuern an]
   - [feuert an]
   - [feuern an]
-  past: [feuerte an]
+  past:
+  - [feuerte an]
+  - [feuertest an]
+  - [feuerte an]
+  - [feuerten an]
+  - [feuertet an]
+  - [feuerten an]
   pp: [angefeuert]
   aux: [haben]
   sep: true
@@ -1678,7 +2119,7 @@
   - [feuern Sie an]
   ru: подбадривать
   en: root for, cheer
-  freq: 17000
+  freq: 16000
   level: B1
   decided: {}
   skip: {}
@@ -1691,7 +2132,13 @@
   - [flehen an]
   - [fleht an]
   - [flehen an]
-  past: [flehte an]
+  past:
+  - [flehte an]
+  - [flehtest an]
+  - [flehte an]
+  - [flehten an]
+  - [flehtet an]
+  - [flehten an]
   pp: [angefleht]
   aux: [haben]
   sep: true
@@ -1714,7 +2161,13 @@
   - [freunden an]
   - [freundet an]
   - [freunden an]
-  past: [freundete an]
+  past:
+  - [freundete an]
+  - [freundetest an]
+  - [freundete an]
+  - [freundeten an]
+  - [freundetet an]
+  - [freundeten an]
   pp: [angefreundet]
   aux: [haben]
   sep: true
@@ -1737,7 +2190,13 @@
   - [fühlen an]
   - [fühlt an]
   - [fühlen an]
-  past: [fühlte an]
+  past:
+  - [fühlte an]
+  - [fühltest an]
+  - [fühlte an]
+  - [fühlten an]
+  - [fühltet an]
+  - [fühlten an]
   pp: [angefühlt]
   aux: [haben]
   sep: true
@@ -1760,7 +2219,13 @@
   - [geben an]
   - [gebt an]
   - [geben an]
-  past: [gab an]
+  past:
+  - [gab an]
+  - [gabst an]
+  - [gab an]
+  - [gaben an]
+  - [gabt an]
+  - [gaben an]
   pp: [angegeben]
   aux: [haben]
   sep: true
@@ -1783,7 +2248,13 @@
   - [gehen an]
   - [geht an]
   - [gehen an]
-  past: [ging an]
+  past:
+  - [ging an]
+  - [gingst an]
+  - [ging an]
+  - [gingen an]
+  - [gingt an]
+  - [gingen an]
   pp: [angegangen]
   aux: [sein, haben]
   sep: true
@@ -1806,7 +2277,13 @@
   - [gehören an]
   - [gehört an]
   - [gehören an]
-  past: [gehörte an]
+  past:
+  - [gehörte an]
+  - [gehörtest an]
+  - [gehörte an]
+  - [gehörten an]
+  - [gehörtet an]
+  - [gehörten an]
   pp: [angehört]
   aux: [haben]
   sep: true
@@ -1829,7 +2306,13 @@
   - [angeln]
   - [angelt]
   - [angeln]
-  past: [angelte]
+  past:
+  - [angelte]
+  - [angeltest]
+  - [angelte]
+  - [angelten]
+  - [angeltet]
+  - [angelten]
   pp: [geangelt]
   aux: [haben]
   sep: false
@@ -1852,7 +2335,13 @@
   - [greifen an]
   - [greift an]
   - [greifen an]
-  past: [griff an]
+  past:
+  - [griff an]
+  - [griffst an]
+  - [griff an]
+  - [griffen an]
+  - [grifft an]
+  - [griffen an]
   pp: [angegriffen]
   aux: [haben]
   sep: true
@@ -1875,7 +2364,13 @@
   - [gucken an]
   - [guckt an]
   - [gucken an]
-  past: [guckte an]
+  past:
+  - [guckte an]
+  - [gucktest an]
+  - [guckte an]
+  - [guckten an]
+  - [gucktet an]
+  - [guckten an]
   pp: [angeguckt]
   aux: [haben]
   sep: true
@@ -1898,7 +2393,13 @@
   - [haben an]
   - [habt an]
   - [haben an]
-  past: [hatte an]
+  past:
+  - [hatte an]
+  - [hattest an]
+  - [hatte an]
+  - [hatten an]
+  - [hattet an]
+  - [hatten an]
   pp: [angehabt]
   aux: [haben]
   sep: true
@@ -1921,7 +2422,13 @@
   - [halten an]
   - [haltet an]
   - [halten an]
-  past: [hielt an]
+  past:
+  - [hielt an]
+  - [hieltest an, hieltst an]
+  - [hielt an]
+  - [hielten an]
+  - [hieltet an]
+  - [hielten an]
   pp: [angehalten]
   aux: [haben]
   sep: true
@@ -1944,7 +2451,13 @@
   - [heben an]
   - [hebt an]
   - [heben an]
-  past: [hob an]
+  past:
+  - [hob an, hub an]
+  - [hobst an, hubst an]
+  - [hob an]
+  - [hoben an, huben an]
+  - [hobt an, hubt an]
+  - [hoben an, huben an]
   pp: [angehoben]
   aux: [haben]
   sep: true
@@ -1967,7 +2480,13 @@
   - [hören an]
   - [hört an]
   - [hören an]
-  past: [hörte an]
+  past:
+  - [hörte an]
+  - [hörtest an]
+  - [hörte an]
+  - [hörten an]
+  - [hörtet an]
+  - [hörten an]
   pp: [angehört]
   aux: [haben]
   sep: true
@@ -1990,7 +2509,13 @@
   - [klagen an]
   - [klagt an]
   - [klagen an]
-  past: [klagte an]
+  past:
+  - [klagte an]
+  - [klagtest an]
+  - [klagte an]
+  - [klagten an]
+  - [klagtet an]
+  - [klagten an]
   pp: [angeklagt]
   aux: [haben]
   sep: true
@@ -2013,7 +2538,13 @@
   - [klopfen an]
   - [klopft an]
   - [klopfen an]
-  past: [klopfte an]
+  past:
+  - [klopfte an]
+  - [klopftest an]
+  - [klopfte an]
+  - [klopften an]
+  - [klopftet an]
+  - [klopften an]
   pp: [angeklopft]
   aux: [haben]
   sep: true
@@ -2036,7 +2567,13 @@
   - [kommen an]
   - [kommt an]
   - [kommen an]
-  past: [kam an]
+  past:
+  - [kam an]
+  - [kamst an]
+  - [kam an]
+  - [kamen an]
+  - [kamt an]
+  - [kamen an]
   pp: [angekommen]
   aux: [sein]
   sep: true
@@ -2059,7 +2596,13 @@
   - [kündigen an]
   - [kündigt an]
   - [kündigen an]
-  past: [kündigte an]
+  past:
+  - [kündigte an]
+  - [kündigtest an]
+  - [kündigte an]
+  - [kündigten an]
+  - [kündigtet an]
+  - [kündigten an]
   pp: [angekündigt]
   aux: [haben]
   sep: true
@@ -2082,7 +2625,13 @@
   - [lassen an]
   - [lasst an]
   - [lassen an]
-  past: [ließ an]
+  past:
+  - [ließ an]
+  - [ließt an, ließest an]
+  - [ließ an]
+  - [ließen an]
+  - [ließt an]
+  - [ließen an]
   pp: [angelassen]
   aux: [haben]
   sep: true
@@ -2105,7 +2654,13 @@
   - [legen an]
   - [legt an]
   - [legen an]
-  past: [legte an]
+  past:
+  - [legte an]
+  - [legtest an]
+  - [legte an]
+  - [legten an]
+  - [legtet an]
+  - [legten an]
   pp: [angelegt]
   aux: [haben]
   sep: true
@@ -2128,7 +2683,13 @@
   - [lächeln an]
   - [lächelt an]
   - [lächeln an]
-  past: [lächelte an]
+  past:
+  - [lächelte an]
+  - [lächeltest an]
+  - [lächelte an]
+  - [lächelten an]
+  - [lächeltet an]
+  - [lächelten an]
   pp: [angelächelt]
   aux: [haben]
   sep: true
@@ -2151,7 +2712,13 @@
   - [lügen an]
   - [lügt an]
   - [lügen an]
-  past: [log an]
+  past:
+  - [log an]
+  - [logst an]
+  - [log an]
+  - [logen an]
+  - [logt an]
+  - [logen an]
   pp: [angelogen]
   aux: [haben]
   sep: true
@@ -2174,7 +2741,13 @@
   - [machen an]
   - [macht an]
   - [machen an]
-  past: [machte an]
+  past:
+  - [machte an]
+  - [machtest an]
+  - [machte an]
+  - [machten an]
+  - [machtet an]
+  - [machten an]
   pp: [angemacht]
   aux: [haben]
   sep: true
@@ -2197,7 +2770,13 @@
   - [melden an]
   - [meldet an]
   - [melden an]
-  past: [meldete an]
+  past:
+  - [meldete an]
+  - [meldetest an]
+  - [meldete an]
+  - [meldeten an]
+  - [meldetet an]
+  - [meldeten an]
   pp: [angemeldet]
   aux: [haben]
   sep: true
@@ -2220,7 +2799,13 @@
   - [merken an]
   - [merkt an]
   - [merken an]
-  past: [merkte an]
+  past:
+  - [merkte an]
+  - [merktest an]
+  - [merkte an]
+  - [merkten an]
+  - [merktet an]
+  - [merkten an]
   pp: [angemerkt]
   aux: [haben]
   sep: true
@@ -2243,7 +2828,13 @@
   - [nehmen an]
   - [nehmt an]
   - [nehmen an]
-  past: [nahm an]
+  past:
+  - [nahm an]
+  - [nahmst an]
+  - [nahm an]
+  - [nahmen an]
+  - [nahmt an]
+  - [nahmen an]
   pp: [angenommen]
   aux: [haben]
   sep: true
@@ -2266,7 +2857,13 @@
   - [passen an]
   - [passt an]
   - [passen an]
-  past: [passte an]
+  past:
+  - [passte an]
+  - [passtest an]
+  - [passte an]
+  - [passten an]
+  - [passtet an]
+  - [passten an]
   pp: [angepasst]
   aux: [haben]
   sep: true
@@ -2289,7 +2886,13 @@
   - [probieren an]
   - [probiert an]
   - [probieren an]
-  past: [probierte an]
+  past:
+  - [probierte an]
+  - [probiertest an]
+  - [probierte an]
+  - [probierten an]
+  - [probiertet an]
+  - [probierten an]
   pp: [anprobiert]
   aux: [haben]
   sep: true
@@ -2312,7 +2915,13 @@
   - [richten an]
   - [richtet an]
   - [richten an]
-  past: [richtete an]
+  past:
+  - [richtete an]
+  - [richtetest an]
+  - [richtete an]
+  - [richteten an]
+  - [richtetet an]
+  - [richteten an]
   pp: [angerichtet]
   aux: [haben]
   sep: true
@@ -2335,7 +2944,13 @@
   - [rufen an]
   - [ruft an]
   - [rufen an]
-  past: [rief an]
+  past:
+  - [rief an]
+  - [riefst an]
+  - [rief an]
+  - [riefen an]
+  - [rieft an]
+  - [riefen an]
   pp: [angerufen]
   aux: [haben]
   sep: true
@@ -2358,7 +2973,13 @@
   - [rühren an]
   - [rührt an]
   - [rühren an]
-  past: [rührte an]
+  past:
+  - [rührte an]
+  - [rührtest an]
+  - [rührte an]
+  - [rührten an]
+  - [rührtet an]
+  - [rührten an]
   pp: [angerührt]
   aux: [haben]
   sep: true
@@ -2381,7 +3002,13 @@
   - [schalten an]
   - [schaltet an]
   - [schalten an]
-  past: [schaltete an]
+  past:
+  - [schaltete an]
+  - [schaltetest an]
+  - [schaltete an]
+  - [schalteten an]
+  - [schaltetet an]
+  - [schalteten an]
   pp: [angeschaltet]
   aux: [haben]
   sep: true
@@ -2404,7 +3031,13 @@
   - [schauen an]
   - [schaut an]
   - [schauen an]
-  past: [schaute an]
+  past:
+  - [schaute an]
+  - [schautest an]
+  - [schaute an]
+  - [schauten an]
+  - [schautet an]
+  - [schauten an]
   pp: [angeschaut]
   aux: [haben]
   sep: true
@@ -2427,7 +3060,13 @@
   - [schießen an]
   - [schießt an]
   - [schießen an]
-  past: [schoss an]
+  past:
+  - [schoss an]
+  - [schossest an, schosst an]
+  - [schoss an]
+  - [schossen an]
+  - [schosst an]
+  - [schossen an]
   pp: [angeschossen]
   aux: [haben, sein]
   sep: true
@@ -2450,7 +3089,13 @@
   - [schließen an]
   - [schließt an]
   - [schließen an]
-  past: [schloss an]
+  past:
+  - [schloss an]
+  - [schlosst an, schlossest an]
+  - [schloss an]
+  - [schlossen an]
+  - [schlosst an]
+  - [schlossen an]
   pp: [angeschlossen]
   aux: [haben]
   sep: true
@@ -2473,7 +3118,13 @@
   - [schnallen an]
   - [schnallt an]
   - [schnallen an]
-  past: [schnallte an]
+  past:
+  - [schnallte an]
+  - [schnalltest an]
+  - [schnallte an]
+  - [schnallten an]
+  - [schnalltet an]
+  - [schnallten an]
   pp: [angeschnallt]
   aux: [haben]
   sep: true
@@ -2496,7 +3147,13 @@
   - [schreiben an]
   - [schreibt an]
   - [schreiben an]
-  past: [schrieb an]
+  past:
+  - [schrieb an]
+  - [schriebst an]
+  - [schrieb an]
+  - [schrieben an]
+  - [schriebt an]
+  - [schrieben an]
   pp: [angeschrieben]
   aux: [haben]
   sep: true
@@ -2519,7 +3176,13 @@
   - [schreien an]
   - [schreit an]
   - [schreien an]
-  past: [schrie an]
+  past:
+  - [schrie an]
+  - [schriest an]
+  - [schrie an]
+  - [schrien an]
+  - [schriet an]
+  - [schrien an]
   pp: [angeschrien]
   aux: [haben]
   sep: true
@@ -2542,7 +3205,13 @@
   - [sehen an]
   - [seht an]
   - [sehen an]
-  past: [sah an]
+  past:
+  - [sah an]
+  - [sahst an]
+  - [sah an]
+  - [sahen an]
+  - [saht an]
+  - [sahen an]
   pp: [angesehen]
   aux: [haben]
   sep: true
@@ -2565,7 +3234,13 @@
   - [sprechen an]
   - [sprecht an]
   - [sprechen an]
-  past: [sprach an]
+  past:
+  - [sprach an]
+  - [sprachst an]
+  - [sprach an]
+  - [sprachen an]
+  - [spracht an]
+  - [sprachen an]
   pp: [angesprochen]
   aux: [haben]
   sep: true
@@ -2588,7 +3263,13 @@
   - [springen an]
   - [springt an]
   - [springen an]
-  past: [sprang an]
+  past:
+  - [sprang an]
+  - [sprangst an]
+  - [sprang an]
+  - [sprangen an]
+  - [sprangt an]
+  - [sprangen an]
   pp: [angesprungen]
   aux: [sein, haben]
   sep: true
@@ -2611,7 +3292,13 @@
   - [starren an]
   - [starrt an]
   - [starren an]
-  past: [starrte an]
+  past:
+  - [starrte an]
+  - [starrtest an]
+  - [starrte an]
+  - [starrten an]
+  - [starrtet an]
+  - [starrten an]
   pp: [angestarrt]
   aux: [haben]
   sep: true
@@ -2634,7 +3321,13 @@
   - [stecken an]
   - [steckt an]
   - [stecken an]
-  past: [steckte an]
+  past:
+  - [steckte an]
+  - [stecktest an]
+  - [steckte an]
+  - [steckten an]
+  - [stecktet an]
+  - [steckten an]
   pp: [angesteckt]
   aux: [haben]
   sep: true
@@ -2657,7 +3350,13 @@
   - [stehen an]
   - [steht an]
   - [stehen an]
-  past: [stand an]
+  past:
+  - [stand an]
+  - [standest an, standst an]
+  - [stand an]
+  - [standen an]
+  - [standet an]
+  - [standen an]
   pp: [angestanden]
   aux: [haben]
   sep: true
@@ -2680,7 +3379,13 @@
   - [steigen an]
   - [steigt an]
   - [steigen an]
-  past: [stieg an]
+  past:
+  - [stieg an]
+  - [stiegst an]
+  - [stieg an]
+  - [stiegen an]
+  - [stiegt an]
+  - [stiegen an]
   pp: [angestiegen]
   aux: [sein]
   sep: true
@@ -2703,7 +3408,13 @@
   - [stellen an]
   - [stellt an]
   - [stellen an]
-  past: [stellte an]
+  past:
+  - [stellte an]
+  - [stelltest an]
+  - [stellte an]
+  - [stellten an]
+  - [stelltet an]
+  - [stellten an]
   pp: [angestellt]
   aux: [haben]
   sep: true
@@ -2726,7 +3437,13 @@
   - [stoßen an]
   - [stoßt an]
   - [stoßen an]
-  past: [stieß an]
+  past:
+  - [stieß an]
+  - [stießt an, stießest an]
+  - [stieß an]
+  - [stießen an]
+  - [stießt an]
+  - [stießen an]
   pp: [angestoßen]
   aux: [haben, sein]
   sep: true
@@ -2749,7 +3466,13 @@
   - [streichen an]
   - [streicht an]
   - [streichen an]
-  past: [strich an]
+  past:
+  - [strich an]
+  - [strichst an]
+  - [strich an]
+  - [strichen an]
+  - [stricht an]
+  - [strichen an]
   pp: [angestrichen]
   aux: [haben]
   sep: true
@@ -2772,7 +3495,13 @@
   - [strengen an]
   - [strengt an]
   - [strengen an]
-  past: [strengte an]
+  past:
+  - [strengte an]
+  - [strengtest an]
+  - [strengte an]
+  - [strengten an]
+  - [strengtet an]
+  - [strengten an]
   pp: [angestrengt]
   aux: [haben]
   sep: true
@@ -2795,7 +3524,13 @@
   - [treiben an]
   - [treibt an]
   - [treiben an]
-  past: [trieb an]
+  past:
+  - [trieb an]
+  - [triebst an]
+  - [trieb an]
+  - [trieben an]
+  - [triebt an]
+  - [trieben an]
   pp: [angetrieben]
   aux: [haben, sein]
   sep: true
@@ -2818,7 +3553,13 @@
   - [treten an]
   - [tretet an]
   - [treten an]
-  past: [trat an]
+  past:
+  - [trat an]
+  - [tratest an, tratst an]
+  - [trat an]
+  - [traten an]
+  - [tratet an]
+  - [traten an]
   pp: [angetreten]
   aux: [haben, sein]
   sep: true
@@ -2841,7 +3582,13 @@
   - [tun an]
   - [tut an]
   - [tun an]
-  past: [tat an]
+  past:
+  - [tat an]
+  - [tatest an, tatst an]
+  - [tat an]
+  - [taten an]
+  - [tatet an]
+  - [taten an]
   pp: [angetan]
   aux: [haben]
   sep: true
@@ -2864,7 +3611,13 @@
   - [antworten]
   - [antwortet]
   - [antworten]
-  past: [antwortete]
+  past:
+  - [antwortete]
+  - [antwortetest]
+  - [antwortete]
+  - [antworteten]
+  - [antwortetet]
+  - [antworteten]
   pp: [geantwortet]
   aux: [haben]
   sep: false
@@ -2887,7 +3640,13 @@
   - [vertrauen an]
   - [vertraut an]
   - [vertrauen an]
-  past: [vertraute an]
+  past:
+  - [vertraute an]
+  - [vertrautest an]
+  - [vertraute an]
+  - [vertrauten an]
+  - [vertrautet an]
+  - [vertrauten an]
   pp: [anvertraut]
   aux: [haben]
   sep: true
@@ -2910,7 +3669,13 @@
   - [weisen an]
   - [weist an]
   - [weisen an]
-  past: [wies an]
+  past:
+  - [wies an]
+  - [wiest an, wiesest an]
+  - [wies an]
+  - [wiesen an]
+  - [wiest an]
+  - [wiesen an]
   pp: [angewiesen]
   aux: [haben]
   sep: true
@@ -2933,7 +3698,13 @@
   - [wenden an]
   - [wendet an]
   - [wenden an]
-  past: [wandte an, wendete an]
+  past:
+  - [wandte an, wendete an]
+  - [wandtest an, wendetest an]
+  - [wandte an, wendete an]
+  - [wandten an, wendeten an]
+  - [wandtet an, wendetet an]
+  - [wandten an, wendeten an]
   pp: [angewandt, angewendet]
   aux: [haben]
   sep: true
@@ -2956,7 +3727,13 @@
   - [zeigen an]
   - [zeigt an]
   - [zeigen an]
-  past: [zeigte an]
+  past:
+  - [zeigte an]
+  - [zeigtest an]
+  - [zeigte an]
+  - [zeigten an]
+  - [zeigtet an]
+  - [zeigten an]
   pp: [angezeigt]
   aux: [haben]
   sep: true
@@ -2979,7 +3756,13 @@
   - [ziehen an]
   - [zieht an]
   - [ziehen an]
-  past: [zog an]
+  past:
+  - [zog an]
+  - [zogst an]
+  - [zog an]
+  - [zogen an]
+  - [zogt an]
+  - [zogen an]
   pp: [angezogen]
   aux: [haben]
   sep: true
@@ -3002,7 +3785,13 @@
   - [zünden an]
   - [zündet an]
   - [zünden an]
-  past: [zündete an]
+  past:
+  - [zündete an]
+  - [zündetest an]
+  - [zündete an]
+  - [zündeten an]
+  - [zündetet an]
+  - [zündeten an]
   pp: [angezündet]
   aux: [haben]
   sep: true
@@ -3025,7 +3814,13 @@
   - [arbeiten]
   - [arbeitet]
   - [arbeiten]
-  past: [arbeitete]
+  past:
+  - [arbeitete]
+  - [arbeitetest]
+  - [arbeitete]
+  - [arbeiteten]
+  - [arbeitetet]
+  - [arbeiteten]
   pp: [gearbeitet]
   aux: [haben]
   sep: false
@@ -3048,7 +3843,13 @@
   - [argumentieren]
   - [argumentiert]
   - [argumentieren]
-  past: [argumentierte]
+  past:
+  - [argumentierte]
+  - [argumentiertest]
+  - [argumentierte]
+  - [argumentierten]
+  - [argumentiertet]
+  - [argumentierten]
   pp: [argumentiert]
   aux: [haben]
   sep: false
@@ -3071,7 +3872,13 @@
   - [atmen]
   - [atmet]
   - [atmen]
-  past: [atmete]
+  past:
+  - [atmete]
+  - [atmetest]
+  - [atmete]
+  - [atmeten]
+  - [atmetet]
+  - [atmeten]
   pp: [geatmet]
   aux: [haben]
   sep: false
@@ -3094,7 +3901,13 @@
   - [bauen auf]
   - [baut auf]
   - [bauen auf]
-  past: [baute auf]
+  past:
+  - [baute auf]
+  - [bautest auf]
+  - [baute auf]
+  - [bauten auf]
+  - [bautet auf]
+  - [bauten auf]
   pp: [aufgebaut]
   aux: [haben]
   sep: true
@@ -3117,7 +3930,13 @@
   - [bekommen auf]
   - [bekommt auf]
   - [bekommen auf]
-  past: [bekam auf]
+  past:
+  - [bekam auf]
+  - [bekamst auf]
+  - [bekam auf]
+  - [bekamen auf]
+  - [bekamt auf]
+  - [bekamen auf]
   pp: [aufbekommen]
   aux: [haben]
   sep: true
@@ -3140,7 +3959,13 @@
   - [bewahren auf]
   - [bewahrt auf]
   - [bewahren auf]
-  past: [bewahrte auf]
+  past:
+  - [bewahrte auf]
+  - [bewahrtest auf]
+  - [bewahrte auf]
+  - [bewahrten auf]
+  - [bewahrtet auf]
+  - [bewahrten auf]
   pp: [aufbewahrt]
   aux: [haben]
   sep: true
@@ -3163,7 +3988,13 @@
   - [bleiben auf]
   - [bleibt auf]
   - [bleiben auf]
-  past: [blieb auf]
+  past:
+  - [blieb auf]
+  - [bliebst auf]
+  - [blieb auf]
+  - [blieben auf]
+  - [bliebt auf]
+  - [blieben auf]
   pp: [aufgeblieben]
   aux: [sein]
   sep: true
@@ -3186,7 +4017,13 @@
   - [brauchen auf]
   - [braucht auf]
   - [brauchen auf]
-  past: [brauchte auf]
+  past:
+  - [brauchte auf]
+  - [brauchtest auf]
+  - [brauchte auf]
+  - [brauchten auf]
+  - [brauchtet auf]
+  - [brauchten auf]
   pp: [aufgebraucht]
   aux: [haben]
   sep: true
@@ -3209,7 +4046,13 @@
   - [brechen auf]
   - [brecht auf]
   - [brechen auf]
-  past: [brach auf]
+  past:
+  - [brach auf]
+  - [brachst auf]
+  - [brach auf]
+  - [brachen auf]
+  - [bracht auf]
+  - [brachen auf]
   pp: [aufgebrochen]
   aux: [haben, sein]
   sep: true
@@ -3232,7 +4075,13 @@
   - [bringen auf]
   - [bringt auf]
   - [bringen auf]
-  past: [brachte auf]
+  past:
+  - [brachte auf]
+  - [brachtest auf]
+  - [brachte auf]
+  - [brachten auf]
+  - [brachtet auf]
+  - [brachten auf]
   pp: [aufgebracht]
   aux: [haben]
   sep: true
@@ -3242,7 +4091,7 @@
   - [bringen Sie auf]
   ru: открывать, доставать
   en: upset
-  freq: 6000
+  freq: 5000
   level: B1
   decided: {}
   skip: {}
@@ -3255,7 +4104,13 @@
   - [drehen auf]
   - [dreht auf]
   - [drehen auf]
-  past: [drehte auf]
+  past:
+  - [drehte auf]
+  - [drehtest auf]
+  - [drehte auf]
+  - [drehten auf]
+  - [drehtet auf]
+  - [drehten auf]
   pp: [aufgedreht]
   aux: [haben]
   sep: true
@@ -3278,7 +4133,13 @@
   - [essen auf]
   - [esst auf]
   - [essen auf]
-  past: [aß auf]
+  past:
+  - [aß auf]
+  - [aßt auf, aßest auf]
+  - [aß auf]
+  - [aßen auf]
+  - [aßt auf]
+  - [aßen auf]
   pp: [aufgegessen]
   aux: [haben]
   sep: true
@@ -3301,7 +4162,13 @@
   - [fallen auf]
   - [fallt auf]
   - [fallen auf]
-  past: [fiel auf]
+  past:
+  - [fiel auf]
+  - [fielst auf]
+  - [fiel auf]
+  - [fielen auf]
+  - [fielt auf]
+  - [fielen auf]
   pp: [aufgefallen]
   aux: [sein]
   sep: true
@@ -3324,7 +4191,13 @@
   - [fassen auf]
   - [fasst auf]
   - [fassen auf]
-  past: [fasste auf]
+  past:
+  - [fasste auf]
+  - [fasstest auf]
+  - [fasste auf]
+  - [fassten auf]
+  - [fasstet auf]
+  - [fassten auf]
   pp: [aufgefasst]
   aux: [haben]
   sep: true
@@ -3347,7 +4220,13 @@
   - [fordern auf]
   - [fordert auf]
   - [fordern auf]
-  past: [forderte auf]
+  past:
+  - [forderte auf]
+  - [fordertest auf]
+  - [forderte auf]
+  - [forderten auf]
+  - [fordertet auf]
+  - [forderten auf]
   pp: [aufgefordert]
   aux: [haben]
   sep: true
@@ -3370,7 +4249,13 @@
   - [frischen auf]
   - [frischt auf]
   - [frischen auf]
-  past: [frischte auf]
+  past:
+  - [frischte auf]
+  - [frischtest auf]
+  - [frischte auf]
+  - [frischten auf]
+  - [frischtet auf]
+  - [frischten auf]
   pp: [aufgefrischt]
   aux: [haben, sein]
   sep: true
@@ -3393,7 +4278,13 @@
   - [führen auf]
   - [führt auf]
   - [führen auf]
-  past: [führte auf]
+  past:
+  - [führte auf]
+  - [führtest auf]
+  - [führte auf]
+  - [führten auf]
+  - [führtet auf]
+  - [führten auf]
   pp: [aufgeführt]
   aux: [haben]
   sep: true
@@ -3416,7 +4307,13 @@
   - [füllen auf]
   - [füllt auf]
   - [füllen auf]
-  past: [füllte auf]
+  past:
+  - [füllte auf]
+  - [fülltest auf]
+  - [füllte auf]
+  - [füllten auf]
+  - [fülltet auf]
+  - [füllten auf]
   pp: [aufgefüllt]
   aux: [haben]
   sep: true
@@ -3439,7 +4336,13 @@
   - [geben auf]
   - [gebt auf]
   - [geben auf]
-  past: [gab auf]
+  past:
+  - [gab auf]
+  - [gabst auf]
+  - [gab auf]
+  - [gaben auf]
+  - [gabt auf]
+  - [gaben auf]
   pp: [aufgegeben]
   aux: [haben]
   sep: true
@@ -3462,7 +4365,13 @@
   - [gehen auf]
   - [geht auf]
   - [gehen auf]
-  past: [ging auf]
+  past:
+  - [ging auf]
+  - [gingst auf]
+  - [ging auf]
+  - [gingen auf]
+  - [gingt auf]
+  - [gingen auf]
   pp: [aufgegangen]
   aux: [sein]
   sep: true
@@ -3485,7 +4394,13 @@
   - [haben auf]
   - [habt auf]
   - [haben auf]
-  past: [hatte auf]
+  past:
+  - [hatte auf]
+  - [hattest auf]
+  - [hatte auf]
+  - [hatten auf]
+  - [hattet auf]
+  - [hatten auf]
   pp: [aufgehabt]
   aux: [haben]
   sep: true
@@ -3508,7 +4423,13 @@
   - [halten auf]
   - [haltet auf]
   - [halten auf]
-  past: [hielt auf]
+  past:
+  - [hielt auf]
+  - [hieltest auf, hieltst auf]
+  - [hielt auf]
+  - [hielten auf]
+  - [hieltet auf]
+  - [hielten auf]
   pp: [aufgehalten]
   aux: [haben]
   sep: true
@@ -3531,7 +4452,13 @@
   - [heben auf]
   - [hebt auf]
   - [heben auf]
-  past: [hob auf]
+  past:
+  - [hob auf, hub auf]
+  - [hobst auf, hubst auf]
+  - [hob auf]
+  - [hoben auf, huben auf]
+  - [hobt auf, hubt auf]
+  - [hoben auf, huben auf]
   pp: [aufgehoben]
   aux: [haben]
   sep: true
@@ -3554,7 +4481,13 @@
   - [heitern auf]
   - [heitert auf]
   - [heitern auf]
-  past: [heiterte auf]
+  past:
+  - [heiterte auf]
+  - [heitertest auf]
+  - [heiterte auf]
+  - [heiterten auf]
+  - [heitertet auf]
+  - [heiterten auf]
   pp: [aufgeheitert]
   aux: [haben]
   sep: true
@@ -3577,7 +4510,13 @@
   - [hängen auf]
   - [hängt auf]
   - [hängen auf]
-  past: [hängte auf, hing auf]
+  past:
+  - [hängte auf]
+  - [hängtest auf]
+  - [hängte auf, hing auf]
+  - [hängten auf]
+  - [hängtet auf]
+  - [hängten auf]
   pp: [aufgehängt, aufgehangen]
   aux: [haben]
   sep: true
@@ -3600,7 +4539,13 @@
   - [hören auf]
   - [hört auf]
   - [hören auf]
-  past: [hörte auf]
+  past:
+  - [hörte auf]
+  - [hörtest auf]
+  - [hörte auf]
+  - [hörten auf]
+  - [hörtet auf]
+  - [hörten auf]
   pp: [aufgehört]
   aux: [haben]
   sep: true
@@ -3623,7 +4568,13 @@
   - [klären auf]
   - [klärt auf]
   - [klären auf]
-  past: [klärte auf]
+  past:
+  - [klärte auf]
+  - [klärtest auf]
+  - [klärte auf]
+  - [klärten auf]
+  - [klärtet auf]
+  - [klärten auf]
   pp: [aufgeklärt]
   aux: [haben]
   sep: true
@@ -3646,7 +4597,13 @@
   - [kommen auf]
   - [kommt auf]
   - [kommen auf]
-  past: [kam auf]
+  past:
+  - [kam auf]
+  - [kamst auf]
+  - [kam auf]
+  - [kamen auf]
+  - [kamt auf]
+  - [kamen auf]
   pp: [aufgekommen]
   aux: [sein]
   sep: true
@@ -3669,7 +4626,13 @@
   - [laden auf]
   - [ladet auf]
   - [laden auf]
-  past: [lud auf]
+  past:
+  - [lud auf]
+  - [ludest auf, ludst auf]
+  - [lud auf]
+  - [luden auf]
+  - [ludet auf]
+  - [luden auf]
   pp: [aufgeladen]
   aux: [haben]
   sep: true
@@ -3692,7 +4655,13 @@
   - [legen auf]
   - [legt auf]
   - [legen auf]
-  past: [legte auf]
+  past:
+  - [legte auf]
+  - [legtest auf]
+  - [legte auf]
+  - [legten auf]
+  - [legtet auf]
+  - [legten auf]
   pp: [aufgelegt]
   aux: [haben]
   sep: true
@@ -3715,7 +4684,13 @@
   - [lösen auf]
   - [löst auf]
   - [lösen auf]
-  past: [löste auf]
+  past:
+  - [löste auf]
+  - [löstest auf]
+  - [löste auf]
+  - [lösten auf]
+  - [löstet auf]
+  - [lösten auf]
   pp: [aufgelöst]
   aux: [haben]
   sep: true
@@ -3738,7 +4713,13 @@
   - [machen auf]
   - [macht auf]
   - [machen auf]
-  past: [machte auf]
+  past:
+  - [machte auf]
+  - [machtest auf]
+  - [machte auf]
+  - [machten auf]
+  - [machtet auf]
+  - [machten auf]
   pp: [aufgemacht]
   aux: [haben]
   sep: true
@@ -3761,7 +4742,13 @@
   - [muntern auf]
   - [muntert auf]
   - [muntern auf]
-  past: [munterte auf]
+  past:
+  - [munterte auf]
+  - [muntertest auf]
+  - [munterte auf]
+  - [munterten auf]
+  - [muntertet auf]
+  - [munterten auf]
   pp: [aufgemuntert]
   aux: [haben]
   sep: true
@@ -3784,7 +4771,13 @@
   - [nehmen auf]
   - [nehmt auf]
   - [nehmen auf]
-  past: [nahm auf]
+  past:
+  - [nahm auf]
+  - [nahmst auf]
+  - [nahm auf]
+  - [nahmen auf]
+  - [nahmt auf]
+  - [nahmen auf]
   pp: [aufgenommen]
   aux: [haben]
   sep: true
@@ -3807,7 +4800,13 @@
   - [passen auf]
   - [passt auf]
   - [passen auf]
-  past: [passte auf]
+  past:
+  - [passte auf]
+  - [passtest auf]
+  - [passte auf]
+  - [passten auf]
+  - [passtet auf]
+  - [passten auf]
   pp: [aufgepasst]
   aux: [haben]
   sep: true
@@ -3830,7 +4829,13 @@
   - [pumpen auf]
   - [pumpt auf]
   - [pumpen auf]
-  past: [pumpte auf]
+  past:
+  - [pumpte auf]
+  - [pumptest auf]
+  - [pumpte auf]
+  - [pumpten auf]
+  - [pumptet auf]
+  - [pumpten auf]
   pp: [aufgepumpt]
   aux: [haben]
   sep: true
@@ -3853,7 +4858,13 @@
   - [regen auf]
   - [regt auf]
   - [regen auf]
-  past: [regte auf]
+  past:
+  - [regte auf]
+  - [regtest auf]
+  - [regte auf]
+  - [regten auf]
+  - [regtet auf]
+  - [regten auf]
   pp: [aufgeregt]
   aux: [haben]
   sep: true
@@ -3876,7 +4887,13 @@
   - [rufen auf]
   - [ruft auf]
   - [rufen auf]
-  past: [rief auf]
+  past:
+  - [rief auf]
+  - [riefst auf]
+  - [rief auf]
+  - [riefen auf]
+  - [rieft auf]
+  - [riefen auf]
   pp: [aufgerufen]
   aux: [haben]
   sep: true
@@ -3899,7 +4916,13 @@
   - [runden auf]
   - [rundet auf]
   - [runden auf]
-  past: [rundete auf]
+  past:
+  - [rundete auf]
+  - [rundetest auf]
+  - [rundete auf]
+  - [rundeten auf]
+  - [rundetet auf]
+  - [rundeten auf]
   pp: [aufgerundet]
   aux: [haben]
   sep: true
@@ -3922,7 +4945,13 @@
   - [räumen auf]
   - [räumt auf]
   - [räumen auf]
-  past: [räumte auf]
+  past:
+  - [räumte auf]
+  - [räumtest auf]
+  - [räumte auf]
+  - [räumten auf]
+  - [räumtet auf]
+  - [räumten auf]
   pp: [aufgeräumt]
   aux: [haben]
   sep: true
@@ -3945,7 +4974,13 @@
   - [sagen auf]
   - [sagt auf]
   - [sagen auf]
-  past: [sagte auf]
+  past:
+  - [sagte auf]
+  - [sagtest auf]
+  - [sagte auf]
+  - [sagten auf]
+  - [sagtet auf]
+  - [sagten auf]
   pp: [aufgesagt]
   aux: [haben]
   sep: true
@@ -3968,7 +5003,13 @@
   - [schieben auf]
   - [schiebt auf]
   - [schieben auf]
-  past: [schob auf]
+  past:
+  - [schob auf]
+  - [schobst auf]
+  - [schob auf]
+  - [schoben auf]
+  - [schobt auf]
+  - [schoben auf]
   pp: [aufgeschoben]
   aux: [haben]
   sep: true
@@ -3991,7 +5032,13 @@
   - [schlagen auf]
   - [schlagt auf]
   - [schlagen auf]
-  past: [schlug auf]
+  past:
+  - [schlug auf]
+  - [schlugst auf]
+  - [schlug auf]
+  - [schlugen auf]
+  - [schlugt auf]
+  - [schlugen auf]
   pp: [aufgeschlagen]
   aux: [haben, sein]
   sep: true
@@ -4014,7 +5061,13 @@
   - [schließen auf]
   - [schließt auf]
   - [schließen auf]
-  past: [schloss auf]
+  past:
+  - [schloss auf]
+  - [schlossest auf, schlosst auf]
+  - [schloss auf]
+  - [schlossen auf]
+  - [schlosst auf]
+  - [schlossen auf]
   pp: [aufgeschlossen]
   aux: [haben]
   sep: true
@@ -4037,7 +5090,13 @@
   - [schreiben auf]
   - [schreibt auf]
   - [schreiben auf]
-  past: [schrieb auf]
+  past:
+  - [schrieb auf]
+  - [schriebst auf]
+  - [schrieb auf]
+  - [schrieben auf]
+  - [schriebt auf]
+  - [schrieben auf]
   pp: [aufgeschrieben]
   aux: [haben]
   sep: true
@@ -4060,7 +5119,13 @@
   - [setzen auf]
   - [setzt auf]
   - [setzen auf]
-  past: [setzte auf]
+  past:
+  - [setzte auf]
+  - [setztest auf]
+  - [setzte auf]
+  - [setzten auf]
+  - [setztet auf]
+  - [setzten auf]
   pp: [aufgesetzt]
   aux: [haben]
   sep: true
@@ -4083,7 +5148,13 @@
   - [springen auf]
   - [springt auf]
   - [springen auf]
-  past: [sprang auf]
+  past:
+  - [sprang auf]
+  - [sprangst auf]
+  - [sprang auf]
+  - [sprangen auf]
+  - [sprangt auf]
+  - [sprangen auf]
   pp: [aufgesprungen]
   aux: [sein]
   sep: true
@@ -4106,7 +5177,13 @@
   - [stehen auf]
   - [steht auf]
   - [stehen auf]
-  past: [stand auf]
+  past:
+  - [stand auf]
+  - [standest auf, standst auf]
+  - [stand auf]
+  - [standen auf]
+  - [standet auf]
+  - [standen auf]
   pp: [aufgestanden]
   aux: [sein, haben]
   sep: true
@@ -4129,7 +5206,13 @@
   - [steigen auf]
   - [steigt auf]
   - [steigen auf]
-  past: [stieg auf]
+  past:
+  - [stieg auf]
+  - [stiegst auf]
+  - [stieg auf]
+  - [stiegen auf]
+  - [stiegt auf]
+  - [stiegen auf]
   pp: [aufgestiegen]
   aux: [sein]
   sep: true
@@ -4152,7 +5235,13 @@
   - [stellen auf]
   - [stellt auf]
   - [stellen auf]
-  past: [stellte auf]
+  past:
+  - [stellte auf]
+  - [stelltest auf]
+  - [stellte auf]
+  - [stellten auf]
+  - [stelltet auf]
+  - [stellten auf]
   pp: [aufgestellt]
   aux: [haben]
   sep: true
@@ -4175,7 +5264,13 @@
   - [suchen auf]
   - [sucht auf]
   - [suchen auf]
-  past: [suchte auf]
+  past:
+  - [suchte auf]
+  - [suchtest auf]
+  - [suchte auf]
+  - [suchten auf]
+  - [suchtet auf]
+  - [suchten auf]
   pp: [aufgesucht]
   aux: [haben]
   sep: true
@@ -4198,7 +5293,13 @@
   - [tanken auf]
   - [tankt auf]
   - [tanken auf]
-  past: [tankte auf]
+  past:
+  - [tankte auf]
+  - [tanktest auf]
+  - [tankte auf]
+  - [tankten auf]
+  - [tanktet auf]
+  - [tankten auf]
   pp: [aufgetankt]
   aux: [haben]
   sep: true
@@ -4221,7 +5322,13 @@
   - [tauchen auf]
   - [taucht auf]
   - [tauchen auf]
-  past: [tauchte auf]
+  past:
+  - [tauchte auf]
+  - [tauchtest auf]
+  - [tauchte auf]
+  - [tauchten auf]
+  - [tauchtet auf]
+  - [tauchten auf]
   pp: [aufgetaucht]
   aux: [sein]
   sep: true
@@ -4244,7 +5351,13 @@
   - [teilen auf]
   - [teilt auf]
   - [teilen auf]
-  past: [teilte auf]
+  past:
+  - [teilte auf]
+  - [teiltest auf]
+  - [teilte auf]
+  - [teilten auf]
+  - [teiltet auf]
+  - [teilten auf]
   pp: [aufgeteilt]
   aux: [haben]
   sep: true
@@ -4267,7 +5380,13 @@
   - [tragen auf]
   - [tragt auf]
   - [tragen auf]
-  past: [trug auf]
+  past:
+  - [trug auf]
+  - [trugst auf]
+  - [trug auf]
+  - [trugen auf]
+  - [trugt auf]
+  - [trugen auf]
   pp: [aufgetragen]
   aux: [haben]
   sep: true
@@ -4290,7 +5409,13 @@
   - [treten auf]
   - [tretet auf]
   - [treten auf]
-  past: [trat auf]
+  past:
+  - [trat auf]
+  - [tratest auf, tratst auf]
+  - [trat auf]
+  - [traten auf]
+  - [tratet auf]
+  - [traten auf]
   pp: [aufgetreten]
   aux: [sein, haben]
   sep: true
@@ -4313,7 +5438,13 @@
   - [wachen auf]
   - [wacht auf]
   - [wachen auf]
-  past: [wachte auf]
+  past:
+  - [wachte auf]
+  - [wachtest auf]
+  - [wachte auf]
+  - [wachten auf]
+  - [wachtet auf]
+  - [wachten auf]
   pp: [aufgewacht]
   aux: [sein]
   sep: true
@@ -4336,7 +5467,13 @@
   - [wachsen auf]
   - [wachst auf]
   - [wachsen auf]
-  past: [wuchs auf]
+  past:
+  - [wuchs auf]
+  - [wuchst auf, wuchsest auf]
+  - [wuchs auf]
+  - [wuchsen auf]
+  - [wuchst auf]
+  - [wuchsen auf]
   pp: [aufgewachsen]
   aux: [sein]
   sep: true
@@ -4359,7 +5496,13 @@
   - [wecken auf]
   - [weckt auf]
   - [wecken auf]
-  past: [weckte auf]
+  past:
+  - [weckte auf]
+  - [wecktest auf]
+  - [weckte auf]
+  - [weckten auf]
+  - [wecktet auf]
+  - [weckten auf]
   pp: [aufgeweckt]
   aux: [haben]
   sep: true
@@ -4382,7 +5525,13 @@
   - [wärmen auf]
   - [wärmt auf]
   - [wärmen auf]
-  past: [wärmte auf]
+  past:
+  - [wärmte auf]
+  - [wärmtest auf]
+  - [wärmte auf]
+  - [wärmten auf]
+  - [wärmtet auf]
+  - [wärmten auf]
   pp: [aufgewärmt]
   aux: [haben]
   sep: true
@@ -4405,7 +5554,13 @@
   - [ziehen auf]
   - [zieht auf]
   - [ziehen auf]
-  past: [zog auf]
+  past:
+  - [zog auf]
+  - [zogst auf]
+  - [zog auf]
+  - [zogen auf]
+  - [zogt auf]
+  - [zogen auf]
   pp: [aufgezogen]
   aux: [haben, sein]
   sep: true
@@ -4428,7 +5583,13 @@
   - [brechen aus]
   - [brecht aus]
   - [brechen aus]
-  past: [brach aus]
+  past:
+  - [brach aus]
+  - [brachst aus]
+  - [brach aus]
+  - [brachen aus]
+  - [bracht aus]
+  - [brachen aus]
   pp: [ausgebrochen]
   aux: [sein, haben]
   sep: true
@@ -4451,7 +5612,13 @@
   - [breiten aus]
   - [breitet aus]
   - [breiten aus]
-  past: [breitete aus]
+  past:
+  - [breitete aus]
+  - [breitetest aus]
+  - [breitete aus]
+  - [breiteten aus]
+  - [breitetet aus]
+  - [breiteten aus]
   pp: [ausgebreitet]
   aux: [haben]
   sep: true
@@ -4474,7 +5641,13 @@
   - [denken aus]
   - [denkt aus]
   - [denken aus]
-  past: [dachte aus]
+  past:
+  - [dachte aus]
+  - [dachtest aus]
+  - [dachte aus]
+  - [dachten aus]
+  - [dachtet aus]
+  - [dachten aus]
   pp: [ausgedacht]
   aux: [haben]
   sep: true
@@ -4497,7 +5670,13 @@
   - [drucken aus]
   - [druckt aus]
   - [drucken aus]
-  past: [druckte aus]
+  past:
+  - [druckte aus]
+  - [drucktest aus]
+  - [druckte aus]
+  - [druckten aus]
+  - [drucktet aus]
+  - [druckten aus]
   pp: [ausgedruckt]
   aux: [haben]
   sep: true
@@ -4520,7 +5699,13 @@
   - [drücken aus]
   - [drückt aus]
   - [drücken aus]
-  past: [drückte aus]
+  past:
+  - [drückte aus]
+  - [drücktest aus]
+  - [drückte aus]
+  - [drückten aus]
+  - [drücktet aus]
+  - [drückten aus]
   pp: [ausgedrückt]
   aux: [haben]
   sep: true
@@ -4543,7 +5728,13 @@
   - [halten auseinander]
   - [haltet auseinander]
   - [halten auseinander]
-  past: [hielt auseinander]
+  past:
+  - [hielt auseinander]
+  - [hieltest auseinander, hieltst auseinander]
+  - [hielt auseinander]
+  - [hielten auseinander]
+  - [hieltet auseinander]
+  - [hielten auseinander]
   pp: [auseinandergehalten]
   aux: [haben]
   sep: true
@@ -4566,7 +5757,13 @@
   - [fallen aus]
   - [fallt aus]
   - [fallen aus]
-  past: [fiel aus]
+  past:
+  - [fiel aus]
+  - [fielst aus]
+  - [fiel aus]
+  - [fielen aus]
+  - [fielt aus]
+  - [fielen aus]
   pp: [ausgefallen]
   aux: [sein]
   sep: true
@@ -4589,7 +5786,13 @@
   - [führen aus]
   - [führt aus]
   - [führen aus]
-  past: [führte aus]
+  past:
+  - [führte aus]
+  - [führtest aus]
+  - [führte aus]
+  - [führten aus]
+  - [führtet aus]
+  - [führten aus]
   pp: [ausgeführt]
   aux: [haben]
   sep: true
@@ -4612,7 +5815,13 @@
   - [füllen aus]
   - [füllt aus]
   - [füllen aus]
-  past: [füllte aus]
+  past:
+  - [füllte aus]
+  - [fülltest aus]
+  - [füllte aus]
+  - [füllten aus]
+  - [fülltet aus]
+  - [füllten aus]
   pp: [ausgefüllt]
   aux: [haben]
   sep: true
@@ -4635,7 +5844,13 @@
   - [geben aus]
   - [gebt aus]
   - [geben aus]
-  past: [gab aus]
+  past:
+  - [gab aus]
+  - [gabst aus]
+  - [gab aus]
+  - [gaben aus]
+  - [gabt aus]
+  - [gaben aus]
   pp: [ausgegeben]
   aux: [haben]
   sep: true
@@ -4658,7 +5873,13 @@
   - [gehen aus]
   - [geht aus]
   - [gehen aus]
-  past: [ging aus]
+  past:
+  - [ging aus]
+  - [gingst aus]
+  - [ging aus]
+  - [gingen aus]
+  - [gingt aus]
+  - [gingen aus]
   pp: [ausgegangen]
   aux: [sein]
   sep: true
@@ -4681,7 +5902,13 @@
   - [halten aus]
   - [haltet aus]
   - [halten aus]
-  past: [hielt aus]
+  past:
+  - [hielt aus]
+  - [hieltest aus, hieltst aus]
+  - [hielt aus]
+  - [hielten aus]
+  - [hieltet aus]
+  - [hielten aus]
   pp: [ausgehalten]
   aux: [haben]
   sep: true
@@ -4704,7 +5931,13 @@
   - [kennen aus]
   - [kennt aus]
   - [kennen aus]
-  past: [kannte aus]
+  past:
+  - [kannte aus]
+  - [kanntest aus]
+  - [kannte aus]
+  - [kannten aus]
+  - [kanntet aus]
+  - [kannten aus]
   pp: [ausgekannt]
   aux: [haben]
   sep: true
@@ -4727,7 +5960,13 @@
   - [kommen aus]
   - [kommt aus]
   - [kommen aus]
-  past: [kam aus]
+  past:
+  - [kam aus]
+  - [kamst aus]
+  - [kam aus]
+  - [kamen aus]
+  - [kamt aus]
+  - [kamen aus]
   pp: [ausgekommen]
   aux: [sein]
   sep: true
@@ -4750,7 +5989,13 @@
   - [lachen aus]
   - [lacht aus]
   - [lachen aus]
-  past: [lachte aus]
+  past:
+  - [lachte aus]
+  - [lachtest aus]
+  - [lachte aus]
+  - [lachten aus]
+  - [lachtet aus]
+  - [lachten aus]
   pp: [ausgelacht]
   aux: [haben]
   sep: true
@@ -4773,7 +6018,13 @@
   - [lassen aus]
   - [lasst aus]
   - [lassen aus]
-  past: [ließ aus]
+  past:
+  - [ließ aus]
+  - [ließt aus, ließest aus]
+  - [ließ aus]
+  - [ließen aus]
+  - [ließt aus]
+  - [ließen aus]
   pp: [ausgelassen]
   aux: [haben]
   sep: true
@@ -4796,7 +6047,13 @@
   - [laufen aus]
   - [lauft aus]
   - [laufen aus]
-  past: [lief aus]
+  past:
+  - [lief aus]
+  - [liefst aus]
+  - [lief aus]
+  - [liefen aus]
+  - [lieft aus]
+  - [liefen aus]
   pp: [ausgelaufen]
   aux: [sein]
   sep: true
@@ -4819,7 +6076,13 @@
   - [leihen aus]
   - [leiht aus]
   - [leihen aus]
-  past: [lieh aus]
+  past:
+  - [lieh aus]
+  - [liehst aus]
+  - [lieh aus]
+  - [liehen aus]
+  - [lieht aus]
+  - [liehen aus]
   pp: [ausgeliehen]
   aux: [haben]
   sep: true
@@ -4842,7 +6105,13 @@
   - [lösen aus]
   - [löst aus]
   - [lösen aus]
-  past: [löste aus]
+  past:
+  - [löste aus]
+  - [löstest aus]
+  - [löste aus]
+  - [lösten aus]
+  - [löstet aus]
+  - [lösten aus]
   pp: [ausgelöst]
   aux: [haben]
   sep: true
@@ -4865,7 +6134,13 @@
   - [machen aus]
   - [macht aus]
   - [machen aus]
-  past: [machte aus]
+  past:
+  - [machte aus]
+  - [machtest aus]
+  - [machte aus]
+  - [machten aus]
+  - [machtet aus]
+  - [machten aus]
   pp: [ausgemacht]
   aux: [haben]
   sep: true
@@ -4888,7 +6163,13 @@
   - [nutzen aus]
   - [nutzt aus]
   - [nutzen aus]
-  past: [nutzte aus]
+  past:
+  - [nutzte aus]
+  - [nutztest aus]
+  - [nutzte aus]
+  - [nutzten aus]
+  - [nutztet aus]
+  - [nutzten aus]
   pp: [ausgenutzt]
   aux: [haben]
   sep: true
@@ -4911,7 +6192,13 @@
   - [packen aus]
   - [packt aus]
   - [packen aus]
-  past: [packte aus]
+  past:
+  - [packte aus]
+  - [packtest aus]
+  - [packte aus]
+  - [packten aus]
+  - [packtet aus]
+  - [packten aus]
   pp: [ausgepackt]
   aux: [haben]
   sep: true
@@ -4934,7 +6221,13 @@
   - [probieren aus]
   - [probiert aus]
   - [probieren aus]
-  past: [probierte aus]
+  past:
+  - [probierte aus]
+  - [probiertest aus]
+  - [probierte aus]
+  - [probierten aus]
+  - [probiertet aus]
+  - [probierten aus]
   pp: [ausprobiert]
   aux: [haben]
   sep: true
@@ -4957,7 +6250,13 @@
   - [rauben aus]
   - [raubt aus]
   - [rauben aus]
-  past: [raubte aus]
+  past:
+  - [raubte aus]
+  - [raubtest aus]
+  - [raubte aus]
+  - [raubten aus]
+  - [raubtet aus]
+  - [raubten aus]
   pp: [ausgeraubt]
   aux: [haben]
   sep: true
@@ -4980,7 +6279,13 @@
   - [reden aus]
   - [redet aus]
   - [reden aus]
-  past: [redete aus]
+  past:
+  - [redete aus]
+  - [redetest aus]
+  - [redete aus]
+  - [redeten aus]
+  - [redetet aus]
+  - [redeten aus]
   pp: [ausgeredet]
   aux: [haben]
   sep: true
@@ -5003,7 +6308,13 @@
   - [reichen aus]
   - [reicht aus]
   - [reichen aus]
-  past: [reichte aus]
+  past:
+  - [reichte aus]
+  - [reichtest aus]
+  - [reichte aus]
+  - [reichten aus]
+  - [reichtet aus]
+  - [reichten aus]
   pp: [ausgereicht]
   aux: [haben]
   sep: true
@@ -5026,7 +6337,13 @@
   - [reisen aus]
   - [reist aus]
   - [reisen aus]
-  past: [reiste aus]
+  past:
+  - [reiste aus]
+  - [reistest aus]
+  - [reiste aus]
+  - [reisten aus]
+  - [reistet aus]
+  - [reisten aus]
   pp: [ausgereist]
   aux: [sein]
   sep: true
@@ -5049,7 +6366,13 @@
   - [richten aus]
   - [richtet aus]
   - [richten aus]
-  past: [richtete aus]
+  past:
+  - [richtete aus]
+  - [richtetest aus]
+  - [richtete aus]
+  - [richteten aus]
+  - [richtetet aus]
+  - [richteten aus]
   pp: [ausgerichtet]
   aux: [haben]
   sep: true
@@ -5072,7 +6395,13 @@
   - [ruhen aus]
   - [ruht aus]
   - [ruhen aus]
-  past: [ruhte aus]
+  past:
+  - [ruhte aus]
+  - [ruhtest aus]
+  - [ruhte aus]
+  - [ruhten aus]
+  - [ruhtet aus]
+  - [ruhten aus]
   pp: [ausgeruht]
   aux: [haben]
   sep: true
@@ -5095,7 +6424,13 @@
   - [rutschen aus]
   - [rutscht aus]
   - [rutschen aus]
-  past: [rutschte aus]
+  past:
+  - [rutschte aus]
+  - [rutschtest aus]
+  - [rutschte aus]
+  - [rutschten aus]
+  - [rutschtet aus]
+  - [rutschten aus]
   pp: [ausgerutscht]
   aux: [sein]
   sep: true
@@ -5118,7 +6453,13 @@
   - [sagen aus]
   - [sagt aus]
   - [sagen aus]
-  past: [sagte aus]
+  past:
+  - [sagte aus]
+  - [sagtest aus]
+  - [sagte aus]
+  - [sagten aus]
+  - [sagtet aus]
+  - [sagten aus]
   pp: [ausgesagt]
   aux: [haben]
   sep: true
@@ -5141,7 +6482,13 @@
   - [schalten aus]
   - [schaltet aus]
   - [schalten aus]
-  past: [schaltete aus]
+  past:
+  - [schaltete aus]
+  - [schaltetest aus]
+  - [schaltete aus]
+  - [schalteten aus]
+  - [schaltetet aus]
+  - [schalteten aus]
   pp: [ausgeschaltet]
   aux: [haben]
   sep: true
@@ -5164,7 +6511,13 @@
   - [schauen aus]
   - [schaut aus]
   - [schauen aus]
-  past: [schaute aus]
+  past:
+  - [schaute aus]
+  - [schautest aus]
+  - [schaute aus]
+  - [schauten aus]
+  - [schautet aus]
+  - [schauten aus]
   pp: [ausgeschaut]
   aux: [haben]
   sep: true
@@ -5187,7 +6540,13 @@
   - [schimpfen aus]
   - [schimpft aus]
   - [schimpfen aus]
-  past: [schimpfte aus]
+  past:
+  - [schimpfte aus]
+  - [schimpftest aus]
+  - [schimpfte aus]
+  - [schimpften aus]
+  - [schimpftet aus]
+  - [schimpften aus]
   pp: [ausgeschimpft]
   aux: [haben]
   sep: true
@@ -5210,7 +6569,13 @@
   - [schlafen aus]
   - [schlaft aus]
   - [schlafen aus]
-  past: [schlief aus]
+  past:
+  - [schlief aus]
+  - [schliefst aus]
+  - [schlief aus]
+  - [schliefen aus]
+  - [schlieft aus]
+  - [schliefen aus]
   pp: [ausgeschlafen]
   aux: [haben]
   sep: true
@@ -5233,7 +6598,13 @@
   - [schlagen aus]
   - [schlagt aus]
   - [schlagen aus]
-  past: [schlug aus]
+  past:
+  - [schlug aus]
+  - [schlugst aus]
+  - [schlug aus]
+  - [schlugen aus]
+  - [schlugt aus]
+  - [schlugen aus]
   pp: [ausgeschlagen]
   aux: [haben, sein]
   sep: true
@@ -5256,7 +6627,13 @@
   - [schließen aus]
   - [schließt aus]
   - [schließen aus]
-  past: [schloss aus]
+  past:
+  - [schloss aus]
+  - [schlossest aus, schlosst aus]
+  - [schloss aus]
+  - [schlossen aus]
+  - [schlosst aus]
+  - [schlossen aus]
   pp: [ausgeschlossen]
   aux: [haben]
   sep: true
@@ -5279,7 +6656,13 @@
   - [sehen aus]
   - [seht aus]
   - [sehen aus]
-  past: [sah aus]
+  past:
+  - [sah aus]
+  - [sahst aus]
+  - [sah aus]
+  - [sahen aus]
+  - [saht aus]
+  - [sahen aus]
   pp: [ausgesehen]
   aux: [haben]
   sep: true
@@ -5302,7 +6685,13 @@
   - [setzen aus]
   - [setzt aus]
   - [setzen aus]
-  past: [setzte aus]
+  past:
+  - [setzte aus]
+  - [setztest aus]
+  - [setzte aus]
+  - [setzten aus]
+  - [setztet aus]
+  - [setzten aus]
   pp: [ausgesetzt]
   aux: [haben]
   sep: true
@@ -5325,7 +6714,13 @@
   - [sprechen aus]
   - [sprecht aus]
   - [sprechen aus]
-  past: [sprach aus]
+  past:
+  - [sprach aus]
+  - [sprachst aus]
+  - [sprach aus]
+  - [sprachen aus]
+  - [spracht aus]
+  - [sprachen aus]
   pp: [ausgesprochen]
   aux: [haben]
   sep: true
@@ -5348,7 +6743,13 @@
   - [statten aus]
   - [stattet aus]
   - [statten aus]
-  past: [stattete aus]
+  past:
+  - [stattete aus]
+  - [stattetest aus]
+  - [stattete aus]
+  - [statteten aus]
+  - [stattetet aus]
+  - [statteten aus]
   pp: [ausgestattet]
   aux: [haben]
   sep: true
@@ -5371,7 +6772,13 @@
   - [stehen aus]
   - [steht aus]
   - [stehen aus]
-  past: [stand aus]
+  past:
+  - [stand aus]
+  - [standest aus, standst aus]
+  - [stand aus]
+  - [standen aus]
+  - [standet aus]
+  - [standen aus]
   pp: [ausgestanden]
   aux: [haben]
   sep: true
@@ -5394,7 +6801,13 @@
   - [steigen aus]
   - [steigt aus]
   - [steigen aus]
-  past: [stieg aus]
+  past:
+  - [stieg aus]
+  - [stiegst aus]
+  - [stieg aus]
+  - [stiegen aus]
+  - [stiegt aus]
+  - [stiegen aus]
   pp: [ausgestiegen]
   aux: [sein]
   sep: true
@@ -5417,7 +6830,13 @@
   - [stellen aus]
   - [stellt aus]
   - [stellen aus]
-  past: [stellte aus]
+  past:
+  - [stellte aus]
+  - [stelltest aus]
+  - [stellte aus]
+  - [stellten aus]
+  - [stelltet aus]
+  - [stellten aus]
   pp: [ausgestellt]
   aux: [haben]
   sep: true
@@ -5440,7 +6859,13 @@
   - [sterben aus]
   - [sterbt aus]
   - [sterben aus]
-  past: [starb aus]
+  past:
+  - [starb aus]
+  - [starbst aus]
+  - [starb aus]
+  - [starben aus]
+  - [starbt aus]
+  - [starben aus]
   pp: [ausgestorben]
   aux: [sein]
   sep: true
@@ -5463,7 +6888,13 @@
   - [strecken aus]
   - [streckt aus]
   - [strecken aus]
-  past: [streckte aus]
+  past:
+  - [streckte aus]
+  - [strecktest aus]
+  - [streckte aus]
+  - [streckten aus]
+  - [strecktet aus]
+  - [streckten aus]
   pp: [ausgestreckt]
   aux: [haben]
   sep: true
@@ -5486,7 +6917,13 @@
   - [suchen aus]
   - [sucht aus]
   - [suchen aus]
-  past: [suchte aus]
+  past:
+  - [suchte aus]
+  - [suchtest aus]
+  - [suchte aus]
+  - [suchten aus]
+  - [suchtet aus]
+  - [suchten aus]
   pp: [ausgesucht]
   aux: [haben]
   sep: true
@@ -5509,7 +6946,13 @@
   - [tauschen aus]
   - [tauscht aus]
   - [tauschen aus]
-  past: [tauschte aus]
+  past:
+  - [tauschte aus]
+  - [tauschtest aus]
+  - [tauschte aus]
+  - [tauschten aus]
+  - [tauschtet aus]
+  - [tauschten aus]
   pp: [ausgetauscht]
   aux: [haben]
   sep: true
@@ -5532,7 +6975,13 @@
   - [treten aus]
   - [tretet aus]
   - [treten aus]
-  past: [trat aus]
+  past:
+  - [trat aus]
+  - [tratest aus, tratst aus]
+  - [trat aus]
+  - [traten aus]
+  - [tratet aus]
+  - [traten aus]
   pp: [ausgetreten]
   aux: [sein, haben]
   sep: true
@@ -5555,7 +7004,13 @@
   - [trinken aus]
   - [trinkt aus]
   - [trinken aus]
-  past: [trank aus]
+  past:
+  - [trank aus]
+  - [trankst aus]
+  - [trank aus]
+  - [tranken aus]
+  - [trankt aus]
+  - [tranken aus]
   pp: [ausgetrunken]
   aux: [haben]
   sep: true
@@ -5578,7 +7033,13 @@
   - [verkaufen aus]
   - [verkauft aus]
   - [verkaufen aus]
-  past: [verkaufte aus]
+  past:
+  - [verkaufte aus]
+  - [verkauftest aus]
+  - [verkaufte aus]
+  - [verkauften aus]
+  - [verkauftet aus]
+  - [verkauften aus]
   pp: [ausverkauft]
   aux: [haben]
   sep: true
@@ -5601,7 +7062,13 @@
   - [wandern aus]
   - [wandert aus]
   - [wandern aus]
-  past: [wanderte aus]
+  past:
+  - [wanderte aus]
+  - [wandertest aus]
+  - [wanderte aus]
+  - [wanderten aus]
+  - [wandertet aus]
+  - [wanderten aus]
   pp: [ausgewandert]
   aux: [sein]
   sep: true
@@ -5624,7 +7091,13 @@
   - [wechseln aus]
   - [wechselt aus]
   - [wechseln aus]
-  past: [wechselte aus]
+  past:
+  - [wechselte aus]
+  - [wechseltest aus]
+  - [wechselte aus]
+  - [wechselten aus]
+  - [wechseltet aus]
+  - [wechselten aus]
   pp: [ausgewechselt]
   aux: [haben]
   sep: true
@@ -5647,7 +7120,13 @@
   - [weichen aus]
   - [weicht aus]
   - [weichen aus]
-  past: [wich aus]
+  past:
+  - [wich aus]
+  - [wichst aus]
+  - [wich aus]
+  - [wichen aus]
+  - [wicht aus]
+  - [wichen aus]
   pp: [ausgewichen]
   aux: [sein]
   sep: true
@@ -5670,7 +7149,13 @@
   - [wählen aus]
   - [wählt aus]
   - [wählen aus]
-  past: [wählte aus]
+  past:
+  - [wählte aus]
+  - [wähltest aus]
+  - [wählte aus]
+  - [wählten aus]
+  - [wähltet aus]
+  - [wählten aus]
   pp: [ausgewählt]
   aux: [haben]
   sep: true
@@ -5693,7 +7178,13 @@
   - [zahlen aus]
   - [zahlt aus]
   - [zahlen aus]
-  past: [zahlte aus]
+  past:
+  - [zahlte aus]
+  - [zahltest aus]
+  - [zahlte aus]
+  - [zahlten aus]
+  - [zahltet aus]
+  - [zahlten aus]
   pp: [ausgezahlt]
   aux: [haben]
   sep: true
@@ -5716,7 +7207,13 @@
   - [zeichnen aus]
   - [zeichnet aus]
   - [zeichnen aus]
-  past: [zeichnete aus]
+  past:
+  - [zeichnete aus]
+  - [zeichnetest aus]
+  - [zeichnete aus]
+  - [zeichneten aus]
+  - [zeichnetet aus]
+  - [zeichneten aus]
   pp: [ausgezeichnet]
   aux: [haben]
   sep: true
@@ -5739,7 +7236,13 @@
   - [ziehen aus]
   - [zieht aus]
   - [ziehen aus]
-  past: [zog aus]
+  past:
+  - [zog aus]
+  - [zogst aus]
+  - [zog aus]
+  - [zogen aus]
+  - [zogt aus]
+  - [zogen aus]
   pp: [ausgezogen]
   aux: [sein, haben]
   sep: true
@@ -5762,7 +7265,13 @@
   - [üben aus]
   - [übt aus]
   - [üben aus]
-  past: [übte aus]
+  past:
+  - [übte aus]
+  - [übtest aus]
+  - [übte aus]
+  - [übten aus]
+  - [übtet aus]
+  - [übten aus]
   pp: [ausgeübt]
   aux: [haben]
   sep: true
@@ -5785,7 +7294,13 @@
   - [ähneln]
   - [ähnelt]
   - [ähneln]
-  past: [ähnelte]
+  past:
+  - [ähnelte]
+  - [ähneltest]
+  - [ähnelte]
+  - [ähnelten]
+  - [ähneltet]
+  - [ähnelten]
   pp: [geähnelt]
   aux: [haben]
   sep: false
@@ -5808,7 +7323,13 @@
   - [ändern]
   - [ändert]
   - [ändern]
-  past: [änderte]
+  past:
+  - [änderte]
+  - [ändertest]
+  - [änderte]
+  - [änderten]
+  - [ändertet]
+  - [änderten]
   pp: [geändert]
   aux: [haben]
   sep: false
@@ -5831,7 +7352,13 @@
   - [ärgern]
   - [ärgert]
   - [ärgern]
-  past: [ärgerte]
+  past:
+  - [ärgerte]
+  - [ärgertest]
+  - [ärgerte]
+  - [ärgerten]
+  - [ärgertet]
+  - [ärgerten]
   pp: [geärgert]
   aux: [haben]
   sep: false
@@ -5854,7 +7381,13 @@
   - [äußern]
   - [äußert]
   - [äußern]
-  past: [äußerte]
+  past:
+  - [äußerte]
+  - [äußertest]
+  - [äußerte]
+  - [äußerten]
+  - [äußertet]
+  - [äußerten]
   pp: [geäußert]
   aux: [haben]
   sep: false

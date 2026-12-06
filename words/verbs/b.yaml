@@ -8,7 +8,13 @@
   - [backen]
   - [backt]
   - [backen]
-  past: [buk, backte]
+  past:
+  - [buk, backte]
+  - [bukst, backtest]
+  - [buk, backte]
+  - [buken, backten]
+  - [bukt, backtet]
+  - [buken, backten]
   pp: [gebacken]
   aux: [haben]
   sep: false
@@ -32,7 +38,13 @@
   - [backen]
   - [backt]
   - [backen]
-  past: [backte]
+  past:
+  - [buk, backte]
+  - [bukst, backtest]
+  - [backte]
+  - [buken, backten]
+  - [bukt, backtet]
+  - [buken, backten]
   pp: [gebacken, gebackt]
   aux: [haben]
   sep: false
@@ -55,7 +67,13 @@
   - [baden]
   - [badet]
   - [baden]
-  past: [badete]
+  past:
+  - [badete]
+  - [badetest]
+  - [badete]
+  - [badeten]
+  - [badetet]
+  - [badeten]
   pp: [gebadet]
   aux: [haben]
   sep: false
@@ -78,7 +96,13 @@
   - [basieren]
   - [basiert]
   - [basieren]
-  past: [basierte]
+  past:
+  - [basierte]
+  - [basiertest]
+  - [basierte]
+  - [basierten]
+  - [basiertet]
+  - [basierten]
   pp: [basiert]
   aux: [haben]
   sep: false
@@ -101,7 +125,13 @@
   - [basteln]
   - [bastelt]
   - [basteln]
-  past: [bastelte]
+  past:
+  - [bastelte]
+  - [basteltest]
+  - [bastelte]
+  - [bastelten]
+  - [basteltet]
+  - [bastelten]
   pp: [gebastelt]
   aux: [haben]
   sep: false
@@ -124,7 +154,13 @@
   - [bauen]
   - [baut]
   - [bauen]
-  past: [baute]
+  past:
+  - [baute]
+  - [bautest]
+  - [baute]
+  - [bauten]
+  - [bautet]
+  - [bauten]
   pp: [gebaut]
   aux: [haben]
   sep: false
@@ -147,7 +183,13 @@
   - [beabsichtigen]
   - [beabsichtigt]
   - [beabsichtigen]
-  past: [beabsichtigte]
+  past:
+  - [beabsichtigte]
+  - [beabsichtigtest]
+  - [beabsichtigte]
+  - [beabsichtigten]
+  - [beabsichtigtet]
+  - [beabsichtigten]
   pp: [beabsichtigt]
   aux: [haben]
   sep: false
@@ -170,7 +212,13 @@
   - [beachten]
   - [beachtet]
   - [beachten]
-  past: [beachtete]
+  past:
+  - [beachtete]
+  - [beachtetest]
+  - [beachtete]
+  - [beachteten]
+  - [beachtetet]
+  - [beachteten]
   pp: [beachtet]
   aux: [haben]
   sep: false
@@ -193,7 +241,13 @@
   - [beanstanden]
   - [beanstandet]
   - [beanstanden]
-  past: [beanstandete]
+  past:
+  - [beanstandete]
+  - [beanstandetest]
+  - [beanstandete]
+  - [beanstandeten]
+  - [beanstandetet]
+  - [beanstandeten]
   pp: [beanstandet]
   aux: [haben]
   sep: false
@@ -216,7 +270,13 @@
   - [beantragen]
   - [beantragt]
   - [beantragen]
-  past: [beantragte]
+  past:
+  - [beantragte]
+  - [beantragtest]
+  - [beantragte]
+  - [beantragten]
+  - [beantragtet]
+  - [beantragten]
   pp: [beantragt]
   aux: [haben]
   sep: false
@@ -239,7 +299,13 @@
   - [beantworten]
   - [beantwortet]
   - [beantworten]
-  past: [beantwortete]
+  past:
+  - [beantwortete]
+  - [beantwortetest]
+  - [beantwortete]
+  - [beantworteten]
+  - [beantwortetet]
+  - [beantworteten]
   pp: [beantwortet]
   aux: [haben]
   sep: false
@@ -262,7 +328,13 @@
   - [bearbeiten]
   - [bearbeitet]
   - [bearbeiten]
-  past: [bearbeitete]
+  past:
+  - [bearbeitete]
+  - [bearbeitetest]
+  - [bearbeitete]
+  - [bearbeiteten]
+  - [bearbeitetet]
+  - [bearbeiteten]
   pp: [bearbeitet]
   aux: [haben]
   sep: false
@@ -285,7 +357,13 @@
   - [bedanken]
   - [bedankt]
   - [bedanken]
-  past: [bedankte]
+  past:
+  - [bedankte]
+  - [bedanktest]
+  - [bedankte]
+  - [bedankten]
+  - [bedanktet]
+  - [bedankten]
   pp: [bedankt]
   aux: [haben]
   sep: false
@@ -308,7 +386,13 @@
   - [bedauern]
   - [bedauert]
   - [bedauern]
-  past: [bedauerte]
+  past:
+  - [bedauerte]
+  - [bedauertest]
+  - [bedauerte]
+  - [bedauerten]
+  - [bedauertet]
+  - [bedauerten]
   pp: [bedauert]
   aux: [haben]
   sep: false
@@ -331,7 +415,13 @@
   - [bedecken]
   - [bedeckt]
   - [bedecken]
-  past: [bedeckte]
+  past:
+  - [bedeckte]
+  - [bedecktest]
+  - [bedeckte]
+  - [bedeckten]
+  - [bedecktet]
+  - [bedeckten]
   pp: [bedeckt]
   aux: [haben]
   sep: false
@@ -354,7 +444,13 @@
   - [bedenken]
   - [bedenkt]
   - [bedenken]
-  past: [bedachte]
+  past:
+  - [bedachte]
+  - [bedachtest]
+  - [bedachte]
+  - [bedachten]
+  - [bedachtet]
+  - [bedachten]
   pp: [bedacht]
   aux: [haben]
   sep: false
@@ -377,7 +473,13 @@
   - [bedeuten]
   - [bedeutet]
   - [bedeuten]
-  past: [bedeutete]
+  past:
+  - [bedeutete]
+  - [bedeutetest]
+  - [bedeutete]
+  - [bedeuteten]
+  - [bedeutetet]
+  - [bedeuteten]
   pp: [bedeutet]
   aux: [haben]
   sep: false
@@ -400,7 +502,13 @@
   - [bedienen]
   - [bedient]
   - [bedienen]
-  past: [bediente]
+  past:
+  - [bediente]
+  - [bedientest]
+  - [bediente]
+  - [bedienten]
+  - [bedientet]
+  - [bedienten]
   pp: [bedient]
   aux: [haben]
   sep: false
@@ -423,7 +531,13 @@
   - [bedrohen]
   - [bedroht]
   - [bedrohen]
-  past: [bedrohte]
+  past:
+  - [bedrohte]
+  - [bedrohtest]
+  - [bedrohte]
+  - [bedrohten]
+  - [bedrohtet]
+  - [bedrohten]
   pp: [bedroht]
   aux: [haben]
   sep: false
@@ -446,7 +560,13 @@
   - [bedürfen]
   - [bedürft]
   - [bedürfen]
-  past: [bedurfte]
+  past:
+  - [bedurfte]
+  - [bedurftest]
+  - [bedurfte]
+  - [bedurften]
+  - [bedurftet]
+  - [bedurften]
   pp: [bedurft]
   aux: [haben]
   sep: false
@@ -469,7 +589,13 @@
   - [beeilen]
   - [beeilt]
   - [beeilen]
-  past: [beeilte]
+  past:
+  - [beeilte]
+  - [beeiltest]
+  - [beeilte]
+  - [beeilten]
+  - [beeiltet]
+  - [beeilten]
   pp: [beeilt]
   aux: [haben]
   sep: false
@@ -492,7 +618,13 @@
   - [beeindrucken]
   - [beeindruckt]
   - [beeindrucken]
-  past: [beeindruckte]
+  past:
+  - [beeindruckte]
+  - [beeindrucktest]
+  - [beeindruckte]
+  - [beeindruckten]
+  - [beeindrucktet]
+  - [beeindruckten]
   pp: [beeindruckt]
   aux: [haben]
   sep: false
@@ -515,7 +647,13 @@
   - [beeinflussen]
   - [beeinflusst]
   - [beeinflussen]
-  past: [beeinflusste]
+  past:
+  - [beeinflusste]
+  - [beeinflusstest]
+  - [beeinflusste]
+  - [beeinflussten]
+  - [beeinflusstet]
+  - [beeinflussten]
   pp: [beeinflusst]
   aux: [haben]
   sep: false
@@ -538,7 +676,13 @@
   - [beenden]
   - [beendet]
   - [beenden]
-  past: [beendete]
+  past:
+  - [beendete]
+  - [beendetest]
+  - [beendete]
+  - [beendeten]
+  - [beendetet]
+  - [beendeten]
   pp: [beendet]
   aux: [haben]
   sep: false
@@ -561,7 +705,13 @@
   - [befassen]
   - [befasst]
   - [befassen]
-  past: [befasste]
+  past:
+  - [befasste]
+  - [befasstest]
+  - [befasste]
+  - [befassten]
+  - [befasstet]
+  - [befassten]
   pp: [befasst]
   aux: [haben]
   sep: false
@@ -584,7 +734,13 @@
   - [befehlen]
   - [befehlt]
   - [befehlen]
-  past: [befahl]
+  past:
+  - [befahl]
+  - [befahlst]
+  - [befahl]
+  - [befahlen]
+  - [befahlt]
+  - [befahlen]
   pp: [befohlen]
   aux: [haben]
   sep: false
@@ -608,7 +764,13 @@
   - [befestigen]
   - [befestigt]
   - [befestigen]
-  past: [befestigte]
+  past:
+  - [befestigte]
+  - [befestigtest]
+  - [befestigte]
+  - [befestigten]
+  - [befestigtet]
+  - [befestigten]
   pp: [befestigt]
   aux: [haben]
   sep: false
@@ -631,7 +793,13 @@
   - [befestigen]
   - [befestigt]
   - [befestigen]
-  past: [befestigte]
+  past:
+  - [befestigte]
+  - [befestigtest]
+  - [befestigte]
+  - [befestigten]
+  - [befestigtet]
+  - [befestigten]
   pp: [befestigt]
   aux: [haben]
   sep: false
@@ -654,7 +822,13 @@
   - [befinden]
   - [befindet]
   - [befinden]
-  past: [befand]
+  past:
+  - [befand]
+  - [befandest, befandst]
+  - [befand]
+  - [befanden]
+  - [befandet]
+  - [befanden]
   pp: [befunden]
   aux: [haben]
   sep: false
@@ -677,7 +851,13 @@
   - [befolgen]
   - [befolgt]
   - [befolgen]
-  past: [befolgte]
+  past:
+  - [befolgte]
+  - [befolgtest]
+  - [befolgte]
+  - [befolgten]
+  - [befolgtet]
+  - [befolgten]
   pp: [befolgt]
   aux: [haben]
   sep: false
@@ -700,7 +880,13 @@
   - [befragen]
   - [befragt]
   - [befragen]
-  past: [befragte]
+  past:
+  - [befragte]
+  - [befragtest]
+  - [befragte]
+  - [befragten]
+  - [befragtet]
+  - [befragten]
   pp: [befragt]
   aux: [haben]
   sep: false
@@ -723,7 +909,13 @@
   - [befreien]
   - [befreit]
   - [befreien]
-  past: [befreite]
+  past:
+  - [befreite]
+  - [befreitest]
+  - [befreite]
+  - [befreiten]
+  - [befreitet]
+  - [befreiten]
   pp: [befreit]
   aux: [haben]
   sep: false
@@ -746,7 +938,13 @@
   - [befördern]
   - [befördert]
   - [befördern]
-  past: [beförderte]
+  past:
+  - [beförderte]
+  - [befördertest]
+  - [beförderte]
+  - [beförderten]
+  - [befördertet]
+  - [beförderten]
   pp: [befördert]
   aux: [haben]
   sep: false
@@ -769,7 +967,13 @@
   - [befürchten]
   - [befürchtet]
   - [befürchten]
-  past: [befürchtete]
+  past:
+  - [befürchtete]
+  - [befürchtetest]
+  - [befürchtete]
+  - [befürchteten]
+  - [befürchtetet]
+  - [befürchteten]
   pp: [befürchtet]
   aux: [haben]
   sep: false
@@ -792,7 +996,13 @@
   - [begeben]
   - [begebt]
   - [begeben]
-  past: [begab]
+  past:
+  - [begab]
+  - [begabst]
+  - [begab]
+  - [begaben]
+  - [begabt]
+  - [begaben]
   pp: [begeben]
   aux: [haben]
   sep: false
@@ -815,7 +1025,13 @@
   - [begegnen]
   - [begegnet]
   - [begegnen]
-  past: [begegnete]
+  past:
+  - [begegnete]
+  - [begegnetest]
+  - [begegnete]
+  - [begegneten]
+  - [begegnetet]
+  - [begegneten]
   pp: [begegnet]
   aux: [sein]
   sep: false
@@ -838,7 +1054,13 @@
   - [begehen]
   - [begeht]
   - [begehen]
-  past: [beging]
+  past:
+  - [beging]
+  - [begingst]
+  - [beging]
+  - [begingen]
+  - [begingt]
+  - [begingen]
   pp: [begangen]
   aux: [haben]
   sep: false
@@ -861,7 +1083,13 @@
   - [begeistern]
   - [begeistert]
   - [begeistern]
-  past: [begeisterte]
+  past:
+  - [begeisterte]
+  - [begeistertest]
+  - [begeisterte]
+  - [begeisterten]
+  - [begeistertet]
+  - [begeisterten]
   pp: [begeistert]
   aux: [haben]
   sep: false
@@ -884,7 +1112,13 @@
   - [beginnen]
   - [beginnt]
   - [beginnen]
-  past: [begann]
+  past:
+  - [begann]
+  - [begannst]
+  - [begann]
+  - [begannen]
+  - [begannt]
+  - [begannen]
   pp: [begonnen]
   aux: [haben]
   sep: false
@@ -907,7 +1141,13 @@
   - [beglaubigen]
   - [beglaubigt]
   - [beglaubigen]
-  past: [beglaubigte]
+  past:
+  - [beglaubigte]
+  - [beglaubigtest]
+  - [beglaubigte]
+  - [beglaubigten]
+  - [beglaubigtet]
+  - [beglaubigten]
   pp: [beglaubigt]
   aux: [haben]
   sep: false
@@ -930,7 +1170,13 @@
   - [begleichen]
   - [begleicht]
   - [begleichen]
-  past: [beglich]
+  past:
+  - [beglich]
+  - [beglichst]
+  - [beglich]
+  - [beglichen]
+  - [beglicht]
+  - [beglichen]
   pp: [beglichen]
   aux: [haben]
   sep: false
@@ -953,7 +1199,13 @@
   - [begleiten]
   - [begleitet]
   - [begleiten]
-  past: [begleitete]
+  past:
+  - [begleitete]
+  - [begleitetest]
+  - [begleitete]
+  - [begleiteten]
+  - [begleitetet]
+  - [begleiteten]
   pp: [begleitet]
   aux: [haben]
   sep: false
@@ -976,7 +1228,13 @@
   - [beglücken]
   - [beglückt]
   - [beglücken]
-  past: [beglückte]
+  past:
+  - [beglückte]
+  - [beglücktest]
+  - [beglückte]
+  - [beglückten]
+  - [beglücktet]
+  - [beglückten]
   pp: [beglückt]
   aux: [haben]
   sep: false
@@ -999,7 +1257,13 @@
   - [begraben]
   - [begrabt]
   - [begraben]
-  past: [begrub]
+  past:
+  - [begrub]
+  - [begrubst]
+  - [begrub]
+  - [begruben]
+  - [begrubt]
+  - [begruben]
   pp: [begraben]
   aux: [haben]
   sep: false
@@ -1022,7 +1286,13 @@
   - [begreifen]
   - [begreift]
   - [begreifen]
-  past: [begriff]
+  past:
+  - [begriff]
+  - [begriffst]
+  - [begriff]
+  - [begriffen]
+  - [begrifft]
+  - [begriffen]
   pp: [begriffen]
   aux: [haben]
   sep: false
@@ -1045,7 +1315,13 @@
   - [begründen]
   - [begründet]
   - [begründen]
-  past: [begründete]
+  past:
+  - [begründete]
+  - [begründetest]
+  - [begründete]
+  - [begründeten]
+  - [begründetet]
+  - [begründeten]
   pp: [begründet]
   aux: [haben]
   sep: false
@@ -1068,7 +1344,13 @@
   - [begrüßen]
   - [begrüßt]
   - [begrüßen]
-  past: [begrüßte]
+  past:
+  - [begrüßte]
+  - [begrüßtest]
+  - [begrüßte]
+  - [begrüßten]
+  - [begrüßtet]
+  - [begrüßten]
   pp: [begrüßt]
   aux: [haben]
   sep: false
@@ -1091,7 +1373,13 @@
   - [behalten]
   - [behaltet]
   - [behalten]
-  past: [behielt]
+  past:
+  - [behielt]
+  - [behieltest, behieltst]
+  - [behielt]
+  - [behielten]
+  - [behieltet]
+  - [behielten]
   pp: [behalten]
   aux: [haben]
   sep: false
@@ -1114,7 +1402,13 @@
   - [behandeln]
   - [behandelt]
   - [behandeln]
-  past: [behandelte]
+  past:
+  - [behandelte]
+  - [behandeltest]
+  - [behandelte]
+  - [behandelten]
+  - [behandeltet]
+  - [behandelten]
   pp: [behandelt]
   aux: [haben]
   sep: false
@@ -1137,7 +1431,13 @@
   - [behaupten]
   - [behauptet]
   - [behaupten]
-  past: [behauptete]
+  past:
+  - [behauptete]
+  - [behauptetest]
+  - [behauptete]
+  - [behaupteten]
+  - [behauptetet]
+  - [behaupteten]
   pp: [behauptet]
   aux: [haben]
   sep: false
@@ -1160,7 +1460,13 @@
   - [beheben]
   - [behebt]
   - [beheben]
-  past: [behob]
+  past:
+  - [behob]
+  - [behobst, behubst]
+  - [behob]
+  - [behoben, behuben]
+  - [behobt, behubt]
+  - [behoben, behuben]
   pp: [behoben]
   aux: [haben]
   sep: false
@@ -1183,7 +1489,13 @@
   - [beherrschen]
   - [beherrscht]
   - [beherrschen]
-  past: [beherrschte]
+  past:
+  - [beherrschte]
+  - [beherrschtest]
+  - [beherrschte]
+  - [beherrschten]
+  - [beherrschtet]
+  - [beherrschten]
   pp: [beherrscht]
   aux: [haben]
   sep: false
@@ -1206,7 +1518,13 @@
   - [behindern]
   - [behindert]
   - [behindern]
-  past: [behinderte]
+  past:
+  - [behinderte]
+  - [behindertest]
+  - [behinderte]
+  - [behinderten]
+  - [behindertet]
+  - [behinderten]
   pp: [behindert]
   aux: [haben]
   sep: false
@@ -1229,7 +1547,13 @@
   - [bringen bei]
   - [bringt bei]
   - [bringen bei]
-  past: [brachte bei]
+  past:
+  - [brachte bei]
+  - [brachtest bei]
+  - [brachte bei]
+  - [brachten bei]
+  - [brachtet bei]
+  - [brachten bei]
   pp: [beigebracht]
   aux: [haben]
   sep: true
@@ -1252,7 +1576,13 @@
   - [beinhalten]
   - [beinhaltet]
   - [beinhalten]
-  past: [beinhaltete]
+  past:
+  - [beinhaltete]
+  - [beinhaltetest]
+  - [beinhaltete]
+  - [beinhalteten]
+  - [beinhaltetet]
+  - [beinhalteten]
   pp: [beinhaltet]
   aux: [haben]
   sep: false
@@ -1275,7 +1605,13 @@
   - [tragen bei]
   - [tragt bei]
   - [tragen bei]
-  past: [trug bei]
+  past:
+  - [trug bei]
+  - [trugst bei]
+  - [trug bei]
+  - [trugen bei]
+  - [trugt bei]
+  - [trugen bei]
   pp: [beigetragen]
   aux: [haben]
   sep: true
@@ -1298,7 +1634,13 @@
   - [treten bei]
   - [tretet bei]
   - [treten bei]
-  past: [trat bei]
+  past:
+  - [trat bei]
+  - [tratest bei, tratst bei]
+  - [trat bei]
+  - [traten bei]
+  - [tratet bei]
+  - [traten bei]
   pp: [beigetreten]
   aux: [sein]
   sep: true
@@ -1321,7 +1663,13 @@
   - [beißen]
   - [beißt]
   - [beißen]
-  past: [biss]
+  past:
+  - [biss]
+  - [bisst, bissest]
+  - [biss]
+  - [bissen]
+  - [bisst]
+  - [bissen]
   pp: [gebissen]
   aux: [haben]
   sep: false
@@ -1344,7 +1692,13 @@
   - [geben bekannt]
   - [gebt bekannt]
   - [geben bekannt]
-  past: [gab bekannt]
+  past:
+  - [gab bekannt]
+  - [gabst bekannt]
+  - [gab bekannt]
+  - [gaben bekannt]
+  - [gabt bekannt]
+  - [gaben bekannt]
   pp: [bekanntgegeben]
   aux: [haben]
   sep: true
@@ -1367,7 +1721,13 @@
   - [beklagen]
   - [beklagt]
   - [beklagen]
-  past: [beklagte]
+  past:
+  - [beklagte]
+  - [beklagtest]
+  - [beklagte]
+  - [beklagten]
+  - [beklagtet]
+  - [beklagten]
   pp: [beklagt]
   aux: [haben]
   sep: false
@@ -1390,7 +1750,13 @@
   - [bekommen]
   - [bekommt]
   - [bekommen]
-  past: [bekam]
+  past:
+  - [bekam]
+  - [bekamst]
+  - [bekam]
+  - [bekamen]
+  - [bekamt]
+  - [bekamen]
   pp: [bekommen]
   aux: [haben, sein]
   sep: false
@@ -1413,7 +1779,13 @@
   - [belaufen]
   - [belauft]
   - [belaufen]
-  past: [belief]
+  past:
+  - [belief]
+  - [beliefst]
+  - [belief]
+  - [beliefen]
+  - [belieft]
+  - [beliefen]
   pp: [belaufen]
   aux: [haben, sein]
   sep: false
@@ -1436,7 +1808,13 @@
   - [belegen]
   - [belegt]
   - [belegen]
-  past: [belegte]
+  past:
+  - [belegte]
+  - [belegtest]
+  - [belegte]
+  - [belegten]
+  - [belegtet]
+  - [belegten]
   pp: [belegt]
   aux: [haben]
   sep: false
@@ -1459,7 +1837,13 @@
   - [beleidigen]
   - [beleidigt]
   - [beleidigen]
-  past: [beleidigte]
+  past:
+  - [beleidigte]
+  - [beleidigtest]
+  - [beleidigte]
+  - [beleidigten]
+  - [beleidigtet]
+  - [beleidigten]
   pp: [beleidigt]
   aux: [haben]
   sep: false
@@ -1482,7 +1866,13 @@
   - [bellen]
   - [bellt]
   - [bellen]
-  past: [bellte]
+  past:
+  - [bellte]
+  - [belltest]
+  - [bellte]
+  - [bellten]
+  - [belltet]
+  - [bellten]
   pp: [gebellt]
   aux: [haben]
   sep: false
@@ -1505,7 +1895,13 @@
   - [belästigen]
   - [belästigt]
   - [belästigen]
-  past: [belästigte]
+  past:
+  - [belästigte]
+  - [belästigtest]
+  - [belästigte]
+  - [belästigten]
+  - [belästigtet]
+  - [belästigten]
   pp: [belästigt]
   aux: [haben]
   sep: false
@@ -1528,7 +1924,13 @@
   - [belügen]
   - [belügt]
   - [belügen]
-  past: [belog]
+  past:
+  - [belog]
+  - [belogst]
+  - [belog]
+  - [belogen]
+  - [belogt]
+  - [belogen]
   pp: [belogen]
   aux: [haben]
   sep: false
@@ -1551,7 +1953,13 @@
   - [bemerken]
   - [bemerkt]
   - [bemerken]
-  past: [bemerkte]
+  past:
+  - [bemerkte]
+  - [bemerktest]
+  - [bemerkte]
+  - [bemerkten]
+  - [bemerktet]
+  - [bemerkten]
   pp: [bemerkt]
   aux: [haben]
   sep: false
@@ -1574,7 +1982,13 @@
   - [bemängeln]
   - [bemängelt]
   - [bemängeln]
-  past: [bemängelte]
+  past:
+  - [bemängelte]
+  - [bemängeltest]
+  - [bemängelte]
+  - [bemängelten]
+  - [bemängeltet]
+  - [bemängelten]
   pp: [bemängelt]
   aux: [haben]
   sep: false
@@ -1597,7 +2011,13 @@
   - [bemühen]
   - [bemüht]
   - [bemühen]
-  past: [bemühte]
+  past:
+  - [bemühte]
+  - [bemühtest]
+  - [bemühte]
+  - [bemühten]
+  - [bemühtet]
+  - [bemühten]
   pp: [bemüht]
   aux: [haben]
   sep: false
@@ -1620,7 +2040,13 @@
   - [benachrichtigen]
   - [benachrichtigt]
   - [benachrichtigen]
-  past: [benachrichtigte]
+  past:
+  - [benachrichtigte]
+  - [benachrichtigtest]
+  - [benachrichtigte]
+  - [benachrichtigten]
+  - [benachrichtigtet]
+  - [benachrichtigten]
   pp: [benachrichtigt]
   aux: [haben]
   sep: false
@@ -1643,7 +2069,13 @@
   - [benehmen]
   - [benehmt]
   - [benehmen]
-  past: [benahm]
+  past:
+  - [benahm]
+  - [benahmst]
+  - [benahm]
+  - [benahmen]
+  - [benahmt]
+  - [benahmen]
   pp: [benommen]
   aux: [haben]
   sep: false
@@ -1666,7 +2098,13 @@
   - [beneiden]
   - [beneidet]
   - [beneiden]
-  past: [beneidete]
+  past:
+  - [beneidete]
+  - [beneidetest]
+  - [beneidete]
+  - [beneideten]
+  - [beneidetet]
+  - [beneideten]
   pp: [beneidet, benieden]
   aux: [haben]
   sep: false
@@ -1689,7 +2127,13 @@
   - [benennen]
   - [benennt]
   - [benennen]
-  past: [benannte]
+  past:
+  - [benannte]
+  - [benanntest]
+  - [benannte]
+  - [benannten]
+  - [benanntet]
+  - [benannten]
   pp: [benannt]
   aux: [haben]
   sep: false
@@ -1712,7 +2156,13 @@
   - [benutzen]
   - [benutzt]
   - [benutzen]
-  past: [benutzte]
+  past:
+  - [benutzte]
+  - [benutztest]
+  - [benutzte]
+  - [benutzten]
+  - [benutztet]
+  - [benutzten]
   pp: [benutzt]
   aux: [haben]
   sep: false
@@ -1735,7 +2185,13 @@
   - [benötigen]
   - [benötigt]
   - [benötigen]
-  past: [benötigte]
+  past:
+  - [benötigte]
+  - [benötigtest]
+  - [benötigte]
+  - [benötigten]
+  - [benötigtet]
+  - [benötigten]
   pp: [benötigt]
   aux: [haben]
   sep: false
@@ -1758,7 +2214,13 @@
   - [beobachten]
   - [beobachtet]
   - [beobachten]
-  past: [beobachtete]
+  past:
+  - [beobachtete]
+  - [beobachtetest]
+  - [beobachtete]
+  - [beobachteten]
+  - [beobachtetet]
+  - [beobachteten]
   pp: [beobachtet]
   aux: [haben]
   sep: false
@@ -1781,7 +2243,13 @@
   - [beraten]
   - [beratet]
   - [beraten]
-  past: [beriet]
+  past:
+  - [beriet]
+  - [berietest, berietst]
+  - [beriet]
+  - [berieten]
+  - [berietet]
+  - [berieten]
   pp: [beraten]
   aux: [haben]
   sep: false
@@ -1804,7 +2272,13 @@
   - [berechnen]
   - [berechnet]
   - [berechnen]
-  past: [berechnete]
+  past:
+  - [berechnete]
+  - [berechnetest]
+  - [berechnete]
+  - [berechneten]
+  - [berechnetet]
+  - [berechneten]
   pp: [berechnet]
   aux: [haben]
   sep: false
@@ -1827,7 +2301,13 @@
   - [bereden]
   - [beredet]
   - [bereden]
-  past: [beredete]
+  past:
+  - [beredete]
+  - [beredetest]
+  - [beredete]
+  - [beredeten]
+  - [beredetet]
+  - [beredeten]
   pp: [beredet]
   aux: [haben]
   sep: false
@@ -1850,7 +2330,13 @@
   - [bereisen]
   - [bereist]
   - [bereisen]
-  past: [bereiste]
+  past:
+  - [bereiste]
+  - [bereistest]
+  - [bereiste]
+  - [bereisten]
+  - [bereistet]
+  - [bereisten]
   pp: [bereist]
   aux: [haben]
   sep: false
@@ -1874,7 +2360,13 @@
   - [bereiten]
   - [bereitet]
   - [bereiten]
-  past: [bereitete]
+  past:
+  - [bereitete, beritt]
+  - [bereitetest, berittest, berittst]
+  - [bereitete]
+  - [bereiteten, beritten]
+  - [bereitetet, berittet]
+  - [bereiteten, beritten]
   pp: [bereitet]
   aux: [haben]
   sep: false
@@ -1898,7 +2390,13 @@
   - [bereiten]
   - [bereitet]
   - [bereiten]
-  past: [beritt]
+  past:
+  - [bereitete, beritt]
+  - [bereitetest, berittest, berittst]
+  - [beritt]
+  - [bereiteten, beritten]
+  - [bereitetet, berittet]
+  - [bereiteten, beritten]
   pp: [beritten]
   aux: [haben]
   sep: false
@@ -1921,7 +2419,13 @@
   - [bereuen]
   - [bereut]
   - [bereuen]
-  past: [bereute]
+  past:
+  - [bereute]
+  - [bereutest]
+  - [bereute]
+  - [bereuten]
+  - [bereutet]
+  - [bereuten]
   pp: [bereut]
   aux: [haben]
   sep: false
@@ -1944,7 +2448,13 @@
   - [bergen]
   - [bergt]
   - [bergen]
-  past: [barg]
+  past:
+  - [barg]
+  - [bargst]
+  - [barg]
+  - [bargen]
+  - [bargt]
+  - [bargen]
   pp: [geborgen]
   aux: [haben]
   sep: false
@@ -1967,7 +2477,13 @@
   - [berichten]
   - [berichtet]
   - [berichten]
-  past: [berichtete]
+  past:
+  - [berichtete]
+  - [berichtetest]
+  - [berichtete]
+  - [berichteten]
+  - [berichtetet]
+  - [berichteten]
   pp: [berichtet]
   aux: [haben]
   sep: false
@@ -1990,7 +2506,13 @@
   - [berichtigen]
   - [berichtigt]
   - [berichtigen]
-  past: [berichtigte]
+  past:
+  - [berichtigte]
+  - [berichtigtest]
+  - [berichtigte]
+  - [berichtigten]
+  - [berichtigtet]
+  - [berichtigten]
   pp: [berichtigt]
   aux: [haben]
   sep: false
@@ -2013,7 +2535,13 @@
   - [bersten]
   - [berstet]
   - [bersten]
-  past: [barst]
+  past:
+  - [barst]
+  - [barstest]
+  - [barst]
+  - [barsten]
+  - [barstet]
+  - [barsten]
   pp: [geborsten]
   aux: [sein]
   sep: false
@@ -2036,7 +2564,13 @@
   - [beruhen]
   - [beruht]
   - [beruhen]
-  past: [beruhte]
+  past:
+  - [beruhte]
+  - [beruhtest]
+  - [beruhte]
+  - [beruhten]
+  - [beruhtet]
+  - [beruhten]
   pp: [beruht]
   aux: [haben]
   sep: false
@@ -2059,7 +2593,13 @@
   - [beruhigen]
   - [beruhigt]
   - [beruhigen]
-  past: [beruhigte]
+  past:
+  - [beruhigte]
+  - [beruhigtest]
+  - [beruhigte]
+  - [beruhigten]
+  - [beruhigtet]
+  - [beruhigten]
   pp: [beruhigt]
   aux: [haben]
   sep: false
@@ -2082,7 +2622,13 @@
   - [berücksichtigen]
   - [berücksichtigt]
   - [berücksichtigen]
-  past: [berücksichtigte]
+  past:
+  - [berücksichtigte]
+  - [berücksichtigtest]
+  - [berücksichtigte]
+  - [berücksichtigten]
+  - [berücksichtigtet]
+  - [berücksichtigten]
   pp: [berücksichtigt]
   aux: [haben]
   sep: false
@@ -2105,7 +2651,13 @@
   - [berühren]
   - [berührt]
   - [berühren]
-  past: [berührte]
+  past:
+  - [berührte]
+  - [berührtest]
+  - [berührte]
+  - [berührten]
+  - [berührtet]
+  - [berührten]
   pp: [berührt]
   aux: [haben]
   sep: false
@@ -2128,7 +2680,13 @@
   - []
   - []
   - [besagen]
-  past: [besagte]
+  past:
+  - []
+  - []
+  - [besagte]
+  - []
+  - []
+  - [besagten]
   pp: [besagt]
   aux: [haben]
   sep: false
@@ -2151,7 +2709,13 @@
   - [besaufen]
   - [besauft]
   - [besaufen]
-  past: [besoff]
+  past:
+  - [besoff]
+  - [besoffst]
+  - [besoff]
+  - [besoffen]
+  - [besofft]
+  - [besoffen]
   pp: [besoffen]
   aux: [haben]
   sep: false
@@ -2174,7 +2738,13 @@
   - [beschimpfen]
   - [beschimpft]
   - [beschimpfen]
-  past: [beschimpfte]
+  past:
+  - [beschimpfte]
+  - [beschimpftest]
+  - [beschimpfte]
+  - [beschimpften]
+  - [beschimpftet]
+  - [beschimpften]
   pp: [beschimpft]
   aux: [haben]
   sep: false
@@ -2197,7 +2767,13 @@
   - [beschließen]
   - [beschließt]
   - [beschließen]
-  past: [beschloss]
+  past:
+  - [beschloss]
+  - [beschlosst, beschlossest]
+  - [beschloss]
+  - [beschlossen]
+  - [beschlosst]
+  - [beschlossen]
   pp: [beschlossen]
   aux: [haben]
   sep: false
@@ -2220,7 +2796,13 @@
   - [beschreiben]
   - [beschreibt]
   - [beschreiben]
-  past: [beschrieb]
+  past:
+  - [beschrieb]
+  - [beschriebst]
+  - [beschrieb]
+  - [beschrieben]
+  - [beschriebt]
+  - [beschrieben]
   pp: [beschrieben]
   aux: [haben]
   sep: false
@@ -2243,7 +2825,13 @@
   - [beschuldigen]
   - [beschuldigt]
   - [beschuldigen]
-  past: [beschuldigte]
+  past:
+  - [beschuldigte]
+  - [beschuldigtest]
+  - [beschuldigte]
+  - [beschuldigten]
+  - [beschuldigtet]
+  - [beschuldigten]
   pp: [beschuldigt]
   aux: [haben]
   sep: false
@@ -2266,7 +2854,13 @@
   - [beschweren]
   - [beschwert]
   - [beschweren]
-  past: [beschwerte]
+  past:
+  - [beschwerte]
+  - [beschwertest]
+  - [beschwerte]
+  - [beschwerten]
+  - [beschwertet]
+  - [beschwerten]
   pp: [beschwert]
   aux: [haben]
   sep: false
@@ -2289,7 +2883,13 @@
   - [beschädigen]
   - [beschädigt]
   - [beschädigen]
-  past: [beschädigte]
+  past:
+  - [beschädigte]
+  - [beschädigtest]
+  - [beschädigte]
+  - [beschädigten]
+  - [beschädigtet]
+  - [beschädigten]
   pp: [beschädigt]
   aux: [haben]
   sep: false
@@ -2312,7 +2912,13 @@
   - [beschäftigen]
   - [beschäftigt]
   - [beschäftigen]
-  past: [beschäftigte]
+  past:
+  - [beschäftigte]
+  - [beschäftigtest]
+  - [beschäftigte]
+  - [beschäftigten]
+  - [beschäftigtet]
+  - [beschäftigten]
   pp: [beschäftigt]
   aux: [haben]
   sep: false
@@ -2335,7 +2941,13 @@
   - [beschützen]
   - [beschützt]
   - [beschützen]
-  past: [beschützte]
+  past:
+  - [beschützte]
+  - [beschütztest]
+  - [beschützte]
+  - [beschützten]
+  - [beschütztet]
+  - [beschützten]
   pp: [beschützt]
   aux: [haben]
   sep: false
@@ -2358,7 +2970,13 @@
   - [beseitigen]
   - [beseitigt]
   - [beseitigen]
-  past: [beseitigte]
+  past:
+  - [beseitigte]
+  - [beseitigtest]
+  - [beseitigte]
+  - [beseitigten]
+  - [beseitigtet]
+  - [beseitigten]
   pp: [beseitigt]
   aux: [haben]
   sep: false
@@ -2381,7 +2999,13 @@
   - [besetzen]
   - [besetzt]
   - [besetzen]
-  past: [besetzte]
+  past:
+  - [besetzte]
+  - [besetztest]
+  - [besetzte]
+  - [besetzten]
+  - [besetztet]
+  - [besetzten]
   pp: [besetzt]
   aux: [haben]
   sep: false
@@ -2404,7 +3028,13 @@
   - [besichtigen]
   - [besichtigt]
   - [besichtigen]
-  past: [besichtigte]
+  past:
+  - [besichtigte]
+  - [besichtigtest]
+  - [besichtigte]
+  - [besichtigten]
+  - [besichtigtet]
+  - [besichtigten]
   pp: [besichtigt]
   aux: [haben]
   sep: false
@@ -2427,7 +3057,13 @@
   - [besiegen]
   - [besiegt]
   - [besiegen]
-  past: [besiegte]
+  past:
+  - [besiegte]
+  - [besiegtest]
+  - [besiegte]
+  - [besiegten]
+  - [besiegtet]
+  - [besiegten]
   pp: [besiegt]
   aux: [haben]
   sep: false
@@ -2450,7 +3086,13 @@
   - [besitzen]
   - [besitzt]
   - [besitzen]
-  past: [besaß]
+  past:
+  - [besaß]
+  - [besaßt, besaßest]
+  - [besaß]
+  - [besaßen]
+  - [besaßt]
+  - [besaßen]
   pp: [besessen]
   aux: [haben]
   sep: false
@@ -2473,7 +3115,13 @@
   - [besorgen]
   - [besorgt]
   - [besorgen]
-  past: [besorgte]
+  past:
+  - [besorgte]
+  - [besorgtest]
+  - [besorgte]
+  - [besorgten]
+  - [besorgtet]
+  - [besorgten]
   pp: [besorgt]
   aux: [haben]
   sep: false
@@ -2496,7 +3144,13 @@
   - [besprechen]
   - [besprecht]
   - [besprechen]
-  past: [besprach]
+  past:
+  - [besprach]
+  - [besprachst]
+  - [besprach]
+  - [besprachen]
+  - [bespracht]
+  - [besprachen]
   pp: [besprochen]
   aux: [haben]
   sep: false
@@ -2519,7 +3173,13 @@
   - [bestechen]
   - [bestecht]
   - [bestechen]
-  past: [bestach]
+  past:
+  - [bestach]
+  - [bestachst]
+  - [bestach]
+  - [bestachen]
+  - [bestacht]
+  - [bestachen]
   pp: [bestochen]
   aux: [haben]
   sep: false
@@ -2542,7 +3202,13 @@
   - [bestehen]
   - [besteht]
   - [bestehen]
-  past: [bestand]
+  past:
+  - [bestand]
+  - [bestandest, bestandst]
+  - [bestand]
+  - [bestanden]
+  - [bestandet]
+  - [bestanden]
   pp: [bestanden]
   aux: [haben]
   sep: false
@@ -2565,7 +3231,13 @@
   - [besteigen]
   - [besteigt]
   - [besteigen]
-  past: [bestieg]
+  past:
+  - [bestieg]
+  - [bestiegst]
+  - [bestieg]
+  - [bestiegen]
+  - [bestiegt]
+  - [bestiegen]
   pp: [bestiegen]
   aux: [haben]
   sep: false
@@ -2588,7 +3260,13 @@
   - [bestellen]
   - [bestellt]
   - [bestellen]
-  past: [bestellte]
+  past:
+  - [bestellte]
+  - [bestelltest]
+  - [bestellte]
+  - [bestellten]
+  - [bestelltet]
+  - [bestellten]
   pp: [bestellt]
   aux: [haben]
   sep: false
@@ -2611,7 +3289,13 @@
   - [bestimmen]
   - [bestimmt]
   - [bestimmen]
-  past: [bestimmte]
+  past:
+  - [bestimmte]
+  - [bestimmtest]
+  - [bestimmte]
+  - [bestimmten]
+  - [bestimmtet]
+  - [bestimmten]
   pp: [bestimmt]
   aux: [haben]
   sep: false
@@ -2634,7 +3318,13 @@
   - [bestrafen]
   - [bestraft]
   - [bestrafen]
-  past: [bestrafte]
+  past:
+  - [bestrafte]
+  - [bestraftest]
+  - [bestrafte]
+  - [bestraften]
+  - [bestraftet]
+  - [bestraften]
   pp: [bestraft]
   aux: [haben]
   sep: false
@@ -2657,7 +3347,13 @@
   - [bestreiten]
   - [bestreitet]
   - [bestreiten]
-  past: [bestritt]
+  past:
+  - [bestritt]
+  - [bestrittest, bestrittst]
+  - [bestritt]
+  - [bestritten]
+  - [bestrittet]
+  - [bestritten]
   pp: [bestritten]
   aux: [haben]
   sep: false
@@ -2680,7 +3376,13 @@
   - [bestätigen]
   - [bestätigt]
   - [bestätigen]
-  past: [bestätigte]
+  past:
+  - [bestätigte]
+  - [bestätigtest]
+  - [bestätigte]
+  - [bestätigten]
+  - [bestätigtet]
+  - [bestätigten]
   pp: [bestätigt]
   aux: [haben]
   sep: false
@@ -2703,7 +3405,13 @@
   - [besuchen]
   - [besucht]
   - [besuchen]
-  past: [besuchte]
+  past:
+  - [besuchte]
+  - [besuchtest]
+  - [besuchte]
+  - [besuchten]
+  - [besuchtet]
+  - [besuchten]
   pp: [besucht]
   aux: [haben]
   sep: false
@@ -2726,7 +3434,13 @@
   - [beteiligen]
   - [beteiligt]
   - [beteiligen]
-  past: [beteiligte]
+  past:
+  - [beteiligte]
+  - [beteiligtest]
+  - [beteiligte]
+  - [beteiligten]
+  - [beteiligtet]
+  - [beteiligten]
   pp: [beteiligt]
   aux: [haben]
   sep: false
@@ -2749,7 +3463,13 @@
   - [beten]
   - [betet]
   - [beten]
-  past: [betete]
+  past:
+  - [betete]
+  - [betetest]
+  - [betete]
+  - [beteten]
+  - [betetet]
+  - [beteten]
   pp: [gebetet]
   aux: [haben]
   sep: false
@@ -2772,7 +3492,13 @@
   - [betonen]
   - [betont]
   - [betonen]
-  past: [betonte]
+  past:
+  - [betonte]
+  - [betontest]
+  - [betonte]
+  - [betonten]
+  - [betontet]
+  - [betonten]
   pp: [betont]
   aux: [haben]
   sep: false
@@ -2795,7 +3521,13 @@
   - [betrachten]
   - [betrachtet]
   - [betrachten]
-  past: [betrachtete]
+  past:
+  - [betrachtete]
+  - [betrachtetest]
+  - [betrachtete]
+  - [betrachteten]
+  - [betrachtetet]
+  - [betrachteten]
   pp: [betrachtet]
   aux: [haben]
   sep: false
@@ -2818,7 +3550,13 @@
   - [betragen]
   - [betragt]
   - [betragen]
-  past: [betrug]
+  past:
+  - [betrug]
+  - [betrugst]
+  - [betrug]
+  - [betrugen]
+  - [betrugt]
+  - [betrugen]
   pp: [betragen]
   aux: [haben]
   sep: false
@@ -2841,7 +3579,13 @@
   - [betreffen]
   - [betrefft]
   - [betreffen]
-  past: [betraf]
+  past:
+  - [betraf]
+  - [betrafst]
+  - [betraf]
+  - [betrafen]
+  - [betraft]
+  - [betrafen]
   pp: [betroffen]
   aux: [haben]
   sep: false
@@ -2864,7 +3608,13 @@
   - [betreiben]
   - [betreibt]
   - [betreiben]
-  past: [betrieb]
+  past:
+  - [betrieb]
+  - [betriebst]
+  - [betrieb]
+  - [betrieben]
+  - [betriebt]
+  - [betrieben]
   pp: [betrieben]
   aux: [haben]
   sep: false
@@ -2887,7 +3637,13 @@
   - [betreten]
   - [betretet]
   - [betreten]
-  past: [betrat]
+  past:
+  - [betrat]
+  - [betratest, betratst]
+  - [betrat]
+  - [betraten]
+  - [betratet]
+  - [betraten]
   pp: [betreten]
   aux: [haben]
   sep: false
@@ -2910,7 +3666,13 @@
   - [betreuen]
   - [betreut]
   - [betreuen]
-  past: [betreute]
+  past:
+  - [betreute]
+  - [betreutest]
+  - [betreute]
+  - [betreuten]
+  - [betreutet]
+  - [betreuten]
   pp: [betreut]
   aux: [haben]
   sep: false
@@ -2933,7 +3695,13 @@
   - [betrinken]
   - [betrinkt]
   - [betrinken]
-  past: [betrank]
+  past:
+  - [betrank]
+  - [betrankst]
+  - [betrank]
+  - [betranken]
+  - [betrankt]
+  - [betranken]
   pp: [betrunken]
   aux: [haben]
   sep: false
@@ -2956,7 +3724,13 @@
   - [betrügen]
   - [betrügt]
   - [betrügen]
-  past: [betrog]
+  past:
+  - [betrog]
+  - [betrogst]
+  - [betrog]
+  - [betrogen]
+  - [betrogt]
+  - [betrogen]
   pp: [betrogen]
   aux: [haben]
   sep: false
@@ -2979,7 +3753,13 @@
   - [betätigen]
   - [betätigt]
   - [betätigen]
-  past: [betätigte]
+  past:
+  - [betätigte]
+  - [betätigtest]
+  - [betätigte]
+  - [betätigten]
+  - [betätigtet]
+  - [betätigten]
   pp: [betätigt]
   aux: [haben]
   sep: false
@@ -3002,7 +3782,13 @@
   - [beugen]
   - [beugt]
   - [beugen]
-  past: [beugte]
+  past:
+  - [beugte]
+  - [beugtest]
+  - [beugte]
+  - [beugten]
+  - [beugtet]
+  - [beugten]
   pp: [gebeugt]
   aux: [haben]
   sep: false
@@ -3025,7 +3811,13 @@
   - [beunruhigen]
   - [beunruhigt]
   - [beunruhigen]
-  past: [beunruhigte]
+  past:
+  - [beunruhigte]
+  - [beunruhigtest]
+  - [beunruhigte]
+  - [beunruhigten]
+  - [beunruhigtet]
+  - [beunruhigten]
   pp: [beunruhigt]
   aux: [haben]
   sep: false
@@ -3048,7 +3840,13 @@
   - [beurteilen]
   - [beurteilt]
   - [beurteilen]
-  past: [beurteilte]
+  past:
+  - [beurteilte]
+  - [beurteiltest]
+  - [beurteilte]
+  - [beurteilten]
+  - [beurteiltet]
+  - [beurteilten]
   pp: [beurteilt]
   aux: [haben]
   sep: false
@@ -3071,7 +3869,13 @@
   - []
   - []
   - [stehen bevor]
-  past: [stand bevor]
+  past:
+  - []
+  - []
+  - [stand bevor]
+  - []
+  - []
+  - [standen bevor]
   pp: [bevorgestanden]
   aux: [haben, sein]
   sep: true
@@ -3094,7 +3898,13 @@
   - [bevorzugen]
   - [bevorzugt]
   - [bevorzugen]
-  past: [bevorzugte]
+  past:
+  - [bevorzugte]
+  - [bevorzugtest]
+  - [bevorzugte]
+  - [bevorzugten]
+  - [bevorzugtet]
+  - [bevorzugten]
   pp: [bevorzugt]
   aux: [haben]
   sep: false
@@ -3117,7 +3927,13 @@
   - [bewahren]
   - [bewahrt]
   - [bewahren]
-  past: [bewahrte]
+  past:
+  - [bewahrte]
+  - [bewahrtest]
+  - [bewahrte]
+  - [bewahrten]
+  - [bewahrtet]
+  - [bewahrten]
   pp: [bewahrt]
   aux: [haben]
   sep: false
@@ -3141,7 +3957,13 @@
   - [bewegen]
   - [bewegt]
   - [bewegen]
-  past: [bewegte]
+  past:
+  - [bewog, bewegte]
+  - [bewogst, bewegtest]
+  - [bewegte]
+  - [bewogen, bewegten]
+  - [bewogt, bewegtet]
+  - [bewogen, bewegten]
   pp: [bewegt]
   aux: [haben]
   sep: false
@@ -3165,7 +3987,13 @@
   - [bewegen]
   - [bewegt]
   - [bewegen]
-  past: [bewog]
+  past:
+  - [bewog, bewegte]
+  - [bewogst, bewegtest]
+  - [bewog]
+  - [bewogen, bewegten]
+  - [bewogt, bewegtet]
+  - [bewogen, bewegten]
   pp: [bewogen]
   aux: [haben]
   sep: false
@@ -3188,7 +4016,13 @@
   - [beweisen]
   - [beweist]
   - [beweisen]
-  past: [bewies]
+  past:
+  - [bewies]
+  - [bewiest, bewiesest]
+  - [bewies]
+  - [bewiesen]
+  - [bewiest]
+  - [bewiesen]
   pp: [bewiesen]
   aux: [haben]
   sep: false
@@ -3211,7 +4045,13 @@
   - [bewerben]
   - [bewerbt]
   - [bewerben]
-  past: [bewarb]
+  past:
+  - [bewarb]
+  - [bewarbst]
+  - [bewarb]
+  - [bewarben]
+  - [bewarbt]
+  - [bewarben]
   pp: [beworben]
   aux: [haben]
   sep: false
@@ -3234,7 +4074,13 @@
   - [bewerkstelligen]
   - [bewerkstelligt]
   - [bewerkstelligen]
-  past: [bewerkstelligte]
+  past:
+  - [bewerkstelligte]
+  - [bewerkstelligtest]
+  - [bewerkstelligte]
+  - [bewerkstelligten]
+  - [bewerkstelligtet]
+  - [bewerkstelligten]
   pp: [bewerkstelligt]
   aux: [haben]
   sep: false
@@ -3257,7 +4103,13 @@
   - [bewirken]
   - [bewirkt]
   - [bewirken]
-  past: [bewirkte]
+  past:
+  - [bewirkte]
+  - [bewirktest]
+  - [bewirkte]
+  - [bewirkten]
+  - [bewirktet]
+  - [bewirkten]
   pp: [bewirkt]
   aux: [haben]
   sep: false
@@ -3280,7 +4132,13 @@
   - [bewundern]
   - [bewundert]
   - [bewundern]
-  past: [bewunderte]
+  past:
+  - [bewunderte]
+  - [bewundertest]
+  - [bewunderte]
+  - [bewunderten]
+  - [bewundertet]
+  - [bewunderten]
   pp: [bewundert]
   aux: [haben]
   sep: false
@@ -3303,7 +4161,13 @@
   - [bewältigen]
   - [bewältigt]
   - [bewältigen]
-  past: [bewältigte]
+  past:
+  - [bewältigte]
+  - [bewältigtest]
+  - [bewältigte]
+  - [bewältigten]
+  - [bewältigtet]
+  - [bewältigten]
   pp: [bewältigt]
   aux: [haben]
   sep: false
@@ -3326,7 +4190,13 @@
   - [bezahlen]
   - [bezahlt]
   - [bezahlen]
-  past: [bezahlte]
+  past:
+  - [bezahlte]
+  - [bezahltest]
+  - [bezahlte]
+  - [bezahlten]
+  - [bezahltet]
+  - [bezahlten]
   pp: [bezahlt]
   aux: [haben]
   sep: false
@@ -3349,7 +4219,13 @@
   - [bezeichnen]
   - [bezeichnet]
   - [bezeichnen]
-  past: [bezeichnete]
+  past:
+  - [bezeichnete]
+  - [bezeichnetest]
+  - [bezeichnete]
+  - [bezeichneten]
+  - [bezeichnetet]
+  - [bezeichneten]
   pp: [bezeichnet]
   aux: [haben]
   sep: false
@@ -3372,7 +4248,13 @@
   - [bezichtigen]
   - [bezichtigt]
   - [bezichtigen]
-  past: [bezichtigte]
+  past:
+  - [bezichtigte]
+  - [bezichtigtest]
+  - [bezichtigte]
+  - [bezichtigten]
+  - [bezichtigtet]
+  - [bezichtigten]
   pp: [bezichtigt]
   aux: [haben]
   sep: false
@@ -3395,7 +4277,13 @@
   - [beziehen]
   - [bezieht]
   - [beziehen]
-  past: [bezog]
+  past:
+  - [bezog]
+  - [bezogst]
+  - [bezog]
+  - [bezogen]
+  - [bezogt]
+  - [bezogen]
   pp: [bezogen]
   aux: [haben]
   sep: false
@@ -3418,7 +4306,13 @@
   - [bezweifeln]
   - [bezweifelt]
   - [bezweifeln]
-  past: [bezweifelte]
+  past:
+  - [bezweifelte]
+  - [bezweifeltest]
+  - [bezweifelte]
+  - [bezweifelten]
+  - [bezweifeltet]
+  - [bezweifelten]
   pp: [bezweifelt]
   aux: [haben]
   sep: false
@@ -3441,7 +4335,13 @@
   - [biegen]
   - [biegt]
   - [biegen]
-  past: [bog]
+  past:
+  - [bog]
+  - [bogst]
+  - [bog]
+  - [bogen]
+  - [bogt]
+  - [bogen]
   pp: [gebogen]
   aux: [haben]
   sep: false
@@ -3464,7 +4364,13 @@
   - [bieten]
   - [bietet]
   - [bieten]
-  past: [bot]
+  past:
+  - [bot]
+  - [botest, botst]
+  - [bot]
+  - [boten]
+  - [botet]
+  - [boten]
   pp: [geboten]
   aux: [haben]
   sep: false
@@ -3487,7 +4393,13 @@
   - [bilden]
   - [bildet]
   - [bilden]
-  past: [bildete]
+  past:
+  - [bildete]
+  - [bildetest]
+  - [bildete]
+  - [bildeten]
+  - [bildetet]
+  - [bildeten]
   pp: [gebildet]
   aux: [haben]
   sep: false
@@ -3510,7 +4422,13 @@
   - [binden]
   - [bindet]
   - [binden]
-  past: [band]
+  past:
+  - [band]
+  - [bandest, bandst]
+  - [band]
+  - [banden]
+  - [bandet]
+  - [banden]
   pp: [gebunden]
   aux: [haben]
   sep: false
@@ -3533,7 +4451,13 @@
   - [bitten]
   - [bittet]
   - [bitten]
-  past: [bat]
+  past:
+  - [bat]
+  - [batest, batst]
+  - [bat]
+  - [baten]
+  - [batet]
+  - [baten]
   pp: [gebeten]
   aux: [haben]
   sep: false
@@ -3556,7 +4480,13 @@
   - [blasen]
   - [blast]
   - [blasen]
-  past: [blies]
+  past:
+  - [blies]
+  - [bliest, bliesest]
+  - [blies]
+  - [bliesen]
+  - [bliest]
+  - [bliesen]
   pp: [geblasen]
   aux: [haben]
   sep: false
@@ -3579,7 +4509,13 @@
   - [bleiben]
   - [bleibt]
   - [bleiben]
-  past: [blieb]
+  past:
+  - [blieb]
+  - [bliebst]
+  - [blieb]
+  - [blieben]
+  - [bliebt]
+  - [blieben]
   pp: [geblieben]
   aux: [sein]
   sep: false
@@ -3602,7 +4538,13 @@
   - [blenden]
   - [blendet]
   - [blenden]
-  past: [blendete]
+  past:
+  - [blendete]
+  - [blendetest]
+  - [blendete]
+  - [blendeten]
+  - [blendetet]
+  - [blendeten]
   pp: [geblendet]
   aux: [haben]
   sep: false
@@ -3625,7 +4567,13 @@
   - [blicken]
   - [blickt]
   - [blicken]
-  past: [blickte]
+  past:
+  - [blickte]
+  - [blicktest]
+  - [blickte]
+  - [blickten]
+  - [blicktet]
+  - [blickten]
   pp: [geblickt]
   aux: [haben]
   sep: false
@@ -3648,7 +4596,13 @@
   - [blinken]
   - [blinkt]
   - [blinken]
-  past: [blinkte]
+  past:
+  - [blinkte]
+  - [blinktest]
+  - [blinkte]
+  - [blinkten]
+  - [blinktet]
+  - [blinkten]
   pp: [geblinkt]
   aux: [haben]
   sep: false
@@ -3671,7 +4625,13 @@
   - [blockieren]
   - [blockiert]
   - [blockieren]
-  past: [blockierte]
+  past:
+  - [blockierte]
+  - [blockiertest]
+  - [blockierte]
+  - [blockierten]
+  - [blockiertet]
+  - [blockierten]
   pp: [blockiert]
   aux: [haben]
   sep: false
@@ -3694,7 +4654,13 @@
   - [bluten]
   - [blutet]
   - [bluten]
-  past: [blutete]
+  past:
+  - [blutete]
+  - [blutetest]
+  - [blutete]
+  - [bluteten]
+  - [blutetet]
+  - [bluteten]
   pp: [geblutet]
   aux: [haben]
   sep: false
@@ -3717,7 +4683,13 @@
   - [blühen]
   - [blüht]
   - [blühen]
-  past: [blühte]
+  past:
+  - [blühte]
+  - [blühtest]
+  - [blühte]
+  - [blühten]
+  - [blühtet]
+  - [blühten]
   pp: [geblüht]
   aux: [haben]
   sep: false
@@ -3740,7 +4712,13 @@
   - [bohren]
   - [bohrt]
   - [bohren]
-  past: [bohrte]
+  past:
+  - [bohrte]
+  - [bohrtest]
+  - [bohrte]
+  - [bohrten]
+  - [bohrtet]
+  - [bohrten]
   pp: [gebohrt]
   aux: [haben]
   sep: false
@@ -3763,7 +4741,13 @@
   - [borgen]
   - [borgt]
   - [borgen]
-  past: [borgte]
+  past:
+  - [borgte]
+  - [borgtest]
+  - [borgte]
+  - [borgten]
+  - [borgtet]
+  - [borgten]
   pp: [geborgt]
   aux: [haben]
   sep: false
@@ -3786,7 +4770,13 @@
   - [boxen]
   - [boxt]
   - [boxen]
-  past: [boxte]
+  past:
+  - [boxte]
+  - [boxtest]
+  - [boxte]
+  - [boxten]
+  - [boxtet]
+  - [boxten]
   pp: [geboxt]
   aux: [haben]
   sep: false
@@ -3809,7 +4799,13 @@
   - [braten]
   - [bratet]
   - [braten]
-  past: [briet]
+  past:
+  - [briet]
+  - [brietest, brietst]
+  - [briet]
+  - [brieten]
+  - [brietet]
+  - [brieten]
   pp: [gebraten]
   aux: [haben]
   sep: false
@@ -3832,7 +4828,13 @@
   - [brauchen]
   - [braucht]
   - [brauchen]
-  past: [brauchte]
+  past:
+  - [brauchte]
+  - [brauchtest]
+  - [brauchte]
+  - [brauchten]
+  - [brauchtet]
+  - [brauchten]
   pp: [gebraucht]
   aux: [haben]
   sep: false
@@ -3855,7 +4857,13 @@
   - [brechen]
   - [brecht]
   - [brechen]
-  past: [brach]
+  past:
+  - [brach]
+  - [brachst]
+  - [brach]
+  - [brachen]
+  - [bracht]
+  - [brachen]
   pp: [gebrochen]
   aux: [haben, sein]
   sep: false
@@ -3878,7 +4886,13 @@
   - [bremsen]
   - [bremst]
   - [bremsen]
-  past: [bremste]
+  past:
+  - [bremste]
+  - [bremstest]
+  - [bremste]
+  - [bremsten]
+  - [bremstet]
+  - [bremsten]
   pp: [gebremst]
   aux: [haben]
   sep: false
@@ -3901,7 +4915,13 @@
   - [brennen]
   - [brennt]
   - [brennen]
-  past: [brannte]
+  past:
+  - [brannte]
+  - [branntest]
+  - [brannte]
+  - [brannten]
+  - [branntet]
+  - [brannten]
   pp: [gebrannt]
   aux: [haben]
   sep: false
@@ -3924,7 +4944,13 @@
   - [bringen]
   - [bringt]
   - [bringen]
-  past: [brachte]
+  past:
+  - [brachte]
+  - [brachtest]
+  - [brachte]
+  - [brachten]
+  - [brachtet]
+  - [brachten]
   pp: [gebracht]
   aux: [haben]
   sep: false
@@ -3947,7 +4973,13 @@
   - [buchen]
   - [bucht]
   - [buchen]
-  past: [buchte]
+  past:
+  - [buchte]
+  - [buchtest]
+  - [buchte]
+  - [buchten]
+  - [buchtet]
+  - [buchten]
   pp: [gebucht]
   aux: [haben]
   sep: false
@@ -3970,7 +5002,13 @@
   - [buchstabieren]
   - [buchstabiert]
   - [buchstabieren]
-  past: [buchstabierte]
+  past:
+  - [buchstabierte]
+  - [buchstabiertest]
+  - [buchstabierte]
+  - [buchstabierten]
+  - [buchstabiertet]
+  - [buchstabierten]
   pp: [buchstabiert]
   aux: [haben]
   sep: false
@@ -3993,7 +5031,13 @@
   - [bügeln]
   - [bügelt]
   - [bügeln]
-  past: [bügelte]
+  past:
+  - [bügelte]
+  - [bügeltest]
+  - [bügelte]
+  - [bügelten]
+  - [bügeltet]
+  - [bügelten]
   pp: [gebügelt]
   aux: [haben]
   sep: false
@@ -4016,7 +5060,13 @@
   - [bürsten]
   - [bürstet]
   - [bürsten]
-  past: [bürstete]
+  past:
+  - [bürstete]
+  - [bürstetest]
+  - [bürstete]
+  - [bürsteten]
+  - [bürstetet]
+  - [bürsteten]
   pp: [gebürstet]
   aux: [haben]
   sep: false

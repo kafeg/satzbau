@@ -23,7 +23,7 @@ import { pool } from './core/pool.ts'
 import { answer, cards as lessonCards, count, current, done, next, start } from './core/run.ts'
 import { type Memory, apply, dueIn, empty, init, replay } from './core/srs.ts'
 import { type Answer, type How, type Level, type Theme, askOf, texted } from './core/types.ts'
-import { type Person, at, presForms } from './core/verb.ts'
+import { type Person, at, formsOf } from './core/verb.ts'
 import { type Data, open } from './store/db.ts'
 import { parse } from './store/transfer.ts'
 import { DEFAULTS, type Prefs } from './core/settings.ts'
@@ -44,9 +44,10 @@ function reply({ card: c, q }: Question, ok: boolean, how: How): unknown {
   if (c.ex.id === 'words') return ok ? w.id : 'n:—'
   if (c.ex.id === 'gender' && w.pos === 'noun') return ok ? w.gender[0]! : (ORDER.find((x) => !w.gender.includes(x)) ?? w.gender[0]!)
   if (c.ex.id === 'plural' && w.pos === 'noun') return typesFor(w.lemma).find((t) => plRight(w, t, how) === ok) ?? typesFor(w.lemma)[0]
-  if (c.ex.id === 'conj' && w.pos === 'verb') {
-    const mine = w.pres[at(q as Person)]!
-    return { p: q, f: ok ? mine[0] : (presForms(w).find((f) => !mine.includes(f)) ?? mine[0]) }
+  if ((c.ex.id === 'conj' || c.ex.id === 'pret') && w.pos === 'verb') {
+    const t = c.ex.id === 'conj' ? 'pres' : 'past'
+    const mine = w[t][at(q as Person)]!
+    return { p: q, f: ok ? mine[0] : (formsOf(w, t).find((f) => !mine.includes(f)) ?? mine[0]) }
   }
   if (c.ex.id === 'imp' && w.pos === 'verb') {
     const f = impOptions(w).find((x) => impRight(w, { p: q as ImpPerson, f: x }) === ok) ?? impOptions(w)[0]!
@@ -161,7 +162,7 @@ function simulate(data: Data, exercises: AnyExercise[] = EXERCISES, set: Pick<Pr
           if (s.how !== 'board' && one!.ex.id === 'conj' && one!.word.pos === 'verb' && one!.q) {
             const w = one!.word
             const q = one!.q
-            const spot = arrange(presForms(w), s.mix).findIndex((f) => w.pres[at(q as Person)]!.includes(f))
+            const spot = arrange(formsOf(w), s.mix).findIndex((f) => w.pres[at(q as Person)]!.includes(f))
             if (place.has(q)) {
               byPlace.n++
               if (place.get(q) === spot) byPlace.hit++

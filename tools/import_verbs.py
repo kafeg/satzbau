@@ -13,16 +13,17 @@ from typing import Any
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lexicon, srcs  # noqa: E402
 from checks import verbs, words  # noqa: E402
-from srcs import IMP, PERSONS  # noqa: E402
+from srcs import IMP, PAST, PERSONS  # noqa: E402
 
-SLOTS = PERSONS + ('past', 'pp', 'aux') + IMP
+SLOTS = PERSONS + PAST + ('pp', 'aux') + IMP
 KJ2 = srcs.KJ2
 
 
 def flat(v):
-    """Разбор srcs → плоские поля выписки: 1s…3p, du, ihr, Sie, past, pp, aux."""
+    """Разбор srcs → плоские поля выписки: 1s…3p, past1s…past3p, du, ihr, Sie, pp, aux."""
     out = {p: v['pres'][p] for p in PERSONS}
-    out.update({k: v['imp'][k] for k in IMP}, past=v['past'], pp=v['pp'], aux=v['aux'])
+    out.update({'past' + p: v['past'][p] for p in PERSONS})
+    out.update({k: v['imp'][k] for k in IMP}, pp=v['pp'], aux=v['aux'])
     return out
 
 
@@ -97,20 +98,20 @@ class Verb(lexicon.Pos):
     def fields(self, rid, e, lemma, line, ctx):
         # формы клеток без помет; порядок — потом: правилу нужен весь набор клеток (форма в двух клетках — fischt)
         xs = {k: [x for x in lexicon.dewikt_or(e, line, k) if x not in (words.marked(line, e, k) if k in verbs.MARKED else {})]
-              for k in PERSONS + ('past', 'pp', 'aux', 'du', 'ihr')}
+              for k in PERSONS + PAST + ('pp', 'aux', 'du', 'ihr')}
         w = {'id': rid, 'lemma': lemma, 'pres': [xs[p] for p in PERSONS], 'imp': [xs['du'], xs['ihr'], []],
-             'past': xs['past'], 'pp': xs['pp'], 'aux': xs['aux']}
+             'past': [xs[k] for k in PAST], 'pp': xs['pp'], 'aux': xs['aux']}
         def get(k):
             return verbs.order(w, line, k, xs[k], ctx['seen'])
         pres = [get(p) for p in PERSONS]
         du, ihr = get('du'), get('ihr')
-        return {'pres': pres, 'past': get('past'), 'pp': get('pp'), 'aux': get('aux'),
+        return {'pres': pres, 'past': [get(k) for k in PAST], 'pp': get('pp'), 'aux': get('aux'),
                 'sep': bool(pres[2]) and ' ' in pres[2][0], 'imp': [du, ihr, verbs.imp_sie(pres[5], e['Sie'], du or ihr)]}
 
 
 def kj2_forms(pres):
     """Konjunktiv II по лицам → поля выписки, как у Präsens: Imperativ, Präteritum, Partizip II и вспомогательного нет."""
-    return {**{p: list(pres[p]) for p in PERSONS}, **{k: [] for k in IMP}, 'past': [], 'pp': [], 'aux': []}
+    return {**{p: list(pres[p]) for p in PERSONS}, **{k: [] for k in IMP + PAST}, 'pp': [], 'aux': []}
 
 
 POS = Verb()

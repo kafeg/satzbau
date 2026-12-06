@@ -8,6 +8,7 @@ import { gender } from '../core/exercises/gender.ts'
 import { IMP, imp } from '../core/exercises/imp.ts'
 import { EXERCISES } from '../core/exercises/index.ts'
 import { counter, perf, pps } from '../core/exercises/perf.ts'
+import { pret } from '../core/exercises/pret.ts'
 import { parse, plural, typeLabel } from '../core/exercises/plural.ts'
 import { answerOf } from '../core/asked.ts'
 import { formsOf, near, num } from '../core/exercises/num.ts'
@@ -114,7 +115,7 @@ test('пример к роду — чаще всего с артиклем ро�
 })
 
 test('пример существительного — не глагол в начале фразы: «Bitte beruhige dich» не пример к die Bitte', () => {
-  const verbs = new Set(courseVerbs().flatMap((v) => [v.lemma, ...v.pres.flat(), ...v.imp.flat(), ...v.past, ...v.pp].map((x) => x.split(' ')[0]!.toLowerCase())))
+  const verbs = new Set(courseVerbs().flatMap((v) => [v.lemma, ...v.pres.flat(), ...v.imp.flat(), ...v.past.flat(), ...v.pp].map((x) => x.split(' ')[0]!.toLowerCase())))
   const bad: string[] = []
   for (const w of data.nouns)
     for (const f of ['sg', 'pl']) {
@@ -332,6 +333,19 @@ test('фраза для пропуска Perfekt: aux — основной haben
   expect(data.cloze('v:gehen', 'perf:aux')?.gap.text.toLowerCase()).toMatch(/^(bin|bist|ist|sind|seid)$/)
   const ex = data.example('v:machen', 'perf')
   expect([ex?.word, ex?.also?.text].map((x) => x?.toLowerCase()).some((x) => /^(habe|hast|hat|haben|habt)$/.test(x ?? ''))).toBe(true)
+})
+
+test('Präteritum: только sein и haben, у них формы всех лиц; фраза и пример — с формой этого лица', () => {
+  expect(courseVerbs().filter(pret.fits).map((w) => w.lemma).sort()).toEqual(['haben', 'sein'])
+  for (const w of courseVerbs().filter(pret.fits)) {
+    expect(persons(w, 'past'), w.id).toEqual([...PERSONS])
+    for (const p of PERSONS)
+      for (const c of [data.cloze(w.id, `past:${p}`), data.example(w.id, `past:${p}`)]) {
+        const t = c && ('gap' in c ? c.gap.text : c.word)
+        if (t) expect(w.past[at(p)], `${w.id} ${p}: ${c.de}`).toContain(t.toLowerCase())
+      }
+  }
+  expect(data.cloze('v:sein', 'past:2s')?.gap.text.toLowerCase()).toBe('warst')
 })
 
 test('пример к спряжению — с этим лицом в Präsens; у отделяемого выделена приставка', () => {

@@ -15,19 +15,20 @@ export const noun = (lemma: string, gender: Gender[] = ['m'], extra: Partial<Nou
   ...extra,
 })
 
-// глагол: шесть форм Präsens по лицам (вариант — через «/»: «backst/bäckst»), Präteritum, Partizip II
+// глагол: шесть форм Präsens по лицам (вариант — через «/»: «backst/bäckst»), Präteritum er (лица — в extra.past), Partizip II
 export const verb = (lemma: string, pres: string[], past: string, pp: string, extra: Partial<Verb> = {}): Verb => ({
   id: `v:${lemma}`,
   pos: 'verb',
   lemma,
   pres: pres.map((x) => (x ? x.split('/') : [])),
-  past: [past],
+  past: [[], [], [past], [], [], []],
   pp: [pp],
   aux: ['haben'],
   sep: pres[2]!.includes(' '),
   imp: [[], [], []],
   refl: false,
   asked: null,
+  preterite: false,
   ru: null,
   level: 'A1',
   freq: null,

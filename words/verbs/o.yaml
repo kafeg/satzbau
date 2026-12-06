@@ -7,7 +7,13 @@
   - [stehen offen]
   - [steht offen]
   - [stehen offen]
-  past: [stand offen]
+  past:
+  - [stand offen]
+  - [standest offen, standst offen]
+  - [stand offen]
+  - [standen offen]
+  - [standet offen]
+  - [standen offen]
   pp: [offengestanden]
   aux: [haben, sein]
   sep: true
@@ -30,7 +36,13 @@
   - [operieren]
   - [operiert]
   - [operieren]
-  past: [operierte]
+  past:
+  - [operierte]
+  - [operiertest]
+  - [operierte]
+  - [operierten]
+  - [operiertet]
+  - [operierten]
   pp: [operiert]
   aux: [haben]
   sep: false
@@ -53,7 +65,13 @@
   - [opfern]
   - [opfert]
   - [opfern]
-  past: [opferte]
+  past:
+  - [opferte]
+  - [opfertest]
+  - [opferte]
+  - [opferten]
+  - [opfertet]
+  - [opferten]
   pp: [geopfert]
   aux: [haben]
   sep: false
@@ -76,7 +94,13 @@
   - [ordnen]
   - [ordnet]
   - [ordnen]
-  past: [ordnete]
+  past:
+  - [ordnete]
+  - [ordnetest]
+  - [ordnete]
+  - [ordneten]
+  - [ordnetet]
+  - [ordneten]
   pp: [geordnet]
   aux: [haben]
   sep: false
@@ -99,7 +123,13 @@
   - [organisieren]
   - [organisiert]
   - [organisieren]
-  past: [organisierte]
+  past:
+  - [organisierte]
+  - [organisiertest]
+  - [organisierte]
+  - [organisierten]
+  - [organisiertet]
+  - [organisierten]
   pp: [organisiert]
   aux: [haben]
   sep: false
@@ -122,7 +152,13 @@
   - [öffnen]
   - [öffnet]
   - [öffnen]
-  past: [öffnete]
+  past:
+  - [öffnete]
+  - [öffnetest]
+  - [öffnete]
+  - [öffneten]
+  - [öffnetet]
+  - [öffneten]
   pp: [geöffnet]
   aux: [haben]
   sep: false
@@ -145,7 +181,13 @@
   - [ölen]
   - [ölt]
   - [ölen]
-  past: [ölte]
+  past:
+  - [ölte]
+  - [öltest]
+  - [ölte]
+  - [ölten]
+  - [öltet]
+  - [ölten]
   pp: [geölt]
   aux: [haben]
   sep: false

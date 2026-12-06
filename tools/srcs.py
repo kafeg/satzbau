@@ -218,7 +218,7 @@ def dewikt_marks(r, forms, plural):
 
 def enwikt_marks(r):
     """Запись-форма enwikt с пометой: [(лемма, клетка, форма, причина)] — клетка plural, у глагола лицо Präsens (2s),
-    past или Imperativ du, ihr. Клетка — по тегам значения: «sollt» archaic только у du, у ihr — нет; Schiffe archaic — дательный ед. ч."""
+    Präteritum (past2s, без лица — past3s) или Imperativ du, ihr. Клетка — по тегам значения: «sollt» archaic только у du, у ihr — нет; Schiffe archaic — дательный ед. ч."""
     out = []
     for s in r.get('senses') or []:
         t = set(s.get('tags') or [])
@@ -226,8 +226,9 @@ def enwikt_marks(r):
         person = next((_PERSON[k] for k in _PERSON if k in t), None)
         number = 's' if 'singular' in t else 'p' if 'plural' in t else None
         if r.get('pos') == 'verb':
+            slot = f'{person}{number}' if person and number else None
             field = ('du' if number == 's' else 'ihr') if 'imperative' in t and number else \
-                f'{person}{number}' if 'present' in t and person and number else 'past' if 'preterite' in t else None
+                slot if 'present' in t and slot else 'past' + (slot or '3s') if 'preterite' in t else None
         else:
             field = 'plural' if 'plural' in t and 'singular' not in t else None
         for fo in s.get('form_of') or [] if why and field else []:
@@ -244,6 +245,8 @@ def bucket(rank):
 
 
 PERSONS = ('1s', '2s', '3s', '1p', '2p', '3p')
+# поля выписки Präteritum по лицам; past3s — основная форма (war, ging)
+PAST = tuple('past' + p for p in PERSONS)
 # лемма → глагол, чей Konjunktiv II она есть: своей записи с формами в словарях нет, а учат её отдельным модальным
 # (de.wikipedia «Modalverb»: möchte «oft als selbständiges Modalverb … empfunden»). Формы — Konjunktiv II основы
 # по dewikt, enwikt и ltdict (verb_kj2), значение — помеченное «в Konjunktiv II»; Präteritum и Partizip II нет.
@@ -265,7 +268,7 @@ def _slot(t):
 class Verb(TypedDict):
     """Формы глагола из записи одного источника."""
     pres: dict[str, list[str]]   # лицо (PERSONS) → формы
-    past: list[str]
+    past: dict[str, list[str]]   # Präteritum: лицо (PERSONS) → формы
     pp: list[str]
     aux: list[str]
     imp: dict[str, list[str]]    # кому (IMP) → формы
@@ -282,7 +285,7 @@ class LtVerb(Verb):
 
 
 def _verb() -> Verb:
-    return {'pres': {p: [] for p in PERSONS}, 'past': [], 'pp': [], 'aux': [], 'imp': {k: [] for k in IMP}, 'refl': False}
+    return {'pres': {p: [] for p in PERSONS}, 'past': {p: [] for p in PERSONS}, 'pp': [], 'aux': [], 'imp': {k: [] for k in IMP}, 'refl': False}
 
 
 def _put(xs, x):
@@ -291,7 +294,7 @@ def _put(xs, x):
 
 
 def verb_forms(r, kind) -> Verb:
-    """Präsens по лицам, Präteritum (3 л. ед. ч.), Partizip II, вспомогательный и Imperativ из записи
+    """Präsens и Präteritum по лицам, Partizip II, вспомогательный и Imperativ из записи
     dewikt или enwikt. Формы главного предложения: «stehe auf», не «aufstehe»."""
     v, head = _verb(), _verb()
     forms = r.get('forms', [])
@@ -317,7 +320,7 @@ def verb_forms(r, kind) -> Verb:
         if kind == 'dewikt' and 'Flexion:' not in (f.get('source') or ''):
             # строки заголовка: та же таблица короче, без лиц — только как запасной голос
             if t == {'past'}:
-                _put(head['past'], x)
+                _put(head['past']['3s'], x)
             elif 'participle-2' in t:
                 _put(head['pp'], x)
             elif t == {'auxiliary', 'perfect'} and x in ('haben', 'sein'):
@@ -346,8 +349,8 @@ def verb_forms(r, kind) -> Verb:
             x = ' '.join(ws)
             if s and 'indicative' in t and 'present' in t:
                 _put(v['pres'][s], x)
-            elif s == '3s' and 'indicative' in t and 'past' in t:
-                _put(v['past'], x)
+            elif s and 'indicative' in t and 'past' in t:
+                _put(v['past'][s], x)
             elif {'participle', 'perfect', 'passive'} <= t:
                 _put(head['pp'], x)
             continue
@@ -358,10 +361,10 @@ def verb_forms(r, kind) -> Verb:
             _put(v['imp']['du' if 'singular' in t else 'ihr'], x)
         elif s and {'indicative', 'present'} <= t:
             _put(v['pres'][s], x)
-        elif s == '3s' and {'indicative', 'preterite'} <= t:
-            _put(v['past'], x)
+        elif s and {'indicative', 'preterite'} <= t:
+            _put(v['past'][s], x)
         elif t == {'past'}:
-            _put(head['past'], x)
+            _put(head['past']['3s'], x)
         elif {'participle', 'past'} <= t:
             _put(v['pp'], x)
         elif t == {'auxiliary'}:
@@ -379,15 +382,17 @@ def verb_forms(r, kind) -> Verb:
                 if p in ('1s', '2s', '3s'):
                     xs = [x for x in xs if x in hp] or xs
                 v['pres'][p] = xs
+            for p in PERSONS:
+                v['past'][p] = [x for x in v['past'][p] if (' ' in x) == sep]
             for k in ('du', 'ihr', 'Sie'):
                 v['imp'][k] = [x for x in v['imp'][k] if (' ' in x.replace(' Sie', '')) == sep]
-        for k in ('past', 'pp'):
-            v[k] = head[k] or v[k]
+        v['past']['3s'] = head['past']['3s'] or v['past']['3s']
+        v['pp'] = head['pp'] or v['pp']
         for k in ('du', 'ihr'):
             v['imp'][k] = head['imp'][k] or v['imp'][k]
         return v
-    for k in ('past', 'pp'):
-        v[k] = v[k] or head[k]
+    v['past']['3s'] = v['past']['3s'] or head['past']['3s']
+    v['pp'] = v['pp'] or head['pp']
     for k in ('du', 'ihr'):
         v['imp'][k] = v['imp'][k] or head['imp'][k]
     return v
@@ -439,7 +444,9 @@ def ruwikt_verb(r) -> Verb:
         xs = _alts(x)
         if k in v['pres']:
             v['pres'][k] = xs
-        elif k in ('past', 'pp'):
+        elif k == 'past':
+            v['past']['3s'] = xs
+        elif k == 'pp':
             v[k] = xs
         elif k in v['imp']:
             v['imp'][k] = xs
@@ -469,8 +476,8 @@ def ltdict_verbs() -> dict[str, LtVerb]:
             _put(v['p'][t[i] + ('s' if t[i + 1] == 'SIN' else 'p') + neb], form)
         elif 'KJ2' in t and t[i] in '123' and not neb:
             _put(v['p']['kj2' + t[i] + ('s' if t[i + 1] == 'SIN' else 'p')], form)
-        elif 'PRT' in t and t[i] == '3' and t[i + 1] == 'SIN':
-            _put(v['p']['past' + neb], form)
+        elif 'PRT' in t and t[i] in '123':
+            _put(v['p']['past' + t[i] + ('s' if t[i + 1] == 'SIN' else 'p') + neb], form)
         elif 'PA2' in t:
             _put(v['pp'], form)
         elif 'IMP' in t:
@@ -493,7 +500,7 @@ def ltdict_verbs() -> dict[str, LtVerb]:
         r: LtVerb = {**_verb(), 'sep': sep, 'both': both, 'weak': 'SFT' in v['weak'] and 'NON' not in v['weak'], 'mod': v['mod'],
                      'kj2': {p: list(v['p'].get('kj2' + p, [])) for p in PERSONS}}
         r['pres'] = {p: main(p) for p in PERSONS}
-        r['past'], r['pp'] = main('past'), v['pp']
+        r['past'], r['pp'] = {p: main('past' + p) for p in PERSONS}, v['pp']
         r['imp'] = {k: list(v['imp'].get(k, [])) for k in IMP}
         out[lemma] = r
     # у отделяемого Imperativ в словаре только у основного глагола: steh → steh auf

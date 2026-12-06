@@ -42,7 +42,8 @@ function One({ hint, view, lead }: { hint: Hint; view: RuleView; lead?: string |
         <summary title={`${percent(hint.share)} из ${hint.n} слов словаря · источники`}>
           {level(hint.share)} · {percent(hint.share)}
         </summary>
-        {hint.sources.map((s) => (
+        {/* одна страница — одна ссылка: правило может ссылаться на два места одной статьи (past-2s) */}
+        {hint.sources.filter((s, i, xs) => xs.findIndex((x) => x.url === s.url) === i).map((s) => (
           <a key={s.url} href={s.url} target="_blank" rel="noreferrer" title={s.at}>
             {name(s.url)} ↗
           </a>

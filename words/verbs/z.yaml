@@ -7,7 +7,13 @@
   - [zahlen]
   - [zahlt]
   - [zahlen]
-  past: [zahlte]
+  past:
+  - [zahlte]
+  - [zahltest]
+  - [zahlte]
+  - [zahlten]
+  - [zahltet]
+  - [zahlten]
   pp: [gezahlt]
   aux: [haben]
   sep: false
@@ -30,7 +36,13 @@
   - [zeichnen]
   - [zeichnet]
   - [zeichnen]
-  past: [zeichnete]
+  past:
+  - [zeichnete]
+  - [zeichnetest]
+  - [zeichnete]
+  - [zeichneten]
+  - [zeichnetet]
+  - [zeichneten]
   pp: [gezeichnet]
   aux: [haben]
   sep: false
@@ -53,7 +65,13 @@
   - [zeigen]
   - [zeigt]
   - [zeigen]
-  past: [zeigte]
+  past:
+  - [zeigte]
+  - [zeigtest]
+  - [zeigte]
+  - [zeigten]
+  - [zeigtet]
+  - [zeigten]
   pp: [gezeigt]
   aux: [haben]
   sep: false
@@ -76,7 +94,13 @@
   - [zelten]
   - [zeltet]
   - [zelten]
-  past: [zeltete]
+  past:
+  - [zeltete]
+  - [zeltetest]
+  - [zeltete]
+  - [zelteten]
+  - [zeltetet]
+  - [zelteten]
   pp: [gezeltet]
   aux: [haben]
   sep: false
@@ -99,7 +123,13 @@
   - [zerbrechen]
   - [zerbrecht]
   - [zerbrechen]
-  past: [zerbrach]
+  past:
+  - [zerbrach]
+  - [zerbrachst]
+  - [zerbrach]
+  - [zerbrachen]
+  - [zerbracht]
+  - [zerbrachen]
   pp: [zerbrochen]
   aux: [haben]
   sep: false
@@ -122,7 +152,13 @@
   - [zerreißen]
   - [zerreißt]
   - [zerreißen]
-  past: [zerriss]
+  past:
+  - [zerriss]
+  - [zerrisst, zerrissest]
+  - [zerriss]
+  - [zerrissen]
+  - [zerrisst]
+  - [zerrissen]
   pp: [zerrissen]
   aux: [haben]
   sep: false
@@ -145,7 +181,13 @@
   - [zerstören]
   - [zerstört]
   - [zerstören]
-  past: [zerstörte]
+  past:
+  - [zerstörte]
+  - [zerstörtest]
+  - [zerstörte]
+  - [zerstörten]
+  - [zerstörtet]
+  - [zerstörten]
   pp: [zerstört]
   aux: [haben]
   sep: false
@@ -168,7 +210,13 @@
   - [ziehen]
   - [zieht]
   - [ziehen]
-  past: [zog]
+  past:
+  - [zog]
+  - [zogst]
+  - [zog]
+  - [zogen]
+  - [zogt]
+  - [zogen]
   pp: [gezogen]
   aux: [haben, sein]
   sep: false
@@ -191,7 +239,13 @@
   - [zitieren]
   - [zitiert]
   - [zitieren]
-  past: [zitierte]
+  past:
+  - [zitierte]
+  - [zitiertest]
+  - [zitierte]
+  - [zitierten]
+  - [zitiertet]
+  - [zitierten]
   pp: [zitiert]
   aux: [haben]
   sep: false
@@ -214,7 +268,13 @@
   - [zittern]
   - [zittert]
   - [zittern]
-  past: [zitterte]
+  past:
+  - [zitterte]
+  - [zittertest]
+  - [zitterte]
+  - [zitterten]
+  - [zittertet]
+  - [zitterten]
   pp: [gezittert]
   aux: [haben]
   sep: false
@@ -237,7 +297,13 @@
   - [bereiten zu]
   - [bereitet zu]
   - [bereiten zu]
-  past: [bereitete zu]
+  past:
+  - [bereitete zu]
+  - [bereitetest zu]
+  - [bereitete zu]
+  - [bereiteten zu]
+  - [bereitetet zu]
+  - [bereiteten zu]
   pp: [zubereitet]
   aux: [haben]
   sep: true
@@ -260,7 +326,13 @@
   - [binden zu]
   - [bindet zu]
   - [binden zu]
-  past: [band zu]
+  past:
+  - [band zu]
+  - [bandest zu, bandst zu]
+  - [band zu]
+  - [banden zu]
+  - [bandet zu]
+  - [banden zu]
   pp: [zugebunden]
   aux: [haben]
   sep: true
@@ -283,7 +355,13 @@
   - [bringen zu]
   - [bringt zu]
   - [bringen zu]
-  past: [brachte zu]
+  past:
+  - [brachte zu]
+  - [brachtest zu]
+  - [brachte zu]
+  - [brachten zu]
+  - [brachtet zu]
+  - [brachten zu]
   pp: [zugebracht]
   aux: [haben]
   sep: true
@@ -306,7 +384,13 @@
   - [zucken]
   - [zuckt]
   - [zucken]
-  past: [zuckte]
+  past:
+  - [zuckte]
+  - [zucktest]
+  - [zuckte]
+  - [zuckten]
+  - [zucktet]
+  - [zuckten]
   pp: [gezuckt]
   aux: [haben, sein]
   sep: false
@@ -329,7 +413,13 @@
   - [flüstern zu]
   - [flüstert zu]
   - [flüstern zu]
-  past: [flüsterte zu]
+  past:
+  - [flüsterte zu]
+  - [flüstertest zu]
+  - [flüsterte zu]
+  - [flüsterten zu]
+  - [flüstertet zu]
+  - [flüsterten zu]
   pp: [zugeflüstert]
   aux: [haben]
   sep: true
@@ -352,7 +442,13 @@
   - [stellen zufrieden]
   - [stellt zufrieden]
   - [stellen zufrieden]
-  past: [stellte zufrieden]
+  past:
+  - [stellte zufrieden]
+  - [stelltest zufrieden]
+  - [stellte zufrieden]
+  - [stellten zufrieden]
+  - [stelltet zufrieden]
+  - [stellten zufrieden]
   pp: [zufriedengestellt]
   aux: [haben]
   sep: true
@@ -375,7 +471,13 @@
   - [frieren zu]
   - [friert zu]
   - [frieren zu]
-  past: [fror zu]
+  past:
+  - [fror zu]
+  - [frorst zu]
+  - [fror zu]
+  - [froren zu]
+  - [frort zu]
+  - [froren zu]
   pp: [zugefroren]
   aux: [sein]
   sep: true
@@ -398,7 +500,13 @@
   - [geben zu]
   - [gebt zu]
   - [geben zu]
-  past: [gab zu]
+  past:
+  - [gab zu]
+  - [gabst zu]
+  - [gab zu]
+  - [gaben zu]
+  - [gabt zu]
+  - [gaben zu]
   pp: [zugegeben]
   aux: [haben]
   sep: true
@@ -421,7 +529,13 @@
   - [gehen zu]
   - [geht zu]
   - [gehen zu]
-  past: [ging zu]
+  past:
+  - [ging zu]
+  - [gingst zu]
+  - [ging zu]
+  - [gingen zu]
+  - [gingt zu]
+  - [gingen zu]
   pp: [zugegangen]
   aux: [sein]
   sep: true
@@ -444,7 +558,13 @@
   - [hören zu]
   - [hört zu]
   - [hören zu]
-  past: [hörte zu]
+  past:
+  - [hörte zu]
+  - [hörtest zu]
+  - [hörte zu]
+  - [hörten zu]
+  - [hörtet zu]
+  - [hörten zu]
   pp: [zugehört]
   aux: [haben]
   sep: true
@@ -467,7 +587,13 @@
   - [kommen zu]
   - [kommt zu]
   - [kommen zu]
-  past: [kam zu]
+  past:
+  - [kam zu]
+  - [kamst zu]
+  - [kam zu]
+  - [kamen zu]
+  - [kamt zu]
+  - [kamen zu]
   pp: [zugekommen]
   aux: [sein]
   sep: true
@@ -490,7 +616,13 @@
   - [lassen zu]
   - [lasst zu]
   - [lassen zu]
-  past: [ließ zu]
+  past:
+  - [ließ zu]
+  - [ließt zu, ließest zu]
+  - [ließ zu]
+  - [ließen zu]
+  - [ließt zu]
+  - [ließen zu]
   pp: [zugelassen]
   aux: [haben]
   sep: true
@@ -513,7 +645,13 @@
   - [legen zu]
   - [legt zu]
   - [legen zu]
-  past: [legte zu]
+  past:
+  - [legte zu]
+  - [legtest zu]
+  - [legte zu]
+  - [legten zu]
+  - [legtet zu]
+  - [legten zu]
   pp: [zugelegt]
   aux: [haben]
   sep: true
@@ -536,7 +674,13 @@
   - [machen zu]
   - [macht zu]
   - [machen zu]
-  past: [machte zu]
+  past:
+  - [machte zu]
+  - [machtest zu]
+  - [machte zu]
+  - [machten zu]
+  - [machtet zu]
+  - [machten zu]
   pp: [zugemacht]
   aux: [haben]
   sep: true
@@ -559,7 +703,13 @@
   - [nehmen zu]
   - [nehmt zu]
   - [nehmen zu]
-  past: [nahm zu]
+  past:
+  - [nahm zu]
+  - [nahmst zu]
+  - [nahm zu]
+  - [nahmen zu]
+  - [nahmt zu]
+  - [nahmen zu]
   pp: [zugenommen]
   aux: [haben]
   sep: true
@@ -582,7 +732,13 @@
   - [zupfen]
   - [zupft]
   - [zupfen]
-  past: [zupfte]
+  past:
+  - [zupfte]
+  - [zupftest]
+  - [zupfte]
+  - [zupften]
+  - [zupftet]
+  - [zupften]
   pp: [gezupft]
   aux: [haben]
   sep: false
@@ -605,7 +761,13 @@
   - [kommen zurecht]
   - [kommt zurecht]
   - [kommen zurecht]
-  past: [kam zurecht]
+  past:
+  - [kam zurecht]
+  - [kamst zurecht]
+  - [kam zurecht]
+  - [kamen zurecht]
+  - [kamt zurecht]
+  - [kamen zurecht]
   pp: [zurechtgekommen]
   aux: [sein]
   sep: true
@@ -628,7 +790,13 @@
   - [bekommen zurück]
   - [bekommt zurück]
   - [bekommen zurück]
-  past: [bekam zurück]
+  past:
+  - [bekam zurück]
+  - [bekamst zurück]
+  - [bekam zurück]
+  - [bekamen zurück]
+  - [bekamt zurück]
+  - [bekamen zurück]
   pp: [zurückbekommen]
   aux: [haben]
   sep: true
@@ -651,7 +819,13 @@
   - [bleiben zurück]
   - [bleibt zurück]
   - [bleiben zurück]
-  past: [blieb zurück]
+  past:
+  - [blieb zurück]
+  - [bliebst zurück]
+  - [blieb zurück]
+  - [blieben zurück]
+  - [bliebt zurück]
+  - [blieben zurück]
   pp: [zurückgeblieben]
   aux: [sein]
   sep: true
@@ -674,7 +848,13 @@
   - [bringen zurück]
   - [bringt zurück]
   - [bringen zurück]
-  past: [brachte zurück]
+  past:
+  - [brachte zurück]
+  - [brachtest zurück]
+  - [brachte zurück]
+  - [brachten zurück]
+  - [brachtet zurück]
+  - [brachten zurück]
   pp: [zurückgebracht]
   aux: [haben]
   sep: true
@@ -697,7 +877,13 @@
   - [fahren zurück]
   - [fahrt zurück]
   - [fahren zurück]
-  past: [fuhr zurück]
+  past:
+  - [fuhr zurück]
+  - [fuhrst zurück]
+  - [fuhr zurück]
+  - [fuhren zurück]
+  - [fuhrt zurück]
+  - [fuhren zurück]
   pp: [zurückgefahren]
   aux: [sein, haben]
   sep: true
@@ -720,7 +906,13 @@
   - [geben zurück]
   - [gebt zurück]
   - [geben zurück]
-  past: [gab zurück]
+  past:
+  - [gab zurück]
+  - [gabst zurück]
+  - [gab zurück]
+  - [gaben zurück]
+  - [gabt zurück]
+  - [gaben zurück]
   pp: [zurückgegeben]
   aux: [haben]
   sep: true
@@ -743,7 +935,13 @@
   - [gehen zurück]
   - [geht zurück]
   - [gehen zurück]
-  past: [ging zurück]
+  past:
+  - [ging zurück]
+  - [gingst zurück]
+  - [ging zurück]
+  - [gingen zurück]
+  - [gingt zurück]
+  - [gingen zurück]
   pp: [zurückgegangen]
   aux: [sein]
   sep: true
@@ -766,7 +964,13 @@
   - [halten zurück]
   - [haltet zurück]
   - [halten zurück]
-  past: [hielt zurück]
+  past:
+  - [hielt zurück]
+  - [hieltest zurück, hieltst zurück]
+  - [hielt zurück]
+  - [hielten zurück]
+  - [hieltet zurück]
+  - [hielten zurück]
   pp: [zurückgehalten]
   aux: [haben]
   sep: true
@@ -789,7 +993,13 @@
   - [kehren zurück]
   - [kehrt zurück]
   - [kehren zurück]
-  past: [kehrte zurück]
+  past:
+  - [kehrte zurück]
+  - [kehrtest zurück]
+  - [kehrte zurück]
+  - [kehrten zurück]
+  - [kehrtet zurück]
+  - [kehrten zurück]
   pp: [zurückgekehrt]
   aux: [sein]
   sep: true
@@ -812,7 +1022,13 @@
   - [kommen zurück]
   - [kommt zurück]
   - [kommen zurück]
-  past: [kam zurück]
+  past:
+  - [kam zurück]
+  - [kamst zurück]
+  - [kam zurück]
+  - [kamen zurück]
+  - [kamt zurück]
+  - [kamen zurück]
   pp: [zurückgekommen]
   aux: [sein]
   sep: true
@@ -835,7 +1051,13 @@
   - [lassen zurück]
   - [lasst zurück]
   - [lassen zurück]
-  past: [ließ zurück]
+  past:
+  - [ließ zurück]
+  - [ließt zurück, ließest zurück]
+  - [ließ zurück]
+  - [ließen zurück]
+  - [ließt zurück]
+  - [ließen zurück]
   pp: [zurückgelassen]
   aux: [haben]
   sep: true
@@ -858,7 +1080,13 @@
   - [legen zurück]
   - [legt zurück]
   - [legen zurück]
-  past: [legte zurück]
+  past:
+  - [legte zurück]
+  - [legtest zurück]
+  - [legte zurück]
+  - [legten zurück]
+  - [legtet zurück]
+  - [legten zurück]
   pp: [zurückgelegt]
   aux: [haben]
   sep: true
@@ -881,7 +1109,13 @@
   - [nehmen zurück]
   - [nehmt zurück]
   - [nehmen zurück]
-  past: [nahm zurück]
+  past:
+  - [nahm zurück]
+  - [nahmst zurück]
+  - [nahm zurück]
+  - [nahmen zurück]
+  - [nahmt zurück]
+  - [nahmen zurück]
   pp: [zurückgenommen]
   aux: [haben]
   sep: true
@@ -904,7 +1138,13 @@
   - [rufen zurück]
   - [ruft zurück]
   - [rufen zurück]
-  past: [rief zurück]
+  past:
+  - [rief zurück]
+  - [riefst zurück]
+  - [rief zurück]
+  - [riefen zurück]
+  - [rieft zurück]
+  - [riefen zurück]
   pp: [zurückgerufen]
   aux: [haben]
   sep: true
@@ -927,7 +1167,13 @@
   - [schreiben zurück]
   - [schreibt zurück]
   - [schreiben zurück]
-  past: [schrieb zurück]
+  past:
+  - [schrieb zurück]
+  - [schriebst zurück]
+  - [schrieb zurück]
+  - [schrieben zurück]
+  - [schriebt zurück]
+  - [schrieben zurück]
   pp: [zurückgeschrieben]
   aux: [haben]
   sep: true
@@ -950,7 +1196,13 @@
   - [stellen zurück]
   - [stellt zurück]
   - [stellen zurück]
-  past: [stellte zurück]
+  past:
+  - [stellte zurück]
+  - [stelltest zurück]
+  - [stellte zurück]
+  - [stellten zurück]
+  - [stelltet zurück]
+  - [stellten zurück]
   pp: [zurückgestellt]
   aux: [haben]
   sep: true
@@ -973,7 +1225,13 @@
   - [treten zurück]
   - [tretet zurück]
   - [treten zurück]
-  past: [trat zurück]
+  past:
+  - [trat zurück]
+  - [tratest zurück, tratst zurück]
+  - [trat zurück]
+  - [traten zurück]
+  - [tratet zurück]
+  - [traten zurück]
   pp: [zurückgetreten]
   aux: [sein]
   sep: true
@@ -996,7 +1254,13 @@
   - [wollen zurück]
   - [wollt zurück]
   - [wollen zurück]
-  past: [wollte zurück]
+  past:
+  - [wollte zurück]
+  - [wolltest zurück]
+  - [wollte zurück]
+  - [wollten zurück]
+  - [wolltet zurück]
+  - [wollten zurück]
   pp: [zurückgewollt, zurückwollen]
   aux: [haben]
   sep: true
@@ -1019,7 +1283,13 @@
   - [zahlen zurück]
   - [zahlt zurück]
   - [zahlen zurück]
-  past: [zahlte zurück]
+  past:
+  - [zahlte zurück]
+  - [zahltest zurück]
+  - [zahlte zurück]
+  - [zahlten zurück]
+  - [zahltet zurück]
+  - [zahlten zurück]
   pp: [zurückgezahlt]
   aux: [haben]
   sep: true
@@ -1042,7 +1312,13 @@
   - [ziehen zurück]
   - [zieht zurück]
   - [ziehen zurück]
-  past: [zog zurück]
+  past:
+  - [zog zurück]
+  - [zogst zurück]
+  - [zog zurück]
+  - [zogen zurück]
+  - [zogt zurück]
+  - [zogen zurück]
   pp: [zurückgezogen]
   aux: [haben]
   sep: true
@@ -1065,7 +1341,13 @@
   - [sagen zu]
   - [sagt zu]
   - [sagen zu]
-  past: [sagte zu]
+  past:
+  - [sagte zu]
+  - [sagtest zu]
+  - [sagte zu]
+  - [sagten zu]
+  - [sagtet zu]
+  - [sagten zu]
   pp: [zugesagt]
   aux: [haben]
   sep: true
@@ -1088,7 +1370,13 @@
   - [arbeiten zusammen]
   - [arbeitet zusammen]
   - [arbeiten zusammen]
-  past: [arbeitete zusammen]
+  past:
+  - [arbeitete zusammen]
+  - [arbeitetest zusammen]
+  - [arbeitete zusammen]
+  - [arbeiteten zusammen]
+  - [arbeitetet zusammen]
+  - [arbeiteten zusammen]
   pp: [zusammengearbeitet]
   aux: [haben]
   sep: true
@@ -1111,7 +1399,13 @@
   - [bauen zusammen]
   - [baut zusammen]
   - [bauen zusammen]
-  past: [baute zusammen]
+  past:
+  - [baute zusammen]
+  - [bautest zusammen]
+  - [baute zusammen]
+  - [bauten zusammen]
+  - [bautet zusammen]
+  - [bauten zusammen]
   pp: [zusammengebaut]
   aux: [haben]
   sep: true
@@ -1134,7 +1428,13 @@
   - [brechen zusammen]
   - [brecht zusammen]
   - [brechen zusammen]
-  past: [brach zusammen]
+  past:
+  - [brach zusammen]
+  - [brachst zusammen]
+  - [brach zusammen]
+  - [brachen zusammen]
+  - [bracht zusammen]
+  - [brachen zusammen]
   pp: [zusammengebrochen]
   aux: [sein]
   sep: true
@@ -1157,7 +1457,13 @@
   - [kommen zusammen]
   - [kommt zusammen]
   - [kommen zusammen]
-  past: [kam zusammen]
+  past:
+  - [kam zusammen]
+  - [kamst zusammen]
+  - [kam zusammen]
+  - [kamen zusammen]
+  - [kamt zusammen]
+  - [kamen zusammen]
   pp: [zusammengekommen]
   aux: [sein]
   sep: true
@@ -1180,7 +1486,13 @@
   - [leben zusammen]
   - [lebt zusammen]
   - [leben zusammen]
-  past: [lebte zusammen]
+  past:
+  - [lebte zusammen]
+  - [lebtest zusammen]
+  - [lebte zusammen]
+  - [lebten zusammen]
+  - [lebtet zusammen]
+  - [lebten zusammen]
   pp: [zusammengelebt]
   aux: [haben]
   sep: true
@@ -1203,7 +1515,13 @@
   - [passen zusammen]
   - [passt zusammen]
   - [passen zusammen]
-  past: [passte zusammen]
+  past:
+  - [passte zusammen]
+  - [passtest zusammen]
+  - [passte zusammen]
+  - [passten zusammen]
+  - [passtet zusammen]
+  - [passten zusammen]
   pp: [zusammengepasst]
   aux: [haben]
   sep: true
@@ -1226,7 +1544,13 @@
   - [wohnen zusammen]
   - [wohnt zusammen]
   - [wohnen zusammen]
-  past: [wohnte zusammen]
+  past:
+  - [wohnte zusammen]
+  - [wohntest zusammen]
+  - [wohnte zusammen]
+  - [wohnten zusammen]
+  - [wohntet zusammen]
+  - [wohnten zusammen]
   pp: [zusammengewohnt]
   aux: [haben]
   sep: true
@@ -1249,7 +1573,13 @@
   - [schauen zu]
   - [schaut zu]
   - [schauen zu]
-  past: [schaute zu]
+  past:
+  - [schaute zu]
+  - [schautest zu]
+  - [schaute zu]
+  - [schauten zu]
+  - [schautet zu]
+  - [schauten zu]
   pp: [zugeschaut]
   aux: [haben]
   sep: true
@@ -1272,7 +1602,13 @@
   - [schlagen zu]
   - [schlagt zu]
   - [schlagen zu]
-  past: [schlug zu]
+  past:
+  - [schlug zu]
+  - [schlugst zu]
+  - [schlug zu]
+  - [schlugen zu]
+  - [schlugt zu]
+  - [schlugen zu]
   pp: [zugeschlagen]
   aux: [haben, sein]
   sep: true
@@ -1295,7 +1631,13 @@
   - [schreiben zu]
   - [schreibt zu]
   - [schreiben zu]
-  past: [schrieb zu]
+  past:
+  - [schrieb zu]
+  - [schriebst zu]
+  - [schrieb zu]
+  - [schrieben zu]
+  - [schriebt zu]
+  - [schrieben zu]
   pp: [zugeschrieben]
   aux: [haben]
   sep: true
@@ -1318,7 +1660,13 @@
   - [sehen zu]
   - [seht zu]
   - [sehen zu]
-  past: [sah zu]
+  past:
+  - [sah zu]
+  - [sahst zu]
+  - [sah zu]
+  - [sahen zu]
+  - [saht zu]
+  - [sahen zu]
   pp: [zugesehen]
   aux: [haben]
   sep: true
@@ -1341,7 +1689,13 @@
   - [stellen zu]
   - [stellt zu]
   - [stellen zu]
-  past: [stellte zu]
+  past:
+  - [stellte zu]
+  - [stelltest zu]
+  - [stellte zu]
+  - [stellten zu]
+  - [stelltet zu]
+  - [stellten zu]
   pp: [zugestellt]
   aux: [haben]
   sep: true
@@ -1364,7 +1718,13 @@
   - [stimmen zu]
   - [stimmt zu]
   - [stimmen zu]
-  past: [stimmte zu]
+  past:
+  - [stimmte zu]
+  - [stimmtest zu]
+  - [stimmte zu]
+  - [stimmten zu]
+  - [stimmtet zu]
+  - [stimmten zu]
   pp: [zugestimmt]
   aux: [haben]
   sep: true
@@ -1387,7 +1747,13 @@
   - [stoßen zu]
   - [stoßt zu]
   - [stoßen zu]
-  past: [stieß zu]
+  past:
+  - [stieß zu]
+  - [stießt zu, stießest zu]
+  - [stieß zu]
+  - [stießen zu]
+  - [stießt zu]
+  - [stießen zu]
   pp: [zugestoßen]
   aux: [haben, sein]
   sep: true
@@ -1410,7 +1776,13 @@
   - [tragen zu]
   - [tragt zu]
   - [tragen zu]
-  past: [trug zu]
+  past:
+  - [trug zu]
+  - [trugst zu]
+  - [trug zu]
+  - [trugen zu]
+  - [trugt zu]
+  - [trugen zu]
   pp: [zugetragen]
   aux: [haben]
   sep: true
@@ -1433,7 +1805,13 @@
   - [werfen zu]
   - [werft zu]
   - [werfen zu]
-  past: [warf zu]
+  past:
+  - [warf zu]
+  - [warfst zu]
+  - [warf zu]
+  - [warfen zu]
+  - [warft zu]
+  - [warfen zu]
   pp: [zugeworfen]
   aux: [haben]
   sep: true
@@ -1456,7 +1834,13 @@
   - [winken zu]
   - [winkt zu]
   - [winken zu]
-  past: [winkte zu]
+  past:
+  - [winkte zu]
+  - [winktest zu]
+  - [winkte zu]
+  - [winkten zu]
+  - [winktet zu]
+  - [winkten zu]
   pp: [zugewinkt, zugewunken]
   aux: [haben]
   sep: true
@@ -1479,7 +1863,13 @@
   - [ziehen zu]
   - [zieht zu]
   - [ziehen zu]
-  past: [zog zu]
+  past:
+  - [zog zu]
+  - [zogst zu]
+  - [zog zu]
+  - [zogen zu]
+  - [zogt zu]
+  - [zogen zu]
   pp: [zugezogen]
   aux: [haben, sein]
   sep: true
@@ -1502,7 +1892,13 @@
   - [zwinkern zu]
   - [zwinkert zu]
   - [zwinkern zu]
-  past: [zwinkerte zu]
+  past:
+  - [zwinkerte zu]
+  - [zwinkertest zu]
+  - [zwinkerte zu]
+  - [zwinkerten zu]
+  - [zwinkertet zu]
+  - [zwinkerten zu]
   pp: [zugezwinkert]
   aux: [haben]
   sep: true
@@ -1525,7 +1921,13 @@
   - [zweifeln]
   - [zweifelt]
   - [zweifeln]
-  past: [zweifelte]
+  past:
+  - [zweifelte]
+  - [zweifeltest]
+  - [zweifelte]
+  - [zweifelten]
+  - [zweifeltet]
+  - [zweifelten]
   pp: [gezweifelt]
   aux: [haben]
   sep: false
@@ -1548,7 +1950,13 @@
   - [zwingen]
   - [zwingt]
   - [zwingen]
-  past: [zwang]
+  past:
+  - [zwang]
+  - [zwangst]
+  - [zwang]
+  - [zwangen]
+  - [zwangt]
+  - [zwangen]
   pp: [gezwungen]
   aux: [haben]
   sep: false
@@ -1571,7 +1979,13 @@
   - [zählen]
   - [zählt]
   - [zählen]
-  past: [zählte]
+  past:
+  - [zählte]
+  - [zähltest]
+  - [zählte]
+  - [zählten]
+  - [zähltet]
+  - [zählten]
   pp: [gezählt]
   aux: [haben]
   sep: false
@@ -1594,7 +2008,13 @@
   - [zögern]
   - [zögert]
   - [zögern]
-  past: [zögerte]
+  past:
+  - [zögerte]
+  - [zögertest]
+  - [zögerte]
+  - [zögerten]
+  - [zögertet]
+  - [zögerten]
   pp: [gezögert]
   aux: [haben]
   sep: false
@@ -1617,7 +2037,13 @@
   - [züchten]
   - [züchtet]
   - [züchten]
-  past: [züchtete]
+  past:
+  - [züchtete]
+  - [züchtetest]
+  - [züchtete]
+  - [züchteten]
+  - [züchtetet]
+  - [züchteten]
   pp: [gezüchtet]
   aux: [haben]
   sep: false

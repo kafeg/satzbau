@@ -7,7 +7,13 @@
   - [garantieren]
   - [garantiert]
   - [garantieren]
-  past: [garantierte]
+  past:
+  - [garantierte]
+  - [garantiertest]
+  - [garantierte]
+  - [garantierten]
+  - [garantiertet]
+  - [garantierten]
   pp: [garantiert]
   aux: [haben]
   sep: false
@@ -30,7 +36,13 @@
   - [geben]
   - [gebt]
   - [geben]
-  past: [gab]
+  past:
+  - [gab]
+  - [gabst]
+  - [gab]
+  - [gaben]
+  - [gabt]
+  - [gaben]
   pp: [gegeben]
   aux: [haben]
   sep: false
@@ -53,7 +65,13 @@
   - [gebrauchen]
   - [gebraucht]
   - [gebrauchen]
-  past: [gebrauchte]
+  past:
+  - [gebrauchte]
+  - [gebrauchtest]
+  - [gebrauchte]
+  - [gebrauchten]
+  - [gebrauchtet]
+  - [gebrauchten]
   pp: [gebraucht]
   aux: [haben]
   sep: false
@@ -76,7 +94,13 @@
   - [gebären]
   - [gebärt]
   - [gebären]
-  past: [gebar]
+  past:
+  - [gebar]
+  - [gebarst]
+  - [gebar]
+  - [gebaren]
+  - [gebart]
+  - [gebaren]
   pp: [geboren]
   aux: [haben]
   sep: false
@@ -99,7 +123,13 @@
   - [gedeihen]
   - [gedeiht]
   - [gedeihen]
-  past: [gedieh]
+  past:
+  - [gedieh]
+  - [gediehst]
+  - [gedieh]
+  - [gediehen]
+  - [gedieht]
+  - [gediehen]
   pp: [gediehen]
   aux: [sein]
   sep: false
@@ -122,7 +152,13 @@
   - [gedenken]
   - [gedenkt]
   - [gedenken]
-  past: [gedachte]
+  past:
+  - [gedachte]
+  - [gedachtest]
+  - [gedachte]
+  - [gedachten]
+  - [gedachtet]
+  - [gedachten]
   pp: [gedacht]
   aux: [haben]
   sep: false
@@ -145,7 +181,13 @@
   - [gefallen]
   - [gefallt]
   - [gefallen]
-  past: [gefiel]
+  past:
+  - [gefiel]
+  - [gefielst]
+  - [gefiel]
+  - [gefielen]
+  - [gefielt]
+  - [gefielen]
   pp: [gefallen]
   aux: [haben]
   sep: false
@@ -168,7 +210,13 @@
   - [gefrieren]
   - [gefriert]
   - [gefrieren]
-  past: [gefror]
+  past:
+  - [gefror]
+  - [gefrorst]
+  - [gefror]
+  - [gefroren]
+  - [gefrort]
+  - [gefroren]
   pp: [gefroren]
   aux: [sein]
   sep: false
@@ -191,7 +239,13 @@
   - [stehen gegenüber]
   - [steht gegenüber]
   - [stehen gegenüber]
-  past: [stand gegenüber]
+  past:
+  - [stand gegenüber]
+  - [standest gegenüber, standst gegenüber]
+  - [stand gegenüber]
+  - [standen gegenüber]
+  - [standet gegenüber]
+  - [standen gegenüber]
   pp: [gegenübergestanden]
   aux: [haben]
   sep: true
@@ -214,7 +268,13 @@
   - [gehen]
   - [geht]
   - [gehen]
-  past: [ging]
+  past:
+  - [ging]
+  - [gingst]
+  - [ging]
+  - [gingen]
+  - [gingt]
+  - [gingen]
   pp: [gegangen]
   aux: [sein]
   sep: false
@@ -237,7 +297,13 @@
   - [gehorchen]
   - [gehorcht]
   - [gehorchen]
-  past: [gehorchte]
+  past:
+  - [gehorchte]
+  - [gehorchtest]
+  - [gehorchte]
+  - [gehorchten]
+  - [gehorchtet]
+  - [gehorchten]
   pp: [gehorcht]
   aux: [haben]
   sep: false
@@ -260,7 +326,13 @@
   - [gehören]
   - [gehört]
   - [gehören]
-  past: [gehörte]
+  past:
+  - [gehörte]
+  - [gehörtest]
+  - [gehörte]
+  - [gehörten]
+  - [gehörtet]
+  - [gehörten]
   pp: [gehört]
   aux: [haben]
   sep: false
@@ -283,7 +355,13 @@
   - [gelangen]
   - [gelangt]
   - [gelangen]
-  past: [gelangte]
+  past:
+  - [gelangte]
+  - [gelangtest]
+  - [gelangte]
+  - [gelangten]
+  - [gelangtet]
+  - [gelangten]
   pp: [gelangt]
   aux: [sein]
   sep: false
@@ -306,7 +384,13 @@
   - [gelingen]
   - [gelingt]
   - [gelingen]
-  past: [gelang]
+  past:
+  - [gelang]
+  - [gelangst]
+  - [gelang]
+  - [gelangen]
+  - [gelangt]
+  - [gelangen]
   pp: [gelungen]
   aux: [sein]
   sep: false
@@ -329,7 +413,13 @@
   - [gelten]
   - [geltet]
   - [gelten]
-  past: [galt]
+  past:
+  - [galt]
+  - [galtest, galtst]
+  - [galt]
+  - [galten]
+  - [galtet]
+  - [galten]
   pp: [gegolten]
   aux: [haben]
   sep: false
@@ -352,7 +442,13 @@
   - [genesen]
   - [genest]
   - [genesen]
-  past: [genas]
+  past:
+  - [genas]
+  - [genast, genasest]
+  - [genas]
+  - [genasen]
+  - [genast]
+  - [genasen]
   pp: [genesen]
   aux: [sein]
   sep: false
@@ -375,7 +471,13 @@
   - [genießen]
   - [genießt]
   - [genießen]
-  past: [genoss]
+  past:
+  - [genoss]
+  - [genosst, genossest]
+  - [genoss]
+  - [genossen]
+  - [genosst]
+  - [genossen]
   pp: [genossen]
   aux: [haben]
   sep: false
@@ -398,7 +500,13 @@
   - [genügen]
   - [genügt]
   - [genügen]
-  past: [genügte]
+  past:
+  - [genügte]
+  - [genügtest]
+  - [genügte]
+  - [genügten]
+  - [genügtet]
+  - [genügten]
   pp: [genügt]
   aux: [haben]
   sep: false
@@ -421,7 +529,13 @@
   - [geraten]
   - [geratet]
   - [geraten]
-  past: [geriet]
+  past:
+  - [geriet]
+  - [gerietest, gerietst]
+  - [geriet]
+  - [gerieten]
+  - [gerietet]
+  - [gerieten]
   pp: [geraten]
   aux: [sein]
   sep: false
@@ -444,7 +558,13 @@
   - [geschehen]
   - [gescheht]
   - [geschehen]
-  past: [geschah]
+  past:
+  - [geschah]
+  - [geschahst]
+  - [geschah]
+  - [geschahen]
+  - [geschaht]
+  - [geschahen]
   pp: [geschehen]
   aux: [sein]
   sep: false
@@ -467,7 +587,13 @@
   - [gestatten]
   - [gestattet]
   - [gestatten]
-  past: [gestattete]
+  past:
+  - [gestattete]
+  - [gestattetest]
+  - [gestattete]
+  - [gestatteten]
+  - [gestattetet]
+  - [gestatteten]
   pp: [gestattet]
   aux: [haben]
   sep: false
@@ -490,7 +616,13 @@
   - [gestehen]
   - [gesteht]
   - [gestehen]
-  past: [gestand]
+  past:
+  - [gestand]
+  - [gestandest, gestandst]
+  - [gestand]
+  - [gestanden]
+  - [gestandet]
+  - [gestanden]
   pp: [gestanden]
   aux: [haben]
   sep: false
@@ -513,7 +645,13 @@
   - [gewinnen]
   - [gewinnt]
   - [gewinnen]
-  past: [gewann]
+  past:
+  - [gewann]
+  - [gewannst]
+  - [gewann]
+  - [gewannen]
+  - [gewannt]
+  - [gewannen]
   pp: [gewonnen]
   aux: [haben]
   sep: false
@@ -536,7 +674,13 @@
   - [gewähren]
   - [gewährt]
   - [gewähren]
-  past: [gewährte]
+  past:
+  - [gewährte]
+  - [gewährtest]
+  - [gewährte]
+  - [gewährten]
+  - [gewährtet]
+  - [gewährten]
   pp: [gewährt]
   aux: [haben]
   sep: false
@@ -559,7 +703,13 @@
   - [gewöhnen]
   - [gewöhnt]
   - [gewöhnen]
-  past: [gewöhnte]
+  past:
+  - [gewöhnte]
+  - [gewöhntest]
+  - [gewöhnte]
+  - [gewöhnten]
+  - [gewöhntet]
+  - [gewöhnten]
   pp: [gewöhnt]
   aux: [haben]
   sep: false
@@ -582,7 +732,13 @@
   - [gießen]
   - [gießt]
   - [gießen]
-  past: [goss]
+  past:
+  - [goss]
+  - [gossest, gosst]
+  - [goss]
+  - [gossen]
+  - [gosst]
+  - [gossen]
   pp: [gegossen]
   aux: [haben]
   sep: false
@@ -605,7 +761,13 @@
   - [glauben]
   - [glaubt]
   - [glauben]
-  past: [glaubte]
+  past:
+  - [glaubte]
+  - [glaubtest]
+  - [glaubte]
+  - [glaubten]
+  - [glaubtet]
+  - [glaubten]
   pp: [geglaubt]
   aux: [haben]
   sep: false
@@ -628,7 +790,13 @@
   - [gleichen]
   - [gleicht]
   - [gleichen]
-  past: [glich]
+  past:
+  - [glich]
+  - [glichst]
+  - [glich]
+  - [glichen]
+  - [glicht]
+  - [glichen]
   pp: [geglichen]
   aux: [haben]
   sep: false
@@ -651,7 +819,13 @@
   - [gleiten]
   - [gleitet]
   - [gleiten]
-  past: [glitt]
+  past:
+  - [glitt]
+  - [glittest, glittst]
+  - [glitt]
+  - [glitten]
+  - [glittet]
+  - [glitten]
   pp: [geglitten]
   aux: [sein]
   sep: false
@@ -674,7 +848,13 @@
   - [glimmen]
   - [glimmt]
   - [glimmen]
-  past: [glomm, glimmte]
+  past:
+  - [glomm, glimmte]
+  - [glommst, glimmtest]
+  - [glomm, glimmte]
+  - [glommen, glimmten]
+  - [glommt, glimmtet]
+  - [glommen, glimmten]
   pp: [geglommen, geglimmt]
   aux: [haben]
   sep: false
@@ -697,7 +877,13 @@
   - [glänzen]
   - [glänzt]
   - [glänzen]
-  past: [glänzte]
+  past:
+  - [glänzte]
+  - [glänztest]
+  - [glänzte]
+  - [glänzten]
+  - [glänztet]
+  - [glänzten]
   pp: [geglänzt]
   aux: [haben]
   sep: false
@@ -720,7 +906,13 @@
   - [glätten]
   - [glättet]
   - [glätten]
-  past: [glättete]
+  past:
+  - [glättete]
+  - [glättetest]
+  - [glättete]
+  - [glätteten]
+  - [glättetet]
+  - [glätteten]
   pp: [geglättet]
   aux: [haben]
   sep: false
@@ -743,7 +935,13 @@
   - [graben]
   - [grabt]
   - [graben]
-  past: [grub]
+  past:
+  - [grub]
+  - [grubst]
+  - [grub]
+  - [gruben]
+  - [grubt]
+  - [gruben]
   pp: [gegraben]
   aux: [haben]
   sep: false
@@ -766,7 +964,13 @@
   - [gratulieren]
   - [gratuliert]
   - [gratulieren]
-  past: [gratulierte]
+  past:
+  - [gratulierte]
+  - [gratuliertest]
+  - [gratulierte]
+  - [gratulierten]
+  - [gratuliertet]
+  - [gratulierten]
   pp: [gratuliert]
   aux: [haben]
   sep: false
@@ -789,7 +993,13 @@
   - [greifen]
   - [greift]
   - [greifen]
-  past: [griff]
+  past:
+  - [griff]
+  - [griffst]
+  - [griff]
+  - [griffen]
+  - [grifft]
+  - [griffen]
   pp: [gegriffen]
   aux: [haben]
   sep: false
@@ -812,7 +1022,13 @@
   - [grenzen]
   - [grenzt]
   - [grenzen]
-  past: [grenzte]
+  past:
+  - [grenzte]
+  - [grenztest]
+  - [grenzte]
+  - [grenzten]
+  - [grenztet]
+  - [grenzten]
   pp: [gegrenzt]
   aux: [haben]
   sep: false
@@ -835,7 +1051,13 @@
   - [grillen]
   - [grillt]
   - [grillen]
-  past: [grillte]
+  past:
+  - [grillte]
+  - [grilltest]
+  - [grillte]
+  - [grillten]
+  - [grilltet]
+  - [grillten]
   pp: [gegrillt]
   aux: [haben]
   sep: false
@@ -858,7 +1080,13 @@
   - [ziehen groß]
   - [zieht groß]
   - [ziehen groß]
-  past: [zog groß]
+  past:
+  - [zog groß]
+  - [zogst groß]
+  - [zog groß]
+  - [zogen groß]
+  - [zogt groß]
+  - [zogen groß]
   pp: [großgezogen]
   aux: [haben]
   sep: true
@@ -881,7 +1109,13 @@
   - [gründen]
   - [gründet]
   - [gründen]
-  past: [gründete]
+  past:
+  - [gründete]
+  - [gründetest]
+  - [gründete]
+  - [gründeten]
+  - [gründetet]
+  - [gründeten]
   pp: [gegründet]
   aux: [haben]
   sep: false
@@ -904,7 +1138,13 @@
   - [grüßen]
   - [grüßt]
   - [grüßen]
-  past: [grüßte]
+  past:
+  - [grüßte]
+  - [grüßtest]
+  - [grüßte]
+  - [grüßten]
+  - [grüßtet]
+  - [grüßten]
   pp: [gegrüßt]
   aux: [haben]
   sep: false
@@ -927,7 +1167,13 @@
   - [gucken]
   - [guckt]
   - [gucken]
-  past: [guckte]
+  past:
+  - [guckte]
+  - [gucktest]
+  - [guckte]
+  - [guckten]
+  - [gucktet]
+  - [guckten]
   pp: [geguckt]
   aux: [haben]
   sep: false
@@ -950,7 +1196,13 @@
   - []
   - []
   - [gehen gut]
-  past: [ging gut]
+  past:
+  - []
+  - []
+  - [ging gut]
+  - []
+  - []
+  - [gingen gut]
   pp: [gutgegangen]
   aux: [sein]
   sep: true
@@ -973,7 +1225,13 @@
   - [tun gut]
   - [tut gut]
   - [tun gut]
-  past: [tat gut]
+  past:
+  - [tat gut]
+  - [tatest gut, tatst gut]
+  - [tat gut]
+  - [taten gut]
+  - [tatet gut]
+  - [taten gut]
   pp: [gutgetan]
   aux: [haben]
   sep: true
@@ -996,7 +1254,13 @@
   - [gähnen]
   - [gähnt]
   - [gähnen]
-  past: [gähnte]
+  past:
+  - [gähnte]
+  - [gähntest]
+  - [gähnte]
+  - [gähnten]
+  - [gähntet]
+  - [gähnten]
   pp: [gegähnt]
   aux: [haben]
   sep: false
@@ -1020,7 +1284,13 @@
   - [gären]
   - [gärt]
   - [gären]
-  past: [gor]
+  past:
+  - [gor, gärte]
+  - [gorst, gärtest]
+  - [gor]
+  - [goren, gärten]
+  - [gort, gärtet]
+  - [goren, gärten]
   pp: [gegoren]
   aux: [haben, sein]
   sep: false
@@ -1043,7 +1313,13 @@
   - [gären]
   - [gärt]
   - [gären]
-  past: [gärte]
+  past:
+  - [gor, gärte]
+  - [gorst, gärtest]
+  - [gärte]
+  - [goren, gärten]
+  - [gort, gärtet]
+  - [goren, gärten]
   pp: [gegärt]
   aux: [haben]
   sep: false
@@ -1066,7 +1342,13 @@
   - [gönnen]
   - [gönnt]
   - [gönnen]
-  past: [gönnte]
+  past:
+  - [gönnte]
+  - [gönntest]
+  - [gönnte]
+  - [gönnten]
+  - [gönntet]
+  - [gönnten]
   pp: [gegönnt]
   aux: [haben]
   sep: false

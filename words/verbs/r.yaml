@@ -7,7 +7,13 @@
   - [rasieren]
   - [rasiert]
   - [rasieren]
-  past: [rasierte]
+  past:
+  - [rasierte]
+  - [rasiertest]
+  - [rasierte]
+  - [rasierten]
+  - [rasiertet]
+  - [rasierten]
   pp: [rasiert]
   aux: [haben]
   sep: false
@@ -31,7 +37,13 @@
   - [raten]
   - [ratet]
   - [raten]
-  past: [riet]
+  past:
+  - [riet, ratete]
+  - [rietest, rietst, ratetest]
+  - [riet]
+  - [rieten, rateten]
+  - [rietet, ratetet]
+  - [rieten, rateten]
   pp: [geraten]
   aux: [haben]
   sep: false
@@ -54,7 +66,13 @@
   - [raten]
   - [ratet]
   - [raten]
-  past: [ratete]
+  past:
+  - [riet, ratete]
+  - [rietest, rietst, ratetest]
+  - [ratete]
+  - [rieten, rateten]
+  - [rietet, ratetet]
+  - [rieten, rateten]
   pp: [geratet]
   aux: [haben]
   sep: false
@@ -77,7 +95,13 @@
   - [rauben]
   - [raubt]
   - [rauben]
-  past: [raubte]
+  past:
+  - [raubte]
+  - [raubtest]
+  - [raubte]
+  - [raubten]
+  - [raubtet]
+  - [raubten]
   pp: [geraubt]
   aux: [haben]
   sep: false
@@ -100,7 +124,13 @@
   - [rauchen]
   - [raucht]
   - [rauchen]
-  past: [rauchte]
+  past:
+  - [rauchte]
+  - [rauchtest]
+  - [rauchte]
+  - [rauchten]
+  - [rauchtet]
+  - [rauchten]
   pp: [geraucht]
   aux: [haben]
   sep: false
@@ -123,7 +153,13 @@
   - [holen raus]
   - [holt raus]
   - [holen raus]
-  past: [holte raus]
+  past:
+  - [holte raus]
+  - [holtest raus]
+  - [holte raus]
+  - [holten raus]
+  - [holtet raus]
+  - [holten raus]
   pp: [rausgeholt]
   aux: [haben]
   sep: true
@@ -146,7 +182,13 @@
   - [kommen raus]
   - [kommt raus]
   - [kommen raus]
-  past: [kam raus]
+  past:
+  - [kam raus]
+  - [kamst raus]
+  - [kam raus]
+  - [kamen raus]
+  - [kamt raus]
+  - [kamen raus]
   pp: [rausgekommen]
   aux: [sein]
   sep: true
@@ -169,7 +211,13 @@
   - [schmeißen raus]
   - [schmeißt raus]
   - [schmeißen raus]
-  past: [schmiss raus]
+  past:
+  - [schmiss raus]
+  - [schmissest raus, schmisst raus]
+  - [schmiss raus]
+  - [schmissen raus]
+  - [schmisst raus]
+  - [schmissen raus]
   pp: [rausgeschmissen]
   aux: [haben]
   sep: true
@@ -192,7 +240,13 @@
   - [reagieren]
   - [reagiert]
   - [reagieren]
-  past: [reagierte]
+  past:
+  - [reagierte]
+  - [reagiertest]
+  - [reagierte]
+  - [reagierten]
+  - [reagiertet]
+  - [reagierten]
   pp: [reagiert]
   aux: [haben]
   sep: false
@@ -215,7 +269,13 @@
   - [recherchieren]
   - [recherchiert]
   - [recherchieren]
-  past: [recherchierte]
+  past:
+  - [recherchierte]
+  - [recherchiertest]
+  - [recherchierte]
+  - [recherchierten]
+  - [recherchiertet]
+  - [recherchierten]
   pp: [recherchiert]
   aux: [haben]
   sep: false
@@ -238,7 +298,13 @@
   - [rechnen]
   - [rechnet]
   - [rechnen]
-  past: [rechnete]
+  past:
+  - [rechnete]
+  - [rechnetest]
+  - [rechnete]
+  - [rechneten]
+  - [rechnetet]
+  - [rechneten]
   pp: [gerechnet]
   aux: [haben]
   sep: false
@@ -261,7 +327,13 @@
   - [rechtfertigen]
   - [rechtfertigt]
   - [rechtfertigen]
-  past: [rechtfertigte]
+  past:
+  - [rechtfertigte]
+  - [rechtfertigtest]
+  - [rechtfertigte]
+  - [rechtfertigten]
+  - [rechtfertigtet]
+  - [rechtfertigten]
   pp: [gerechtfertigt]
   aux: [haben]
   sep: false
@@ -284,7 +356,13 @@
   - [recyceln]
   - [recycelt]
   - [recyceln]
-  past: [recycelte]
+  past:
+  - [recycelte]
+  - [recyceltest]
+  - [recycelte]
+  - [recycelten]
+  - [recyceltet]
+  - [recycelten]
   pp: [recycelt]
   aux: [haben]
   sep: false
@@ -307,7 +385,13 @@
   - [reden]
   - [redet]
   - [reden]
-  past: [redete]
+  past:
+  - [redete]
+  - [redetest]
+  - [redete]
+  - [redeten]
+  - [redetet]
+  - [redeten]
   pp: [geredet]
   aux: [haben]
   sep: false
@@ -330,7 +414,13 @@
   - [reduzieren]
   - [reduziert]
   - [reduzieren]
-  past: [reduzierte]
+  past:
+  - [reduzierte]
+  - [reduziertest]
+  - [reduzierte]
+  - [reduzierten]
+  - [reduziertet]
+  - [reduzierten]
   pp: [reduziert]
   aux: [haben]
   sep: false
@@ -353,7 +443,13 @@
   - [regeln]
   - [regelt]
   - [regeln]
-  past: [regelte]
+  past:
+  - [regelte]
+  - [regeltest]
+  - [regelte]
+  - [regelten]
+  - [regeltet]
+  - [regelten]
   pp: [geregelt]
   aux: [haben]
   sep: false
@@ -376,7 +472,13 @@
   - [regieren]
   - [regiert]
   - [regieren]
-  past: [regierte]
+  past:
+  - [regierte]
+  - [regiertest]
+  - [regierte]
+  - [regierten]
+  - [regiertet]
+  - [regierten]
   pp: [regiert]
   aux: [haben]
   sep: false
@@ -399,7 +501,13 @@
   - [regnen]
   - [regnet]
   - [regnen]
-  past: [regnete]
+  past:
+  - [regnete]
+  - [regnetest]
+  - [regnete]
+  - [regneten]
+  - [regnetet]
+  - [regneten]
   pp: [geregnet]
   aux: [haben]
   sep: false
@@ -422,7 +530,13 @@
   - [reiben]
   - [reibt]
   - [reiben]
-  past: [rieb]
+  past:
+  - [rieb]
+  - [riebst]
+  - [rieb]
+  - [rieben]
+  - [riebt]
+  - [rieben]
   pp: [gerieben]
   aux: [haben]
   sep: false
@@ -445,7 +559,13 @@
   - [reichen]
   - [reicht]
   - [reichen]
-  past: [reichte]
+  past:
+  - [reichte]
+  - [reichtest]
+  - [reichte]
+  - [reichten]
+  - [reichtet]
+  - [reichten]
   pp: [gereicht]
   aux: [haben]
   sep: false
@@ -468,7 +588,13 @@
   - [reinigen]
   - [reinigt]
   - [reinigen]
-  past: [reinigte]
+  past:
+  - [reinigte]
+  - [reinigtest]
+  - [reinigte]
+  - [reinigten]
+  - [reinigtet]
+  - [reinigten]
   pp: [gereinigt]
   aux: [haben]
   sep: false
@@ -491,7 +617,13 @@
   - [lassen rein]
   - [lasst rein]
   - [lassen rein]
-  past: [ließ rein]
+  past:
+  - [ließ rein]
+  - [ließest rein, ließt rein]
+  - [ließ rein]
+  - [ließen rein]
+  - [ließt rein]
+  - [ließen rein]
   pp: [reingelassen]
   aux: [haben]
   sep: true
@@ -514,7 +646,13 @@
   - [reisen]
   - [reist]
   - [reisen]
-  past: [reiste]
+  past:
+  - [reiste]
+  - [reistest]
+  - [reiste]
+  - [reisten]
+  - [reistet]
+  - [reisten]
   pp: [gereist]
   aux: [sein]
   sep: false
@@ -537,7 +675,13 @@
   - [reiten]
   - [reitet]
   - [reiten]
-  past: [ritt]
+  past:
+  - [ritt]
+  - [rittest, rittst]
+  - [ritt]
+  - [ritten]
+  - [rittet]
+  - [ritten]
   pp: [geritten]
   aux: [sein, haben]
   sep: false
@@ -560,7 +704,13 @@
   - [reizen]
   - [reizt]
   - [reizen]
-  past: [reizte]
+  past:
+  - [reizte]
+  - [reiztest]
+  - [reizte]
+  - [reizten]
+  - [reiztet]
+  - [reizten]
   pp: [gereizt]
   aux: [haben]
   sep: false
@@ -583,7 +733,13 @@
   - [reißen]
   - [reißt]
   - [reißen]
-  past: [riss]
+  past:
+  - [riss]
+  - [rissest, risst]
+  - [riss]
+  - [rissen]
+  - [risst]
+  - [rissen]
   pp: [gerissen]
   aux: [haben]
   sep: false
@@ -606,7 +762,13 @@
   - [reklamieren]
   - [reklamiert]
   - [reklamieren]
-  past: [reklamierte]
+  past:
+  - [reklamierte]
+  - [reklamiertest]
+  - [reklamierte]
+  - [reklamierten]
+  - [reklamiertet]
+  - [reklamierten]
   pp: [reklamiert]
   aux: [haben]
   sep: false
@@ -629,7 +791,13 @@
   - [rennen]
   - [rennt]
   - [rennen]
-  past: [rannte]
+  past:
+  - [rannte]
+  - [ranntest]
+  - [rannte]
+  - [rannten]
+  - [ranntet]
+  - [rannten]
   pp: [gerannt]
   aux: [sein]
   sep: false
@@ -652,7 +820,13 @@
   - [renovieren]
   - [renoviert]
   - [renovieren]
-  past: [renovierte]
+  past:
+  - [renovierte]
+  - [renoviertest]
+  - [renovierte]
+  - [renovierten]
+  - [renoviertet]
+  - [renovierten]
   pp: [renoviert]
   aux: [haben]
   sep: false
@@ -675,7 +849,13 @@
   - [reparieren]
   - [repariert]
   - [reparieren]
-  past: [reparierte]
+  past:
+  - [reparierte]
+  - [repariertest]
+  - [reparierte]
+  - [reparierten]
+  - [repariertet]
+  - [reparierten]
   pp: [repariert]
   aux: [haben]
   sep: false
@@ -698,7 +878,13 @@
   - [reservieren]
   - [reserviert]
   - [reservieren]
-  past: [reservierte]
+  past:
+  - [reservierte]
+  - [reserviertest]
+  - [reservierte]
+  - [reservierten]
+  - [reserviertet]
+  - [reservierten]
   pp: [reserviert]
   aux: [haben]
   sep: false
@@ -721,7 +907,13 @@
   - [respektieren]
   - [respektiert]
   - [respektieren]
-  past: [respektierte]
+  past:
+  - [respektierte]
+  - [respektiertest]
+  - [respektierte]
+  - [respektierten]
+  - [respektiertet]
+  - [respektierten]
   pp: [respektiert]
   aux: [haben]
   sep: false
@@ -744,7 +936,13 @@
   - [retten]
   - [rettet]
   - [retten]
-  past: [rettete]
+  past:
+  - [rettete]
+  - [rettetest]
+  - [rettete]
+  - [retteten]
+  - [rettetet]
+  - [retteten]
   pp: [gerettet]
   aux: [haben]
   sep: false
@@ -767,7 +965,13 @@
   - [richten]
   - [richtet]
   - [richten]
-  past: [richtete]
+  past:
+  - [richtete]
+  - [richtetest]
+  - [richtete]
+  - [richteten]
+  - [richtetet]
+  - [richteten]
   pp: [gerichtet]
   aux: [haben]
   sep: false
@@ -790,7 +994,13 @@
   - [riechen]
   - [riecht]
   - [riechen]
-  past: [roch]
+  past:
+  - [roch]
+  - [rochst]
+  - [roch]
+  - [rochen]
+  - [rocht]
+  - [rochen]
   pp: [gerochen]
   aux: [haben]
   sep: false
@@ -813,7 +1023,13 @@
   - [ringen]
   - [ringt]
   - [ringen]
-  past: [rang]
+  past:
+  - [rang]
+  - [rangst]
+  - [rang]
+  - [rangen]
+  - [rangt]
+  - [rangen]
   pp: [gerungen]
   aux: [haben]
   sep: false
@@ -836,7 +1052,13 @@
   - [rinnen]
   - [rinnt]
   - [rinnen]
-  past: [rann]
+  past:
+  - [rann]
+  - [rannst]
+  - [rann]
+  - [rannen]
+  - [rannt]
+  - [rannen]
   pp: [geronnen]
   aux: [sein]
   sep: false
@@ -859,7 +1081,13 @@
   - [riskieren]
   - [riskiert]
   - [riskieren]
-  past: [riskierte]
+  past:
+  - [riskierte]
+  - [riskiertest]
+  - [riskierte]
+  - [riskierten]
+  - [riskiertet]
+  - [riskierten]
   pp: [riskiert]
   aux: [haben]
   sep: false
@@ -882,7 +1110,13 @@
   - [rollen]
   - [rollt]
   - [rollen]
-  past: [rollte]
+  past:
+  - [rollte]
+  - [rolltest]
+  - [rollte]
+  - [rollten]
+  - [rolltet]
+  - [rollten]
   pp: [gerollt]
   aux: [haben, sein]
   sep: false
@@ -905,7 +1139,13 @@
   - [rufen]
   - [ruft]
   - [rufen]
-  past: [rief]
+  past:
+  - [rief]
+  - [riefst]
+  - [rief]
+  - [riefen]
+  - [rieft]
+  - [riefen]
   pp: [gerufen]
   aux: [haben]
   sep: false
@@ -928,7 +1168,13 @@
   - [ruhen]
   - [ruht]
   - [ruhen]
-  past: [ruhte]
+  past:
+  - [ruhte]
+  - [ruhtest]
+  - [ruhte]
+  - [ruhten]
+  - [ruhtet]
+  - [ruhten]
   pp: [geruht]
   aux: [haben]
   sep: false
@@ -951,7 +1197,13 @@
   - [ruinieren]
   - [ruiniert]
   - [ruinieren]
-  past: [ruinierte]
+  past:
+  - [ruinierte]
+  - [ruiniertest]
+  - [ruinierte]
+  - [ruinierten]
+  - [ruiniertet]
+  - [ruinierten]
   pp: [ruiniert]
   aux: [haben]
   sep: false
@@ -974,7 +1226,13 @@
   - [runden]
   - [rundet]
   - [runden]
-  past: [rundete]
+  past:
+  - [rundete]
+  - [rundetest]
+  - [rundete]
+  - [rundeten]
+  - [rundetet]
+  - [rundeten]
   pp: [gerundet]
   aux: [haben]
   sep: false
@@ -997,7 +1255,13 @@
   - [rächen]
   - [rächt]
   - [rächen]
-  past: [rächte]
+  past:
+  - [rächte]
+  - [rächtest]
+  - [rächte]
+  - [rächten]
+  - [rächtet]
+  - [rächten]
   pp: [gerächt]
   aux: [haben]
   sep: false
@@ -1020,7 +1284,13 @@
   - [kommen rüber]
   - [kommt rüber]
   - [kommen rüber]
-  past: [kam rüber]
+  past:
+  - [kam rüber]
+  - [kamst rüber]
+  - [kam rüber]
+  - [kamen rüber]
+  - [kamt rüber]
+  - [kamen rüber]
   pp: [rübergekommen]
   aux: [sein]
   sep: true
@@ -1043,7 +1313,13 @@
   - [rühren]
   - [rührt]
   - [rühren]
-  past: [rührte]
+  past:
+  - [rührte]
+  - [rührtest]
+  - [rührte]
+  - [rührten]
+  - [rührtet]
+  - [rührten]
   pp: [gerührt]
   aux: [haben]
   sep: false

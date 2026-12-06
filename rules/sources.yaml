@@ -102,3 +102,9 @@ en-wp-grammar:
 de-wp-demonstrativ:
   url: https://de.wikipedia.org/wiki/Demonstrativpronomen
   license: CC BY-SA 4.0
+de-wp-praeteritum:
+  url: https://de.wikipedia.org/wiki/Präteritum
+  license: CC BY-SA 4.0
+en-wp-preterite:
+  url: https://en.wikipedia.org/wiki/Preterite
+  license: CC BY-SA 4.0

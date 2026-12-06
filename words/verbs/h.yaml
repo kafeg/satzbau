@@ -7,7 +7,13 @@
   - [haben]
   - [habt]
   - [haben]
-  past: [hatte]
+  past:
+  - [hatte]
+  - [hattest]
+  - [hatte]
+  - [hatten]
+  - [hattet]
+  - [hatten]
   pp: [gehabt]
   aux: [haben]
   sep: false
@@ -31,7 +37,13 @@
   - [hacken]
   - [hackt]
   - [hacken]
-  past: [hackte]
+  past:
+  - [hackte]
+  - [hacktest]
+  - [hackte]
+  - [hackten]
+  - [hacktet]
+  - [hackten]
   pp: [gehackt]
   aux: [haben]
   sep: false
@@ -55,7 +67,13 @@
   - [hacken]
   - [hackt]
   - [hacken]
-  past: [hackte]
+  past:
+  - [hackte]
+  - [hacktest]
+  - [hackte]
+  - [hackten]
+  - [hacktet]
+  - [hackten]
   pp: [gehackt]
   aux: [haben]
   sep: false
@@ -79,7 +97,13 @@
   - [haften]
   - [haftet]
   - [haften]
-  past: [haftete]
+  past:
+  - [haftete]
+  - [haftetest]
+  - [haftete]
+  - [hafteten]
+  - [haftetet]
+  - [hafteten]
   pp: [gehaftet]
   aux: [haben]
   sep: false
@@ -102,7 +126,13 @@
   - [haften]
   - [haftet]
   - [haften]
-  past: [haftete]
+  past:
+  - [haftete]
+  - [haftetest]
+  - [haftete]
+  - [hafteten]
+  - [haftetet]
+  - [hafteten]
   pp: [gehaftet]
   aux: [haben]
   sep: false
@@ -125,7 +155,13 @@
   - []
   - []
   - [hageln]
-  past: [hagelte]
+  past:
+  - []
+  - []
+  - [hagelte]
+  - []
+  - []
+  - [hagelten]
   pp: [gehagelt]
   aux: [haben, sein]
   sep: false
@@ -148,7 +184,13 @@
   - [halbieren]
   - [halbiert]
   - [halbieren]
-  past: [halbierte]
+  past:
+  - [halbierte]
+  - [halbiertest]
+  - [halbierte]
+  - [halbierten]
+  - [halbiertet]
+  - [halbierten]
   pp: [halbiert]
   aux: [haben]
   sep: false
@@ -171,7 +213,13 @@
   - [halten]
   - [haltet]
   - [halten]
-  past: [hielt]
+  past:
+  - [hielt]
+  - [hieltest, hieltst]
+  - [hielt]
+  - [hielten]
+  - [hieltet]
+  - [hielten]
   pp: [gehalten]
   aux: [haben]
   sep: false
@@ -195,7 +243,13 @@
   - [handeln]
   - [handelt]
   - [handeln]
-  past: [handelte]
+  past:
+  - [handelte]
+  - [handeltest]
+  - [handelte]
+  - [handelten]
+  - [handeltet]
+  - [handelten]
   pp: [gehandelt]
   aux: [haben]
   sep: false
@@ -218,7 +272,13 @@
   - [handeln]
   - [handelt]
   - [handeln]
-  past: [handelte]
+  past:
+  - [handelte]
+  - [handeltest]
+  - [handelte]
+  - [handelten]
+  - [handeltet]
+  - [handelten]
   pp: [gehandelt]
   aux: [haben]
   sep: false
@@ -241,7 +301,13 @@
   - [hassen]
   - [hasst]
   - [hassen]
-  past: [hasste]
+  past:
+  - [hasste]
+  - [hasstest]
+  - [hasste]
+  - [hassten]
+  - [hasstet]
+  - [hassten]
   pp: [gehasst]
   aux: [haben]
   sep: false
@@ -264,7 +330,13 @@
   - [hauen]
   - [haut]
   - [hauen]
-  past: [haute, hieb]
+  past:
+  - [haute, hieb]
+  - [hautest, hiebst]
+  - [haute, hieb]
+  - [hauten, hieben]
+  - [hautet, hiebt]
+  - [hauten, hieben]
   pp: [gehauen, gehaut]
   aux: [haben]
   sep: false
@@ -287,7 +359,13 @@
   - [heben]
   - [hebt]
   - [heben]
-  past: [hob, hub]
+  past:
+  - [hob, hub]
+  - [hobst, hubst, hubest]
+  - [hob, hub]
+  - [hoben, huben]
+  - [hobt, hubt]
+  - [hoben, huben]
   pp: [gehoben]
   aux: [haben]
   sep: false
@@ -310,7 +388,13 @@
   - [hegen]
   - [hegt]
   - [hegen]
-  past: [hegte]
+  past:
+  - [hegte]
+  - [hegtest]
+  - [hegte]
+  - [hegten]
+  - [hegtet]
+  - [hegten]
   pp: [gehegt]
   aux: [haben]
   sep: false
@@ -333,7 +417,13 @@
   - [heilen]
   - [heilt]
   - [heilen]
-  past: [heilte]
+  past:
+  - [heilte]
+  - [heiltest]
+  - [heilte]
+  - [heilten]
+  - [heiltet]
+  - [heilten]
   pp: [geheilt]
   aux: [sein, haben]
   sep: false
@@ -356,7 +446,13 @@
   - [gehen heim]
   - [geht heim]
   - [gehen heim]
-  past: [ging heim]
+  past:
+  - [ging heim]
+  - [gingst heim]
+  - [ging heim]
+  - [gingen heim]
+  - [gingt heim]
+  - [gingen heim]
   pp: [heimgegangen]
   aux: [sein]
   sep: true
@@ -379,7 +475,13 @@
   - [kommen heim]
   - [kommt heim]
   - [kommen heim]
-  past: [kam heim]
+  past:
+  - [kam heim]
+  - [kamst heim]
+  - [kam heim]
+  - [kamen heim]
+  - [kamt heim]
+  - [kamen heim]
   pp: [heimgekommen]
   aux: [sein]
   sep: true
@@ -402,7 +504,13 @@
   - [heiraten]
   - [heiratet]
   - [heiraten]
-  past: [heiratete]
+  past:
+  - [heiratete]
+  - [heiratetest]
+  - [heiratete]
+  - [heirateten]
+  - [heiratetet]
+  - [heirateten]
   pp: [geheiratet]
   aux: [haben]
   sep: false
@@ -425,7 +533,13 @@
   - [heizen]
   - [heizt]
   - [heizen]
-  past: [heizte]
+  past:
+  - [heizte]
+  - [heiztest]
+  - [heizte]
+  - [heizten]
+  - [heiztet]
+  - [heizten]
   pp: [geheizt]
   aux: [haben, sein]
   sep: false
@@ -449,7 +563,13 @@
   - [heißen]
   - [heißt]
   - [heißen]
-  past: [hieß]
+  past:
+  - [hieß, heißte]
+  - [hießest, hießt, heißtest]
+  - [hieß]
+  - [hießen, heißten]
+  - [hießt, heißtet]
+  - [hießen, heißten]
   pp: [geheißen]
   aux: [haben]
   sep: false
@@ -472,7 +592,13 @@
   - [heißen]
   - [heißt]
   - [heißen]
-  past: [heißte]
+  past:
+  - [hieß, heißte]
+  - [hießest, hießt, heißtest]
+  - [heißte]
+  - [hießen, heißten]
+  - [hießt, heißtet]
+  - [hießen, heißten]
   pp: [geheißt]
   aux: [haben]
   sep: false
@@ -495,7 +621,13 @@
   - [helfen]
   - [helft]
   - [helfen]
-  past: [half]
+  past:
+  - [half]
+  - [halfst]
+  - [half]
+  - [halfen]
+  - [halft]
+  - [halfen]
   pp: [geholfen]
   aux: [haben]
   sep: false
@@ -518,7 +650,13 @@
   - [kommen heran]
   - [kommt heran]
   - [kommen heran]
-  past: [kam heran]
+  past:
+  - [kam heran]
+  - [kamst heran]
+  - [kam heran]
+  - [kamen heran]
+  - [kamt heran]
+  - [kamen heran]
   pp: [herangekommen]
   aux: [sein]
   sep: true
@@ -541,7 +679,13 @@
   - [bekommen heraus]
   - [bekommt heraus]
   - [bekommen heraus]
-  past: [bekam heraus]
+  past:
+  - [bekam heraus]
+  - [bekamst heraus]
+  - [bekam heraus]
+  - [bekamen heraus]
+  - [bekamt heraus]
+  - [bekamen heraus]
   pp: [herausbekommen]
   aux: [haben]
   sep: true
@@ -564,7 +708,13 @@
   - [finden heraus]
   - [findet heraus]
   - [finden heraus]
-  past: [fand heraus]
+  past:
+  - [fand heraus]
+  - [fandest heraus, fandst heraus]
+  - [fand heraus]
+  - [fanden heraus]
+  - [fandet heraus]
+  - [fanden heraus]
   pp: [herausgefunden]
   aux: [haben]
   sep: true
@@ -587,7 +737,13 @@
   - [fordern heraus]
   - [fordert heraus]
   - [fordern heraus]
-  past: [forderte heraus]
+  past:
+  - [forderte heraus]
+  - [fordertest heraus]
+  - [forderte heraus]
+  - [forderten heraus]
+  - [fordertet heraus]
+  - [forderten heraus]
   pp: [herausgefordert]
   aux: [haben]
   sep: true
@@ -610,7 +766,13 @@
   - [geben heraus]
   - [gebt heraus]
   - [geben heraus]
-  past: [gab heraus]
+  past:
+  - [gab heraus]
+  - [gabst heraus]
+  - [gab heraus]
+  - [gaben heraus]
+  - [gabt heraus]
+  - [gaben heraus]
   pp: [herausgegeben]
   aux: [haben]
   sep: true
@@ -633,7 +795,13 @@
   - [kommen heraus]
   - [kommt heraus]
   - [kommen heraus]
-  past: [kam heraus]
+  past:
+  - [kam heraus]
+  - [kamst heraus]
+  - [kam heraus]
+  - [kamen heraus]
+  - [kamt heraus]
+  - [kamen heraus]
   pp: [herausgekommen]
   aux: [sein]
   sep: true
@@ -656,7 +824,13 @@
   - [nehmen heraus]
   - [nehmt heraus]
   - [nehmen heraus]
-  past: [nahm heraus]
+  past:
+  - [nahm heraus]
+  - [nahmst heraus]
+  - [nahm heraus]
+  - [nahmen heraus]
+  - [nahmt heraus]
+  - [nahmen heraus]
   pp: [herausgenommen]
   aux: [haben]
   sep: true
@@ -679,7 +853,13 @@
   - [stellen heraus]
   - [stellt heraus]
   - [stellen heraus]
-  past: [stellte heraus]
+  past:
+  - [stellte heraus]
+  - [stelltest heraus]
+  - [stellte heraus]
+  - [stellten heraus]
+  - [stelltet heraus]
+  - [stellten heraus]
   pp: [herausgestellt]
   aux: [haben]
   sep: true
@@ -702,7 +882,13 @@
   - [bringen her]
   - [bringt her]
   - [bringen her]
-  past: [brachte her]
+  past:
+  - [brachte her]
+  - [brachtest her]
+  - [brachte her]
+  - [brachten her]
+  - [brachtet her]
+  - [brachten her]
   pp: [hergebracht]
   aux: [haben]
   sep: true
@@ -725,7 +911,13 @@
   - [kommen herein]
   - [kommt herein]
   - [kommen herein]
-  past: [kam herein]
+  past:
+  - [kam herein]
+  - [kamst herein]
+  - [kam herein]
+  - [kamen herein]
+  - [kamt herein]
+  - [kamen herein]
   pp: [hereingekommen]
   aux: [sein]
   sep: true
@@ -748,7 +940,13 @@
   - [lassen herein]
   - [lasst herein]
   - [lassen herein]
-  past: [ließ herein]
+  past:
+  - [ließ herein]
+  - [ließest herein, ließt herein]
+  - [ließ herein]
+  - [ließen herein]
+  - [ließt herein]
+  - [ließen herein]
   pp: [hereingelassen]
   aux: [haben]
   sep: true
@@ -771,7 +969,13 @@
   - [haben her]
   - [habt her]
   - [haben her]
-  past: [hatte her]
+  past:
+  - [hatte her]
+  - [hattest her]
+  - [hatte her]
+  - [hatten her]
+  - [hattet her]
+  - [hatten her]
   pp: [hergehabt]
   aux: [haben]
   sep: true
@@ -794,7 +998,13 @@
   - [kommen her]
   - [kommt her]
   - [kommen her]
-  past: [kam her]
+  past:
+  - [kam her]
+  - [kamst her]
+  - [kam her]
+  - [kamen her]
+  - [kamt her]
+  - [kamen her]
   pp: [hergekommen]
   aux: [sein]
   sep: true
@@ -817,7 +1027,13 @@
   - [herrschen]
   - [herrscht]
   - [herrschen]
-  past: [herrschte]
+  past:
+  - [herrschte]
+  - [herrschtest]
+  - [herrschte]
+  - [herrschten]
+  - [herrschtet]
+  - [herrschten]
   pp: [geherrscht]
   aux: [haben]
   sep: false
@@ -840,7 +1056,13 @@
   - [stellen her]
   - [stellt her]
   - [stellen her]
-  past: [stellte her]
+  past:
+  - [stellte her]
+  - [stelltest her]
+  - [stellte her]
+  - [stellten her]
+  - [stelltet her]
+  - [stellten her]
   pp: [hergestellt]
   aux: [haben]
   sep: true
@@ -863,7 +1085,13 @@
   - [führen herum]
   - [führt herum]
   - [führen herum]
-  past: [führte herum]
+  past:
+  - [führte herum]
+  - [führtest herum]
+  - [führte herum]
+  - [führten herum]
+  - [führtet herum]
+  - [führten herum]
   pp: [herumgeführt]
   aux: [haben]
   sep: true
@@ -886,7 +1114,13 @@
   - [kommandieren herum]
   - [kommandiert herum]
   - [kommandieren herum]
-  past: [kommandierte herum]
+  past:
+  - [kommandierte herum]
+  - [kommandiertest herum]
+  - [kommandierte herum]
+  - [kommandierten herum]
+  - [kommandiertet herum]
+  - [kommandierten herum]
   pp: [herumkommandiert]
   aux: [haben]
   sep: true
@@ -909,7 +1143,13 @@
   - [laufen herum]
   - [lauft herum]
   - [laufen herum]
-  past: [lief herum]
+  past:
+  - [lief herum]
+  - [liefst herum]
+  - [lief herum]
+  - [liefen herum]
+  - [lieft herum]
+  - [liefen herum]
   pp: [herumgelaufen]
   aux: [sein]
   sep: true
@@ -932,7 +1172,13 @@
   - [sitzen herum]
   - [sitzt herum]
   - [sitzen herum]
-  past: [saß herum]
+  past:
+  - [saß herum]
+  - [saßest herum, saßt herum]
+  - [saß herum]
+  - [saßen herum]
+  - [saßt herum]
+  - [saßen herum]
   pp: [herumgesessen]
   aux: [haben, sein]
   sep: true
@@ -955,7 +1201,13 @@
   - [treiben herum]
   - [treibt herum]
   - [treiben herum]
-  past: [trieb herum]
+  past:
+  - [trieb herum]
+  - [triebst herum]
+  - [trieb herum]
+  - [trieben herum]
+  - [triebt herum]
+  - [trieben herum]
   pp: [herumgetrieben]
   aux: [haben]
   sep: true
@@ -978,7 +1230,13 @@
   - [fallen herunter]
   - [fallt herunter]
   - [fallen herunter]
-  past: [fiel herunter]
+  past:
+  - [fiel herunter]
+  - [fielst herunter]
+  - [fiel herunter]
+  - [fielen herunter]
+  - [fielt herunter]
+  - [fielen herunter]
   pp: [heruntergefallen]
   aux: [sein]
   sep: true
@@ -1001,7 +1259,13 @@
   - [kommen herunter]
   - [kommt herunter]
   - [kommen herunter]
-  past: [kam herunter]
+  past:
+  - [kam herunter]
+  - [kamst herunter]
+  - [kam herunter]
+  - [kamen herunter]
+  - [kamt herunter]
+  - [kamen herunter]
   pp: [heruntergekommen]
   aux: [sein]
   sep: true
@@ -1024,7 +1288,13 @@
   - [laden herunter]
   - [ladet herunter]
   - [laden herunter]
-  past: [lud herunter]
+  past:
+  - [lud herunter]
+  - [ludest herunter, ludst herunter]
+  - [lud herunter]
+  - [luden herunter]
+  - [ludet herunter]
+  - [luden herunter]
   pp: [heruntergeladen]
   aux: [haben]
   sep: true
@@ -1047,7 +1317,13 @@
   - [kommen hervor]
   - [kommt hervor]
   - [kommen hervor]
-  past: [kam hervor]
+  past:
+  - [kam hervor]
+  - [kamst hervor]
+  - [kam hervor]
+  - [kamen hervor]
+  - [kamt hervor]
+  - [kamen hervor]
   pp: [hervorgekommen]
   aux: [sein]
   sep: true
@@ -1070,7 +1346,13 @@
   - [rufen hervor]
   - [ruft hervor]
   - [rufen hervor]
-  past: [rief hervor]
+  past:
+  - [rief hervor]
+  - [riefst hervor]
+  - [rief hervor]
+  - [riefen hervor]
+  - [rieft hervor]
+  - [riefen hervor]
   pp: [hervorgerufen]
   aux: [haben]
   sep: true
@@ -1093,7 +1375,13 @@
   - [heulen]
   - [heult]
   - [heulen]
-  past: [heulte]
+  past:
+  - [heulte]
+  - [heultest]
+  - [heulte]
+  - [heulten]
+  - [heultet]
+  - [heulten]
   pp: [geheult]
   aux: [haben]
   sep: false
@@ -1116,7 +1404,13 @@
   - [bleiben hier]
   - [bleibt hier]
   - [bleiben hier]
-  past: [blieb hier]
+  past:
+  - [blieb hier]
+  - [bliebst hier]
+  - [blieb hier]
+  - [blieben hier]
+  - [bliebt hier]
+  - [blieben hier]
   pp: [hiergeblieben]
   aux: [sein]
   sep: true
@@ -1139,7 +1433,13 @@
   - [gehen hinauf]
   - [geht hinauf]
   - [gehen hinauf]
-  past: [ging hinauf]
+  past:
+  - [ging hinauf]
+  - [gingst hinauf]
+  - [ging hinauf]
+  - [gingen hinauf]
+  - [gingt hinauf]
+  - [gingen hinauf]
   pp: [hinaufgegangen]
   aux: [sein]
   sep: true
@@ -1162,7 +1462,13 @@
   - [gehen hinaus]
   - [geht hinaus]
   - [gehen hinaus]
-  past: [ging hinaus]
+  past:
+  - [ging hinaus]
+  - [gingst hinaus]
+  - [ging hinaus]
+  - [gingen hinaus]
+  - [gingt hinaus]
+  - [gingen hinaus]
   pp: [hinausgegangen]
   aux: [sein]
   sep: true
@@ -1185,7 +1491,13 @@
   - [bringen hin]
   - [bringt hin]
   - [bringen hin]
-  past: [brachte hin]
+  past:
+  - [brachte hin]
+  - [brachtest hin]
+  - [brachte hin]
+  - [brachten hin]
+  - [brachtet hin]
+  - [brachten hin]
   pp: [hingebracht]
   aux: [haben]
   sep: true
@@ -1208,7 +1520,13 @@
   - [hindern]
   - [hindert]
   - [hindern]
-  past: [hinderte]
+  past:
+  - [hinderte]
+  - [hindertest]
+  - [hinderte]
+  - [hinderten]
+  - [hindertet]
+  - [hinderten]
   pp: [gehindert]
   aux: [haben]
   sep: false
@@ -1231,7 +1549,13 @@
   - [gehen hinein]
   - [geht hinein]
   - [gehen hinein]
-  past: [ging hinein]
+  past:
+  - [ging hinein]
+  - [gingst hinein]
+  - [ging hinein]
+  - [gingen hinein]
+  - [gingt hinein]
+  - [gingen hinein]
   pp: [hineingegangen]
   aux: [sein]
   sep: true
@@ -1254,7 +1578,13 @@
   - [fahren hin]
   - [fahrt hin]
   - [fahren hin]
-  past: [fuhr hin]
+  past:
+  - [fuhr hin]
+  - [fuhrst hin]
+  - [fuhr hin]
+  - [fuhren hin]
+  - [fuhrt hin]
+  - [fuhren hin]
   pp: [hingefahren]
   aux: [sein, haben]
   sep: true
@@ -1277,7 +1607,13 @@
   - [fallen hin]
   - [fallt hin]
   - [fallen hin]
-  past: [fiel hin]
+  past:
+  - [fiel hin]
+  - [fielst hin]
+  - [fiel hin]
+  - [fielen hin]
+  - [fielt hin]
+  - [fielen hin]
   pp: [hingefallen]
   aux: [sein]
   sep: true
@@ -1300,7 +1636,13 @@
   - [geben hin]
   - [gebt hin]
   - [geben hin]
-  past: [gab hin]
+  past:
+  - [gab hin]
+  - [gabst hin]
+  - [gab hin]
+  - [gaben hin]
+  - [gabt hin]
+  - [gaben hin]
   pp: [hingegeben]
   aux: [haben]
   sep: true
@@ -1323,7 +1665,13 @@
   - [gehen hin]
   - [geht hin]
   - [gehen hin]
-  past: [ging hin]
+  past:
+  - [ging hin]
+  - [gingst hin]
+  - [ging hin]
+  - [gingen hin]
+  - [gingt hin]
+  - [gingen hin]
   pp: [hingegangen]
   aux: [sein]
   sep: true
@@ -1346,7 +1694,13 @@
   - [gehören hin]
   - [gehört hin]
   - [gehören hin]
-  past: [gehörte hin]
+  past:
+  - [gehörte hin]
+  - [gehörtest hin]
+  - [gehörte hin]
+  - [gehörten hin]
+  - [gehörtet hin]
+  - [gehörten hin]
   pp: [hingehört]
   aux: [haben]
   sep: true
@@ -1369,7 +1723,13 @@
   - [kommen hin]
   - [kommt hin]
   - [kommen hin]
-  past: [kam hin]
+  past:
+  - [kam hin]
+  - [kamst hin]
+  - [kam hin]
+  - [kamen hin]
+  - [kamt hin]
+  - [kamen hin]
   pp: [hingekommen]
   aux: [sein]
   sep: true
@@ -1392,7 +1752,13 @@
   - [kriegen hin]
   - [kriegt hin]
   - [kriegen hin]
-  past: [kriegte hin]
+  past:
+  - [kriegte hin]
+  - [kriegtest hin]
+  - [kriegte hin]
+  - [kriegten hin]
+  - [kriegtet hin]
+  - [kriegten hin]
   pp: [hingekriegt]
   aux: [haben]
   sep: true
@@ -1415,7 +1781,13 @@
   - [legen hin]
   - [legt hin]
   - [legen hin]
-  past: [legte hin]
+  past:
+  - [legte hin]
+  - [legtest hin]
+  - [legte hin]
+  - [legten hin]
+  - [legtet hin]
+  - [legten hin]
   pp: [hingelegt]
   aux: [haben]
   sep: true
@@ -1438,7 +1810,13 @@
   - [nehmen hin]
   - [nehmt hin]
   - [nehmen hin]
-  past: [nahm hin]
+  past:
+  - [nahm hin]
+  - [nahmst hin]
+  - [nahm hin]
+  - [nahmen hin]
+  - [nahmt hin]
+  - [nahmen hin]
   pp: [hingenommen]
   aux: [haben]
   sep: true
@@ -1461,7 +1839,13 @@
   - [sehen hin]
   - [seht hin]
   - [sehen hin]
-  past: [sah hin]
+  past:
+  - [sah hin]
+  - [sahst hin]
+  - [sah hin]
+  - [sahen hin]
+  - [saht hin]
+  - [sahen hin]
   pp: [hingesehen]
   aux: [haben]
   sep: true
@@ -1484,7 +1868,13 @@
   - [setzen hin]
   - [setzt hin]
   - [setzen hin]
-  past: [setzte hin]
+  past:
+  - [setzte hin]
+  - [setztest hin]
+  - [setzte hin]
+  - [setzten hin]
+  - [setztet hin]
+  - [setzten hin]
   pp: [hingesetzt]
   aux: [haben]
   sep: true
@@ -1507,7 +1897,13 @@
   - [stellen hin]
   - [stellt hin]
   - [stellen hin]
-  past: [stellte hin]
+  past:
+  - [stellte hin]
+  - [stelltest hin]
+  - [stellte hin]
+  - [stellten hin]
+  - [stelltet hin]
+  - [stellten hin]
   pp: [hingestellt]
   aux: [haben]
   sep: true
@@ -1531,7 +1927,13 @@
   - [hintergehen]
   - [hintergeht]
   - [hintergehen]
-  past: [hinterging]
+  past:
+  - [hinterging]
+  - [hintergingst]
+  - [hinterging]
+  - [hintergingen]
+  - [hintergingt]
+  - [hintergingen]
   pp: [hintergangen]
   aux: [haben]
   sep: false
@@ -1554,7 +1956,13 @@
   - [gehen hinter]
   - [geht hinter]
   - [gehen hinter]
-  past: [ging hinter]
+  past:
+  - [ging hinter]
+  - [gingst hinter]
+  - [ging hinter]
+  - [gingen hinter]
+  - [gingt hinter]
+  - [gingen hinter]
   pp: [hintergegangen]
   aux: [sein]
   sep: true
@@ -1577,7 +1985,13 @@
   - [hinterlassen]
   - [hinterlasst]
   - [hinterlassen]
-  past: [hinterließ]
+  past:
+  - [hinterließ]
+  - [hinterließt, hinterließest]
+  - [hinterließ]
+  - [hinterließen]
+  - [hinterließt]
+  - [hinterließen]
   pp: [hinterlassen]
   aux: [haben]
   sep: false
@@ -1600,7 +2014,13 @@
   - [gehen hinunter]
   - [geht hinunter]
   - [gehen hinunter]
-  past: [ging hinunter]
+  past:
+  - [ging hinunter]
+  - [gingst hinunter]
+  - [ging hinunter]
+  - [gingen hinunter]
+  - [gingt hinunter]
+  - [gingen hinunter]
   pp: [hinuntergegangen]
   aux: [sein]
   sep: true
@@ -1623,7 +2043,13 @@
   - [weisen hin]
   - [weist hin]
   - [weisen hin]
-  past: [wies hin]
+  past:
+  - [wies hin]
+  - [wiest hin, wiesest hin]
+  - [wies hin]
+  - [wiesen hin]
+  - [wiest hin]
+  - [wiesen hin]
   pp: [hingewiesen]
   aux: [haben]
   sep: true
@@ -1646,7 +2072,13 @@
   - [ziehen hin]
   - [zieht hin]
   - [ziehen hin]
-  past: [zog hin]
+  past:
+  - [zog hin]
+  - [zogst hin]
+  - [zog hin]
+  - [zogen hin]
+  - [zogt hin]
+  - [zogen hin]
   pp: [hingezogen]
   aux: [sein]
   sep: true
@@ -1669,7 +2101,13 @@
   - [ziehen hin]
   - [zieht hin]
   - [ziehen hin]
-  past: [zog hin]
+  past:
+  - [zog hin]
+  - [zogst hin]
+  - [zog hin]
+  - [zogen hin]
+  - [zogt hin]
+  - [zogen hin]
   pp: [hingezogen]
   aux: [haben]
   sep: true
@@ -1694,7 +2132,13 @@
   - [fügen hinzu]
   - [fügt hinzu]
   - [fügen hinzu]
-  past: [fügte hinzu]
+  past:
+  - [fügte hinzu]
+  - [fügtest hinzu]
+  - [fügte hinzu]
+  - [fügten hinzu]
+  - [fügtet hinzu]
+  - [fügten hinzu]
   pp: [hinzugefügt]
   aux: [haben]
   sep: true
@@ -1717,7 +2161,13 @@
   - [gehen hoch]
   - [geht hoch]
   - [gehen hoch]
-  past: [ging hoch]
+  past:
+  - [ging hoch]
+  - [gingst hoch]
+  - [ging hoch]
+  - [gingen hoch]
+  - [gingt hoch]
+  - [gingen hoch]
   pp: [hochgegangen]
   aux: [sein]
   sep: true
@@ -1740,7 +2190,13 @@
   - [heben hoch]
   - [hebt hoch]
   - [heben hoch]
-  past: [hob hoch]
+  past:
+  - [hob hoch]
+  - [hobst hoch]
+  - [hob hoch]
+  - [hoben hoch]
+  - [hobt hoch]
+  - [hoben hoch]
   pp: [hochgehoben]
   aux: [haben]
   sep: true
@@ -1763,7 +2219,13 @@
   - [laden hoch]
   - [ladet hoch]
   - [laden hoch]
-  past: [lud hoch]
+  past:
+  - [lud hoch]
+  - [ludest hoch, ludst hoch]
+  - [lud hoch]
+  - [luden hoch]
+  - [ludet hoch]
+  - [luden hoch]
   pp: [hochgeladen]
   aux: [haben]
   sep: true
@@ -1786,7 +2248,13 @@
   - [hoffen]
   - [hofft]
   - [hoffen]
-  past: [hoffte]
+  past:
+  - [hoffte]
+  - [hofftest]
+  - [hoffte]
+  - [hofften]
+  - [hofftet]
+  - [hofften]
   pp: [gehofft]
   aux: [haben]
   sep: false
@@ -1809,7 +2277,13 @@
   - [holen]
   - [holt]
   - [holen]
-  past: [holte]
+  past:
+  - [holte]
+  - [holtest]
+  - [holte]
+  - [holten]
+  - [holtet]
+  - [holten]
   pp: [geholt]
   aux: [haben]
   sep: false
@@ -1832,7 +2306,13 @@
   - [hupen]
   - [hupt]
   - [hupen]
-  past: [hupte]
+  past:
+  - [hupte]
+  - [huptest]
+  - [hupte]
+  - [hupten]
+  - [huptet]
+  - [hupten]
   pp: [gehupt]
   aux: [haben]
   sep: false
@@ -1855,7 +2335,13 @@
   - [husten]
   - [hustet]
   - [husten]
-  past: [hustete]
+  past:
+  - [hustete]
+  - [hustetest]
+  - [hustete]
+  - [husteten]
+  - [hustetet]
+  - [husteten]
   pp: [gehustet]
   aux: [haben]
   sep: false
@@ -1878,7 +2364,13 @@
   - [hämmern]
   - [hämmert]
   - [hämmern]
-  past: [hämmerte]
+  past:
+  - [hämmerte]
+  - [hämmertest]
+  - [hämmerte]
+  - [hämmerten]
+  - [hämmertet]
+  - [hämmerten]
   pp: [gehämmert]
   aux: [haben]
   sep: false
@@ -1902,7 +2394,13 @@
   - [hängen]
   - [hängt]
   - [hängen]
-  past: [hängte]
+  past:
+  - [hing, hängte]
+  - [hingst, hängtest]
+  - [hängte]
+  - [hingen, hängten]
+  - [hingt, hängtet]
+  - [hingen, hängten]
   pp: [gehängt]
   aux: [haben]
   sep: false
@@ -1926,7 +2424,13 @@
   - [hängen]
   - [hängt]
   - [hängen]
-  past: [hing]
+  past:
+  - [hing, hängte]
+  - [hingst, hängtest]
+  - [hing]
+  - [hingen, hängten]
+  - [hingt, hängtet]
+  - [hingen, hängten]
   pp: [gehangen]
   aux: [haben, sein]
   sep: false
@@ -1949,7 +2453,13 @@
   - [hören]
   - [hört]
   - [hören]
-  past: [hörte]
+  past:
+  - [hörte]
+  - [hörtest]
+  - [hörte]
+  - [hörten]
+  - [hörtet]
+  - [hörten]
   pp: [gehört, hören]
   aux: [haben]
   sep: false
@@ -1972,7 +2482,13 @@
   - [hüten]
   - [hütet]
   - [hüten]
-  past: [hütete]
+  past:
+  - [hütete]
+  - [hütetest]
+  - [hütete]
+  - [hüteten]
+  - [hütetet]
+  - [hüteten]
   pp: [gehütet]
   aux: [haben]
   sep: false

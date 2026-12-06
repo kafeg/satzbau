@@ -135,7 +135,13 @@ korrekturen.de, выгрузка которых больше не отдаётс
   - [fahren]
   - [fahrt]
   - [fahren]
-  past: [fuhr]              # Präteritum, 3 л. ед. ч.
+  past:                     # Präteritum по лицам, как pres; основная форма (класс, омонимы) — er
+  - [fuhr]
+  - [fuhrst]
+  - [fuhr]
+  - [fuhren]
+  - [fuhrt]
+  - [fuhren]
   pp: [gefahren]            # Partizip II
   aux: [sein, haben]        # первый — основной
   sep: false                # отделяемая приставка: формы с ней — «stehe auf», sep: true
@@ -144,7 +150,7 @@ korrekturen.de, выгрузка которых больше не отдаётс
   en: to drive, cart
   freq: 200
   level: A1
-  decided: {}               # ключи — поля и лица: 1s…3p, past, pp, aux, du, ihr, Sie, sep, ru, en; level — второе значение на уровне
+  decided: {}               # ключи — поля и лица: 1s…3p, past1s…past3p, pp, aux, du, ihr, Sie, sep, ru, en; level — второе значение на уровне
   skip: {}
 ```
 - **Записи — по записям `dewikt`**, как у существительных: омонимы с разными формами (hängen: hing,
@@ -266,8 +272,7 @@ schaffte «справиться»; hängen: hing «висеть» и hängte «�
 `tools/checks/words.py` (им же сортируют импорт и `tools/main_forms.py`), ниже — как его вызывает глагол:
 0. корпус (FrequencyWords) её явно предпочитает — как у существительного (ниже, «Основная форма»): fragst 5723 против
    frägst 14; только у однозначных форм, которых нет в других клетках слова (fischt — и du, и ihr);
-1. во фразах Tatoeba (`sentences/tatoeba/`: токен этой записи в этой клетке — Präsens по лицу, Präteritum
-   (1 и 3 л. ед. ч.) и Imperativ du, ihr с приставкой в конце, как в записи: «fährt ab»; у `pp` и `aux` — только во фразах с Perfekt
+1. во фразах Tatoeba (`sentences/tatoeba/`: токен этой записи в этой клетке — Präsens и Präteritum по лицу и Imperativ du, ihr с приставкой в конце, как в записи: «fährt ab»; у `pp` и `aux` — только во фразах с Perfekt
    записи, `clozes.perfekt`: «ist gebaut worden» — пассив, не Perfekt werden) — от двух раз и чаще других, но только среди значений с двумя голосами: «er ist verhaftet»
    (Zustandspassiv) не должен поднять sein из одного источника;
 2. иначе — та, что подтверждает больше источников (lehne ab: `dewikt`, `enwikt`, `ltdict`; lehn ab —
@@ -401,7 +406,7 @@ Vertrauen, Aussehen). Ранг влияет только на порядок н�
 | `gender` | `dewikt`, `enwikt`, `ruwikt` | первый род — минимум в двух; каждый род списка — минимум в одном |
 | `plural` | `dewikt`, `enwikt`, `ruwikt` | первая форма — минимум в двух; остальные — в одном; форма, которую дают два источника о том же значении, в записи есть (Kaufleute у Kaufmann: `enwikt` и `ruwikt`); `[]` — ни один источник не даёт формы, `dewikt` даёт «только ед. ч.» (см. ниже), либо `decided` |
 | `gen_sg`, `cmp`, `sup` | те же три | как у `plural` |
-| `pres`, `past`, `pp`, `imp` (du, ihr) | `dewikt`, `enwikt`, `ruwikt`, `ltdict` | первая форма каждого списка — минимум в двух, остальные — в одном; `pres` — каждое из шести лиц отдельно |
+| `pres`, `past`, `pp`, `imp` (du, ihr) | `dewikt`, `enwikt`, `ruwikt`, `ltdict` | первая форма каждого списка — минимум в двух, остальные — в одном; `pres` и `past` — каждое из шести лиц отдельно (`ruwikt` даёт только Präteritum er) |
 | `imp` (Sie) | построение «3 л. мн. ч. + Sie» и строка `dewikt` | общие формы обоих; нет строки — построение; иначе `decided` (sein — seien Sie) |
 | `aux` | `dewikt`, `enwikt` | первый — в обоих; второй — в одном (верен первый — см. «Глагол») |
 | `sep` | формы | совпадает с пробелом в основной форме 3 л. ед. ч. |
@@ -568,7 +573,7 @@ SQLite, собирается `tools/build.py` из текста, в git не х�
 | таблица | поля |
 |---|---|
 | `meta` | key, value: license, attribution (источники и лицензии из `sources.lock`) |
-| `words` | id, pos, lemma, sense, compound, gender, plural, gen_sg (списки — JSON), number, pres, past, pp, aux, sep, imp (у глагола; JSON), ru, ru_llm, en, en_llm, freq, level, skip (JSON) — приложение читает строки курса (level не NULL) всех частей речи |
+| `words` | id, pos, lemma, sense, compound, gender, plural, gen_sg (списки — JSON), number, pres, past, pp, aux, sep, imp (у глагола; JSON), preterite (1 — спрашиваем Präteritum, `docs/ex-pret.md`), ru, ru_llm, en, en_llm, freq, level, skip (JSON) — приложение читает строки курса (level не NULL) всех частей речи |
 | `sentences` | n (число), id (`t:…`), de, ru, ru_by, en, en_by, len (токенов) |
 | `morphs` | n, upos, morph — 429 разных сочетаний вместо строки у каждого токена |
 | `tokens` | sentence (n фразы), i, text, lemma (NULL = как text), morph (n), word_id — индекс по word_id |
@@ -696,8 +701,11 @@ Perfekt. Самая частая подача в таких курсах — в�
     пропуск — слово целиком, кнопки — его формы по роду (`Frame.buttons`); фраза — только если форма по таблице (род по
     `words/`) равна форме во фразе.
 
+29. **Präteritum sein и haben** (`docs/ex-pret.md`) — сделан: своё упражнение, карточка — глагол, вопрос — лицо с меткой
+    «Präteritum»; `past` — шесть лиц, как `pres`; какие глаголы — правило `past-spoken` (два источника, во фразах
+    Präteritum ≥ 75 %, `tools/past.py`); правила окончаний к форме er (`rules/past.yaml`); фраза и пример — по лицу.
+
 Дальше, по урокам курса A1.1:
-29. **Präteritum sein и haben** (war, hatte) — вопрос показа в спряжении.
 30. **Предлоги по правилу:** am, um, im (время — после 25 и 27), für, ohne, durch, gegen + Akkusativ.
 31. **Обороты и служебные слова:** приветствия, вежливость, вопросительные слова, союзы — новые виды записи во «Словах».
 32. **aber или sondern** — клетки.

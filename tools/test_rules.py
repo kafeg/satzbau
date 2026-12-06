@@ -224,7 +224,7 @@ class PresentChoice(unittest.TestCase):
     """Окончание Präsens: подсказка по лицу (pres:2s), форма кончается окончанием правила."""
     def hint(self, lemma, pres, past, pp, p):
         rules, stats, heads, _ = REAL
-        w = {'lemma': lemma, 'pres': [[x] for x in pres], 'past': [past], 'pp': [pp]}
+        w = {'lemma': lemma, 'pres': [[x] for x in pres], 'past': [[], [], [past], [], [], []], 'pp': [pp]}
         return hints.hint(w, f'pres:{p}', rules, stats, heads)
 
     FAHREN = ('fahren', ['fahre', 'fährst', 'fährt', 'fahren', 'fahrt', 'fahren'], 'fuhr', 'gefahren')
@@ -315,7 +315,7 @@ class PerfektChoice(unittest.TestCase):
     def hint(self, lemma, er, past, pp, aux, name, ich=None):
         rules, stats, heads, _ = REAL
         pres = [[ich or 'ich-form'], [], [er], [], [], []]
-        w = {'lemma': lemma, 'pres': pres, 'past': [past], 'pp': pp, 'aux': aux}
+        w = {'lemma': lemma, 'pres': pres, 'past': [[], [], [past], [], [], []], 'pp': pp, 'aux': aux}
         return hints.hint(w, f'perf:{name}', rules, stats, heads)
 
     MACHEN = ('machen', 'macht', 'machte', ['gemacht'], ['haben'])

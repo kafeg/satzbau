@@ -7,7 +7,13 @@
   - [machen]
   - [macht]
   - [machen]
-  past: [machte]
+  past:
+  - [machte]
+  - [machtest]
+  - [machte]
+  - [machten]
+  - [machtet]
+  - [machten]
   pp: [gemacht]
   aux: [haben]
   sep: false
@@ -30,7 +36,13 @@
   - [mahlen]
   - [mahlt]
   - [mahlen]
-  past: [mahlte]
+  past:
+  - [mahlte]
+  - [mahltest]
+  - [mahlte]
+  - [mahlten]
+  - [mahltet]
+  - [mahlten]
   pp: [gemahlen]
   aux: [haben]
   sep: false
@@ -53,7 +65,13 @@
   - [malen]
   - [malt]
   - [malen]
-  past: [malte]
+  past:
+  - [malte]
+  - [maltest]
+  - [malte]
+  - [malten]
+  - [maltet]
+  - [malten]
   pp: [gemalt]
   aux: [haben]
   sep: false
@@ -77,7 +95,13 @@
   - [mangeln]
   - [mangelt]
   - [mangeln]
-  past: [mangelte]
+  past:
+  - [mangelte]
+  - [mangeltest]
+  - [mangelte]
+  - [mangelten]
+  - [mangeltet]
+  - [mangelten]
   pp: [gemangelt]
   aux: [haben]
   sep: false
@@ -100,7 +124,13 @@
   - [mangeln]
   - [mangelt]
   - [mangeln]
-  past: [mangelte]
+  past:
+  - [mangelte]
+  - [mangeltest]
+  - [mangelte]
+  - [mangelten]
+  - [mangeltet]
+  - [mangelten]
   pp: [gemangelt]
   aux: [haben]
   sep: false
@@ -123,7 +153,13 @@
   - [markieren]
   - [markiert]
   - [markieren]
-  past: [markierte]
+  past:
+  - [markierte]
+  - [markiertest]
+  - [markierte]
+  - [markierten]
+  - [markiertet]
+  - [markierten]
   pp: [markiert]
   aux: [haben]
   sep: false
@@ -146,7 +182,13 @@
   - [massieren]
   - [massiert]
   - [massieren]
-  past: [massierte]
+  past:
+  - [massierte]
+  - [massiertest]
+  - [massierte]
+  - [massierten]
+  - [massiertet]
+  - [massierten]
   pp: [massiert]
   aux: [haben]
   sep: false
@@ -169,7 +211,13 @@
   - [meiden]
   - [meidet]
   - [meiden]
-  past: [mied]
+  past:
+  - [mied]
+  - [miedest, miedst]
+  - [mied]
+  - [mieden]
+  - [miedet]
+  - [mieden]
   pp: [gemieden]
   aux: [haben]
   sep: false
@@ -192,7 +240,13 @@
   - [meinen]
   - [meint]
   - [meinen]
-  past: [meinte]
+  past:
+  - [meinte]
+  - [meintest]
+  - [meinte]
+  - [meinten]
+  - [meintet]
+  - [meinten]
   pp: [gemeint]
   aux: [haben]
   sep: false
@@ -215,7 +269,13 @@
   - [meistern]
   - [meistert]
   - [meistern]
-  past: [meisterte]
+  past:
+  - [meisterte]
+  - [meistertest]
+  - [meisterte]
+  - [meisterten]
+  - [meistertet]
+  - [meisterten]
   pp: [gemeistert]
   aux: [haben]
   sep: false
@@ -238,7 +298,13 @@
   - [melden]
   - [meldet]
   - [melden]
-  past: [meldete]
+  past:
+  - [meldete]
+  - [meldetest]
+  - [meldete]
+  - [meldeten]
+  - [meldetet]
+  - [meldeten]
   pp: [gemeldet]
   aux: [haben]
   sep: false
@@ -261,7 +327,13 @@
   - [melken]
   - [melkt]
   - [melken]
-  past: [melkte, molk]
+  past:
+  - [melkte, molk]
+  - [melktest, molkst]
+  - [melkte, molk]
+  - [melkten, molken]
+  - [melktet, molkt]
+  - [melkten, molken]
   pp: [gemolken, gemelkt]
   aux: [haben]
   sep: false
@@ -284,7 +356,13 @@
   - [merken]
   - [merkt]
   - [merken]
-  past: [merkte]
+  past:
+  - [merkte]
+  - [merktest]
+  - [merkte]
+  - [merkten]
+  - [merktet]
+  - [merkten]
   pp: [gemerkt]
   aux: [haben]
   sep: false
@@ -307,7 +385,13 @@
   - [messen]
   - [messt]
   - [messen]
-  past: [maß]
+  past:
+  - [maß]
+  - [maßt, maßest]
+  - [maß]
+  - [maßen]
+  - [maßt]
+  - [maßen]
   pp: [gemessen]
   aux: [haben]
   sep: false
@@ -330,7 +414,13 @@
   - [miauen]
   - [miaut]
   - [miauen]
-  past: [miaute]
+  past:
+  - [miaute]
+  - [miautest]
+  - [miaute]
+  - [miauten]
+  - [miautet]
+  - [miauten]
   pp: [miaut]
   aux: [haben]
   sep: false
@@ -354,7 +444,13 @@
   - [mieten]
   - [mietet]
   - [mieten]
-  past: [mietete]
+  past:
+  - [mietete]
+  - [mietetest]
+  - [mietete]
+  - [mieteten]
+  - [mietetet]
+  - [mieteten]
   pp: [gemietet]
   aux: [haben]
   sep: false
@@ -377,7 +473,13 @@
   - [mieten]
   - [mietet]
   - [mieten]
-  past: [mietete]
+  past:
+  - [mietete]
+  - [mietetest]
+  - [mietete]
+  - [mieteten]
+  - [mietetet]
+  - [mieteten]
   pp: [gemietet]
   aux: [haben]
   sep: false
@@ -400,7 +502,13 @@
   - [mischen]
   - [mischt]
   - [mischen]
-  past: [mischte]
+  past:
+  - [mischte]
+  - [mischtest]
+  - [mischte]
+  - [mischten]
+  - [mischtet]
+  - [mischten]
   pp: [gemischt]
   aux: [haben]
   sep: false
@@ -423,7 +531,13 @@
   - [missbrauchen]
   - [missbraucht]
   - [missbrauchen]
-  past: [missbrauchte]
+  past:
+  - [missbrauchte]
+  - [missbrauchtest]
+  - [missbrauchte]
+  - [missbrauchten]
+  - [missbrauchtet]
+  - [missbrauchten]
   pp: [missbraucht]
   aux: [haben]
   sep: false
@@ -446,7 +560,13 @@
   - [missfallen]
   - [missfallt]
   - [missfallen]
-  past: [missfiel]
+  past:
+  - [missfiel]
+  - [missfielst]
+  - [missfiel]
+  - [missfielen]
+  - [missfielt]
+  - [missfielen]
   pp: [missfallen]
   aux: [haben]
   sep: false
@@ -469,7 +589,13 @@
   - [misslingen]
   - [misslingt]
   - [misslingen]
-  past: [misslang]
+  past:
+  - [misslang]
+  - [misslangst]
+  - [misslang]
+  - [misslangen]
+  - [misslangt]
+  - [misslangen]
   pp: [misslungen]
   aux: [sein]
   sep: false
@@ -492,7 +618,13 @@
   - [missverstehen]
   - [missversteht]
   - [missverstehen]
-  past: [missverstand]
+  past:
+  - [missverstand]
+  - [missverstandest, missverstandst]
+  - [missverstand]
+  - [missverstanden]
+  - [missverstandet]
+  - [missverstanden]
   pp: [missverstanden]
   aux: [haben]
   sep: false
@@ -515,7 +647,13 @@
   - [bekommen mit]
   - [bekommt mit]
   - [bekommen mit]
-  past: [bekam mit]
+  past:
+  - [bekam mit]
+  - [bekamst mit]
+  - [bekam mit]
+  - [bekamen mit]
+  - [bekamt mit]
+  - [bekamen mit]
   pp: [mitbekommen]
   aux: [haben]
   sep: true
@@ -538,7 +676,13 @@
   - [bringen mit]
   - [bringt mit]
   - [bringen mit]
-  past: [brachte mit]
+  past:
+  - [brachte mit]
+  - [brachtest mit]
+  - [brachte mit]
+  - [brachten mit]
+  - [brachtet mit]
+  - [brachten mit]
   pp: [mitgebracht]
   aux: [haben]
   sep: true
@@ -561,7 +705,13 @@
   - [fahren mit]
   - [fahrt mit]
   - [fahren mit]
-  past: [fuhr mit]
+  past:
+  - [fuhr mit]
+  - [fuhrst mit]
+  - [fuhr mit]
+  - [fuhren mit]
+  - [fuhrt mit]
+  - [fuhren mit]
   pp: [mitgefahren]
   aux: [sein]
   sep: true
@@ -584,7 +734,13 @@
   - [gehen mit]
   - [geht mit]
   - [gehen mit]
-  past: [ging mit]
+  past:
+  - [ging mit]
+  - [gingst mit]
+  - [ging mit]
+  - [gingen mit]
+  - [gingt mit]
+  - [gingen mit]
   pp: [mitgegangen]
   aux: [sein]
   sep: true
@@ -607,7 +763,13 @@
   - [halten mit]
   - [haltet mit]
   - [halten mit]
-  past: [hielt mit]
+  past:
+  - [hielt mit]
+  - [hieltest mit, hieltst mit]
+  - [hielt mit]
+  - [hielten mit]
+  - [hieltet mit]
+  - [hielten mit]
   pp: [mitgehalten]
   aux: [haben]
   sep: true
@@ -630,7 +792,13 @@
   - [kommen mit]
   - [kommt mit]
   - [kommen mit]
-  past: [kam mit]
+  past:
+  - [kam mit]
+  - [kamst mit]
+  - [kam mit]
+  - [kamen mit]
+  - [kamt mit]
+  - [kamen mit]
   pp: [mitgekommen]
   aux: [sein]
   sep: true
@@ -653,7 +821,13 @@
   - [machen mit]
   - [macht mit]
   - [machen mit]
-  past: [machte mit]
+  past:
+  - [machte mit]
+  - [machtest mit]
+  - [machte mit]
+  - [machten mit]
+  - [machtet mit]
+  - [machten mit]
   pp: [mitgemacht]
   aux: [haben]
   sep: true
@@ -676,7 +850,13 @@
   - [nehmen mit]
   - [nehmt mit]
   - [nehmen mit]
-  past: [nahm mit]
+  past:
+  - [nahm mit]
+  - [nahmst mit]
+  - [nahm mit]
+  - [nahmen mit]
+  - [nahmt mit]
+  - [nahmen mit]
   pp: [mitgenommen]
   aux: [haben]
   sep: true
@@ -699,7 +879,13 @@
   - [teilen mit]
   - [teilt mit]
   - [teilen mit]
-  past: [teilte mit]
+  past:
+  - [teilte mit]
+  - [teiltest mit]
+  - [teilte mit]
+  - [teilten mit]
+  - [teiltet mit]
+  - [teilten mit]
   pp: [mitgeteilt]
   aux: [haben]
   sep: true
@@ -722,7 +908,13 @@
   - [montieren]
   - [montiert]
   - [montieren]
-  past: [montierte]
+  past:
+  - [montierte]
+  - [montiertest]
+  - [montierte]
+  - [montierten]
+  - [montiertet]
+  - [montierten]
   pp: [montiert]
   aux: [haben]
   sep: false
@@ -745,7 +937,13 @@
   - [motivieren]
   - [motiviert]
   - [motivieren]
-  past: [motivierte]
+  past:
+  - [motivierte]
+  - [motiviertest]
+  - [motivierte]
+  - [motivierten]
+  - [motiviertet]
+  - [motivierten]
   pp: [motiviert]
   aux: [haben]
   sep: false
@@ -769,7 +967,13 @@
   - [mähen]
   - [mäht]
   - [mähen]
-  past: [mähte]
+  past:
+  - [mähte]
+  - [mähtest]
+  - [mähte]
+  - [mähten]
+  - [mähtet]
+  - [mähten]
   pp: [gemäht]
   aux: [haben]
   sep: false
@@ -792,7 +996,13 @@
   - [mähen]
   - [mäht]
   - [mähen]
-  past: [mähte]
+  past:
+  - [mähte]
+  - [mähtest]
+  - [mähte]
+  - [mähten]
+  - [mähtet]
+  - [mähten]
   pp: [gemäht]
   aux: [haben]
   sep: false
@@ -815,7 +1025,13 @@
   - [möchten]
   - [möchtet]
   - [möchten]
-  past: []
+  past:
+  - []
+  - []
+  - []
+  - []
+  - []
+  - []
   pp: []
   aux: []
   sep: false
@@ -839,7 +1055,13 @@
   - [mögen]
   - [mögt]
   - [mögen]
-  past: [mochte]
+  past:
+  - [mochte]
+  - [mochtest]
+  - [mochte]
+  - [mochten]
+  - [mochtet]
+  - [mochten]
   pp: [gemocht, mögen]
   aux: [haben]
   sep: false
@@ -863,7 +1085,13 @@
   - [mögen]
   - [mögt]
   - [mögen]
-  past: [mochte]
+  past:
+  - [mochte]
+  - [mochtest]
+  - [mochte]
+  - [mochten]
+  - [mochtet]
+  - [mochten]
   pp: [gemocht]
   aux: [haben]
   sep: false
@@ -886,7 +1114,13 @@
   - [müssen]
   - [müsst]
   - [müssen]
-  past: [musste]
+  past:
+  - [musste]
+  - [musstest]
+  - [musste]
+  - [mussten]
+  - [musstet]
+  - [mussten]
   pp: [gemusst, müssen]
   aux: [haben]
   sep: false

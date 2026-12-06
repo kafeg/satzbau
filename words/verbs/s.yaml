@@ -7,7 +7,13 @@
   - [sagen]
   - [sagt]
   - [sagen]
-  past: [sagte]
+  past:
+  - [sagte]
+  - [sagtest]
+  - [sagte]
+  - [sagten]
+  - [sagtet]
+  - [sagten]
   pp: [gesagt]
   aux: [haben]
   sep: false
@@ -30,7 +36,13 @@
   - [salzen]
   - [salzt]
   - [salzen]
-  past: [salzte]
+  past:
+  - [salzte]
+  - [salztest]
+  - [salzte]
+  - [salzten]
+  - [salztet]
+  - [salzten]
   pp: [gesalzen, gesalzt]
   aux: [haben]
   sep: false
@@ -53,7 +65,13 @@
   - [sammeln]
   - [sammelt]
   - [sammeln]
-  past: [sammelte]
+  past:
+  - [sammelte]
+  - [sammeltest]
+  - [sammelte]
+  - [sammelten]
+  - [sammeltet]
+  - [sammelten]
   pp: [gesammelt]
   aux: [haben]
   sep: false
@@ -76,7 +94,13 @@
   - [sanieren]
   - [saniert]
   - [sanieren]
-  past: [sanierte]
+  past:
+  - [sanierte]
+  - [saniertest]
+  - [sanierte]
+  - [sanierten]
+  - [saniertet]
+  - [sanierten]
   pp: [saniert]
   aux: [haben]
   sep: false
@@ -99,7 +123,13 @@
   - [machen sauber]
   - [macht sauber]
   - [machen sauber]
-  past: [machte sauber]
+  past:
+  - [machte sauber]
+  - [machtest sauber]
+  - [machte sauber]
+  - [machten sauber]
+  - [machtet sauber]
+  - [machten sauber]
   pp: [saubergemacht]
   aux: [haben]
   sep: true
@@ -122,7 +152,13 @@
   - [saufen]
   - [sauft]
   - [saufen]
-  past: [soff]
+  past:
+  - [soff]
+  - [soffst]
+  - [soff]
+  - [soffen]
+  - [sofft]
+  - [soffen]
   pp: [gesoffen]
   aux: [haben]
   sep: false
@@ -145,7 +181,13 @@
   - [saugen]
   - [saugt]
   - [saugen]
-  past: [saugte, sog]
+  past:
+  - [saugte, sog]
+  - [saugtest, sogst]
+  - [saugte, sog]
+  - [saugten, sogen]
+  - [saugtet, sogt]
+  - [saugten, sogen]
   pp: [gesaugt, gesogen]
   aux: [haben]
   sep: false
@@ -168,7 +210,13 @@
   - [scannen]
   - [scannt]
   - [scannen]
-  past: [scannte]
+  past:
+  - [scannte]
+  - [scanntest]
+  - [scannte]
+  - [scannten]
+  - [scanntet]
+  - [scannten]
   pp: [gescannt]
   aux: [haben]
   sep: false
@@ -191,7 +239,13 @@
   - [schaden]
   - [schadet]
   - [schaden]
-  past: [schadete]
+  past:
+  - [schadete]
+  - [schadetest]
+  - [schadete]
+  - [schadeten]
+  - [schadetet]
+  - [schadeten]
   pp: [geschadet]
   aux: [haben]
   sep: false
@@ -215,7 +269,13 @@
   - [schaffen]
   - [schafft]
   - [schaffen]
-  past: [schuf]
+  past:
+  - [schuf, schaffte]
+  - [schufst, schafftest]
+  - [schuf]
+  - [schufen, schafften]
+  - [schuft, schafftet]
+  - [schufen, schafften]
   pp: [geschaffen]
   aux: [haben]
   sep: false
@@ -239,7 +299,13 @@
   - [schaffen]
   - [schafft]
   - [schaffen]
-  past: [schaffte]
+  past:
+  - [schuf, schaffte]
+  - [schufst, schafftest]
+  - [schaffte]
+  - [schufen, schafften]
+  - [schuft, schafftet]
+  - [schufen, schafften]
   pp: [geschafft]
   aux: [haben]
   sep: false
@@ -262,7 +328,13 @@
   - [schalten]
   - [schaltet]
   - [schalten]
-  past: [schaltete]
+  past:
+  - [schaltete]
+  - [schaltetest]
+  - [schaltete]
+  - [schalteten]
+  - [schaltetet]
+  - [schalteten]
   pp: [geschaltet]
   aux: [haben]
   sep: false
@@ -285,7 +357,13 @@
   - [schauen]
   - [schaut]
   - [schauen]
-  past: [schaute]
+  past:
+  - [schaute]
+  - [schautest]
+  - [schaute]
+  - [schauten]
+  - [schautet]
+  - [schauten]
   pp: [geschaut]
   aux: [haben]
   sep: false
@@ -308,7 +386,13 @@
   - [scheiden]
   - [scheidet]
   - [scheiden]
-  past: [schied]
+  past:
+  - [schied]
+  - [schiedest, schiedst]
+  - [schied]
+  - [schieden]
+  - [schiedet]
+  - [schieden]
   pp: [geschieden]
   aux: [haben]
   sep: false
@@ -331,7 +415,13 @@
   - [scheinen]
   - [scheint]
   - [scheinen]
-  past: [schien]
+  past:
+  - [schien]
+  - [schienst]
+  - [schien]
+  - [schienen]
+  - [schient]
+  - [schienen]
   pp: [geschienen]
   aux: [haben]
   sep: false
@@ -354,7 +444,13 @@
   - [scheitern]
   - [scheitert]
   - [scheitern]
-  past: [scheiterte]
+  past:
+  - [scheiterte]
+  - [scheitertest]
+  - [scheiterte]
+  - [scheiterten]
+  - [scheitertet]
+  - [scheiterten]
   pp: [gescheitert]
   aux: [sein]
   sep: false
@@ -377,7 +473,13 @@
   - [scheißen]
   - [scheißt]
   - [scheißen]
-  past: [schiss]
+  past:
+  - [schiss]
+  - [schisst, schissest]
+  - [schiss]
+  - [schissen]
+  - [schisst]
+  - [schissen]
   pp: [geschissen]
   aux: [haben]
   sep: false
@@ -400,7 +502,13 @@
   - [schelten]
   - [scheltet]
   - [schelten]
-  past: [schalt]
+  past:
+  - [schalt]
+  - [schaltest, schaltst]
+  - [schalt]
+  - [schalten]
+  - [schaltet]
+  - [schalten]
   pp: [gescholten]
   aux: [haben]
   sep: false
@@ -423,7 +531,13 @@
   - [schenken]
   - [schenkt]
   - [schenken]
-  past: [schenkte]
+  past:
+  - [schenkte]
+  - [schenktest]
+  - [schenkte]
+  - [schenkten]
+  - [schenktet]
+  - [schenkten]
   pp: [geschenkt]
   aux: [haben]
   sep: false
@@ -447,7 +561,13 @@
   - [scheren]
   - [schert]
   - [scheren]
-  past: [schor, scherte]
+  past:
+  - [schor, scherte]
+  - [schorst, schertest]
+  - [schor, scherte]
+  - [schoren, scherten]
+  - [schort, schertet]
+  - [schoren, scherten]
   pp: [geschoren, geschert]
   aux: [haben]
   sep: false
@@ -471,7 +591,13 @@
   - [scheren]
   - [schert]
   - [scheren]
-  past: [scherte]
+  past:
+  - [schor, scherte]
+  - [schorst, schertest]
+  - [scherte]
+  - [schoren, scherten]
+  - [schort, schertet]
+  - [schoren, scherten]
   pp: [geschert]
   aux: [haben]
   sep: false
@@ -495,7 +621,13 @@
   - [scheren]
   - [schert]
   - [scheren]
-  past: [scherte]
+  past:
+  - [schor, scherte]
+  - [schorst, schertest]
+  - [scherte]
+  - [schoren, scherten]
+  - [schort, schertet]
+  - [schoren, scherten]
   pp: [geschert]
   aux: [haben, sein]
   sep: false
@@ -518,7 +650,13 @@
   - [scheren]
   - [schert]
   - [scheren]
-  past: [scherte]
+  past:
+  - [schor, scherte]
+  - [schorst, schertest]
+  - [scherte]
+  - [schoren, scherten]
+  - [schort, schertet]
+  - [schoren, scherten]
   pp: [geschert]
   aux: [haben]
   sep: false
@@ -541,7 +679,13 @@
   - [scheren]
   - [schert]
   - [scheren]
-  past: [schor]
+  past:
+  - [schor, scherte]
+  - [schorst, schertest]
+  - [schor]
+  - [schoren, scherten]
+  - [schort, schertet]
+  - [schoren, scherten]
   pp: [geschoren]
   aux: [haben]
   sep: false
@@ -564,7 +708,13 @@
   - [scherzen]
   - [scherzt]
   - [scherzen]
-  past: [scherzte]
+  past:
+  - [scherzte]
+  - [scherztest]
+  - [scherzte]
+  - [scherzten]
+  - [scherztet]
+  - [scherzten]
   pp: [gescherzt]
   aux: [haben]
   sep: false
@@ -587,7 +737,13 @@
   - [scheuen]
   - [scheut]
   - [scheuen]
-  past: [scheute]
+  past:
+  - [scheute]
+  - [scheutest]
+  - [scheute]
+  - [scheuten]
+  - [scheutet]
+  - [scheuten]
   pp: [gescheut]
   aux: [haben]
   sep: false
@@ -610,7 +766,13 @@
   - [schicken]
   - [schickt]
   - [schicken]
-  past: [schickte]
+  past:
+  - [schickte]
+  - [schicktest]
+  - [schickte]
+  - [schickten]
+  - [schicktet]
+  - [schickten]
   pp: [geschickt]
   aux: [haben]
   sep: false
@@ -633,7 +795,13 @@
   - [schieben]
   - [schiebt]
   - [schieben]
-  past: [schob]
+  past:
+  - [schob]
+  - [schobst]
+  - [schob]
+  - [schoben]
+  - [schobt]
+  - [schoben]
   pp: [geschoben]
   aux: [haben]
   sep: false
@@ -656,7 +824,13 @@
   - []
   - []
   - [gehen schief]
-  past: [ging schief]
+  past:
+  - []
+  - []
+  - [ging schief]
+  - []
+  - []
+  - [gingen schief]
   pp: [schiefgegangen]
   aux: [sein]
   sep: true
@@ -679,7 +853,13 @@
   - [schießen]
   - [schießt]
   - [schießen]
-  past: [schoss]
+  past:
+  - [schoss]
+  - [schosst, schossest]
+  - [schoss]
+  - [schossen]
+  - [schosst]
+  - [schossen]
   pp: [geschossen]
   aux: [haben, sein]
   sep: false
@@ -702,7 +882,13 @@
   - [schimpfen]
   - [schimpft]
   - [schimpfen]
-  past: [schimpfte]
+  past:
+  - [schimpfte]
+  - [schimpftest]
+  - [schimpfte]
+  - [schimpften]
+  - [schimpftet]
+  - [schimpften]
   pp: [geschimpft]
   aux: [haben]
   sep: false
@@ -725,7 +911,13 @@
   - [schinden]
   - [schindet]
   - [schinden]
-  past: [schindete, schund]
+  past:
+  - [schindete, schund]
+  - [schindetest, schundest]
+  - [schindete, schund]
+  - [schindeten, schunden]
+  - [schindetet, schundet]
+  - [schindeten, schunden]
   pp: [geschunden]
   aux: [haben]
   sep: false
@@ -748,7 +940,13 @@
   - [schlafen]
   - [schlaft]
   - [schlafen]
-  past: [schlief]
+  past:
+  - [schlief]
+  - [schliefst]
+  - [schlief]
+  - [schliefen]
+  - [schlieft]
+  - [schliefen]
   pp: [geschlafen]
   aux: [haben]
   sep: false
@@ -771,7 +969,13 @@
   - [schlagen]
   - [schlagt]
   - [schlagen]
-  past: [schlug]
+  past:
+  - [schlug]
+  - [schlugst]
+  - [schlug]
+  - [schlugen]
+  - [schlugt]
+  - [schlugen]
   pp: [geschlagen]
   aux: [haben]
   sep: false
@@ -794,7 +998,13 @@
   - [schleichen]
   - [schleicht]
   - [schleichen]
-  past: [schlich]
+  past:
+  - [schlich]
+  - [schlichst]
+  - [schlich]
+  - [schlichen]
+  - [schlicht]
+  - [schlichen]
   pp: [geschlichen]
   aux: [sein]
   sep: false
@@ -818,7 +1028,13 @@
   - [schleifen]
   - [schleift]
   - [schleifen]
-  past: [schleifte]
+  past:
+  - [schleifte, schliff]
+  - [schleiftest, schliffst]
+  - [schleifte]
+  - [schleiften, schliffen]
+  - [schleiftet, schlifft]
+  - [schleiften, schliffen]
   pp: [geschleift]
   aux: [haben]
   sep: false
@@ -841,7 +1057,13 @@
   - [schleifen]
   - [schleift]
   - [schleifen]
-  past: [schliff]
+  past:
+  - [schleifte, schliff]
+  - [schleiftest, schliffst]
+  - [schliff]
+  - [schleiften, schliffen]
+  - [schleiftet, schlifft]
+  - [schleiften, schliffen]
   pp: [geschliffen]
   aux: [haben]
   sep: false
@@ -865,7 +1087,13 @@
   - [schlichten]
   - [schlichtet]
   - [schlichten]
-  past: [schlichtete]
+  past:
+  - [schlichtete]
+  - [schlichtetest]
+  - [schlichtete]
+  - [schlichteten]
+  - [schlichtetet]
+  - [schlichteten]
   pp: [geschlichtet]
   aux: [haben]
   sep: false
@@ -888,7 +1116,13 @@
   - [schliefen]
   - [schlieft]
   - [schliefen]
-  past: [schloff, schliefte]
+  past:
+  - [schliefte, schloff]
+  - [schlieftest, schloffst]
+  - [schloff, schliefte]
+  - [schlieften, schloffen]
+  - [schlieftet, schlofft]
+  - [schlieften, schloffen]
   pp: [geschloffen, geschlieft]
   aux: [sein]
   sep: false
@@ -901,7 +1135,7 @@
   freq: 7000
   level: B1
   decided: {ru: 'llm:claude-opus-5-5:2026-11-28 — в словарях перевода нет'}
-  skip: {words: 'редкий глагол из списка классов DWDS; форма как Präteritum от schlafen (wir schliefen) — в «Словах» путает'}
+  skip: {words: редкий глагол из списка классов DWDS; форма как Präteritum от schlafen (wir schliefen) — в «Словах» путает}
 - id: v:schliefen:2
   lemma: schliefen
   pres:
@@ -911,7 +1145,13 @@
   - [schliefen]
   - [schlieft]
   - [schliefen]
-  past: [schloff]
+  past:
+  - [schliefte, schloff]
+  - [schlieftest, schloffst]
+  - [schloff]
+  - [schlieften, schloffen]
+  - [schlieftet, schlofft]
+  - [schlieften, schloffen]
   pp: [geschloffen]
   aux: [sein]
   sep: false
@@ -934,7 +1174,13 @@
   - [schließen]
   - [schließt]
   - [schließen]
-  past: [schloss]
+  past:
+  - [schloss]
+  - [schlosst, schlossest]
+  - [schloss]
+  - [schlossen]
+  - [schlosst]
+  - [schlossen]
   pp: [geschlossen]
   aux: [haben]
   sep: false
@@ -957,7 +1203,13 @@
   - [schlingen]
   - [schlingt]
   - [schlingen]
-  past: [schlang]
+  past:
+  - [schlang]
+  - [schlangst]
+  - [schlang]
+  - [schlangen]
+  - [schlangt]
+  - [schlangen]
   pp: [geschlungen]
   aux: [haben]
   sep: false
@@ -980,7 +1232,13 @@
   - [schlucken]
   - [schluckt]
   - [schlucken]
-  past: [schluckte]
+  past:
+  - [schluckte]
+  - [schlucktest]
+  - [schluckte]
+  - [schluckten]
+  - [schlucktet]
+  - [schluckten]
   pp: [geschluckt]
   aux: [haben]
   sep: false
@@ -1003,7 +1261,13 @@
   - [schlüpfen]
   - [schlüpft]
   - [schlüpfen]
-  past: [schlüpfte]
+  past:
+  - [schlüpfte]
+  - [schlüpftest]
+  - [schlüpfte]
+  - [schlüpften]
+  - [schlüpftet]
+  - [schlüpften]
   pp: [geschlüpft]
   aux: [sein]
   sep: false
@@ -1026,7 +1290,13 @@
   - [schmecken]
   - [schmeckt]
   - [schmecken]
-  past: [schmeckte]
+  past:
+  - [schmeckte]
+  - [schmecktest]
+  - [schmeckte]
+  - [schmeckten]
+  - [schmecktet]
+  - [schmeckten]
   pp: [geschmeckt]
   aux: [haben]
   sep: false
@@ -1049,7 +1319,13 @@
   - [schmeicheln]
   - [schmeichelt]
   - [schmeicheln]
-  past: [schmeichelte]
+  past:
+  - [schmeichelte]
+  - [schmeicheltest]
+  - [schmeichelte]
+  - [schmeichelten]
+  - [schmeicheltet]
+  - [schmeichelten]
   pp: [geschmeichelt]
   aux: [haben]
   sep: false
@@ -1073,7 +1349,13 @@
   - [schmeißen]
   - [schmeißt]
   - [schmeißen]
-  past: [schmiss]
+  past:
+  - [schmiss]
+  - [schmisst, schmissest]
+  - [schmiss]
+  - [schmissen]
+  - [schmisst]
+  - [schmissen, schmeißten]
   pp: [geschmissen]
   aux: [haben]
   sep: false
@@ -1096,7 +1378,13 @@
   - [schmeißen]
   - [schmeißt]
   - [schmeißen]
-  past: [schmeißte]
+  past:
+  - [schmiss]
+  - [schmisst, schmissest]
+  - [schmeißte]
+  - [schmissen]
+  - [schmisst]
+  - [schmissen, schmeißten]
   pp: [geschmeißt]
   aux: [haben]
   sep: false
@@ -1119,7 +1407,13 @@
   - [schmelzen]
   - [schmelzt]
   - [schmelzen]
-  past: [schmolz]
+  past:
+  - [schmolz]
+  - [schmolzt, schmolzest]
+  - [schmolz]
+  - [schmolzen]
+  - [schmolzt]
+  - [schmolzen]
   pp: [geschmolzen]
   aux: [sein, haben]
   sep: false
@@ -1142,7 +1436,13 @@
   - [schmerzen]
   - [schmerzt]
   - [schmerzen]
-  past: [schmerzte]
+  past:
+  - [schmerzte]
+  - [schmerztest]
+  - [schmerzte]
+  - [schmerzten]
+  - [schmerztet]
+  - [schmerzten]
   pp: [geschmerzt]
   aux: [haben]
   sep: false
@@ -1165,7 +1465,13 @@
   - [schminken]
   - [schminkt]
   - [schminken]
-  past: [schminkte]
+  past:
+  - [schminkte]
+  - [schminktest]
+  - [schminkte]
+  - [schminkten]
+  - [schminktet]
+  - [schminkten]
   pp: [geschminkt]
   aux: [haben]
   sep: false
@@ -1188,7 +1494,13 @@
   - [schmücken]
   - [schmückt]
   - [schmücken]
-  past: [schmückte]
+  past:
+  - [schmückte]
+  - [schmücktest]
+  - [schmückte]
+  - [schmückten]
+  - [schmücktet]
+  - [schmückten]
   pp: [geschmückt]
   aux: [haben]
   sep: false
@@ -1211,7 +1523,13 @@
   - [schnappen]
   - [schnappt]
   - [schnappen]
-  past: [schnappte]
+  past:
+  - [schnappte]
+  - [schnapptest]
+  - [schnappte]
+  - [schnappten]
+  - [schnapptet]
+  - [schnappten]
   pp: [geschnappt]
   aux: [haben, sein]
   sep: false
@@ -1234,7 +1552,13 @@
   - [schnarchen]
   - [schnarcht]
   - [schnarchen]
-  past: [schnarchte]
+  past:
+  - [schnarchte]
+  - [schnarchtest]
+  - [schnarchte]
+  - [schnarchten]
+  - [schnarchtet]
+  - [schnarchten]
   pp: [geschnarcht]
   aux: [haben]
   sep: false
@@ -1257,7 +1581,13 @@
   - [schnauben]
   - [schnaubt]
   - [schnauben]
-  past: [schnaubte, schnob]
+  past:
+  - [schnaubte, schnob]
+  - [schnaubtest, schnobst]
+  - [schnaubte, schnob]
+  - [schnaubten, schnoben]
+  - [schnaubtet, schnobt]
+  - [schnaubten, schnoben]
   pp: [geschnaubt, geschnoben]
   aux: [haben]
   sep: false
@@ -1280,7 +1610,13 @@
   - [schneiden]
   - [schneidet]
   - [schneiden]
-  past: [schnitt]
+  past:
+  - [schnitt]
+  - [schnittest, schnittst]
+  - [schnitt]
+  - [schnitten]
+  - [schnittet]
+  - [schnitten]
   pp: [geschnitten]
   aux: [haben]
   sep: false
@@ -1303,7 +1639,13 @@
   - [schneien]
   - [schneit]
   - [schneien]
-  past: [schneite]
+  past:
+  - [schneite]
+  - [schneitest]
+  - [schneite]
+  - [schneiten]
+  - [schneitet]
+  - [schneiten]
   pp: [geschneit]
   aux: [haben, sein]
   sep: false
@@ -1326,7 +1668,13 @@
   - [schockieren]
   - [schockiert]
   - [schockieren]
-  past: [schockierte]
+  past:
+  - [schockierte]
+  - [schockiertest]
+  - [schockierte]
+  - [schockierten]
+  - [schockiertet]
+  - [schockierten]
   pp: [schockiert]
   aux: [haben]
   sep: false
@@ -1349,7 +1697,13 @@
   - [schrauben]
   - [schraubt]
   - [schrauben]
-  past: [schraubte]
+  past:
+  - [schraubte]
+  - [schraubtest]
+  - [schraubte]
+  - [schraubten]
+  - [schraubtet]
+  - [schraubten]
   pp: [geschraubt]
   aux: [haben]
   sep: false
@@ -1373,7 +1727,13 @@
   - [schrecken]
   - [schreckt]
   - [schrecken]
-  past: [schreckte]
+  past:
+  - [schreckte, schrak]
+  - [schrecktest, schrakst]
+  - [schreckte]
+  - [schreckten, schraken]
+  - [schrecktet, schrakt]
+  - [schreckten, schraken]
   pp: [geschreckt]
   aux: [haben]
   sep: false
@@ -1397,7 +1757,13 @@
   - [schrecken]
   - [schreckt]
   - [schrecken]
-  past: [schrak]
+  past:
+  - [schreckte, schrak]
+  - [schrecktest, schrakst]
+  - [schrak]
+  - [schreckten, schraken]
+  - [schrecktet, schrakt]
+  - [schreckten, schraken]
   pp: [geschrocken]
   aux: [sein]
   sep: false
@@ -1420,7 +1786,13 @@
   - [schreiben]
   - [schreibt]
   - [schreiben]
-  past: [schrieb]
+  past:
+  - [schrieb]
+  - [schriebst]
+  - [schrieb]
+  - [schrieben]
+  - [schriebt]
+  - [schrieben]
   pp: [geschrieben]
   aux: [haben]
   sep: false
@@ -1443,7 +1815,13 @@
   - [schreien]
   - [schreit]
   - [schreien]
-  past: [schrie]
+  past:
+  - [schrie]
+  - [schriest]
+  - [schrie]
+  - [schrien]
+  - [schriet]
+  - [schrien]
   pp: [geschrien]
   aux: [haben]
   sep: false
@@ -1466,7 +1844,13 @@
   - [schreiten]
   - [schreitet]
   - [schreiten]
-  past: [schritt]
+  past:
+  - [schritt]
+  - [schrittest, schrittst]
+  - [schritt]
+  - [schritten]
+  - [schrittet]
+  - [schritten]
   pp: [geschritten]
   aux: [sein]
   sep: false
@@ -1489,7 +1873,13 @@
   - [schubsen]
   - [schubst]
   - [schubsen]
-  past: [schubste]
+  past:
+  - [schubste]
+  - [schubstest]
+  - [schubste]
+  - [schubsten]
+  - [schubstet]
+  - [schubsten]
   pp: [geschubst]
   aux: [haben]
   sep: false
@@ -1512,7 +1902,13 @@
   - [schulden]
   - [schuldet]
   - [schulden]
-  past: [schuldete]
+  past:
+  - [schuldete]
+  - [schuldetest]
+  - [schuldete]
+  - [schuldeten]
+  - [schuldetet]
+  - [schuldeten]
   pp: [geschuldet]
   aux: [haben]
   sep: false
@@ -1535,7 +1931,13 @@
   - [schummeln]
   - [schummelt]
   - [schummeln]
-  past: [schummelte]
+  past:
+  - [schummelte]
+  - [schummeltest]
+  - [schummelte]
+  - [schummelten]
+  - [schummeltet]
+  - [schummelten]
   pp: [geschummelt]
   aux: [haben]
   sep: false
@@ -1558,7 +1960,13 @@
   - [schweben]
   - [schwebt]
   - [schweben]
-  past: [schwebte]
+  past:
+  - [schwebte]
+  - [schwebtest]
+  - [schwebte]
+  - [schwebten]
+  - [schwebtet]
+  - [schwebten]
   pp: [geschwebt]
   aux: [sein, haben]
   sep: false
@@ -1581,7 +1989,13 @@
   - [schweigen]
   - [schweigt]
   - [schweigen]
-  past: [schwieg]
+  past:
+  - [schwieg]
+  - [schwiegst]
+  - [schwieg]
+  - [schwiegen]
+  - [schwiegt]
+  - [schwiegen]
   pp: [geschwiegen]
   aux: [haben]
   sep: false
@@ -1604,7 +2018,13 @@
   - [schwellen]
   - [schwellt]
   - [schwellen]
-  past: [schwoll]
+  past:
+  - [schwellte, schwoll]
+  - [schwelltest, schwollst]
+  - [schwoll]
+  - [schwellten, schwollen]
+  - [schwelltet, schwollt]
+  - [schwellten, schwollen]
   pp: [geschwollen]
   aux: [sein]
   sep: false
@@ -1627,7 +2047,13 @@
   - []
   - []
   - [fallen schwer]
-  past: [fiel schwer]
+  past:
+  - []
+  - []
+  - [fiel schwer]
+  - []
+  - []
+  - [fielen schwer]
   pp: [schwergefallen]
   aux: [sein]
   sep: true
@@ -1650,7 +2076,13 @@
   - [schwimmen]
   - [schwimmt]
   - [schwimmen]
-  past: [schwamm]
+  past:
+  - [schwamm]
+  - [schwammst, schwommst]
+  - [schwamm]
+  - [schwammen]
+  - [schwammt, schwommt]
+  - [schwammen]
   pp: [geschwommen]
   aux: [sein, haben]
   sep: false
@@ -1673,7 +2105,13 @@
   - [schwinden]
   - [schwindet]
   - [schwinden]
-  past: [schwand]
+  past:
+  - [schwand]
+  - [schwandest, schwandst]
+  - [schwand]
+  - [schwanden]
+  - [schwandet]
+  - [schwanden]
   pp: [geschwunden]
   aux: [sein]
   sep: false
@@ -1696,7 +2134,13 @@
   - [schwingen]
   - [schwingt]
   - [schwingen]
-  past: [schwang]
+  past:
+  - [schwang]
+  - [schwangst]
+  - [schwang]
+  - [schwangen]
+  - [schwangt]
+  - [schwangen]
   pp: [geschwungen]
   aux: [haben]
   sep: false
@@ -1719,7 +2163,13 @@
   - [schwitzen]
   - [schwitzt]
   - [schwitzen]
-  past: [schwitzte]
+  past:
+  - [schwitzte]
+  - [schwitztest]
+  - [schwitzte]
+  - [schwitzten]
+  - [schwitztet]
+  - [schwitzten]
   pp: [geschwitzt]
   aux: [haben]
   sep: false
@@ -1742,7 +2192,13 @@
   - [schwänzen]
   - [schwänzt]
   - [schwänzen]
-  past: [schwänzte]
+  past:
+  - [schwänzte]
+  - [schwänztest]
+  - [schwänzte]
+  - [schwänzten]
+  - [schwänztet]
+  - [schwänzten]
   pp: [geschwänzt]
   aux: [haben]
   sep: false
@@ -1765,7 +2221,13 @@
   - [schwören]
   - [schwört]
   - [schwören]
-  past: [schwor, schwur]
+  past:
+  - [schwor, schwur]
+  - [schworst, schwurst]
+  - [schwor, schwur]
+  - [schworen, schwuren]
+  - [schwort, schwurt]
+  - [schworen, schwuren]
   pp: [geschworen]
   aux: [haben]
   sep: false
@@ -1788,7 +2250,13 @@
   - [schälen]
   - [schält]
   - [schälen]
-  past: [schälte]
+  past:
+  - [schälte]
+  - [schältest]
+  - [schälte]
+  - [schälten]
+  - [schältet]
+  - [schälten]
   pp: [geschält]
   aux: [haben]
   sep: false
@@ -1811,7 +2279,13 @@
   - [schämen]
   - [schämt]
   - [schämen]
-  past: [schämte]
+  past:
+  - [schämte]
+  - [schämtest]
+  - [schämte]
+  - [schämten]
+  - [schämtet]
+  - [schämten]
   pp: [geschämt]
   aux: [haben]
   sep: false
@@ -1834,7 +2308,13 @@
   - [schärfen]
   - [schärft]
   - [schärfen]
-  past: [schärfte]
+  past:
+  - [schärfte]
+  - [schärftest]
+  - [schärfte]
+  - [schärften]
+  - [schärftet]
+  - [schärften]
   pp: [geschärft]
   aux: [haben]
   sep: false
@@ -1857,7 +2337,13 @@
   - [schätzen]
   - [schätzt]
   - [schätzen]
-  past: [schätzte]
+  past:
+  - [schätzte]
+  - [schätztest]
+  - [schätzte]
+  - [schätzten]
+  - [schätztet]
+  - [schätzten]
   pp: [geschätzt]
   aux: [haben]
   sep: false
@@ -1880,7 +2366,13 @@
   - [schütteln]
   - [schüttelt]
   - [schütteln]
-  past: [schüttelte]
+  past:
+  - [schüttelte]
+  - [schütteltest]
+  - [schüttelte]
+  - [schüttelten]
+  - [schütteltet]
+  - [schüttelten]
   pp: [geschüttelt]
   aux: [haben]
   sep: false
@@ -1903,7 +2395,13 @@
   - [schütten]
   - [schüttet]
   - [schütten]
-  past: [schüttete]
+  past:
+  - [schüttete]
+  - [schüttetest]
+  - [schüttete]
+  - [schütteten]
+  - [schüttetet]
+  - [schütteten]
   pp: [geschüttet]
   aux: [haben]
   sep: false
@@ -1926,7 +2424,13 @@
   - [schützen]
   - [schützt]
   - [schützen]
-  past: [schützte]
+  past:
+  - [schützte]
+  - [schütztest]
+  - [schützte]
+  - [schützten]
+  - [schütztet]
+  - [schützten]
   pp: [geschützt]
   aux: [haben]
   sep: false
@@ -1949,7 +2453,13 @@
   - [segeln]
   - [segelt]
   - [segeln]
-  past: [segelte]
+  past:
+  - [segelte]
+  - [segeltest]
+  - [segelte]
+  - [segelten]
+  - [segeltet]
+  - [segelten]
   pp: [gesegelt]
   aux: [haben, sein]
   sep: false
@@ -1972,7 +2482,13 @@
   - [segnen]
   - [segnet]
   - [segnen]
-  past: [segnete]
+  past:
+  - [segnete]
+  - [segnetest]
+  - [segnete]
+  - [segneten]
+  - [segnetet]
+  - [segneten]
   pp: [gesegnet]
   aux: [haben]
   sep: false
@@ -1995,7 +2511,13 @@
   - [sehen]
   - [seht]
   - [sehen]
-  past: [sah]
+  past:
+  - [sah]
+  - [sahst]
+  - [sah]
+  - [sahen]
+  - [saht]
+  - [sahen]
   pp: [gesehen, sehen]
   aux: [haben]
   sep: false
@@ -2018,7 +2540,13 @@
   - [sehnen]
   - [sehnt]
   - [sehnen]
-  past: [sehnte]
+  past:
+  - [sehnte]
+  - [sehntest]
+  - [sehnte]
+  - [sehnten]
+  - [sehntet]
+  - [sehnten]
   pp: [gesehnt]
   aux: [haben]
   sep: false
@@ -2041,7 +2569,13 @@
   - [sind]
   - [seid]
   - [sind]
-  past: [war]
+  past:
+  - [war]
+  - [warst]
+  - [war]
+  - [waren]
+  - [wart]
+  - [waren]
   pp: [gewesen]
   aux: [sein]
   sep: false
@@ -2064,7 +2598,13 @@
   - [senden]
   - [sendet]
   - [senden]
-  past: [sandte, sendete]
+  past:
+  - [sendete, sandte]
+  - [sendetest, sandtest]
+  - [sendete, sandte]
+  - [sendeten, sandten]
+  - [sendetet, sandtet]
+  - [sendeten, sandten]
   pp: [gesandt, gesendet]
   aux: [haben]
   sep: false
@@ -2076,8 +2616,8 @@
   en: send
   freq: 2000
   level: A2
-  decided: {past: 'Tatoeba (все фразы): sandte, sandten, sandtest 50 — sendete, sendeten 6; значение записи «слать, посылать» — sandte, gesandt; sendete, gesendet — ещё и «транслировать» (Der Rundfunk hat
-      die Nachrichten gesendet); в отборе фраз Präteritum почти нет'}
+  decided: {past3s: 'Tatoeba (все фразы): sandte, sandten, sandtest 50 — sendete, sendeten 6; значение записи «слать, посылать» — sandte, gesandt; sendete, gesendet — ещё и «транслировать» (Der Rundfunk
+      hat die Nachrichten gesendet); в отборе фраз Präteritum почти нет'}
   skip: {}
 - id: v:senken
   lemma: senken
@@ -2088,7 +2628,13 @@
   - [senken]
   - [senkt]
   - [senken]
-  past: [senkte]
+  past:
+  - [senkte]
+  - [senktest]
+  - [senkte]
+  - [senkten]
+  - [senktet]
+  - [senkten]
   pp: [gesenkt]
   aux: [haben]
   sep: false
@@ -2111,7 +2657,13 @@
   - [servieren]
   - [serviert]
   - [servieren]
-  past: [servierte]
+  past:
+  - [servierte]
+  - [serviertest]
+  - [servierte]
+  - [servierten]
+  - [serviertet]
+  - [servierten]
   pp: [serviert]
   aux: [haben]
   sep: false
@@ -2134,7 +2686,13 @@
   - [setzen]
   - [setzt]
   - [setzen]
-  past: [setzte]
+  past:
+  - [setzte]
+  - [setztest]
+  - [setzte]
+  - [setzten]
+  - [setztet]
+  - [setzten]
   pp: [gesetzt]
   aux: [haben]
   sep: false
@@ -2157,7 +2715,13 @@
   - [seufzen]
   - [seufzt]
   - [seufzen]
-  past: [seufzte]
+  past:
+  - [seufzte]
+  - [seufztest]
+  - [seufzte]
+  - [seufzten]
+  - [seufztet]
+  - [seufzten]
   pp: [geseufzt]
   aux: [haben]
   sep: false
@@ -2180,7 +2744,13 @@
   - [shoppen]
   - [shoppt]
   - [shoppen]
-  past: [shoppte]
+  past:
+  - [shoppte]
+  - [shopptest]
+  - [shoppte]
+  - [shoppten]
+  - [shopptet]
+  - [shoppten]
   pp: [geshoppt]
   aux: [haben]
   sep: false
@@ -2203,7 +2773,13 @@
   - [sichern]
   - [sichert]
   - [sichern]
-  past: [sicherte]
+  past:
+  - [sicherte]
+  - [sichertest]
+  - [sicherte]
+  - [sicherten]
+  - [sichertet]
+  - [sicherten]
   pp: [gesichert]
   aux: [haben]
   sep: false
@@ -2226,7 +2802,13 @@
   - [stellen sicher]
   - [stellt sicher]
   - [stellen sicher]
-  past: [stellte sicher]
+  past:
+  - [stellte sicher]
+  - [stelltest sicher]
+  - [stellte sicher]
+  - [stellten sicher]
+  - [stelltet sicher]
+  - [stellten sicher]
   pp: [sichergestellt]
   aux: [haben]
   sep: true
@@ -2249,7 +2831,13 @@
   - [sieden]
   - [siedet]
   - [sieden]
-  past: [sott, siedete]
+  past:
+  - [siedete, sott]
+  - [siedetest, sottest]
+  - [sott, siedete]
+  - [siedeten, sotten]
+  - [siedetet, sottet]
+  - [siedeten, sotten]
   pp: [gesotten, gesiedet]
   aux: [haben]
   sep: false
@@ -2272,7 +2860,13 @@
   - [siegen]
   - [siegt]
   - [siegen]
-  past: [siegte]
+  past:
+  - [siegte]
+  - [siegtest]
+  - [siegte]
+  - [siegten]
+  - [siegtet]
+  - [siegten]
   pp: [gesiegt]
   aux: [haben]
   sep: false
@@ -2295,7 +2889,13 @@
   - [siezen]
   - [siezt]
   - [siezen]
-  past: [siezte]
+  past:
+  - [siezte]
+  - [sieztest]
+  - [siezte]
+  - [siezten]
+  - [sieztet]
+  - [siezten]
   pp: [gesiezt]
   aux: [haben]
   sep: false
@@ -2318,7 +2918,13 @@
   - [singen]
   - [singt]
   - [singen]
-  past: [sang]
+  past:
+  - [sang]
+  - [sangst]
+  - [sang]
+  - [sangen]
+  - [sangt]
+  - [sangen]
   pp: [gesungen]
   aux: [haben]
   sep: false
@@ -2341,7 +2947,13 @@
   - [sinken]
   - [sinkt]
   - [sinken]
-  past: [sank]
+  past:
+  - [sank]
+  - [sankst]
+  - [sank]
+  - [sanken]
+  - [sankt]
+  - [sanken]
   pp: [gesunken]
   aux: [sein]
   sep: false
@@ -2364,7 +2976,13 @@
   - [sinnen]
   - [sinnt]
   - [sinnen]
-  past: [sann]
+  past:
+  - [sann]
+  - [sannst]
+  - [sann]
+  - [sannen]
+  - [sannt]
+  - [sannen]
   pp: [gesonnen]
   aux: [haben]
   sep: false
@@ -2387,7 +3005,13 @@
   - [sitzen]
   - [sitzt]
   - [sitzen]
-  past: [saß]
+  past:
+  - [saß]
+  - [saßest, saßt]
+  - [saß]
+  - [saßen]
+  - [saßt]
+  - [saßen]
   pp: [gesessen]
   aux: [haben, sein]
   sep: false
@@ -2410,7 +3034,13 @@
   - [sollen]
   - [sollt]
   - [sollen]
-  past: [sollte]
+  past:
+  - [sollte]
+  - [solltest]
+  - [sollte]
+  - [sollten]
+  - [solltet]
+  - [sollten]
   pp: [gesollt, sollen]
   aux: [haben]
   sep: false
@@ -2433,7 +3063,13 @@
   - [sonnen]
   - [sonnt]
   - [sonnen]
-  past: [sonnte]
+  past:
+  - [sonnte]
+  - [sonntest]
+  - [sonnte]
+  - [sonnten]
+  - [sonntet]
+  - [sonnten]
   pp: [gesonnt]
   aux: [haben]
   sep: false
@@ -2456,7 +3092,13 @@
   - [sorgen]
   - [sorgt]
   - [sorgen]
-  past: [sorgte]
+  past:
+  - [sorgte]
+  - [sorgtest]
+  - [sorgte]
+  - [sorgten]
+  - [sorgtet]
+  - [sorgten]
   pp: [gesorgt]
   aux: [haben]
   sep: false
@@ -2479,7 +3121,13 @@
   - [spalten]
   - [spaltet]
   - [spalten]
-  past: [spaltete]
+  past:
+  - [spaltete]
+  - [spaltetest]
+  - [spaltete]
+  - [spalteten]
+  - [spaltetet]
+  - [spalteten]
   pp: [gespalten, gespaltet]
   aux: [haben]
   sep: false
@@ -2502,7 +3150,13 @@
   - [sparen]
   - [spart]
   - [sparen]
-  past: [sparte]
+  past:
+  - [sparte]
+  - [spartest]
+  - [sparte]
+  - [sparten]
+  - [spartet]
+  - [sparten]
   pp: [gespart]
   aux: [haben]
   sep: false
@@ -2525,7 +3179,13 @@
   - [spazieren]
   - [spaziert]
   - [spazieren]
-  past: [spazierte]
+  past:
+  - [spazierte]
+  - [spaziertest]
+  - [spazierte]
+  - [spazierten]
+  - [spaziertet]
+  - [spazierten]
   pp: [spaziert]
   aux: [sein]
   sep: false
@@ -2548,7 +3208,13 @@
   - [speichern]
   - [speichert]
   - [speichern]
-  past: [speicherte]
+  past:
+  - [speicherte]
+  - [speichertest]
+  - [speicherte]
+  - [speicherten]
+  - [speichertet]
+  - [speicherten]
   pp: [gespeichert]
   aux: [haben]
   sep: false
@@ -2571,7 +3237,13 @@
   - [speien]
   - [speit]
   - [speien]
-  past: [spie]
+  past:
+  - [spie]
+  - [spiest]
+  - [spie]
+  - [spien]
+  - [spiet]
+  - [spien]
   pp: [gespien]
   aux: [haben]
   sep: false
@@ -2594,7 +3266,13 @@
   - [spenden]
   - [spendet]
   - [spenden]
-  past: [spendete]
+  past:
+  - [spendete]
+  - [spendetest]
+  - [spendete]
+  - [spendeten]
+  - [spendetet]
+  - [spendeten]
   pp: [gespendet]
   aux: [haben]
   sep: false
@@ -2617,7 +3295,13 @@
   - [sperren]
   - [sperrt]
   - [sperren]
-  past: [sperrte]
+  past:
+  - [sperrte]
+  - [sperrtest]
+  - [sperrte]
+  - [sperrten]
+  - [sperrtet]
+  - [sperrten]
   pp: [gesperrt]
   aux: [haben]
   sep: false
@@ -2640,7 +3324,13 @@
   - [spielen]
   - [spielt]
   - [spielen]
-  past: [spielte]
+  past:
+  - [spielte]
+  - [spieltest]
+  - [spielte]
+  - [spielten]
+  - [spieltet]
+  - [spielten]
   pp: [gespielt]
   aux: [haben]
   sep: false
@@ -2663,7 +3353,13 @@
   - [spinnen]
   - [spinnt]
   - [spinnen]
-  past: [spann]
+  past:
+  - [spann]
+  - [spannst]
+  - [spann]
+  - [spannen]
+  - [spannt]
+  - [spannen]
   pp: [gesponnen]
   aux: [haben]
   sep: false
@@ -2686,7 +3382,13 @@
   - [spleißen]
   - [spleißt]
   - [spleißen]
-  past: [spliss, spleißte]
+  past:
+  - [spleißte, spliss]
+  - [spleißtest, splissest, splisst]
+  - [spliss, spleißte]
+  - [splissen, spleißten]
+  - [spleißtet, splisst]
+  - [splissen, spleißten]
   pp: [gesplissen, gespleißt]
   aux: [haben]
   sep: false
@@ -2709,7 +3411,13 @@
   - [sprechen]
   - [sprecht]
   - [sprechen]
-  past: [sprach]
+  past:
+  - [sprach]
+  - [sprachst]
+  - [sprach]
+  - [sprachen]
+  - [spracht]
+  - [sprachen]
   pp: [gesprochen]
   aux: [haben]
   sep: false
@@ -2733,7 +3441,13 @@
   - [sprießen]
   - [sprießt]
   - [sprießen]
-  past: [spross]
+  past:
+  - [spross, sprießte]
+  - [sprosst, sprossest, sprießtest]
+  - [spross]
+  - [sprossen, sprießten]
+  - [sprosst, sprießtet]
+  - [sprossen, sprießten]
   pp: [gesprossen]
   aux: [sein]
   sep: false
@@ -2756,7 +3470,13 @@
   - [sprießen]
   - [sprießt]
   - [sprießen]
-  past: [sprießte]
+  past:
+  - [spross, sprießte]
+  - [sprosst, sprossest, sprießtest]
+  - [sprießte]
+  - [sprossen, sprießten]
+  - [sprosst, sprießtet]
+  - [sprossen, sprießten]
   pp: [gesprießt]
   aux: [haben]
   sep: false
@@ -2779,7 +3499,13 @@
   - [springen]
   - [springt]
   - [springen]
-  past: [sprang]
+  past:
+  - [sprang]
+  - [sprangst]
+  - [sprang]
+  - [sprangen]
+  - [sprangt]
+  - [sprangen]
   pp: [gesprungen]
   aux: [sein]
   sep: false
@@ -2802,7 +3528,13 @@
   - [spucken]
   - [spuckt]
   - [spucken]
-  past: [spuckte]
+  past:
+  - [spuckte]
+  - [spucktest]
+  - [spuckte]
+  - [spuckten]
+  - [spucktet]
+  - [spuckten]
   pp: [gespuckt]
   aux: [haben]
   sep: false
@@ -2825,7 +3557,13 @@
   - [spuken]
   - [spukt]
   - [spuken]
-  past: [spukte]
+  past:
+  - [spukte]
+  - [spuktest]
+  - [spukte]
+  - [spukten]
+  - [spuktet]
+  - [spukten]
   pp: [gespukt]
   aux: [haben]
   sep: false
@@ -2848,7 +3586,13 @@
   - [spülen]
   - [spült]
   - [spülen]
-  past: [spülte]
+  past:
+  - [spülte]
+  - [spültest]
+  - [spülte]
+  - [spülten]
+  - [spültet]
+  - [spülten]
   pp: [gespült]
   aux: [haben]
   sep: false
@@ -2871,7 +3615,13 @@
   - [spüren]
   - [spürt]
   - [spüren]
-  past: [spürte]
+  past:
+  - [spürte]
+  - [spürtest]
+  - [spürte]
+  - [spürten]
+  - [spürtet]
+  - [spürten]
   pp: [gespürt]
   aux: [haben]
   sep: false
@@ -2894,7 +3644,13 @@
   - [stammen]
   - [stammt]
   - [stammen]
-  past: [stammte]
+  past:
+  - [stammte]
+  - [stammtest]
+  - [stammte]
+  - [stammten]
+  - [stammtet]
+  - [stammten]
   pp: [gestammt]
   aux: [haben]
   sep: false
@@ -2917,7 +3673,13 @@
   - [starren]
   - [starrt]
   - [starren]
-  past: [starrte]
+  past:
+  - [starrte]
+  - [starrtest]
+  - [starrte]
+  - [starrten]
+  - [starrtet]
+  - [starrten]
   pp: [gestarrt]
   aux: [haben]
   sep: false
@@ -2941,7 +3703,13 @@
   - [starten]
   - [startet]
   - [starten]
-  past: [startete]
+  past:
+  - [startete]
+  - [startetest]
+  - [startete]
+  - [starteten]
+  - [startetet]
+  - [starteten]
   pp: [gestartet]
   aux: [haben]
   sep: false
@@ -2964,7 +3732,13 @@
   - [starten]
   - [startet]
   - [starten]
-  past: [startete]
+  past:
+  - [startete]
+  - [startetest]
+  - [startete]
+  - [starteten]
+  - [startetet]
+  - [starteten]
   pp: [gestartet]
   aux: [sein]
   sep: false
@@ -2987,7 +3761,13 @@
   - [finden statt]
   - [findet statt]
   - [finden statt]
-  past: [fand statt]
+  past:
+  - [fand statt]
+  - [fandest statt, fandst statt]
+  - [fand statt]
+  - [fanden statt]
+  - [fandet statt]
+  - [fanden statt]
   pp: [stattgefunden]
   aux: [haben]
   sep: true
@@ -3010,7 +3790,13 @@
   - [staubsaugen]
   - [staubsaugt]
   - [staubsaugen]
-  past: [staubsaugte]
+  past:
+  - [staubsaugte]
+  - [staubsaugtest]
+  - [staubsaugte]
+  - [staubsaugten]
+  - [staubsaugtet]
+  - [staubsaugten]
   pp: [gestaubsaugt]
   aux: [haben]
   sep: false
@@ -3033,7 +3819,13 @@
   - [stechen]
   - [stecht]
   - [stechen]
-  past: [stach]
+  past:
+  - [stach]
+  - [stachst]
+  - [stach]
+  - [stachen]
+  - [stacht]
+  - [stachen]
   pp: [gestochen]
   aux: [haben]
   sep: false
@@ -3056,7 +3848,13 @@
   - [stecken]
   - [steckt]
   - [stecken]
-  past: [steckte]
+  past:
+  - [steckte]
+  - [stecktest]
+  - [steckte, stak]
+  - [steckten]
+  - [stecktet]
+  - [steckten, staken]
   pp: [gesteckt]
   aux: [haben]
   sep: false
@@ -3079,7 +3877,13 @@
   - [stehen]
   - [steht]
   - [stehen]
-  past: [stand, stund]
+  past:
+  - [stand]
+  - [standest, standst]
+  - [stand, stund]
+  - [standen]
+  - [standet]
+  - [standen]
   pp: [gestanden]
   aux: [haben, sein]
   sep: false
@@ -3102,7 +3906,13 @@
   - [bleiben stehen]
   - [bleibt stehen]
   - [bleiben stehen]
-  past: [blieb stehen]
+  past:
+  - [blieb stehen]
+  - [bliebst stehen]
+  - [blieb stehen]
+  - [blieben stehen]
+  - [bliebt stehen]
+  - [blieben stehen]
   pp: [stehengeblieben]
   aux: [sein]
   sep: true
@@ -3125,7 +3935,13 @@
   - [stehlen]
   - [stehlt]
   - [stehlen]
-  past: [stahl]
+  past:
+  - [stahl]
+  - [stahlst]
+  - [stahl]
+  - [stahlen]
+  - [stahlt]
+  - [stahlen]
   pp: [gestohlen]
   aux: [haben]
   sep: false
@@ -3148,7 +3964,13 @@
   - [steigen]
   - [steigt]
   - [steigen]
-  past: [stieg]
+  past:
+  - [stieg]
+  - [stiegst]
+  - [stieg]
+  - [stiegen]
+  - [stiegt]
+  - [stiegen]
   pp: [gestiegen]
   aux: [sein]
   sep: false
@@ -3171,7 +3993,13 @@
   - [stellen]
   - [stellt]
   - [stellen]
-  past: [stellte]
+  past:
+  - [stellte]
+  - [stelltest]
+  - [stellte]
+  - [stellten]
+  - [stelltet]
+  - [stellten]
   pp: [gestellt]
   aux: [haben]
   sep: false
@@ -3194,7 +4022,13 @@
   - [sterben]
   - [sterbt]
   - [sterben]
-  past: [starb]
+  past:
+  - [starb]
+  - [starbst]
+  - [starb]
+  - [starben]
+  - [starbt]
+  - [starben]
   pp: [gestorben]
   aux: [sein]
   sep: false
@@ -3217,7 +4051,13 @@
   - [stieben]
   - [stiebt]
   - [stieben]
-  past: [stob, stiebte]
+  past:
+  - [stob, stiebte]
+  - [stobst, stiebtest]
+  - [stob, stiebte]
+  - [stoben, stiebten]
+  - [stobt, stiebtet]
+  - [stoben, stiebten]
   pp: [gestoben, gestiebt]
   aux: [sein, haben]
   sep: false
@@ -3240,7 +4080,13 @@
   - [stillen]
   - [stillt]
   - [stillen]
-  past: [stillte]
+  past:
+  - [stillte]
+  - [stilltest]
+  - [stillte]
+  - [stillten]
+  - [stilltet]
+  - [stillten]
   pp: [gestillt]
   aux: [haben]
   sep: false
@@ -3263,7 +4109,13 @@
   - [stimmen]
   - [stimmt]
   - [stimmen]
-  past: [stimmte]
+  past:
+  - [stimmte]
+  - [stimmtest]
+  - [stimmte]
+  - [stimmten]
+  - [stimmtet]
+  - [stimmten]
   pp: [gestimmt]
   aux: [haben]
   sep: false
@@ -3286,7 +4138,13 @@
   - [stinken]
   - [stinkt]
   - [stinken]
-  past: [stank]
+  past:
+  - [stank]
+  - [stankst]
+  - [stank]
+  - [stanken]
+  - [stankt]
+  - [stanken]
   pp: [gestunken]
   aux: [haben]
   sep: false
@@ -3309,7 +4167,13 @@
   - [stolpern]
   - [stolpert]
   - [stolpern]
-  past: [stolperte]
+  past:
+  - [stolperte]
+  - [stolpertest]
+  - [stolperte]
+  - [stolperten]
+  - [stolpertet]
+  - [stolperten]
   pp: [gestolpert]
   aux: [sein]
   sep: false
@@ -3332,7 +4196,13 @@
   - [stoppen]
   - [stoppt]
   - [stoppen]
-  past: [stoppte]
+  past:
+  - [stoppte]
+  - [stopptest]
+  - [stoppte]
+  - [stoppten]
+  - [stopptet]
+  - [stoppten]
   pp: [gestoppt]
   aux: [haben]
   sep: false
@@ -3355,7 +4225,13 @@
   - [stornieren]
   - [storniert]
   - [stornieren]
-  past: [stornierte]
+  past:
+  - [stornierte]
+  - [storniertest]
+  - [stornierte]
+  - [stornierten]
+  - [storniertet]
+  - [stornierten]
   pp: [storniert]
   aux: [haben]
   sep: false
@@ -3378,7 +4254,13 @@
   - [stoßen]
   - [stoßt]
   - [stoßen]
-  past: [stieß]
+  past:
+  - [stieß]
+  - [stießt, stießest]
+  - [stieß]
+  - [stießen]
+  - [stießt]
+  - [stießen]
   pp: [gestoßen]
   aux: [sein, haben]
   sep: false
@@ -3401,7 +4283,13 @@
   - [strahlen]
   - [strahlt]
   - [strahlen]
-  past: [strahlte]
+  past:
+  - [strahlte]
+  - [strahltest]
+  - [strahlte]
+  - [strahlten]
+  - [strahltet]
+  - [strahlten]
   pp: [gestrahlt]
   aux: [haben]
   sep: false
@@ -3424,7 +4312,13 @@
   - [streamen]
   - [streamt]
   - [streamen]
-  past: [streamte]
+  past:
+  - [streamte]
+  - [streamtest]
+  - [streamte]
+  - [streamten]
+  - [streamtet]
+  - [streamten]
   pp: [gestreamt]
   aux: [haben]
   sep: false
@@ -3447,7 +4341,13 @@
   - [streicheln]
   - [streichelt]
   - [streicheln]
-  past: [streichelte]
+  past:
+  - [streichelte]
+  - [streicheltest]
+  - [streichelte]
+  - [streichelten]
+  - [streicheltet]
+  - [streichelten]
   pp: [gestreichelt]
   aux: [haben]
   sep: false
@@ -3470,7 +4370,13 @@
   - [streichen]
   - [streicht]
   - [streichen]
-  past: [strich]
+  past:
+  - [strich]
+  - [strichst]
+  - [strich]
+  - [strichen]
+  - [stricht]
+  - [strichen]
   pp: [gestrichen]
   aux: [haben, sein]
   sep: false
@@ -3493,7 +4399,13 @@
   - [streiten]
   - [streitet]
   - [streiten]
-  past: [stritt]
+  past:
+  - [stritt]
+  - [strittest, strittst]
+  - [stritt]
+  - [stritten]
+  - [strittet]
+  - [stritten]
   pp: [gestritten]
   aux: [haben]
   sep: false
@@ -3516,7 +4428,13 @@
   - [stricken]
   - [strickt]
   - [stricken]
-  past: [strickte]
+  past:
+  - [strickte]
+  - [stricktest]
+  - [strickte]
+  - [strickten]
+  - [stricktet]
+  - [strickten]
   pp: [gestrickt]
   aux: [haben]
   sep: false
@@ -3539,7 +4457,13 @@
   - [studieren]
   - [studiert]
   - [studieren]
-  past: [studierte]
+  past:
+  - [studierte]
+  - [studiertest]
+  - [studierte]
+  - [studierten]
+  - [studiertet]
+  - [studierten]
   pp: [studiert]
   aux: [haben]
   sep: false
@@ -3562,7 +4486,13 @@
   - [stören]
   - [stört]
   - [stören]
-  past: [störte]
+  past:
+  - [störte]
+  - [störtest]
+  - [störte]
+  - [störten]
+  - [störtet]
+  - [störten]
   pp: [gestört]
   aux: [haben]
   sep: false
@@ -3585,7 +4515,13 @@
   - [stürmen]
   - [stürmt]
   - [stürmen]
-  past: [stürmte]
+  past:
+  - [stürmte]
+  - [stürmtest]
+  - [stürmte]
+  - [stürmten]
+  - [stürmtet]
+  - [stürmten]
   pp: [gestürmt]
   aux: [haben, sein]
   sep: false
@@ -3608,7 +4544,13 @@
   - [stürzen]
   - [stürzt]
   - [stürzen]
-  past: [stürzte]
+  past:
+  - [stürzte]
+  - [stürztest]
+  - [stürzte]
+  - [stürzten]
+  - [stürztet]
+  - [stürzten]
   pp: [gestürzt]
   aux: [sein, haben]
   sep: false
@@ -3631,7 +4573,13 @@
   - [suchen]
   - [sucht]
   - [suchen]
-  past: [suchte]
+  past:
+  - [suchte]
+  - [suchtest]
+  - [suchte]
+  - [suchten]
+  - [suchtet]
+  - [suchten]
   pp: [gesucht]
   aux: [haben]
   sep: false
@@ -3654,7 +4602,13 @@
   - [summen]
   - [summt]
   - [summen]
-  past: [summte]
+  past:
+  - [summte]
+  - [summtest]
+  - [summte]
+  - [summten]
+  - [summtet]
+  - [summten]
   pp: [gesummt]
   aux: [haben, sein]
   sep: false
@@ -3677,7 +4631,13 @@
   - [surfen]
   - [surft]
   - [surfen]
-  past: [surfte]
+  past:
+  - [surfte]
+  - [surftest]
+  - [surfte]
+  - [surften]
+  - [surftet]
+  - [surften]
   pp: [gesurft]
   aux: [haben, sein]
   sep: false
@@ -3700,7 +4660,13 @@
   - [säen]
   - [sät]
   - [säen]
-  past: [säte]
+  past:
+  - [säte]
+  - [sätest]
+  - [säte]
+  - [säten]
+  - [sätet]
+  - [säten]
   pp: [gesät]
   aux: [haben]
   sep: false
@@ -3723,7 +4689,13 @@
   - [sägen]
   - [sägt]
   - [sägen]
-  past: [sägte]
+  past:
+  - [sägte]
+  - [sägtest]
+  - [sägte]
+  - [sägten]
+  - [sägtet]
+  - [sägten]
   pp: [gesägt]
   aux: [haben]
   sep: false
@@ -3746,7 +4718,13 @@
   - [säubern]
   - [säubert]
   - [säubern]
-  past: [säuberte]
+  past:
+  - [säuberte]
+  - [säubertest]
+  - [säuberte]
+  - [säuberten]
+  - [säubertet]
+  - [säuberten]
   pp: [gesäubert]
   aux: [haben]
   sep: false

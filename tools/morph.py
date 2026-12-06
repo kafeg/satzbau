@@ -2,7 +2,7 @@
 
 Токен — [текст, лемма, UPOS, морфология «Mood=Ind|Number=Sing|…», id записи] (docs/data-model.md, «Фраза»).
 """
-from srcs import PERSONS
+from srcs import PAST, PERSONS
 
 # лицо и число разметки → клетка Präsens в записи глагола (pres: ich, du, er, wir, ihr, sie)
 SLOT = {('1', 'Sing'): '1s', ('2', 'Sing'): '2s', ('3', 'Sing'): '3s', ('1', 'Plur'): '1p', ('2', 'Plur'): '2p', ('3', 'Plur'): '3p'}
@@ -23,11 +23,12 @@ def one(m, k):
 
 
 def cell(morph):
-    """Клетка формы по разметке: лицо Präsens (1s…3p), 'pp', 'du'/'ihr' (Imperativ), 'imp' (Imperativ без
-    числа) или None. Präteritum и инфинитив — None: в упражнениях пока не спрашиваются."""
+    """Клетка формы по разметке: лицо Präsens (1s…3p), Präteritum (past1s…past3p), 'pp', 'du'/'ihr' (Imperativ),
+    'imp' (Imperativ без числа) или None (инфинитив)."""
     m = morph if isinstance(morph, Morph) else Morph(morph)
-    if one(m, 'Mood') == 'Ind' and one(m, 'Tense') == 'Pres':
-        return SLOT.get((one(m, 'Person'), one(m, 'Number')))
+    if one(m, 'Mood') == 'Ind' and one(m, 'Tense') in ('Pres', 'Past'):
+        s = SLOT.get((one(m, 'Person'), one(m, 'Number')))
+        return s and ('past' + s if one(m, 'Tense') == 'Past' else s)
     if one(m, 'VerbForm') == 'Part':
         return 'pp'
     if one(m, 'Mood') == 'Imp':
@@ -39,6 +40,8 @@ def has_form(w, key, field):
     """Есть ли у записи глагола форма key в клетке field (None — в любой)."""
     if field in PERSONS:
         return key in w['pres'][PERSONS.index(field)]
+    if field in PAST:
+        return key in w['past'][PAST.index(field)]
     if field == 'pp':
         return key in w['pp']
     if field in ('du', 'ihr'):

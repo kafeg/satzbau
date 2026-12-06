@@ -3,6 +3,8 @@
 Третье упражнение, первое на глаголы. Глагол и лицо — какая у него форма в Präsens. Данные — `words` (поле `pres`) и
 `tokens` базы (`docs/data-model.md`, «Глагол»); урок, повторы и журнал — общие (`docs/app.md`). Код:
 `src/core/exercises/conj.ts`, класс и лица — `src/core/verb.ts`, экран — `src/ui/exercises/Conj.tsx`. `id`: `conj`.
+Общее с Präteritum (`docs/ex-pret.md`): выбор лица, проверка и чтение написанного — `src/core/finite.ts`, таблица лиц и
+раскладка «все лица» — `src/ui/answer/Persons.tsx`.
 Решения по виду — макет `research/satzbau/2026-11-28-conj` владельца.
 
 ## Карточка и лицо
@@ -107,4 +109,4 @@ fahren — 36-й новый глагол, essen — 57-й, sprechen — 61-й (�
   120 дней — `docs/app.md`, «Подача».
 
 ## Чего нет
-Präteritum и Perfekt, управления и места глагола в предложении.
+Präteritum (кроме sein и haben — `docs/ex-pret.md`) и Perfekt (`docs/ex-perf.md`) здесь не спрашиваем; управления и места глагола в предложении.
