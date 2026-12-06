@@ -2,6 +2,7 @@
 // пропуском и две кнопки. Вопрос показа (Card.q) — id фразы клетки; ответ — «фраза|кнопка»: по нему после ошибки та же
 // фраза. Фразы — только из слов, прошедших вход (Exercise.ready). Так устроены «nicht или kein», «Nominativ или
 // Akkusativ» и «Окончания прилагательных».
+import { askedOf, givenOf, pick } from './asked.ts'
 import type { Last } from './srs.ts'
 import type { Cell, Word } from './types.ts'
 import type { Exercise } from './exercises/exercise.ts'
@@ -10,9 +11,6 @@ import type { Exercise } from './exercises/exercise.ts'
 export const SHOWN = 3
 export const READY = 3
 
-export const answerOf = (q: string, x: string) => `${q}|${x}`
-export const pickedOf = (a: string) => a.slice(a.lastIndexOf('|') + 1)
-const askedOf = (a: string) => (a.includes('|') ? a.slice(0, a.lastIndexOf('|')) : null)
 
 export const frameOf = (w: Cell, q: string | undefined) => w.frames.find((f) => f.id === q)
 
@@ -33,7 +31,7 @@ export function ask(w: Cell, last: Last | undefined, r: number, only?: string[])
   const prev = last ? askedOf(last.given) : null
   const rest = ids.filter((id) => !met.has(id) && id !== prev)
   const xs = rest.length > 0 ? rest : ids
-  return xs[Math.min(xs.length - 1, Math.floor(r * xs.length))]!
+  return pick(xs, r)
 }
 
 // упражнение на клетки одного правила (cells/<rule>.yaml); раздел главной — «Фразы»
@@ -44,7 +42,7 @@ export function cellExercise(id: string, title: string, rule: string): Exercise<
     entry: true,
     pos: 'phrase',
     fits: (w: Word): w is Cell => w.pos === 'cell' && w.rule === rule,
-    check: (w, a) => pickedOf(a).toLowerCase() === rightOf(w, askedOf(a) ?? undefined),
+    check: (w, a) => givenOf(a).toLowerCase() === rightOf(w, askedOf(a) ?? undefined),
     key: (a) => a,
     hows: ['intro', 'word'],
     field: rule,

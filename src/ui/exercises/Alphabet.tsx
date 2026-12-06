@@ -1,18 +1,11 @@
 // Экран «Алфавита» (docs/ex-alphabet.md): своя карточка задания — буквы крупно, слово с пропуском, название на слух.
 // Голосу — только целые слова и строчная буква (её название): заглавную он читает «Großbuchstabe B», сочетание — по буквам.
-import { useEffect } from 'react'
-import { NAME, SHOWN, answerOf, glyphOf, letterOf } from '../../core/exercises/alphabet.ts'
+import { answerOf, givenOf } from '../../core/asked.ts'
+import { NAME, SHOWN, letterOf } from '../../core/exercises/alphabet.ts'
 import { ARTICLE, type Letter, type Spot } from '../../core/types.ts'
 import type { View } from '../answer/view.ts'
-import { say, stop } from '../speech.ts'
-
-const SPEAKER = (
-  <svg viewBox="0 0 24 24" aria-hidden>
-    <path d="M4 9v6h4l5 4V5L8 9z" />
-    <path d="M16 9a4 4 0 0 1 0 6" />
-    <path d="M18.5 6.5a8 8 0 0 1 0 11" />
-  </svg>
-)
+import { ListenPrompt } from '../answer/Prompts.tsx'
+import { SayRow } from '../answer/Say.tsx'
 
 const spotOf = (w: Letter, q?: string) => w.words.find((s) => s.id === q)
 const art = (s: Spot) => (s.g === null ? null : s.g === 'pl' ? 'die' : ARTICLE[s.g])
@@ -65,7 +58,7 @@ function Card({ w }: { w: Letter }) {
 function Row({ s }: { s: Spot }) {
   const a = art(s)
   return (
-    <button className="abc-row" onClick={(e) => (e.currentTarget.blur(), say(s.de))}>
+    <SayRow text={s.de}>
       <span className="abc-tx">
         <span className="abc-w mono">
           {a && <span className={`art g-${s.g}`}>{a}</span>} {s.de.slice(0, s.at)}
@@ -74,25 +67,7 @@ function Row({ s }: { s: Spot }) {
         </span>
         <span className="abc-ru">{s.ru}</span>
       </span>
-      {SPEAKER}
-    </button>
-  )
-}
-
-// вопрос на слух: звучит сам при показе, кнопка — ещё раз
-function Listen({ text, children }: { text: string; children: React.ReactNode }) {
-  useEffect(() => {
-    say(text)
-    return () => void stop()
-  }, [text])
-  return (
-    <>
-      <div className="art-line" />
-      <button className="abc-say" aria-label="послушать ещё раз" onClick={(e) => (e.currentTarget.blur(), say(text))}>
-        {SPEAKER}
-      </button>
-      {children}
-    </>
+    </SayRow>
   )
 }
 
@@ -124,23 +99,23 @@ export const alphabet: View<string, Letter> = {
   ask: () => null,
   prompt: (w, q, how, given) => {
     if (how === 'intro') return <Card w={w} />
-    const g = given === null ? null : glyphOf(given)
+    const g = given === null ? null : givenOf(given)
     const ok = g !== null && g.toLowerCase() === w.lemma
     if (q === NAME)
       return given === null ? (
-        <Listen text={w.lemma}>
+        <ListenPrompt icon text={w.lemma}>
           <div className="ask">какая буква?</div>
-        </Listen>
+        </ListenPrompt>
       ) : (
         <Card w={w} />
       )
     const s = spotOf(w, q)!
     // после ответа большой кнопки нет: «послушать» одна — в углу карточки
     return given === null ? (
-      <Listen text={s.de}>
+      <ListenPrompt icon text={s.de}>
         <Gap s={s} given={g} ok={ok} />
         <span className="abc-hint">нажми, чтобы послушать ещё раз</span>
-      </Listen>
+      </ListenPrompt>
     ) : (
       <>
         <div className="art-line" />
@@ -152,7 +127,7 @@ export const alphabet: View<string, Letter> = {
     tag: (w) => (w.glyph ? 'новая буква' : 'новое сочетание'),
     panel: (w) =>
       w.words.length > 0 ? (
-        <div className="abc-words">
+        <div className="say-rows">
           {w.words.slice(0, SHOWN).map((s) => (
             <Row key={s.id} s={s} />
           ))}
@@ -164,7 +139,7 @@ export const alphabet: View<string, Letter> = {
       ),
   },
   facts: (w, got, q) => {
-    const g = got[0] === undefined ? null : glyphOf(got[0])
+    const g = got[0] === undefined ? null : givenOf(got[0])
     const wrong = g !== null && g.toLowerCase() !== w.lemma
     if (q === NAME) {
       const x = wrong ? letterOf(g.toLowerCase()) : undefined
@@ -176,7 +151,7 @@ export const alphabet: View<string, Letter> = {
               <span className="mono">{w.glyph}</span> <span className="sub">— {w.name}</span>
             </span>
             {w.words[0] && (
-              <div className="abc-words">
+              <div className="say-rows">
                 <Row s={w.words[0]} />
               </div>
             )}

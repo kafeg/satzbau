@@ -7,9 +7,10 @@ import initSqlJs, { type Database } from 'sql.js'
 import { expect, test } from 'vitest'
 import { type AnyExercise, quiz } from './core/exercises/exercise.ts'
 import { EXERCISES } from './core/exercises/index.ts'
-import { NAME, answerOf } from './core/exercises/alphabet.ts'
-import { answerOf as numAnswer, near, wordOf } from './core/exercises/num.ts'
-import { answerOf as cellOf, frameOf, rightOf } from './core/cell.ts'
+import { answerOf } from './core/asked.ts'
+import { NAME } from './core/exercises/alphabet.ts'
+import { near, wordOf } from './core/exercises/num.ts'
+import { frameOf, rightOf } from './core/cell.ts'
 import { ANSWERS } from './core/exercises/neg.ts'
 import { ENDINGS } from './core/exercises/adj.ts'
 import { ORDER } from './core/exercises/gender.ts'
@@ -58,14 +59,14 @@ function reply({ card: c, q }: Question, ok: boolean, how: How): unknown {
   // числа: на слух — цифры, кнопками — слово; неверно — первое похожее число
   if (c.ex.id === 'num' && w.pos === 'num') {
     const n = ok ? Number(q) : near(Number(q))[0]!
-    return numAnswer(q!, askOf(how) === 'listen' ? String(n) : wordOf(n))
+    return answerOf(q!, askOf(how) === 'listen' ? String(n) : wordOf(n))
   }
   // nicht или kein: неверно — другая кнопка
-  if (c.ex.id === 'neg' && w.pos === 'cell') return cellOf(q!, ok ? w.answer : ANSWERS.find((x) => x !== w.answer)!)
+  if (c.ex.id === 'neg' && w.pos === 'cell') return answerOf(q!, ok ? w.answer : ANSWERS.find((x) => x !== w.answer)!)
   // Nominativ или Akkusativ: неверно — другая форма пары
-  if (c.ex.id === 'case' && w.pos === 'cell') return cellOf(q!, ok ? rightOf(w, q) : frameOf(w, q)!.pair!.find((x) => x !== rightOf(w, q))!)
+  if (c.ex.id === 'case' && w.pos === 'cell') return answerOf(q!, ok ? rightOf(w, q) : frameOf(w, q)!.pair!.find((x) => x !== rightOf(w, q))!)
   // окончания прилагательных: неверно — другое окончание
-  if (c.ex.id === 'adj' && w.pos === 'cell') return cellOf(q!, ok ? rightOf(w, q) : ENDINGS.find((x) => x !== rightOf(w, q))!)
+  if (c.ex.id === 'adj' && w.pos === 'cell') return answerOf(q!, ok ? rightOf(w, q) : ENDINGS.find((x) => x !== rightOf(w, q))!)
   throw new Error(`нет ответа для ${c.ex.id}`)
 }
 

@@ -1,7 +1,7 @@
 // Экран «nicht или kein»: до ответа фраза не выдаёт ответ (ни формы, ни перевода), после — форма, правило и перевод.
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, test } from 'vitest'
-import { answerOf } from '../../core/cell.ts'
+import { answerOf } from '../../core/asked.ts'
 import { cell } from '../../core/test-words.ts'
 import type { Frame } from '../../core/types.ts'
 import { neg } from './Neg.tsx'

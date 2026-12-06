@@ -6,7 +6,7 @@ import { type Card, type Overview, build, fieldOf, overview, steps, varyOf } fro
 import { pool } from '../core/pool.ts'
 import { type Lesson as L, start } from '../core/run.ts'
 import { type Memory, apply, empty, init, replay } from '../core/srs.ts'
-import { type Answer, type How, askOf } from '../core/types.ts'
+import { type Answer, type How, type Lexeme, type Word, askOf, isLexeme } from '../core/types.ts'
 import { type Data, load } from '../store/db.ts'
 import * as journal from '../store/journal.ts'
 import { first } from '../store/offline.ts'
@@ -24,6 +24,8 @@ import { useGerman } from './speech.ts'
 import { due, useUpdate } from './update.ts'
 
 // упражнение, у которого все вопросы на слух (кроме знакомства), без звука не идёт: ни новых, ни повторов
+// подпись элемента под вопросом вместо уровня: у букв, клеток правила и ступеней чисел уровня для ученика нет
+const KIND: Record<Exclude<Word['pos'], Lexeme['pos']>, string> = { letter: 'Алфавит', cell: 'Фразы', num: 'Числа' }
 const heardOnly = (ex: AnyExercise) => ex.hows.every((h) => askOf(h) === 'intro' || askOf(h) === 'listen')
 
 // only — урок одного упражнения; без него — все вперемешку
@@ -73,7 +75,7 @@ export function App() {
   const words = useMemo(() => (data ? pool(data.words, level, theme) : []), [data, level, theme])
   const where = useMemo(() => {
     const of = new Map(data?.themes.flatMap((t) => t.words.map((id) => [id, t.title] as const)))
-    const lv = new Map(data?.words.map((w) => [w.id, w.pos === 'letter' ? 'Алфавит' : w.pos === 'cell' ? 'Фразы' : w.pos === 'num' ? 'Числа' : w.level]))
+    const lv = new Map(data?.words.map((w) => [w.id, isLexeme(w) ? w.level : KIND[w.pos]]))
     return (id: string) => [of.get(id), lv.get(id)].filter(Boolean).join(' · ')
   }, [data])
   const all = useMemo(() => data?.words ?? [], [data])
@@ -235,7 +237,6 @@ export function App() {
       <Home
         level={level}
         theme={title}
-        themed={!!theme}
         ov={ov}
         size={p.size}
         each={each}

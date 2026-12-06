@@ -54,3 +54,32 @@ words:
   - n:Zweifelsfall
   - n:Zwischenruf
   - n:Bedenken
+  - v:meinen
+  - v:denken
+  - v:glauben
+  - v:vorschlagen
+  - v:zustimmen
+  - v:ablehnen
+  - a:einverstanden
+  - v:behaupten
+  - v:begründen
+  - v:bezweifeln
+  - v:diskutieren
+  - v:argumentieren
+  - v:überzeugen
+  - v:vermuten
+  - v:zugeben
+  - v:betonen
+  - a:skeptisch
+  - a:vernünftig
+  - a:eindeutig
+  - a:umstritten
+  - v:bestreiten
+  - v:abwägen
+  - v:einschätzen
+  - v:widerlegen
+  - a:fraglich
+  - a:begründet
+  - a:subjektiv
+  - a:logisch
+  - a:nachvollziehbar

@@ -83,3 +83,24 @@ words:
   - n:Fahrschule
   - n:Fahrlehrer
   - n:Garagentor
+  - v:bremsen
+  - v:hupen
+  - v:starten
+  - v:lenken
+  - a:defekt
+  - v:abschleppen
+  - v:überholen
+  - v:schalten
+  - v:einparken
+  - v:anschnallen
+  - v:prüfen
+  - a:gebraucht
+  - v:anlassen
+  - v:abstellen
+  - v:auftanken
+  - v:aufpumpen
+  - v:blinken
+  - v:ölen
+  - a:fahrbereit
+  - a:verkehrssicher
+  - a:rostig

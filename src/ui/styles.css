@@ -2190,15 +2190,6 @@ button.srow:active {
   margin-left: 0;
 }
 
-.abc-row svg {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: var(--text-2);
-  stroke-width: 2;
-  flex: none;
-}
-
 .abc-sound {
   margin-top: var(--s2);
   color: var(--text-2);
@@ -2216,13 +2207,21 @@ button.srow:active {
   font-size: var(--fs-caption);
 }
 
-.abc-words {
-  display: flex;
-  flex-direction: column;
+/* строки знакомства: нажал — звучит (ui/answer/Say.tsx, SayRow); у «Чисел» — в два и три столбца */
+.say-rows {
+  display: grid;
   gap: 6px;
 }
 
-.abc-row {
+.say-rows.two {
+  grid-template-columns: 1fr 1fr;
+}
+
+.say-rows.three {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.say-row {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -2242,24 +2241,24 @@ button.srow:active {
   min-width: 0;
 }
 
-.abc-row .abc-w {
+.say-row .abc-w {
   font-size: 19px;
   font-weight: 600;
   white-space: nowrap;
 }
 
-.abc-row .art {
+.say-row .art {
   font-size: 15px;
 }
 
-.abc-row mark {
+.say-row mark {
   padding: 0 2px;
   border-radius: 4px;
   background: var(--accent-bg);
   color: var(--accent);
 }
 
-.abc-row .abc-ru {
+.say-row .abc-ru {
   min-width: 0;
   overflow: hidden;
   color: var(--text-2);
@@ -2268,11 +2267,31 @@ button.srow:active {
   white-space: nowrap;
 }
 
-.abc-row svg {
+.say-row svg {
+  width: 18px;
+  height: 18px;
   margin-left: auto;
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 2;
+  flex: none;
 }
 
-.abc-say {
+/* в столбцах число над словом, без значка: слово не рвётся на узком экране */
+.say-rows.two .say-row,
+.say-rows.three .say-row {
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 4px;
+  text-align: center;
+}
+
+.say-rows.two .say-row svg,
+.say-rows.three .say-row svg {
+  display: none;
+}
+
+.say-big {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2283,7 +2302,7 @@ button.srow:active {
   background: var(--surface);
 }
 
-.abc-say svg {
+.say-big svg {
   width: 30px;
   height: 30px;
   fill: none;
@@ -2465,49 +2484,14 @@ button.srow:active {
   text-align: center;
 }
 
-.num-rows {
-  display: grid;
-  gap: 6px;
-}
-
-.num-rows.two {
-  grid-template-columns: 1fr 1fr;
-}
-
-.num-rows.three {
-  grid-template-columns: 1fr 1fr 1fr;
-}
-
-/* в столбцах число над словом: слово не рвётся на узком экране */
-.num-rows.two .num-row,
-.num-rows.three .num-row {
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  padding: 6px 4px;
-}
-
-.num-rows.two .num-n,
-.num-rows.three .num-n {
+.say-rows.two .num-n,
+.say-rows.three .num-n {
   min-width: 0;
 }
 
-.num-rows.two .num-w,
-.num-rows.three .num-w {
+.say-rows.two .num-w,
+.say-rows.three .num-w {
   white-space: nowrap;
-}
-
-.num-row {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  width: 100%;
-  padding: 8px 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-m);
-  background: var(--surface);
-  color: var(--text);
-  text-align: left;
 }
 
 .num-n {

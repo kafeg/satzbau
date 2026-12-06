@@ -1,4 +1,5 @@
 // Сборка урока (docs/app.md, «Урок»): сначала пора повторить, потом новые по порядку пула.
+import { pick } from './asked.ts'
 import { type AnyExercise, quiz } from './exercises/exercise.ts'
 import { type Memory, begunToday, dueIn, last, learned, seen, startedToday } from './srs.ts'
 import { type Prefs, VARIES, type Vary } from './settings.ts'
@@ -198,7 +199,7 @@ export function steps(cards: Card[], m: Memory, can: (how: How, c: Card) => bool
     const first = c.fresh || !seen(m, c.ex.id, c.word.id)
     const others = first ? [] : c.ex.hows.filter((h) => h !== main && askOf(h) !== 'intro' && varied(h, vary) && (h !== 'board' || !!c.ex.asks) && answerable(h, c))
     const y = others.length === 0 ? 0 : rnd()
-    let how = y < MAIN ? main : others[Math.min(others.length - 1, Math.floor(((y - MAIN) / (1 - MAIN)) * others.length))]!
+    let how = y < MAIN ? main : pick(others, (y - MAIN) / (1 - MAIN))
     const prev = c.ex.ask ? last(m, c.ex.id, c.word.id) : undefined
     const x = c.ex.ask ? rnd() : 0
     const asked = (h: How): Card => {

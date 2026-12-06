@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest'
 import type { Num } from '../types.ts'
-import { answerOf, ask, check, near, num, valueOf } from './num.ts'
+import { answerOf } from '../asked.ts'
+import { ask, check, near, num, valueOf } from './num.ts'
 
 const stage = (id: string, words: [number, string[]][], shown: number[]): Num =>
   ({ id, pos: 'num', lemma: id, text: '', shown, words, n: 0, ru: null, level: 'A1', freq: null, skip: {} })

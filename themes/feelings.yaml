@@ -40,3 +40,37 @@ words:
   - n:Dankbarkeit
   - n:Abneigung
   - n:Zuneigung
+  - v:hoffen
+  - v:ärgern
+  - a:glücklich
+  - a:unglücklich
+  - a:zufrieden
+  - a:wütend
+  - a:nervös
+  - a:stolz
+  - v:aufregen
+  - v:überraschen
+  - v:enttäuschen
+  - v:vermissen
+  - v:verzeihen
+  - a:aufgeregt
+  - a:enttäuscht
+  - a:überrascht
+  - a:ängstlich
+  - a:mutig
+  - a:dankbar
+  - a:eifersüchtig
+  - a:verärgert
+  - a:besorgt
+  - a:erschöpft
+  - v:schämen
+  - v:beneiden
+  - v:bereuen
+  - a:erleichtert
+  - a:gelassen
+  - a:verzweifelt
+  - a:neidisch
+  - a:begeistert
+  - a:gleichgültig
+  - a:empfindlich
+  - a:zuversichtlich

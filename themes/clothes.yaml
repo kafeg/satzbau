@@ -59,3 +59,40 @@ words:
   - n:Fleck
   - n:Kragen
   - n:Garantie
+  - v:anziehen
+  - v:ausziehen
+  - v:tragen
+  - v:passen
+  - v:waschen
+  - a:rot
+  - a:blau
+  - a:grün
+  - a:gelb
+  - a:schwarz
+  - a:weiß
+  - a:braun
+  - a:grau
+  - a:kurz
+  - a:lang
+  - a:schmutzig
+  - a:elegant
+  - v:anprobieren
+  - v:umtauschen
+  - v:aussuchen
+  - v:gefallen
+  - v:bügeln
+  - a:bunt
+  - a:modisch
+  - a:schick
+  - a:sportlich
+  - a:eigen
+  - a:weich
+  - a:hart
+  - a:praktisch
+  - v:nähen
+  - v:reinigen
+  - a:locker
+  - a:hochwertig
+  - a:altmodisch
+  - a:gestreift
+  - a:kariert

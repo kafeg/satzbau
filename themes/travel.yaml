@@ -61,3 +61,22 @@ words:
   - n:Reisegruppe
   - n:Gastfamilie
   - n:Wohnmobil
+  - v:reisen
+  - v:packen
+  - v:abfliegen
+  - v:übernachten
+  - v:zelten
+  - v:einpacken
+  - v:auspacken
+  - v:wegfahren
+  - v:zurückkommen
+  - v:erholen
+  - a:international
+  - a:preiswert
+  - v:verreisen
+  - v:erkunden
+  - a:touristisch
+  - a:erholsam
+  - a:abgelegen
+  - a:weltweit
+  - a:einheimisch

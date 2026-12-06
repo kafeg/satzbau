@@ -1,6 +1,7 @@
 // Вопросы подач без слова на экране (docs/app.md, «Подача»): перевод (ru) и слово на слух (listen).
-import { useEffect } from 'react'
+import { type ReactNode, useEffect } from 'react'
 import { say, stop } from '../speech.ts'
+import { Speaker } from './Say.tsx'
 
 // перевод целиком — вопрос: обычным шрифтом, крупно
 export function RuPrompt({ ru }: { ru: string }) {
@@ -12,18 +13,27 @@ export function RuPrompt({ ru }: { ru: string }) {
   )
 }
 
-// слово звучит само при показе, «ещё раз» — снова; на экране его нет
-export function ListenPrompt({ text }: { text: string }) {
+// слово звучит само при показе, «ещё раз» — снова; на экране его нет. icon — кнопка большим значком, под ней children
+// (у алфавита — слово с пропуском)
+export function ListenPrompt({ text, icon, children }: { text: string; icon?: boolean; children?: ReactNode }) {
   useEffect(() => {
     say(text)
     return () => void stop()
   }, [text])
+  const again = (e: React.MouseEvent<HTMLButtonElement>) => (e.currentTarget.blur(), say(text))
   return (
     <>
       <div className="art-line" />
-      <button className="again" onClick={(e) => (e.currentTarget.blur(), say(text))}>
-        ещё раз
-      </button>
+      {icon ? (
+        <button className="say-big" aria-label="послушать ещё раз" onClick={again}>
+          <Speaker />
+        </button>
+      ) : (
+        <button className="again" onClick={again}>
+          ещё раз
+        </button>
+      )}
+      {children}
     </>
   )
 }

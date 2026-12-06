@@ -71,7 +71,7 @@ def main():
         full(errors)
     n = sentences.check_sentences(set(ids), errors)
     agree = sentences.check_gender_links(by['nouns'], errors)
-    n_themes = themes.check_themes(by['nouns'], errors)
+    n_themes = themes.check_themes([w for ws in by.values() for w in ws], errors)
     n_hints = rules.check_rules([w for ws in by.values() for w in ws], errors, warnings)
     check_refl(by['verbs'], errors)
     n_letters = letters.check(errors)

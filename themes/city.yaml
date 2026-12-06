@@ -77,3 +77,46 @@ words:
   - n:Sachbearbeiterin
   - n:Aufenthalt
   - n:Staatsangehörigkeit
+  - v:besuchen
+  - v:finden
+  - v:suchen
+  - v:zeigen
+  - v:öffnen
+  - v:schließen
+  - v:ausfüllen
+  - v:abgeben
+  - v:mitbringen
+  - v:anrufen
+  - v:holen
+  - v:schicken
+  - v:brauchen
+  - v:zahlen
+  - v:leben
+  - a:offen
+  - a:geschlossen
+  - a:nah
+  - a:modern
+  - a:bequem
+  - a:fremd
+  - a:sicher
+  - a:breit
+  - a:eng
+  - v:überqueren
+  - a:frei
+  - v:besorgen
+  - v:ausdrucken
+  - v:kopieren
+  - v:verlängern
+  - v:abheben
+  - v:eröffnen
+  - v:sparen
+  - v:ummelden
+  - a:öffentlich
+  - a:privat
+  - a:kostenlos
+  - a:bekannt
+  - a:gefährlich
+  - v:beglaubigen
+  - v:vorlegen
+  - v:nachweisen
+  - a:vollständig

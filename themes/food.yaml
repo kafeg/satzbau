@@ -114,3 +114,36 @@ words:
   - n:Spezialität
   - n:Herkunft
   - n:Haltbarkeit
+  - v:essen
+  - v:trinken
+  - v:kaufen
+  - v:bezahlen
+  - v:bestellen
+  - v:schmecken
+  - v:backen
+  - a:lecker
+  - a:frisch
+  - a:süß
+  - a:satt
+  - v:verkaufen
+  - v:nehmen
+  - a:flüssig
+  - a:hungrig
+  - v:probieren
+  - v:schneiden
+  - v:braten
+  - v:einkaufen
+  - v:mitnehmen
+  - v:empfehlen
+  - a:scharf
+  - a:sauer
+  - a:bitter
+  - a:salzig
+  - a:vegetarisch
+  - v:zubereiten
+  - v:aufwärmen
+  - v:würzen
+  - v:verzichten
+  - a:hausgemacht
+  - a:regional
+  - a:laktosefrei

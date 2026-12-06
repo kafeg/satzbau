@@ -80,3 +80,42 @@ words:
   - n:Gehaltserhöhung
   - n:Abmahnung
   - n:Krankmeldung
+  - v:arbeiten
+  - v:verdienen
+  - v:anfangen
+  - v:aufhören
+  - v:schreiben
+  - v:lesen
+  - v:telefonieren
+  - v:drucken
+  - v:fragen
+  - v:antworten
+  - v:helfen
+  - v:lernen
+  - a:wichtig
+  - a:schwer
+  - a:leicht
+  - a:nett
+  - a:freundlich
+  - a:müde
+  - a:fleißig
+  - v:bewerben
+  - v:einstellen
+  - v:vereinbaren
+  - v:entschuldigen
+  - v:verschieben
+  - v:erledigen
+  - v:besprechen
+  - v:unterschreiben
+  - a:beruflich
+  - a:selbstständig
+  - a:zuverlässig
+  - v:entlassen
+  - v:verhandeln
+  - v:beantragen
+  - v:einreichen
+  - v:vertreten
+  - a:befristet
+  - a:unbefristet
+  - a:zuständig
+  - a:qualifiziert

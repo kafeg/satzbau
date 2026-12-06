@@ -67,3 +67,23 @@ words:
   - n:Tatort
   - n:Bereitschaft
   - n:Hilferuf
+  - v:retten
+  - v:rufen
+  - v:melden
+  - v:warnen
+  - v:brennen
+  - a:dringend
+  - v:alarmieren
+  - v:anzeigen
+  - v:flüchten
+  - v:stürzen
+  - v:einbrechen
+  - v:eingreifen
+  - a:bewusstlos
+  - a:panisch
+  - v:bergen
+  - v:evakuieren
+  - v:explodieren
+  - a:lebensgefährlich
+  - a:brennbar
+  - a:verletzlich

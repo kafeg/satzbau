@@ -46,3 +46,28 @@ words:
   - n:Spende
   - n:Beitrag
   - n:Steuererklärung
+  - v:ausgeben
+  - v:leihen
+  - v:wechseln
+  - a:reich
+  - a:arm
+  - v:borgen
+  - v:schulden
+  - v:investieren
+  - v:abbuchen
+  - v:einzahlen
+  - v:zurückzahlen
+  - a:finanziell
+  - a:kostenpflichtig
+  - a:knapp
+  - a:wertvoll
+  - v:anlegen
+  - v:tilgen
+  - v:aufrunden
+  - v:verschulden
+  - v:abrechnen
+  - a:sparsam
+  - a:verschwenderisch
+  - a:zahlungsfähig
+  - a:kostbar
+  - a:bezahlbar

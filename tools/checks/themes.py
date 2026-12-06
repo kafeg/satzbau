@@ -8,9 +8,9 @@ from srcs import ROOT
 THEME_KEYS = ['id', 'title', 'order', 'words']
 
 
-def check_themes(nouns, errors):
-    """Темы — решения (docs/data-model.md, «Тема»): проверяем только ссылки и полноту."""
-    course = {w['id'] for w in nouns if w.get('level')}
+def check_themes(words, errors):
+    """Темы — решения (docs/data-model.md, «Тема»): проверяем только ссылки и полноту — каждое слово курса в теме."""
+    course = {w['id'] for w in words if w.get('level')}
     seen, orders = set(), collections.Counter()
     paths = sorted(glob.glob(os.path.join(ROOT, 'themes', '*.yaml')))
     for p in paths:

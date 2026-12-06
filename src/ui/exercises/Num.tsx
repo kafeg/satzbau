@@ -1,19 +1,20 @@
 // Экран «Чисел» (docs/ex-num.md): своя карточка задания — цифры крупно или число на слух; знакомство — правило ступени
 // и её числа строками, по нажатию звучат.
-import { answerOf, givenOf, near, valueOf, wordOf } from '../../core/exercises/num.ts'
+import { answerOf, givenOf } from '../../core/asked.ts'
+import { near, valueOf, wordOf } from '../../core/exercises/num.ts'
 import { type Num, askOf } from '../../core/types.ts'
 import { ListenPrompt } from '../answer/Prompts.tsx'
+import { SayRow } from '../answer/Say.tsx'
 import type { View } from '../answer/view.ts'
 import { WordPrompt } from '../answer/WordPrompt.tsx'
-import { say } from '../speech.ts'
 
 // число и его слово строкой: по нажатию звучит
 function Row({ n }: { n: number }) {
   return (
-    <button className="num-row" onClick={(e) => (e.currentTarget.blur(), say(wordOf(n)))}>
+    <SayRow text={wordOf(n)}>
       <span className="num-n mono">{n}</span>
       <span className="num-w mono">{wordOf(n)}</span>
-    </button>
+    </SayRow>
   )
 }
 
@@ -44,7 +45,7 @@ export const num: View<string, Num> = {
   meet: {
     tag: () => 'новые числа',
     panel: (w) => (
-      <div className={`num-rows ${w.shown.length > 9 ? 'three' : w.shown.length > 6 ? 'two' : ''}`}>
+      <div className={`say-rows ${w.shown.length > 9 ? 'three' : w.shown.length > 6 ? 'two' : ''}`}>
         {w.shown.map((n) => (
           <Row key={n} n={n} />
         ))}

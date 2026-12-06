@@ -73,3 +73,34 @@ words:
   - n:Krankschreibung
   - n:Beschwerde
   - n:Physiotherapie
+  - v:untersuchen
+  - v:messen
+  - v:husten
+  - v:atmen
+  - v:ausruhen
+  - v:fühlen
+  - v:schlucken
+  - a:krank
+  - a:gesund
+  - a:stark
+  - a:schwach
+  - v:rauchen
+  - v:behandeln
+  - v:verschreiben
+  - v:operieren
+  - v:einnehmen
+  - v:impfen
+  - v:verletzen
+  - v:bluten
+  - a:schwanger
+  - a:verletzt
+  - a:ansteckend
+  - a:rezeptfrei
+  - v:einweisen
+  - v:heilen
+  - v:vertragen
+  - v:leiden
+  - a:chronisch
+  - a:akut
+  - a:nüchtern
+  - a:schwindelig

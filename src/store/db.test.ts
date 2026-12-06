@@ -9,11 +9,12 @@ import { IMP, imp } from '../core/exercises/imp.ts'
 import { EXERCISES } from '../core/exercises/index.ts'
 import { counter, perf, pps } from '../core/exercises/perf.ts'
 import { parse, plural, typeLabel } from '../core/exercises/plural.ts'
-import { answerOf, formsOf, near, num } from '../core/exercises/num.ts'
+import { answerOf } from '../core/asked.ts'
+import { formsOf, near, num } from '../core/exercises/num.ts'
 import { words } from '../core/exercises/words.ts'
 import { pool } from '../core/pool.ts'
 import { around } from '../core/text.ts'
-import { type Cell, LEVELS, type Verb } from '../core/types.ts'
+import { type Cell, LEVELS, type Verb, isLexeme } from '../core/types.ts'
 import { PERSONS, at, gapForm, modal, persons, verbClass } from '../core/verb.ts'
 import { overview } from '../core/lesson.ts'
 import { empty } from '../core/srs.ts'
@@ -47,10 +48,15 @@ test('пул уровня вложен в следующий; порядок —
   expect(ranks).toEqual([...ranks].sort((x, y) => x - y))
 })
 
-test('темы: каждое слово курса хотя бы в одной, пул темы — в её порядке', () => {
-  expect(data.themes).toHaveLength(31)
+test('темы: каждое слово курса (любой части речи) хотя бы в одной, пул темы — в её порядке; буквы и числа тема не трогает', () => {
+  expect(data.themes).toHaveLength(32)
   const inThemes = new Set(data.themes.flatMap((t) => t.words))
-  expect(data.nouns.filter((w) => !inThemes.has(w.id))).toEqual([])
+  expect(data.words.filter((w) => isLexeme(w) && !inThemes.has(w.id))).toEqual([])
+  const travel = data.themes.find((t) => t.id === 'transport')!
+  const mine = pool(data.words, 'A1', travel)
+  expect(mine.some((w) => w.id === 'v:fahren')).toBe(true)
+  expect(mine.some((w) => w.id === 'v:haben')).toBe(false)
+  expect(mine.filter((w) => !isLexeme(w))).toHaveLength(pool(data.words, 'A1').filter((w) => !isLexeme(w)).length)
   const health = data.themes.find((t) => t.id === 'health')!
   const a1 = pool(data.nouns, 'A1', health)
   expect(a1.length).toBeGreaterThan(20)

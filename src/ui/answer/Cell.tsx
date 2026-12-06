@@ -1,7 +1,8 @@
 // Экран упражнения на клетки правила (docs/app.md, «Карточка и элемент»): своя карточка задания — правило клетки на
 // знакомстве, фраза с пропуском одной ширины в вопросе. Перевод — только после ответа: он часто выдаёт ответ («нет» у
 // kein, роль слова у падежа). Так выглядят «nicht или kein» и «Nominativ или Akkusativ»; кнопки — у упражнения.
-import { SHOWN, answerOf, frameOf, pickedOf, rightOf } from '../../core/cell.ts'
+import { answerOf, givenOf } from '../../core/asked.ts'
+import { SHOWN, frameOf, rightOf } from '../../core/cell.ts'
 import type { Cell, Frame } from '../../core/types.ts'
 import type { View } from './view.ts'
 
@@ -114,8 +115,8 @@ export function cellView({ buttons, label = (x) => x, form = false }: Opts): Vie
       const f = frameOf(w, q)
       if (how === 'intro' || !f) return <Rule w={w} />
       if (given === null) return <Phrase f={f} fill={null} />
-      const ok = pickedOf(given).toLowerCase() === rightOf(w, q)
-      return <Phrase f={f} fill={{ text: ok ? formOf(f) : cased(f, pickedOf(given)), ok }} />
+      const ok = givenOf(given).toLowerCase() === rightOf(w, q)
+      return <Phrase f={f} fill={{ text: ok ? formOf(f) : cased(f, givenOf(given)), ok }} />
     },
     meet: {
       tag: () => 'новое правило',

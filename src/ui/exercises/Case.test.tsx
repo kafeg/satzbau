@@ -1,7 +1,7 @@
 // Экран «Nominativ или Akkusativ»: кнопки — пара форм фразы, слева Nominativ; до ответа пропуск пуст.
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, test } from 'vitest'
-import { answerOf } from '../../core/cell.ts'
+import { answerOf } from '../../core/asked.ts'
 import { cell } from '../../core/test-words.ts'
 import type { Frame } from '../../core/types.ts'
 import { cases } from './Case.tsx'

@@ -4,7 +4,8 @@ import { init, replay } from '../srs.ts'
 import { cell, noun } from '../test-words.ts'
 import type { Answer } from '../types.ts'
 import { words as wordsEx } from './words.ts'
-import { READY, answerOf, ask } from '../cell.ts'
+import { answerOf } from '../asked.ts'
+import { READY, ask } from '../cell.ts'
 import { neg } from './neg.ts'
 
 const T0 = new Date(2026, 11, 2, 10).getTime()

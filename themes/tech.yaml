@@ -53,3 +53,32 @@ words:
   - n:Server
   - n:Spam
   - n:Symbol
+  - v:einschalten
+  - v:ausschalten
+  - v:speichern
+  - v:löschen
+  - v:tippen
+  - v:klicken
+  - a:kaputt
+  - a:digital
+  - v:herunterladen
+  - v:hochladen
+  - v:installieren
+  - v:aufladen
+  - v:surfen
+  - v:chatten
+  - v:funktionieren
+  - v:scannen
+  - v:eingeben
+  - v:abmelden
+  - a:online
+  - a:kabellos
+  - a:aktuell
+  - v:abstürzen
+  - v:verbinden
+  - v:aktualisieren
+  - v:sichern
+  - v:bedienen
+  - a:benutzerfreundlich
+  - a:veraltet
+  - a:tragbar

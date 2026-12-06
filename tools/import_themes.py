@@ -4,26 +4,26 @@
   python3 -I tools/import_themes.py --force
 
 Перезаписывает themes/ целиком: без --force, если темы уже есть, ничего не пишет и говорит, что потеряется. Берёт
-существительные v1:content/manual/themes.yaml в его порядке; лемма → запись курса этой леммы.
+существительные, глаголы и прилагательные v1:content/manual/themes.yaml в его порядке; лемма → записи курса этой леммы
+той же части речи (у омонимов — все: hängen и hängen:2). Слова сверх v1 (themes/common.yaml, месяцы, языки) импорт
+не знает — после него их дописывать заново.
 """
 import glob, os, subprocess, sys
 
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-POS = {'n': 'nouns'}
+POS = {'n': 'nouns', 'v': 'verbs', 'a': 'adjs'}
 
 
 def course():
-    """лемма → id записи курса (level задан): у леммы она одна."""
+    """(часть речи, лемма) → id записей курса (level задан)."""
     out = {}
-    for d in POS.values():
+    for pos, d in POS.items():
         for p in glob.glob(os.path.join(ROOT, 'words', d, '*.yaml')):
             for w in yaml.safe_load(open(p, encoding='utf-8')) or []:
                 if w.get('level'):
-                    if w['lemma'] in out:
-                        sys.exit(f'{w["lemma"]}: две записи курса')
-                    out[w['lemma']] = w['id']
+                    out.setdefault((pos, w['lemma']), []).append(w['id'])
     return out
 
 
@@ -54,16 +54,15 @@ def main():
         for w in t['words']:
             if w['pos'] not in POS:
                 continue
-            if w['w'] not in ids:
+            got = ids.get((w['pos'], w['w']))
+            if not got:
                 missing.append(f'{key}: {w["w"]}')
-            elif ids[w['w']] not in words:
-                words.append(ids[w['w']])
+            words += [i for i in got or [] if i not in words]
         with open(os.path.join(out, f'{key}.yaml'), 'w', encoding='utf-8') as f:
             f.write(f'id: {key}\ntitle: {t["title"]}\norder: {order}\nwords:\n')
             f.writelines(f'  - {i}\n' for i in words)
-    if missing:
-        sys.exit('нет записи курса: ' + ', '.join(missing))
-    print(f'тем: {order}')
+    # причастия-прилагательные v1 (renoviert) в курс не вошли — не ошибка темы
+    print(f'тем: {order}; нет записи курса: {", ".join(missing) or "—"}')
 
 
 if __name__ == '__main__':

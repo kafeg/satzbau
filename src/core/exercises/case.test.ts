@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { answerOf } from '../cell.ts'
+import { answerOf } from '../asked.ts'
 import { cell } from '../test-words.ts'
 import type { Frame } from '../types.ts'
 import { cases } from './case.ts'

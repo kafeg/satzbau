@@ -66,3 +66,15 @@ words:
   - n:Briefkastenschlüssel
   - n:Zollamt
   - n:Postgeheimnis
+  - v:zustellen
+  - v:verschicken
+  - v:liefern
+  - v:verpacken
+  - v:versenden
+  - v:frankieren
+  - v:einwerfen
+  - v:abschicken
+  - v:benachrichtigen
+  - a:zerbrechlich
+  - a:sperrig
+  - v:verzollen

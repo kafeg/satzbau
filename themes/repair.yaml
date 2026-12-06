@@ -62,3 +62,28 @@ words:
   - n:Platte
   - n:Dachboden
   - n:Bohrfutter
+  - v:bohren
+  - v:schrauben
+  - v:kleben
+  - v:befestigen
+  - a:stabil
+  - v:sägen
+  - v:hämmern
+  - v:montieren
+  - v:austauschen
+  - v:anschließen
+  - v:verlegen
+  - v:nachfüllen
+  - a:spitz
+  - a:wackelig
+  - a:haltbar
+  - v:tapezieren
+  - v:abdichten
+  - v:demontieren
+  - v:schleifen:2
+  - v:auffüllen
+  - v:fegen
+  - a:undicht
+  - a:fachgerecht
+  - a:provisorisch
+  - a:massiv

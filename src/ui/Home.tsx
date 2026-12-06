@@ -17,8 +17,6 @@ const shown = ([ex, o]: [AnyExercise, Overview]) => (!!ex.entry && !ex.ready) ||
 type Props = {
   level: Level
   theme: string
-  // выбрана тема: она отбирает только существительные — у других разделов подпись «без темы»
-  themed: boolean
   ov: Overview
   // настройка «Карточек в уроке»: по ней — состав ближайшего урока в подписи
   size: number
@@ -52,7 +50,7 @@ export function Brand() {
   )
 }
 
-export function Home({ level, theme, themed, ov, size, each, off, why, onPick, onProgress, onSettings, dot, onStart, updated }: Props) {
+export function Home({ level, theme, ov, size, each, off, why, onPick, onProgress, onSettings, dot, onStart, updated }: Props) {
   const due = ov.due.length
   const fresh = freshToday(ov)
   const more = Math.min(EXTRA, ov.fresh.length)
@@ -104,7 +102,6 @@ export function Home({ level, theme, themed, ov, size, each, off, why, onPick, o
       <div key={pos}>
         <div className="section">
           {SECTION[pos]}
-          {themed && pos === 'verb' && <span className="sub"> · без темы</span>}
         </div>
         <ul className="exl">
           {each.filter((x) => shown(x) && x[0].pos === pos).map(([ex, o]) => {

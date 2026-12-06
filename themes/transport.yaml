@@ -96,3 +96,45 @@ words:
   - n:Baustelle
   - n:Streik
   - n:Abteil
+  - v:fahren
+  - v:gehen
+  - v:kommen
+  - v:fliegen
+  - v:laufen
+  - v:einsteigen
+  - v:aussteigen
+  - v:umsteigen
+  - v:abfahren
+  - v:ankommen
+  - v:warten
+  - v:halten
+  - v:parken
+  - v:dauern
+  - v:kosten
+  - a:schnell
+  - a:langsam
+  - a:weit
+  - a:früh
+  - a:spät
+  - a:voll
+  - a:leer
+  - a:billig
+  - a:teuer
+  - v:erreichen
+  - v:verpassen
+  - v:beeilen
+  - v:buchen
+  - v:reservieren
+  - v:entwerten
+  - v:tanken
+  - v:abbiegen
+  - v:mieten
+  - a:pünktlich
+  - a:direkt
+  - a:günstig
+  - a:gültig
+  - a:besetzt
+  - v:entfallen
+  - v:erstatten
+  - v:kontrollieren
+  - a:barrierefrei

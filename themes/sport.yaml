@@ -60,3 +60,27 @@ words:
   - n:Spielstand
   - n:Hantel
   - n:Pfeife
+  - v:trainieren
+  - v:schwimmen
+  - v:springen
+  - v:werfen
+  - v:gewinnen
+  - v:verlieren
+  - v:joggen
+  - v:klettern
+  - v:fangen
+  - v:schießen
+  - v:rennen
+  - v:boxen
+  - v:reiten
+  - v:tauchen
+  - a:fit
+  - a:erfolgreich
+  - a:fair
+  - v:besiegen
+  - v:aufgeben
+  - v:dehnen
+  - v:segeln
+  - v:anfeuern
+  - a:ehrgeizig
+  - a:trainiert

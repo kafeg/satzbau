@@ -90,3 +90,47 @@ words:
   - n:Besichtigung
   - n:Makler
   - n:Schimmel:2
+  - v:wohnen
+  - v:stehen
+  - v:liegen
+  - v:sitzen
+  - v:hängen
+  - v:hängen:2
+  - v:stellen
+  - v:legen
+  - v:setzen
+  - v:kochen
+  - v:schlafen
+  - v:duschen
+  - v:aufräumen
+  - v:putzen
+  - v:umziehen
+  - a:groß
+  - a:klein
+  - a:hell
+  - a:dunkel
+  - a:neu
+  - a:alt
+  - a:schön
+  - a:ruhig
+  - a:laut
+  - a:warm
+  - a:kalt
+  - a:sauber
+  - v:einziehen
+  - v:staubsaugen
+  - v:anmelden
+  - v:kündigen
+  - v:renovieren
+  - v:streichen
+  - v:reparieren
+  - v:heizen
+  - v:lüften
+  - a:möbliert
+  - a:zentral
+  - a:gemütlich
+  - v:besichtigen
+  - v:überweisen
+  - v:sanieren
+  - a:geräumig
+  - a:hellhörig

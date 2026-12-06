@@ -79,3 +79,43 @@ words:
   - n:Sommerzeit
   - n:Zeitumstellung
   - n:Frist
+  - v:regnen
+  - v:schneien
+  - v:aufstehen
+  - v:frühstücken
+  - v:beginnen
+  - a:heiß
+  - a:kühl
+  - a:sonnig
+  - a:wolkig
+  - a:windig
+  - a:nass
+  - v:nieseln
+  - v:hageln
+  - v:stürmen
+  - v:aufwachen
+  - v:einschlafen
+  - v:frieren
+  - v:schwitzen
+  - v:verspäten
+  - v:vergessen
+  - a:neblig
+  - a:bewölkt
+  - a:regnerisch
+  - a:feucht
+  - a:mild
+  - a:angenehm
+  - a:rechtzeitig
+  - a:täglich
+  - a:wöchentlich
+  - a:monatlich
+  - v:vorhersagen
+  - v:einplanen
+  - a:eisig
+  - a:schwül
+  - a:stürmisch
+  - a:frostig
+  - a:jährlich
+  - a:vorübergehend
+  - a:langfristig
+  - a:kurzfristig

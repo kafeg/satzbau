@@ -1,7 +1,7 @@
 // Экран «Окончания прилагательных»: кнопки -e, -en, -er, -es; пропуск — окончание внутри слова, верное — у фразы.
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, test } from 'vitest'
-import { answerOf } from '../../core/cell.ts'
+import { answerOf } from '../../core/asked.ts'
 import { adj as core } from '../../core/exercises/adj.ts'
 import { cell } from '../../core/test-words.ts'
 import type { Frame } from '../../core/types.ts'

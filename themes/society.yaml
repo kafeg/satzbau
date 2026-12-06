@@ -78,3 +78,27 @@ words:
   - n:Gesetzgebung
   - n:Stimmrecht
   - n:Wahlurne
+  - v:wählen
+  - v:abstimmen
+  - v:regieren
+  - a:politisch
+  - v:verbieten
+  - v:erlauben
+  - v:bestrafen
+  - v:demonstrieren
+  - v:protestieren
+  - v:beschließen
+  - a:demokratisch
+  - a:gesetzlich
+  - a:verboten
+  - v:verurteilen
+  - v:kandidieren
+  - v:einhalten
+  - v:verstoßen
+  - v:herrschen
+  - a:illegal
+  - a:rechtlich
+  - a:staatlich
+  - a:sozial
+  - a:konservativ
+  - a:liberal
