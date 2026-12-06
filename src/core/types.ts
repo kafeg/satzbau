@@ -28,7 +28,7 @@ export const LEVELS: Level[] = ['A1', 'A2', 'B1']
 export type Word = Lexeme | Letter | Cell | Num
 export type Lexeme = Noun | Verb | Bare
 export const isLexeme = (w: Word): w is Lexeme =>
-  w.pos === 'noun' || w.pos === 'verb' || w.pos === 'adj' || w.pos === 'conjunction' || w.pos === 'question'
+  w.pos === 'noun' || w.pos === 'verb' || w.pos === 'adj' || w.pos === 'conjunction' || w.pos === 'question' || w.pos === 'formula'
 
 export type Noun = {
   id: string
@@ -70,11 +70,11 @@ export type Verb = {
   skip: Record<string, string>
 }
 
-// Слово без форм (docs/data-model.md, «Прилагательное», «Союз и вопросительное слово»): прилагательное (форм пока
-// нет), союз, вопросительное слово — лемма и перевод
+// Слово без форм (docs/data-model.md, «Прилагательное», «Союз и вопросительное слово», «Оборот»): прилагательное (форм
+// пока нет), союз, вопросительное слово, оборот (guten Tag, danke) — лемма и перевод
 export type Bare = {
   id: string
-  pos: 'adj' | 'conjunction' | 'question'
+  pos: 'adj' | 'conjunction' | 'question' | 'formula'
   lemma: string
   ru: string | null
   level: Level

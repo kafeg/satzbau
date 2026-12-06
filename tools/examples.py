@@ -4,8 +4,8 @@
 токен слова и что предпочесть». Поля: sg и pl — существительное в ед. и мн. ч. (разбор рода и множественного),
 pres:2s — глагол в Präsens этим лицом (past:2s — в Präteritum), imp:du — Imperativ к этому лицу (тот же отбор, что у фразы для пропуска,
 clozes.imp_gap; у отделяемого выделена и приставка), perf — Perfekt (clozes.perfekt: выделены Partizip II и aux),
-adj, conjunction, question — слово без форм (прилагательное в любой форме, союз, вопросительное слово): поле — его часть речи
-(пример в «Словах»).
+adj, conjunction, question, formula — слово без форм (прилагательное в любой форме, союз, вопросительное слово, оборот —
+словами подряд): поле — его часть речи (пример в «Словах»).
 
 - Существительное: токен этой записи с Number=Sing или Plur. С заглавной в начале фразы или после знака — только если
   это не форма глагола: «Bitte beruhige dich.», «Rauchen ist ungesund.», «Grüße deine Eltern.» — глагол, а не Bitte,
@@ -106,8 +106,18 @@ def token(word, s, verbs):
     return next(((i, None, 0) for i, t in enumerate(s['tok']) if t[4] == word['id']), None)
 
 
+def in_row(word, s, verbs):
+    """Оборот — его слова подряд, без регистра (Guten Tag): выделены первое и последнее. Из одного слова — не глагол и не
+    существительное: «Ich danke dir» — danken, «Die Bitte» — Bitte."""
+    tok, ws = s['tok'], word['lemma'].lower().split()
+    for i in range(len(tok) - len(ws) + 1):
+        if [t[0].lower() for t in tok[i:i + len(ws)]] == ws and (len(ws) > 1 or tok[i][2] not in ('VERB', 'NOUN')):
+            return i, i + len(ws) - 1 if len(ws) > 1 else None, 0
+    return None
+
+
 # поле → (часть речи, как найти)
-EXAMPLES = {**{p: (p, token) for p in ('adj', 'conjunction', 'question')}, 'sg': ('noun', noun('Sing')), 'pl': ('noun', noun('Plur')), **{f'{f}:{p}': ('verb', finite(f, p)) for f in clozes.TENSE for p in clozes.PERSONS},
+EXAMPLES = {**{p: (p, token) for p in ('adj', 'conjunction', 'question')}, 'formula': ('formula', in_row), 'sg': ('noun', noun('Sing')), 'pl': ('noun', noun('Plur')), **{f'{f}:{p}': ('verb', finite(f, p)) for f in clozes.TENSE for p in clozes.PERSONS},
             **{f'imp:{p}': ('verb', imp(p)) for p in clozes.IMP}, 'perf': ('verb', perf)}
 
 

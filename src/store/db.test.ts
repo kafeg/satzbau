@@ -50,7 +50,7 @@ test('пул уровня вложен в следующий; порядок —
 })
 
 test('темы: каждое слово курса (любой части речи) хотя бы в одной, пул темы — в её порядке; буквы и числа тема не трогает', () => {
-  expect(data.themes).toHaveLength(33)
+  expect(data.themes).toHaveLength(34)
   const inThemes = new Set(data.themes.flatMap((t) => t.words))
   expect(data.words.filter((w) => isLexeme(w) && !inThemes.has(w.id))).toEqual([])
   const travel = data.themes.find((t) => t.id === 'transport')!
@@ -242,6 +242,18 @@ test('союзы и вопросительные слова — тем же пу
   expect(data.words.find((w) => w.id === 'q:wo')).toMatchObject({ pos: 'question', level: 'A1', ru: 'где' })
   words.use?.(data.words, data.themes)
   expect(new Set(others(data.words.find((w) => w.id === 'q:wo') as Lexeme, 0).map((x) => x.pos))).toEqual(new Set(['question']))
+})
+
+test('обороты — из нескольких слов тоже: входят через «Слова», пример — слова подряд, первое и последнее выделены', () => {
+  const ws = data.words.filter((w) => w.pos === 'formula')
+  expect(ws.length).toBeGreaterThanOrEqual(13)
+  for (const ex of EXERCISES.filter((e) => e.id !== words.id)) expect(ws.filter(ex.fits)).toEqual([])
+  expect(ws.filter(words.fits)).toEqual(ws)
+  for (const w of ws) expect(data.example(w.id, 'formula'), w.id).not.toBeNull()
+  expect(data.words.find((w) => w.id === 'f:guten Tag')).toMatchObject({ lemma: 'guten Tag', level: 'A1', ru: 'добрый день' })
+  expect(data.example('f:guten Tag', 'formula')).toMatchObject({ word: 'guten', also: { text: 'Tag' } })
+  // danke во фразе — оборот, а не глагол danken (ich danke dir)
+  expect(data.example('f:danke', 'formula')).toMatchObject({ word: 'Danke' })
 })
 
 const courseVerbs = () => data.words.filter((w): w is Verb => w.pos === 'verb')

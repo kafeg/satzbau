@@ -1,0 +1,8 @@
+- id: f:tschüss
+  lemma: tschüss
+  ru: пока
+  en: bye, cheers
+  freq: 2000
+  level: A1
+  decided: {ru: 'llm:claude-opus-5-5:2026-12-06 — в словарях перевода нет; у варианта tschüs в dewikt — бай, чао, пока'}
+  skip: {}

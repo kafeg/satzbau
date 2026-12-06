@@ -1,0 +1,17 @@
+id: greetings
+title: Приветствия и вежливость
+order: 34
+words:
+  - f:hallo
+  - f:guten Tag
+  - f:guten Morgen
+  - f:guten Abend
+  - f:gute Nacht
+  - f:tschüss
+  - f:auf Wiedersehen
+  - f:ja
+  - f:nein
+  - f:danke
+  - f:bitte
+  - f:hey
+  - f:frohe Weihnachten

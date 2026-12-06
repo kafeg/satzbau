@@ -1,0 +1,32 @@
+- id: f:gute Nacht
+  lemma: gute Nacht
+  ru: спокойной ночи
+  en: good night
+  freq: null
+  level: A1
+  decided: {}
+  skip: {}
+- id: f:guten Abend
+  lemma: guten Abend
+  ru: добрый вечер
+  en: good evening
+  freq: null
+  level: A1
+  decided: {}
+  skip: {}
+- id: f:guten Morgen
+  lemma: guten Morgen
+  ru: доброе утро
+  en: good morning
+  freq: null
+  level: A1
+  decided: {}
+  skip: {}
+- id: f:guten Tag
+  lemma: guten Tag
+  ru: добрый день
+  en: good afternoon, good day
+  freq: null
+  level: A1
+  decided: {}
+  skip: {}

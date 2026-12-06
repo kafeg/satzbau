@@ -1,0 +1,16 @@
+- id: f:hallo
+  lemma: hallo
+  ru: привет
+  en: hello, hi
+  freq: 200
+  level: A1
+  decided: {}
+  skip: {}
+- id: f:hey
+  lemma: hey
+  ru: здорово
+  en: hey
+  freq: 200
+  level: A1
+  decided: {}
+  skip: {}

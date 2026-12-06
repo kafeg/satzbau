@@ -8,7 +8,7 @@ import { NounSg } from '../answer/NounForms.tsx'
 import type { View } from '../answer/view.ts'
 
 const title = (w: Lexeme) => (w.pos === 'verb' ? lemmaOf(w) : w.lemma)
-// немецкое слово целиком: «der Tisch», «die Leute», «sich freuen», «gut», «weil»
+// немецкое слово целиком: «der Tisch», «die Leute», «sich freuen», «gut», «weil», «guten Tag»
 const de = (w: Lexeme) =>
   w.pos === 'verb' ? lemmaOf(w) : w.pos !== 'noun' ? w.lemma : `${w.number === 'pl' ? 'die' : ARTICLE[w.gender[0]!]} ${w.lemma}`
 const tone = (w: Lexeme) => (w.pos !== 'noun' ? null : w.number === 'pl' ? 'pl' : w.gender[0]!)

@@ -87,6 +87,7 @@ export function open(db: Database): Data {
       case 'adj':
       case 'conjunction':
       case 'question':
+      case 'formula':
         return { ...base, pos: r.pos }
       default:
         // новая часть речи в базе без своего типа в Word — ошибка сразу, а не слово не той формы

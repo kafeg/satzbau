@@ -18,7 +18,7 @@ from checks import words as wordcheck
 from checks.words import Evidence, Word
 
 # части речи: модуль импорта, в нём POS — объявление части речи
-PARTS = ('import_nouns', 'import_verbs', 'import_adjs', 'import_conjs', 'import_questions')
+PARTS = ('import_nouns', 'import_verbs', 'import_adjs', 'import_conjs', 'import_questions', 'import_formulas')
 
 
 def parts():
@@ -39,6 +39,7 @@ class Pos:
     wikt = ''             # часть речи в дампах Викисловарей
     wikts = ()            # части речи таблицы форм, чьи формы — эти слова (разметка фраз); пусто — (wikt,)
     db = ''               # колонка pos базы и Word['pos'] приложения; пусто — wikt
+    linked = True         # токены фраз привязаны к записи; нет — пример ищется по словам подряд (оборот: guten Tag)
     upos = ()             # части речи разметки фраз (UD), чьи токены привязываются к этим словам
     check = None          # модуль проверки (checks/<name>.py): KEYS, VOICES, shape, values, empty, order, own, seen
     columns = {}          # колонки базы words: поле → 'json' | 'text' | 'bool' (tools/build.py)
@@ -127,7 +128,7 @@ class Pos:
 
 
 class Bare(Pos):
-    """Слово без форм (прилагательное, союз, вопросительное слово): лемма, перевод, частотность и уровень. Список —
+    """Слово без форм (прилагательное, союз, вопросительное слово, оборот): лемма, перевод, частотность и уровень. Список —
     tools/<name>_seed.yaml, в его шапке — правило полноты."""
     dewikt_keys = ('ru', 'en', 'de_gloss')
 
