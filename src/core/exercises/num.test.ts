@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest'
 import type { Num } from '../types.ts'
 import { answerOf } from '../asked.ts'
+import { results } from '../lesson.ts'
 import { ask, check, near, num, valueOf } from './num.ts'
 
 const stage = (id: string, words: [number, string[]][], shown: number[]): Num =>
@@ -31,4 +32,11 @@ test('вопрос: первый — из знакомства, после ош�
   expect(ask(UT, undefined, 0.9)).toBe('47')
   expect(ask(UT, { ok: 0, given: answerOf('74', '47') }, 0.1)).toBe('74')
   expect(['47', '74', '57']).toContain(ask(UT, { ok: 1, given: answerOf('47', '47') }, 0.5))
+})
+
+test('ошибка письмом — после неё то же число, как после ошибки кнопками', () => {
+  const card = { ex: num, word: UT, fresh: false, q: '57' }
+  const [r] = results({ how: 'word+write', cards: [card], retry: false }, ['sechsundfünfzig'])
+  expect(r!.ok).toBe(false)
+  expect(ask(UT, { ok: 0, given: r!.given }, 0.1)).toBe('57')
 })

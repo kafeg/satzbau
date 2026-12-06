@@ -3,7 +3,7 @@
 // Partizip II. Вопрос показа — от подачи: aux или pp.
 import { type Last } from '../srs.ts'
 import { same } from '../text.ts'
-import { type How, askOf, speaks, texted, type Verb, type Word } from '../types.ts'
+import { type How, askOf, speaks, texted, type Verb, type Word, writeOf } from '../types.ts'
 import { modal } from '../verb.ts'
 import { type Exercise } from './exercise.ts'
 
@@ -86,4 +86,5 @@ export const perf: Exercise<Perf, Verb> = {
   text: { forms: (w, _q, how) => forms(w, how), read },
   field: 'perf',
   ask: (_w: Verb, _last: Last | undefined, _r: number, _only?: string[], how?: How) => partOf(how),
+  again: (how) => (texted(how) ? writeOf(how) : 'word'),
 }

@@ -10,7 +10,7 @@ const OPEN_TIMEOUT = 1500
 let db: Promise<IDBDatabase> | null = null
 
 function open(): Promise<IDBDatabase> {
-  db ??= new Promise((ok, fail) => {
+  const p = (db ??= new Promise<IDBDatabase>((ok, fail) => {
     const req = indexedDB.open(NAME, 1)
     const timer = setTimeout(() => fail(new Error('хранилище не отвечает')), OPEN_TIMEOUT)
     const settle = <T>(f: (x: T) => void) => (x: T) => {
@@ -21,8 +21,12 @@ function open(): Promise<IDBDatabase> {
     req.onsuccess = settle(() => ok(req.result))
     req.onerror = settle(() => fail(req.error ?? new Error('хранилище недоступно')))
     req.onblocked = settle(() => fail(new Error('хранилище занято другой вкладкой')))
-  })
-  return db
+  }).catch((e: unknown) => {
+    // не ответило — следующий вызов открывает заново, а не получает ту же ошибку до конца сессии
+    db = null
+    throw e
+  }))
+  return p
 }
 
 function tx(mode: IDBTransactionMode, run: (s: IDBObjectStore) => void): Promise<void> {

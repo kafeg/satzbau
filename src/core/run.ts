@@ -21,7 +21,7 @@ export function answer(l: Lesson, oks: boolean[], qs: (string | undefined)[] = [
   const wrong = step.cards.map((c, k) => (qs[k] === undefined ? c : { ...c, q: qs[k] })).filter((_, k) => !oks[k])
   if (wrong.length === 0) return l
   // повтор ошибки — с другим порядком вариантов: место верной кнопки с первого показа не подсказывает
-  const back = wrong.map((card): Step => ({ how: quiz(card.ex), cards: [card], retry: true, ...(step.mix === undefined ? {} : { mix: (step.mix * 7 + 0.5) % 1 }) }))
+  const back = wrong.map((card): Step => ({ how: card.ex.again?.(step.how) ?? quiz(card.ex), cards: [card], retry: true, ...(step.mix === undefined ? {} : { mix: (step.mix * 7 + 0.5) % 1 }) }))
   // знакомство — не ошибка: в итоге его нет среди ошибок
   return { ...l, steps: [...l.steps, ...back], wrong: met(step) ? l.wrong : [...l.wrong, ...wrong] }
 }

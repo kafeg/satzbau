@@ -33,8 +33,11 @@ export function near(n: number): number[] {
 
 const values = (w: Num) => w.words.map(([n]) => n)
 
+// вопрос прошлого ответа: кнопками — «47|sieben…», письмом и голосом — «47:sieben…» (lesson.results)
+const askedIn = (given: string) => askedOf(given) ?? given.split(':')[0]!
+
 export function ask(w: Num, last: Last | undefined, r: number): string {
-  const again = last && !last.ok ? askedOf(last.given) : null
+  const again = last && !last.ok ? askedIn(last.given) : null
   if (again !== null && values(w).includes(Number(again))) return again
   const xs = last ? values(w) : w.shown
   return String(pick(xs, r))

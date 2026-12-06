@@ -30,6 +30,9 @@ export type Exercise<A = never, W extends Word = Noun> = {
   // only — выбирать среди этих (у «во фразе» — где есть фраза); после ошибки — тот же вопрос, даже вне only;
   // how — подача показа (у Perfekt вопрос от неё: кнопками — aux, письмом — Partizip II)
   ask?(w: W, last: Last | undefined, r: number, only?: string[], how?: How): string
+  // подача повтора ошибки (run.answer) — тот же вопрос; без него — основная (quiz). У Perfekt вопрос от подачи:
+  // Partizip II письмом повторяется письмом
+  again?(how: How): How
   // вопросы показа, которые можно задать сейчас (known — слово прошло вход): у «nicht или kein» — фразы из пройденных
   // слов. Пусто — карточки нет ни в новых, ни в повторах; вопрос показа (ask) — среди них
   ready?(w: W, known: (id: string) => boolean): string[]
