@@ -404,7 +404,7 @@
   en: lean
   freq: 4000
   level: B1
-  decided: {}
+  decided: {ru: 'возвратное: учим sich lehnen (verb_facts.refl); у ruwikt возвратный перевод — прислоняться'}
   skip: {}
 - id: v:lehren
   lemma: lehren

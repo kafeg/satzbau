@@ -18,7 +18,7 @@ from checks import words as wordcheck
 from checks.words import Evidence, Word
 
 # части речи: модуль импорта, в нём POS — объявление части речи
-PARTS = ('import_nouns', 'import_verbs', 'import_adjs')
+PARTS = ('import_nouns', 'import_verbs', 'import_adjs', 'import_conjs', 'import_questions')
 
 
 def parts():
@@ -37,6 +37,8 @@ class Pos:
     key = ''              # префикс id: n, v
     name = ''             # words/<name>/, evidence/<name>.jsonl
     wikt = ''             # часть речи в дампах Викисловарей
+    wikts = ()            # части речи таблицы форм, чьи формы — эти слова (разметка фраз); пусто — (wikt,)
+    db = ''               # колонка pos базы и Word['pos'] приложения; пусто — wikt
     upos = ()             # части речи разметки фраз (UD), чьи токены привязываются к этим словам
     check = None          # модуль проверки (checks/<name>.py): KEYS, VOICES, shape, values, empty, order, own, seen
     columns = {}          # колонки базы words: поле → 'json' | 'text' | 'bool' (tools/build.py)
@@ -50,6 +52,12 @@ class Pos:
     ru_labels = False     # снять пометы ruwikt («разг.», «sich ~») у переводов в выписке
     dewikt_keys = None    # поля записи dewikt в выписке; None — все
     taught_first_word = False        # запись отбора — по первому слову его перевода («снимать деньги» → снимать)
+
+    def dump_pos(self):
+        return self.wikts or (self.wikt,)
+
+    def db_pos(self):
+        return self.db or self.wikt
 
     def takes(self, upos, morph):
         """Токен фразы — этой части речи: по UPOS, у кого нужно — и по морфологии."""
@@ -116,6 +124,21 @@ class Pos:
     def fields(self, rid, e: Extract, lemma, line: Evidence, ctx) -> dict[str, Any]:
         """Поля-факты записи в порядке схемы."""
         raise NotImplementedError
+
+
+class Bare(Pos):
+    """Слово без форм (прилагательное, союз, вопросительное слово): лемма, перевод, частотность и уровень. Список —
+    tools/<name>_seed.yaml, в его шапке — правило полноты."""
+    dewikt_keys = ('ru', 'en', 'de_gloss')
+
+    def seed(self):
+        return {w: {'w': w, 'lv': lv, 'ru': ru} for lv, ws in seed_yaml(f'{self.name}_seed.yaml').items() for w, ru in ws.items()}
+
+    def facts(self, r, kind):
+        return {}, {}
+
+    def fields(self, rid, e, lemma, line, ctx):
+        return {}
 
 
 def is_form_of(r):

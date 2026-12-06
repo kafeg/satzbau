@@ -2,7 +2,7 @@
 // Ответ — id слова: варианты — другие слова базы.
 import { arrange } from '../lesson.ts'
 import { plain, same } from '../text.ts'
-import { type How, type Lexeme, speaks, type Theme, type Word } from '../types.ts'
+import { type How, isLexeme, type Lexeme, speaks, type Theme, type Word } from '../types.ts'
 import { lemmaOf, order as verbOrder, persons } from '../verb.ts'
 import type { Exercise } from './exercise.ts'
 
@@ -14,9 +14,9 @@ const meanings = (w: Lexeme) => w.ru!.split(/[,;]/).map((x) => x.trim().toLowerC
 
 // варианты той же части речи, у существительных — одного рода: в вопросе переводом артикль не подсказывает; у слов
 // только во мн. ч. — «pl»
-const kind = (w: Lexeme) => (w.pos === 'verb' ? 'v' : w.pos === 'adj' ? 'a' : w.number === 'pl' ? 'pl' : (w.gender[0] ?? 'pl'))
+const kind = (w: Lexeme) => (w.pos !== 'noun' ? w.pos : w.number === 'pl' ? 'pl' : (w.gender[0] ?? 'pl'))
 
-const fits = (w: Word): w is Lexeme => (w.pos === 'noun' || w.pos === 'verb' || w.pos === 'adj') && !!w.ru?.trim() && !('words' in w.skip) && (w.pos !== 'verb' || persons(w).length > 0)
+const fits = (w: Word): w is Lexeme => isLexeme(w) && !!w.ru?.trim() && !('words' in w.skip) && (w.pos !== 'verb' || persons(w).length > 0)
 
 // база «Слов» (Exercise.use): слова, их значения, тема и слова по первому переводу
 let lexicon: Lexeme[] = []

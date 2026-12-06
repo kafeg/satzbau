@@ -939,7 +939,7 @@
   en: application
   freq: 9000
   level: A2
-  decided: {}
+  decided: {ru: 'первым — заявление: перевод dewikt у значения [2], ruwikt и FreeDict его знают; импорт берёт значение [1] — просьба, заявка'}
   skip: {}
 - id: n:Bewusstlosigkeit
   lemma: Bewusstlosigkeit

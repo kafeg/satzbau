@@ -85,7 +85,9 @@ export function open(db: Database): Data {
       case 'verb':
         return { ...base, pos: 'verb', pres: json(r.pres) as Verb['pres'], past: json(r.past) as Verb['past'], pp: json(r.pp) as Verb['pp'], aux: json(r.aux) as Verb['aux'], sep: r.sep === 1, imp: json(r.imp) as Verb['imp'], refl: r.refl === 1, asked: r.asked ? (json(r.asked) as Verb['asked']) : null, preterite: r.preterite === 1 }
       case 'adj':
-        return { ...base, pos: 'adj' }
+      case 'conjunction':
+      case 'question':
+        return { ...base, pos: r.pos }
       default:
         // новая часть речи в базе без своего типа в Word — ошибка сразу, а не слово не той формы
         throw new Error(`words: неизвестная часть речи ${String(r.pos)} у ${base.id}`)

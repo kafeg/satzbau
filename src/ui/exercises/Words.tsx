@@ -8,9 +8,9 @@ import { NounSg } from '../answer/NounForms.tsx'
 import type { View } from '../answer/view.ts'
 
 const title = (w: Lexeme) => (w.pos === 'verb' ? lemmaOf(w) : w.lemma)
-// немецкое слово целиком: «der Tisch», «die Leute», «sich freuen», «gut»
+// немецкое слово целиком: «der Tisch», «die Leute», «sich freuen», «gut», «weil»
 const de = (w: Lexeme) =>
-  w.pos === 'verb' ? lemmaOf(w) : w.pos === 'adj' ? w.lemma : `${w.number === 'pl' ? 'die' : ARTICLE[w.gender[0]!]} ${w.lemma}`
+  w.pos === 'verb' ? lemmaOf(w) : w.pos !== 'noun' ? w.lemma : `${w.number === 'pl' ? 'die' : ARTICLE[w.gender[0]!]} ${w.lemma}`
 const tone = (w: Lexeme) => (w.pos !== 'noun' ? null : w.number === 'pl' ? 'pl' : w.gender[0]!)
 
 function Whole({ w }: { w: Lexeme }) {
@@ -40,7 +40,8 @@ export const words: View<string, Lexeme> = {
       // чьё значение нажато: «стул — это der Stuhl»
       note: was ? { text: `${first(was)} — это ${de(was)}`, kind: 'answer' } : undefined,
       rule: null,
-      example: w.pos === 'verb' ? 'pres:3s' : w.pos === 'adj' ? 'adj' : 'sg',
+      // у слова без форм поле примера — его часть речи (tools/examples.py)
+      example: w.pos === 'verb' ? 'pres:3s' : w.pos === 'noun' ? 'sg' : w.pos,
       mark: w.pos !== 'noun' ? 'v' : w.number === 'pl' ? 'g-pl' : `g-${w.gender[0]}`,
     }
   },

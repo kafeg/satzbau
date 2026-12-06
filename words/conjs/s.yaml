@@ -1,0 +1,16 @@
+- id: c:solange
+  lemma: solange
+  ru: пока
+  en: as long as, so long as
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: c:sondern
+  lemma: sondern
+  ru: а
+  en: but, but rather
+  freq: 600
+  level: A1
+  decided: {}
+  skip: {}

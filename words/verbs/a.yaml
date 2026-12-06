@@ -2875,7 +2875,7 @@
   en: adapt, assimilate
   freq: 5000
   level: B1
-  decided: {}
+  decided: {ru: 'возвратное: учим sich anpassen (verb_facts.refl); у ruwikt возвратный перевод — приспосабливаться'}
   skip: {}
 - id: v:anprobieren
   lemma: anprobieren

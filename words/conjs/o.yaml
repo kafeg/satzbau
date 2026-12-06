@@ -1,0 +1,24 @@
+- id: c:ob
+  lemma: ob
+  ru: ли
+  en: if, whether
+  freq: 200
+  level: A1
+  decided: {}
+  skip: {}
+- id: c:obwohl
+  lemma: obwohl
+  ru: хотя
+  en: although, though
+  freq: 1000
+  level: A2
+  decided: {}
+  skip: {}
+- id: c:oder
+  lemma: oder
+  ru: или
+  en: or, or else
+  freq: 100
+  level: A1
+  decided: {}
+  skip: {}

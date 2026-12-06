@@ -12,10 +12,10 @@ import { pret } from '../core/exercises/pret.ts'
 import { parse, plural, typeLabel } from '../core/exercises/plural.ts'
 import { answerOf } from '../core/asked.ts'
 import { formsOf, near, num } from '../core/exercises/num.ts'
-import { words } from '../core/exercises/words.ts'
+import { others, words } from '../core/exercises/words.ts'
 import { pool } from '../core/pool.ts'
 import { around } from '../core/text.ts'
-import { type Cell, LEVELS, type Verb, isLexeme } from '../core/types.ts'
+import { type Cell, LEVELS, type Lexeme, type Verb, isLexeme } from '../core/types.ts'
 import { PERSONS, at, gapForm, modal, persons, verbClass } from '../core/verb.ts'
 import { overview } from '../core/lesson.ts'
 import { empty } from '../core/srs.ts'
@@ -50,7 +50,7 @@ test('пул уровня вложен в следующий; порядок —
 })
 
 test('темы: каждое слово курса (любой части речи) хотя бы в одной, пул темы — в её порядке; буквы и числа тема не трогает', () => {
-  expect(data.themes).toHaveLength(32)
+  expect(data.themes).toHaveLength(33)
   const inThemes = new Set(data.themes.flatMap((t) => t.words))
   expect(data.words.filter((w) => isLexeme(w) && !inThemes.has(w.id))).toEqual([])
   const travel = data.themes.find((t) => t.id === 'transport')!
@@ -227,6 +227,21 @@ test('прилагательное читается тем же путём и в
   const ex = fit.filter((w) => data.example(w.id, 'adj'))
   expect(ex.length / fit.length).toBeGreaterThan(0.9)
   expect(data.example('a:gut', 'adj')).not.toBeNull()
+})
+
+test('союзы и вопросительные слова — тем же путём, входят через «Слова», у каждого пример; варианты — той же части речи', () => {
+  for (const [pos, min] of [['conjunction', 16], ['question', 14]] as const) {
+    const ws = data.words.filter((w) => w.pos === pos)
+    expect(ws.length).toBeGreaterThanOrEqual(min)
+    for (const ex of EXERCISES.filter((e) => e.id !== words.id)) expect(ws.filter(ex.fits)).toEqual([])
+    expect(ws.filter(words.fits)).toEqual(ws)
+    // пример — фраза, где токен привязан к этой записи (tools/examples.py); у вопросительного — сам вопрос
+    for (const w of ws) expect(data.example(w.id, pos), w.id).not.toBeNull()
+  }
+  expect(data.words.find((w) => w.id === 'c:weil')).toMatchObject({ pos: 'conjunction', level: 'A1', ru: 'потому что' })
+  expect(data.words.find((w) => w.id === 'q:wo')).toMatchObject({ pos: 'question', level: 'A1', ru: 'где' })
+  words.use?.(data.words, data.themes)
+  expect(new Set(others(data.words.find((w) => w.id === 'q:wo') as Lexeme, 0).map((x) => x.pos))).toEqual(new Set(['question']))
 })
 
 const courseVerbs = () => data.words.filter((w): w is Verb => w.pos === 'verb')

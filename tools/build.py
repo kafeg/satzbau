@@ -147,19 +147,19 @@ def main():
     for pos, w in words():
         ids.add(w['id'])
         freq[w['id']] = w.get('freq')
-        verb = pos.wikt == 'verb'
+        verb = pos.db_pos() == 'verb'
         if verb:
             verbs |= clozes.verb_forms(w)
         # подсказки правил и фразы для пропуска — у слов курса (у существительных — в ед. ч.)
         if w.get('level') and w.get('number', 'sg') == 'sg':
-            course[w['id']] = (pos.wikt, w)
+            course[w['id']] = (pos.db_pos(), w)
             for name in hints.NAMES:
                 h = hints.hint(w, name, rules, stats, heads)
                 if h:
                     n_hints += 1
                     db.execute('INSERT INTO hints VALUES (?,?,?,?,?)', (w['id'], name, h['rule'], int(h['ok']), h['head']))
         vclass = ' '.join(sorted(verb_class(w['lemma'], w['pres'], w['past'][2], w['pp']))) if verb else None
-        row = [w['id'], pos.wikt, w['lemma'], w.get('sense'), *(cell(pos, w, c) for c in COLUMNS),
+        row = [w['id'], pos.db_pos(), w['lemma'], w.get('sense'), *(cell(pos, w, c) for c in COLUMNS),
                w['ru'], llm(w, 'ru'), w['en'], llm(w, 'en'), w['freq'], w['level'], json.dumps(w.get('skip', {}), ensure_ascii=False),
                0 if verb else None, None, vclass, int(w['lemma'] in past.SPOKEN and bool(w['level'])) if verb else None]
         db.execute(f'INSERT INTO words VALUES ({",".join("?" * len(row))})', row)

@@ -45,6 +45,7 @@ v2 строится с модели данных; v1 заморожена в в�
 | импорт существительных | `.venv/bin/python -I tools/import_nouns.py` — выписки заново, в `words/nouns` только новые записи: существующие и их `decided` не трогает; список — отбор v1 и `tools/nouns_seed.yaml` |
 | импорт глаголов | `.venv/bin/python -I tools/import_verbs.py` — так же сливает; список — отбор v1 и `tools/verbs_seed.yaml`; тесты правил — `tools/test_verbs.py`. Импорт и проверка любой части речи — один конвейер (`tools/lexicon.py`, `tools/checks/words.py`; `docs/data-model.md`, «Конвейер») |
 | импорт прилагательных | `.venv/bin/python -I tools/import_adjs.py` — так же сливает; список — отбор v1 и `tools/adjs_seed.yaml`; форм пока нет |
+| импорт союзов и вопросительных слов | `.venv/bin/python -I tools/import_conjs.py`, `tools/import_questions.py` — так же сливают; списки — `tools/conjs_seed.yaml`, `tools/questions_seed.yaml`; форм нет; после — `import_sentences.py --relink` |
 | основная форма после фраз | `.venv/bin/python -I tools/main_forms.py` — ставит первой основную форму прямо в `words/` по новым фразам, без импорта |
 | темы | `.venv/bin/python -I tools/import_themes.py --force` — перезаписывает `themes/` целиком (ручные правки пропадут); без `--force` при готовых темах выходит с ошибкой и ничего не пишет |
 | фразы | `.venv/bin/python -I tools/import_sentences.py` (`--no-nlp` — только отбор, без разметки; `--relink` — заново привязать токены к словам по готовой разметке, без spaCy: после правок слов и правила привязки) |

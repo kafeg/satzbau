@@ -1,0 +1,26 @@
+# Союзы — нужен только импорту (tools/import_conjs.py), дальше правда — words/conjs.
+# Правило (docs/data-model.md, «Союз и вопросительное слово: список»): каждый союз из первых 5000 лемм по
+# FrequencyWords (запись dewikt conj; oder — particle с тегом conj), который во фразах базы — союз (от 10 токенов
+# CCONJ или SCONJ у spaCy и не меньше половины токенов слова), — в списке. Не проходят по фразам — чаще другая
+# часть речи: wie, so, als, da, um, wo, denn, damit, bis, ohne, seit, während; sobald — 7 токенов. Уровень — по рангу
+# FrequencyWords: до 600 — A1, до 1000 — A2, дальше — B1. Перевод — подсказка значения: в запись идёт то, что знают
+# словари.
+A1:
+  und: и
+  dass: что
+  wenn: если, когда
+  aber: но
+  oder: или
+  ob: ли
+  weil: потому что
+  bevor: прежде чем
+  sondern: а
+A2:
+  nachdem: после того как
+  obwohl: хотя
+  falls: если
+B1:
+  ehe: прежде чем
+  indem: тем что
+  weder: ни
+  solange: пока

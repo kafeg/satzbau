@@ -1,0 +1,24 @@
+- id: c:weder
+  lemma: weder
+  ru: ни…
+  en: neither
+  freq: 2000
+  level: B1
+  decided: {}
+  skip: {}
+- id: c:weil
+  lemma: weil
+  ru: потому что
+  en: because, as
+  freq: 300
+  level: A1
+  decided: {}
+  skip: {}
+- id: c:wenn
+  lemma: wenn
+  ru: если, когда
+  en: when, as soon as
+  freq: 100
+  level: A1
+  decided: {}
+  skip: {}

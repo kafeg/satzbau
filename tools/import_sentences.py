@@ -74,7 +74,7 @@ def part(upos, morph):
     return next((p.key for p in PARTS if p.takes(upos, str(morph))), None)
 
 
-WIKT = {p.key: p.wikt for p in PARTS}
+WIKT = {p.key: p.dump_pos() for p in PARTS}
 PERSONS = srcs.PERSONS
 PRONOUN = {'ich': '1s', 'du': '2s', 'er': '3s', 'es': '3s', 'man': '3s', 'wir': '1p', 'ihr': '2p'}
 
@@ -138,9 +138,7 @@ def select(de, tr, forms, ranks, words):
             r = min((ranks.get(l.lower(), UNKNOWN) for l, _ in cands), default=UNKNOWN)
             hard = max(hard, r)
             for l, pos in cands:
-                key = (l, {v: k for k, v in WIKT.items()}.get(pos, ''))
-                if key in lemma_pos:
-                    hits.add(key)
+                hits |= {(l, k) for k, ps in WIKT.items() if pos in ps and (l, k) in lemma_pos}
         for key in hits:
             per[key].append((hard, len(toks), sid))
         aux = {FORM_AUX[t] for t in toks if t in FORM_AUX}
@@ -216,7 +214,7 @@ def candidates(text, lemma, p, words, forms, index=None, morph='', tr=None):
     hit = words.get((lemma, p)) or words.get((text, p))
     if hit:
         return hit
-    ws = [w for l, lp in forms.get(text, []) if lp == WIKT[p] for w in words.get((l, p), [])]
+    ws = [w for l, lp in forms.get(text, []) if lp in WIKT[p] for w in words.get((l, p), [])]
     return by_form(ws, text, p, words, forms, Morph(str(morph)), tr or {}) if p == 'n' else ws
 
 
@@ -228,7 +226,7 @@ def by_form(ws, text, p, words, forms, morph, tr):
     g = GENDER.get(morph.get('Gender')[0]) if morph.get('Gender') and morph.get('Number') == ['Sing'] else None
     if g:
         return [w for w in ws if g in w.get('gender', [])]
-    if any(lp == WIKT[p] and (l, p) not in words for l, lp in forms.get(text, [])):
+    if any(lp in WIKT[p] and (l, p) not in words for l, lp in forms.get(text, [])):
         return [w for w in ws if text in w.get('plural', []) or any(in_translation(w, tr[x], x) for x in ('ru', 'en') if tr.get(x))]
     return ws
 

@@ -26,8 +26,9 @@ export const LEVELS: Level[] = ['A1', 'A2', 'B1']
 // «Слово»), буква алфавита (letters), клетка правила (cells, docs/app.md, «Карточка и элемент») или ступень чисел
 // (numbers). Различает pos.
 export type Word = Lexeme | Letter | Cell | Num
-export type Lexeme = Noun | Verb | Adj
-export const isLexeme = (w: Word): w is Lexeme => w.pos === 'noun' || w.pos === 'verb' || w.pos === 'adj'
+export type Lexeme = Noun | Verb | Bare
+export const isLexeme = (w: Word): w is Lexeme =>
+  w.pos === 'noun' || w.pos === 'verb' || w.pos === 'adj' || w.pos === 'conjunction' || w.pos === 'question'
 
 export type Noun = {
   id: string
@@ -69,10 +70,11 @@ export type Verb = {
   skip: Record<string, string>
 }
 
-// Прилагательное (docs/data-model.md, «Прилагательное»): лемма и перевод, форм пока нет
-export type Adj = {
+// Слово без форм (docs/data-model.md, «Прилагательное», «Союз и вопросительное слово»): прилагательное (форм пока
+// нет), союз, вопросительное слово — лемма и перевод
+export type Bare = {
   id: string
-  pos: 'adj'
+  pos: 'adj' | 'conjunction' | 'question'
   lemma: string
   ru: string | null
   level: Level

@@ -38,9 +38,9 @@ def full(errors):
             w = words.get(r['id'])
             if not w:
                 continue
-            # клетки части речи (у глагола — лица и Imperativ по отдельности) вместо целых списков
+            # клетки части речи (у глагола — лица Präsens, Präteritum и Imperativ по отдельности) вместо целых списков
             a, b = {**r, **spec.values(r)}, {**w, **spec.values(w)}
-            for k in sorted((set(a) | set(b)) - {'pres', 'imp'}):
+            for k in sorted((set(a) | set(b)) - {'pres', 'past', 'imp'}):
                 if k not in DECISIONS and k not in w['decided'] and a.get(k) != b.get(k):
                     errors[f'import-{name}'].append(f'{r["id"]}: {k} {b.get(k)} ≠ импорт {a.get(k)} и нет в decided')
 

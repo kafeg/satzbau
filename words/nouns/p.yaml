@@ -570,7 +570,7 @@
   gen_sg: [Pickels]
   ru: null
   en: pickaxe, pick-axe
-  freq: 12000
+  freq: 11000
   level: null
   decided: {}
   skip: {}
@@ -581,7 +581,7 @@
   gen_sg: [Pickels]
   ru: null
   en: null
-  freq: 12000
+  freq: 11000
   level: null
   decided: {}
   skip: {}

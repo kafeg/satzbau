@@ -1,0 +1,34 @@
+id: questions
+title: Вопросы и союзы
+order: 33
+words:
+  - q:was
+  - q:wer
+  - q:wie
+  - q:wo
+  - q:wann
+  - q:warum
+  - q:woher
+  - q:wohin
+  - q:welcher
+  - q:wieso
+  - c:und
+  - c:oder
+  - c:aber
+  - c:dass
+  - c:wenn
+  - c:weil
+  - c:ob
+  - c:sondern
+  - c:bevor
+  - q:wovon
+  - q:wozu
+  - c:nachdem
+  - c:obwohl
+  - c:falls
+  - q:wofür
+  - q:womit
+  - c:ehe
+  - c:indem
+  - c:weder
+  - c:solange
