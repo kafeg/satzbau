@@ -626,11 +626,11 @@
   gender: [m]
   plural: [Belege]
   gen_sg: [Beleges, Belegs]
-  ru: доказательство, свидетельство
+  ru: чек, квитанция
   en: record, evidence
   freq: 11000
   level: A1
-  decided: {}
+  decided: {ru: 'тема «Жалоба»: первыми — чек (dewikt [2]) и квитанция (ruwikt); импорт берёт [1] — доказательство'}
   skip: {}
 - id: n:Benachrichtigung
   lemma: Benachrichtigung
@@ -1969,11 +1969,11 @@
   gender: [f]
   plural: [Bürgermeisterinnen]
   gen_sg: [Bürgermeisterin]
-  ru: жена бургомистра
+  ru: мэр (женщина)
   en: mayor
   freq: 12000
   level: A1
-  decided: {}
+  decided: {ru: 'llm:claude-opus-5-5:2026-12-06 — ruwikt даёт только «жена бургомистра»; dewikt — weibliches Oberhaupt einer Stadt, enwikt — mayor (female)'}
   skip: {}
 - id: n:Büro
   lemma: Büro

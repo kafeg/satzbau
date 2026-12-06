@@ -92,11 +92,11 @@
   gender: [f]
   plural: [Pannen]
   gen_sg: [Panne]
-  ru: авария
+  ru: авария в пути
   en: breakdown
   freq: 10000
   level: A1
-  decided: {}
+  decided: {ru: 'ruwikt: авария в пути — поломка в дороге; «авария» одна совпадала с Unfall'}
   skip: {}
 - id: n:Panne:2
   lemma: Panne
@@ -358,11 +358,11 @@
   gender: [f]
   plural: [Personen]
   gen_sg: [Person]
-  ru: лицо, человек
+  ru: человек, личность
   en: person
   freq: 700
   level: A1
-  decided: {}
+  decided: {ru: 'первыми — человек и личность (ruwikt, FreeDict): «лицо» совпадало с Gesicht'}
   skip: {}
 - id: n:Pfand
   lemma: Pfand
@@ -1054,11 +1054,11 @@
   gender: [f]
   plural: [Praxen, Praktiken]
   gen_sg: [Praxis]
-  ru: практика
+  ru: практика, кабинет
   en: practice
   freq: 5000
   level: A1
-  decided: {}
+  decided: {ru: 'тема «Здоровье»: и кабинет врача — dewikt [4]; импорт берёт только [1] — практика'}
   skip: {}
 - id: n:Preis
   lemma: Preis

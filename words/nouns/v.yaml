@@ -36,11 +36,11 @@
   gender: [f]
   plural: [Verabredungen]
   gen_sg: [Verabredung]
-  ru: условие, уговор
+  ru: договорённость, уговор
   en: appointment, date
   freq: 3000
   level: A1
-  decided: {}
+  decided: {ru: 'первым — договорённость (ruwikt); импорт берёт первые — условие, уговор'}
   skip: {}
 - id: n:Veranstaltung
   lemma: Veranstaltung

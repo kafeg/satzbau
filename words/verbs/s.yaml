@@ -429,11 +429,11 @@
   - [scheine, schein]
   - [scheint, scheinet]
   - [scheinen Sie]
-  ru: светить
+  ru: светить, казаться
   en: shine
   freq: 500
   level: A1
-  decided: {}
+  decided: {ru: 'и казаться — dewikt [2], ruwikt, FreeDict; импорт берёт только [1] — светить'}
   skip: {}
 - id: v:scheitern
   lemma: scheitern

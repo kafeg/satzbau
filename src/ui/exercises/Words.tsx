@@ -41,7 +41,7 @@ export const words: View<string, Lexeme> = {
       note: was ? { text: `${first(was)} — это ${de(was)}`, kind: 'answer' } : undefined,
       rule: null,
       // у слова без форм поле примера — его часть речи (tools/examples.py)
-      example: w.pos === 'verb' ? 'pres:3s' : w.pos === 'noun' ? 'sg' : w.pos,
+      example: w.pos === 'verb' ? 'pres:3s' : w.pos === 'noun' ? (w.number === 'pl' ? 'pl' : 'sg') : w.pos,
       mark: w.pos !== 'noun' ? 'v' : w.number === 'pl' ? 'g-pl' : `g-${w.gender[0]}`,
     }
   },

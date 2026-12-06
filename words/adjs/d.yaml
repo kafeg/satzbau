@@ -56,11 +56,11 @@
   skip: {}
 - id: a:digital
   lemma: digital
-  ru: цифровое
+  ru: цифровой
   en: digital
   freq: 8000
   level: A1
-  decided: {}
+  decided: {ru: 'ruwikt: цифровой (без пометы «комп.»); импорт берёт dewikt «цифровое» — средний род'}
   skip: {}
 - id: a:direkt
   lemma: direkt

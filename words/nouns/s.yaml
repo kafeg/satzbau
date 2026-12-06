@@ -366,11 +366,11 @@
   gender: [m]
   plural: [Scheine]
   gen_sg: [Scheins, Scheines]
-  ru: сияние
+  ru: купюра, справка
   en: shine, gleam
   freq: 3000
   level: A1
-  decided: {}
+  decided: {ru: 'тема «Деньги»: первыми — купюра (ruwikt, сокр. от Geldschein) и справка (dewikt [2]); импорт берёт [1] — сияние'}
   skip: {}
 - id: n:Scheinwerfer
   lemma: Scheinwerfer

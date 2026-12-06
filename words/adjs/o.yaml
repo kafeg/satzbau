@@ -24,11 +24,11 @@
   skip: {}
 - id: a:offiziell
   lemma: offiziell
-  ru: должностной, служебный
+  ru: официальный
   en: official, officially
   freq: 2000
   level: A1
-  decided: {}
+  decided: {ru: 'llm:claude-opus-5-5:2026-12-06 — ruwikt даёт «должностной, служебный», enwikt — official'}
   skip: {}
 - id: a:online
   lemma: online

@@ -149,8 +149,9 @@ def main():
         db.execute('INSERT INTO rules VALUES (?,?,?,?,?,?,?)', (r['id'], f, v, hints.text(r),
                    stats[r['id']]['n'], stats[r['id']]['ok'], json.dumps(src, ensure_ascii=False)))
     n_hints = 0
-    # free — слова курса, к которым токены фраз не привязаны (Pos.linked): их ищет во фразе сам поиск примера
-    course, verbs, freq, free = {}, set(), {}, []
+    # free — слова курса, к которым токены фраз не привязаны (Pos.linked): их ищет во фразе сам поиск примера;
+    # shown — все слова курса (пример есть и у Eltern, Leute), course — те, у кого ещё подсказки и фразы для пропуска
+    course, verbs, freq, free, shown = {}, set(), {}, [], {}
     ev = {pos.name: wordcheck.load_evidence(pos.name) for pos in PARTS}
     for pos, w in words():
         ids.add(w['id'])
@@ -158,6 +159,8 @@ def main():
         verb = pos.db_pos() == 'verb'
         if verb:
             verbs |= clozes.verb_forms(w)
+        if w.get('level'):
+            shown[w['id']] = (pos.db_pos(), w)
         # подсказки правил и фразы для пропуска — у слов курса (у существительных — в ед. ч.)
         if w.get('level') and w.get('number', 'sg') == 'sg':
             course[w['id']] = (pos.db_pos(), w)
@@ -190,9 +193,9 @@ def main():
         if s['id'].startswith('t:'):
             tatoeba.append(s)
         # пропуск по полю: каждое слово курса во фразе × строка таблицы clozes.GAPS своей части речи
-        for pos, w in [*{t[4]: course[t[4]] for t in s['tok'] if t[4] in course}.values(), *free]:
+        for pos, w in [*{t[4]: shown[t[4]] for t in s['tok'] if t[4] in shown}.values(), *free]:
             for field, (part, gap) in clozes.GAPS.items():
-                g = gap(w, s, verbs) if part == pos else None
+                g = gap(w, s, verbs) if part == pos and w['id'] in course else None
                 key = (w['id'], field)
                 if g is None:
                     continue
