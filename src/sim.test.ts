@@ -1,6 +1,7 @@
-// Прогон ученика на 120 дней по настоящей базе и ядру урока (сначала `npm run data`). Проверяет подачи,
-// урок, повторы и перенос журнала у всех упражнений реестра; и что глаголы в базе не меняют
-// уроки упражнений на существительные.
+// Прогон ученика на 120 дней по настоящей базе и ядру урока (сначала `npm run data`). Ученик идёт по курсу, как в
+// приложении: новое — только из открытых модулей. Прогоны по уровню и темам проверяют подачи, урок, повторы и перенос
+// журнала у всех упражнений реестра, пока курс открывает не все; и что глаголы в базе не меняют уроки упражнений на
+// существительные.
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import initSqlJs, { type Database } from 'sql.js'
@@ -20,9 +21,10 @@ import { right as plRight, typesFor, plural as plEx } from './core/exercises/plu
 import { words as wordsEx } from './core/exercises/words.ts'
 import { type Card, type Question, type Step, arrange, build, fieldOf, freshToday, overview, questions, results, steps, varyOf } from './core/lesson.ts'
 import { pool } from './core/pool.ts'
+import { current as moduleOf, upTo } from './core/course.ts'
 import { answer, cards as lessonCards, count, current, done, next, start } from './core/run.ts'
 import { type Memory, apply, dueIn, empty, init, replay } from './core/srs.ts'
-import { type Answer, type How, type Level, type Theme, askOf, texted } from './core/types.ts'
+import { type Answer, type How, type Theme, type Word, askOf, texted } from './core/types.ts'
 import { type Person, at, formsOf } from './core/verb.ts'
 import { type Data, open } from './store/db.ts'
 import { parse } from './store/transfer.ts'
@@ -71,8 +73,32 @@ function reply({ card: c, q }: Question, ok: boolean, how: How): unknown {
   throw new Error(`нет ответа для ${c.ex.id}`)
 }
 
-// set — настройки занятия, как их передаёт приложение; topic — выбранная тема в день d (нет — все темы)
-function simulate(data: Data, exercises: AnyExercise[] = EXERCISES, set: Pick<Prefs, 'perDay' | 'size' | 'vary' | 'write' | 'speak'> = DEFAULTS, topic: (d: number) => Theme | undefined = () => undefined) {
+// что учим в день d: пул, открытые упражнения и подпись дня. Журнал — всё, что ученик ответил до этого дня
+type Plan = (d: number, journal: Answer[]) => { words: Word[]; open: (ex: AnyExercise) => boolean; label: string }
+
+// по уровню (A2 с 75-го дня) и теме (нет — все темы), всё открыто: так у прогона есть все упражнения реестра
+const byLevel =
+  (data: Data, topic: (d: number) => Theme | undefined = () => undefined): Plan =>
+  (d) => {
+    const level = d < 75 ? 'A1' : 'A2'
+    return { words: pool(data.words, level, topic(d)), open: () => true, label: level }
+  }
+
+// по курсу, как в приложении (App): пул — элементы модулей 1…n, открыты упражнения из opens. Ученик берёт следующий
+// модуль, когда начал все элементы текущего
+function byCourse(data: Data): Plan {
+  const byId = new Map(data.words.map((w) => [w.id, w]))
+  let n = 1
+  return (_, journal) => {
+    const begun = new Set(journal.map((a) => a.word))
+    if (n < data.modules.length && moduleOf(data.modules, n)!.items.every((id) => begun.has(id))) n++
+    const { items, opens } = upTo(data.modules, n)
+    return { words: items.flatMap((id) => byId.get(id) ?? []), open: (ex) => opens.has(ex.id), label: `М${n}` }
+  }
+}
+
+// set — настройки занятия, как их передаёт приложение
+function simulate(data: Data, exercises: AnyExercise[] = EXERCISES, set: Pick<Prefs, 'perDay' | 'size' | 'vary' | 'write' | 'speak'> = DEFAULTS, plan: Plan = byLevel(data)) {
   // детерминированная случайность
   let seed = 42
   const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2 ** 31) / 2 ** 31)
@@ -110,22 +136,22 @@ function simulate(data: Data, exercises: AnyExercise[] = EXERCISES, set: Pick<Pr
   const journal: Answer[] = []
   const issues: string[] = []
   const days: Record<string, unknown>[] = []
-  let level: Level = 'A1'
 
   for (let d = 0; d < DAYS; d++) {
     const day0 = T0 + d * DAY + 19 * 3600_000
     const skip = (d >= 60 && d <= 66) || rnd() < 0.1
-    if (d === 75) level = 'A2'
-    const words = pool(data.words, level, topic(d))
-    const ov0 = overview(words, data.words, exercises, mem, day0, set.perDay)
-    const row: Record<string, number | string | boolean> = { d, level, skip, due: ov0.due.length, fresh: freshToday(ov0), lessons: 0, cards: 0, ok: 0, word: 0, phrase: 0, board: 0, ru: 0, listen: 0, intro: 0, 'ru+write': 0, 'ru+speak': 0, 'word+write': 0, 'phrase+write': 0, 'word+speak': 0, 'phrase+speak': 0, boardSteps: 0, retries: 0, extra: 0 }
+    const { words, open: isOpen, label } = plan(d, journal)
+    const ov0 = overview(words, data.words, exercises, mem, day0, set.perDay, gate, isOpen)
+    const row: Record<string, number | string | boolean> = { d, plan: label, skip, due: ov0.due.length, fresh: freshToday(ov0), lessons: 0, cards: 0, ok: 0, word: 0, phrase: 0, board: 0, ru: 0, listen: 0, intro: 0, 'ru+write': 0, 'ru+speak': 0, 'word+write': 0, 'phrase+write': 0, 'word+speak': 0, 'phrase+speak': 0, boardSteps: 0, retries: 0, extra: 0 }
     if (!skip) {
       let t = day0
       for (let k = 0; k < 8; k++) {
-        const only = k === 0 && d % 5 === 0 ? 'gender' : k === 0 && d % 5 === 2 ? 'conj' : undefined
+        // урок одного упражнения — только открытого (закрытое на главной без кнопки)
+        const one = k === 0 && d % 5 === 0 ? 'gender' : k === 0 && d % 5 === 2 ? 'conj' : undefined
+        const only = exercises.find((e) => e.id === one && isOpen(e))?.id
         const exs = only ? exercises.filter((e) => e.id === only) : exercises
         if (exs.length === 0) break
-        const ov = overview(words, data.words, exs, mem, t, set.perDay, gate)
+        const ov = overview(words, data.words, exs, mem, t, set.perDay, gate, isOpen)
         let extra = 0
         let cards = build(ov, set.size, rnd)
         if (cards.length === 0 && ov.fresh.length > 0 && rnd() < 0.3 && (row.extra as number) === 0) {
@@ -201,7 +227,7 @@ function simulate(data: Data, exercises: AnyExercise[] = EXERCISES, set: Pick<Pr
         t += 60_000
       }
     }
-    const end = overview(words, data.words, exercises, mem, day0 + 4 * 3600_000, set.perDay)
+    const end = overview(words, data.words, exercises, mem, day0 + 4 * 3600_000, set.perDay, gate, isOpen)
     Object.assign(row, { learned: end.words.learned, learning: end.words.learning, untouched: end.words.untouched, dueLeft: end.due.length })
     days.push(row)
   }
@@ -212,7 +238,30 @@ function simulate(data: Data, exercises: AnyExercise[] = EXERCISES, set: Pick<Pr
 let SQL: Awaited<ReturnType<typeof initSqlJs>>
 const base = (): Database => new SQL.Database(gunzipSync(readFileSync('build/satzbau.sqlite.gz')))
 
-test('ученик 120 дней', async () => {
+test('ученик 120 дней по курсу: новое — только из открытых модулей, упражнения — только открытые, повторы идут', async () => {
+  await init()
+  SQL ??= await initSqlJs()
+  const data = open(base())
+  const { journal, issues, days } = simulate(data, EXERCISES, DEFAULTS, byCourse(data))
+  expect(issues).toEqual([])
+  const all = upTo(data.modules, data.modules.length)
+  // все открытые упражнения в ходу, закрытых нет; все элементы курса начаты, других нет
+  expect(new Set(journal.map((a) => a.ex))).toEqual(all.opens)
+  expect(new Set(journal.map((a) => a.word))).toEqual(new Set(all.items))
+  // модуль n + 1 начинается, только когда начаты все элементы модуля n
+  const first = new Map<string, number>()
+  for (const a of journal) if (!first.has(a.word)) first.set(a.word, a.t)
+  for (const [i, m] of data.modules.slice(1).entries()) {
+    const done = Math.max(...data.modules[i]!.items.map((id) => first.get(id)!))
+    expect(Math.min(...m.items.map((id) => first.get(id)!)), m.id).toBeGreaterThan(done)
+  }
+  // курс пройден — повторы идут дальше: в последние 30 дней уроки есть, новых нет
+  const late = days.filter((r) => (r.d as number) >= DAYS - 30)
+  expect(late.reduce((k, r) => k + (r.cards as number), 0)).toBeGreaterThan(0)
+  expect(late.every((r) => r.fresh === 0)).toBe(true)
+}, 600_000)
+
+test('ученик 120 дней по уровню: все упражнения реестра', async () => {
   await init()
   SQL = await initSqlJs()
   const data = open(base())
@@ -308,7 +357,7 @@ test('смена темы: просроченные карточки прошл�
   const data = open(base())
   const [x, y] = [...data.themes].sort((p, q) => q.words.length - p.words.length)
   const SWITCH = 40
-  const { journal } = simulate(data, EXERCISES, DEFAULTS, (d) => (d < SWITCH ? x : y))
+  const { journal } = simulate(data, EXERCISES, DEFAULTS, byLevel(data, (d) => (d < SWITCH ? x : y)))
   const T = new Date(2026, 6, 1).getTime() + SWITCH * DAY
   const onlyX = new Set(x!.words.filter((id) => !y!.words.includes(id)))
   const startedX = new Set(journal.filter((a) => a.t < T && onlyX.has(a.word)).map((a) => a.word))
