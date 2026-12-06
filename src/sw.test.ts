@@ -50,7 +50,7 @@ const v7 = { [`${SCOPE}index.html`]: '<v7>', [`${SCOPE}build/db.gz`]: 'база'
 test('поставленная версия: страница — index.html, ресурсы и ссылка на базу — сами файлы, без сети', async () => {
   const get = worker({ 'satzbau-meta': current, 'satzbau-0.2.7': v7 }, () => null)
   expect(await get(SCOPE, { mode: 'navigate' })).toBe('<v7>')
-  expect(await get(`${SCOPE}?x=1#probe`, { mode: 'navigate' })).toBe('<v7>')
+  expect(await get(`${SCOPE}?x=1#top`, { mode: 'navigate' })).toBe('<v7>')
   expect(await get(`${SCOPE}build/db.gz`, { mode: 'navigate' })).toBe('база')
   expect(await get(`${SCOPE}assets/a.js?v=1`)).toBe('a7')
 })

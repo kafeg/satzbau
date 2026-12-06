@@ -16,7 +16,6 @@ import { Lesson } from './Lesson.tsx'
 import { Loading } from './Loading.tsx'
 import { TabBar } from './Nav.tsx'
 import { Pick } from './Pick.tsx'
-import { Probe } from './Probe.tsx'
 import { prefs, setPref, usePrefs } from './prefs.ts'
 import { Progress } from './Progress.tsx'
 import { Result } from './Result.tsx'
@@ -28,16 +27,15 @@ import { due, useUpdate } from './update.ts'
 const heardOnly = (ex: AnyExercise) => ex.hows.every((h) => askOf(h) === 'intro' || askOf(h) === 'listen')
 
 // only — урок одного упражнения; без него — все вперемешку
-type Screen = { k: 'home' } | { k: 'pick' } | { k: 'progress' } | { k: 'settings' } | { k: 'probe' } | { k: 'lesson'; lesson: L; only?: string } | { k: 'result'; lesson: L; only?: string }
+type Screen = { k: 'home' } | { k: 'pick' } | { k: 'progress' } | { k: 'settings' } | { k: 'lesson'; lesson: L; only?: string } | { k: 'result'; lesson: L; only?: string }
 
 export function App() {
   const [data, setData] = useState<Data | null>(null)
   const [error, setError] = useState<string | null>(null)
   // сколько базы скачано при первой загрузке (экран Loading)
   const [loaded, setLoaded] = useState<{ got: number; total: number | null }>({ got: 0, total: null })
-  // #probe — проверка голоса (временно): так её можно открыть и ссылкой в Safari
   // at — когда открыт экран: «сейчас» для «пора повторить», пересчитывается при каждом переходе (рендер часы не трогает)
-  const [{ screen, at }, setView] = useState<{ screen: Screen; at: number }>(() => ({ screen: location.hash === '#probe' ? { k: 'probe' } : { k: 'home' }, at: Date.now() }))
+  const [{ screen, at }, setView] = useState<{ screen: Screen; at: number }>(() => ({ screen: { k: 'home' }, at: Date.now() }))
   const setScreen = useCallback((s: Screen) => setView({ screen: s, at: Date.now() }), [])
   const [answers, setAnswers] = useState<Answer[]>([])
   const [mem, setMem] = useState<Memory | null>(null)
@@ -203,7 +201,6 @@ export function App() {
   const tab = screen.k === 'progress' || screen.k === 'settings' ? screen.k : 'learn'
   const tabs = <TabBar tab={tab} dot={fresh} onTab={(t) => setScreen({ k: t === 'learn' ? 'home' : t })} />
 
-  if (screen.k === 'probe') return <Probe letters={all.filter((w) => w.pos === 'letter')} onBack={() => setScreen({ k: 'settings' })} />
 
   if (screen.k === 'progress')
     return (
@@ -227,7 +224,6 @@ export function App() {
           onExport={() => download(answers)}
           onImport={(f) => void restore(f)}
           onReset={() => void reset()}
-          onProbe={() => setScreen({ k: 'probe' })}
           onBack={() => setScreen({ k: 'home' })}
         />
         {tabs}

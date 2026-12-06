@@ -49,8 +49,7 @@ const OWNERS: [string, RegExp, (f: string) => boolean][] = [
   ['Cache API и service worker — только store/offline.ts', /\b(caches|serviceWorker)\b/, (f) => f === 'src/store/offline.ts'],
   ['сеть (fetch) — только store/', /\bfetch\(/, (f) => f.startsWith('src/store/')],
   ['озвучка (speechSynthesis) — только ui/speech.ts', /\bspeechSynthesis\b|\bSpeechSynthesisUtterance\b/, (f) => f === 'src/ui/speech.ts'],
-  // Probe.tsx — временная страница проверки голоса (docs/app.md, «Проверка голоса»)
-  ['распознавание речи и микрофон — только ui/listen.ts', /SpeechRecognition|getUserMedia/, (f) => f === 'src/ui/listen.ts' || f === 'src/ui/Probe.tsx'],
+  ['распознавание речи и микрофон — только ui/listen.ts', /SpeechRecognition|getUserMedia/, (f) => f === 'src/ui/listen.ts'],
 ]
 
 test.each(OWNERS)('%s', (_, re, ok) => {

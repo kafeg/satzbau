@@ -28,7 +28,6 @@ type Props = {
   onExport: () => void
   onImport: (f: File) => void
   onReset: () => void
-  onProbe: () => void
   onBack: () => void
 }
 
@@ -125,7 +124,7 @@ function Lesson({ p }: { p: Prefs }) {
   )
 }
 
-function Sound({ p, onProbe }: { p: Prefs; onProbe: () => void }) {
+function Sound({ p }: { p: Prefs }) {
   const de = useVoices()
   const now = current()
   return (
@@ -155,7 +154,6 @@ function Sound({ p, onProbe }: { p: Prefs; onProbe: () => void }) {
           </span>
         </label>
       )}
-      <Go t="Проверить голос" s="озвучка и распознавание на этом устройстве" onClick={onProbe} />
     </Group>
   )
 }
@@ -287,7 +285,7 @@ export function Settings(props: Props) {
       <div className="cols">
         <div>
           <Lesson p={p} />
-          <Sound p={p} onProbe={props.onProbe} />
+          <Sound p={p} />
           <Look p={p} />
         </div>
         <div>
