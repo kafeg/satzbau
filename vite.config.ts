@@ -51,7 +51,8 @@ export default defineConfig(({ command }) => {
     test: {
       projects: [
         { extends: true, test: { name: 'fast', exclude: [...configDefaults.exclude, ...SLOW] } },
-        { extends: true, test: { name: 'slow', include: SLOW } },
+        // настоящая база и параллельно прогон ученика: на CI тест обзора по всей базе идёт дольше 5 с по умолчанию
+        { extends: true, test: { name: 'slow', include: SLOW, testTimeout: 60_000 } },
       ],
     },
   }
