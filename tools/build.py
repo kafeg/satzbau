@@ -6,6 +6,7 @@
 Нужен только PyYAML: источники из data/raw не читаются, поэтому скрипт работает и в CI.
 """
 import glob, gzip, json, os, re, shutil, sqlite3, sys
+from urllib.parse import urlparse
 
 import yaml
 
@@ -84,16 +85,20 @@ def section_title(at):
 NAMES = {'dewikt': 'немецкий Викисловарь', 'enwikt': 'английский Викисловарь', 'ruwikt': 'русский Викисловарь',
          'freedict': 'FreeDict', 'freq': 'FrequencyWords', 'tatoeba': 'Tatoeba',
          'ltdict': 'LanguageTool german-pos-dict (Morphy, korrekturen.de)'}
+HOSTS = {'wikipedia': 'Википедия', 'wikibooks': 'Викиучебник', 'wiktionary': 'Викисловарь'}
 
 
 def attribution():
-    """«немецкий Викисловарь, … (CC BY-SA); Tatoeba (CC BY 2.0 FR)» — по sources.lock."""
+    """«немецкий Викисловарь, … (CC BY-SA); Tatoeba (CC BY 2.0 FR)» — по sources.lock и rules/sources.yaml."""
     lock = json.load(open(os.path.join(ROOT, 'sources.lock'), encoding='utf-8'))
-    by = {}
-    for k, v in lock.items():
-        name = NAMES[k.split('_')[0]]
-        if name not in by.setdefault(v['license'], []):
-            by[v['license']].append(name)
+    rules = yaml.safe_load(open(os.path.join(ROOT, 'rules', 'sources.yaml'), encoding='utf-8'))
+    pairs = [(NAMES[k.split('_')[0]], v['license']) for k, v in lock.items()]
+    pairs += [(HOSTS[urlparse(v['url']).hostname.split('.')[1]], v['license']) for v in rules.values()]
+    by, seen = {}, set()
+    for name, lic in pairs:
+        if name not in seen and not any(name in n for n in seen):
+            seen.add(name)
+            by.setdefault(lic, []).append(name)
     return '; '.join(f'{", ".join(ns)} ({lic})' for lic, ns in by.items())
 
 
