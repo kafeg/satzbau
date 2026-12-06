@@ -35,7 +35,7 @@
     - {src: de-wp-genus, at: Deklinationsklasse, find: "''-schaft''<sup>''(f)''</sup>"}
 
 - id: suffix-in
-  when: {suffix: in}
+  when: {suffix: in, plural: innen}   # женская форма слова-лица (Lehrer → Lehrerin), а не Bein, Termin
   then: {gender: f}
   sources:
     - {src: en-wp-gender, at: Noun forms, find: "''-in,''"}
@@ -50,7 +50,7 @@
     - {src: de-wp-genus, at: Genus von Objekten ohne natürliches Geschlecht, find: "auf ''-ung'' und auf ''-ei''"}
 
 - id: ending-e
-  when: {suffix: e}
+  when: {suffix: e, not: [ee]}        # безударное -e; Kaffee, Tee, See — другое окончание
   then: {gender: f}
   sources:
     - {src: en-wp-gender, at: Noun forms, find: "90% of nouns in ''-e''"}

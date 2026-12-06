@@ -84,6 +84,11 @@ class Guard(unittest.TestCase):
             rule(rules, 'suffix-in')['when']['list'] = ['Bein']
         self.assertIn('rule-schema', run(m))
 
+    def test_suffix_refinement_needs_a_suffix(self):
+        def m(rules, stats, sources):
+            rule(rules, 'weekdays')['when']['not'] = ['ee']
+        self.assertIn('rule-schema', run(m))
+
     def test_gender_condition_on_a_gender_rule(self):
         def m(rules, stats, sources):
             rule(rules, 'suffix-ung')['when']['gender'] = ['f']
@@ -129,12 +134,18 @@ class Guard(unittest.TestCase):
 
 
 class Choice(unittest.TestCase):
-    def hint(self, lemma, gender, compound=None):
+    def hint(self, lemma, gender, compound=None, plural=()):
         rules, stats, heads, _ = REAL
-        return hints.hint({'lemma': lemma, 'gender': [gender], 'compound': compound}, 'gender', rules, stats, heads)
+        return hints.hint({'lemma': lemma, 'gender': [gender], 'compound': compound, 'plural': list(plural)}, 'gender', rules, stats, heads)
 
     def test_suffix(self):
         self.assertEqual(self.hint('Zeitung', 'f'), {'rule': 'suffix-ung', 'ok': True, 'head': None})
+
+    def test_suffix_is_the_suffix(self):
+        # -in — женская форма слова-лица (мн. ч. -innen); Bein, Termin — не исключения из -in. -e — не -ee: Kaffee
+        self.assertEqual(self.hint('Lehrerin', 'f', plural=['Lehrerinnen']), {'rule': 'suffix-in', 'ok': True, 'head': None})
+        self.assertNotEqual((self.hint('Termin', 'm', plural=['Termine']) or {}).get('rule'), 'suffix-in')
+        self.assertNotEqual((self.hint('Kaffee', 'm', plural=['Kaffees']) or {}).get('rule'), 'ending-e')
 
     def test_compound_beats_ending(self):
         # Kinderzimmer кончается на -er (обычно der), но это das Zimmer

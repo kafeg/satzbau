@@ -29,8 +29,10 @@ def check_rules(words, errors, warnings):
         f, v = next(iter(then.items()), (None, None))
         when = r.get('when', {})
         main, extra = set(when) & WHEN, set(when) - WHEN
-        if extra - {'gender', 'stem', 'umlaut', *hints.PERF_WHEN} or len(main) > 1 or not when or ('gender' in when and ('head' in main or f == 'gender')):
+        if extra - {'gender', 'stem', 'umlaut', *hints.PERF_WHEN, *hints.SUFFIX_WHEN} or len(main) > 1 or not when or ('gender' in when and ('head' in main or f == 'gender')):
             errors['rule-schema'].append(f'{rid}: условие {when} — одно из {sorted(WHEN)}; gender — само или с suffix/list, не для рода')
+        elif set(when) & hints.SUFFIX_WHEN and 'suffix' not in when:
+            errors['rule-schema'].append(f'{rid}: plural и not — только вместе с suffix')
         elif 'gender' in when and (not isinstance(when['gender'], list) or not when['gender'] or set(when['gender']) - set(hints.ARTICLE)):
             errors['rule-schema'].append(f'{rid}: gender {when["gender"]} — непустой список из {sorted(hints.ARTICLE)}')
         if len(then) != 1 or f not in hints.FIELDS or v not in hints.FIELDS[f]:

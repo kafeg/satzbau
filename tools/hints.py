@@ -287,8 +287,13 @@ def share(stats, rid):
     return s['ok'] / s['n'] if s['n'] else 0
 
 
+# уточнения к suffix (docs/rules.md): plural — форма мн. ч. кончается так (-in → -innen: Lehrerin, а не Bein), not — эти
+# окончания не в счёт (-e, но не -ee: Kaffee)
+SUFFIX_WHEN = {'plural', 'not'}
+
+
 def applies(rule, word, name=None):
-    """word — lemma и gender. Условие gender (род слова из списка) — само или добавка к suffix или list;
+    """word — lemma, gender и plural. Условие gender (род слова из списка) — само или добавка к suffix или list;
     person — правило о лице подсказки name (pres:2s); past — окончание Präteritum лица (past:2s); imp — Imperativ лица (imp:du), umlaut — у du Präsens умлаут, которого нет у ich."""
     w, lemma = rule['when'], word['lemma']
     if 'perf' in w:
@@ -308,7 +313,9 @@ def applies(rule, word, name=None):
     if 'gender' in w and TRUTH['gender'](word) not in w['gender']:
         return False
     if 'suffix' in w:
-        return lemma.lower().endswith(w['suffix']) and len(lemma) > len(w['suffix']) + 1
+        low = lemma.lower()
+        return (low.endswith(w['suffix']) and len(lemma) > len(w['suffix']) + 1 and not low.endswith(tuple(w.get('not', ())))
+                and ('plural' not in w or any(x.endswith(w['plural']) for x in word.get('plural', []))))
     if 'list' in w:
         return lemma in w['list']
     return 'gender' in w and 'head' not in w
