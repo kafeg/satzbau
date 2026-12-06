@@ -130,7 +130,8 @@ def annotate(items, words, forms):
             if t.is_space:
                 continue
             p = part(t.pos_, t.morph)
-            if a <= t.idx < b:
+            # диапазон слова из Викисловаря бывает с точкой («Maus.»): знак не слово
+            if a <= t.idx < b and not t.is_punct:
                 ref, hit = wid, True
             else:
                 # перевод здесь от LLM, а привязка верит только переводу людей — его нет

@@ -41,6 +41,8 @@ def check_sentence(s, ids, prefix, de_by, seen, errors):
     for t in s.get('tok', []):
         if t[4] not in (None, '?') and t[4] not in ids:
             errors['sentence-ref'].append(f'{sid}: {t[0]} → {t[4]}')
+        if t[2] == 'PUNCT' and t[4] is not None:
+            errors['sentence-ref'].append(f'{sid}: знак «{t[0]}» привязан к {t[4]}')
 
 
 GENDER = {'Masc': 'm', 'Fem': 'f', 'Neut': 'n'}
