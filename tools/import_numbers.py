@@ -4,12 +4,12 @@
 
   python3 -I tools/import_numbers.py
 
-Пишет evidence/numbers.jsonl: слово и первая глосса, как в источнике. По ней tools/nums.py проверяет правило сборки
+Пишет evidence/numbers.jsonl: слово и первая глосса, как в источнике. По ней tools/lib/nums.py проверяет правило сборки
 (соседи в глоссе — числа на единицу меньше и больше). Нужны data/raw (tools/fetch.py).
 """
 import json, os, sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lib'))
 import lexicon, srcs  # noqa: E402
 
 OUT = os.path.join(srcs.ROOT, 'evidence', 'numbers.jsonl')

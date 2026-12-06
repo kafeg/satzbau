@@ -92,7 +92,7 @@ export const conj: View<A, Verb> = {
       forms: personsTable({ ps, got, ok: (a) => right(w, a), text: (x) => full(w, x, shown(w, x, got)), show: (x) => <Form w={w} p={x} f={shown(w, x, got)} /> }),
       note: note(w, got, phrase?.word?.text),
       label: label(w),
-      // у неправильного правила окончаний нет: подсказки в базе тоже нет (tools/hints.py)
+      // у неправильного правила окончаний нет: подсказки в базе тоже нет (tools/lib/hints.py)
       rule: { own: <Form w={w} p={p} f={main(w, p)} />, part: () => null, why: '' },
       example: `pres:${p}`,
       mark: 'v',

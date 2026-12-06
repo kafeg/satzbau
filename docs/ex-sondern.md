@@ -3,7 +3,7 @@
 Шестое упражнение на клетки правила (`docs/app.md`, «Карточка и элемент»), раздел «Фразы»: знакомство с клеткой, потом
 фраза, где пропуск — союз после запятой («Das ist kein Schwein, ___ ein Affe.»), и две кнопки: aber, sondern. Код:
 `src/core/exercises/sondern.ts` (общее — `src/core/cell.ts`), экран — `src/ui/exercises/Sondern.tsx` (общее —
-`src/ui/answer/Cell.tsx`), данные — `cells/sondern.yaml` и `tools/cells_sondern.py` (общий отбор — `tools/cells.py`).
+`src/ui/answer/Cell.tsx`), данные — `cells/sondern.yaml` и `tools/lib/cells_sondern.py` (общий отбор — `tools/lib/cells.py`).
 `id`: `sondern`.
 
 ## Что спрашиваем
@@ -22,12 +22,12 @@ negierten Satzteil) и en.wiktionary «sondern» (with a negative in the precedi
 `tools/check_sources.py`. Доля правила на разметке фраз — 287 из 288: sondern после отрицания, без отрицания — aber;
 слабее 75 % — ошибка `verify.py`.
 
-## Какие фразы годятся (`tools/cells_sondern.py`)
+## Какие фразы годятся (`tools/lib/cells_sondern.py`)
 - союз — токен CCONJ (aber-частица «Das ist aber schön» — ADV, не берём), прямо после запятой;
 - sondern — с отрицанием раньше во фразе; решающее — от отрицания до запятой («kein Land»), у отрицания последним —
   вся часть до запятой («Existiere nicht»);
 - aber — без отрицания раньше во фразе; решающее — часть фразы до запятой;
-- общее (`tools/cells.py`): перевод есть, до 10 слов, все существительные и глаголы привязаны к словам курса. aber и
+- общее (`tools/lib/cells.py`): перевод есть, до 10 слов, все существительные и глаголы привязаны к словам курса. aber и
   sondern — сами слова курса (`docs/data-model.md`, «Союз и вопросительное слово»): клетка появляется, когда союз
   прошёл «Слова» и три её фразы — из пройденных слов (`READY`).
 

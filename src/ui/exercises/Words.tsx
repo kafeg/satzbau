@@ -40,7 +40,7 @@ export const words: View<string, Lexeme> = {
       // чьё значение нажато: «стул — это der Stuhl»
       note: was ? { text: `${first(was)} — это ${de(was)}`, kind: 'answer' } : undefined,
       rule: null,
-      // у слова без форм поле примера — его часть речи (tools/examples.py)
+      // у слова без форм поле примера — его часть речи (tools/lib/examples.py)
       example: w.pos === 'verb' ? 'pres:3s' : w.pos === 'noun' ? (w.number === 'pl' ? 'pl' : 'sg') : w.pos,
       mark: w.pos !== 'noun' ? 'v' : w.number === 'pl' ? 'g-pl' : `g-${w.gender[0]}`,
     }

@@ -29,10 +29,11 @@ jobs:
       - run: pip install 'PyYAML>=6' 'ruff==0.17.6' 'pyright==1.1.414'
       - run: ruff check
       - run: pyright
+      - run: python -I tools/tests/test_arch.py
       - run: python -I tools/verify.py
-      - run: python -I tools/test_rules.py
-      - run: python -I tools/test_clozes.py
-      - run: python -I tools/test_verbs.py
+      - run: python -I tools/tests/test_rules.py
+      - run: python -I tools/tests/test_clozes.py
+      - run: python -I tools/tests/test_verbs.py
       - run: python -I tools/build.py
       - uses: actions/setup-node@v5
         with:

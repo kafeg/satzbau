@@ -37,7 +37,7 @@ export const TYPES: Pl[] = [
 
 export const SINGULAR: Pl = { uml: false, end: null }
 
-// тип коротко, как на кнопке и в правилах (tools/hints.py): «-e», «¨-e», «-(e)n», «—», «¨»
+// тип коротко, как на кнопке и в правилах (tools/lib/hints.py): «-e», «¨-e», «-(e)n», «—», «¨»
 export function typeLabel(p: Pl): string {
   if (p.end === null) return NO_PLURAL
   return p.uml && p.end === '' ? '¨' : `${p.uml ? '¨' : ''}${LABEL[p.end]}`
@@ -72,7 +72,7 @@ export function parse(lemma: string, form: string): Parse | null {
   return null
 }
 
-// формы, тип которых засчитывается: во фразе с пропуском — только форма пропуска plural[0] (tools/clozes.py), иначе любая
+// формы, тип которых засчитывается: во фразе с пропуском — только форма пропуска plural[0] (tools/lib/clozes.py), иначе любая
 export const counted = (w: Noun, how: How) => (askOf(how) === 'phrase' ? w.plural.slice(0, 1) : w.plural)
 
 // написанное — ответ: совпало с формой слова — эта форма и её тип; иначе — как написано. Голосом артикль можно сказать:

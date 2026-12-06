@@ -1,4 +1,4 @@
-# Обороты — нужен только импорту (tools/import_formulas.py), дальше правда — words/formulas.
+# Обороты — нужен только импорту (tools/import_words.py formulas), дальше правда — words/formulas.
 # Правило (docs/data-model.md, «Оборот: список»): приветствия и прощания — записи dewikt в категории «Grußformel
 # (Deutsch)», которые встречаются в немецких фразах Tatoeba от 20 раз (порог — разрыв: tschüss 27, дальше Glück auf
 # 11) и у которых нет записи другой части речи (Freundschaft — существительное, willkommen — прилагательное: счёт не о

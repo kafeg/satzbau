@@ -58,7 +58,7 @@ export type Verb = {
   sep: boolean
   // Imperativ: du, ihr, Sie
   imp: string[][]
-  // учим возвратное значение: sich freuen (вывод сборки по фразам, tools/verb_facts.py)
+  // учим возвратное значение: sich freuen (вывод сборки по фразам, tools/lib/verb_facts.py)
   refl: boolean
   // лица, о которых спрашиваем, у безличных (es regnet: только 3s); null — все лица с формой (вывод сборки)
   asked: string[] | null
@@ -82,7 +82,7 @@ export type Bare = {
   skip: Record<string, string>
 }
 
-// Слово курса, где звук буквы на месте (tools/letters.py): буквы — lemma[at, at + len); g — цвет рода, у глагола null
+// Слово курса, где звук буквы на месте (tools/lib/letters.py): буквы — lemma[at, at + len); g — цвет рода, у глагола null
 export type Spot = { id: string; de: string; g: Gender | 'pl' | null; ru: string; at: number; len: number }
 
 // Буква или сочетание алфавита (docs/ex-alphabet.md): lemma — как пишется строчными (b, sch). Буква — с названием
@@ -113,7 +113,7 @@ export type Letter = {
   skip: Record<string, string>
 }
 
-// Фраза клетки правила (tools/cells.py): пропуск и решающее — [начало, длина] в тексте; words — слова курса во фразе;
+// Фраза клетки правила (tools/lib/cells.py): пропуск и решающее — [начало, длина] в тексте; words — слова курса во фразе;
 // buttons — кнопки этой фразы (Nominativ, Akkusativ: der, den; формы по роду: mein, meine), null — кнопки правила (nicht,
 // kein); right — верная кнопка этой фразы (окончание прилагательного, форма по роду), null — по клетке; why — вариант
 // правила

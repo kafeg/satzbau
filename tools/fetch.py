@@ -35,7 +35,7 @@ SOURCES = {
         url='https://raw.githubusercontent.com/languagetool-org/german-pos-dict/a0d7adc94c13c0532e087b839159452663f7ea93/'
             'src/main/resources/org/languagetool/resource/de/german.dict',
         file='ltdict-german.dict', license='CC BY-SA 4.0',
-        gives='словарь форм LanguageTool (Morphy, korrekturen.de): лицо, число, время; читает tools/morfologik.py'),
+        gives='словарь форм LanguageTool (Morphy, korrekturen.de): лицо, число, время; читает tools/lib/morfologik.py'),
     'ltdict_info': dict(
         url='https://raw.githubusercontent.com/languagetool-org/german-pos-dict/a0d7adc94c13c0532e087b839159452663f7ea93/'
             'src/main/resources/org/languagetool/resource/de/german.info',

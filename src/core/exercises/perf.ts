@@ -45,7 +45,7 @@ export function counter(form: string): { aux: Aux; other: string } | null {
 }
 
 // без фразы верен любой aux и любой Partizip II из данных (fahren: ist и hat); во фразе — основной: фраза для пропуска
-// отобрана с ним (tools/clozes.py, perf_gap)
+// отобрана с ним (tools/lib/clozes.py, perf_gap)
 export function right(w: Verb, a: Perf, how: How): boolean {
   if (a.aux === null && a.pp === null) return false
   const auxOk = a.aux === null || (phrased(how) ? a.aux === w.aux[0] : (w.aux as string[]).includes(a.aux))

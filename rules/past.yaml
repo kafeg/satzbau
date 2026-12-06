@@ -1,6 +1,6 @@
 # Präteritum (docs/rules.md, docs/ex-pret.md). Окончание по лицу: к форме er (war, hatte) — ich без окончания, du -st,
 # wir и sie -en (после -e — -n: hatten), ihr -t; вставное e (fandest) — то же окончание. Значение слова — основные формы
-# er и лица (tools/hints.py, _past); у er правила нет: форму er (war, ging, machte) учат. Доля — tools/import_rules.py
+# er и лица (tools/lib/hints.py, _past); у er правила нет: форму er (war, ging, machte) учат. Доля — tools/import_rules.py
 # по глаголам dewikt.
 
 - id: past-1s
@@ -48,7 +48,7 @@
     - {src: de-wp-konj, at: Bildung der Tempusformen, find: "Die Personalendungen werden, ähnlich wie bei schwachen Verben, nach stets gleichen Regeln hinzugefügt."}
 
 # Какие глаголы спрашиваем в Präteritum: в разговоре прошедшее — Perfekt, а у этих глаголов — Präteritum. Глагол — в
-# обоих источниках и во фразах Tatoeba его прошедшее — Präteritum хотя бы в трёх случаях из четырёх (tools/past.py).
+# обоих источниках и во фразах Tatoeba его прошедшее — Präteritum хотя бы в трёх случаях из четырёх (tools/lib/past.py).
 # Модальные — в обоих источниках тоже: своим шагом позже.
 - id: past-spoken
   verbs: [sein, haben]

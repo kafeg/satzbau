@@ -1,5 +1,5 @@
 # «Nominativ или Akkusativ» (docs/ex-case.md): клетки правила — какой падеж у слова, где форма его показывает (мужской
-# род ед. ч.: der/den, ein/einen, mein/meinen, dieser/diesen; ich/mich, du/dich, er/ihn). Рамки строит tools/cells_case.py.
+# род ед. ч.: der/den, ein/einen, mein/meinen, dieser/diesen; ich/mich, du/dich, er/ihn). Рамки строит tools/lib/cells_case.py.
 # title — крупно на знакомстве; answer — nom или acc: какая из двух форм верна; text и pairs — знакомство; why —
 # правило строкой в разборе, {} — решающее во фразе (слово из пропуска с существительным, у клетки предлога — с ним),
 # *…* — жирным; второй вариант у nom — после sein, werden. Каждой клетке — два источника (rules/sources.yaml).

@@ -30,12 +30,12 @@ v2 строится с модели данных; v1 заморожена в в�
 | `words/` | база слов, правда проекта: по части речи, `decided` — решения с причиной |
 | `themes/` | темы: упорядоченные списки id слов, решение (из отбора v1) |
 | `letters/` | алфавит: буквы и сочетания с источниками названия и звука |
-| `numbers/` | ступени чисел 0–1000 с источниками правила; слова чисел — `tools/nums.py` |
-| `cells/` | клетки правила (nicht или kein, Nominativ или Akkusativ, окончания прилагательных, ein, mein, dieser, am, um, im, aber или sondern) с источниками; фразы — `tools/cells.py` и модуль правила |
+| `numbers/` | ступени чисел 0–1000 с источниками правила; слова чисел — `tools/lib/nums.py` |
+| `cells/` | клетки правила (nicht или kein, Nominativ или Akkusativ, окончания прилагательных, ein, mein, dieser, am, um, im, aber или sondern) с источниками; фразы — `tools/lib/cells.py` и модуль правила |
 | `sentences/` | фразы с разметкой: `tatoeba/` (перезаписывает импорт), `llm/` (переводы LLM), `wikt/` и `gen/` (примеры для слов без фраз); `todo/` не коммитим |
 | `rules/` | правила грамматики (`docs/rules.md`) и их источники `sources.yaml` |
 | `evidence/` | выписки источников по нашим словам, по ним проверяет CI |
-| `tools/` | скачивание, импорт, проверка, сборка базы |
+| `tools/` | скачивание, импорт, проверка, сборка базы: команды — в `tools/`, библиотека — `lib/`, тесты — `tests/`; карта и правила слоёв — `docs/data-model.md`, «Конвейер: файлы и слои» |
 | `src/` | приложение: `core/` — чистая логика, `store/` — база и журнал, `ui/` — экраны (`docs/app.md`) |
 | ветка `v1` | всё прежнее: приложение, шаблоны, объяснения, морфология с тестами |
 
@@ -44,22 +44,22 @@ v2 строится с модели данных; v1 заморожена в в�
 |---|---|
 | питон 3.12 (spaCy) | `uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r tools/requirements.txt` |
 | скачать источники | `.venv/bin/python -I tools/fetch.py` — в `data/raw/`, по `sources.lock`; большие — в 8 соединений |
-| импорт существительных | `.venv/bin/python -I tools/import_nouns.py` — выписки заново, в `words/nouns` только новые записи: существующие и их `decided` не трогает; список — отбор v1 и `tools/nouns_seed.yaml` |
-| импорт глаголов | `.venv/bin/python -I tools/import_verbs.py` — так же сливает; список — отбор v1 и `tools/verbs_seed.yaml`; тесты правил — `tools/test_verbs.py`. Импорт и проверка любой части речи — один конвейер (`tools/lexicon.py`, `tools/checks/words.py`; `docs/data-model.md`, «Конвейер») |
-| импорт прилагательных | `.venv/bin/python -I tools/import_adjs.py` — так же сливает; список — отбор v1 и `tools/adjs_seed.yaml`; форм пока нет |
-| импорт союзов, вопросительных слов, оборотов | `.venv/bin/python -I tools/import_conjs.py`, `tools/import_questions.py`, `tools/import_formulas.py` — так же сливают; списки — `tools/<name>_seed.yaml`; форм нет; после союзов и вопросительных — `import_sentences.py --relink` (к оборотам токены не привязаны) |
+| импорт существительных | `.venv/bin/python -I tools/import_words.py nouns` — выписки заново, в `words/nouns` только новые записи: существующие и их `decided` не трогает; список — отбор v1 и `tools/nouns_seed.yaml` |
+| импорт глаголов | `… import_words.py verbs` — так же сливает; список — отбор v1 и `tools/verbs_seed.yaml`; тесты правил — `tools/tests/test_verbs.py`. Импорт и проверка любой части речи — один конвейер (`tools/lib/lexicon.py`, `tools/lib/checks/words.py`; `docs/data-model.md`, «Конвейер») |
+| импорт прилагательных | `… import_words.py adjs` — так же сливает; список — отбор v1 и `tools/adjs_seed.yaml`; форм пока нет |
+| импорт союзов, вопросительных слов, оборотов | `… import_words.py conjs`, `questions`, `formulas` — так же сливают; списки — `tools/<name>_seed.yaml`; форм нет; после союзов и вопросительных — `import_sentences.py --relink` (к оборотам токены не привязаны) |
 | основная форма после фраз | `.venv/bin/python -I tools/main_forms.py` — ставит первой основную форму прямо в `words/` по новым фразам, без импорта |
 | темы | `.venv/bin/python -I tools/import_themes.py --force` — перезаписывает `themes/` целиком (ручные правки пропадут); без `--force` при готовых темах выходит с ошибкой и ничего не пишет |
 | фразы | `.venv/bin/python -I tools/import_sentences.py` (`--no-nlp` — только отбор, без разметки; `--relink` — заново привязать токены к словам по готовой разметке, без spaCy: после правок слов и правила привязки) |
 | примеры для слов без фраз | `.venv/bin/python -I tools/import_examples.py todo` → задание LLM-сессии; потом без `todo` — разметка в `sentences/wikt/`, `sentences/gen/` |
-| произношение для алфавита | `.venv/bin/python -I tools/import_ipa.py` — IPA слов курса из `dewikt` и `enwikt` в `evidence/ipa.jsonl`; после новых слов. Записи и доли — `tools/letters.py` (сборка и `verify.py`) |
-| числа | `.venv/bin/python -I tools/import_numbers.py` — числительные `dewikt` в `evidence/numbers.jsonl`; ступени и проверка правила — `tools/nums.py` (сборка и `verify.py`) |
-| правила | `.venv/bin/python -I tools/import_rules.py` — доля правил на словаре и сложные слова в `evidence/`; `tools/check_sources.py` — источники правил, `letters/`, `cells/` и `numbers/` говорят то, на что ссылаемся (нужна сеть); `tools/test_rules.py` — тесты |
+| произношение для алфавита | `.venv/bin/python -I tools/import_ipa.py` — IPA слов курса из `dewikt` и `enwikt` в `evidence/ipa.jsonl`; после новых слов. Записи и доли — `tools/lib/letters.py` (сборка и `verify.py`) |
+| числа | `.venv/bin/python -I tools/import_numbers.py` — числительные `dewikt` в `evidence/numbers.jsonl`; ступени и проверка правила — `tools/lib/nums.py` (сборка и `verify.py`) |
+| правила | `.venv/bin/python -I tools/import_rules.py` — доля правил на словаре и сложные слова в `evidence/`; `tools/check_sources.py` — источники правил, `letters/`, `cells/` и `numbers/` говорят то, на что ссылаемся (нужна сеть); `tools/tests/test_rules.py` — тесты |
 | проверка | `.venv/bin/python -I tools/verify.py` (`-v` — все ошибки; `--full` — пересобрать выписки из `data/raw` и сверить, минуты) |
 | база приложения | `npm run data` → `build/satzbau.sqlite` и `.gz` (нужен только PyYAML: системный `python3` без него — `.venv/bin/python -I tools/build.py`) |
 | переводы-ответы «Слов» | `.venv/bin/python -I tools/ru_report.py -v` — перевод из LLM и общий первый перевод списком (сборка печатает строку) |
-| фразы для «во фразе» | строит `tools/build.py` по `tools/clozes.py`; тесты — `tools/test_clozes.py` |
-| приложение | `npm ci`, `npm run dev` (http://localhost:5173/satzbau/); `npm run check` — типы, линтер, мёртвый код, копии, тесты (с ними прогон ученика на 120 дней, `src/sim.test.ts`), тесты базы требуют `npm run data`; во время работы — `npm run check:fast` (без них, ~10 с), перед коммитом — `check`; Python — `uvx ruff@0.17.6 check` и `uvx pyright@1.1.414 --pythonpath .venv/bin/python` |
+| фразы для «во фразе» | строит `tools/build.py` по `tools/lib/clozes.py`; тесты — `tools/tests/test_clozes.py` |
+| приложение | `npm ci`, `npm run dev` (http://localhost:5173/satzbau/); `npm run check` — типы, линтер, мёртвый код, копии, тесты (с ними прогон ученика на 120 дней, `src/sim.test.ts`), тесты базы требуют `npm run data`; во время работы — `npm run check:fast` (без них, ~10 с), перед коммитом — `check`; Python — `uvx ruff@0.17.6 check`, `uvx pyright@1.1.414 --pythonpath .venv/bin/python` и сторож слоёв `.venv/bin/python -I tools/tests/test_arch.py` |
 | боевая сборка | `npm run build && npm run preview` — с service worker; офлайн проверять тут, не в `dev` |
 
 ## Правила

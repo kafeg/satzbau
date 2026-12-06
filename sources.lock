@@ -39,7 +39,7 @@
   "url": "https://raw.githubusercontent.com/languagetool-org/german-pos-dict/a0d7adc94c13c0532e087b839159452663f7ea93/src/main/resources/org/languagetool/resource/de/german.dict",
   "file": "ltdict-german.dict",
   "license": "CC BY-SA 4.0",
-  "gives": "словарь форм LanguageTool (Morphy, korrekturen.de): лицо, число, время; читает tools/morfologik.py",
+  "gives": "словарь форм LanguageTool (Morphy, korrekturen.de): лицо, число, время; читает tools/lib/morfologik.py",
   "size": 879291,
   "sha256": "c9e1365054bc0c507e4d4de219c6a6794ae9e5616c2f6e985eb122684a8ad58b",
   "fetched": "2026-11-28"

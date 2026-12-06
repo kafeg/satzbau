@@ -38,14 +38,14 @@
 
 ### Конвейер: что общее, что объявляет часть речи
 Один конвейер на все части речи; часть речи только объявляет своё. Список частей речи — одно место:
-`PARTS` в `tools/lexicon.py`; по нему идут импорт, проверка (`verify.py`), база (`build.py`) и фразы.
+`PARTS` в `tools/lib/parts/__init__.py`; по нему идут импорт, проверка (`verify.py`), база (`build.py`) и фразы.
 
 | шаг | общее | объявляет часть речи |
 |---|---|---|
-| импорт | `tools/lexicon.py`: таблица «форма → лемма» и ранги (`data/work`, одна на весь словарь — её пересобирает прогон любой части речи), проходы по `dewikt`, `enwikt`, `ruwikt`, голоса (`checks/words.votes`), выбор изучаемой записи, переводы (`pick_ru`, `pick_en`, `ranked`), «пусто у `dewikt` — значения `enwikt`» (`dewikt_or`), запись выписок и слов | `Pos` в `tools/import_<pos>.py`: список лемм (`seed`), какие записи словарей её (`entry`, `other`), формы записи (`facts` — разборы в `tools/srcs.py`: `noun_forms`, `verb_forms`), свои источники (`extra`: `ltdict`), запасной путь без `dewikt` (`fallback`: сложное слово), запись другого источника о том же значении (`match`), поля записи (`fields`), колонки базы (`columns`), какие токены разметки её (`upos`, `takes` — у прилагательного и вопросительного слова и по морфологии), части речи таблицы форм (`wikts`: у вопросительного — pron и adv), `pos` базы (`db`), модуль проверки (`check`) |
-| проверка | `tools/checks/words.py`: одна `check_word` — формат, выписка, голоса каждого поля (первое значение — два, остальные — один), порядок первой формы (`main_first`), переводы, частотность; `own_dewikt` | `tools/checks/<pos>.py`: `KEYS`, `OPT`, `VOICES` «поле → источники», `shape`, `values` (клетки), `empty`, `order`, `own` (Imperativ Sie и `sep` у глагола, compound у существительного), `seen` (счёт во фразах) |
+| импорт | `tools/lib/lexicon.py`: таблица «форма → лемма» и ранги (`data/work`, одна на весь словарь — её пересобирает прогон любой части речи), проходы по `dewikt`, `enwikt`, `ruwikt`, голоса (`checks/words.votes`), выбор изучаемой записи, переводы (`pick_ru`, `pick_en`, `ranked`), «пусто у `dewikt` — значения `enwikt`» (`dewikt_or`), запись выписок и слов | `Pos` в `tools/lib/parts/<pos>.py`: список лемм (`seed`), какие записи словарей её (`entry`, `other`), формы записи (`facts` — разборы в `tools/lib/srcs.py`: `noun_forms`, `verb_forms`), свои источники (`extra`: `ltdict`), запасной путь без `dewikt` (`fallback`: сложное слово), запись другого источника о том же значении (`match`), поля записи (`fields`), колонки базы (`columns`), какие токены разметки её (`upos`, `takes` — у прилагательного и вопросительного слова и по морфологии), части речи таблицы форм (`wikts`: у вопросительного — pron и adv), `pos` базы (`db`), модуль проверки (`check`) |
+| проверка | `tools/lib/checks/words.py`: одна `check_word` — формат, выписка, голоса каждого поля (первое значение — два, остальные — один), порядок первой формы (`main_first`), переводы, частотность; `own_dewikt` | `tools/lib/checks/<pos>.py`: `KEYS`, `OPT`, `VOICES` «поле → источники», `shape`, `values` (клетки), `empty`, `order`, `own` (Imperativ Sie и `sep` у глагола, compound у существительного), `seen` (счёт во фразах) |
 | база | `tools/build.py`: одна таблица `words` с `pos`, колонки частей речи — из `Pos.columns` (списки — JSON); `skip` — решения `words/` и выводы сборки по выписке | `Pos.skips`: у существительного — «мн. ч. в речи почти нет» (`checks/nouns.rare_plural`, счёт — выписка `corpus`, клетки `Pos.counted`) |
-| фразы | `tools/import_sentences.py`: отбор, разметка, привязка токена к записи `<pos>:<лемма>`; `tools/morph.py` — разметка токена → клетка формы, одно место для импорта и проверки | у глагола — поиск по формам и отбор по лицам |
+| фразы | `tools/lib/tatoeba.py` (команда `tools/import_sentences.py`): отбор, разметка, привязка токена к записи `<pos>:<лемма>`; `tools/lib/morph.py` — разметка токена → клетка формы, одно место для импорта и проверки | у глагола — поиск по формам и отбор по лицам |
 | приложение | `store/db.ts`: одно чтение `words`, строка → `Word` по `pos`, неизвестная — ошибка | тип в `core/types.ts` |
 
 **Импорт сливает, а не стирает.** Выписки пересобираются целиком; записи с новым id дописываются в
@@ -57,6 +57,67 @@
 Слово без форм — прилагательное, союз, вопросительное слово, оборот — так же: `lexicon.Bare` (список — `tools/<name>_seed.yaml`,
 ни фактов, ни полей), `checks/bare.py` (модуль части речи — только `KEY`), строка в `PARTS`, `Bare` в `Word`. У
 прилагательного формы появятся: `cmp`/`sup` — разбором в `srcs.py` и `VOICES` вместе с упражнением на сравнение.
+
+### Конвейер: файлы и слои
+Команды — в `tools/`: разбор аргументов и вызов `lib/`; друг друга не импортируют. Библиотека — `tools/lib/` (команды
+вставляют её в `sys.path`), проверки — `lib/checks/`, части речи — `lib/parts/`, тесты — `tools/tests/`.
+
+| правило (`tools/tests/test_arch.py`, в CI) | зачем |
+|---|---|
+| нет циклов импорта в `lib/` | порядок загрузки не решает, работает ли код |
+| команду никто не импортирует; в `lib/` нет `importlib` | общее — в `lib/`, иначе правка одной команды ломает другую |
+| `words/` читает и пишет только `lib/wordfiles.py`; `feats` — одна (`morph.py`), `MIN_SHARE` — одна (`srcs.py`) | правило меняется в одном месте |
+| имя части речи строкой вне `lib/parts/`, `lib/checks/<pos>.py` и тестов — **храповик**: тест хранит число по файлу, расти оно не может; упало ниже — снизь число в тесте тем же коммитом | новая часть речи — файл в `parts/`, а не правки по всему конвейеру; долг гасится попутно |
+| каждый `.py` в `tools/` — в карте ниже, и каждый файл карты есть | по карте работают сессии |
+
+```
+tools/
+  build.py              база build/satzbau.sqlite
+  verify.py             проверка данных (--full — и импорт по data/raw)
+  fetch.py              источники в data/raw, sources.lock
+  check_sources.py      источники правил говорят то, на что ссылаемся (сеть)
+  import_words.py       импорт части речи по имени: lexicon.main(объявление из lib/parts)
+  import_sentences.py   фразы Tatoeba: отбор, разметка spaCy, запись sentences/tatoeba
+  import_examples.py    примеры для слов без фраз: sentences/wikt, sentences/gen
+  import_ipa.py         IPA слов курса → evidence/ipa.jsonl
+  import_numbers.py     числительные dewikt → evidence/numbers.jsonl
+  import_rules.py       доля правил на словаре, сложные слова → evidence/
+  import_themes.py      темы из отбора v1 (один раз)
+  main_forms.py         основная форма первой в words/ по фразам
+  ru_report.py          переводы-ответы «Слов» списком
+  lib/
+    srcs.py             чтение data/raw, ROOT, MIN_SHARE
+    morfologik.py       словарь LanguageTool без Java
+    morph.py            разметка токена → клетка формы; feats
+    wordfiles.py        words/ и evidence/<pos>.jsonl: Word, Evidence, load, course, dump
+    lexicon.py          общий конвейер импорта части речи: Pos, Bare, build, main
+    tatoeba.py          фразы: отбор, привязка токенов к словам
+    clozes.py           фраза для пропуска
+    examples.py         пример к слову в разборе ответа
+    hints.py            подсказка правила для поля слова
+    past.py             какие глаголы спрашиваем в Präteritum
+    letters.py          алфавит: слова, где звук на месте
+    nums.py             числа 0–1000 по правилу сборки
+    verb_facts.py       выводы о глаголах по фразам: возвратный, безличный
+    translations.py     отчёт о переводах «Слов»
+    cells.py            клетки правила: общее, RULES
+    cells_neg.py cells_case.py cells_adj.py cells_det.py cells_time.py cells_sondern.py
+                        рамки правила: пропуск, доля
+    checks/
+      __init__.py
+      words.py          общая проверка слова любой части речи
+      nouns.py verbs.py adjs.py conjs.py questions.py formulas.py bare.py
+                        что часть речи объявляет проверке
+      rules.py sentences.py themes.py
+                        правила, фразы, темы
+    parts/
+      __init__.py       PARTS — список частей речи
+      nouns.py verbs.py adjs.py conjs.py questions.py formulas.py
+                        объявление части речи (Pos)
+  tests/
+    test_arch.py        сторож слоёв (таблица выше)
+    test_clozes.py test_rules.py test_verbs.py
+```
 
 `tools/verify.py --full` — тест конвейера: импорт по `data/raw` без записи даёт те же выписки строка в
 строку и те же слова — каждая клетка-факт совпадает с `words/` вместе с порядком (первая — основная),
@@ -71,7 +132,7 @@
 | `enwikt` | английский Викисловарь, kaikki German | CC BY-SA | второй голос о роде и формах, английская глосса |
 | `ruwikt` | русский Викисловарь, kaikki, немецкие слова | CC BY-SA | третий голос о роде и формах, русский перевод |
 | `freedict` | FreeDict deu-rus | CC BY-SA 3.0 | русский перевод; ⚠ собран из `dewikt` (те же немецкие толкования), отдельным голосом не считается |
-| `ltdict` | german-pos-dict LanguageTool: Morphy + korrekturen.de | CC BY-SA 4.0 | формы глаголов по лицу, числу, времени, Imperativ, отделяемость (`VER:EIZ`); **вне Викисловаря** — независимый голос; читает `tools/morfologik.py` (формат morfologik, без Java) |
+| `ltdict` | german-pos-dict LanguageTool: Morphy + korrekturen.de | CC BY-SA 4.0 | формы глаголов по лицу, числу, времени, Imperativ, отделяемость (`VER:EIZ`); **вне Викисловаря** — независимый голос; читает `tools/lib/morfologik.py` (формат morfologik, без Java) |
 | `freq` | FrequencyWords `de_full` (субтитры) | CC BY-SA 4.0 | частотность форм |
 | `tatoeba` | предложения deu, rus, eng и связи | CC BY 2.0 FR | фразы и их переводы людьми |
 
@@ -157,12 +218,12 @@ korrekturen.de, выгрузка которых больше не отдаётс
 - **Записи — по записям `dewikt`**, как у существительных: омонимы с разными формами (hängen: hing,
   gehangen и hängte, gehängt; übersetzen и setzt über) — разные записи. У `dewikt` таблица спряжения
   одна на все записи леммы, свои у записи — только строки заголовка: по ним разбор оставляет формы
-  записи (`tools/srcs.py`, `verb_forms`).
+  записи (`tools/lib/srcs.py`, `verb_forms`).
 - **Формы главного предложения:** отделяемый — «stehe auf», не «aufstehe». `sep` выводится из формы
   3 л. ед. ч., проверка требует совпадения.
 - **Возвратность** (sich freuen, sich waschen) в запись не входит: лемма — как в словаре (freuen),
   выписка хранит `refl` от `dewikt` (возвратное значение есть у 172 глаголов курса). Учим ли возвратное — вывод сборки
-  (`tools/verb_facts.py`, колонка `refl` базы; его же проверяет `verify.py`) по правилу из «Глагол: список»: возвратное
+  (`tools/lib/verb_facts.py`, колонка `refl` базы; его же проверяет `verify.py`) по правилу из «Глагол: список»: возвратное
   местоимение во фразах Tatoeba (фразы, где глагол курса один) — sich или mich, dich, uns, euch того лица, что у личной
   формы (`morph.reflexive`), — не реже 60 % от 5 фраз, и винительное: у ich и du mich, dich не реже, чем mir, dir.
   Дательное возвратное (ich höre mir das an) — не возвратный глагол: формы те же, местоимение другого ряда. Сейчас
@@ -170,10 +231,10 @@ korrekturen.de, выгрузка которых больше не отдаётс
   (`docs/ex-conj.md`). Перевод возвратного — возвратный («радоваться»), иначе `decided.refl` с причиной (sich erinnern —
   «помнить»); пока предупреждение `refl-ru` в `verify.py`.
 - **Безличные** (es regnet, es lohnt sich, das stimmt, es schmeckt) — тоже вывод сборки (`asked` в базе,
-  `tools/verb_facts.py`): от 10 фраз, у 3 л. не меньше 95 % личных форм и не больше двух фраз с ich, du, wir, ihr —
+  `tools/lib/verb_facts.py`): от 10 фраз, у 3 л. не меньше 95 % личных форм и не больше двух фраз с ich, du, wir, ihr —
   спрашиваем только 3 л., какие во фразах есть. Пара фраз другого значения («Für wen stimmt ihr?») правило не сбивает;
   глагол, который во фразах говорят о себе и собеседнике (du gefällst mir — 24 фразы), спрашивается всеми лицами.
-  Тест — `tools/test_verbs.py`, `Asked`.
+  Тест — `tools/tests/test_verbs.py`, `Asked`.
 - **Imperativ Sie** — построение «3 л. мн. ч. + Sie» из подтверждённых форм: есть строка `dewikt` —
   их общие формы; нет (у возвратных таблица съехала: sich freuen, sich beeilen) — само построение, если у
   глагола есть Imperativ du или ihr. У sein («seien Sie») — `decided`. У модальных и безличных (hageln)
@@ -221,7 +282,7 @@ korrekturen.de, выгрузка которых больше не отдаётс
   Поправка значения у глагола отбора v1 — строкой в `tools/verbs_seed.yaml`: подсказка оттуда сильнее v1,
   уровень остаётся из v1.
 - **Возвратные:** если глагол во фразах с sich в 60 % и больше (от 5 фраз) и местоимение винительное, учим
-  возвратное значение («sich ärgern» на экране — `tools/verb_facts.py`, `refl`) и переводим возвратным глаголом:
+  возвратное значение («sich ärgern» на экране — `tools/lib/verb_facts.py`, `refl`) и переводим возвратным глаголом:
   sich ärgern — «сердиться», sich beschweren — «пожаловаться», sich aufregen — «волноваться». Поля нет: значение —
   в переводе. Словари дают только невозвратный («изменять» у sich verändern) — `decided.ru` с причиной; sich
   перевода не меняет (sich erinnern — «помнить», sich bedanken — «благодарить») — `decided.refl` с причиной.
@@ -242,7 +303,7 @@ korrekturen.de, выгрузка которых больше не отдаётс
   знакомым», wissen «знать». Различие — из словарей: другое слово того же значения первым (оплатить — bezahlen,
   платить — zahlen) или уточнение в скобках (садиться (в транспорт) — einsteigen); где словари не различают —
   `decided` с причиной (kriegen «получать (разг.)» — помета `enwikt` colloquial). Проверка `check_distinct` в
-  `tools/checks/words.py`: ошибка у глаголов A1 и A2, у B1 и существительных пока предупреждение; совпадение
+  `tools/lib/checks/words.py`: ошибка у глаголов A1 и A2, у B1 и существительных пока предупреждение; совпадение
   оставить — `decided.ru_same` с причиной.
 - **Перевод без немецкого:** перевод — вопрос «Слов», немецкое в нём выдало бы ответ («жалеть (es tut mir leid)» у
   leidtun). Проверка `ru-latin` в `check_translations`: латиница в `ru` у слова курса — ошибка; пример — в `examples`.
@@ -255,11 +316,11 @@ schaffte «справиться»; hängen: hing «висеть» и hängte «�
 - **перевод записи — только из записей источников с теми же основными формами** (`past[0]`, `aux[0]`): `dewikt`
   (таблица перевода записи), `enwikt` (глоссы; aux он по этимологиям не делит), `ruwikt` (если у его записи есть
   формы). `ruwikt` без форм и FreeDict не знают, о каком омониме говорят, и перевод не подтверждают
-  (`Verb.match`, `freedict_votes` в `tools/import_verbs.py`);
+  (`Verb.match`, `freedict_votes` в `tools/lib/parts/verbs.py`);
 - **изучаемая запись** — та, чей перевод совпадает с подсказкой отбора («справляться / справиться» —
   два слова пары видов); у A1–A2 — значение этого уровня (umgehen — «обращаться», unterhalten — «беседовать»),
   у B1 — то, что чаще во фразах Tatoeba (schliff, geschliffen 17 против schleifte, geschleift 8);
-- **проверка** (`sense_pair` в `tools/checks/verbs.py`, тесты — «Homonyms»): у записи курса каждое слово `ru` и
+- **проверка** (`sense_pair` в `tools/lib/checks/verbs.py`, тесты — «Homonyms»): у записи курса каждое слово `ru` и
   `en` — в записях с её основными формами; иначе ошибка `ru-sense` / `en-sense` или `decided` с причиной. Причина
   чаще всего одна: перевод есть у `ruwikt`, но его запись без форм; тогда в причине — глосса `enwikt` записи с
   нашими формами, по которой видно, что значение то же;
@@ -270,7 +331,7 @@ schaffte «справиться»; hängen: hing «висеть» и hängte «�
 
 ### Глагол: основная форма
 Первая в каждом списке — та, что учим. Правило одно для всех частей речи — `main_first` в
-`tools/checks/words.py` (им же сортируют импорт и `tools/main_forms.py`), ниже — как его вызывает глагол:
+`tools/lib/checks/words.py` (им же сортируют импорт и `tools/main_forms.py`), ниже — как его вызывает глагол:
 0. корпус (FrequencyWords) её явно предпочитает — как у существительного (ниже, «Основная форма»): fragst 5723 против
    frägst 14; только у однозначных форм, которых нет в других клетках слова (fischt — и du, и ihr);
 1. во фразах Tatoeba (`sentences/tatoeba/`: токен этой записи в этой клетке — Präsens и Präteritum по лицу и Imperativ du, ihr с приставкой в конце, как в записи: «fährt ab»; у `pp` и `aux` — только во фразах с Perfekt
@@ -296,8 +357,8 @@ schaffte «справиться»; hängen: hing «висеть» и hängte «�
 läuft, stößt); есть у многих сильных и у werden. «Таблица неправильных глаголов» учебника — сильные, смешанные
 и неправильные вместе; английское «irregular» — то же самое в целом, а в немецком это три класса.
 
-Класс — вывод из форм, нового поля нет: `verb_class(лемма, pres, past, pp)` в `tools/checks/verbs.py` по основным
-формам (тесты — `tools/test_verbs.py`, «Classes»). Неправильный по формам: ich и er одной формой (kann, weiß —
+Класс — вывод из форм, нового поля нет: `verb_class(лемма, pres, past, pp)` в `tools/lib/checks/verbs.py` по основным
+формам (тесты — `tools/tests/test_verbs.py`, «Classes»). Неправильный по формам: ich и er одной формой (kann, weiß —
 Präteritopräsens); инфинитив на гласную + n, не -en (sein, tun); Präteritum без смены гласной, но с другой основой
 (hatte) или «согласная + e» без -te (wurde). wissen — неправильный: так у `enwikt` (preterite-present, вместе с
 модальными) и по формам (ich weiß = er weiß). То же правило — в приложении (`src/core/verb.ts`, тест на совпадение на всех
@@ -512,11 +573,11 @@ Vertrauen, Aussehen). Ранг влияет только на порядок н�
   артиклем с леммой («der Radio»), региональный, если он там один или назван после региона; род в части предложения со
   словом о норме (gemeindeutsch, Standard…, hochsprachlich, überwiegt) — нет. Без пометы оба рода верны (der/das Liter,
   Ketchup, Laptop); «selten» — не помета (das Link).
-Тесты — `tools/test_verbs.py`, `Marks`.
+Тесты — `tools/tests/test_verbs.py`, `Marks`.
 
 ### Основная форма
 Первая форма `plural` — та, что учим: её показывают разбор ответа, итог урока и упражнение. Порядок
-задаёт правило (`main_first` в `tools/checks/words.py`, одно на все части речи; им же сортирует импорт), проверка требует его:
+задаёт правило (`main_first` в `tools/lib/checks/words.py`, одно на все части речи; им же сортирует импорт), проверка требует его:
 0. форма, которую корпус (FrequencyWords, выписка `corpus`) даёт в 5 раз чаще любой другой и не меньше 20 раз. Только
    однозначные: по таблице форм `dewikt` форма только этой леммы (schale — ещё и Schale; kaufleute — своя запись
    Kaufleute), не равна лемме и не стоит в другой клетке слова (Karnevals — и Genitiv). У Kaufmann основная Kaufleute —
@@ -601,7 +662,7 @@ words:                    # порядок = порядок показа нов�
   форма бывает и у слова вне базы — Herde (старый дательный у Herd и die Herde), Rauchen (у Rauch и das Rauchen),
   Sekten. Токен в ед. ч. с родом — только к записи того же рода; без рода (мн. ч.), если форма есть у слова вне базы, —
   только если это множественное записи (Landsleute у Landsmann) или его называет перевод людей; иначе токен ничей.
-  Проверка (`tools/checks/sentences.py`, `check_gender_links`): у такого токена род записи; род артикля в ед. ч.
+  Проверка (`tools/lib/checks/sentences.py`, `check_gender_links`): у такого токена род записи; род артикля в ед. ч.
   совпадает с родом существительного по `words/` не реже 99 % (сейчас 99,75 %; остальное — ошибки рода у spaCy и во
   фразах).
 - **Слова курса без фраз Tatoeba** (`tools/import_examples.py`) получают примеры в том же формате:
@@ -627,14 +688,14 @@ SQLite, собирается `tools/build.py` из текста, в git не х�
 | `tokens` | sentence (n фразы), i, text, lemma (NULL = как text), morph (n), word_id — индекс по word_id |
 | `themes` | id, title, n (порядок тем) |
 | `theme_words` | theme, i (порядок показа), word_id — индекс по word_id |
-| `letters` | id, n (порядок новых), glyph, name, name_ipa, sound, ipa, graph, cond, near, similar, words (JSON: слова курса со звуком на месте), total, ok (доля звука), sources — `tools/letters.py`, `docs/ex-alphabet.md` |
-| `cells` | id, n (порядок новых), rule, title, answer, text, pairs (JSON), why (JSON: варианты), sources — клетки правила (`cells/`, `tools/cells.py`, `docs/ex-neg.md`, `docs/ex-case.md`, `docs/ex-det.md`, `docs/ex-time.md`) |
+| `letters` | id, n (порядок новых), glyph, name, name_ipa, sound, ipa, graph, cond, near, similar, words (JSON: слова курса со звуком на месте), total, ok (доля звука), sources — `tools/lib/letters.py`, `docs/ex-alphabet.md` |
+| `cells` | id, n (порядок новых), rule, title, answer, text, pairs (JSON), why (JSON: варианты), sources — клетки правила (`cells/`, `tools/lib/cells.py`, `docs/ex-neg.md`, `docs/ex-case.md`, `docs/ex-det.md`, `docs/ex-time.md`) |
 | `frames` | cell, i (порядок: первые — знакомство), sentence, gap_at, gap_len, mark_at, mark_len (пропуск и решающее в тексте), words (JSON: слова курса фразы), buttons (JSON: кнопки фразы, NULL — кнопки правила), right (верная кнопка фразы — окончание или форма, NULL — по клетке), why (вариант правила) |
-| `numbers` | id, n (порядок новых), title, text, shown (JSON: числа знакомства), words (JSON: числа ступени и написания), sources — ступени чисел (`numbers/`, `tools/nums.py`, `docs/ex-num.md`) |
+| `numbers` | id, n (порядок новых), title, text, shown (JSON: числа знакомства), words (JSON: числа ступени и написания), sources — ступени чисел (`numbers/`, `tools/lib/nums.py`, `docs/ex-num.md`) |
 | `rules` | id, field, value, text, n, ok (доля на словаре), sources — `docs/rules.md` |
 | `hints` | word_id, field, rule_id, ok (верно ли правило для слова), head — подсказка по полю слова |
 | `clozes` | word_id, field, sentence, gap, part — фраза для подачи «во фразе» (`docs/app.md`, «Подача»); part — вторая часть рамки у глагола (приставка, инфинитив модального) или NULL |
-| `examples` | word_id, field (sg, pl, pres:2s, imp:du), sentence, i, also — пример в разборе (`tools/examples.py`, `docs/app.md`, «Экран ответа») |
+| `examples` | word_id, field (sg, pl, pres:2s, imp:du), sentence, i, also — пример в разборе (`tools/lib/examples.py`, `docs/app.md`, «Экран ответа») |
 
 Рядом пишется сжатая копия `build/satzbau.sqlite.gz` — её и качает приложение (примерно втрое меньше; числа слов и фраз печатает сборка)
 и распаковывает `DecompressionStream`. Читает базу один модуль `src/store/db.ts` через sql.js:
@@ -712,7 +773,7 @@ Perfekt. Самая частая подача в таких курсах — в�
     `ru-wp-translit`, слова со звуком на месте — по IPA `dewikt` и `enwikt` (`evidence/ipa.jsonl`); «какие буквы?» и «какая
     буква?» на слух. Не сейчас: «какое слово?» на минимальных парах, таблица букв.
 19. **Отрицание: nicht или kein** во фразе (`docs/ex-neg.md`) — первый элемент карточки не слово: клетка правила
-    (`cells/neg.yaml`, три клетки, по два источника), фразы — по разметке (`tools/cells.py`), только из слов, прошедших
+    (`cells/neg.yaml`, три клетки, по два источника), фразы — по разметке (`tools/lib/cells.py`), только из слов, прошедших
     «Слова»; перевод — после ответа. Не сейчас: место nicht в предложении, форма kein по падежу.
 20. **Замер падежа у разметки spaCy** на тестовой части UD German-HDT (18 459 фраз с ручной разметкой) — сделан.
     Падеж у артиклей и местоимений верен в 97,5–99,5 % (по предсказанному падежу), путаница — почти только Nom ↔ Acc у
@@ -743,7 +804,7 @@ Perfekt. Самая частая подача в таких курсах — в�
 26. **Прилагательные** — сделан: новая часть речи (`Adj`, «Прилагательное: список»): отбор v1 и частые по Tatoeba,
     вход «Слова» (без артикля, пример — фраза с ним в любой форме); во фразах — и сказуемым (`Adj.takes`).
 27. **Числа** 0–1000 (`docs/ex-num.md`) — сделан: свой вход, карточка — ступень правила сложения (`numbers/`); правило —
-    из двух источников, проверено на словаре (`tools/nums.py`: значение из глоссы `dewikt` у каждого слова, что там есть);
+    из двух источников, проверено на словаре (`tools/lib/nums.py`: значение из глоссы `dewikt` у каждого слова, что там есть);
     кнопками словом, на слух цифрами, письмом словом.
 28. **ein, mein, dieser** в Nominativ (`docs/ex-det.md`) — сделан: клетки — тип слова (ein-слова, dieser-слова),
     пропуск — слово целиком, кнопки — его формы по роду (`Frame.buttons`); фраза — только если форма по таблице (род по
@@ -751,7 +812,7 @@ Perfekt. Самая частая подача в таких курсах — в�
 
 29. **Präteritum sein и haben** (`docs/ex-pret.md`) — сделан: своё упражнение, карточка — глагол, вопрос — лицо с меткой
     «Präteritum»; `past` — шесть лиц, как `pres`; какие глаголы — правило `past-spoken` (два источника, во фразах
-    Präteritum ≥ 75 %, `tools/past.py`); правила окончаний к форме er (`rules/past.yaml`); фраза и пример — по лицу.
+    Präteritum ≥ 75 %, `tools/lib/past.py`); правила окончаний к форме er (`rules/past.yaml`); фраза и пример — по лицу.
 30. **am, um, im** перед словом времени (`docs/ex-time.md`) — сделан: клетки — вид слова (день, часть суток, дата —
     am; время на часах — um; месяц, время года — im), пропуск — предлог, кнопки — все три; фраза — только если предлог
     тот, что даёт правило. für, ohne, durch, gegen + Akkusativ — уже клетка `case-acc-prep` (шаг 21).

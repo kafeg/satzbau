@@ -1,5 +1,5 @@
 // Глагол в Präsens: лица, класс по формам, смена гласной (docs/data-model.md, «Глагол: классы»).
-// verbClass — то же правило, что verb_class в tools/checks/verbs.py; совпадение на всех глаголах курса — src/store/db.test.ts.
+// verbClass — то же правило, что verb_class в tools/lib/checks/verbs.py; совпадение на всех глаголах курса — src/store/db.test.ts.
 import type { Verb } from './types.ts'
 
 // лица Präsens в порядке pres: ich, du, er/sie/es, wir, ihr, sie/Sie
@@ -75,7 +75,7 @@ export function vowelChange(w: Pick<Verb, 'lemma' | 'pres' | 'past' | 'pp'>): [s
 }
 
 // как модальные: ich и er — одна форма без окончания (kann, möchte; так же wissen — weiß). То же условие — modal в
-// tools/clozes.py: у таких во фразе подчёркнут инфинитив в конце
+// tools/lib/clozes.py: у таких во фразе подчёркнут инфинитив в конце
 export function modal(w: Pick<Verb, 'pres'>): boolean {
   const [a, , c] = w.pres.map((xs) => (xs[0] ?? '').split(' ')[0])
   return !!a && a === c

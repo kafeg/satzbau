@@ -59,7 +59,7 @@
 sein. Доли подач на прогоне 120 дней — `docs/app.md`, «Подача».
 - **письмом и голосом без фразы:** Perfekt целиком: «hat gearbeitet», у возвратного и «hat sich gefreut»; голосом можно
   сказать и подлежащее («er ist gegangen»). Первое слово — aux по форме er (hat, ist); другое — ответ неверен.
-- **«во фразе»:** фраза с Perfekt этого глагола (`tools/clozes.py`, `perfekt`): одна форма haben или sein в Präsens
+- **«во фразе»:** фраза с Perfekt этого глагола (`tools/lib/clozes.py`, `perfekt`): одна форма haben или sein в Präsens
   (Ind) и Partizip II глагола, глагол во фразе один раз; в главном предложении Partizip II последний, в придаточном aux
   сразу после него; без werden (пассив, будущее), без инфинитива и другого причастия; **aux фразы — из `aux` глагола**:
   «ist geöffnet» у глагола с haben — состояние (Zustandspassiv), не Perfekt. Кнопками — пропуск на aux (`perf:aux`, только

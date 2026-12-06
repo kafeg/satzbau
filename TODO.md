@@ -2,7 +2,7 @@
 
 Порядок — `docs/data-model.md`, раздел «Порядок работ»; приложение — `docs/app.md`.
 
-- [ ] Пример в разборе (`tools/examples.py`): у существительного бывают повелительные фразы («Fege den Boden!»), у
+- [ ] Пример в разборе (`tools/lib/examples.py`): у существительного бывают повелительные фразы («Fege den Boden!»), у
       глагола разметка путает Imperativ без «!» с Präsens («… steig an der nächsten Station um.» к er steigt um) —
       решить, не брать ли Imperativ и у существительного
 - [ ] Формы без помет в источниках, но редкие: melken — milkst, milkt (`dewikt` и `enwikt` без помет; основная melkst по

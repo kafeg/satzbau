@@ -14,10 +14,10 @@ export type Data = {
   nouns: Noun[]
   // темы по порядку, слова темы — в порядке показа
   themes: Theme[]
-  // пример в разборе по полю (tools/examples.py, выбран при сборке): sg — слово в ед. ч. (к роду: с артиклем рода
+  // пример в разборе по полю (tools/lib/examples.py, выбран при сборке): sg — слово в ед. ч. (к роду: с артиклем рода
   // перед словом, если есть такая фраза), pl — во мн. ч., pres:2s — Präsens этим лицом; у отделяемого — и приставка
   example(wordId: string, field: string): Example | null
-  // фраза для подачи «во фразе» по полю слова (tools/clozes.py) или null
+  // фраза для подачи «во фразе» по полю слова (tools/lib/clozes.py) или null
   cloze(wordId: string, field: string): Cloze | null
   // подсказка правила по полю слова (Exercise.field: 'gender', 'plural'): самое надёжное подходящее правило или исключение
   hint(wordId: string, field: string): Hint | null
@@ -94,7 +94,7 @@ export function open(db: Database): Data {
         throw new Error(`words: неизвестная часть речи ${String(r.pos)} у ${base.id}`)
     }
   })
-  // буква — с полями своей записи (tools/letters.py); по уровню — первая
+  // буква — с полями своей записи (tools/lib/letters.py); по уровню — первая
   const str = (v: SqlValue | undefined) => (v as string | null) ?? null
   const letters: Letter[] = rows(db, 'SELECT * FROM letters ORDER BY n').map((r) => ({
     id: r.id as string,
@@ -118,7 +118,7 @@ export function open(db: Database): Data {
     skip: {},
   }))
   words.push(...letters)
-  // клетка правила — с фразами (frames, tools/cells.py) по порядку: первые — на знакомстве
+  // клетка правила — с фразами (frames, tools/lib/cells.py) по порядку: первые — на знакомстве
   const frames = new Map<string, Frame[]>()
   for (const r of rows(db, `SELECT f.cell, f.gap_at, f.gap_len, f.mark_at, f.mark_len, f.words, f.buttons, f.right, f.why, s.id, s.de, s.ru, s.en
     FROM frames f JOIN sentences s ON s.n = f.sentence ORDER BY f.cell, f.i`)) {
@@ -153,7 +153,7 @@ export function open(db: Database): Data {
     skip: {},
   }))
   words.push(...cells)
-  // ступень чисел (numbers, tools/nums.py): числа и написания
+  // ступень чисел (numbers, tools/lib/nums.py): числа и написания
   const nums: Num[] = rows(db, 'SELECT * FROM numbers ORDER BY n').map((r) => ({
     id: r.id as string,
     pos: 'num',

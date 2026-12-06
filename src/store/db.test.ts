@@ -105,7 +105,7 @@ test('множественное: почти все формы в пяти ти�
   expect(n).toBeGreaterThan(500)
 })
 
-// артикль перед словом примера, который выдаёт род (tools/examples.py): однозначно и ein, kein у m и n
+// артикль перед словом примера, который выдаёт род (tools/lib/examples.py): однозначно и ein, kein у m и n
 const SHOWS: Record<string, string[]> = { m: ['der'], f: ['die', 'eine', 'keine'], n: ['das'] }
 const EIN: Record<string, string[]> = { m: ['ein', 'kein'], f: [], n: ['ein', 'kein'] }
 const before = (de: string, word: string, nth: number) => around(de, word, nth)[0].trim().split(/\s+/).at(-1)?.toLowerCase() ?? ''
@@ -195,7 +195,7 @@ test('подсказки рода: у большинства слов, согл�
   expect(data.hint('n:Kinderzimmer', 'plural')).toMatchObject({ head: 'Zimmer', ok: true })
 })
 
-test('тип множественного в подсказке совпадает с типом первой формы: разбор в tools/hints.py и в ядре один', () => {
+test('тип множественного в подсказке совпадает с типом первой формы: разбор в tools/lib/hints.py и в ядре один', () => {
   const off: string[] = []
   let n = 0
   for (const w of data.nouns.filter(plural.fits)) {
@@ -230,7 +230,7 @@ test('прилагательное читается тем же путём и в
   for (const ex of EXERCISES.filter((e) => e.id !== words.id)) expect(adjs.filter(ex.fits)).toEqual([])
   const fit = adjs.filter(words.fits)
   expect(fit.length).toBeGreaterThan(400)
-  // пример — фраза с прилагательным в любой форме, и сказуемым (spaCy: ADV со степенью, tools/import_adjs.py)
+  // пример — фраза с прилагательным в любой форме, и сказуемым (spaCy: ADV со степенью, tools/lib/parts/adjs.py)
   const ex = fit.filter((w) => data.example(w.id, 'adj'))
   expect(ex.length / fit.length).toBeGreaterThan(0.9)
   expect(data.example('a:gut', 'adj')).not.toBeNull()
@@ -242,7 +242,7 @@ test('союзы и вопросительные слова — тем же пу
     expect(ws.length).toBeGreaterThanOrEqual(min)
     for (const ex of EXERCISES.filter((e) => e.id !== words.id)) expect(ws.filter(ex.fits)).toEqual([])
     expect(ws.filter(words.fits)).toEqual(ws)
-    // пример — фраза, где токен привязан к этой записи (tools/examples.py); у вопросительного — сам вопрос
+    // пример — фраза, где токен привязан к этой записи (tools/lib/examples.py); у вопросительного — сам вопрос
     for (const w of ws) expect(data.example(w.id, pos), w.id).not.toBeNull()
   }
   expect(data.words.find((w) => w.id === 'c:weil')).toMatchObject({ pos: 'conjunction', level: 'A1', ru: 'потому что' })
@@ -265,7 +265,7 @@ test('обороты — из нескольких слов тоже: входя
 
 const courseVerbs = () => data.words.filter((w): w is Verb => w.pos === 'verb')
 
-test('класс глагола в ядре — тот же, что verb_class в tools/checks/verbs.py, на всех глаголах курса', () => {
+test('класс глагола в ядре — тот же, что verb_class в tools/lib/checks/verbs.py, на всех глаголах курса', () => {
   const py = new Map(db.exec("SELECT id, vclass FROM words WHERE pos = 'verb' AND level IS NOT NULL")[0]!.values.map(([i, c]) => [i, c]))
   const off: string[] = []
   for (const w of courseVerbs()) {

@@ -6,14 +6,14 @@
 """
 import os, sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import lexicon  # noqa: E402
-from checks.words import load_evidence, load_words  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lib'))
+import wordfiles  # noqa: E402
+from parts import PARTS  # noqa: E402
 
 
 def main():
-    for pos in lexicon.parts():
-        ws, ev = load_words(pos.name), load_evidence(pos.name)
+    for pos in PARTS:
+        ws, ev = wordfiles.load(pos.name), wordfiles.evidence(pos.name)
         seen, moved = pos.check.seen(ws), []
         for w in ws:
             e = ev.get(w['lemma'])
@@ -29,7 +29,7 @@ def main():
                     moved.append(f'{w["id"]} {field}: {xs} → {want}')
                     xs[:] = want  # values — те же списки, что в записи
         if moved:
-            lexicon.dump_words(ws, pos.name)
+            wordfiles.dump(ws, pos.name)
         print(f'{pos.name}: переставлено {len(moved)}')
         for m in moved:
             print('  ' + m)

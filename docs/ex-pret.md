@@ -6,7 +6,7 @@ sein и haben. Данные — `words` (поле `past`: шесть лиц, к�
 общее со спряжением (лицо, проверка, чтение написанного) — `src/core/finite.ts` и `src/ui/answer/Persons.tsx`. `id`: `pret`.
 
 ## Какие глаголы
-Список — правило `past-spoken` в `rules/past.yaml` (без `then`: это не подсказка). Проверка — `tools/past.py` (её зовёт
+Список — правило `past-spoken` в `rules/past.yaml` (без `then`: это не подсказка). Проверка — `tools/lib/past.py` (её зовёт
 `tools/verify.py`):
 - в правиле два разных источника (`de-wp-praeteritum`, `en-wp-verbs`, `en-wp-preterite`: в разговоре Präteritum — у
   sein, haben и немногих других, у остальных Perfekt);
@@ -43,7 +43,7 @@ sein и haben. Данные — `words` (поле `past`: шесть лиц, к�
 
 ## Подачи
 Те же, что у спряжения (`FORM_HOWS`): основной, во фразе, все лица, письмом, голосом и их сочетания с фразой.
-- **«во фразе»:** пропуск — форма этого лица (`clozes` по полю `past:2s`, `tools/clozes.py`, `finite`): разметка — личная
+- **«во фразе»:** пропуск — форма этого лица (`clozes` по полю `past:2s`, `tools/lib/clozes.py`, `finite`): разметка — личная
   форма изъявительного наклонения того же лица и числа; время — по разметке или по форме, если она есть только в этой
   клетке (warst, wart разметка считает Präsens). Над фразой — «Präteritum». У haben нет фраз для du и ihr: в Tatoeba
   hattest и hattet — почти только в начале вопроса («Hattet ihr Angst?»), где разметка ошибается в наклонении и лице, и в

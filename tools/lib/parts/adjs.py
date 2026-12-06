@@ -1,0 +1,27 @@
+"""Прилагательное: объявление части речи для общего конвейера lib/lexicon.py.
+
+Список лемм — прилагательные ручного отбора v1 (`git show v1:content/build/adjs.json`) и `tools/adjs_seed.yaml`.
+Форм пока нет (lexicon.Bare): запись — лемма, перевод, частотность и уровень.
+"""
+import lexicon
+from checks import adjs
+
+
+class Adj(lexicon.Bare):
+    key, name, wikt = 'a', 'adjs', 'adj'
+    upos = ('ADJ', 'ADV')
+    check = adjs
+
+    def takes(self, upos, morph):
+        # сказуемым или наречием (das ist gut, er läuft schnell) spaCy ставит ADV, но со степенью — у наречий её нет
+        return upos == 'ADJ' or upos == 'ADV' and 'Degree=' in morph
+
+    def seed(self):
+        """Отбор v1, потом tools/adjs_seed.yaml: уровень и подсказка значения — решения (docs/data-model.md)."""
+        out = lexicon.v1('content/build/adjs.json')
+        for w, x in super().seed().items():
+            out.setdefault(w, {'w': w, 'lv': x['lv']})['ru'] = x['ru']
+        return out
+
+
+POS = Adj()

@@ -1,6 +1,6 @@
 {
   "include": ["tools"],
-  "extraPaths": ["tools"],
+  "extraPaths": ["tools/lib"],
   "pythonVersion": "3.12",
   "typeCheckingMode": "basic"
 }

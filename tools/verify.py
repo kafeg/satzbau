@@ -7,10 +7,11 @@
 """
 import collections, glob, json, os, re, sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import cells, letters, lexicon, nums, past  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lib'))
+import cells, letters, lexicon, nums, past, wordfiles  # noqa: E402
 from checks import rules, sentences, themes  # noqa: E402
-from checks.words import check_distinct, check_word as words_check, load_evidence, load_words  # noqa: E402
+from checks.words import check_distinct, check_word as words_check  # noqa: E402
+from parts import PARTS  # noqa: E402
 from srcs import ROOT, ru_items  # noqa: E402
 from verb_facts import verb_facts  # noqa: E402
 
@@ -22,16 +23,16 @@ def full(errors):
     """Импорт по data/raw (без записи) даёт те же выписки evidence/ строка в строку и те же слова words/:
     каждая клетка-факт совпадает вместе с порядком (первая — основная), кроме клеток в `decided`;
     level, sense, skip — решения. Так рефакторинг конвейера и ручные правки без причины видны сразу."""
-    for pos in lexicon.parts():
+    for pos in PARTS:
         name, spec = pos.name, pos.check
-        records, lines = lexicon.build(pos)[:2]
+        records, lines = lexicon.build(pos, PARTS)[:2]
         path = os.path.join(lexicon.ROOT, 'evidence', f'{name}.jsonl')
         have = open(path, encoding='utf-8').read().splitlines()
-        want = lexicon.evidence_text(lines).splitlines()
+        want = wordfiles.evidence_text(lines).splitlines()
         bad = [w.split('"', 4)[3] for h, w in zip(have, want) if h != w] + (['число строк'] if len(have) != len(want) else [])
         for b in bad:
             errors[f'evidence-{name}'].append(f'{b}: выписка не совпадает с источниками')
-        words = {w['id']: w for w in load_words(name)}
+        words = {w['id']: w for w in wordfiles.load(name)}
         for i in sorted(set(words) ^ {r['id'] for r in records}):
             errors[f'import-{name}'].append(f'{i}: запись есть только в {"words" if i in words else "импорте"}')
         for r in records:
@@ -53,8 +54,8 @@ def main():
     def warn(kind, w, msg):
         warnings[kind].append(f'{w["id"]}: {msg}')
     by = {}
-    for pos in lexicon.parts():
-        ws, ev = load_words(pos.name), load_evidence(pos.name)
+    for pos in PARTS:
+        ws, ev = wordfiles.load(pos.name), wordfiles.evidence(pos.name)
         by[pos.name] = ws
         seen = pos.check.seen(ws)
         for w in ws:

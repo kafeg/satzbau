@@ -6,12 +6,11 @@
 Пишет evidence/ipa.jsonl: лемма слова курса и все разные транскрипции каждого источника, как в нём написаны.
 Нужны data/raw (tools/fetch.py). Выписка в git: build.py и verify.py работают по ней без сети.
 """
-import glob, json, os, sys
+import json, os, sys
 
-import yaml
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import srcs  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lib'))
+import srcs, wordfiles  # noqa: E402
 
 OUT = os.path.join(srcs.ROOT, 'evidence', 'ipa.jsonl')
 FILES = {'dewikt': 'dewikt.jsonl.gz', 'enwikt': 'kaikki-de.jsonl'}
@@ -19,10 +18,7 @@ FILES = {'dewikt': 'dewikt.jsonl.gz', 'enwikt': 'kaikki-de.jsonl'}
 
 def course():
     """Леммы слов курса (level не null) всех частей речи."""
-    out = set()
-    for p in glob.glob(os.path.join(srcs.ROOT, 'words', '*', '*.yaml')):
-        out |= {w['lemma'] for w in yaml.safe_load(open(p, encoding='utf-8')) or [] if w.get('level')}
-    return out
+    return {w['lemma'] for w in wordfiles.course()}
 
 
 def ipas(name, wanted):

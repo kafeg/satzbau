@@ -10,12 +10,11 @@
                          множественного.
 Нужны data/raw (tools/fetch.py). Выписки в git: verify.py и build.py работают по ним без сети.
 """
-import glob, json, os, re, sys
+import json, os, re, sys
 
-import yaml
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import srcs  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lib'))
+import srcs, wordfiles  # noqa: E402
 from hints import IMP, PERSONS, TRUTH, applies, field, holds, plural_type, rule_list, stem_ends  # noqa: E402
 
 ROOT = srcs.ROOT
@@ -40,9 +39,7 @@ def en_head(entry):
 
 
 def main():
-    words = set()
-    for p in glob.glob(os.path.join(ROOT, 'words', 'nouns', '*.yaml')):
-        words |= {w['lemma'] for w in yaml.safe_load(open(p, encoding='utf-8')) or []}
+    words = {w['lemma'] for w in wordfiles.load('nouns')}
     rs = rule_list()
     # значения полей у слов словаря: род — все записи, тип множественного — по первой форме каждой записи
     values = {'gender': {}, 'plural': {}}

@@ -1,4 +1,4 @@
-# Вопросительные слова — нужен только импорту (tools/import_questions.py), дальше правда — words/questions.
+# Вопросительные слова — нужен только импорту (tools/import_words.py questions), дальше правда — words/questions.
 # Правило (docs/data-model.md, «Союз и вопросительное слово: список»): каждое вопросительное слово из первых 5000
 # лемм по FrequencyWords (запись dewikt pron или adv с пометой «Interrogativ…» или «Frage…» у записи или значения),
 # которое во фразах базы — вопросительное (от 10 токенов с PronType=Int у spaCy и не меньше половины токенов

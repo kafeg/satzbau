@@ -10,19 +10,18 @@ from urllib.parse import urlparse
 
 import yaml
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import cells, clozes, examples, hints, letters, lexicon, nums, past, ru_report  # noqa: E402
-from checks import words as wordcheck  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lib'))
+import cells, clozes, examples, hints, letters, nums, past, translations, wordfiles  # noqa: E402
 from checks.verbs import verb_class  # noqa: E402
+from parts import PARTS  # noqa: E402
 from verb_facts import verb_facts  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'build', 'satzbau.sqlite')
-PARTS = lexicon.parts()
-# колонки words: общие, потом колонки частей речи (Pos.columns, в порядке lexicon.PARTS), потом общие
+# колонки words: общие, потом колонки частей речи (Pos.columns, в порядке parts.PARTS), потом общие
 HEAD = ['id TEXT PRIMARY KEY', 'pos TEXT NOT NULL', 'lemma TEXT NOT NULL', 'sense TEXT']
-# выводы сборки, не поля words/: refl и asked — по фразам (tools/verb_facts.py), vclass — класс глагола по формам,
-# preterite — Präteritum спрашиваем (tools/past.py)
+# выводы сборки, не поля words/: refl и asked — по фразам (tools/lib/verb_facts.py), vclass — класс глагола по формам,
+# preterite — Präteritum спрашиваем (tools/lib/past.py)
 TAIL = ['ru TEXT', 'ru_llm INTEGER NOT NULL', 'en TEXT', 'en_llm INTEGER NOT NULL', 'freq INTEGER', 'level TEXT',
         'skip TEXT NOT NULL', 'refl INTEGER', 'asked TEXT', 'vclass TEXT', 'preterite INTEGER']
 COLUMNS = {c: k for p in PARTS for c, k in p.columns.items()}
@@ -47,19 +46,19 @@ CREATE TABLE rules (id TEXT PRIMARY KEY, field TEXT NOT NULL, value TEXT NOT NUL
 -- подсказка по полю слова: правило, верно ли оно для слова (иначе — исключение), последняя часть сложного
 CREATE TABLE hints (word_id TEXT NOT NULL, field TEXT NOT NULL, rule_id TEXT NOT NULL, ok INTEGER NOT NULL,
   head TEXT, PRIMARY KEY (word_id, field)) WITHOUT ROWID;
--- фраза для подачи «во фразе» (tools/clozes.py): поле слова, фраза, номер токена-пропуска и второй части рамки
+-- фраза для подачи «во фразе» (tools/lib/clozes.py): поле слова, фраза, номер токена-пропуска и второй части рамки
 -- (приставка отделяемого, инфинитив модального — подчёркнута) или NULL
 CREATE TABLE clozes (word_id TEXT NOT NULL, field TEXT NOT NULL, sentence INTEGER NOT NULL, gap INTEGER NOT NULL,
   part INTEGER, PRIMARY KEY (word_id, field)) WITHOUT ROWID;
--- пример в разборе (tools/examples.py): поле (sg, pl, pres:2s), фраза, токен слова и отделяемой приставки
+-- пример в разборе (tools/lib/examples.py): поле (sg, pl, pres:2s), фраза, токен слова и отделяемой приставки
 CREATE TABLE examples (word_id TEXT NOT NULL, field TEXT NOT NULL, sentence INTEGER NOT NULL, i INTEGER NOT NULL,
   also INTEGER, PRIMARY KEY (word_id, field)) WITHOUT ROWID;
--- алфавит (tools/letters.py): n — порядок новых; cond — условие звука на экране; near, similar — варианты ответа;
+-- алфавит (tools/lib/letters.py): n — порядок новых; cond — условие звука на экране; near, similar — варианты ответа;
 -- words — слова курса со звуком на месте: [{id, de, g, ru, at, len}]; total и ok — доля правила звука
 CREATE TABLE letters (id TEXT PRIMARY KEY, n INTEGER NOT NULL, glyph TEXT, name TEXT, name_ipa TEXT, sound TEXT,
   ipa TEXT, graph TEXT, cond TEXT, near TEXT NOT NULL, similar TEXT NOT NULL, words TEXT NOT NULL,
   total INTEGER NOT NULL, ok INTEGER NOT NULL, sources TEXT NOT NULL);
--- клетки правила (cells/, tools/cells.py): n — порядок новых; title — крупно на знакомстве; answer — ответ (kein,
+-- клетки правила (cells/, tools/lib/cells.py): n — порядок новых; title — крупно на знакомстве; answer — ответ (kein,
 -- nicht; nom, acc — какая из пары форм рамки); text и pairs — знакомство; why — варианты правила строкой в разборе
 -- (JSON), {} — решающее во фразе, *…* — жирным
 CREATE TABLE cells (id TEXT PRIMARY KEY, n INTEGER NOT NULL, rule TEXT NOT NULL, title TEXT NOT NULL, answer TEXT NOT NULL,
@@ -70,7 +69,7 @@ CREATE TABLE cells (id TEXT PRIMARY KEY, n INTEGER NOT NULL, rule TEXT NOT NULL,
 CREATE TABLE frames (cell TEXT NOT NULL, i INTEGER NOT NULL, sentence INTEGER NOT NULL, gap_at INTEGER NOT NULL,
   gap_len INTEGER NOT NULL, mark_at INTEGER NOT NULL, mark_len INTEGER NOT NULL, words TEXT NOT NULL, buttons TEXT,
   right TEXT, why INTEGER NOT NULL, PRIMARY KEY (cell, i)) WITHOUT ROWID;
--- числа (numbers/, tools/nums.py): ступень правила сложения; n — порядок новых; text — правило на знакомстве; shown —
+-- числа (numbers/, tools/lib/nums.py): ступень правила сложения; n — порядок новых; text — правило на знакомстве; shown —
 -- числа знакомства; words — числа ступени и написания [[47, ["siebenundvierzig"]]], первое — основное
 CREATE TABLE numbers (id TEXT PRIMARY KEY, n INTEGER NOT NULL, title TEXT NOT NULL, text TEXT NOT NULL,
   shown TEXT NOT NULL, words TEXT NOT NULL, sources TEXT NOT NULL);
@@ -112,10 +111,8 @@ def cell(pos, w, c):
 
 def words():
     for pos in PARTS:
-        d = pos.name
-        for p in sorted(glob.glob(os.path.join(ROOT, 'words', d, '*.yaml'))):
-            for w in yaml.safe_load(open(p, encoding='utf-8')) or []:
-                yield pos, w
+        for w in wordfiles.load(pos.name):
+            yield pos, w
 
 
 def skip(pos, w, ev):
@@ -157,7 +154,7 @@ def main():
     # free — слова курса, к которым токены фраз не привязаны (Pos.linked): их ищет во фразе сам поиск примера;
     # shown — все слова курса (пример есть и у Eltern, Leute), course — те, у кого ещё подсказки и фразы для пропуска
     course, verbs, freq, free, shown = {}, set(), {}, [], {}
-    ev = {pos.name: wordcheck.load_evidence(pos.name) for pos in PARTS}
+    ev = {pos.name: wordfiles.evidence(pos.name) for pos in PARTS}
     for pos, w in words():
         ids.add(w['id'])
         freq[w['id']] = w.get('freq')
@@ -264,7 +261,7 @@ def main():
     print(f'{os.path.relpath(OUT, ROOT)}: слов {len(ids)}, подсказок {n_hints}, фраз {n}, для пропуска {", ".join(f"{f} {sum(k[1] == f for k in gaps)}" for f in clozes.GAPS)}, примеров {len(exs)}, букв и сочетаний {len(abc)}, фраз клеток правила {n_frames}, чисел {sum(len(ws) for _, ws in num)}, возвратных {sum(f['refl'] for f in facts.values())}, безличных {sum(bool(f['asked']) for f in facts.values())}, '
           f'{os.path.getsize(OUT) / 1e6:.1f} МБ, сжатая {os.path.getsize(OUT + ".gz") / 1e6:.1f} МБ')
     # перевод — ответ «Слов»: сколько из LLM и с общим первым переводом (списком — tools/ru_report.py -v)
-    ru_report.main(False)
+    translations.report(False)
 
 
 if __name__ == '__main__':

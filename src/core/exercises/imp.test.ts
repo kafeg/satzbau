@@ -49,7 +49,7 @@ test('письмом: глагол или форма целиком; чужое 
   expect(read(FAHREN, 'fähr', 'du')).toEqual({ p: 'du', f: 'fähr' })
 })
 
-test('основа du по Präsens — как du_stem в tools/hints.py', () => {
+test('основа du по Präsens — как du_stem в tools/lib/hints.py', () => {
   expect(duStem(GEBEN)).toBe('gib')
   expect(duStem(verb('lesen', ['lese', 'liest', 'liest', 'lesen', 'lest', 'lesen'], 'las', 'gelesen'))).toBe('lies')
   expect(duStem(verb('arbeiten', ['arbeite', 'arbeitest', 'arbeitet', 'arbeiten', 'arbeitet', 'arbeiten'], 'arbeitete', 'gearbeitet'))).toBe('arbeit')

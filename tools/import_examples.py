@@ -13,9 +13,9 @@
 """
 import collections, glob, json, os, re, sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lib'))
 import srcs  # noqa: E402
-from import_sentences import candidates, link, load_words, part  # noqa: E402
+from tatoeba import candidates, link, load_words, part  # noqa: E402
 
 ROOT = srcs.ROOT
 PER_WORD = 3

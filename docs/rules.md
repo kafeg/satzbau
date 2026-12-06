@@ -11,8 +11,8 @@
 | источники | `rules/sources.yaml`: адрес и лицензия |
 | доля правила на всём словаре | `evidence/rules.jsonl` — `tools/import_rules.py` по `data/raw` |
 | последняя часть сложных слов базы | `evidence/heads.jsonl` — тот же скрипт, `dewikt` и `enwikt`; её род и тип множественного |
-| выбор подсказки для слова | `tools/hints.py` — один код для `verify.py` и `build.py` |
-| проверки | `tools/checks/rules.py` (в `verify.py`), `tools/test_rules.py`, `tools/check_sources.py` |
+| выбор подсказки для слова | `tools/lib/hints.py` — один код для `verify.py` и `build.py` |
+| проверки | `tools/lib/checks/rules.py` (в `verify.py`), `tools/tests/test_rules.py`, `tools/check_sources.py` |
 | в базе | `rules` (id, field, value, text, n, ok, sources) и `hints` (word_id, field, rule_id, ok, head) |
 
 ## Правило
@@ -37,7 +37,7 @@
   `then: {past: …}`): окончание к основной форме er — `—` (ich = er), `-st`, `-en` (после -e — -n: hatten), `-t`.
   Значение слова — основные формы er и лица; у er правила нет (форму er учат). Строка правила — `title`. Имя подсказки —
   `past:2s` (`docs/ex-pret.md`). Правило без `then` — `past-spoken` (`verbs`: sein, haben): не подсказка, а список
-  глаголов упражнения; его источники и долю во фразах проверяет `tools/past.py`.
+  глаголов упражнения; его источники и долю во фразах проверяет `tools/lib/past.py`.
 - `person` — лицо Präsens (`1s` … `3p`), только у правил окончаний (`then: {pres: -st}`): «du → -st». Значение слова —
   его основная форма лица без приставки; правило верно, если форма кончается окончанием правила (liest → -t; du heißt —
   исключение из -st, wir wandern — из -en). У неправильного глагола (sein, kann; класс — `verb_class`) значения нет:
@@ -54,7 +54,7 @@
 - `gender` — список родов (`[m, n]`): правило касается только слов этого рода. Само по себе
   (`when: {gender: [f]}` — «die → -(e)n») или вместе с `suffix`/`list` («-er (der, das) → —»);
   не с `head` и не в правиле о роде.
-- `then` — поле из `FIELDS` в `tools/hints.py` и значение; `head` — «как у последней части»:
+- `then` — поле из `FIELDS` в `tools/lib/hints.py` и значение; `head` — «как у последней части»:
   - `gender` — `m`, `f`, `n`;
   - `plural` — тип множественного, как в упражнении (`docs/ex-plural.md`): `-e`, `¨-e`, `-er`,
     `¨-er`, `-(e)n`, `-s`, `—`, `¨`. Тип слова — тип его первой формы, разбор тот же, что в
@@ -123,7 +123,7 @@ en.wikipedia «German verbs» и «German conjugation». sein — «движен
 ## Подсказка для слова
 Подсказка считается при сборке базы, а не при ответе: приложение только читает её из `hints`.
 Ответ проверяется по фактам слова (`docs/app.md`, «Упражнение»), правило лишь объясняет. Подсказкой
-бывает только правило с долей не меньше 75% (`MIN_SHARE` в `tools/hints.py`): более слабое ничего не
+бывает только правило с долей не меньше 75% (`MIN_SHARE` в `tools/lib/hints.py`): более слабое ничего не
 объясняет, а с «исключением» почти у каждого слова учит неверному ожиданию. Слабые правила (der → -e,
 26%) остаются в данных и в доле. Из правил того же поля, что подходят слову, берётся самое надёжное,
 которое даёт значение слова.
@@ -144,7 +144,7 @@ en.wikipedia «German verbs» и «German conjugation». sein — «движен
 
 Исключения среди слов базы — предупреждения со списком: их видно, но они не ошибка.
 
-`tools/test_rules.py` (в CI) подсовывает проверке выдуманные правила — один источник, один
+`tools/tests/test_rules.py` (в CI) подсовывает проверке выдуманные правила — один источник, один
 источник дважды, чужой сайт, пометку LLM, правило без проверки на словаре, два условия, род в
 правиле о роде, тип множественного вне типов — и ждёт ошибку; проверяет разбор типа
 множественного и выбор подсказки на настоящих словах: род (Zeitung, Kinderzimmer, Auge, Kuchen,
@@ -175,11 +175,11 @@ Kinderzimmer, Tisch, Charakter; исключения Hand, Käse, Garten, Rucksa
 
 **Употребление и падеж — правила на клетках:** nicht или kein (`docs/ex-neg.md`), Nominativ или Akkusativ
 (`docs/ex-case.md`), окончания прилагательных (`docs/ex-adj.md`), ein, mein, dieser (`docs/ex-det.md`), am, um, im (`docs/ex-time.md`), aber или sondern (`docs/ex-sondern.md`). Клетки — в `cells/<правило>.yaml` (не в `rules/`: правило не о поле слова), отбор фраз — модуль
-правила (`tools/cells_neg.py`, `tools/cells_case.py`, `tools/cells_adj.py`, `tools/cells_det.py`, `tools/cells_time.py`, `tools/cells_sondern.py`), источники проверяет `tools/check_sources.py`, долю — `tools/cells.py` на фразах курса (там,
+правила (`tools/lib/cells_neg.py`, `tools/lib/cells_case.py`, `tools/lib/cells_adj.py`, `tools/lib/cells_det.py`, `tools/lib/cells_time.py`, `tools/lib/cells_sondern.py`), источники проверяет `tools/check_sources.py`, долю — `tools/lib/cells.py` на фразах курса (там,
 где выбор есть), проверку держит `verify.py`. Подсказка — правило клетки строкой в разборе; `hints` его не касается.
 
 **Сложение чисел — правило на ступенях** (`docs/ex-num.md`): ступени — в `numbers/numbers.yaml` (13–19 — единицы +
-zehn, 21–99 — единицы + und + десятки…), источники проверяет `tools/check_sources.py`, проверку на словаре — `tools/nums.py`
+zehn, 21–99 — единицы + und + десятки…), источники проверяет `tools/check_sources.py`, проверку на словаре — `tools/lib/nums.py`
 в `verify.py`: у каждого собранного слова, что есть в `dewikt`, значение из глоссы — то же число. Исключений нет: особые
 формы (sechzehn, dreißig) — слова ступени наизусть.
 

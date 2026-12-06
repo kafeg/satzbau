@@ -2,7 +2,7 @@
 
 Свой вход в разделе «Основы», после «Слов» (`pos: 'base'`): числа не открывают другие упражнения, и их не открывают
 слова (`docs/app.md`, «Вход»). Лимит новых в день — общий на входы. Урок, повторы и журнал — общие. Код:
-`src/core/exercises/num.ts`, экран — `src/ui/exercises/Num.tsx`, данные — `numbers/numbers.yaml` и `tools/nums.py`.
+`src/core/exercises/num.ts`, экран — `src/ui/exercises/Num.tsx`, данные — `numbers/numbers.yaml` и `tools/lib/nums.py`.
 
 ## Записи
 Карточка — **ступень** правила, не число: 1001 карточка на числа учила бы одно и то же. Ступеней пять, порядок в файле —
@@ -18,7 +18,7 @@
 
 - **Правило — из двух свободных источников** (`rules/sources.yaml`: de.wikipedia «Zahlennamen» и «Zahlwort»,
   en.wikipedia «German grammar»), цитаты проверяет `tools/check_sources.py`.
-- **Проверка на словаре** — `tools/nums.py` в `verify.py`: ступени покрывают 0–1000 ровно по разу; слова наизусть есть в
+- **Проверка на словаре** — `tools/lib/nums.py` в `verify.py`: ступени покрывают 0–1000 ровно по разу; слова наизусть есть в
   выписке `dewikt`; у каждого собранного слова, что есть в словаре, значение из глоссы совпадает с числом («die
   Kardinalzahl zwischen sechsundvierzig und achtundvierzig» → 47; соседи, цифры, «plus», «Multiplikation»). Выписка —
   `tools/import_numbers.py` → `evidence/numbers.jsonl` (записи `num` с глоссой о количественном числе).

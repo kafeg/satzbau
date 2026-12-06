@@ -12,6 +12,9 @@ import glob, os, subprocess, sys
 
 import yaml
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lib'))
+import wordfiles  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POS = {'n': 'nouns', 'v': 'verbs', 'a': 'adjs'}
 
@@ -20,10 +23,8 @@ def course():
     """(часть речи, лемма) → id записей курса (level задан)."""
     out = {}
     for pos, d in POS.items():
-        for p in glob.glob(os.path.join(ROOT, 'words', d, '*.yaml')):
-            for w in yaml.safe_load(open(p, encoding='utf-8')) or []:
-                if w.get('level'):
-                    out.setdefault((pos, w['lemma']), []).append(w['id'])
+        for w in wordfiles.course(d):
+            out.setdefault((pos, w['lemma']), []).append(w['id'])
     return out
 
 

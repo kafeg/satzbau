@@ -3,7 +3,7 @@
 Четвёртое упражнение на клетки правила (`docs/app.md`, «Карточка и элемент»), раздел «Фразы»: знакомство с клеткой,
 потом фраза, где пропуск — артикль-слово целиком («Ich bin ___ Frau.»), и кнопки — его формы по роду: ein, eine или
 dieser, diese, dieses. Код: `src/core/exercises/det.ts` (общее — `src/core/cell.ts`), экран — `src/ui/exercises/Det.tsx`
-(общее — `src/ui/answer/Cell.tsx`), данные — `cells/det.yaml` и `tools/cells_det.py` (общий отбор — `tools/cells.py`).
+(общее — `src/ui/answer/Cell.tsx`), данные — `cells/det.yaml` и `tools/lib/cells_det.py` (общий отбор — `tools/lib/cells.py`).
 
 ## Что спрашиваем
 **Ответ — форма из фразы** (`Frame.right`), кнопки — формы той же основы (`Frame.buttons`): mein, meine; jeder, jede,
@@ -22,15 +22,15 @@ mein в мужском и среднем роде окончания нет, п�
 Источники — en.wikipedia «German declension» («Adjectival pronouns»: таблицы ein-слов и dieser), de.wikipedia
 «Deutsche Deklination» («Paradigma ein», кто склоняется так же) и de.wikipedia «Demonstrativpronomen» (таблица
 dieser); строки проверяет `tools/check_sources.py`. Доля таблицы на разметке фраз курса — 99,8 %
-(`tools/cells_det.py`, `share`); слабее 75 % — ошибка `verify.py`.
+(`tools/lib/cells_det.py`, `share`); слабее 75 % — ошибка `verify.py`.
 
-## Какие фразы годятся (`tools/cells_det.py`)
+## Какие фразы годятся (`tools/lib/cells_det.py`)
 - **форма по таблице** (род — по `words/`, число — по разметке) **равна форме во фразе** — так отсекаются ошибки
   разметки и Akkusativ мужского рода (meinen);
 - артикль-слово в Nominativ прямо перед существительным курса с одним родом: прилагательное между ними выдало бы род
   окончанием; у ein и jeder мн. ч. нет;
 - euer нет: основа меняется (euer, eure) — длина пропуска выдала бы ответ;
-- общее (`tools/cells.py`): перевод есть, до 10 слов, все существительные и глаголы привязаны к словам курса.
+- общее (`tools/lib/cells.py`): перевод есть, до 10 слов, все существительные и глаголы привязаны к словам курса.
 
 Рамок около 4 600: ein-слова — 3 500, dieser-слова — 1 150.
 

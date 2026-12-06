@@ -39,7 +39,7 @@ export function impOptions(w: Verb): string[] {
   return [...new Set([...impPersons(w).map((p) => verbOf(main(w, p))), ...(w.pres[1]?.[0] ? [verbOf(w.pres[1][0])] : [])])]
 }
 
-// основа du по Präsens, как du_stem в tools/hints.py: du без -st; где du = er (liest), — без -t; arbeitest → arbeit
+// основа du по Präsens, как du_stem в tools/lib/hints.py: du без -st; где du = er (liest), — без -t; arbeitest → arbeit
 export function duStem(w: Verb): string {
   const d = verbOf(w.pres[1]?.[0] ?? '')
   const er = verbOf(w.pres[2]?.[0] ?? '')

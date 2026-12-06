@@ -54,9 +54,10 @@ core/    чистые функции: ни React, ни браузера    → t
 | `tsc` (`tsconfig.json`): `strict`, `noUncheckedIndexedAccess`, `noUnusedLocals`, `noUnusedParameters`, `noFallthroughCasesInSwitch`, `noImplicitReturns`, `verbatimModuleSyntax` | типы, неиспользуемое, `case` без `break`, ветка без `return`; `import type` для типов |
 | ESLint (`eslint.config.js`): typescript-eslint `recommendedTypeChecked`, `switch-exhaustiveness-check`, `eslint-plugin-react-hooks` `recommended-latest`; 0 предупреждений | обещание без `await` или `void` (`no-floating-promises`, `no-misused-promises`), `any` наружу, лишнее `as`; новый вариант union без ветки; правила хуков, зависимости эффектов, часы и случайность в рендере (`purity`), `ref` в рендере, `setState` в эффекте |
 | knip (`knip.json`) | мёртвые файлы и экспорты, неиспользуемые и **незаявленные** зависимости (импорт пакета, которого нет в `package.json`); экспорт, нужный только своему файлу или тесту, — не мёртвый; `public/sw.js` — точка входа |
-| jscpd (`.jscpd.json`) | копия кода от 50 токенов в `src/` (ts, tsx, с тестами) и `tools/` (py); любая — ошибка. Общее — функцией в модуль, который берут оба (`_once` в `tools/clozes.py`). CSS не проверяем |
+| jscpd (`.jscpd.json`) | копия кода от 50 токенов в `src/` (ts, tsx, с тестами) и `tools/` (py); любая — ошибка. Общее — функцией в модуль, который берут оба (`_once` в `tools/lib/clozes.py`). CSS не проверяем |
 | ruff (`ruff.toml`, только в CI и руками: `uvx ruff@0.17.6 check`) | Python в `tools/`: неиспользуемое и неопределённое (`F`), ловушки (`B`: замыкание на переменной цикла — значение привязывается умолчанием `def f(x, v=v)`, изменяемое умолчание); набор правил явный — у ruff он меняется с версией |
-| pyright (`pyrightconfig.json`, режим `basic`, версия закреплена точно; в CI и руками: `uvx pyright@1.1.414 --pythonpath .venv/bin/python`) | типы в `tools/`: опечатка в ключе записи с объявленным типом (`srcs.Verb`), `None` там, где ждут строку или список, не тот аргумент. Границы — `Word`, `Evidence` (`checks/words.py`), `Extract` (`lexicon.py`). В CI только PyYAML: импорт spaCy — исключение строкой у места `# pyright: ignore[reportMissingImports] -- причина` |
+| pyright (`pyrightconfig.json`, режим `basic`, версия закреплена точно; в CI и руками: `uvx pyright@1.1.414 --pythonpath .venv/bin/python`) | типы в `tools/`: опечатка в ключе записи с объявленным типом (`srcs.Verb`), `None` там, где ждут строку или список, не тот аргумент. Границы — `Word`, `Evidence` (`lib/wordfiles.py`), `Extract` (`lib/lexicon.py`). В CI только PyYAML: импорт spaCy — исключение строкой у места `# pyright: ignore[reportMissingImports] -- причина` |
+| `tools/tests/test_arch.py` (в CI и руками: `.venv/bin/python -I tools/tests/test_arch.py`) | слои конвейера: циклы в `tools/lib/`, импорт команды, чтение `words/` мимо `lib/wordfiles.py`, вторая `feats` или `MIN_SHARE`, рост имён частей речи строкой (храповик), карта `tools/` — `docs/data-model.md`, «Конвейер: файлы и слои» |
 
 `any` в коде нет: данные снаружи (JSON, строки sql.js) приводятся к своему типу на границе (`as Noun['gender']`),
 реестры — `Exercise<unknown, Word>`, `View<unknown, Word>` (методы контракта бивариантны). Исключение линтера —
@@ -284,7 +285,7 @@ type Exercise<A, W extends Word = Noun> = {
   `key` неверных через запятую («2s:fahrt,2p:fährt»: в формах бывает пробел; все верны — пусто). Ошибочная карточка возвращается в конец урока
   одна, основной подачей, с вопросом первой неверной строки.
 - **Фраза для пропуска** (`clozes` в базе, строит `tools/build.py` по таблице «поле → как найти пропуск»
-  `GAPS` в `tools/clozes.py`; тесты — `tools/test_clozes.py` и `src/store/db.test.ts`). Ключ — слово и поле.
+  `GAPS` в `tools/lib/clozes.py`; тесты — `tools/tests/test_clozes.py` и `src/store/db.test.ts`). Ключ — слово и поле.
   Порядок (`clozes.rank`): сначала есть русский перевод; потом простота по уровню слова — самое редкое слово фразы
   (сущ. и глаголы по `freq` слов базы; слово не из базы — редкое; спрашиваемое не считается) в пределах порога уровня,
   до двух порогов или дальше (`clozes.limits`: чаще порога три четверти слов уровня, A1 ≈ 8000) — мягко, ступенью, а не
@@ -343,8 +344,8 @@ type Exercise<A, W extends Word = Noun> = {
 - **Шрифт по длине** — одно правило (`ui/answer/fit.ts` и `.fit` в стилях): `--len` — самый длинный текст в знаках,
   размер — чтобы он влез в `--fit-w` (по умолчанию ширина контейнера: карточка задания, карточка разбора), но не крупнее
   `--fit-max`. Им пользуются слово в карточке, строки раскладки и строка форм; слово не рвётся посередине.
-- **Пример** — `example(слово, поле)` (`Facts.example`): выбран при сборке (`tools/examples.py`, таблица `examples`, как
-  фраза для пропуска; тесты — `tools/test_clozes.py` и `src/store/db.test.ts`). Поля: `sg` — слово в ед. ч. (к роду:
+- **Пример** — `example(слово, поле)` (`Facts.example`): выбран при сборке (`tools/lib/examples.py`, таблица `examples`, как
+  фраза для пропуска; тесты — `tools/tests/test_clozes.py` и `src/store/db.test.ts`). Поля: `sg` — слово в ед. ч. (к роду:
   сначала фразы, где прямо перед словом артикль, который род выдаёт однозначно: der у m, das у n, die, eine, keine у f —
   у 70,9 % слов; потом ein, kein у m и n (der и das не различают) — вместе 77,8 %; «Ich will Geld» род не показывает;
   проверка — не ниже 65 % и 75 %), `pl` — во мн. ч., `pres:2s` — эта форма
@@ -394,9 +395,9 @@ type Exercise<A, W extends Word = Noun> = {
 
 ## Поток от данных до ответа
 **При сборке базы** (`tools/build.py`, в CI): слова, темы, фразы и правила (`rules/`, доли и
-сложные слова из `evidence/`) → для каждого слова и поля подсказка (`tools/hints.py`) → таблицы
+сложные слова из `evidence/`) → для каждого слова и поля подсказка (`tools/lib/hints.py`) → таблицы
 SQLite: `words`, `themes`, `sentences`, `tokens`, `rules`, `hints`, `clozes` (фразы для «во фразе»), `letters`,
-`cells` и `frames` (клетки правила и их фразы, `tools/cells.py`).
+`cells` и `frames` (клетки правила и их фразы, `tools/lib/cells.py`).
 
 **В приложении:**
 1. `store/db.ts` открывает базу: слова, темы, `example(слово, поле)`, `hint(слово, поле)`,
@@ -464,11 +465,11 @@ given: '2s:fährst'}` (`key` — «лицо:форма»). Почему:
 |---|---|---|
 | типы | `Word` по `pos`; `Card.word: Word`, `Card.q`; `Verb.refl` | `core/types.ts`, `core/lesson.ts` |
 | глагол | лица, класс, смена гласной, формы с местоимением | `core/verb.ts` |
-| чтение базы | `example(слово, 'pres:2s')` — выбран при сборке (`tools/examples.py`); `refl`, `asked` — выводы сборки | `store/db.ts` |
+| чтение базы | `example(слово, 'pres:2s')` — выбран при сборке (`tools/lib/examples.py`); `refl`, `asked` — выводы сборки | `store/db.ts` |
 | упражнение | `conj: Exercise<Conj, Verb>`: `ask`, `asks`, `order`, `check` — форма в `pres[лицо]` | `core/exercises/conj.ts` |
 | урок | вопрос показа и подача в `steps`; строки шага и запись по карточке — `questions`, `results`; повтор ошибки с вопросом | `core/lesson.ts`, `core/run.ts` |
-| фраза для пропуска | строки `pres:1s` … `pres:3p` в `GAPS` своей части речи | `tools/clozes.py`, `tools/build.py` |
-| подсказка | правила окончаний `rules/pres.yaml`, имя подсказки — `pres:2s` | `tools/hints.py` |
+| фраза для пропуска | строки `pres:1s` … `pres:3p` в `GAPS` своей части речи | `tools/lib/clozes.py`, `tools/build.py` |
+| подсказка | правила окончаний `rules/pres.yaml`, имя подсказки — `pres:2s` | `tools/lib/hints.py` |
 | экран | `View<Conj, Verb>` | `ui/exercises/Conj.tsx` |
 | общие части | `WordPrompt`, `Board`, `WordFacts`, `Example` — `Word`; новая — `FormsTable` | `ui/answer/` |
 | главная | раздел по `Exercise.pos` | `ui/Home.tsx` |
