@@ -53,7 +53,7 @@ export const GEBEN = verb('geben', ['gebe', 'gibst', 'gibt', 'geben', 'gebt', 'g
 export const GEHEN = verb('gehen', ['gehe', 'gehst', 'geht', 'gehen', 'geht', 'gehen'], 'ging', 'gegangen')
 
 // клетка правила (rule — файл cells/<rule>.yaml): по фразе t:0, t:1… на каждое слово курса из words
-const frame = (id: string, word: string): Frame => ({ id, de: 'kein Wort.', tr: 'нет слова', gap: [0, 4], mark: [5, 4], words: [word], pair: null, right: null, why: 0 })
+const frame = (id: string, word: string): Frame => ({ id, de: 'kein Wort.', tr: 'нет слова', gap: [0, 4], mark: [5, 4], words: [word], buttons: null, right: null, why: 0 })
 export const cell = (rule: string, lemma: string, words: string[], extra: Partial<Cell> = {}): Cell => ({
   id: `${rule}-${lemma}`,
   pos: 'cell',

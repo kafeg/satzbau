@@ -64,7 +64,7 @@ function reply({ card: c, q }: Question, ok: boolean, how: How): unknown {
   // nicht или kein: неверно — другая кнопка
   if (c.ex.id === 'neg' && w.pos === 'cell') return answerOf(q!, ok ? w.answer : ANSWERS.find((x) => x !== w.answer)!)
   // Nominativ или Akkusativ: неверно — другая форма пары
-  if (c.ex.id === 'case' && w.pos === 'cell') return answerOf(q!, ok ? rightOf(w, q) : frameOf(w, q)!.pair!.find((x) => x !== rightOf(w, q))!)
+  if ((c.ex.id === 'case' || c.ex.id === 'det') && w.pos === 'cell') return answerOf(q!, ok ? rightOf(w, q) : frameOf(w, q)!.buttons!.find((x) => x !== rightOf(w, q))!)
   // окончания прилагательных: неверно — другое окончание
   if (c.ex.id === 'adj' && w.pos === 'cell') return answerOf(q!, ok ? rightOf(w, q) : ENDINGS.find((x) => x !== rightOf(w, q))!)
   throw new Error(`нет ответа для ${c.ex.id}`)
@@ -285,7 +285,7 @@ test('ученик 120 дней с другими настройками: без
   expect(issues).toEqual([])
   // без подач в повторах — только основная, кнопками; у «Слов» вопросы переводом и на слух не выключаются, у «Чисел» — на слух
   // у «Алфавита» основная — на слух
-  const main: Record<string, How[]> = { words: ['intro', 'word', 'ru', 'listen'], alphabet: ['intro', 'listen'], num: ['intro', 'word', 'listen'], neg: ['intro', 'word'], case: ['intro', 'word'], adj: ['intro', 'word'] }
+  const main: Record<string, How[]> = { words: ['intro', 'word', 'ru', 'listen'], alphabet: ['intro', 'listen'], num: ['intro', 'word', 'listen'], neg: ['intro', 'word'], case: ['intro', 'word'], det: ['intro', 'word'], adj: ['intro', 'word'] }
   expect(journal.every((a) => (main[a.ex] ?? ['word']).includes(a.how!))).toBe(true)
   // новых в день — до 30 (сверх — только «ещё 10 новых»), урок — до 20 карточек и бывает больше 10
   expect(Math.max(...days.map((d) => d.fresh as number))).toBe(30)

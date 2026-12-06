@@ -1,0 +1,36 @@
+# «ein, mein, dieser» (docs/ex-det.md): клетки правила — какая форма артикль-слова у существительного в Nominativ по
+# роду. Рамки строит tools/cells_det.py, у рамки — кнопки (формы слова из пропуска) и верная форма (answer: form — по
+# рамке). title — крупно на знакомстве; text и pairs — знакомство (дефис у окончаний неразрывный); why — правило строкой
+# в разборе по роду существительного: м. р., ж. р., ср. р., мн. ч.; {} — существительное, *…* — жирным. Каждой клетке —
+# два источника (rules/sources.yaml).
+
+- id: det-ein
+  title: ein, mein
+  answer: form
+  text: 'ein, kein, mein, dein, sein, ihr, unser: у der и das — без окончания, у die и во мн. ч. — ‑e'
+  pairs: [[der Mann, ein Mann], [das Kind, mein Kind], [die Frau, meine Frau]]
+  why:
+    - '{} — der, м. р.: *без окончания*'
+    - '{} — die, ж. р.: *-e*'
+    - '{} — das, ср. р.: *без окончания*'
+    - '{} — мн. ч.: *-e*'
+  sources:
+    - {src: en-wp-declension, at: Adjectival pronouns, find: 'Adjectival possessive pronouns (or [[possessive determiner]]s) and {{lang|de|kein}} decline similarly to the article {{lang|de|ein}}.'}
+    - {src: en-wp-declension, at: Adjectival pronouns, find: '| Nominative || – || -e || – || -e'}
+    - {src: en-wp-declension, at: Adjectival pronouns, find: '| Nominative || kein || keine || kein || keine'}
+    - {src: de-wp-dekl, at: "Paradigma ''ein''", find: "Zu diesem Typ gehören die Wörter ''ein'' und ''kein'' sowie die possessiven Artikelwörter ''(mein, dein, sein, ihr, unser, euer)''. Diesen ist gemeinsam, dass sie beim attributiven Gebrauch in einigen Fällen keine Endung haben."}
+
+- id: det-dies
+  title: dieser
+  answer: form
+  text: 'dieser, jeder, welcher — окончание как у артикля: der → dieser, die → diese, das → dieses, мн. ч. diese'
+  pairs: [[der, dieser], [die, diese], [das, dieses]]
+  why:
+    - '{} — der, м. р.: *-er*'
+    - '{} — die, ж. р.: *-e*'
+    - '{} — das, ср. р.: *-es*'
+    - '{} — мн. ч. (die): *-e*'
+  sources:
+    - {src: en-wp-declension, at: Adjectival pronouns, find: "Certain adjectival pronouns also decline like {{lang|de|der}}: {{lang|de|all-}}, {{lang|de|dies-}}, {{lang|de|jed-}}"}
+    - {src: en-wp-declension, at: Adjectival pronouns, find: '| Nominative || dieser || diese || dieses || diese'}
+    - {src: de-wp-demonstrativ, at: Demonstrativpronomen, find: "| dies'''er''' || dies'''e''' || dies'''es''' || dies'''e'''"}

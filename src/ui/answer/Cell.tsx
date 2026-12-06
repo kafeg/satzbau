@@ -1,6 +1,7 @@
 // Экран упражнения на клетки правила (docs/app.md, «Карточка и элемент»): своя карточка задания — правило клетки на
 // знакомстве, фраза с пропуском одной ширины в вопросе. Перевод — только после ответа: он часто выдаёт ответ («нет» у
-// kein, роль слова у падежа). Так выглядят «nicht или kein» и «Nominativ или Akkusativ»; кнопки — у упражнения.
+// kein, роль слова у падежа). Так выглядят «nicht или kein», «Nominativ или Akkusativ», окончания прилагательных и
+// «ein, mein, dieser»; кнопки — у упражнения или у фразы.
 import { answerOf, givenOf } from '../../core/asked.ts'
 import { SHOWN, frameOf, rightOf } from '../../core/cell.ts'
 import type { Cell, Frame } from '../../core/types.ts'
@@ -101,10 +102,10 @@ function Why({ w, f, form }: { w: Cell; f: Frame; form: boolean }) {
   )
 }
 
-// buttons — кнопки фразы по порядку, label — как их подписать (окончание — «-en»); form — показывать в разборе форму из
-// фразы, если она не ответ клетки
-type Opts = { buttons: (w: Cell, f: Frame | undefined) => readonly string[]; label?: (x: string) => string; form?: boolean }
-export function cellView({ buttons, label = (x) => x, form = false }: Opts): View<string, Cell> {
+// buttons — кнопки фразы по порядку (нет — кнопки самой фразы, Frame.buttons: der, den; mein, meine), label — как их
+// подписать (окончание — «-en»); form — показывать в разборе форму из фразы, если она не ответ клетки
+type Opts = { buttons?: (w: Cell, f: Frame | undefined) => readonly string[]; label?: (x: string) => string; form?: boolean }
+export function cellView({ buttons = (_, f) => f?.buttons ?? [], label = (x) => x, form = false }: Opts = {}): View<string, Cell> {
   return {
     title: (w) => w.lemma,
     options: (w, q) => buttons(w, frameOf(w, q)).map((x) => ({ a: answerOf(q ?? '', x), label: label(x) })),

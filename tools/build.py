@@ -61,11 +61,11 @@ CREATE TABLE letters (id TEXT PRIMARY KEY, n INTEGER NOT NULL, glyph TEXT, name 
 -- (JSON), {} — решающее во фразе, *…* — жирным
 CREATE TABLE cells (id TEXT PRIMARY KEY, n INTEGER NOT NULL, rule TEXT NOT NULL, title TEXT NOT NULL, answer TEXT NOT NULL,
   text TEXT NOT NULL, pairs TEXT NOT NULL, why TEXT NOT NULL, sources TEXT NOT NULL);
--- рамка клетки — фраза курса: пропуск и решающее — начало и длина в тексте; words — слова курса во фразе; pair —
--- кнопки рамки (Nominativ, Akkusativ), NULL — кнопки правила; right — верная кнопка рамки (окончание), NULL — по
--- клетке; why — вариант правила строкой; i — порядок, первые cells.SHOWN — на знакомстве
+-- рамка клетки — фраза курса: пропуск и решающее — начало и длина в тексте; words — слова курса во фразе; buttons —
+-- кнопки рамки (Nominativ, Akkusativ; mein, meine), NULL — кнопки правила; right — верная кнопка рамки (окончание,
+-- форма), NULL — по клетке; why — вариант правила строкой; i — порядок, первые cells.SHOWN — на знакомстве
 CREATE TABLE frames (cell TEXT NOT NULL, i INTEGER NOT NULL, sentence INTEGER NOT NULL, gap_at INTEGER NOT NULL,
-  gap_len INTEGER NOT NULL, mark_at INTEGER NOT NULL, mark_len INTEGER NOT NULL, words TEXT NOT NULL, pair TEXT,
+  gap_len INTEGER NOT NULL, mark_at INTEGER NOT NULL, mark_len INTEGER NOT NULL, words TEXT NOT NULL, buttons TEXT,
   right TEXT, why INTEGER NOT NULL, PRIMARY KEY (cell, i)) WITHOUT ROWID;
 -- числа (numbers/, tools/nums.py): ступень правила сложения; n — порядок новых; text — правило на знакомстве; shown —
 -- числа знакомства; words — числа ступени и написания [[47, ["siebenundvierzig"]]], первое — основное
@@ -227,7 +227,7 @@ def main():
                    json.dumps(r['pairs'], ensure_ascii=False), json.dumps(r['why'], ensure_ascii=False), json.dumps(refs, ensure_ascii=False)))
         db.executemany('INSERT INTO frames VALUES (?,?,?,?,?,?,?,?,?,?,?)', [
             (r['id'], i, row_of[f['id']], *f['gap'], *f['mark'], json.dumps(f['words']),
-             json.dumps(f['pair'], ensure_ascii=False) if 'pair' in f else None, f.get('right'), f.get('why', 0)) for i, f in enumerate(fs)])
+             json.dumps(f['buttons'], ensure_ascii=False) if 'buttons' in f else None, f.get('right'), f.get('why', 0)) for i, f in enumerate(fs)])
         n_frames += len(fs)
     num = nums.build()
     for k, (r, ws) in enumerate(num):

@@ -14,12 +14,12 @@ export const READY = 3
 
 export const frameOf = (w: Cell, q: string | undefined) => w.frames.find((f) => f.id === q)
 
-// верная кнопка фразы: своя у фразы (окончание), у фразы с парой форм — по ответу клетки (nom — первая), иначе —
+// верная кнопка фразы: своя у фразы (окончание, форма по роду), у фразы с парой форм — по ответу клетки (nom — первая), иначе —
 // ответ клетки (kein)
 export function rightOf(w: Cell, q: string | undefined): string {
   const f = frameOf(w, q)
   if (f?.right) return f.right
-  return f?.pair ? f.pair[w.answer === 'nom' ? 0 : 1] : w.answer
+  return f?.buttons ? f.buttons[w.answer === 'nom' ? 0 : 1]! : w.answer
 }
 
 // фраза показа: после ошибки — та же; иначе — случайная из можно (only), не с знакомства и не прошлая, если есть другие

@@ -576,7 +576,7 @@ SQLite, собирается `tools/build.py` из текста, в git не х�
 | `theme_words` | theme, i (порядок показа), word_id — индекс по word_id |
 | `letters` | id, n (порядок новых), glyph, name, name_ipa, sound, ipa, graph, cond, near, similar, words (JSON: слова курса со звуком на месте), total, ok (доля звука), sources — `tools/letters.py`, `docs/ex-alphabet.md` |
 | `cells` | id, n (порядок новых), rule, title, answer, text, pairs (JSON), why (JSON: варианты), sources — клетки правила (`cells/`, `tools/cells.py`, `docs/ex-neg.md`, `docs/ex-case.md`) |
-| `frames` | cell, i (порядок: первые — знакомство), sentence, gap_at, gap_len, mark_at, mark_len (пропуск и решающее в тексте), words (JSON: слова курса фразы), pair (JSON: кнопки фразы, NULL — кнопки правила), right (верная кнопка фразы — окончание, NULL — по клетке), why (вариант правила) |
+| `frames` | cell, i (порядок: первые — знакомство), sentence, gap_at, gap_len, mark_at, mark_len (пропуск и решающее в тексте), words (JSON: слова курса фразы), buttons (JSON: кнопки фразы, NULL — кнопки правила), right (верная кнопка фразы — окончание или форма, NULL — по клетке), why (вариант правила) |
 | `numbers` | id, n (порядок новых), title, text, shown (JSON: числа знакомства), words (JSON: числа ступени и написания), sources — ступени чисел (`numbers/`, `tools/nums.py`, `docs/ex-num.md`) |
 | `rules` | id, field, value, text, n, ok (доля на словаре), sources — `docs/rules.md` |
 | `hints` | word_id, field, rule_id, ok (верно ли правило для слова), head — подсказка по полю слова |
@@ -692,9 +692,11 @@ Perfekt. Самая частая подача в таких курсах — в�
 27. **Числа** 0–1000 (`docs/ex-num.md`) — сделан: свой вход, карточка — ступень правила сложения (`numbers/`); правило —
     из двух источников, проверено на словаре (`tools/nums.py`: значение из глоссы `dewikt` у каждого слова, что там есть);
     кнопками словом, на слух цифрами, письмом словом.
+28. **ein, mein, dieser** в Nominativ (`docs/ex-det.md`) — сделан: клетки — тип слова (ein-слова, dieser-слова),
+    пропуск — слово целиком, кнопки — его формы по роду (`Frame.buttons`); фраза — только если форма по таблице (род по
+    `words/`) равна форме во фразе.
 
 Дальше, по урокам курса A1.1:
-28. **ein, mein, dieser по роду** в Nominativ — клетки, как окончания прилагательных.
 29. **Präteritum sein и haben** (war, hatte) — вопрос показа в спряжении.
 30. **Предлоги по правилу:** am, um, im (время — после 25 и 27), für, ohne, durch, gegen + Akkusativ.
 31. **Обороты и служебные слова:** приветствия, вежливость, вопросительные слова, союзы — новые виды записи во «Словах».

@@ -99,3 +99,6 @@ de-wp-zahlwort:
 en-wp-grammar:
   url: https://en.wikipedia.org/wiki/German_grammar
   license: CC BY-SA 4.0
+de-wp-demonstrativ:
+  url: https://de.wikipedia.org/wiki/Demonstrativpronomen
+  license: CC BY-SA 4.0

@@ -4,6 +4,7 @@ import { alphabet } from './alphabet.ts'
 import { cases } from './case.ts'
 import type { AnyExercise } from './exercise.ts'
 import { conj } from './conj.ts'
+import { det } from './det.ts'
 import { gender } from './gender.ts'
 import { imp } from './imp.ts'
 import { neg } from './neg.ts'
@@ -13,4 +14,4 @@ import { plural } from './plural.ts'
 import { words } from './words.ts'
 
 // первыми — входы «Алфавит», «Слова» и «Числа» (так и в учебнике: сначала буквы, потом слова и числа): раздел «Основы» на главной первый; «Фразы» — последний
-export const EXERCISES: AnyExercise[] = [alphabet, words, num, gender, plural, conj, imp, perf, neg, cases, adj]
+export const EXERCISES: AnyExercise[] = [alphabet, words, num, gender, plural, conj, imp, perf, neg, cases, det, adj]

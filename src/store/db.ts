@@ -117,7 +117,7 @@ export function open(db: Database): Data {
   words.push(...letters)
   // клетка правила — с фразами (frames, tools/cells.py) по порядку: первые — на знакомстве
   const frames = new Map<string, Frame[]>()
-  for (const r of rows(db, `SELECT f.cell, f.gap_at, f.gap_len, f.mark_at, f.mark_len, f.words, f.pair, f.right, f.why, s.id, s.de, s.ru, s.en
+  for (const r of rows(db, `SELECT f.cell, f.gap_at, f.gap_len, f.mark_at, f.mark_len, f.words, f.buttons, f.right, f.why, s.id, s.de, s.ru, s.en
     FROM frames f JOIN sentences s ON s.n = f.sentence ORDER BY f.cell, f.i`)) {
     const cell = r.cell as string
     if (!frames.has(cell)) frames.set(cell, [])
@@ -128,7 +128,7 @@ export function open(db: Database): Data {
       gap: [r.gap_at as number, r.gap_len as number],
       mark: [r.mark_at as number, r.mark_len as number],
       words: json(r.words) as string[],
-      pair: r.pair === null ? null : (json(r.pair) as [string, string]),
+      buttons: r.buttons === null ? null : (json(r.buttons) as string[]),
       right: (r.right as string | null) ?? null,
       why: r.why as number,
     })

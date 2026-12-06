@@ -6,7 +6,7 @@ import { cell } from '../../core/test-words.ts'
 import type { Frame } from '../../core/types.ts'
 import { cases } from './Case.tsx'
 
-const f: Frame = { id: 't:1', de: 'Fangt nicht ohne mich an!', tr: 'Не начинайте без меня!', gap: [17, 4], mark: [12, 9], words: [], pair: ['ich', 'mich'], right: null, why: 0 }
+const f: Frame = { id: 't:1', de: 'Fangt nicht ohne mich an!', tr: 'Не начинайте без меня!', gap: [17, 4], mark: [12, 9], words: [], buttons: ['ich', 'mich'], right: null, why: 0 }
 const acc = cell('case', 'acc', [], { answer: 'acc', frames: [f], why: ['{} — после этого предлога всегда *Akkusativ*'] })
 const html = (given: string | null) => renderToStaticMarkup(<>{cases.prompt!(acc, 't:1', 'word', given)}</>)
 

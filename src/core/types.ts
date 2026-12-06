@@ -109,8 +109,9 @@ export type Letter = {
 }
 
 // Фраза клетки правила (tools/cells.py): пропуск и решающее — [начало, длина] в тексте; words — слова курса во фразе;
-// pair — кнопки этой фразы (Nominativ, Akkusativ: der, den), null — кнопки правила (nicht, kein); right — верная кнопка
-// этой фразы (окончание прилагательного), null — по клетке; why — вариант правила
+// buttons — кнопки этой фразы (Nominativ, Akkusativ: der, den; формы по роду: mein, meine), null — кнопки правила (nicht,
+// kein); right — верная кнопка этой фразы (окончание прилагательного, форма по роду), null — по клетке; why — вариант
+// правила
 export type Frame = {
   id: string
   de: string
@@ -118,7 +119,7 @@ export type Frame = {
   gap: [number, number]
   mark: [number, number]
   words: string[]
-  pair: [string, string] | null
+  buttons: string[] | null
   right: string | null
   why: number
 }

@@ -1,6 +1,6 @@
 """Рамки «Nominativ или Akkusativ» (docs/ex-case.md, cells/case.yaml): пропуск на форме, которая показывает падеж —
 мужской род ед. ч. (der/den, ein/einen, mein/meinen, dieser/diesen) и личные местоимения (ich/mich, du/dich, er/ihn).
-Кнопки — две формы того же слова (pair: Nominativ, Akkusativ). Клетки — правило:
+Кнопки — две формы того же слова (buttons: Nominativ, Akkusativ). Клетки — правило:
   case-nom       подлежащее или после sein, werden (why 1)
   case-acc       дополнение
   case-acc-prep  после für, ohne, durch, gegen, um
@@ -63,7 +63,7 @@ def muted(tok, k):
 
 
 def gaps(ss, words):
-    """Пропуски: (фраза, клетка, номер токена-пропуска, решающее [от, до], доп. поля рамки: pair, why)."""
+    """Пропуски: (фраза, клетка, номер токена-пропуска, решающее [от, до], доп. поля рамки: buttons, why)."""
     nouns = {i: w.get('gender') for i, w in words.items() if w.get('gender') is not None}
     for s in ss:
         tok = s['tok']
@@ -84,7 +84,7 @@ def gaps(ss, words):
             # после sein, werden: подлежащее стоит раньше глагола, пропуск — после него
             sein = case == 'Nom' and any(tok[k][1] in ('sein', 'werden') and k < i and any(
                 feats(x[3]).get('Case') == 'Nom' for x in tok[:k]) for k in verbs)
-            yield s, cell, i, (i - 1 if prep else i, last), {'pair': pair, 'why': int(sein)}
+            yield s, cell, i, (i - 1 if prep else i, last), {'buttons': pair, 'why': int(sein)}
 
 
 def intro(f):

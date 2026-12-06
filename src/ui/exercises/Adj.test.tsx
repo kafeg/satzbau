@@ -8,7 +8,7 @@ import type { Frame } from '../../core/types.ts'
 import { adj } from './Adj.tsx'
 
 // «Das ist ein tiefer See.»: пропуск — «er» в tiefer, решающее — ein tiefer See
-const f: Frame = { id: 't:1', de: 'Das ist ein tiefer See.', tr: 'Это глубокое озеро.', gap: [16, 2], mark: [8, 14], words: [], pair: null, right: 'er', why: 0 }
+const f: Frame = { id: 't:1', de: 'Das ist ein tiefer See.', tr: 'Это глубокое озеро.', gap: [16, 2], mark: [8, 14], words: [], buttons: null, right: 'er', why: 0 }
 const mixed = cell('adj', 'ein', [], { answer: 'ending', frames: [f], why: ['{} — после ein, м. р., Nominativ: *-er* (как der)'] })
 const html = (given: string | null) => renderToStaticMarkup(<>{adj.prompt!(mixed, 't:1', 'word', given)}</>)
 

@@ -385,7 +385,7 @@ test('nicht или kein: в пропуске — форма ответа кле�
 
 test('Nominativ или Akkusativ: в пропуске — одна из пары форм, верная по клетке; решающее — с пропуском', () => {
   frames('case', ['nom', 'acc', 'acc'], (c, f, form) => {
-    expect(f.pair?.[c.answer === 'nom' ? 0 : 1], `${f.id} ${f.de}`).toBe(form)
+    expect(f.buttons?.[c.answer === 'nom' ? 0 : 1], `${f.id} ${f.de}`).toBe(form)
     expect(f.mark[0] <= f.gap[0] && f.gap[0] + f.gap[1] <= f.mark[0] + f.mark[1], f.id).toBe(true)
     expect(f.why === 0 || (c.answer === 'nom' && f.why === 1), f.id).toBe(true)
   })
@@ -397,6 +397,16 @@ test('окончания прилагательных: пропуск — око
     expect(['e', 'en', 'er', 'es']).toContain(form)
     expect(/\p{L}/u.test(f.de[f.gap[0] - 1] ?? ''), f.id).toBe(true)
     expect(f.why, f.id).toBeLessThan(5)
+  })
+})
+
+test('ein, mein, dieser: пропуск — слово целиком, верное — одна из кнопок, решающее — существительное за ним', () => {
+  frames('det', ['form', 'form'], (c, f, form) => {
+    expect(f.right, `${f.id} ${f.de}`).toBe(form)
+    expect(f.buttons, f.id).toContain(form)
+    expect(f.buttons!.length, f.id).toBe(c.id.endsWith('ein') ? 2 : 3)
+    expect(f.mark[0], f.id).toBeGreaterThan(f.gap[0] + f.gap[1])
+    expect(f.why, f.id).toBeLessThan(4)
   })
 })
 
