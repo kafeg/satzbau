@@ -174,7 +174,10 @@ function simulate(data: Data, exercises: AnyExercise[] = EXERCISES, set: Pick<Pr
           const wrongRow = new Map(s.cards.map((c) => [c, qs.findIndex((x) => x.card === c) + Math.floor(rnd() * qs.filter((x) => x.card === c).length)]))
           const as = qs.map((x, k) => reply(x, cardOk.get(x.card)! || wrongRow.get(x.card) !== k, s.how))
           const res = results(s, as)
-          if (s.retry && s.how !== quiz(s.cards[0]!.ex)) issues.push(`d${d}: повтор ошибки не основной подачей с вопросом`)
+          // повтор ошибки — основной подачей или подачей повтора упражнения (Exercise.again)
+          const ex0 = s.cards[0]!.ex
+          const again = new Set([quiz(ex0), ...ex0.hows.map((h) => ex0.again?.(h) ?? quiz(ex0))])
+          if (s.retry && !again.has(s.how)) issues.push(`d${d}: повтор ошибки не основной подачей с вопросом`)
           if (!s.retry && !s.cards[0]!.fresh && askOf(s.how) === 'intro') issues.push(`d${d}: знакомство в повторе`)
           if (s.retry && s.cards[0]!.ex.id === 'conj' && !s.cards[0]!.q) issues.push(`d${d}: повтор спряжения без лица`)
           if (!s.retry) {
