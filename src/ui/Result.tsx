@@ -28,7 +28,7 @@ export function Result({ lesson, mem, now, onMore, onHome }: Props) {
             {fresh(lesson).map((c, i) => (
               <span key={c.word.id}>
                 {i > 0 && ', '}
-                {viewOf(c.ex.id).summary(c.word)}
+                {viewOf(c.ex).summary(c.word)}
               </span>
             ))}
           </p>
@@ -42,7 +42,7 @@ export function Result({ lesson, mem, now, onMore, onHome }: Props) {
               return (
                 <li key={`${c.ex.id} ${c.word.id}`} className="mistake">
                   <span className="what">
-                    <span>{viewOf(c.ex.id).summary(c.word, c.q)}</span>
+                    <span>{viewOf(c.ex).summary(c.word, c.q)}</span>
                     {c.word.ru && <span className="sub">{c.word.ru}</span>}
                   </span>
                   <span className="when">{when(days(c))}</span>

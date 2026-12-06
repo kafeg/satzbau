@@ -1,6 +1,8 @@
 // Контракт экрана упражнения для общих частей (docs/app.md, «Экран ответа»): что общим частям нужно от упражнения.
-// Реализуют ui/exercises/<Id>.tsx, собирает реестр ui/exercises/index.ts; общие части знают только этот файл.
+// Реализуют ui/exercises/<Id>.tsx парой с упражнением ядра (screen), собирает реестр ui/exercises/index.ts; общие части
+// знают только этот файл.
 import type { ReactNode } from 'react'
+import type { Exercise } from '../../core/exercises/exercise.ts'
 import type { Cloze, How, Word } from '../../core/types.ts'
 import type { Tone } from './Art.tsx'
 import type { Place } from './Board.tsx'
@@ -64,3 +66,17 @@ export type View<A = never, W extends Word = Word> = {
   // слово в итоге урока и в знакомстве (перевод под ним дописывает итог); q — вопрос ошибки (у спряжения — лицо: «du fährst»)
   summary(w: W, q?: string): ReactNode
 }
+
+// реестру тип ответа и часть речи не важны: их связала пара (screen); методы контракта бивариантны, как у AnyExercise
+export type AnyView = View<unknown, Word>
+
+// пара «упражнение + его экран» — единственная связь ядра и экрана (реестр ui/exercises/index.ts)
+export type Screen<A, W extends Word> = { ex: Exercise<A, W>; view: View<A, W> }
+export type AnyScreen = Screen<unknown, Word>
+
+// типы равны, а не только совместимы: экран Noun у упражнения на Lexeme получил бы глагол
+type Same<X, Y> = (<T>() => T extends X ? 1 : 2) extends <T>() => T extends Y ? 1 : 2 ? true : false
+type Paired<A, W extends Word, V> = V extends View<infer B, infer X> ? (Same<[A, W], [B, X]> extends true ? V : { 'экран другого упражнения': [B, X] }) : never
+
+// тип ответа и элемента у экрана — те же, что у упражнения, иначе ошибка tsc: экран рода у спряжения дал бы check ответ о роде
+export const screen = <A, W extends Word, V extends View<A, W>>(ex: Exercise<A, W>, view: V & Paired<A, W, V>): Screen<A, W> => ({ ex, view })

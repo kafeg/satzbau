@@ -1,11 +1,11 @@
 // Экран «Чисел» (docs/ex-num.md): своя карточка задания — цифры крупно или число на слух; знакомство — правило ступени
 // и её числа строками, по нажатию звучат.
 import { answerOf, givenOf } from '../../core/asked.ts'
-import { near, valueOf, wordOf } from '../../core/exercises/num.ts'
+import { near, valueOf, wordOf, num as ex } from '../../core/exercises/num.ts'
 import { type Num, askOf } from '../../core/types.ts'
 import { ListenPrompt } from '../answer/Prompts.tsx'
 import { SayRow } from '../answer/Say.tsx'
-import type { View } from '../answer/view.ts'
+import { type View, screen } from '../answer/view.ts'
 import { WordPrompt } from '../answer/WordPrompt.tsx'
 
 // число и его слово строкой: по нажатию звучит
@@ -25,7 +25,7 @@ function other(q: number, g: string): string | undefined {
   return /^\d+$/.test(g) ? `${v} — ${wordOf(v)}` : `${g} — это ${v}`
 }
 
-export const num: View<string, Num> = {
+const view: View<string, Num> = {
   title: (w) => w.lemma,
   options: (_w, q, how) => {
     const n = Number(q)
@@ -81,3 +81,5 @@ export const num: View<string, Num> = {
       </span>
     ),
 }
+
+export const num = screen(ex, view)

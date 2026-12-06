@@ -1,9 +1,9 @@
 // Экран «Алфавита» (docs/ex-alphabet.md): своя карточка задания — буквы крупно, слово с пропуском, название на слух.
 // Голосу — только целые слова и строчная буква (её название): заглавную он читает «Großbuchstabe B», сочетание — по буквам.
 import { answerOf, givenOf } from '../../core/asked.ts'
-import { NAME, SHOWN, letterOf } from '../../core/exercises/alphabet.ts'
+import { NAME, SHOWN, letterOf, alphabet as ex } from '../../core/exercises/alphabet.ts'
 import { ARTICLE, type Letter, type Spot } from '../../core/types.ts'
-import type { View } from '../answer/view.ts'
+import { type View, screen } from '../answer/view.ts'
 import { ListenPrompt } from '../answer/Prompts.tsx'
 import { SayRow } from '../answer/Say.tsx'
 
@@ -88,7 +88,7 @@ function heard(g: string): string | undefined {
   return `${g}${x.when ? ` ${x.when}` : ''} ≈ ${x.sound}: ${x.words.slice(0, 2).map((s) => s.de).join(', ')}`
 }
 
-export const alphabet: View<string, Letter> = {
+const view: View<string, Letter> = {
   title: (w) => w.glyph ?? w.lemma,
   options: (w, q) =>
     q === NAME
@@ -196,3 +196,5 @@ export const alphabet: View<string, Letter> = {
     </span>
   ),
 }
+
+export const alphabet = screen(ex, view)

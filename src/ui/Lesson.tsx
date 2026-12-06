@@ -1,5 +1,5 @@
 // Рамка урока (docs/app.md): полоса, счётчик, метка, панель ответа, «Дальше», Enter и Escape.
-// Вопрос рисует подача из общих частей ui/answer; упражнение даёт им только данные (VIEWS).
+// Вопрос рисует подача из общих частей ui/answer; упражнение даёт им только данные (viewOf).
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { type Result, type Step, arrange, fieldOf, questions, results } from '../core/lesson.ts'
 import { type How, askOf, speaks, texted, writes } from '../core/types.ts'
@@ -37,10 +37,10 @@ const KEEP: Record<How, boolean> = {
 }
 
 function tagOf(step: Step): [string, boolean] {
-  if (askOf(step.how) === 'intro') return [viewOf(step.cards[0]!.ex.id).meet?.tag(step.cards[0]!.word) ?? 'новое слово', true]
+  if (askOf(step.how) === 'intro') return [viewOf(step.cards[0]!.ex).meet?.tag(step.cards[0]!.word) ?? 'новое слово', true]
   // вопрос после знакомства: слову ещё ни разу не отвечали
   if (step.retry) return step.cards[0]!.fresh ? ['новое', true] : ['ещё раз', false]
-  if (step.how === 'board') return [`повтор · ${viewOf(step.cards[0]!.ex.id).board?.tag(step.cards.length) ?? ''}`, false]
+  if (step.how === 'board') return [`повтор · ${viewOf(step.cards[0]!.ex).board?.tag(step.cards.length) ?? ''}`, false]
   return step.cards[0]!.fresh ? ['новое', true] : ['повтор', false]
 }
 
@@ -115,7 +115,7 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
   const card = step?.cards[0]
   const cloze = useMemo(() => (card && step && askOf(step.how) === 'phrase' ? data.cloze(card.word.id, fieldOf(card)) : null), [data, card, step])
   if (!step || !card) return null
-  const view = viewOf(card.ex.id)
+  const view = viewOf(card.ex)
   const [label, isNew] = tagOf(step)
   const tag = <span className={`tag ${isNew ? 'new' : ''}`}>{label}</span>
   // строки шага: у раскладки из слов — карточки, у «все лица» — вопросы одной карточки; у остальных — одна
@@ -241,7 +241,7 @@ export function Lesson({ data, lesson: first, where, onRecord, onDone, onClose }
           {shown.map((r) => (
             <WordFacts
               key={r.card.word.id}
-              view={viewOf(r.card.ex.id)}
+              view={viewOf(r.card.ex)}
               // подсказка правила — по вопросу разбора
               field={fieldOf({ ...r.card, q: r.q })}
               word={r.card.word}

@@ -1,11 +1,11 @@
 // Данные упражнения «Спряжение в Präsens» для общих частей экрана (docs/ex-conj.md). Варианты — все разные формы
 // этого глагола, без возвратного местоимения (оно выдало бы лицо); в таблице разбора — с ним: ich freue mich.
 import { Fragment } from 'react'
-import { type Conj as A, phrased, right } from '../../core/exercises/conj.ts'
+import { type Conj as A, phrased, right, conj as ex } from '../../core/exercises/conj.ts'
 import type { Verb } from '../../core/types.ts'
 import { ASK, PERSONS, type Person, SHORT, at, formsOf, gapForm, infinitive, lemmaOf, modal, persons, stem, verbClass, vowelChange, withPronoun } from '../../core/verb.ts'
 import { personBoard, personsTable } from '../answer/Persons.tsx'
-import type { Note, View } from '../answer/view.ts'
+import { type Note, type View, screen } from '../answer/view.ts'
 
 const main = (w: Verb, p: Person) => w.pres[at(p)]![0]!
 // форма лица в разборе: вариант, который выбран и верен (bäckst), иначе основная
@@ -76,7 +76,7 @@ function label(w: Verb): string | undefined {
 
 const spoken = (w: Verb, p: Person) => `${SHORT[p]} ${full(w, p, main(w, p))}`
 
-export const conj: View<A, Verb> = {
+const view: View<A, Verb> = {
   title: lemmaOf,
   // во фразе у отделяемого — без приставки: она уже стоит в конце фразы
   options: (w, q, how) => formsOf(w).map((f) => ({ a: { p: q as Person, f }, label: how && phrased(w, how) ? gapForm(w, f) : f })),
@@ -103,3 +103,5 @@ export const conj: View<A, Verb> = {
   // ошибка — с лицом и верной формой: «du fährst»
   summary: (w, q) => <span className="mono">{q ? spoken(w, q as Person) : lemmaOf(w)}</span>,
 }
+
+export const conj = screen(ex, view)

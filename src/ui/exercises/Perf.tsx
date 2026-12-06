@@ -1,12 +1,12 @@
 // Данные упражнения «Perfekt» для общих частей экрана (docs/ex-perf.md). Строка вопроса — от подачи: кнопками
 // «er ___ gemacht.» (Partizip II виден, приставка подчёркнута), письмом «er ___ ___.»; кнопки — hat и ist, во фразе — та же
 // форма двух глаголов (sind / haben). Разбор: таблица Präsens и Perfekt, правила aux, Partizip II и ge.
-import { type Aux, AUX, type Perf as A, counter, er, partOf, perfekt, pps, prefix, right, subject } from '../../core/exercises/perf.ts'
+import { type Aux, AUX, type Perf as A, counter, er, partOf, perfekt, pps, prefix, right, subject, perf as ex } from '../../core/exercises/perf.ts'
 import { type How, askOf, texted, type Verb } from '../../core/types.ts'
 import { lemmaOf } from '../../core/verb.ts'
 import { Art } from '../answer/Art.tsx'
 import { FormsTable } from '../answer/FormsTable.tsx'
-import type { Note, View } from '../answer/view.ts'
+import { type Note, type View, screen } from '../answer/view.ts'
 
 const phrased = (how: How) => askOf(how) === 'phrase'
 const gap = <span className="gap" aria-label="пропуск">{' '.repeat(4)}</span>
@@ -88,7 +88,7 @@ function note(w: Verb, a: A | undefined, how: How): Note | undefined {
   return undefined
 }
 
-export const perf: View<A, Verb> = {
+const view: View<A, Verb> = {
   title: lemmaOf,
   // во фразе — форма из пропуска и та же форма другого глагола: sind / haben
   options: (_w, _q, how, _mix, phrase) => {
@@ -132,3 +132,5 @@ export const perf: View<A, Verb> = {
   },
   summary: (w) => <span className="mono">{`${subject(w)} ${main(w)}`}</span>,
 }
+
+export const perf = screen(ex, view)

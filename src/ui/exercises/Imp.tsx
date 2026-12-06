@@ -1,11 +1,11 @@
 // Данные упражнения «Imperativ» для общих частей экрана (docs/ex-imp.md). Строка вопроса — кому и что стоит вокруг
 // глагола: «du: ___ auf!», «Sie: ___ Sie!»; варианты — глагол трёх лиц и Präsens du; таблица разбора — три лица.
-import { type Imp as A, IMP, type ImpPerson, duStem, full, impOptions, impPersons, main, rest, right, verbOf } from '../../core/exercises/imp.ts'
+import { type Imp as A, IMP, type ImpPerson, duStem, full, impOptions, impPersons, main, rest, right, verbOf, imp as ex } from '../../core/exercises/imp.ts'
 import type { Verb } from '../../core/types.ts'
 import { lemmaOf, vowelChange } from '../../core/verb.ts'
 import { Art } from '../answer/Art.tsx'
 import { FormsTable, hits } from '../answer/FormsTable.tsx'
-import type { Note, View } from '../answer/view.ts'
+import { type Note, type View, screen } from '../answer/view.ts'
 
 const say = (w: Verb, p: ImpPerson, f = main(w, p)) => `${full(w, p, f)}!`
 
@@ -49,7 +49,7 @@ function note(w: Verb, got: A[]): Note | undefined {
   return undefined
 }
 
-export const imp: View<A, Verb> = {
+const view: View<A, Verb> = {
   title: lemmaOf,
   options: (w, q) => impOptions(w).map((f) => ({ a: { p: q as ImpPerson, f }, label: f })),
   art: () => null,
@@ -80,3 +80,5 @@ export const imp: View<A, Verb> = {
   said: (w, given, q) => say(w, given?.p ?? (q as ImpPerson | undefined) ?? impPersons(w)[0]!),
   summary: (w, q) => <span className="mono">{q ? `${q}: ${say(w, q as ImpPerson)}` : lemmaOf(w)}</span>,
 }
+
+export const imp = screen(ex, view)

@@ -1,10 +1,10 @@
 // Данные упражнения «Множественное число» для общих частей экрана (docs/ex-plural.md). Варианты — типы формы,
 // не слова: неправильные формы на экран не выводятся никогда.
-import { LABEL, type Parse, type Pl, parse, right, typeLabel, typesFor } from '../../core/exercises/plural.ts'
+import { LABEL, type Parse, type Pl, parse, right, typeLabel, typesFor, plural as ex } from '../../core/exercises/plural.ts'
 import { spoken } from '../../core/text.ts'
 import { ARTICLE, type How, type Noun } from '../../core/types.ts'
 import { NounForms } from '../answer/NounForms.tsx'
-import type { Note, View } from '../answer/view.ts'
+import { type Note, type View, screen } from '../answer/view.ts'
 
 // тип на кнопке: знак умлаута крупнее и цветом — мелкие две точки над чёрточкой читались как прочерк
 function Type({ p }: { p: Pl }) {
@@ -57,7 +57,7 @@ function note(w: Noun, a: Pl, p: Parse): Note {
   return { text: p.uml ? 'окончание угадал, не хватило умлаута' : 'окончание угадал, умлаут здесь не нужен', kind: 'answer' }
 }
 
-export const plural: View<Pl, Noun> = {
+const view: View<Pl, Noun> = {
   title: (w) => w.lemma,
   // типы и «kein Pl.» последней — обычной кнопкой: столбцы по общему правилу (Choices.layout)
   options: (w) => typesFor(w.lemma).map((t) => ({ a: t, label: typeLabel(t), show: <Type p={t} /> })),
@@ -104,3 +104,5 @@ export const plural: View<Pl, Noun> = {
   said: (w, given) => spoken(w, form(w, given, 'word')?.[0]),
   summary: (w) => <NounForms word={w} />,
 }
+
+export const plural = screen(ex, view)

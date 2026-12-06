@@ -1,11 +1,11 @@
 // Данные упражнения «Präteritum» для общих частей экрана (docs/ex-pret.md): как у спряжения, формы — Präteritum
 // (war, warst, war, waren, wart, waren). Вопрос с меткой времени: у того же глагола в спряжении вопрос тот же — «du …?».
 import { type Finite as A, phrased } from '../../core/finite.ts'
-import { right } from '../../core/exercises/pret.ts'
+import { right, pret as ex } from '../../core/exercises/pret.ts'
 import type { Verb } from '../../core/types.ts'
 import { ASK, PERSONS, type Person, SHORT, at, formsOf, gapForm, lemmaOf, persons, withPronoun } from '../../core/verb.ts'
 import { personBoard, personsTable } from '../answer/Persons.tsx'
-import type { Note, View } from '../answer/view.ts'
+import { type Note, type View, screen } from '../answer/view.ts'
 
 const TENSE = 'Präteritum'
 const main = (w: Verb, p: Person) => w.past[at(p)]![0]!
@@ -26,7 +26,7 @@ function note(w: Verb, got: A[]): Note | undefined {
   return { text: `${whose}У ${ASK[p]}: ${main(w, p)}`, kind: 'answer' }
 }
 
-export const pret: View<A, Verb> = {
+const view: View<A, Verb> = {
   title: lemmaOf,
   options: (w, q, how) => formsOf(w, 'past').map((f) => ({ a: { p: q as Person, f }, label: how && phrased(w, how) ? gapForm(w, f) : f })),
   art: () => null,
@@ -49,3 +49,5 @@ export const pret: View<A, Verb> = {
   said: (w, given) => spoken(w, given?.p ?? persons(w, 'past')[0]!),
   summary: (w, q) => <span className="mono">{q ? spoken(w, q as Person) : lemmaOf(w)}</span>,
 }
+
+export const pret = screen(ex, view)

@@ -1,11 +1,11 @@
 // Данные упражнения «Слова» для общих частей экрана (docs/ex-words.md). Варианты — другие слова базы: переводы обычным
 // шрифтом, в вопросе переводом — немецкие слова с артиклем.
-import { first, others, wordOf } from '../../core/exercises/words.ts'
+import { first, others, wordOf, words as ex } from '../../core/exercises/words.ts'
 import { spoken } from '../../core/text.ts'
 import { ARTICLE, type How, type Lexeme, askOf } from '../../core/types.ts'
 import { lemmaOf } from '../../core/verb.ts'
 import { NounSg } from '../answer/NounForms.tsx'
-import type { View } from '../answer/view.ts'
+import { type View, screen } from '../answer/view.ts'
 
 const title = (w: Lexeme) => (w.pos === 'verb' ? lemmaOf(w) : w.lemma)
 // немецкое слово целиком: «der Tisch», «die Leute», «sich freuen», «gut», «weil», «guten Tag»
@@ -17,7 +17,7 @@ function Whole({ w }: { w: Lexeme }) {
   return w.pos === 'noun' && w.number === 'sg' ? <NounSg word={w} /> : <span className="mono">{de(w)}</span>
 }
 
-export const words: View<string, Lexeme> = {
+const view: View<string, Lexeme> = {
   title,
   options: (w, _q, how: How = 'word', mix = 0) =>
     [w, ...others(w, mix)].map((x) => (askOf(how) === 'ru' ? { a: x.id, label: de(x) } : { a: x.id, label: first(x), plain: true })),
@@ -48,3 +48,5 @@ export const words: View<string, Lexeme> = {
   said: (w) => (w.pos === 'noun' && w.number === 'sg' ? spoken(w, '') : de(w)),
   summary: (w) => <Whole w={w} />,
 }
+
+export const words = screen(ex, view)

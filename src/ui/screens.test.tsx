@@ -18,7 +18,7 @@ import { FAHREN } from '../core/test-words.ts'
 import { isLexeme } from '../core/types.ts'
 import { type Data, open } from '../store/db.ts'
 import { Board } from './answer/Board.tsx'
-import { VIEWS } from './exercises/index.ts'
+import { viewOf } from './exercises/index.ts'
 import { Home } from './Home.tsx'
 import { Pick } from './Pick.tsx'
 import { Progress } from './Progress.tsx'
@@ -118,7 +118,7 @@ test('итог урока: у ошибки спряжения — лицо и в
 })
 
 test('раскладка рода: у каждой строки — перевод (омонимы Band, See, Leiter однозначны), он не выдаёт род', () => {
-  const board = VIEWS.gender!.board!
+  const board = viewOf(gender).board!
   const nouns = data.nouns.filter((w) => gender.fits(w))
   for (const w of nouns) {
     expect(board.sub(w), w.id).toBeTruthy()
@@ -128,7 +128,7 @@ test('раскладка рода: у каждой строки — перево
   expect(board.sub(band)).toBe(band.ru)
   // строка раскладки рисует его мелко под словом
   const html = renderToStaticMarkup(
-    <Board tag={null} head={null} rows={[band.lemma]} subs={[board.sub(band)]} place={board.place} options={VIEWS.gender!.options(band)}
+    <Board tag={null} head={null} rows={[band.lemma]} subs={[board.sub(band)]} place={board.place} options={viewOf(gender).options(band)}
       right={() => true} done={false} keep={false} said="" onAnswer={noop} />,
   )
   expect(html).toContain(`<span class="bw">Band<small class="bsub">${band.ru}</small></span>`)

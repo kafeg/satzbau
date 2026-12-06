@@ -15,7 +15,7 @@ import { formsOf, near, num } from '../core/exercises/num.ts'
 import { others, words } from '../core/exercises/words.ts'
 import { pool } from '../core/pool.ts'
 import { around } from '../core/text.ts'
-import { type Cell, LEVELS, type Lexeme, type Verb, isLexeme } from '../core/types.ts'
+import { type Cell, LEVELS, type Lexeme, type Verb, type Word, isLexeme } from '../core/types.ts'
 import { PERSONS, at, gapForm, modal, persons, verbClass } from '../core/verb.ts'
 import { overview } from '../core/lesson.ts'
 import { empty } from '../core/srs.ts'
@@ -37,6 +37,53 @@ beforeAll(async () => {
 test('в базе есть источники, а версии нет: база меняется только с данными', () => {
   expect(data.meta.version).toBeUndefined()
   expect(data.meta.attribution).toContain('Tatoeba')
+})
+
+// db.ts приводит строки и JSON-колонки базы к типам через as: база едет одной версией с кодом (имя с хешем, тот же
+// прогон CI), поэтому форму держит этот тест на всей собранной базе, а не проверка на чтении. Ключи — ровно эти:
+// новое поле tools/build.py без строки здесь — ошибка
+type Is = (x: unknown) => boolean
+const isStr: Is = (x) => typeof x === 'string'
+const isNum: Is = (x) => typeof x === 'number' && Number.isFinite(x)
+const isBool: Is = (x) => typeof x === 'boolean'
+const nil = (f: Is): Is => (x) => x === null || f(x)
+const one = (...xs: unknown[]): Is => (x) => xs.includes(x)
+const all = (f: Is, n?: number): Is => (x) => Array.isArray(x) && (n === undefined || x.length === n) && x.every(f)
+const tuple = (...fs: Is[]): Is => (x) => Array.isArray(x) && x.length === fs.length && fs.every((f, i) => f(x[i]))
+const obj = (spec: Record<string, Is>): Is => (x) => bad(x, spec).length === 0
+function bad(x: unknown, spec: Record<string, Is>): string[] {
+  if (typeof x !== 'object' || x === null || Array.isArray(x)) return ['не объект']
+  const o = x as Record<string, unknown>
+  const extra = Object.keys(o).filter((k) => !(k in spec))
+  return [...Object.entries(spec).filter(([k, f]) => !f(o[k])).map(([k]) => k), ...extra.map((k) => `лишнее ${k}`)]
+}
+const SKIP: Is = (x) => typeof x === 'object' && x !== null && !Array.isArray(x) && Object.values(x).every(isStr)
+const BASE = { id: isStr, lemma: isStr, ru: nil(isStr), level: one(...LEVELS), freq: nil(isNum), skip: SKIP }
+const ITEM = { ...BASE, ru: one(null), freq: one(null), n: isNum }
+const SHAPE: Record<Word['pos'], Record<string, Is>> = {
+  noun: { ...BASE, pos: isStr, gender: all(one('m', 'f', 'n')), plural: all(isStr), number: one('sg', 'pl') },
+  verb: { ...BASE, pos: isStr, pres: all(all(isStr), 6), past: all(all(isStr), 6), pp: all(isStr), aux: all(one('haben', 'sein')), sep: isBool, imp: all(all(isStr), 3), refl: isBool, asked: nil(all(isStr)), preterite: isBool },
+  adj: { ...BASE, pos: isStr },
+  conjunction: { ...BASE, pos: isStr },
+  question: { ...BASE, pos: isStr },
+  formula: { ...BASE, pos: isStr },
+  letter: { ...ITEM, pos: isStr, glyph: nil(isStr), name: nil(isStr), nameIpa: nil(isStr), sound: nil(isStr), ipa: nil(isStr), when: nil(isStr), near: all(isStr), like: all(isStr),
+    words: all(obj({ id: isStr, de: isStr, g: one('m', 'f', 'n', 'pl', null), ru: isStr, at: isNum, len: isNum })), total: isNum, ok: isNum },
+  cell: { ...ITEM, pos: isStr, rule: isStr, answer: isStr, text: isStr, pairs: all(tuple(isStr, isStr)), why: all(isStr),
+    frames: all(obj({ id: isStr, de: isStr, tr: isStr, gap: tuple(isNum, isNum), mark: tuple(isNum, isNum), words: all(isStr), buttons: nil(all(isStr)), right: nil(isStr), why: isNum })) },
+  num: { ...ITEM, pos: isStr, text: isStr, shown: all(isNum), words: all(tuple(isNum, all(isStr))) },
+}
+const NTH = obj({ text: isStr, nth: isNum })
+
+test('форма каждой записи базы — та, что обещают типы (db.ts читает через as)', () => {
+  const out = data.words.flatMap((w) => bad(w, SHAPE[w.pos]).map((k) => `${w.id}: ${k}`))
+  out.push(...data.themes.flatMap((t) => bad(t, { id: isStr, title: isStr, words: all(isStr) }).map((k) => `тема ${t.id}: ${k}`)))
+  const each = (table: string, get: (id: string, field: string) => unknown, spec: Record<string, Is>) =>
+    db.exec(`SELECT word_id, field FROM ${table}`)[0]!.values.map((r) => r.map(String)).flatMap(([id, f]) => bad(get(id!, f!), spec).map((k) => `${table} ${id} ${f}: ${k}`))
+  out.push(...each('hints', data.hint, { text: isStr, value: isStr, share: isNum, n: isNum, ok: isBool, head: nil(isStr), sources: all(obj({ url: isStr, at: isStr })) }))
+  out.push(...each('examples', data.example, { de: isStr, tr: isStr, word: isStr, nth: isNum, also: (x) => x === undefined || NTH(x) }))
+  out.push(...each('clozes', data.cloze, { de: isStr, tr: isStr, gap: NTH, word: nil(NTH) }))
+  expect(out.slice(0, 20)).toEqual([])
 })
 
 test('пул уровня вложен в следующий; порядок — уровень, потом частотность', () => {

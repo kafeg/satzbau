@@ -2,6 +2,7 @@
 // Упало — чини причину по сообщению; правило меняется только вместе с docs/app.md.
 import { readdirSync, readFileSync } from 'node:fs'
 import { dirname, join, normalize } from 'node:path'
+import ts from 'typescript'
 import { expect, test } from 'vitest'
 import { EXERCISES } from './core/exercises/index.ts'
 import { SPEC } from './core/settings.ts'
@@ -15,8 +16,37 @@ function files(dir: string): string[] {
 const text = (f: string) => readFileSync(f, 'utf8')
 // код без комментариев: правила про код, а не про пояснения к нему
 const code = (f: string) => text(f).replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/.*$/gm, '$1')
-// from '…', import '…', import('…'): статические, побочные и динамические, включая import type
-const imports = (f: string) => [...text(f).matchAll(/(?:\bfrom|\bimport)\s*\(?\s*'([^']+)'/g)].map((m) => m[1]!)
+// импорты файла по синтаксическому дереву (typescript), в любых кавычках: import … from, import '…', export … from,
+// import() в коде и в типах, require(). values — какие значения берёт (import type не в счёт), '*' — весь модуль
+type Import = { from: string; values: string[] }
+const named = (xs: ts.NodeArray<ts.ImportSpecifier | ts.ExportSpecifier>) => xs.filter((x) => !x.isTypeOnly).map((x) => (x.propertyName ?? x.name).text)
+function valuesOf(n: ts.ImportDeclaration | ts.ExportDeclaration): string[] {
+  if (ts.isExportDeclaration(n)) return n.isTypeOnly ? [] : n.exportClause && ts.isNamedExports(n.exportClause) ? named(n.exportClause.elements) : ['*']
+  const c = n.importClause
+  if (!c || c.isTypeOnly) return []
+  const b = c.namedBindings
+  return [...(c.name ? ['default'] : []), ...(!b ? [] : ts.isNamespaceImport(b) ? ['*'] : named(b.elements))]
+}
+const PARSED = new Map<string, Import[]>()
+function parsed(f: string): Import[] {
+  if (PARSED.has(f)) return PARSED.get(f)!
+  const out: Import[] = []
+  const visit = (n: ts.Node): void => {
+    if ((ts.isImportDeclaration(n) || ts.isExportDeclaration(n)) && n.moduleSpecifier && ts.isStringLiteral(n.moduleSpecifier)) {
+      out.push({ from: n.moduleSpecifier.text, values: valuesOf(n) })
+    } else if (ts.isCallExpression(n) && (n.expression.kind === ts.SyntaxKind.ImportKeyword || (ts.isIdentifier(n.expression) && n.expression.text === 'require'))) {
+      const [a] = n.arguments
+      out.push({ from: a && ts.isStringLiteralLike(a) ? a.text : '?', values: ['*'] })
+    } else if (ts.isImportTypeNode(n) && ts.isLiteralTypeNode(n.argument) && ts.isStringLiteral(n.argument.literal)) {
+      out.push({ from: n.argument.literal.text, values: [] })
+    }
+    ts.forEachChild(n, visit)
+  }
+  visit(ts.createSourceFile(f, text(f), ts.ScriptTarget.Latest, true, f.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS))
+  PARSED.set(f, out)
+  return out
+}
+const imports = (f: string) => parsed(f).map((i) => i.from)
 // относительный импорт → путь файла от корня (src/ui/answer/view.ts); пакеты — как есть
 const resolve = (f: string, i: string) => (i.startsWith('.') ? normalize(join(dirname(f), i)) : i)
 const deps = (f: string) => imports(f).map((i) => resolve(f, i))
@@ -43,8 +73,8 @@ test('хранилище не знает экранов', () => {
 })
 
 // одно место для каждого API браузера (docs/app.md, «Слои», «Озвучка», «Обновление»)
-const OWNERS: [string, RegExp, (f: string) => boolean][] = [
-  ['SQL (sql.js) — только store/db.ts', /from 'sql\.js/, (f) => f === 'src/store/db.ts'],
+const OWNERS: [string, RegExp | ((f: string) => boolean), (f: string) => boolean][] = [
+  ['SQL (sql.js) — только store/db.ts', (f) => imports(f).some((i) => /^sql\.js(\/|$)/.test(i)), (f) => f === 'src/store/db.ts'],
   ['IndexedDB — только store/journal.ts', /\bindexedDB\b/, (f) => f === 'src/store/journal.ts'],
   ['Cache API и service worker — только store/offline.ts', /\b(caches|serviceWorker)\b/, (f) => f === 'src/store/offline.ts'],
   ['сеть (fetch) — только store/', /\bfetch\(/, (f) => f.startsWith('src/store/')],
@@ -52,8 +82,8 @@ const OWNERS: [string, RegExp, (f: string) => boolean][] = [
   ['распознавание речи и микрофон — только ui/listen.ts', /SpeechRecognition|getUserMedia/, (f) => f === 'src/ui/listen.ts'],
 ]
 
-test.each(OWNERS)('%s', (_, re, ok) => {
-  expect(ALL.filter((f) => re.test(code(f)) && !ok(f))).toEqual([])
+test.each(OWNERS)('%s', (_, uses, ok) => {
+  expect(ALL.filter((f) => (uses instanceof RegExp ? uses.test(code(f)) : uses(f)) && !ok(f))).toEqual([])
 })
 
 const isExercise = (f: string) => /^src\/(core|ui)\/exercises\/(?!index\.ts$)[^/]+$/.test(f) && !f.endsWith('/exercise.ts')
@@ -127,16 +157,12 @@ test('настройки: localStorage — только ui/prefs.ts; значе�
   // значение по умолчанию из описания берёт только оно само: ни DEFAULTS, ни SPEC.x.def снаружи
   const defs = ALL.filter((f) => /\bDEFAULTS\b|\.def\b/.test(text(f)) && !f.endsWith('core/settings.ts'))
   // из описания снаружи — только списки значений и типы; parse — только хранилищу
-  const bad = ALL.flatMap((f) =>
-    f.endsWith('core/settings.ts')
-      ? []
-      : [...text(f).matchAll(/import\s+(type\s+)?(\*\s+as\s+\w+|\{([^}]*)\})\s+from\s+'[^']*\/settings(\.ts)?'/g)].flatMap((m) => {
-          if (m[1]) return []
-          if (m[2]!.startsWith('*')) return [`${f}: import *`]
-          const ok = ['SPEC', 'SCHEMES', 'VARIES', ...(f.endsWith('ui/prefs.ts') ? ['parse'] : [])]
-          return m[3]!.split(',').map((x) => x.trim()).filter((x) => x && !x.startsWith('type ') && !ok.includes(x)).map((x) => `${f}: ${x}`)
-        }),
-  )
+  const bad = ALL.filter((f) => f !== 'src/core/settings.ts').flatMap((f) => {
+    const ok = ['SPEC', 'SCHEMES', 'VARIES', ...(f === 'src/ui/prefs.ts' ? ['parse'] : [])]
+    return parsed(f)
+      .filter((i) => resolve(f, i.from).replace(/\.ts$/, '') === 'src/core/settings')
+      .flatMap((i) => i.values.filter((x) => !ok.includes(x)).map((x) => `${f}: ${x === '*' ? 'весь модуль' : x}`))
+  })
   expect({ ls, defs, bad }).toEqual({ ls: [], defs: [], bad: [] })
 })
 
@@ -170,7 +196,7 @@ test('тесты на настоящей базе — в медленном на
     readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
       e.isDirectory() ? tests(join(dir, e.name)) : e.name.includes('.test.') ? [join(dir, e.name)] : [],
     )
-  const bad = tests('src').filter((f) => text(f).includes(`'${SRC}'`) && !SLOW.includes(f))
+  const bad = tests('src').filter((f) => ['\'', '"', '`'].some((q) => text(f).includes(q + SRC + q)) && !SLOW.includes(f))
   expect(bad, 'добавь файл в SLOW в vite.config.ts').toEqual([])
 })
 
