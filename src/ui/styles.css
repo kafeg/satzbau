@@ -2822,6 +2822,38 @@ main.course .bottom.pager .secondary {
   white-space: nowrap;
 }
 
+.lt .nm {
+  font-size: var(--fs-caption);
+  color: var(--text-2);
+}
+
+.rt td.rule {
+  width: 40%;
+}
+
+.rt .exw {
+  margin-bottom: 2px;
+}
+
+.rt .exw button {
+  padding: 0;
+  font: inherit;
+  color: var(--accent);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.rt .ipa,
+.rt .ru {
+  font-size: var(--fs-caption);
+  color: var(--text-2);
+}
+
+.rt .ru {
+  font-family: var(--sans);
+}
+
 .gt td.w {
   width: 50%;
   font-family: inherit;

@@ -142,6 +142,15 @@ en-wp-phon:
 en-wp-fraulein:
   url: https://en.wikipedia.org/wiki/Fräulein
   license: CC BY-SA 4.0
+en-wp-ipa:
+  url: https://en.wikipedia.org/wiki/Help:IPA/Standard_German
+  license: CC BY-SA 4.0
+ru-wp-cc:
+  url: https://ru.wikipedia.org/wiki/Глухой_палатальный_спирант
+  license: CC BY-SA 4.0
+en-wikt-grussdich:
+  url: https://en.wiktionary.org/wiki/grüß_dich
+  license: CC BY-SA 4.0
 en-wv-phrases:
   url: https://en.wikivoyage.org/wiki/German_phrasebook
   license: CC BY-SA 4.0

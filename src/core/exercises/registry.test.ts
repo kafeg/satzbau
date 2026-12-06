@@ -18,7 +18,7 @@ const conj: Exercise<string, Verb> = {
 test('глагольное упражнение кладётся в реестр рядом с родом и множественным', () => {
   const all: AnyExercise[] = [...EXERCISES, conj]
   const fahren: Verb = { id: 'v:fahren', pos: 'verb', lemma: 'fahren', pres: [['fahre'], ['fährst'], ['fährt'], ['fahren'], ['fahrt'], ['fahren']],
-    past: [['fuhr'], ['fuhrst'], ['fuhr'], ['fuhren'], ['fuhrt'], ['fuhren']], pp: ['gefahren'], aux: ['sein'], sep: false, imp: [['fahr'], ['fahrt'], ['fahren Sie']], refl: false, asked: null, preterite: false, ru: 'ехать', level: 'A1', freq: null, skip: {} }
+    past: [['fuhr'], ['fuhrst'], ['fuhr'], ['fuhren'], ['fuhrt'], ['fuhren']], pp: ['gefahren'], aux: ['sein'], sep: false, imp: [['fahr'], ['fahrt'], ['fahren Sie']], refl: false, asked: null, preterite: false, ru: 'ехать', ipa: null, level: 'A1', freq: null, skip: {} }
   expect(all.filter((e) => e.fits(fahren)).map((e) => e.id)).toEqual(['words', 'conj', 'imp', 'perf', 'conj-test'])
   expect(conj.check(fahren, 'fährst', 'word')).toBe(true)
 })

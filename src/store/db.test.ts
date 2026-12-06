@@ -61,13 +61,14 @@ function bad(x: unknown, spec: Record<string, Is>): string[] {
 const SKIP: Is = (x) => typeof x === 'object' && x !== null && !Array.isArray(x) && Object.values(x).every(isStr)
 const BASE = { id: isStr, lemma: isStr, ru: nil(isStr), level: one(...LEVELS), freq: nil(isNum), skip: SKIP }
 const ITEM = { ...BASE, ru: one(null), freq: one(null), n: isNum }
+const LEX = { ...BASE, ipa: nil(isStr) }
 const SHAPE: Record<Word['pos'], Record<string, Is>> = {
-  noun: { ...BASE, pos: isStr, gender: all(one('m', 'f', 'n')), plural: all(isStr), number: one('sg', 'pl') },
-  verb: { ...BASE, pos: isStr, pres: all(all(isStr), 6), past: all(all(isStr), 6), pp: all(isStr), aux: all(one('haben', 'sein')), sep: isBool, imp: all(all(isStr), 3), refl: isBool, asked: nil(all(isStr)), preterite: isBool },
-  adj: { ...BASE, pos: isStr },
-  conjunction: { ...BASE, pos: isStr },
-  question: { ...BASE, pos: isStr },
-  formula: { ...BASE, pos: isStr },
+  noun: { ...LEX, pos: isStr, gender: all(one('m', 'f', 'n')), plural: all(isStr), number: one('sg', 'pl') },
+  verb: { ...LEX, pos: isStr, pres: all(all(isStr), 6), past: all(all(isStr), 6), pp: all(isStr), aux: all(one('haben', 'sein')), sep: isBool, imp: all(all(isStr), 3), refl: isBool, asked: nil(all(isStr)), preterite: isBool },
+  adj: { ...LEX, pos: isStr },
+  conjunction: { ...LEX, pos: isStr },
+  question: { ...LEX, pos: isStr },
+  formula: { ...LEX, pos: isStr },
   letter: { ...ITEM, pos: isStr, glyph: nil(isStr), name: nil(isStr), nameIpa: nil(isStr), sound: nil(isStr), ipa: nil(isStr), when: nil(isStr), near: all(isStr), like: all(isStr),
     words: all(obj({ id: isStr, de: isStr, g: one('m', 'f', 'n', 'pl', null), ru: isStr, at: isNum, len: isNum })), total: isNum, ok: isNum },
   cell: { ...ITEM, pos: isStr, rule: isStr, answer: isStr, text: isStr, pairs: all(tuple(isStr, isStr)), why: all(isStr),

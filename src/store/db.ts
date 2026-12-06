@@ -78,6 +78,7 @@ export function open(db: Database): Data {
       id: r.id as string,
       lemma: r.lemma as string,
       ru: r.ru as string | null,
+      ipa: r.ipa as string | null,
       level: r.level as Level,
       freq: r.freq as number | null,
       skip: json(r.skip) as Word['skip'],

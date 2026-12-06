@@ -2,7 +2,8 @@
 // hit — элемент, из ответа на который пришли: его строка выделена.
 import type { Section as S } from '../../core/course.ts'
 import { percent } from '../../core/rules.ts'
-import type { Letter, Word } from '../../core/types.ts'
+import { isLexeme, type Letter, type Word } from '../../core/types.ts'
+import { say, useGerman } from '../speech.ts'
 
 export function Mark({ de, at, len }: { de: string; at: number; len: number }) {
   return (
@@ -14,7 +15,26 @@ export function Mark({ de, at, len }: { de: string; at: number; len: number }) {
   )
 }
 
+// пример правила: слово курса, IPA Викисловаря и перевод; с голосом устройства — нажать и послушать
+function Example({ lemma, w, voice }: { lemma: string; w?: Word; voice: boolean }) {
+  const ipa = w && isLexeme(w) ? w.ipa : null
+  return (
+    <div className="exw">
+      {voice ? (
+        <button onClick={() => say(lemma)}>
+          {lemma}
+        </button>
+      ) : (
+        lemma
+      )}
+      {ipa && <span className="ipa"> {ipa}</span>}
+      {w?.ru && <span className="ru"> — {w.ru}</span>}
+    </div>
+  )
+}
+
 function Table({ s, words, hit }: { s: S; words: Map<string, Word>; hit?: string }) {
+  const voice = useGerman()
   const t = s.table
   if (!t) return null
   if (t.kind === 'letters')
@@ -27,6 +47,9 @@ function Table({ s, words, hit }: { s: S; words: Map<string, Word>; hit?: string
             return (
               <tr key={id} className={id === hit ? 'hit' : ''}>
                 <td className="g">{l.lemma}</td>
+                <td className="nm">
+                  {l.name} {l.nameIpa && `[${l.nameIpa}]`}
+                </td>
                 <td className="snd">{l.sound && `≈ ${l.sound}`}</td>
                 <td className="w">{w && <Mark de={w.de} at={w.at} len={w.len} />}</td>
                 <td className="p">{l.total > 0 && percent(l.ok / l.total)}</td>
@@ -53,19 +76,25 @@ function Table({ s, words, hit }: { s: S; words: Map<string, Word>; hit?: string
         </tbody>
       </table>
     )
-  if (t.kind === 'rules')
+  if (t.kind === 'rules') {
+    const byLemma = new Map([...words.values()].filter(isLexeme).map((w) => [w.lemma, w]))
     return (
-      <table className="lt">
+      <table className="lt rt">
         <tbody>
           {t.rows.map(([rule, ...xs]) => (
             <tr key={rule}>
               <td className="rule">{rule}</td>
-              <td className="w ex">{xs.join(', ')}</td>
+              <td className="w">
+                {xs.map((x) => (
+                  <Example key={x} lemma={x} w={byLemma.get(x)} voice={voice} />
+                ))}
+              </td>
             </tr>
           ))}
         </tbody>
       </table>
     )
+  }
   return (
     <table className="lt gt">
       <tbody>

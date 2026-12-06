@@ -33,12 +33,17 @@ def norm(ipa):
     return s.replace('r', 'ʁ').replace('ʀ', 'ʁ').replace('χ', 'x').replace('g', 'ɡ')
 
 
-def ipa():
+def transcriptions():
+    """{лемма: {словарь: [IPA как в словаре]}} — выписка evidence/ipa.jsonl."""
     out = {}
     for line in open(os.path.join(ROOT, 'evidence', 'ipa.jsonl'), encoding='utf-8'):
         r = json.loads(line)
-        out[r['lemma']] = {k: [norm(x) for x in v] for k, v in r.items() if k != 'lemma'}
+        out[r.pop('lemma')] = r
     return out
+
+
+def ipa():
+    return {k: {d: [norm(x) for x in v] for d, v in r.items()} for k, r in transcriptions().items()}
 
 
 def course():

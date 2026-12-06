@@ -34,74 +34,348 @@ sections:
   - id: abc
     title: "Алфавит: 26 букв и ещё четыре"
     text: >-
-      Буквы те же, что в английском. Новые — ä, ö, ü и ß. Точки над буквой — другая буква: по буквам говорят «ä», а не
-      «a с точками». Нет таких клавиш — пишут ae, oe, ue и ss.
-    table: {kind: letters, ids: [l:ä, l:ö, l:ü, l:ß]}
-    note: "ß заглавной — ẞ, с 2024 года так предпочтительно; можно и SS. В Швейцарии ß не пишут, всегда ss."
-    explains: [l:ä, l:ö, l:ü, l:ß]
+      Буквы те же, что в английском, их 26. К ним добавляются ä, ö, ü и ß. Гласные — a, e, i, o, u, ä, ö, ü и в
+      заимствованиях y; остальные буквы — согласные. У каждой буквы есть название: так слово диктуют по буквам
+      (buchstabieren). Точки над буквой — другая буква: по буквам говорят «ä», а не «a с точками». Нет таких клавиш —
+      пишут ae, oe, ue и ss.
+    table: {kind: letters, ids: [l:a, l:b, l:c, l:d, l:e, l:f, l:g, l:h, l:i, l:j, l:k, l:l, l:m, l:n, l:o, l:p, l:q, l:r,
+                                 l:s, l:t, l:u, l:v, l:w, l:x, l:y, l:z, l:ä, l:ö, l:ü, l:ß]}
+    note: >-
+      Звук в таблице — основной; как буква читается в разных местах слова, — на следующих страницах. ß заглавной — ẞ,
+      с 2024 года так предпочтительно; можно и SS. В Швейцарии ß не пишут, всегда ss.
+    explains: []
     sources:
       - {src: en-wb-abc, at: The German Alphabet, find: "The 26 letters in both German and English are shown above."}
       - {src: en-wb-abc, at: The German Alphabet, find: "In German, the vowels ''ä'', ''ö'', and ''ü'' are even used when spelling"}
       - {src: en-wb-abc, at: The German Alphabet, find: "must be substituted with ''ae'', ''oe'', and ''ue''"}
+      - {src: en-wp-orth, at: Vowels, find: "|{{IPAblink|yː}} {{angbr|ü, üh, y}}"}
       - {src: en-wp-eszett, at: Current usage, find: "Since 2024, when writing in capital letters, {{angbr|ẞ}} is preferred, but {{angbr|SS}} may be used instead."}
       - {src: en-wb-abc, at: The German Alphabet, find: "Note that the ''ß'' is not used in Switzerland."}
-  - id: sounds
-    title: Буквы с другим звуком
-    text: "Эти буквы читаются не так, как подсказывает русский или английский."
-    table: {kind: letters, ids: [l:z, l:w, l:v, l:s, l:j, l:h]}
-    note: "s читается «з» перед гласной. h в начале слога — «х», после гласной не читается, а тянет её (раздел 4)."
-    explains: [l:z, l:w, l:v, l:s, l:j, l:h]
-    sources:
-      - {src: en-wp-orth, at: Typical letters, find: "{{vr|'''w'''}}: The letter {{vr|w}} represents the sound {{IPAslink|v}}."}
-      - {src: en-wp-orth, at: Typical letters, find: "{{vr|'''z'''}}: The letter {{vr|z}} represents the sound {{IPAslink|t͡s}}."}
-      - {src: en-wp-orth, at: Vowel length, find: "A silent {{vr|h}} indicates the vowel length in certain cases."}
-  - id: pairs
-    title: Две-три буквы — один звук
-    text: "Эти сочетания читаются одним звуком."
-    table: {kind: letters, ids: [l:sch, l:ch, l:ei, l:ie, l:eu, l:äu, l:st, l:sp, l:er]}
-    note: "st и sp — «шт» и «шп» в начале слова. -er в конце слова — короткое «а»: Bruder."
-    explains: [l:sch, l:ch, l:ei, l:ie, l:eu, l:äu, l:st, l:sp, l:er]
-    sources:
-      - {src: en-wp-orth, at: Typical letters, find: "At the beginning of a word or syllable, these digraphs are pronounced {{IPA|[ʃt, ʃp]}}."}
-      - {src: en-wp-orth, at: Typical letters, find: "{{vr|'''ei'''}}: This digraph represents the [[diphthong]] {{IPA|/aɪ̯/}}."}
-  - id: length
-    title: Долгая или краткая гласная
-    text: "Гласная бывает долгой и краткой. На письме это видно по буквам после неё."
+  - id: vowels
+    title: "Гласные: долгие и краткие"
+    text: >-
+      Каждая гласная бывает долгой и краткой, и от этого зависит смысл: Kamm — «гребень», kam — «пришёл». Долгую
+      тянем, краткую говорим коротко. В транскрипции долгий звук отмечает знак [ː]. Долготу почти всегда видно по
+      написанию.
     table:
       kind: rules
       rows:
-        - ["гласная + h — долгая", "Jahr", "Sohn"]
-        - ["ie — долгое «и»", "Spiel", "Bier"]
-        - ["перед ß — долгая", "Straße"]
-        - ["перед двумя одинаковыми согласными — краткая", "kommen", "Mann"]
-    note: "У заимствований бывает иначе — Kollege."
+        - ["перед двумя согласными — краткая (двойная согласная, ck, tz)", "Wasser", "Bett", "Mutter", "Jacke"]
+        - ["в открытом слоге, который кончается гласной, — долгая", "Name", "Vater", "Wagen"]
+        - ["перед одной согласной в конце — обычно долгая", "Tag", "gut", "Brot"]
+        - ["aa, ee, oo — долгая; удваиваются только a, e, o", "Haar", "Tee", "Boot"]
+        - ["гласная + h — долгая, h не читается", "Bahn", "Sohn", "Uhr"]
+        - ["ie — долгое [iː]", "Tier", "Bier", "Brief"]
+        - ["e без ударения — слабое [ə]; в -en его часто не слышно", "Name", "Sonne", "haben"]
+    note: >-
+      Исключения есть: an, das, es, in, mit, von — краткие перед одной согласной; Mond — долгая перед двумя. Не
+      уверен — смотри транскрипцию.
+    explains: [l:a, l:e, l:i, l:o, l:u, l:ie]
+    sources:
+      - {src: en-wp-orth, at: Vowel length, find: "A doubled consonant after a vowel indicates that the vowel is short, while a single consonant often indicates the vowel is long"}
+      - {src: en-wp-orth, at: Vowel length, find: "Two consonants are not doubled: {{vr|k}}, which is replaced by {{vr|ck}}"}
+      - {src: en-wp-orth, at: Vowel length, find: "A vowel in an open syllable (a [[free vowel]]) is long"}
+      - {src: en-wp-orth, at: Vowel length, find: "The letters {{vr|a, e, o}} are doubled in a few words that have long vowels"}
+      - {src: en-wp-orth, at: Vowel length, find: "A silent {{vr|h}} indicates the vowel length in certain cases."}
+      - {src: en-wp-orth, at: Vowel length, find: "Mostly, the long vowel {{IPA|/iː/}} is represented in writing by the [[digraph (orthography)|digraph]] {{vr|ie}}"}
+      - {src: en-wp-orth, at: Long vowels, find: "* being only followed by a single consonant as in"}
+      - {src: en-wp-orth, at: Long vowels, find: "there are some words where it is pronounced long, e.g. {{lang|de|M'''o'''nd}}"}
+      - {src: en-wp-orth, at: Short vowels, find: "but there are some exceptions such as {{lang|de|an, das, es, in, mit}}, and {{lang|de|von}}"}
+      - {src: en-wp-orth, at: Unstressed short vowels, find: "The {{angbr|e}} in the ending -{{lang|de|en}} is often silent"}
+  - id: umlaut
+    title: "ä, ö, ü"
+    text: >-
+      Умлаут — две точки над a, o или u. ä читается как «э». Звуков ö и ü в русском нет. ö: вытяни губы трубочкой, как
+      для свиста, и скажи «э». ü: губы так же, а скажи «и». Долгие они или краткие — по тем же правилам, что у других
+      гласных.
+    table:
+      kind: rules
+      rows:
+        - ["ä — «э»: краткое [ɛ] и долгое [ɛː]", "Käse", "Gespräch"]
+        - ["ö краткое — [œ]", "Löffel"]
+        - ["ö долгое — [øː]", "Öl", "schön", "hören"]
+        - ["ü краткое — [ʏ]", "Glück", "Mütze"]
+        - ["ü долгое — [yː]", "müde", "Tür"]
+    note: "Нет клавиш — пишут ae, oe, ue: Mueller — это Müller."
+    explains: [l:ä, l:ö, l:ü]
+    sources:
+      - {src: en-wp-orth, at: Short vowels, find: "*{{angbr|'''ä'''}}: {{IPA|[ɛ]}} as in"}
+      - {src: en-wp-orth, at: Short vowels, find: "* {{angbr|'''ö'''}}: {{IPA|[œ]}} as in"}
+      - {src: en-wp-orth, at: Short vowels, find: "* {{angbr|'''ü'''}}: {{IPA|[ʏ]}} as in"}
+      - {src: en-wp-orth, at: Long vowels, find: "* {{angbr|'''ö, öh'''}}: {{IPA|[øː]}}"}
+      - {src: en-wp-orth, at: Long vowels, find: "* {{angbr|'''ü, üh'''}}: {{IPA|[yː]}}"}
+      - {src: en-wb-pron, at: German Sounds not found in English, find: "then pursing the lips as if to whistle, and changing the sound to 'ee'"}
+      - {src: en-wb-pron, at: German Sounds not found in English, find: "then pursing the lips as if to whistle, and changing the sound to 'a'"}
+      - {src: en-wb-abc, at: The German Alphabet, find: "must be substituted with ''ae'', ''oe'', and ''ue''"}
+  - id: diph
+    title: "ei, au, eu — два звука в одном слоге"
+    text: >-
+      Дифтонг — две гласные, которые звучат в одном слоге. Их читают не по буквам: ei — «ай», eu и äu — «ой». ai
+      встречается редко и читается тоже «ай».
+    table:
+      kind: rules
+      rows:
+        - ["ei, ai — [aɪ̯], «ай»", "Zeit", "klein", "Mai"]
+        - ["au — [aʊ̯], «ау»", "Haus", "Frau", "Baum"]
+        - ["eu, äu — [ɔʏ̯], «ой»", "neu", "Deutsch", "Verkäufer"]
+    explains: [l:ei, l:eu, l:äu]
+    sources:
+      - {src: en-wp-orth, at: Typical letters, find: "{{vr|'''ei'''}}: This digraph represents the [[diphthong]] {{IPA|/aɪ̯/}}."}
+      - {src: en-wp-orth, at: Typical letters, find: "The spelling {{vr|ai}} is found in only a very few native words"}
+      - {src: en-wp-orth, at: Typical letters, find: "{{vr|'''eu'''}}: This digraph represents the diphthong {{IPA|[ɔʏ̯]}}"}
+      - {src: en-wp-orth, at: Diphthongs, find: "*{{angbr|'''au'''}}: {{IPA|[aʊ]}} as in"}
+      - {src: ru-wp-translit, at: Таблица передачи, find: "&nbsp;'''ei'''&nbsp; || || ''ай''"}
+      - {src: ru-wp-translit, at: Таблица передачи, find: "&nbsp;'''eu'''&nbsp; || || ''ой''"}
+  - id: final
+    title: "b, d, g в конце слова — глухо"
+    text: >-
+      В конце слова и слога звонкие b, d, g звучат глухо: b — как «п», d — как «т», g — как «к». Окончание -ig
+      читается [ɪç] — о звуке [ç] на странице про ch. В начале слова и перед гласной b, d, g звонкие.
+    table:
+      kind: rules
+      rows:
+        - ["b в конце — [p]", "halb", "gelb"]
+        - ["d в конце — [t]", "Hund", "Land", "Geld"]
+        - ["g в конце — [k]", "Tag", "Berg", "Zug"]
+        - ["-ig в конце — [ɪç]", "billig", "ruhig"]
+        - ["перед гласной — звонкие", "gut", "Gast", "haben"]
+    explains: [l:b, l:d, l:g]
+    sources:
+      - {src: en-wp-orth, at: Consonants, find: "|syllable final"}
+      - {src: en-wp-orth, at: Consonants, find: "|when part of word-final -{{angbr|ig}}"}
+      - {src: en-wb-pron, at: The Alphabet, find: "|Pronounced like 'p' when at the end of a word or before a consonant"}
+      - {src: en-wb-pron, at: The Alphabet, find: "|Pronounced like 't' when at the end of a word or before a consonant"}
+      - {src: en-wb-pron, at: The Alphabet, find: "pronounced like 'k' when at the end of a word or before a consonant"}
+  - id: ch
+    title: "ch, chs, ck и c"
+    text: >-
+      ch читается по-разному: смотри на звук перед ним. После a, o, u, au — [x], как русское «х». После других
+      гласных и после согласных — [ç]: так звучит «й» на конце слова «глухой», если сказать его шёпотом. Одиночная c
+      бывает только в словах из других языков.
+    table:
+      kind: rules
+      rows:
+        - ["ch после a, o, u, au — [x]", "Buch", "Nacht", "Bauch"]
+        - ["ch после других звуков — [ç]", "Milch", "Küche", "leicht", "Mädchen"]
+        - ["chs — [ks], «кс»", "Fuchs"]
+        - ["ck — [k], гласная перед ним краткая", "Jacke", "Ecke", "Zucker"]
+        - ["ch в заимствованиях — бывает [ʃ], «ш»", "Chef"]
+        - ["c в заимствованиях — [k]; перед e, i, ä, ö — [ts], «ц»", "Café", "Computer", "Cent"]
+    explains: [l:c, l:ch]
+    sources:
+      - {src: en-wp-orth, at: Consonants, find: "|after {{angbr|a, o, u}}"}
+      - {src: en-wp-orth, at: Consonants, find: "|after other vowels or consonants"}
+      - {src: en-wp-orth, at: Consonants, find: "|within a [[morpheme]] (e.g. {{lang|de|Dachs}}"}
+      - {src: en-wp-orth, at: Consonants, find: "|Follows short vowels"}
+      - {src: en-wp-orth, at: Consonants, find: "|In loanwords and foreign proper names"}
+      - {src: en-wp-orth, at: Consonants, find: "|before {{angbr|ä, e, i, ö}}"}
+      - {src: en-wp-orth, at: Consonants, find: "Used in some loanwords and proper names."}
+      - {src: ru-wp-cc, at: Распространение, find: "|[[Русский алфавит|глухо'''й''']]"}
+      - {src: ru-wp-translit, at: Таблица передачи, find: "|rowspan=3| &nbsp;'''ch'''&nbsp; || обычно || ''х''"}
+  - id: hj
+    title: "h и j"
+    text: >-
+      h перед гласной — лёгкий выдох [h]. После гласной h не читается: она только делает гласную долгой. j — это «й».
+    table:
+      kind: rules
+      rows:
+        - ["h перед гласной — [h], выдох", "Haus", "Hund", "Herz"]
+        - ["h после гласной не читается, гласная долгая", "Bahn", "Uhr", "Schuh"]
+        - ["j — [j], «й»", "Jahr", "Jacke", "Joghurt"]
+        - ["j в словах из английского — [dʒ], «дж»", "Jeans"]
+    note: "В словах из французского j и g перед e, i читаются [ʒ], «ж»: Journalist, Garage."
+    explains: [l:h, l:j]
+    sources:
+      - {src: en-wp-orth, at: Consonants, find: "|before a vowel"}
+      - {src: en-wp-orth, at: Consonants, find: "|when lengthening a vowel"}
+      - {src: en-wb-pron, at: The Alphabet, find: "|After a vowel, it is silent."}
+      - {src: en-wb-pron, at: The Alphabet, find: "Pronounced like 'j' in juice at the beginning of words with English origin"}
+      - {src: en-wp-orth, at: Consonants, find: "in loanwords from French, e.g. {{lang|de|Journalist}}"}
+      - {src: en-wb-pron, at: Syllable Stress, find: "In Garage the first G is pronounced the same as how it is pronounced in English, while the second one is pronounced /ʒ/"}
+      - {src: ru-wp-translit, at: Таблица передачи, find: "|rowspan=3| &nbsp;'''h'''&nbsp; || если произносится || ''х''"}
+  - id: s
+    title: "s, ss, ß, sch, sp, st"
+    text: >-
+      s перед гласной звонкое — «з». В конце слова и перед согласной — «с». ss и ß — всегда «с», но после ss гласная
+      краткая, а после ß — долгая. sch — «ш». sp и st в начале слова или корня — «шп» и «шт».
+    table:
+      kind: rules
+      rows:
+        - ["s перед гласной — [z], «з»", "Sonne", "Sohn", "Hose", "lesen"]
+        - ["s в конце и перед согласной — [s]", "Haus", "Gras", "Bus"]
+        - ["ss — [s], гласная перед ним краткая", "Wasser", "Fluss"]
+        - ["ß — [s], гласная перед ним долгая или дифтонг", "Straße", "Fuß", "heiß"]
+        - ["sch — [ʃ], «ш»", "Schule", "Tisch", "Tasche"]
+        - ["sp, st в начале слова или корня — [ʃp], [ʃt]", "spielen", "Sport", "Stunde", "Stadt"]
+        - ["st в середине и в конце — [st]", "Post", "Fenster"]
+    note: "ß стоит только после гласной: с неё слово не начинается."
+    explains: [l:s, l:ß, l:sch, l:sp, l:st]
+    sources:
+      - {src: en-wp-orth, at: Consonants, find: "|before vowel (except after obstruents)"}
+      - {src: en-wp-orth, at: Consonants, find: "|before consonants, after obstruents, or when final"}
+      - {src: en-wp-orth, at: Consonants, find: "|before {{angbr|p, t}} at the beginning of a word or syllable"}
+      - {src: en-wp-orth, at: Vowel length, find: "{{vr|ß}} indicates that the preceding vowel is long"}
+      - {src: en-wp-orth, at: Vowel length, find: "A doubled consonant after a vowel indicates that the vowel is short"}
+      - {src: en-wb-pron, at: Konsonanten ~ Consonants, find: "this combination is pronounced like 'sh' /ʃ/"}
+      - {src: en-wb-pron, at: German Sounds not found in English, find: "•It can't be the first letter of a word."}
+      - {src: ru-wp-translit, at: Таблица передачи, find: "|rowspan=2| &nbsp;'''s'''&nbsp; || перед гласными || ''з''"}
+  - id: r
+    title: "r: перед гласной и после неё"
+    text: >-
+      Перед гласной r — гортанный звук [ʁ]: его произносят в глубине рта, не кончиком языка. После гласной и в конце
+      слова r почти не слышно: на его месте короткое [ɐ], похожее на «а». Так же звучит окончание -er. В Австрии и
+      Швейцарии r часто раскатистое, как русское.
+    table:
+      kind: rules
+      rows:
+        - ["r перед гласной — [ʁ]", "rot", "Brot", "Brief", "Russland"]
+        - ["r после долгой гласной — [ɐ̯]", "Uhr", "Tier", "Jahr"]
+        - ["-er в конце — [ɐ]", "Wasser", "Vater", "Zimmer", "Lehrer"]
+        - ["приставки er-, ver- — [ɛɐ̯]", "verstehen", "erzählen", "Verkäufer"]
+    note: "rh читается как r: Rhythmus."
+    explains: [l:r, l:er]
+    sources:
+      - {src: en-wp-orth, at: Consonants, find: "|{{IPA|[ʁ]}} before vowels, "}
+      - {src: en-wp-orth, at: Consonants, find: "{{IPA|[ɐ]}} in other cases"}
+      - {src: en-wp-orth, at: Consonants, find: "|{{IPA|[r ~ ɾ]}} before vowels, {{IPA|[ɐ]}} otherwise"}
+      - {src: en-wp-orth, at: Consonants, find: "|{{IPA|[r]}} in all cases"}
+      - {src: en-wp-orth, at: Consonants, find: "|same as '''r'''"}
+      - {src: en-wp-orth, at: Unstressed short vowels, find: "The ending -{{lang|de|er}} is often pronounced {{IPA|[ɐ]}}"}
+      - {src: en-wb-pron, at: German Sounds not found in English, find: "Most Germans pronounce 'r' as /ʁ/, a guttural sound"}
+  - id: fv
+    title: "f, v, w, ph, pf, qu"
+    text: "Здесь легко спутать: w — это «в», а v в немецких словах — «ф»."
+    table:
+      kind: rules
+      rows:
+        - ["f и ph — [f]; ph — в словах из греческого", "Fisch", "Foto", "Philosophie"]
+        - ["v в немецких словах — [f]", "Vater", "Vogel"]
+        - ["v в заимствованиях — [v]; в конце слова — [f]", "Klavier", "November", "Universität", "aktiv"]
+        - ["w — [v], «в»", "Wasser", "Wagen", "Wohnung"]
+        - ["pf — [pf], слышны оба звука", "Apfel", "Pferd", "Kopf"]
+        - ["q только в qu — [kv], «кв»", "bequem"]
+    explains: [l:f, l:v, l:w, l:pf, l:qu, l:q]
+    sources:
+      - {src: en-wp-orth, at: Typical letters, find: "The letter {{vr|v}} occurs only in a few native words, and then it represents {{IPAslink|f}}."}
+      - {src: en-wp-orth, at: Typical letters, find: "{{vr|'''w'''}}: The letter {{vr|w}} represents the sound {{IPAslink|v}}."}
+      - {src: en-wp-orth, at: Consonants, find: "|in foreign borrowings not at the end of a word"}
+      - {src: en-wp-orth, at: Consonants, find: "| Used in words of Ancient Greek origin."}
+      - {src: en-wp-orth, at: Consonants, find: "|{{IPA|[pf]}}"}
+      - {src: en-wb-pron, at: The Alphabet, find: "only occurs in the combination 'qu', which is pronounced like 'kv', not like 'kw'."}
+  - id: plain
+    title: "Почти как по-русски: k, l, m, n, p, t, x, z"
+    text: >-
+      Эти буквы читаются почти как русские. p, t, k в начале слова и ударного слога — с лёгким выдохом после звука.
+      d, t, l, n говорят кончиком языка у основания верхних зубов; l всегда «светлое». z — всегда «ц», x — «кс».
+    table:
+      kind: rules
+      rows:
+        - ["p, t, k — с выдохом в начале слова", "Post", "Tisch", "Kind"]
+        - ["l — светлое, кончик языка у зубов", "Lampe", "Milch"]
+        - ["m, n — [m], [n]", "Mann", "Name"]
+        - ["z и tz — [ts], «ц»; tz — после краткой гласной", "Zeit", "Zimmer", "Platz"]
+        - ["x — [ks], «кс»", "Text"]
+        - ["th — [t]; в словах из греческого", "Theater", "Thema"]
+    explains: [l:k, l:l, l:m, l:n, l:p, l:t, l:x, l:z]
+    sources:
+      - {src: en-wp-phon, at: Consonants, find: "are strongly [[Aspiration (phonetics)|aspirated]] at the start of a word or stressed syllable"}
+      - {src: en-wb-pron, at: Konsonanten ~ Consonants, find: "these letters are pronounced with the tongue extended up to the back of the base of the teeth"}
+      - {src: en-wb-pron, at: The Alphabet, find: "|Pronounced like 'l' but is always light."}
+      - {src: en-wp-orth, at: Typical letters, find: "{{vr|'''z'''}}: The letter {{vr|z}} represents the sound {{IPAslink|t͡s}}."}
+      - {src: en-wp-orth, at: Consonants, find: "|follows short vowels"}
+      - {src: en-wb-pron, at: The Alphabet, find: "|Pronounced like 'ks', like in English"}
+      - {src: en-wp-orth, at: Consonants, find: "| colspan=\"2\" |'''th'''"}
+  - id: more
+    title: "ng, nk, tsch, -tion, y"
+    text: >-
+      ng — один носовой звук [ŋ]: «н», сказанное задней частью языка; «г» не слышно. nk — [ŋk]. tsch — «ч». -tion в
+      словах из латыни — «цион», и ударение на нём. y бывает только в заимствованиях и читается обычно как ü.
+    table:
+      kind: rules
+      rows:
+        - ["ng — [ŋ], «г» не слышно", "lang", "singen", "Zeitung"]
+        - ["nk — [ŋk]", "trinken", "Onkel"]
+        - ["tsch — [tʃ], «ч»", "Deutsch", "Deutschland"]
+        - ["-tion — [tsi̯oːn], «цион»", "Station", "Information"]
+        - ["y — как ü", "Physik"]
+    explains: [l:y]
+    sources:
+      - {src: en-wp-orth, at: Consonants, find: "|{{IPA|[ŋk]}}"}
+      - {src: en-wp-orth, at: Consonants, find: "| colspan=\"2\" |'''tsch''' "}
+      - {src: en-wp-orth, at: Consonants, find: "|in -{{angbr|tion, tia, tial, tiar, tiär, tie, tiell, tient, tiös, tium}}"}
+      - {src: en-wp-orth, at: Consonants, find: "| Only in some loanwords, e. g. ''Yeti''"}
+      - {src: en-wp-ipa, at: '', find: "| {{lang|de|la'''ng'''}}"}
+      - {src: en-wb-pron, at: Syllable Stress, find: "Lekti'''on''' (vowel, consonant, lesson)"}
+      - {src: ru-wp-translit, at: Таблица передачи, find: "&nbsp;'''tion'''&nbsp; || || ''цион''"}
+      - {src: ru-wp-translit, at: Таблица передачи, find: "&nbsp;'''tsch'''&nbsp; || || ''ч''"}
+  - id: ipa
+    title: "Транскрипция: как читать знаки"
+    text: >-
+      Транскрипция — запись звуков знаками IPA, в квадратных скобках. Она есть в словарях и в этом курсе у каждого
+      слова. Русскими буквами немецкие звуки точно не записать — привыкай к знакам. [ˈ] стоит перед ударным слогом,
+      [ː] — после долгого звука.
+    table:
+      kind: rules
+      rows:
+        - ["[ː] — звук долгий", "Bahn", "Tee"]
+        - ["[ˈ] — дальше ударный слог", "Abend", "Station"]
+        - ["[ə] — слабое безударное «е»", "Name"]
+        - ["[ɐ] — короткое «а» на месте r и -er", "Vater", "Uhr"]
+        - ["[ɛ] — открытое «э»", "Bett", "Käse"]
+        - ["[ɪ], [ʊ], [ɔ] — краткие «и», «у», «о»", "Kind", "Hund", "Post"]
+        - ["[œ], [øː] — ö", "Löffel", "schön"]
+        - ["[ʏ], [yː] — ü", "Glück", "müde"]
+        - ["[aɪ̯], [aʊ̯], [ɔʏ̯] — «ай», «ау», «ой»", "Zeit", "Haus", "neu"]
+        - ["[ç] — «й» шёпотом", "Milch"]
+        - ["[x] — «х»", "Buch"]
+        - ["[ʃ] — «ш»", "Schule"]
+        - ["[ŋ] — носовое «н»", "lang"]
+        - ["[ʁ] — гортанное «р»", "rot"]
+        - ["[t͡s] — «ц»", "Zahn"]
+        - ["[z] — «з», [v] — «в», [j] — «й»", "Sohn", "Wagen", "Jahr"]
     explains: []
     sources:
-      - {src: en-wp-orth, at: Vowel length, find: "A doubled consonant after a vowel indicates that the vowel is short"}
-      - {src: en-wp-orth, at: Vowel length, find: "{{vr|ß}} indicates that the preceding vowel is long"}
-      - {src: en-wv-phrases, at: Length of vowels, find: "A vowel is shortened when followed by a double consonant letters. A vowel is lengthened by a subsequent 'h'"}
-      - {src: en-wv-phrases, at: Length of vowels, find: "An exception is 'i', which is lengthened by a following 'e' or 'eh'."}
+      - {src: en-wp-ipa, at: '', find: "{{IPA|[ˈbaːnhoːfˌʃtʁaːsə]}}"}
+      - {src: en-wp-ipa, at: '', find: "| {{lang|de|Nam'''e'''}}"}
+      - {src: en-wp-ipa, at: '', find: "| {{lang|de|imm'''er'''}}"}
+      - {src: en-wp-ipa, at: '', find: "| {{lang|de|'''E'''nde, h'''ä'''tte"}
+      - {src: en-wp-ipa, at: '', find: "| {{lang|de|K'''ö'''ln"}
+      - {src: en-wp-ipa, at: '', find: "| {{lang|de|f'''ü'''nf"}
+      - {src: en-wp-ipa, at: '', find: "| {{lang|de|'''ei'''n, K'''ai'''ser"}
+      - {src: en-wp-ipa, at: '', find: "| {{lang|de|'''Eu'''ro, H'''äu'''ser"}
+      - {src: en-wp-ipa, at: '', find: "| {{lang|de|i'''ch''', dur'''ch''';"}
+      - {src: en-wp-ipa, at: '', find: "| {{lang|de|na'''ch''', '''J'''alapeño}}"}
+      - {src: en-wp-ipa, at: '', find: "| {{lang|de|'''sch'''on, '''S'''tadt"}
+      - {src: en-wp-ipa, at: '', find: "| {{lang|de|'''r'''eden, '''Rh'''einland}}"}
+      - {src: en-wp-ipa, at: '', find: "| {{lang|de|'''Z'''eit, Pla'''tz'''"}
+      - {src: en-wp-ipa, at: '', find: "| {{lang|de|'''J'''ahr, '''Y'''ak"}
+      - {src: ru-wp-cc, at: Распространение, find: "|[[Русский алфавит|глухо'''й''']]"}
   - id: stress
     title: Ударение
     text: >-
-      У большинства немецких слов ударение на первом слоге. Исключения видно по виду слова: приставки be-, ge-, ver-,
-      er-, zer-, ent-, emp- без ударения, а у заимствований ударение часто в конце.
+      Чаще всего ударение на первом слоге. Приставки be-, ge-, er-, ver-, zer-, ent-, emp- и некоторые другие
+      безударные: ударный — слог после них. А приставки ab-, auf-, ein-, vor- сами под ударением. У заимствований
+      ударение часто не на первом слоге: -ion, -ei, -tät. Не уверен — смотри знак [ˈ] в транскрипции.
     table:
       kind: rules
       rows:
-        - ["первый слог", "Abend", "Tasche"]
-        - ["после be-, ge-, ver-…", "bezahlen", "Gespräch"]
-        - ["заимствования на -ion", "Station"]
+        - ["первый слог", "Abend", "Wasser", "Name"]
+        - ["be-, ge-, er-, ver-… — ударный слог за приставкой", "bezahlen", "Gespräch", "verstehen", "erzählen"]
+        - ["ab-, auf-, vor-… — ударная приставка", "vorstellen", "Abfahrt"]
+        - ["заимствования — часто не первый слог", "Station", "Universität", "Klavier", "Computer"]
     explains: []
     sources:
       - {src: en-wb-pron, at: Syllable Stress, find: "The general rule in German is that words are stressed on the first syllable."}
       - {src: en-wb-pron, at: Syllable Stress, find: "Words starting in common prefixes (ge-, be-, ver-, etc.) stress the syllable following said prefix."}
       - {src: en-wp-phon, at: Stress, find: "Traditionally, word stress is seen as falling onto the first stem syllable."}
       - {src: en-wp-phon, at: Stress, find: "and a few other inseparable prefixes are stressed on the root."}
+      - {src: en-wp-phon, at: Stress, find: "Words beginning with the separable prefixes {{lang|de|ab-}}, {{lang|de|auf-}}, {{lang|de|ein-}}, {{lang|de|vor-}}"}
       - {src: en-wp-phon, at: Stress, find: "Suffixes, if containing a stressable vowel, are either stressed (''-ei, ion, -al'', etc.)"}
   - id: greet
     title: Привет и до свидания
-    text: "Вежливо — с незнакомыми, просто — с друзьями и знакомыми."
+    text: >-
+      Вежливо — с незнакомыми, просто — с друзьями и знакомыми. Утром говорят Guten Morgen или коротко Morgen!, днём —
+      Guten Tag или Tag!, вечером — Guten Abend. Gute Nacht — не приветствие: так прощаются перед сном.
     table:
       kind: gloss
       rows:
@@ -112,11 +386,20 @@ sections:
         - ["f:auf Wiedersehen", "вежливо"]
         - ["f:tschüss", "просто"]
         - ["f:gute Nacht"]
-    note: "По регионам — Moin на севере Германии, Servus на юге и в Австрии, Grüß Gott на юге, в Австрии и Южном Тироле."
+    note: >-
+      Вечером на прощание говорят ещё Schönen Abend noch — «хорошего вечера». Grüß dich — разговорное «привет», от
+      «grüß dich Gott». По регионам: Moin на севере Германии, Servus на юге и в Австрии, Grüß Gott на юге, в Австрии
+      и Южном Тироле.
     explains: [f:guten Morgen, f:guten Tag, f:guten Abend, f:hallo, f:auf Wiedersehen, f:tschüss, f:gute Nacht]
     sources:
       - {src: en-wb-hallo, at: Hellos and Goodbyes, find: "The more formal phrases are ''guten Morgen'', ''guten Tag'', and ''auf Wiedersehen''. The less formal ones are ''tschüss''"}
+      - {src: en-wb-hallo, at: Hellos and Goodbyes, find: "||Morgen! (shorter)"}
+      - {src: en-wb-hallo, at: Hellos and Goodbyes, find: "||Tag! (used in Germany, shorter)"}
+      - {src: en-wv-phrases, at: Basics, find: "; Good night (''to sleep'') : Gute Nacht."}
+      - {src: en-wv-phrases, at: Basics, find: "; Good night. : Schönen Abend noch."}
       - {src: en-wv-phrases, at: Basics, find: "; Hello (informal) :Hallo."}
+      - {src: en-wikt-grussdich, at: Interjection, find: "# {{lb|de|colloquial}} [[hello]], [[hi]]"}
+      - {src: en-wikt-grussdich, at: Etymology, find: "Short for {{m|de|grüß dich Gott}}"}
       - {src: en-wb-hallo, at: Hellos and Goodbyes, find: "Moin! (used in northern Germany)"}
       - {src: en-wb-hallo, at: Hellos and Goodbyes, find: "Servus! (used in southern Germany and eastern Austria, informal)"}
       - {src: en-wb-hallo, at: Hellos and Goodbyes, find: "Grüß Gott! (used in southern Germany, Austria and South Tyrol)"}
@@ -146,3 +429,32 @@ sections:
       - {src: en-wb-hallo, at: "Replies to ''Wie geht's?''", find: "|great||prima"}
       - {src: en-wb-hallo, at: "Replies to ''Wie geht's?''", find: "The more formal form is ''Wie geht es Ihnen?''"}
       - {src: en-wb-hallo, at: "Replies to ''Wie geht's?''", find: "(or: Und selbst?; or formal: Und Ihnen?)"}
+  - id: meet
+    title: "Знакомство: ты или Вы"
+    text: >-
+      du — «ты»: с друзьями и с теми, кого зовёшь по имени. Sie — вежливое «Вы»: с теми, к кому обратился бы
+      «господин» или «госпожа». Sie всегда пишут с большой буквы.
+    table:
+      kind: phrases
+      rows:
+        - ["Wie heißt du?", "как тебя зовут?", "просто"]
+        - ["Wie heißen Sie?", "как Вас зовут?", "вежливо"]
+        - ["Ich heiße …", "меня зовут …"]
+        - ["Mein Name ist …", "моё имя …"]
+        - ["Ich bin …", "я …"]
+        - ["Nett, dich kennenzulernen.", "приятно познакомиться", "просто"]
+        - ["Nett, Sie kennenzulernen.", "приятно познакомиться", "вежливо"]
+        - ["Entschuldigung!", "извините!"]
+    explains: []
+    sources:
+      - {src: en-wv-phrases, at: Grammar, find: "To express familiarity, one uses the ''du'' form; for formality, the ''Sie'' form."}
+      - {src: en-wv-phrases, at: Grammar, find: "As a general rule the ''Sie'' form is used when one might address someone as \"Madam\" or \"Sir\". If on first name terms, one uses the ''du'' form."}
+      - {src: en-wv-phrases, at: Grammar, find: "All nouns, alongside the word Sie for you, always begin with a capital letter"}
+      - {src: en-wv-phrases, at: Basics, find: "; What is your name? (formal) : Wie heißen Sie?"}
+      - {src: en-wv-phrases, at: Basics, find: "; What is your name? (informal) : Wie heißt du?"}
+      - {src: en-wv-phrases, at: Basics, find: "; My name is ______ . : Ich heiße ______ ."}
+      - {src: en-wv-phrases, at: Basics, find: "Mein Name ist _____ ."}
+      - {src: en-wb-hallo, at: Dialogue, find: "Hallo, ich bin Franz."}
+      - {src: en-wv-phrases, at: Basics, find: "; Nice to meet you. (formal) : Nett, Sie kennen zu lernen."}
+      - {src: en-wv-phrases, at: Basics, find: "; Nice to meet you. (informal) : Nett, dich kennen zu lernen."}
+      - {src: en-wv-phrases, at: Basics, find: "; Excuse me. (''begging pardon'') : Entschuldigung."}

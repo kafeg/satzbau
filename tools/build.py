@@ -22,9 +22,9 @@ OUT = os.path.join(ROOT, 'build', 'satzbau.sqlite')
 # колонки words: общие, потом колонки частей речи (Pos.columns, в порядке parts.PARTS), потом общие
 HEAD = ['id TEXT PRIMARY KEY', 'pos TEXT NOT NULL', 'lemma TEXT NOT NULL', 'sense TEXT']
 # выводы сборки, не поля words/: refl и asked — по фразам (tools/lib/verb_facts.py), vclass — класс глагола по формам,
-# preterite — Präteritum спрашиваем (tools/lib/past.py)
+# preterite — Präteritum спрашиваем (tools/lib/past.py); ipa — первая транскрипция dewikt, иначе enwikt (evidence/ipa.jsonl)
 TAIL = ['ru TEXT', 'ru_llm INTEGER NOT NULL', 'en TEXT', 'en_llm INTEGER NOT NULL', 'freq INTEGER', 'level TEXT',
-        'skip TEXT NOT NULL', 'refl INTEGER', 'asked TEXT', 'vclass TEXT', 'preterite INTEGER']
+        'skip TEXT NOT NULL', 'refl INTEGER', 'asked TEXT', 'vclass TEXT', 'preterite INTEGER', 'ipa TEXT']
 COLUMNS = {c: k for p in PARTS for c, k in p.columns.items()}
 
 SCHEMA = '''
@@ -160,6 +160,7 @@ def main():
     # shown — все слова курса (пример есть и у Eltern, Leute), course — те, у кого ещё подсказки и фразы для пропуска
     course, verbs, freq, free, shown = {}, set(), {}, [], {}
     ev = {pos.name: wordfiles.evidence(pos.name) for pos in PARTS}
+    ipas = {k: (v.get('dewikt') or v.get('enwikt') or [None])[0] for k, v in letters.transcriptions().items()}
     for pos, w in words():
         ids.add(w['id'])
         freq[w['id']] = w.get('freq')
@@ -181,7 +182,8 @@ def main():
         vclass = ' '.join(sorted(verb_class(w['lemma'], w['pres'], w['past'][2], w['pp']))) if verb else None
         row = [w['id'], pos.db_pos(), w['lemma'], w.get('sense'), *(cell(pos, w, c) for c in COLUMNS),
                w['ru'], llm(w, 'ru'), w['en'], llm(w, 'en'), w['freq'], w['level'], json.dumps(skip(pos, w, ev), ensure_ascii=False),
-               0 if verb else None, None, vclass, int(w['lemma'] in past.SPOKEN and bool(w['level'])) if verb else None]
+               0 if verb else None, None, vclass, int(w['lemma'] in past.SPOKEN and bool(w['level'])) if verb else None,
+               ipas.get(w['lemma'])]
         db.execute(f'INSERT INTO words VALUES ({",".join("?" * len(row))})', row)
     for p in sorted(glob.glob(os.path.join(ROOT, 'themes', '*.yaml'))):
         t = yaml.safe_load(open(p, encoding='utf-8'))

@@ -683,7 +683,7 @@ SQLite, собирается `tools/build.py` из текста, в git не х�
 | таблица | поля |
 |---|---|
 | `meta` | key, value: license, attribution (источники и лицензии из `sources.lock`) |
-| `words` | id, pos, lemma, sense, compound, gender, plural, gen_sg (списки — JSON), number, pres, past, pp, aux, sep, imp (у глагола; JSON), preterite (1 — спрашиваем Präteritum, `docs/ex-pret.md`), ru, ru_llm, en, en_llm, freq, level, skip (JSON) — приложение читает строки курса (level не NULL) всех частей речи |
+| `words` | id, pos, lemma, sense, compound, gender, plural, gen_sg (списки — JSON), number, pres, past, pp, aux, sep, imp (у глагола; JSON), preterite (1 — спрашиваем Präteritum, `docs/ex-pret.md`), ru, ru_llm, en, en_llm, freq, level, skip (JSON), ipa (транскрипция как в словаре: первая `dewikt`, иначе `enwikt`, по `evidence/ipa.jsonl`) — приложение читает строки курса (level не NULL) всех частей речи |
 | `sentences` | n (число), id (`t:…`), de, ru, ru_by, en, en_by, len (токенов) |
 | `morphs` | n, upos, morph — 429 разных сочетаний вместо строки у каждого токена |
 | `tokens` | sentence (n фразы), i, text, lemma (NULL = как text), morph (n), word_id — индекс по word_id |

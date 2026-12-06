@@ -38,6 +38,8 @@ export type Noun = {
   plural: string[]
   number: 'sg' | 'pl'
   ru: string | null
+  // транскрипция Викисловаря, как в словаре: [ˈvasɐ]; нет в выписке — null
+  ipa: string | null
   level: Level
   freq: number | null
   skip: Record<string, string>
@@ -65,6 +67,8 @@ export type Verb = {
   // Präteritum спрашиваем: в разговоре прошедшее у глагола — Präteritum (sein, haben; rules/past.yaml, вывод сборки)
   preterite: boolean
   ru: string | null
+  // транскрипция Викисловаря, как в словаре: [ˈvasɐ]; нет в выписке — null
+  ipa: string | null
   level: Level
   freq: number | null
   skip: Record<string, string>
@@ -77,6 +81,8 @@ export type Bare = {
   pos: 'adj' | 'conjunction' | 'question' | 'formula'
   lemma: string
   ru: string | null
+  // транскрипция Викисловаря, как в словаре: [ˈvasɐ]; нет в выписке — null
+  ipa: string | null
   level: Level
   freq: number | null
   skip: Record<string, string>
