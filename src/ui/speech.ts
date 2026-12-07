@@ -122,11 +122,24 @@ export const stop = () => {
 // пауза между артиклем и словом, с
 const GAP = 0.05
 
+// контекст запускается не сразу (resume после первого касания): ждём до 0,3 с, потом — голос системы
+const running = async (): Promise<boolean> =>
+  ctx !== null &&
+  (ctx.state === 'running' ||
+    (await Promise.race([
+      ctx.resume().then(
+        () => true,
+        () => false,
+      ),
+      new Promise<boolean>((r) => setTimeout(r, 300, false)),
+    ])))
+
 async function play(keys: string[], text: string, on: On) {
   const me = turn
   const bs = await Promise.all(keys.map(buffer))
+  const ok = await running()
   if (me !== turn) return
-  if (!ctx || ctx.state !== 'running' || bs.some((b) => b === null)) return speak(text, on)
+  if (!ok || !ctx || bs.some((b) => b === null)) return speak(text, on)
   let t = ctx.currentTime + 0.02
   on.onstart?.()
   sources = bs.map((b, i) => {

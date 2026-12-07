@@ -28,10 +28,11 @@ export async function letters(): Promise<Pack | null> {
   }
 }
 
-// пакет слов на устройстве; fresh — тот же, что в этой версии приложения
+// пакет слов на устройстве; fresh — тот же, что в этой версии приложения (в dev имя без хэша — сверяем и размер)
 export async function words(): Promise<{ pack: Pack; fresh: boolean } | null> {
   const s = await saved()
-  return s ? { pack: parse(s.body), fresh: s.path === __MEDIA__.words.path } : null
+  const fresh = s !== null && s.path === __MEDIA__.words.path && s.body.byteLength === __MEDIA__.words.size
+  return s ? { pack: parse(s.body), fresh } : null
 }
 
 export const WORDS = __MEDIA__.words.size
