@@ -10,7 +10,7 @@
 Нужны data/raw (tools/fetch.py) и сеть. Сжатие — ffmpeg: тишина по краям до 0,1 с, AAC 32 кбит/с моно.
 """
 import hashlib, html, json, os, re, subprocess, sys, time, urllib.parse, urllib.request
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lib'))
 import letters, media, srcs, wordfiles  # noqa: E402
@@ -34,6 +34,10 @@ def get(url, tries=8):
             if e.code not in (429, 500, 502, 503, 504) or i == tries - 1:
                 raise
             time.sleep(float(e.headers.get('Retry-After') or 0) or 5 * 2 ** i)
+        except (URLError, TimeoutError):
+            if i == tries - 1:
+                raise
+            time.sleep(5 * 2 ** i)
     raise RuntimeError(url)
 
 
@@ -103,8 +107,12 @@ def select():
         f = best(names[r['id']], meta)
         if f:
             rows.append({'pack': 'letters', 'key': r['id'], 'file': f, **meta[f]})
+    # Wagen и wagen звучат одинаково, а файлы De-Wagen и De-wagen на macOS — один путь: одна запись на оба слова
+    same = {}
+    for w, fs in cands.items():
+        same.setdefault(w.casefold(), []).extend(fs)
     for w in sorted(cands):
-        f = best(cands[w], meta)
+        f = best(same[w.casefold()], meta)
         if f:
             rows.append({'pack': 'words', 'key': w, 'file': f, **meta[f]})
     with open(media.EVIDENCE, 'w', encoding='utf-8') as out:

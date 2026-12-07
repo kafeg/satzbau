@@ -29,16 +29,18 @@ def key(row):
 
 def pack(name):
     """Байты пакета."""
-    keys, parts, at = {}, [], 0
+    keys, parts, at, put = {}, [], 0, {}
     for r in rows():
         if r['pack'] != name:
             continue
         if not os.path.exists(path(r)):
             continue  # нет файла — ошибка verify (check); сборка без него, голос устройства
-        b = open(path(r), 'rb').read()
-        keys[key(r)] = [at, len(b)]
-        parts.append(b)
-        at += len(b)
+        if path(r) not in put:  # одна запись на несколько ключей (Wagen, wagen) — в пакете один раз
+            b = open(path(r), 'rb').read()
+            put[path(r)] = [at, len(b)]
+            parts.append(b)
+            at += len(b)
+        keys[key(r)] = put[path(r)]
     head = json.dumps({'keys': keys}, ensure_ascii=False, separators=(',', ':')).encode()
     return struct.pack('<I', len(head)) + head + b''.join(parts)
 
@@ -70,6 +72,13 @@ def check(errors):
             errors['media'].append(f'{k}: ключ повторяется')
         if not os.path.exists(path(r)):
             errors['media'].append(f'{k}: нет {os.path.relpath(path(r), ROOT)}')
+    # De-Wagen и De-wagen — разные файлы Commons, но один путь на macOS: запись одного слова затрёт другую
+    by = collections.defaultdict(set)
+    for r in rs:
+        by[path(r).casefold()].add(r['file'])
+    for fs in by.values():
+        if len(fs) > 1:
+            errors['media'].append(f'{", ".join(sorted(fs))}: имена отличаются только регистром')
     want = {os.path.abspath(path(r)) for r in rs}
     for d, _, fs in os.walk(MEDIA):
         for f in fs:
