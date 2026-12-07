@@ -80,6 +80,7 @@ tools/
   import_sentences.py   фразы Tatoeba: отбор, разметка spaCy, запись sentences/tatoeba
   import_examples.py    примеры для слов без фраз: sentences/wikt, sentences/gen
   import_ipa.py         IPA слов курса → evidence/ipa.jsonl
+  import_audio.py       записи носителей с Commons → evidence/audio.jsonl, media/ (сеть)
   import_numbers.py     числительные dewikt → evidence/numbers.jsonl
   import_rules.py       доля правил на словаре, сложные слова → evidence/
   import_themes.py      темы из отбора v1 (один раз)
@@ -97,6 +98,7 @@ tools/
     hints.py            подсказка правила для поля слова
     past.py             какие глаголы спрашиваем в Präteritum
     letters.py          алфавит: слова, где звук на месте
+    media.py            пакеты записей букв и слов, авторы, проверка media/
     nums.py             числа 0–1000 по правилу сборки
     verb_facts.py       выводы о глаголах по фразам: возвратный, безличный
     translations.py     отчёт о переводах «Слов»
@@ -682,7 +684,7 @@ SQLite, собирается `tools/build.py` из текста, в git не х�
 
 | таблица | поля |
 |---|---|
-| `meta` | key, value: license, attribution (источники и лицензии из `sources.lock`) |
+| `meta` | key, value: license, attribution (источники и лицензии из `sources.lock`), audio (авторы записей и лицензии, `evidence/audio.jsonl`) |
 | `words` | id, pos, lemma, sense, compound, gender, plural, gen_sg (списки — JSON), number, pres, past, pp, aux, sep, imp (у глагола; JSON), preterite (1 — спрашиваем Präteritum, `docs/ex-pret.md`), ru, ru_llm, en, en_llm, freq, level, skip (JSON), ipa (транскрипция как в словаре: первая `dewikt`, иначе `enwikt`, по `evidence/ipa.jsonl`) — приложение читает строки курса (level не NULL) всех частей речи |
 | `sentences` | n (число), id (`t:…`), de, ru, ru_by, en, en_by, len (токенов) |
 | `morphs` | n, upos, morph — 429 разных сочетаний вместо строки у каждого токена |

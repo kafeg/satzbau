@@ -78,7 +78,7 @@ const OWNERS: [string, RegExp | ((f: string) => boolean), (f: string) => boolean
   ['IndexedDB — только store/journal.ts', /\bindexedDB\b/, (f) => f === 'src/store/journal.ts'],
   ['Cache API и service worker — только store/offline.ts', /\b(caches|serviceWorker)\b/, (f) => f === 'src/store/offline.ts'],
   ['сеть (fetch) — только store/', /\bfetch\(/, (f) => f.startsWith('src/store/')],
-  ['озвучка (speechSynthesis) — только ui/speech.ts', /\bspeechSynthesis\b|\bSpeechSynthesisUtterance\b/, (f) => f === 'src/ui/speech.ts'],
+  ['озвучка (speechSynthesis, Web Audio) — только ui/speech.ts', /\bspeechSynthesis\b|\bSpeechSynthesisUtterance\b|\bAudioContext\b/, (f) => f === 'src/ui/speech.ts'],
   ['распознавание речи и микрофон — только ui/listen.ts', /SpeechRecognition|getUserMedia/, (f) => f === 'src/ui/listen.ts'],
 ]
 

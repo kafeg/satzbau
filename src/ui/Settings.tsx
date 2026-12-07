@@ -3,7 +3,8 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { SCHEMES, SPEC, type Scheme, VARIES } from '../core/settings.ts'
 import { type Prefs, prefs, setPref, usePrefs } from './prefs.ts'
-import { current, onVoices, speaks, voices } from './speech.ts'
+import { current, dropRecords, getRecords, onVoices, speaks, useRecords, voices } from './speech.ts'
+import { WORDS } from '../store/media.ts'
 import { mb } from '../core/text.ts'
 import { Dot } from './Nav.tsx'
 import type { Update } from './update.ts'
@@ -19,6 +20,8 @@ const desktop = matchMedia('(hover: hover) and (pointer: fine)').matches
 
 type Props = {
   attribution: string
+  // авторы записей носителей и лицензии (meta.audio базы)
+  audio: string
   answers: number
   stored: boolean
   notice: string | null
@@ -124,6 +127,40 @@ function Lesson({ p }: { p: Prefs }) {
   )
 }
 
+// пакет записей слов (docs/app.md, «Озвучка»): скачать, отменить, обновить, удалить; буквы — уже в приложении
+function Records() {
+  const r = useRecords()
+  const [got, setGot] = useState<number | null>(null)
+  const [fail, setFail] = useState(false)
+  const stop = useRef<AbortController | null>(null)
+  if (WORDS === 0) return null
+  const size = `${mb(WORDS)} МБ`
+  const get = () => {
+    stop.current = new AbortController()
+    setGot(0)
+    setFail(false)
+    getRecords((n) => setGot(n), stop.current.signal)
+      .catch(() => setFail(!stop.current?.signal.aborted))
+      .finally(() => setGot(null))
+  }
+  if (got !== null) return <Go t="Записи слов скачиваются" s={`${mb(got)} из ${size} · нажми, чтобы отменить`} onClick={() => stop.current?.abort()} />
+  if (r === 'ok')
+    return (
+      <>
+        <Row t="Записи слов" s={`скачаны, ${size}: носители, Викисклад; где записи нет — голос устройства`} />
+        <Go t="Удалить записи слов" s="звучать будет голос устройства; скачать можно снова" danger onClick={() => void dropRecords()} />
+      </>
+    )
+  return (
+    <Go
+      t={r === 'old' ? 'Обновить записи слов' : 'Скачать записи слов'}
+      s={fail ? 'не скачалось — нет сети? нажми, чтобы повторить' : r === 'old' ? `есть новые записи, ${size}; пока звучат прежние` : `слова голосом носителей, ${size}; названия букв — уже в приложении`}
+      dot={r === 'old'}
+      onClick={get}
+    />
+  )
+}
+
 function Sound({ p }: { p: Prefs }) {
   const de = useVoices()
   const now = current()
@@ -132,11 +169,12 @@ function Sound({ p }: { p: Prefs }) {
       <Row t="Кнопка «послушать»" s={speaks && de.length > 0 ? 'после ответа' : 'на этом устройстве нет немецкого голоса'}>
         <Switch label="Кнопка «послушать»" on={p.say} set={(on) => setPref('say', on)} />
       </Row>
+      <Records />
       {de.length > 0 && (
         <label className="srow">
           <span className="sl">
             <span className="t">Голос</span>
-            <span className="s">немецкий голос этого устройства</span>
+            <span className="s">немецкий голос этого устройства — где нет записи</span>
           </span>
           {/* свой значок вместо системной стрелки: та же «›», что у строк, повёрнутая вниз */}
           <span className="pick">
@@ -224,7 +262,7 @@ function Device({ answers, stored, notice, onExport, onImport, onReset }: Pick<P
   )
 }
 
-function About({ attribution, update, onCheck, onUpdate, p }: Pick<Props, 'attribution' | 'update' | 'onCheck' | 'onUpdate'> & { p: Prefs }) {
+function About({ attribution, audio, update, onCheck, onUpdate, p }: Pick<Props, 'attribution' | 'audio' | 'update' | 'onCheck' | 'onUpdate'> & { p: Prefs }) {
   return (
     <Group title="О приложении">
       <Row t="Версия" s={update.k === 'ready' ? `${__VERSION__} · есть новая ${update.remote.version}` : __VERSION__} />
@@ -244,13 +282,19 @@ function About({ attribution, update, onCheck, onUpdate, p }: Pick<Props, 'attri
         <summary>
           <span className="sl">
             <span className="t">Источники и лицензии</span>
-            <span className="s">Викисловари, Tatoeba, FreeDict, LanguageTool</span>
+            <span className="s">Викисловари, Tatoeba, FreeDict, LanguageTool, Викисклад</span>
           </span>
           <span className="chev" aria-hidden>
             ›
           </span>
         </summary>
         <p>Данные: {attribution}.</p>
+        {audio && (
+          <p>
+            Записи носителей — Викисклад (Wikimedia Commons), авторы: {audio}. Записи обрезаны по тишине и сжаты; список
+            файлов с авторами — evidence/audio.jsonl в репозитории.
+          </p>
+        )}
         <p>
           Данные изменены: слова отобраны и сверены между словарями, фразы размечены, к ним добавлены переводы; часть переводов и
           примеров, которых нет в словарях и Tatoeba, сделана LLM.
@@ -290,7 +334,7 @@ export function Settings(props: Props) {
         </div>
         <div>
           <Device {...props} />
-          <About attribution={props.attribution} update={props.update} onCheck={props.onCheck} onUpdate={props.onUpdate} p={p} />
+          <About attribution={props.attribution} audio={props.audio} update={props.update} onCheck={props.onCheck} onUpdate={props.onUpdate} p={p} />
         </div>
       </div>
     </main>

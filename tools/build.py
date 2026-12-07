@@ -11,7 +11,7 @@ from urllib.parse import urlparse
 import yaml
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lib'))
-import cells, clozes, examples, hints, letters, nums, past, translations, wordfiles  # noqa: E402
+import cells, clozes, examples, hints, letters, media, nums, past, translations, wordfiles  # noqa: E402
 from course import items as module_items, load as load_course, refs as module_refs  # noqa: E402
 from checks.verbs import verb_class  # noqa: E402
 from parts import PARTS  # noqa: E402
@@ -147,7 +147,7 @@ def main():
     db.executescript(SCHEMA)
     # без версии и времени: база меняется только с данными, и service worker не качает её заново
     db.executemany('INSERT INTO meta VALUES (?, ?)', [
-        ('license', 'CC BY-SA 4.0'), ('attribution', attribution())])
+        ('license', 'CC BY-SA 4.0'), ('attribution', attribution()), ('audio', media.credits())])
     ids = set()
     rules, stats, heads, sources = hints.load()
     for r in rules:
@@ -278,6 +278,11 @@ def main():
         shutil.copyfileobj(f, g)
     print(f'{os.path.relpath(OUT, ROOT)}: слов {len(ids)}, подсказок {n_hints}, фраз {n}, для пропуска {", ".join(f"{f} {sum(k[1] == f for k in gaps)}" for f in clozes.GAPS)}, примеров {len(exs)}, букв и сочетаний {len(abc)}, фраз клеток правила {n_frames}, чисел {sum(len(ws) for _, ws in num)}, возвратных {sum(f['refl'] for f in facts.values())}, безличных {sum(bool(f['asked']) for f in facts.values())}, '
           f'{os.path.getsize(OUT) / 1e6:.1f} МБ, сжатая {os.path.getsize(OUT + ".gz") / 1e6:.1f} МБ')
+    # пакеты записей: буквы — в сборке приложения, слова — по кнопке (vite.config.ts)
+    for name in media.PACKS:
+        b = media.pack(name)
+        open(os.path.join(os.path.dirname(OUT), f'media-{name}.bin'), 'wb').write(b)
+        print(f'пакет записей {name}: {len(b) / 1e6:.1f} МБ')
     # перевод — ответ «Слов»: сколько из LLM и с общим первым переводом (списком — tools/ru_report.py -v)
     translations.report(False)
 

@@ -21,6 +21,7 @@ import { PERSONS, at, gapForm, modal, persons, verbClass } from '../core/verb.ts
 import { overview } from '../core/lesson.ts'
 import { empty } from '../core/srs.ts'
 import { type Data, open } from './db.ts'
+import { clip, parse as parseMedia } from './media.ts'
 import { DEFAULTS } from '../core/settings.ts'
 
 // доля примеров рода с артиклем рода перед словом не ниже (замер — docs/ex-gender.md): однозначным (der, das, die, eine,
@@ -582,4 +583,16 @@ test('числа: ступени покрывают 0–1000 по разу, у �
   }
   expect(formsOf(47)[0]).toBe('siebenundvierzig')
   expect(num.check(ns[0]!, answerOf('101', 'hundertundeins'), 'word+write')).toBe(true)
+})
+
+test('пакеты записей: у каждой буквы с названием — запись; ключи слов — леммы курса и артикли; запись — файл m4a', () => {
+  const pack = (name: string) => parseMedia(new Uint8Array(readFileSync(`build/media-${name}.bin`)).buffer)
+  const abc = pack('letters')
+  const named = data.words.filter((w) => w.pos === 'letter' && w.name).map((w) => w.lemma)
+  expect([...abc.keys.keys()].sort()).toEqual(named.sort())
+  const words = pack('words')
+  const lemmas = new Set([...data.words.filter(isLexeme).map((w) => w.lemma), 'der', 'die', 'das'])
+  expect([...words.keys.keys()].filter((k) => !lemmas.has(k))).toEqual([])
+  for (const p of [abc, words])
+    for (const k of p.keys.keys()) expect(new TextDecoder().decode(new Uint8Array(clip(p, k)!, 4, 4)), k).toBe('ftyp')
 })

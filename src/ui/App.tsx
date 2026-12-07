@@ -296,6 +296,7 @@ export function App() {
       <>
         <Settings
           attribution={data.meta.attribution ?? ''}
+          audio={data.meta.audio ?? ''}
           answers={answers.length}
           stored={stored}
           notice={notice}

@@ -16,6 +16,9 @@ class Box {
   async put(u: string, r: Response) {
     this.m.set(String(u), r)
   }
+  async keys() {
+    return [...this.m.keys()].map((url) => ({ url }))
+  }
 }
 let boxes = new Map<string, Box>()
 let refuse = false
@@ -127,4 +130,20 @@ test('нет сети при первом открытии — пропуск; �
   served = []
   expect(await o.first(() => {}, false)).toBe('skip')
   expect(served).toEqual([])
+})
+
+test('пакет записей слов: свой кэш, один — последний скачанный; обновление версии его не трогает; удаляется кнопкой', async () => {
+  const o = await v1()
+  site = { ...V2, 'media/words.w1.bin': 'слова1', 'media/words.w2.bin': 'слова2' }
+  expect(await o.saved()).toBeNull()
+  await o.save('media/words.w1.bin', Buffer.byteLength('слова1'), () => {}, new AbortController().signal)
+  await o.install(remote('0.2.2', V2), () => {})
+  const s = await o.saved()
+  expect([s?.path, new TextDecoder().decode(s?.body)]).toEqual(['media/words.w1.bin', 'слова1'])
+  await o.save('media/words.w2.bin', Buffer.byteLength('слова2'), () => {}, new AbortController().signal)
+  expect((await o.saved())?.path).toBe('media/words.w2.bin')
+  await expect(o.save('media/words.w1.bin', 99, () => {}, new AbortController().signal)).rejects.toThrow(/байт/)
+  expect((await o.saved())?.path).toBe('media/words.w2.bin')
+  await o.drop()
+  expect(await o.saved()).toBeNull()
 })

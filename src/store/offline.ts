@@ -3,6 +3,8 @@
 // `satzbau-meta`. Качает только install — по кнопке или при первом открытии; public/sw.js отдаёт из кэша.
 const BASE = import.meta.env.BASE_URL
 const META = 'satzbau-meta'
+// пакет записей слов: свой кэш вне версий — обновление приложения его не трогает и заново не качает
+const MEDIA = 'satzbau-media'
 const PREFIX = 'satzbau-'
 // без байтов дольше — обрыв: обновление не висит вечно
 const STALL = 30_000
@@ -110,7 +112,7 @@ export async function install(remote: Remote, progress: Progress, stop: AbortSig
     await caches.delete(name).catch(() => {})
     throw e
   }
-  for (const k of await caches.keys()) if (mine(k) && k !== META && k !== name) await caches.delete(k)
+  for (const k of await caches.keys()) if (mine(k) && k !== META && k !== MEDIA && k !== name) await caches.delete(k)
 }
 
 const TYPES: Record<string, string> = { html: 'text/html', js: 'text/javascript', css: 'text/css', wasm: 'application/wasm', json: 'application/json', webmanifest: 'application/manifest+json', svg: 'image/svg+xml', png: 'image/png', gz: 'application/gzip' }
@@ -145,4 +147,32 @@ export async function cached(path: string): Promise<Response | undefined> {
   } catch {
     return undefined
   }
+}
+
+// Пакет записей слов (docs/app.md, «Озвучка»): лежит один, последний скачанный — и после обновления, где пакет новее
+// (path — другое имя): тогда звучит прошлый, а в настройках — «обновить записи».
+export async function saved(): Promise<{ path: string; body: ArrayBuffer } | null> {
+  if (typeof caches === 'undefined') return null
+  try {
+    const c = await caches.open(MEDIA)
+    const [k] = await c.keys()
+    const r = k && (await c.match(k.url))
+    return r ? { path: new URL(k.url).pathname.slice(new URL(BASE, location.origin).pathname.length), body: await r.arrayBuffer() } : null
+  } catch {
+    return null
+  }
+}
+
+export async function save(path: string, size: number, progress: Progress, stop: AbortSignal): Promise<ArrayBuffer> {
+  let got = 0
+  progress(0, size)
+  const body = await load({ path, size, hash: String(size) }, stop, (n) => progress((got = Math.min(got + n, size)), size))
+  if (body.byteLength !== size) throw new Error(`${path}: ${body.byteLength} байт вместо ${size}`)
+  await caches.delete(MEDIA)
+  await (await caches.open(MEDIA)).put(url(path), new Response(body, { headers: { 'Content-Type': type(path) } }))
+  return body
+}
+
+export async function drop(): Promise<void> {
+  if (typeof caches !== 'undefined') await caches.delete(MEDIA)
 }
