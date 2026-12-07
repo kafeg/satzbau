@@ -2,6 +2,7 @@
 // hit — элемент, из ответа на который пришли: его строка выделена.
 import type { Section as S } from '../../core/course.ts'
 import { percent } from '../../core/rules.ts'
+import { article, spotArticle } from '../../core/text.ts'
 import { isLexeme, type Letter, type Word } from '../../core/types.ts'
 import { say, useGerman } from '../speech.ts'
 
@@ -15,18 +16,23 @@ export function Mark({ de, at, len }: { de: string; at: number; len: number }) {
   )
 }
 
-// пример правила: слово курса, IPA Викисловаря и перевод; с голосом устройства — нажать и послушать
+// существительное — с артиклем в цвет рода, и на экране, и голосом
+function Art({ a, g }: { a: string; g: string }) {
+  return <span className={`art g-${g}`}>{a}</span>
+}
+
+// пример правила: слово курса, IPA Викисловаря и перевод; с голосом — нажать и послушать
 function Example({ lemma, w, voice }: { lemma: string; w?: Word; voice: boolean }) {
   const ipa = w && isLexeme(w) ? w.ipa : null
+  const a = w ? article(w) : null
+  const text = (
+    <>
+      {a && <Art {...a} />} {lemma}
+    </>
+  )
   return (
     <div className="exw">
-      {voice ? (
-        <button onClick={() => say(lemma)}>
-          {lemma}
-        </button>
-      ) : (
-        lemma
-      )}
+      {voice ? <button onClick={() => say(a ? `${a.a} ${lemma}` : lemma)}>{text}</button> : text}
       {ipa && <span className="ipa"> {ipa}</span>}
       {w?.ru && <span className="ru"> — {w.ru}</span>}
     </div>
@@ -51,7 +57,9 @@ function Table({ s, words, hit }: { s: S; words: Map<string, Word>; hit?: string
                   {l.name} {l.nameIpa && `[${l.nameIpa}]`}
                 </td>
                 <td className="snd">{l.sound && `≈ ${l.sound}`}</td>
-                <td className="w">{w && <Mark de={w.de} at={w.at} len={w.len} />}</td>
+                <td className="w">
+                  {w && spotArticle(w) && <Art {...spotArticle(w)!} />} {w && <Mark de={w.de} at={w.at} len={w.len} />}
+                </td>
                 <td className="p">{l.total > 0 && percent(l.ok / l.total)}</td>
               </tr>
             )
@@ -67,7 +75,9 @@ function Table({ s, words, hit }: { s: S; words: Map<string, Word>; hit?: string
             const w = words.get(id!)!
             return (
               <tr key={id} className={id === hit ? 'hit' : ''}>
-                <td className="w">{w.lemma}</td>
+                <td className="w">
+                  {article(w) && <Art {...article(w)!} />} {w.lemma}
+                </td>
                 <td className="ru">{w.ru}</td>
                 <td className="when">{tag}</td>
               </tr>

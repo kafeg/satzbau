@@ -1,4 +1,4 @@
-import { ARTICLE, type Noun } from './types.ts'
+import { ARTICLE, type Gender, type Noun, type Spot, type Word } from './types.ts'
 
 // подпись «множественного нет»: кнопка множественного, строка форм в разборе и в итоге — у всех упражнений
 export const NO_PLURAL = 'kein Pl.'
@@ -78,3 +78,14 @@ export function spoken(w: Noun, pl: string | undefined = w.plural[0]): string {
   const sg = `${ARTICLE[w.gender[0]!]} ${w.lemma}`
   return pl ? `${sg}, die ${pl}` : sg
 }
+
+// Артикль существительного и его цвет рода: «der» m, у слова только во мн. ч. — «die» pl; не существительное — null.
+// Существительное везде пишется и звучит с артиклем
+export function article(w: Word): { a: string; g: Gender | 'pl' } | null {
+  if (w.pos !== 'noun') return null
+  return w.number === 'pl' ? { a: 'die', g: 'pl' } : { a: ARTICLE[w.gender[0]!], g: w.gender[0]! }
+}
+
+// то же у слова записи алфавита (род — из базы)
+export const spotArticle = (s: Spot): { a: string; g: Gender | 'pl' } | null =>
+  s.g === null ? null : { a: s.g === 'pl' ? 'die' : ARTICLE[s.g], g: s.g }

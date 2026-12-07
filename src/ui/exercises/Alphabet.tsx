@@ -2,15 +2,19 @@
 // Голосу — только целые слова и строчная буква (её название): заглавную он читает «Großbuchstabe B», сочетание — по буквам.
 import { answerOf, givenOf } from '../../core/asked.ts'
 import { NAME, SHOWN, letterOf, alphabet as ex } from '../../core/exercises/alphabet.ts'
-import { ARTICLE, type Letter, type Spot } from '../../core/types.ts'
+import { spotArticle } from '../../core/text.ts'
+import type { Letter, Spot } from '../../core/types.ts'
 import { type View, screen } from '../answer/view.ts'
 import { ListenPrompt } from '../answer/Prompts.tsx'
 import { SayRow } from '../answer/Say.tsx'
 
 const spotOf = (w: Letter, q?: string) => w.words.find((s) => s.id === q)
-const art = (s: Spot) => (s.g === null ? null : s.g === 'pl' ? 'die' : ARTICLE[s.g])
+const art = (s: Spot) => spotArticle(s)?.a ?? null
+// слово записи целиком: существительное — с артиклем, и на экране, и голосом
+const whole = (s: Spot) => (art(s) ? `${art(s)} ${s.de}` : s.de)
 // буквы в пропуске — как в слове: в начале существительного заглавная
-const cased = (s: Spot, g: string) => (s.at === 0 && s.de[0] !== s.de[0]!.toLowerCase() ? g[0]!.toUpperCase() + g.slice(1) : g)
+const cased = (s: Spot, g: string) =>
+  s.at === 0 && s.de[0] !== s.de[0]!.toLowerCase() ? g[0]!.toUpperCase() + g.slice(1) : g
 const pct = (w: Letter) => `${(Math.floor((1000 * w.ok) / w.total) / 10).toLocaleString('ru')} %`
 
 function Glyph({ w }: { w: Letter }) {
@@ -58,7 +62,7 @@ function Card({ w }: { w: Letter }) {
 function Row({ s }: { s: Spot }) {
   const a = art(s)
   return (
-    <SayRow text={a ? `${a} ${s.de}` : s.de}>
+    <SayRow text={whole(s)}>
       <span className="abc-tx">
         <span className="abc-w mono">
           {a && <span className={`art g-${s.g}`}>{a}</span>} {s.de.slice(0, s.at)}
@@ -72,10 +76,15 @@ function Row({ s }: { s: Spot }) {
 }
 
 function Gap({ s, given, ok }: { s: Spot; given: string | null; ok: boolean }) {
+  const a = art(s)
   return (
     <div className="abc-gapword mono">
-      {s.de.slice(0, s.at)}
-      {given === null ? <span className="abc-gap" /> : <span className={`abc-fill ${ok ? '' : 'bad'}`}>{cased(s, given)}</span>}
+      {a && <span className={`art g-${s.g}`}>{a}</span>} {s.de.slice(0, s.at)}
+      {given === null ? (
+        <span className="abc-gap" />
+      ) : (
+        <span className={`abc-fill ${ok ? '' : 'bad'}`}>{cased(s, given)}</span>
+      )}
       {s.de.slice(s.at + s.len)}
     </div>
   )
@@ -85,7 +94,7 @@ function Gap({ s, given, ok }: { s: Spot; given: string | null; ok: boolean }) {
 function heard(g: string): string | undefined {
   const x = letterOf(g)
   if (!x?.sound) return undefined
-  return `${g}${x.when ? ` ${x.when}` : ''} ≈ ${x.sound}: ${x.words.slice(0, 2).map((s) => s.de).join(', ')}`
+  return `${g}${x.when ? ` ${x.when}` : ''} ≈ ${x.sound}: ${x.words.slice(0, 2).map(whole).join(', ')}`
 }
 
 const view: View<string, Letter> = {
@@ -112,7 +121,7 @@ const view: View<string, Letter> = {
     const s = spotOf(w, q)!
     // после ответа большой кнопки нет: «послушать» одна — в углу карточки
     return given === null ? (
-      <ListenPrompt icon text={s.de}>
+      <ListenPrompt icon text={whole(s)}>
         <Gap s={s} given={g} ok={ok} />
         <span className="abc-hint">нажми, чтобы послушать ещё раз</span>
       </ListenPrompt>
@@ -170,7 +179,8 @@ const view: View<string, Letter> = {
         <>
           {s && (
             <span className="pair">
-              {art(s) && <span className={`art g-${s.g}`}>{art(s)}</span>} <span className="mono">{s.de}</span> <span className="sub">— {s.ru}</span>
+              {art(s) && <span className={`art g-${s.g}`}>{art(s)}</span>} <span className="mono">{s.de}</span>{' '}
+              <span className="sub">— {s.ru}</span>
             </span>
           )}
           <p className="abc-rule">
@@ -186,8 +196,10 @@ const view: View<string, Letter> = {
     }
   },
   // знакомство (ответа нет) — название буквы, у сочетания — первое слово; после ответа — то, о чём спрашивали
-  said: (w, given, q) =>
-    given === null ? (w.name ? w.lemma : (w.words[0]?.de ?? w.lemma)) : q === NAME ? w.lemma : (spotOf(w, q)?.de ?? w.lemma),
+  said: (w, given, q) => {
+    const s = given === null ? (w.name ? undefined : w.words[0]) : q === NAME ? undefined : spotOf(w, q)
+    return s ? whole(s) : w.lemma
+  },
   // в итоге урока — о чём спрашивали: «S — Es» у «какая буква?», иначе звук
   summary: (w, q) => (
     <span className="mono">

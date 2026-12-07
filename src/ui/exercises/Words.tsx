@@ -1,17 +1,16 @@
 // Данные упражнения «Слова» для общих частей экрана (docs/ex-words.md). Варианты — другие слова базы: переводы обычным
 // шрифтом, в вопросе переводом — немецкие слова с артиклем.
 import { first, others, wordOf, words as ex } from '../../core/exercises/words.ts'
-import { spoken } from '../../core/text.ts'
-import { ARTICLE, type How, type Lexeme, askOf } from '../../core/types.ts'
+import { article, spoken } from '../../core/text.ts'
+import { type How, type Lexeme, askOf } from '../../core/types.ts'
 import { lemmaOf } from '../../core/verb.ts'
 import { NounSg } from '../answer/NounForms.tsx'
 import { type View, screen } from '../answer/view.ts'
 
 const title = (w: Lexeme) => (w.pos === 'verb' ? lemmaOf(w) : w.lemma)
 // немецкое слово целиком: «der Tisch», «die Leute», «sich freuen», «gut», «weil», «guten Tag»
-const de = (w: Lexeme) =>
-  w.pos === 'verb' ? lemmaOf(w) : w.pos !== 'noun' ? w.lemma : `${w.number === 'pl' ? 'die' : ARTICLE[w.gender[0]!]} ${w.lemma}`
-const tone = (w: Lexeme) => (w.pos !== 'noun' ? null : w.number === 'pl' ? 'pl' : w.gender[0]!)
+const de = (w: Lexeme) => (w.pos === 'verb' ? lemmaOf(w) : article(w) ? `${article(w)!.a} ${w.lemma}` : w.lemma)
+const tone = (w: Lexeme) => article(w)?.g ?? null
 
 function Whole({ w }: { w: Lexeme }) {
   return w.pos === 'noun' && w.number === 'sg' ? <NounSg word={w} /> : <span className="mono">{de(w)}</span>
