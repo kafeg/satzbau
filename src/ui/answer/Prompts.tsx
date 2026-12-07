@@ -16,9 +16,13 @@ export function RuPrompt({ ru }: { ru: string }) {
 // слово звучит само при показе, «ещё раз» — снова; на экране его нет. icon — кнопка большим значком, под ней children
 // (у алфавита — слово с пропуском)
 export function ListenPrompt({ text, icon, children }: { text: string; icon?: boolean; children?: ReactNode }) {
+  // со следующего такта: StrictMode монтирует дважды, а speak, отменённый сразу, браузер иногда всё же договаривает
   useEffect(() => {
-    say(text)
-    return () => void stop()
+    const t = setTimeout(() => say(text))
+    return () => {
+      clearTimeout(t)
+      stop()
+    }
   }, [text])
   const again = (e: React.MouseEvent<HTMLButtonElement>) => (e.currentTarget.blur(), say(text))
   return (

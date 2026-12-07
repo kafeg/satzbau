@@ -54,11 +54,11 @@ function Card({ w }: { w: Letter }) {
   )
 }
 
-// слово записи: буквы выделены, по нажатию звучит
+// слово записи: буквы выделены, по нажатию звучит как на экране — с артиклем
 function Row({ s }: { s: Spot }) {
   const a = art(s)
   return (
-    <SayRow text={s.de}>
+    <SayRow text={a ? `${a} ${s.de}` : s.de}>
       <span className="abc-tx">
         <span className="abc-w mono">
           {a && <span className={`art g-${s.g}`}>{a}</span>} {s.de.slice(0, s.at)}
