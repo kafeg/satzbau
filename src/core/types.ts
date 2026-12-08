@@ -3,11 +3,11 @@ export type Gender = 'm' | 'f' | 'n'
 export const ARTICLE: Record<Gender, string> = { m: 'der', f: 'die', n: 'das' }
 export type Level = 'A1' | 'A2' | 'B1'
 // подача — пара «вопрос сверху + ответ снизу» (docs/app.md, «Подача»): вопрос — карточка слова, фраза с пропуском,
-// раскладка, перевод (ru), слово на слух (listen), знакомство (intro: слово целиком, ответ — «Дальше»); ответ — кнопки
+// раскладка, перевод (ru), слово на слух (listen), транскрипция (ipa), знакомство (intro: слово целиком, ответ — «Дальше»); ответ — кнопки
 // (без суффикса), письмом (+write) или голосом (+speak). Какие пары у упражнения — только его Exercise.hows
-export type Ask = 'word' | 'phrase' | 'board' | 'ru' | 'listen' | 'intro'
+export type Ask = 'word' | 'phrase' | 'board' | 'ru' | 'listen' | 'ipa' | 'intro'
 export type How = Ask | 'word+write' | 'phrase+write' | 'word+speak' | 'phrase+speak' | 'ru+write' | 'ru+speak' | 'listen+write'
-export const HOWS: How[] = ['word', 'phrase', 'board', 'ru', 'listen', 'intro', 'word+write', 'phrase+write', 'word+speak', 'phrase+speak', 'ru+write', 'ru+speak', 'listen+write']
+export const HOWS: How[] = ['word', 'phrase', 'board', 'ru', 'listen', 'ipa', 'intro', 'word+write', 'phrase+write', 'word+speak', 'phrase+speak', 'ru+write', 'ru+speak', 'listen+write']
 export const askOf = (h: How): Ask => h.split('+')[0] as Ask
 export const writes = (h: How): boolean => h.endsWith('+write')
 export const speaks = (h: How): boolean => h.endsWith('+speak')
@@ -183,11 +183,18 @@ export type Phrase = {
   pos: 'phrase'
   lemma: string
   ru: string
+  // транскрипция по словам из выписки Викисловаря: [viː ɡeːt ɛs diːɐ̯]
+  ipa: string | null
   n: number
   level: Level
   freq: null
   skip: Record<string, string>
 }
+
+// транскрипция элемента, где она есть: у слова — Викисловаря, у фразы — по словам; у буквы своя (звук), не эта
+export const ipaOf = (w: Word): string | null => (isLexeme(w) || w.pos === 'phrase' ? w.ipa : null)
+// в вопросе не немецкое (перевод, транскрипция) — варианты ответа немецкие
+export const toDe = (h: How): boolean => askOf(h) === 'ru' || askOf(h) === 'ipa'
 
 // Тема: упорядоченный список id слов, порядок = порядок показа новых.
 export type Theme = { id: string; title: string; words: string[] }

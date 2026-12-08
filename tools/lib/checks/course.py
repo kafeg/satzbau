@@ -2,6 +2,7 @@
 import collections, os
 
 import course
+from letters import spoken, transcriptions
 from srcs import ROOT
 
 SCENE = {'title', 'lead', 'audio', 'sources', 'lines'}
@@ -15,6 +16,7 @@ def check(words, letters, sources, errors):
     said = {p.get('id') for _, _, m in mods if isinstance(m.get('phrases'), list) for p in m['phrases']}
     known = set(words) | set(letters) | said
     placed, sections, explained = {}, set(), {}
+    ts = transcriptions()
     for k, (n, name, m) in enumerate(mods, 1):
         err = lambda kind, msg, name=name: errors[f'course-{kind}'].append(f'{name}: {msg}')  # noqa: E731
         if list(m) != course.KEYS:
@@ -34,7 +36,7 @@ def check(words, letters, sources, errors):
                 placed[i] = m['id']
         if not m['opens'] or not all(isinstance(x, str) for x in m['opens']):
             err('opens', 'opens — список id упражнений')
-        phrases(m, err)
+        phrases(m, ts, err)
         for s in m['dialog']:
             scene(s, sources, err)
         for s in m['sections']:
@@ -56,13 +58,16 @@ def steps(m, items, err):
         err('steps', f'{", ".join(alone)}: не объясняет ни один раздел модуля — в занятие части не попадёт')
 
 
-def phrases(m, err):
-    """Готовая фраза: id Tatoeba, текст и перевод; она элемент своего модуля, а t:<id> в items — фраза этого модуля."""
+def phrases(m, ts, err):
+    """Готовая фраза: id Tatoeba, текст и перевод; IPA у каждого её слова (ts — evidence/ipa.jsonl); она элемент своего
+    модуля, а t:<id> в items — фраза этого модуля."""
     ids = []
     for p in m['phrases']:
         if set(p) != course.PHRASE or not str(p['id']).startswith('t:') or not p['de'] or not p['ru']:
             err('phrase', f'фраза {p}: нужны id t:<число>, de, ru')
             continue
+        if not spoken(p['de'], ts):
+            err('phrase', f'{p["id"]} {p["de"]}: не у всех слов есть IPA в evidence/ipa.jsonl (tools/import_ipa.py)')
         ids.append(p['id'])
     for i, c in collections.Counter(ids).items():
         if c > 1:

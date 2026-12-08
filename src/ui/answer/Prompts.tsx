@@ -1,6 +1,7 @@
-// Вопросы подач без слова на экране (docs/app.md, «Подача»): перевод (ru) и слово на слух (listen).
+// Вопросы подач без слова на экране (docs/app.md, «Подача»): перевод (ru), транскрипция (ipa) и слово на слух (listen).
 import { type ReactNode, useEffect } from 'react'
 import { say, stop } from '../speech.ts'
+import { fit } from './fit.ts'
 import { Speaker } from './Say.tsx'
 
 // перевод целиком — вопрос: обычным шрифтом, крупно
@@ -9,6 +10,18 @@ export function RuPrompt({ ru }: { ru: string }) {
     <>
       <div className="art-line" />
       <div className="lemma meaning">{ru}</div>
+    </>
+  )
+}
+
+// транскрипция вместо слова: найти немецкое по IPA
+export function IpaPrompt({ ipa }: { ipa: string }) {
+  return (
+    <>
+      <div className="art-line" />
+      <div className="lemma ipa-q fit" style={fit([ipa])}>
+        {ipa}
+      </div>
     </>
   )
 }

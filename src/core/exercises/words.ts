@@ -48,10 +48,12 @@ export const wordOf = (id: string): Lexeme | undefined => byId.get(id)
 
 // три других слова: та же часть речи (у существительных — и род); та же тема, если в ней хватает (тема слова видна под
 // вопросом — из другой темы вариант отпадал бы сам), иначе тот же уровень; ни одного общего значения с верным (Oma и
-// Großmutter — «бабушка» — вместе не встанут). r ∈ [0, 1) — выбор этого показа
+// Großmutter — «бабушка» — вместе не встанут) и другое произношение (по транскрипции Rad и Rat не различить).
+// r ∈ [0, 1) — выбор этого показа
 export function others(w: Lexeme, r: number): Lexeme[] {
   const mine = sense.get(w.id) ?? new Set(meanings(w))
-  const ok = (x: Lexeme) => x.id !== w.id && kind(x) === kind(w) && ![...(sense.get(x.id) ?? [])].some((m) => mine.has(m))
+  const ok = (x: Lexeme) =>
+    x.id !== w.id && kind(x) === kind(w) && ![...(sense.get(x.id) ?? [])].some((m) => mine.has(m)) && !(w.ipa && x.ipa === w.ipa)
   const t = topic.get(w.id)
   const mates = t ? lexicon.filter((x) => ok(x) && topic.get(x.id) === t) : []
   const near = mates.length >= 3 ? mates : lexicon.filter((x) => ok(x) && x.level === w.level)
@@ -81,7 +83,7 @@ export const words: Exercise<string, Lexeme> = {
   fits,
   check: right,
   key: (a) => a,
-  hows: ['intro', 'word', 'ru', 'listen', 'ru+write', 'ru+speak'],
+  hows: ['intro', 'word', 'ru', 'listen', 'ipa', 'ru+write', 'ru+speak'],
   text: { forms: (w) => forms(w).slice(0, 1), read: (w, text, _q, how) => read(w, text, how) },
   field: 'ru',
   // порядок новых глаголов — полосами частотности и по классу (бывший порядок спряжения, docs/ex-conj.md)

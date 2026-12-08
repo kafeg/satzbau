@@ -41,7 +41,7 @@ export const phrasebook: Exercise<string, Phrase> = {
   fits,
   check: right,
   key: (a) => a,
-  hows: ['intro', 'word', 'ru', 'listen', 'ru+write', 'listen+write', 'ru+speak'],
+  hows: ['intro', 'word', 'ru', 'listen', 'ipa', 'ru+write', 'listen+write', 'ru+speak'],
   text: { forms: (w) => [w.lemma], read: (w, text) => read(w, text) },
   field: 'ru',
   order: (w) => w.n,

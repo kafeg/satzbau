@@ -45,6 +45,15 @@ test('варианты: та же часть речи и род, без обще
   use(ALL)
 })
 
+test('варианты: другое произношение — по транскрипции Rad и Rat не различить', () => {
+  const rad = noun('Rad', ['n'], { ru: 'колесо', ipa: '[ʁaːt]' })
+  const rat = noun('Rat', ['n'], { ru: 'совет', ipa: '[ʁaːt]' })
+  const n = (l: string) => noun(l, ['n'], { ru: l.toLowerCase(), ipa: `[${l}]` })
+  use([rad, rat, n('Bett'), n('Haus'), n('Dach')])
+  for (let r = 0; r < 1; r += 0.1) expect(others(rad, r).map((x) => x.lemma)).not.toContain('Rat')
+  use(ALL)
+})
+
 test('письмом — у всех; слово того же первого перевода тоже верно: Großmutter у карточки Oma', () => {
   expect(words.text!.forms(oma, undefined, 'ru+write')).toEqual(['Oma'])
   expect(words.text!.forms(tisch, undefined, 'ru+write')).toEqual(['Tisch'])
@@ -87,5 +96,5 @@ test('повтор «Слов» — подачи с вопросом, знако
     seen.add(s!.how)
   }
   expect(seen.has('intro')).toBe(false)
-  expect([...seen].sort()).toEqual(['listen', 'ru', 'ru+speak', 'ru+write', 'word'])
+  expect([...seen].sort()).toEqual(['ipa', 'listen', 'ru', 'ru+speak', 'ru+write', 'word'])
 })

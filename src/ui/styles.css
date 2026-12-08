@@ -949,6 +949,17 @@ button.exr:not(:disabled):active {
   line-height: 1.2;
 }
 
+/* транскрипция под словом и вопрос транскрипцией: знаки IPA — шрифтом текста, в моноширинном их нет */
+.word-ipa {
+  margin-top: var(--s1);
+  font-size: var(--fs-card);
+  color: var(--text-2);
+}
+
+.lemma.ipa-q {
+  font-weight: 400;
+}
+
 /* на слух: слова на экране нет, «ещё раз» — снова */
 .again {
   min-height: 48px;

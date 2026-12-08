@@ -384,9 +384,9 @@ test('ученик 120 дней с другими настройками: без
   SQL ??= await initSqlJs()
   const { journal, issues, days } = simulate(open(base()), EXERCISES, { perDay: 30, size: 20, vary: [], write: false, speak: false })
   expect(issues).toEqual([])
-  // без подач в повторах — только основная, кнопками; у «Слов» и «Готовых фраз» вопросы переводом и на слух не выключаются,
-  // у «Чисел» — на слух; у «Алфавита» основная — на слух
-  const main: Record<string, How[]> = { words: ['intro', 'word', 'ru', 'listen'], phrasebook: ['intro', 'word', 'ru', 'listen'], alphabet: ['intro', 'listen'], num: ['intro', 'word', 'listen'], neg: ['intro', 'word'], case: ['intro', 'word'], det: ['intro', 'word'], time: ['intro', 'word'], sondern: ['intro', 'word'], adj: ['intro', 'word'] }
+  // без подач в повторах — только основная, кнопками; у «Слов» и «Готовых фраз» вопросы переводом, на слух и по транскрипции
+  // не выключаются, у «Чисел» — на слух; у «Алфавита» основная — на слух
+  const main: Record<string, How[]> = { words: ['intro', 'word', 'ru', 'listen', 'ipa'], phrasebook: ['intro', 'word', 'ru', 'listen', 'ipa'], alphabet: ['intro', 'listen'], num: ['intro', 'word', 'listen'], neg: ['intro', 'word'], case: ['intro', 'word'], det: ['intro', 'word'], time: ['intro', 'word'], sondern: ['intro', 'word'], adj: ['intro', 'word'] }
   expect(journal.every((a) => (main[a.ex] ?? ['word']).includes(a.how!))).toBe(true)
   // новых в день — до 30 (сверх — только «ещё 10 новых»), урок — до 20 карточек и бывает больше 10
   expect(Math.max(...days.map((d) => d.fresh as number))).toBe(30)

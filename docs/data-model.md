@@ -79,7 +79,7 @@ tools/
   import_words.py       импорт части речи по имени: lexicon.main(объявление из lib/parts)
   import_sentences.py   фразы Tatoeba: отбор, разметка spaCy, запись sentences/tatoeba
   import_examples.py    примеры для слов без фраз: sentences/wikt, sentences/gen
-  import_ipa.py         IPA слов курса → evidence/ipa.jsonl
+  import_ipa.py         IPA слов курса и слов готовых фраз → evidence/ipa.jsonl
   import_audio.py       записи носителей с Commons → evidence/audio.jsonl, media/ (сеть)
   import_numbers.py     числительные dewikt → evidence/numbers.jsonl
   import_rules.py       доля правил на словаре, сложные слова → evidence/
@@ -699,7 +699,7 @@ SQLite, собирается `tools/build.py` из текста, в git не х�
 | `hints` | word_id, field, rule_id, ok (верно ли правило для слова), head — подсказка по полю слова |
 | `clozes` | word_id, field, sentence, gap, part — фраза для подачи «во фразе» (`docs/app.md`, «Подача»); part — вторая часть рамки у глагола (приставка, инфинитив модального) или NULL |
 | `modules` | id, n (порядок курса), title, goal, items, opens, dialog, sections, steps (JSON) — курс (`course/`, `tools/lib/course.py`, `docs/course.md`) |
-| `phrases` | id (`t:<id Tatoeba>`), n (порядок по курсу), de, ru — готовые фразы модулей (`docs/ex-phrasebook.md`) |
+| `phrases` | id (`t:<id Tatoeba>`), n (порядок по курсу), de, ru, ipa (по словам, `docs/ex-phrasebook.md`) — готовые фразы модулей |
 | `examples` | word_id, field (sg, pl, pres:2s, imp:du), sentence, i, also — пример в разборе (`tools/lib/examples.py`, `docs/app.md`, «Экран ответа») |
 
 Рядом пишется сжатая копия `build/satzbau.sqlite.gz` — её и качает приложение (примерно втрое меньше; числа слов и фраз печатает сборка)

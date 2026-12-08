@@ -242,6 +242,7 @@ type Exercise<A, W extends Word = Noun> = {
 | `board` | раскладка: несколько вопросов строками в карточке |
 | `ru` | русский перевод: спрашиваем немецкое слово («Слова») |
 | `listen` | на экране ничего, слово или фраза звучит сама («Слова», «Готовые фразы») |
+| `ipa` | транскрипция: найти немецкое («Слова», «Готовые фразы»); только у элемента с IPA (`ipaOf`, иначе основная) |
 | `intro` | знакомство: слово, перевод, пример; ответ — одна кнопка «Дальше» («Слова», основная) |
 
 | ответ (снизу) | что на экране |
@@ -252,8 +253,8 @@ type Exercise<A, W extends Word = Noun> = {
 
 | упражнение | `hows` (первая — основная) |
 |---|---|
-| слова | `intro`, `word`, `ru`, `listen`, `ru+write`, `ru+speak` (`docs/ex-words.md`) |
-| готовые фразы | `intro`, `word`, `ru`, `listen`, `ru+write`, `listen+write` (диктант), `ru+speak` (`docs/ex-phrasebook.md`) |
+| слова | `intro`, `word`, `ru`, `listen`, `ipa`, `ru+write`, `ru+speak` (`docs/ex-words.md`) |
+| готовые фразы | `intro`, `word`, `ru`, `listen`, `ipa`, `ru+write`, `listen+write` (диктант), `ru+speak` (`docs/ex-phrasebook.md`) |
 | род | `word`, `phrase`, `board` — всё кнопками; письма нет: der, die, das полем — тот же выбор из трёх |
 | множественное | `word`, `phrase`, `word+write`, `phrase+write`, `word+speak`, `phrase+speak`; форма вне восьми типов не спрашивается (`docs/ex-plural.md`) |
 | спряжение, Präteritum | `word`, `phrase`, `board`, `word+write`, `phrase+write`, `word+speak`, `phrase+speak`; раскладки письмом и голосом нет: шесть полей на телефоне |

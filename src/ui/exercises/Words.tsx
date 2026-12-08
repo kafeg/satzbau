@@ -2,7 +2,7 @@
 // шрифтом, в вопросе переводом — немецкие слова с артиклем.
 import { first, others, wordOf, words as ex } from '../../core/exercises/words.ts'
 import { article, spoken } from '../../core/text.ts'
-import { type How, type Lexeme, askOf } from '../../core/types.ts'
+import { type How, type Lexeme, toDe } from '../../core/types.ts'
 import { lemmaOf } from '../../core/verb.ts'
 import { NounSg } from '../answer/NounForms.tsx'
 import { type View, screen } from '../answer/view.ts'
@@ -19,7 +19,7 @@ function Whole({ w }: { w: Lexeme }) {
 const view: View<string, Lexeme> = {
   title,
   options: (w, _q, how: How = 'word', mix = 0) =>
-    [w, ...others(w, mix)].map((x) => (askOf(how) === 'ru' ? { a: x.id, label: de(x) } : { a: x.id, label: first(x), plain: true })),
+    [w, ...others(w, mix)].map((x) => (toDe(how) ? { a: x.id, label: de(x) } : { a: x.id, label: first(x), plain: true })),
   gloss: () => null,
   art: (w) => tone(w),
   ask: () => null,

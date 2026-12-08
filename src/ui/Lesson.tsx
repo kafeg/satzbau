@@ -2,7 +2,7 @@
 // Вопрос рисует подача из общих частей ui/answer; упражнение даёт им только данные (viewOf).
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { type Result, type Step, arrange, fieldOf, questions, results } from '../core/lesson.ts'
-import { type How, askOf, speaks, texted, writes } from '../core/types.ts'
+import { type How, askOf, ipaOf, speaks, texted, writes } from '../core/types.ts'
 import { type Lesson as L, answer, count, current, next, swap } from '../core/run.ts'
 import { bare, gapOf } from '../core/text.ts'
 import type { Module, Section as S } from '../core/course.ts'
@@ -15,7 +15,7 @@ import { Board } from './answer/Board.tsx'
 import { Choices } from './answer/Choices.tsx'
 import { Example } from './answer/Example.tsx'
 import { PhrasePrompt } from './answer/PhrasePrompt.tsx'
-import { ListenPrompt, RuPrompt } from './answer/Prompts.tsx'
+import { IpaPrompt, ListenPrompt, RuPrompt } from './answer/Prompts.tsx'
 import { Say, SayTip } from './answer/Say.tsx'
 import { WordFacts } from './answer/WordFacts.tsx'
 import { WordPrompt } from './answer/WordPrompt.tsx'
@@ -34,7 +34,7 @@ function counter(l: L): string {
 // во фразе; поле письма — тоже) — панель разбора под ними; не несут (раскладка: гаснут все) — кнопки уходят, панель встаёт на их место
 // и берёт остаток экрана, «Дальше» всегда внизу — и без ошибок (docs/app.md, «Экран ответа»)
 const KEEP: Record<How, boolean> = {
-  word: true, phrase: true, board: false, ru: true, listen: true, intro: true,
+  word: true, phrase: true, board: false, ru: true, listen: true, ipa: true, intro: true,
   'word+write': true, 'phrase+write': true, 'word+speak': true, 'phrase+speak': true, 'ru+write': true, 'ru+speak': true, 'listen+write': true,
 }
 
@@ -162,20 +162,24 @@ export function Lesson({ data, lesson: first, where, why, onRecord, onDone, onCl
   const keep = KEEP[step.how]
   const ask = askOf(step.how)
   const w = card.word
+  // транскрипция под словом — когда на экране само слово, у которого она есть (у «sich freuen» — нет: она у freuen)
+  const ipa = view.title(w) === w.lemma ? ipaOf(w) : null
   // знакомство — слово с переводом целиком; в вопросе перевод — только если он не ответ (View.gloss); своя карточка
   // упражнения (View.prompt) — вместо общей
   const prompt = view.prompt ? (
     <Fragment key={lesson.i}>{view.prompt(w, card.q, step.how, mine)}</Fragment>
   ) : intro ? (
-    <WordPrompt lemma={view.title(w)} ru={w.ru} art={view.art(w, null)} ask={null} />
+    <WordPrompt lemma={view.title(w)} ru={w.ru} art={view.art(w, null)} ask={null} ipa={ipa} />
   ) : cloze && view.phrase ? (
     <PhrasePrompt cloze={cloze} fill={mine === null ? null : view.phrase.fill(w, mine)} cue={view.phrase.cue(w)} who={view.phrase.who?.(w, card.q)} />
   ) : ask === 'ru' ? (
     <RuPrompt ru={w.ru ?? ''} />
+  ) : ask === 'ipa' && !given ? (
+    <IpaPrompt ipa={ipaOf(w) ?? ''} />
   ) : ask === 'listen' && !given ? (
     <ListenPrompt key={lesson.i} text={view.said(w, null)} />
   ) : (
-    <WordPrompt lemma={view.title(w)} ru={given || !view.gloss ? w.ru : view.gloss(w)} art={view.art(w, mine)} ask={view.ask(w, card.q, mine, step.how)} strong={!!card.q} />
+    <WordPrompt lemma={view.title(w)} ru={given || !view.gloss ? w.ru : view.gloss(w)} art={view.art(w, mine)} ask={view.ask(w, card.q, mine, step.how)} strong={!!card.q} ipa={ipa} />
   )
   const facts = intro ? view.facts(w, [], card.q, step.how) : null
 

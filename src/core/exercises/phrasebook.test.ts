@@ -7,6 +7,7 @@ const phrase = (id: string, lemma: string, ru: string, n = 0): Phrase => ({
   pos: 'phrase',
   lemma,
   ru,
+  ipa: null,
   n,
   level: 'A1',
   freq: null,

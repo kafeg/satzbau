@@ -6,7 +6,7 @@ import { current, opener, parts, sectionOf, upTo } from '../core/course.ts'
 import { type Card, type Counts, type Overview, build, checkup, fieldOf, overview, practice, steps, varyOf, whole } from '../core/lesson.ts'
 import { type Lesson as L, asked as questionsOf, firstTry, start } from '../core/run.ts'
 import { type Memory, apply, empty, init, replay } from '../core/srs.ts'
-import { type Answer, type How, type Lexeme, type Word, askOf, isLexeme } from '../core/types.ts'
+import { type Answer, type How, type Lexeme, type Word, askOf, ipaOf, isLexeme } from '../core/types.ts'
 import { type Data, load } from '../store/db.ts'
 import * as journal from '../store/journal.ts'
 import { first } from '../store/offline.ts'
@@ -141,7 +141,7 @@ export function App() {
   )
 
   // подачи урока (docs/app.md, «Подача»): для «во фразе» нужна фраза с пропуском по полю упражнения, на слух — звук
-  const can = (how: How, c: Card) => (askOf(how) === 'phrase' ? !!data?.cloze(c.word.id, fieldOf(c)) : askOf(how) === 'listen' ? heard : true)
+  const can = (how: How, c: Card) => (askOf(how) === 'phrase' ? !!data?.cloze(c.word.id, fieldOf(c)) : askOf(how) === 'listen' ? heard : askOf(how) === 'ipa' ? !!ipaOf(c.word) : true)
   const lessonOf = (cards: Card[]) => start(steps(cards, mem ?? empty(), can, varyOf(p), Math.random))
 
   const modWords = () => (mod?.items ?? []).flatMap((id) => byId.get(id) ?? [])

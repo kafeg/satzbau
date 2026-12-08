@@ -42,6 +42,28 @@ def transcriptions():
     return out
 
 
+def shown(t):
+    """Транскрипция для показа: первая `dewikt`, иначе `enwikt`; нет — None."""
+    return (t.get('dewikt') or t.get('enwikt') or [None])[0]
+
+
+def tokens(de):
+    """Слова фразы, как искать в выписке: первое — и со строчной (Wie → wie), потом как написано."""
+    ws = re.findall(r'[A-Za-zÄÖÜäöüß]+', de)
+    return [[w[0].lower() + w[1:], w] if i == 0 else [w] for i, w in enumerate(ws)]
+
+
+def spoken(de, ts):
+    """IPA фразы по словам: «Wie geht es dir?» → [viː ɡeːt ɛs diːɐ̯]; слова нет в выписке — None."""
+    out = []
+    for alts in tokens(de):
+        x = next((shown(ts[a]) for a in alts if a in ts and shown(ts[a])), None)
+        if not x:
+            return None
+        out.append(x.strip('[]/ '))
+    return f'[{" ".join(out)}]'
+
+
 def ipa():
     return {k: {d: [norm(x) for x in v] for d, v in r.items()} for k, r in transcriptions().items()}
 

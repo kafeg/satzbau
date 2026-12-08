@@ -77,7 +77,7 @@ CREATE TABLE frames (cell TEXT NOT NULL, i INTEGER NOT NULL, sentence INTEGER NO
 CREATE TABLE modules (id TEXT PRIMARY KEY, n INTEGER NOT NULL, title TEXT NOT NULL, goal TEXT NOT NULL, items TEXT NOT NULL,
   opens TEXT NOT NULL, dialog TEXT NOT NULL, sections TEXT NOT NULL, steps TEXT NOT NULL);
 -- готовые фразы модулей (docs/course.md): элемент t:<id Tatoeba>, n — порядок по курсу; de и ru — текст и прямой перевод
-CREATE TABLE phrases (id TEXT PRIMARY KEY, n INTEGER NOT NULL, de TEXT NOT NULL, ru TEXT NOT NULL);
+CREATE TABLE phrases (id TEXT PRIMARY KEY, n INTEGER NOT NULL, de TEXT NOT NULL, ru TEXT NOT NULL, ipa TEXT);
 CREATE TABLE numbers (id TEXT PRIMARY KEY, n INTEGER NOT NULL, title TEXT NOT NULL, text TEXT NOT NULL,
   shown TEXT NOT NULL, words TEXT NOT NULL, sources TEXT NOT NULL);
 ''' % ', '.join(HEAD + [f'{c} {"INTEGER" if k == "bool" else "TEXT"}' for c, k in COLUMNS.items()] + TAIL)
@@ -162,7 +162,8 @@ def main():
     # shown — все слова курса (пример есть и у Eltern, Leute), course — те, у кого ещё подсказки и фразы для пропуска
     course, verbs, freq, free, shown = {}, set(), {}, [], {}
     ev = {pos.name: wordfiles.evidence(pos.name) for pos in PARTS}
-    ipas = {k: (v.get('dewikt') or v.get('enwikt') or [None])[0] for k, v in letters.transcriptions().items()}
+    ts = letters.transcriptions()
+    ipas = {k: letters.shown(v) for k, v in ts.items()}
     for pos, w in words():
         ids.add(w['id'])
         freq[w['id']] = w.get('freq')
@@ -262,7 +263,7 @@ def main():
     abc_ids = [r['id'] for r, *_ in abc]
     said = [p for _, _, m in load_course() for p in m['phrases']]
     for k, p in enumerate(said):
-        db.execute('INSERT INTO phrases VALUES (?,?,?,?)', (p['id'], k, p['de'], p['ru']))
+        db.execute('INSERT INTO phrases VALUES (?,?,?,?,?)', (p['id'], k, p['de'], p['ru'], letters.spoken(p['de'], ts)))
     for k, (_, name, m) in enumerate(load_course()):
         items = module_items(m, abc_ids)
         miss = [i for i in items if i not in ids and i not in abc_ids and i not in {p['id'] for p in said}]

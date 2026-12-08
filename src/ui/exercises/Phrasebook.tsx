@@ -1,14 +1,14 @@
 // Данные упражнения «Готовые фразы» для общих частей экрана (docs/ex-phrasebook.md). Варианты — другие фразы курса:
 // переводы обычным шрифтом, в вопросе переводом — немецкие фразы.
 import { others, phraseOf, phrasebook as ex } from '../../core/exercises/phrasebook.ts'
-import { type How, type Phrase, askOf } from '../../core/types.ts'
+import { type How, type Phrase, toDe } from '../../core/types.ts'
 import { type View, screen } from '../answer/view.ts'
 
 const view: View<string, Phrase> = {
   title: (w) => w.lemma,
   options: (w, _q, how: How = 'word', mix = 0) =>
     [w, ...others(w, mix)].map((x) =>
-      askOf(how) === 'ru' ? { a: x.id, label: x.lemma } : { a: x.id, label: x.ru, plain: true },
+      toDe(how) ? { a: x.id, label: x.lemma } : { a: x.id, label: x.ru, plain: true },
     ),
   gloss: () => null,
   art: () => null,

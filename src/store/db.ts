@@ -179,6 +179,7 @@ export function open(db: Database): Data {
     pos: 'phrase',
     lemma: r.de as string,
     ru: r.ru as string,
+    ipa: r.ipa as string | null,
     n: r.n as number,
     level: 'A1',
     freq: null,
