@@ -1,9 +1,10 @@
-// Экран «Алфавита» (docs/ex-alphabet.md): своя карточка задания — буквы крупно, слово с пропуском, название на слух.
+// Экран «Алфавита» (docs/ex-alphabet.md): своя карточка задания — буквы крупно, слово с пропуском, название на слух,
+// «как читается» — слово с выделенными буквами, ответ — звук.
 // Голосу — только целые слова и строчная буква (её название): заглавную он читает «Großbuchstabe B», сочетание — по буквам.
 import { answerOf, givenOf } from '../../core/asked.ts'
-import { NAME, SHOWN, letterOf, alphabet as ex } from '../../core/exercises/alphabet.ts'
+import { NAME, SHOWN, letterOf, soundOf, sounds, alphabet as ex } from '../../core/exercises/alphabet.ts'
 import { spotArticle } from '../../core/text.ts'
-import type { Letter, Spot } from '../../core/types.ts'
+import type { How, Letter, Spot } from '../../core/types.ts'
 import { type View, screen } from '../answer/view.ts'
 import { ListenPrompt } from '../answer/Prompts.tsx'
 import { SayRow } from '../answer/Say.tsx'
@@ -75,6 +76,22 @@ function Row({ s }: { s: Spot }) {
   )
 }
 
+// «как читается»: слово целиком, буквы записи выделены; звучит только после ответа
+function Read({ s }: { s: Spot }) {
+  const a = art(s)
+  return (
+    <>
+      <div className="art-line" />
+      <div className="abc-gapword mono">
+        {a && <span className={`art g-${s.g}`}>{a}</span>} {s.de.slice(0, s.at)}
+        <mark>{s.de.slice(s.at, s.at + s.len)}</mark>
+        {s.de.slice(s.at + s.len)}
+      </div>
+      <div className="ask">как читается?</div>
+    </>
+  )
+}
+
 function Gap({ s, given, ok }: { s: Spot; given: string | null; ok: boolean }) {
   const a = art(s)
   return (
@@ -90,26 +107,30 @@ function Gap({ s, given, ok }: { s: Spot; given: string | null; ok: boolean }) {
   )
 }
 
-// чем звучат нажатые буквы, если они тоже запись алфавита: «s перед гласной ≈ з: Sohn, Seite»
-function heard(g: string): string | undefined {
-  const x = letterOf(g)
-  if (!x?.sound) return undefined
-  return `${g}${x.when ? ` ${x.when}` : ''} ≈ ${x.sound}: ${x.words.slice(0, 2).map(whole).join(', ')}`
-}
+// правило записи строкой: «s перед гласной ≈ з: Sohn, Seite»
+const rule = (x: Letter | undefined): string | undefined =>
+  x?.sound
+    ? `${x.graph}${x.when ? ` ${x.when}` : ''} ≈ ${x.sound}: ${x.words.slice(0, 2).map(whole).join(', ')}`
+    : undefined
+// чем звучат нажатые буквы, если они тоже запись алфавита
+const heard = (g: string) => rule(letterOf(g))
 
 const view: View<string, Letter> = {
   title: (w) => w.glyph ?? w.lemma,
-  options: (w, q) =>
-    q === NAME
-      ? [w.glyph!, ...w.like].map((g) => ({ a: answerOf(NAME, g), label: g }))
-      : [w.lemma, ...w.near].map((g) => ({ a: answerOf(q ?? '', g), label: g })),
+  options: (w, q, how?: How) =>
+    how === 'word'
+      ? sounds(w).map((x) => ({ a: answerOf(q ?? '', x), label: x, plain: true }))
+      : q === NAME
+        ? [w.glyph!, ...w.like].map((g) => ({ a: answerOf(NAME, g), label: g }))
+        : [w.graph, ...w.near].map((g) => ({ a: answerOf(q ?? '', g), label: g })),
   gloss: () => null,
   art: () => null,
   ask: () => null,
   prompt: (w, q, how, given) => {
     if (how === 'intro') return <Card w={w} />
+    if (how === 'word') return <Read s={spotOf(w, q)!} />
     const g = given === null ? null : givenOf(given)
-    const ok = g !== null && g.toLowerCase() === w.lemma
+    const ok = g !== null && g.toLowerCase() === w.graph
     if (q === NAME)
       return given === null ? (
         <ListenPrompt icon text={w.lemma}>
@@ -147,9 +168,9 @@ const view: View<string, Letter> = {
         </div>
       ),
   },
-  facts: (w, got, q) => {
+  facts: (w, got, q, how) => {
     const g = got[0] === undefined ? null : givenOf(got[0])
-    const wrong = g !== null && g.toLowerCase() !== w.lemma
+    const wrong = g !== null && (how === 'word' ? g !== w.sound : g.toLowerCase() !== w.graph)
     if (q === NAME) {
       const x = wrong ? letterOf(g.toLowerCase()) : undefined
       return {
@@ -173,7 +194,7 @@ const view: View<string, Letter> = {
       }
     }
     const s = spotOf(w, q)
-    const other = wrong ? heard(g) : undefined
+    const other = !wrong ? undefined : how === 'word' ? rule(soundOf(w, g)) : heard(g)
     return {
       forms: (
         <>
@@ -184,7 +205,7 @@ const view: View<string, Letter> = {
             </span>
           )}
           <p className="abc-rule">
-            <span className="abc-g">{w.lemma}</span>
+            <span className="abc-g">{w.graph}</span>
             {w.when ? ` ${w.when}` : ''} ≈ {w.sound} {w.ipa} — в {pct(w)} слов курса
           </p>
         </>

@@ -2262,7 +2262,8 @@ button.srow:active {
   font-size: 15px;
 }
 
-.say-row mark {
+.say-row mark,
+.abc-gapword mark {
   padding: 0 2px;
   border-radius: 4px;
   background: var(--accent-bg);

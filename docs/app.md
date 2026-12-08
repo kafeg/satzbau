@@ -192,6 +192,7 @@ type Exercise<A, W extends Word = Noun> = {
   field: string           // поле слова: по нему подсказка правила и фраза для пропуска
   ask?(w, last, r, only?, how?): string  // вопрос показа (Card.q): у спряжения — лицо, у «nicht или kein» — фраза, у Perfekt — от подачи (aux или pp)
   ready?(w, known): string[]  // вопросы, которые можно задать сейчас (фразы из слов, прошедших вход); пусто — карточки нет
+  has?(w, how): boolean   // есть ли у элемента эта подача: у «Алфавита» «как читается» — только у записи со звуком и словами
   asks?(w): string[]      // все вопросы одной карточки: раскладка из одной карточки («все лица»)
   order?(w): number       // порядок новых внутри уровня; без него — порядок пула
   mix?: boolean           // варианты перемешиваются на каждый показ (Step.mix)
@@ -238,7 +239,7 @@ type Exercise<A, W extends Word = Noun> = {
 Какие пары бывают у упражнения — **одно место: его `hows`**, без скрытых исключений: нет пары в списке — нет подачи.
 | вопрос (сверху) | что на экране |
 |---|---|
-| `word` | карточка слова |
+| `word` | карточка слова; у «Алфавита» — слово записи с выделенными буквами: «как читается?» |
 | `phrase` | фраза с пропуском на месте ответа: `___ Rechnung bitte.`, `Ich mag ___.`, `___ du Auto?` |
 | `board` | раскладка: несколько вопросов строками в карточке |
 | `ru` | русский перевод: спрашиваем немецкое слово («Слова») |
@@ -260,6 +261,7 @@ type Exercise<A, W extends Word = Noun> = {
 | множественное | `word`, `phrase`, `word+write`, `phrase+write`, `word+speak`, `phrase+speak`; форма вне восьми типов не спрашивается (`docs/ex-plural.md`) |
 | спряжение, Präteritum | `word`, `phrase`, `board`, `word+write`, `phrase+write`, `word+speak`, `phrase+speak`; раскладки письмом и голосом нет: шесть полей на телефоне |
 | Perfekt | `word`, `phrase`, `word+write`, `phrase+write`, `word+speak`, `phrase+speak`: кнопками — aux, письмом и голосом — Partizip II (`docs/ex-perf.md`) |
+| алфавит | `intro`, `listen`, `word` («как читается»: ответ — звук) (`docs/ex-alphabet.md`) |
 
 - **Строка `How`:** вопрос, у ответа не кнопками — `+write` или `+speak`. В журнале так же; старые `word`,
   `phrase`, `board`, `sort` — кнопками, миграции нет. Тест `core/exercises/registry.test.ts`: у упражнения с `+write` в

@@ -105,6 +105,7 @@ export function open(db: Database): Data {
     id: r.id as string,
     pos: 'letter',
     lemma: (r.id as string).slice(2),
+    graph: str(r.graph) ?? (r.id as string).slice(2),
     glyph: str(r.glyph),
     name: str(r.name),
     nameIpa: str(r.name_ipa),

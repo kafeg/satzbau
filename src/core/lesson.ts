@@ -199,9 +199,10 @@ export const checkup = (cards: Card[], can: (how: How, c: Card) => boolean, rnd:
     rnd,
   )
 
-// ответить этой подачей у карточки можно: письмом и голосом — если есть верная форма (у «kein Pl.» нет). Микрофон и
-// распознавание заранее не проверяем: не сработали — это видно на самой карточке
-export const answerable = (how: How, c: Card) => !texted(how) || (c.ex.text?.forms(c.word, c.q, how).length ?? 0) > 0
+// ответить этой подачей у карточки можно: она есть у элемента (Exercise.has); письмом и голосом — если есть верная форма
+// (у «kein Pl.» нет). Микрофон и распознавание заранее не проверяем: не сработали — это видно на самой карточке
+export const answerable = (how: How, c: Card) =>
+  (c.ex.has?.(c.word, how) ?? true) && (!texted(how) || (c.ex.text?.forms(c.word, c.q, how).length ?? 0) > 0)
 
 // подача среди возможных в повторах, только если включены (vary) и её вопрос, и её ответ; что выключить нельзя — всегда
 const optional = (a: string) => (VARIES as readonly string[]).includes(a)

@@ -582,3 +582,80 @@
   sources:
     - {src: en-wp-orth, at: Basic alphabet, find: "{{lang|de|Ypsilon}}"}
     - {src: en-wp-orth, at: Basic alphabet, find: "{{IPA|/ˈʏpsilɔn/}}"}
+
+# по месту в слове: те же буквы звучат иначе (b, d, g, s в конце слова, -ig); graph — буквы, id — с меткой места
+- id: l:-b
+  sound: п
+  ipa: "[p]"
+  graph: b
+  at: end
+  match: ["p"]
+  when: в конце слова
+  near: ["d", "g", "f"]
+  sources:
+    - {src: en-wp-orth, at: Consonants, find: "|syllable final"}
+    - {src: en-wb-pron, at: The Alphabet, find: "|Pronounced like 'p' when at the end of a word or before a consonant"}
+  decided: {sound: "ru-wp-translit передаёт написание (Bach → Бах), не звук в конце слова; звук — en-wp-orth и en-wb-pron, доля — по IPA слов курса"}
+
+- id: l:-d
+  sound: т
+  ipa: "[t]"
+  graph: d
+  at: end
+  match: ["t"]
+  when: в конце слова
+  near: ["b", "g", "s"]
+  sources:
+    - {src: en-wp-orth, at: Consonants, find: "|syllable final"}
+    - {src: en-wb-pron, at: The Alphabet, find: "|Pronounced like 't' when at the end of a word or before a consonant"}
+  decided: {sound: "ru-wp-translit передаёт написание, не звук в конце слова; звук — en-wp-orth и en-wb-pron, доля — по IPA слов курса"}
+
+- id: l:-g
+  sound: к
+  ipa: "[k]"
+  graph: g
+  at: end
+  match: ["k"]
+  not: ["ig", "ng"]
+  when: в конце слова
+  near: ["b", "d", "ch"]
+  sources:
+    - {src: en-wp-orth, at: Consonants, find: "|syllable final"}
+    - {src: en-wb-pron, at: The Alphabet, find: "pronounced like 'k' when at the end of a word or before a consonant"}
+  decided: {sound: "ru-wp-translit передаёт написание, не звук в конце слова; звук — en-wp-orth и en-wb-pron, доля — по IPA слов курса"}
+
+- id: l:-ig
+  sound: ихь
+  ipa: "[ɪç]"
+  graph: ig
+  at: end
+  match: ["ɪç"]
+  when: в конце слова
+  near: ["ie", "ei", "eg"]
+  sources:
+    - {src: en-wp-orth, at: Consonants, find: "|when part of word-final -{{angbr|ig}}"}
+  decided: {sound: "в ru-wp-translit нет строки; звук — en-wp-orth (на юге — [k]), доля — по IPA слов курса"}
+
+- id: l:-s
+  sound: с
+  ipa: "[s]"
+  graph: s
+  at: end
+  match: ["s"]
+  not: ["ss"]
+  when: в конце слова
+  near: ["z", "sch", "ch"]
+  sources:
+    - {src: en-wp-orth, at: Consonants, find: "|before consonants, after obstruents, or when final"}
+    - {src: ru-wp-translit, at: Таблица передачи, find: "| в конце слова и перед согласными (кроме буквосочетаний ниже)|| ''с''"}
+
+- id: l:tion
+  sound: цион
+  ipa: "[tsi̯oːn]"
+  graph: tion
+  at: any
+  match: ["tsioːn", "tsjoːn", "tsio", "tsjo"]
+  near: ["sion", "ton", "zion"]
+  sources:
+    - {src: en-wp-orth, at: Consonants, find: "|in -{{angbr|tion, tia, tial, tiar, tiär, tie, tiell, tient, tiös, tium}}"}
+    - {src: ru-wp-translit, at: Таблица передачи, find: "&nbsp;'''tion'''&nbsp; || || ''цион''"}

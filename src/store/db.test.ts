@@ -70,7 +70,7 @@ const SHAPE: Record<Word['pos'], Record<string, Is>> = {
   conjunction: { ...LEX, pos: isStr },
   question: { ...LEX, pos: isStr },
   formula: { ...LEX, pos: isStr },
-  letter: { ...ITEM, pos: isStr, glyph: nil(isStr), name: nil(isStr), nameIpa: nil(isStr), sound: nil(isStr), ipa: nil(isStr), when: nil(isStr), near: all(isStr), like: all(isStr),
+  letter: { ...ITEM, pos: isStr, graph: isStr, glyph: nil(isStr), name: nil(isStr), nameIpa: nil(isStr), sound: nil(isStr), ipa: nil(isStr), when: nil(isStr), near: all(isStr), like: all(isStr),
     words: all(obj({ id: isStr, de: isStr, g: one('m', 'f', 'n', 'pl', null), ru: isStr, at: isNum, len: isNum })), total: isNum, ok: isNum },
   cell: { ...ITEM, pos: isStr, rule: isStr, answer: isStr, text: isStr, pairs: all(tuple(isStr, isStr)), why: all(isStr),
     frames: all(obj({ id: isStr, de: isStr, tr: isStr, gap: tuple(isNum, isNum), mark: tuple(isNum, isNum), words: all(isStr), buttons: nil(all(isStr)), right: nil(isStr), why: isNum })) },

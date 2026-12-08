@@ -9,7 +9,7 @@ import { expect, test } from 'vitest'
 import { type AnyExercise, quiz } from './core/exercises/exercise.ts'
 import { EXERCISES } from './core/exercises/index.ts'
 import { answerOf } from './core/asked.ts'
-import { NAME } from './core/exercises/alphabet.ts'
+import { NAME, sounds } from './core/exercises/alphabet.ts'
 import { near, wordOf } from './core/exercises/num.ts'
 import { frameOf, rightOf } from './core/cell.ts'
 import { ANSWERS } from './core/exercises/neg.ts'
@@ -58,8 +58,10 @@ function reply({ card: c, q }: Question, ok: boolean, how: How): unknown {
   }
   // Perfekt кнопками: неверно — другой вспомогательный (у глагола с двумя без фразы оба верны — верный)
   if (c.ex.id === 'perf' && w.pos === 'verb') return { aux: AUX.find((x) => perfRight(w, { aux: x, pp: null }, how) === ok) ?? w.aux[0], pp: null }
-  // алфавит: неверно — первый вариант не той буквы (на слух другой; у названия — похожее название)
-  if (c.ex.id === 'alphabet' && w.pos === 'letter') return answerOf(q!, ok ? w.lemma : q === NAME ? w.like[0]! : w.near[0]!)
+  // алфавит: неверно — первый вариант не той буквы (на слух другой; у названия — похожее название), у «как читается» —
+  // другой звук
+  if (c.ex.id === 'alphabet' && w.pos === 'letter' && how === 'word') return answerOf(q!, ok ? w.sound! : sounds(w)[1]!)
+  if (c.ex.id === 'alphabet' && w.pos === 'letter') return answerOf(q!, ok ? w.graph : q === NAME ? w.like[0]! : w.near[0]!)
   // числа: на слух — цифры, кнопками — слово; неверно — первое похожее число
   if (c.ex.id === 'num' && w.pos === 'num') {
     const n = ok ? Number(q) : near(Number(q))[0]!
@@ -335,15 +337,17 @@ test('ученик 120 дней по уровню: все упражнения �
   for (const xs of byCard.values())
     for (let i = 1; i < xs.length; i++)
       if (!xs[i - 1]!.ok && xs[i]!.how !== 'board') expect(xs[i]!.given.split(':')[0], xs[i]!.word).toBe(xs[i - 1]!.given.split(/[: ]/)[0])
-  // алфавит: все записи начаты, вопрос и названием, и словом; после ошибки — тот же вопрос
+  // алфавит: все записи начаты, вопрос и названием, и словом; после ошибки — тот же вопрос той же подачей
   const abc = journal.filter((a) => a.ex === 'alphabet')
   expect(new Set(abc.map((a) => a.word)).size).toBe(data.words.filter((w) => w.pos === 'letter').length)
   expect(abc.some((a) => a.given.startsWith(`${NAME}|`))).toBe(true)
   expect(abc.some((a) => a.given.startsWith('n:'))).toBe(true)
   const byLetter = new Map<string, Answer[]>()
-  for (const a of abc.filter((x) => x.how === 'listen')) byLetter.set(a.word, [...(byLetter.get(a.word) ?? []), a])
+  for (const a of abc.filter((x) => x.how !== 'intro')) byLetter.set(a.word, [...(byLetter.get(a.word) ?? []), a])
   for (const xs of byLetter.values())
-    for (let i = 1; i < xs.length; i++) if (!xs[i - 1]!.ok) expect(xs[i]!.given.split('|')[0], xs[i]!.word).toBe(xs[i - 1]!.given.split('|')[0])
+    for (let i = 1; i < xs.length; i++)
+      if (!xs[i - 1]!.ok && xs[i]!.how === xs[i - 1]!.how)
+        expect(xs[i]!.given.split('|')[0], xs[i]!.word).toBe(xs[i - 1]!.given.split('|')[0])
   // клетки правила (nicht или kein, Nominativ или Akkusativ, окончания): все начаты; после ошибки — та же фраза, после верного ответа — другая
   for (const rule of ['neg', 'case', 'adj']) {
     const xs = journal.filter((a) => a.ex === rule && a.how === 'word')
@@ -385,8 +389,8 @@ test('ученик 120 дней с другими настройками: без
   const { journal, issues, days } = simulate(open(base()), EXERCISES, { perDay: 30, size: 20, vary: [], write: false, speak: false })
   expect(issues).toEqual([])
   // без подач в повторах — только основная, кнопками; у «Слов» и «Готовых фраз» вопросы переводом, на слух и по транскрипции
-  // не выключаются, у «Чисел» — на слух; у «Алфавита» основная — на слух
-  const main: Record<string, How[]> = { words: ['intro', 'word', 'ru', 'listen', 'ipa'], phrasebook: ['intro', 'word', 'ru', 'listen', 'ipa'], alphabet: ['intro', 'listen'], num: ['intro', 'word', 'listen'], neg: ['intro', 'word'], case: ['intro', 'word'], det: ['intro', 'word'], time: ['intro', 'word'], sondern: ['intro', 'word'], adj: ['intro', 'word'] }
+  // не выключаются, у «Чисел» — на слух; у «Алфавита» основная — на слух, «как читается» тоже не выключается
+  const main: Record<string, How[]> = { words: ['intro', 'word', 'ru', 'listen', 'ipa'], phrasebook: ['intro', 'word', 'ru', 'listen', 'ipa'], alphabet: ['intro', 'listen', 'word'], num: ['intro', 'word', 'listen'], neg: ['intro', 'word'], case: ['intro', 'word'], det: ['intro', 'word'], time: ['intro', 'word'], sondern: ['intro', 'word'], adj: ['intro', 'word'] }
   expect(journal.every((a) => (main[a.ex] ?? ['word']).includes(a.how!))).toBe(true)
   // новых в день — до 30 (сверх — только «ещё 10 новых»), урок — до 20 карточек и бывает больше 10
   expect(Math.max(...days.map((d) => d.fresh as number))).toBe(30)

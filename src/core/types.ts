@@ -96,7 +96,9 @@ export type Spot = { id: string; de: string; g: Gender | 'pl' | null; ru: string
 export type Letter = {
   id: string
   pos: 'letter'
+  // id без «l:»: у записи по месту в слове — с меткой («-d»); как пишутся буквы — graph («d»)
   lemma: string
+  graph: string
   glyph: string | null
   name: string | null
   nameIpa: string | null

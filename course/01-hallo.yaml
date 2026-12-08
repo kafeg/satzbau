@@ -162,7 +162,7 @@ sections:
         - ["g в конце — [k]", "Tag", "Berg", "Zug"]
         - ["-ig в конце — [ɪç]", "billig", "ruhig"]
         - ["перед гласной — звонкие", "gut", "Gast", "haben"]
-    explains: [l:b, l:d, l:g]
+    explains: [l:b, l:d, l:g, l:-b, l:-d, l:-g, l:-ig]
     sources:
       - {src: en-wp-orth, at: Consonants, find: "|syllable final"}
       - {src: en-wp-orth, at: Consonants, find: "|when part of word-final -{{angbr|ig}}"}
@@ -232,7 +232,7 @@ sections:
         - ["sp, st в начале слова или корня — [ʃp], [ʃt]", "spielen", "Sport", "Stunde", "Stadt"]
         - ["st в середине и в конце — [st]", "Post", "Fenster"]
     note: "ß стоит только после гласной: с неё слово не начинается."
-    explains: [l:s, l:ß, l:sch, l:sp, l:st]
+    explains: [l:s, l:-s, l:ß, l:sch, l:sp, l:st]
     sources:
       - {src: en-wp-orth, at: Consonants, find: "|before vowel (except after obstruents)"}
       - {src: en-wp-orth, at: Consonants, find: "|before consonants, after obstruents, or when final"}
@@ -321,7 +321,7 @@ sections:
         - ["tsch — [tʃ], «ч»", "Deutsch", "Deutschland"]
         - ["-tion — [tsi̯oːn], «цион»", "Station", "Information"]
         - ["y — как ü", "Physik"]
-    explains: [l:y]
+    explains: [l:tion, l:y]
     sources:
       - {src: en-wp-orth, at: Consonants, find: "|{{IPA|[ŋk]}}"}
       - {src: en-wp-orth, at: Consonants, find: "| colspan=\"2\" |'''tsch''' "}
