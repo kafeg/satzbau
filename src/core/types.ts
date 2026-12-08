@@ -6,8 +6,8 @@ export type Level = 'A1' | 'A2' | 'B1'
 // раскладка, перевод (ru), слово на слух (listen), знакомство (intro: слово целиком, ответ — «Дальше»); ответ — кнопки
 // (без суффикса), письмом (+write) или голосом (+speak). Какие пары у упражнения — только его Exercise.hows
 export type Ask = 'word' | 'phrase' | 'board' | 'ru' | 'listen' | 'intro'
-export type How = Ask | 'word+write' | 'phrase+write' | 'word+speak' | 'phrase+speak' | 'ru+write' | 'ru+speak'
-export const HOWS: How[] = ['word', 'phrase', 'board', 'ru', 'listen', 'intro', 'word+write', 'phrase+write', 'word+speak', 'phrase+speak', 'ru+write', 'ru+speak']
+export type How = Ask | 'word+write' | 'phrase+write' | 'word+speak' | 'phrase+speak' | 'ru+write' | 'ru+speak' | 'listen+write'
+export const HOWS: How[] = ['word', 'phrase', 'board', 'ru', 'listen', 'intro', 'word+write', 'phrase+write', 'word+speak', 'phrase+speak', 'ru+write', 'ru+speak', 'listen+write']
 export const askOf = (h: How): Ask => h.split('+')[0] as Ask
 export const writes = (h: How): boolean => h.endsWith('+write')
 export const speaks = (h: How): boolean => h.endsWith('+speak')
@@ -23,9 +23,9 @@ export function howOf(x: unknown): How | undefined {
 export const LEVELS: Level[] = ['A1', 'A2', 'B1']
 
 // Элемент базы — карточка «упражнение + элемент»: слово (запись words с полями своей части речи, docs/data-model.md,
-// «Слово»), буква алфавита (letters), клетка правила (cells, docs/app.md, «Карточка и элемент») или ступень чисел
-// (numbers). Различает pos.
-export type Word = Lexeme | Letter | Cell | Num
+// «Слово»), буква алфавита (letters), клетка правила (cells, docs/app.md, «Карточка и элемент»), ступень чисел
+// (numbers) или готовая фраза модуля (phrases). Различает pos.
+export type Word = Lexeme | Letter | Cell | Num | Phrase
 export type Lexeme = Noun | Verb | Bare
 export const isLexeme = (w: Word): w is Lexeme =>
   w.pos === 'noun' || w.pos === 'verb' || w.pos === 'adj' || w.pos === 'conjunction' || w.pos === 'question' || w.pos === 'formula'
@@ -171,6 +171,19 @@ export type Num = {
   // порядок новых
   n: number
   ru: null
+  level: Level
+  freq: null
+  skip: Record<string, string>
+}
+
+// Готовая фраза модуля (docs/ex-phrasebook.md): фраза Tatoeba целиком — lemma, ru — её прямой перевод человеком;
+// n — порядок по курсу
+export type Phrase = {
+  id: string
+  pos: 'phrase'
+  lemma: string
+  ru: string
+  n: number
   level: Level
   freq: null
   skip: Record<string, string>

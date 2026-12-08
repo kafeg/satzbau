@@ -699,6 +699,7 @@ SQLite, собирается `tools/build.py` из текста, в git не х�
 | `hints` | word_id, field, rule_id, ok (верно ли правило для слова), head — подсказка по полю слова |
 | `clozes` | word_id, field, sentence, gap, part — фраза для подачи «во фразе» (`docs/app.md`, «Подача»); part — вторая часть рамки у глагола (приставка, инфинитив модального) или NULL |
 | `modules` | id, n (порядок курса), title, goal, items, opens, dialog, sections, steps (JSON) — курс (`course/`, `tools/lib/course.py`, `docs/course.md`) |
+| `phrases` | id (`t:<id Tatoeba>`), n (порядок по курсу), de, ru — готовые фразы модулей (`docs/ex-phrasebook.md`) |
 | `examples` | word_id, field (sg, pl, pres:2s, imp:du), sentence, i, also — пример в разборе (`tools/lib/examples.py`, `docs/app.md`, «Экран ответа») |
 
 Рядом пишется сжатая копия `build/satzbau.sqlite.gz` — её и качает приложение (примерно втрое меньше; числа слов и фраз печатает сборка)

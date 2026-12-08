@@ -26,8 +26,8 @@ import { useGerman } from './speech.ts'
 import { due, useUpdate } from './update.ts'
 
 // упражнение, у которого все вопросы на слух (кроме знакомства), без звука не идёт: ни новых, ни повторов
-// подпись элемента под вопросом вместо уровня: у букв, клеток правила и ступеней чисел уровня для ученика нет
-const KIND: Record<Exclude<Word['pos'], Lexeme['pos']>, string> = { letter: 'Алфавит', cell: 'Фразы', num: 'Числа' }
+// подпись элемента под вопросом вместо уровня: у букв, клеток правила, ступеней чисел и готовых фраз уровня для ученика нет
+const KIND: Record<Exclude<Word['pos'], Lexeme['pos']>, string> = { letter: 'Алфавит', cell: 'Фразы', num: 'Числа', phrase: 'Готовые фразы' }
 const heardOnly = (ex: AnyExercise) => ex.hows.every((h) => askOf(h) === 'intro' || askOf(h) === 'listen')
 
 // home — «Тренажёр»; only — урок одного упражнения; без него — все вперемешку

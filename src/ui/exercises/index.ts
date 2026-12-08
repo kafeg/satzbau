@@ -12,6 +12,7 @@ import { imp } from './Imp.tsx'
 import { neg } from './Neg.tsx'
 import { num } from './Num.tsx'
 import { perf } from './Perf.tsx'
+import { phrasebook } from './Phrasebook.tsx'
 import { plural } from './Plural.tsx'
 import { pret } from './Pret.tsx'
 import { sondern } from './Sondern.tsx'
@@ -19,7 +20,7 @@ import { time } from './Time.tsx'
 import { words } from './Words.tsx'
 
 // тип ответа и часть речи сверила пара (screen): здесь они уже не важны
-export const SCREENS: AnyScreen[] = [words, alphabet, num, gender, plural, conj, imp, perf, pret, neg, cases, det, time, sondern, adj]
+export const SCREENS: AnyScreen[] = [words, alphabet, phrasebook, num, gender, plural, conj, imp, perf, pret, neg, cases, det, time, sondern, adj]
 const VIEWS = new Map<AnyExercise, AnyView>(SCREENS.map((s) => [s.ex, s.view]))
 
 // экран упражнения — то, с которым оно в паре (по самому упражнению, а не по строке id); нет — ошибка сразу, а не пустой урок

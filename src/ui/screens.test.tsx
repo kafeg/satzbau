@@ -50,7 +50,7 @@ test('курс: новое — только из модулей 1…N и отк�
     { t: now - 3 * 86_400_000, ex: 'gender', word: noun.id, ok: 0, given: 'm' },
   ])
   const ov = overview(ws, data.words, EXERCISES, mem, now, DEFAULTS.perDay, undefined, open)
-  expect(new Set(ov.fresh.map((c) => c.ex.id))).toEqual(new Set(['words', 'alphabet']))
+  expect(new Set(ov.fresh.map((c) => c.ex.id))).toEqual(new Set(['words', 'phrasebook', 'alphabet']))
   expect(ov.fresh.every((c) => items.includes(c.word.id))).toBe(true)
   expect(ov.due.map((c) => `${c.ex.id} ${c.word.id}`)).toContain(`gender ${noun.id}`)
   const course = renderToStaticMarkup(

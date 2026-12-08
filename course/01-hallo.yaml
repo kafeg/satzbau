@@ -3,8 +3,21 @@ id: hallo
 title: Привет
 goal: поздороваться и попрощаться, спросить «как дела»; прочитать незнакомое слово
 items: [f:hallo, f:guten Morgen, f:guten Tag, f:guten Abend, f:gute Nacht, f:tschüss, f:auf Wiedersehen, f:danke, f:bitte,
-        f:ja, f:nein, n:Herr, n:Frau, 'l:*']
-opens: [words, alphabet]
+        f:ja, f:nein, n:Herr, n:Frau, t:358124, t:373322, t:4325233, t:9952576, t:451378, t:439763, t:1935119, t:6677670,
+        t:2776004, t:397872, 'l:*']
+opens: [words, alphabet, phrasebook]
+# готовые фразы — элементы модуля: фраза Tatoeba и её прямой перевод человеком на русский (сверяет check_sources)
+phrases:
+  - {id: t:358124, de: "Wie geht es dir?", ru: "Как дела?"}
+  - {id: t:373322, de: "Wie geht es Ihnen?", ru: "Как поживаете?"}
+  - {id: t:4325233, de: "Gut, danke.", ru: "Хорошо, спасибо."}
+  - {id: t:9952576, de: "Sehr gut.", ru: "Очень хорошо."}
+  - {id: t:451378, de: "Wie heißt du?", ru: "Как тебя зовут?"}
+  - {id: t:439763, de: "Wie heißen Sie?", ru: "Как Вас зовут?"}
+  - {id: t:1935119, de: "Ich heiße Tom.", ru: "Меня зовут Том."}
+  - {id: t:6677670, de: "Mein Name ist Tom.", ru: "Меня зовут Том."}
+  - {id: t:2776004, de: "Ich bin Tom.", ru: "Я Том."}
+  - {id: t:397872, de: "Entschuldigung!", ru: "Извините!"}
 # части: страницы теории, потом занятие по всем элементам, которые они объясняют (docs/course.md, «Части»)
 steps:
   - [abc, vowels]
@@ -422,6 +435,7 @@ sections:
       kind: phrases
       rows:
         - ["Wie geht's?", "как дела?", "просто"]
+        - ["Wie geht es dir?", "как дела?", "просто, полностью"]
         - ["Wie geht es Ihnen?", "как ваши дела?", "вежливо"]
         - ["Prima!", "отлично"]
         - ["Sehr gut.", "очень хорошо"]
@@ -431,12 +445,13 @@ sections:
         - ["Schlecht.", "плохо"]
         - ["Und dir?", "а у тебя?", "просто"]
         - ["Und Ihnen?", "а у вас?", "вежливо"]
-    explains: [n:Herr, n:Frau]
+    explains: [n:Herr, n:Frau, t:358124, t:373322, t:4325233, t:9952576]
     sources:
       - {src: en-wb-hallo, at: Mr. and Mrs., find: "''Frau'' is used for married and unmarried women."}
       - {src: en-wv-phrases, at: Addressing people, find: "The term ''Fräulein'', which literally means Miss in English, is now deprecated and even considered condescending."}
       - {src: en-wp-fraulein, at: Description, find: "it was banned from official use in [[West Germany]] in 1972"}
       - {src: en-wb-hallo, at: "Replies to ''Wie geht's?''", find: "|great||prima"}
+      - {src: en-wb-hallo, at: "Replies to ''Wie geht's?''", find: "Wie geht's? (longer: Wie geht es dir?)"}
       - {src: en-wb-hallo, at: "Replies to ''Wie geht's?''", find: "The more formal form is ''Wie geht es Ihnen?''"}
       - {src: en-wb-hallo, at: "Replies to ''Wie geht's?''", find: "(or: Und selbst?; or formal: Und Ihnen?)"}
   - id: meet
@@ -459,7 +474,7 @@ sections:
         - ["Bitte!", "пожалуйста!"]
         - ["Ja.", "да"]
         - ["Nein.", "нет"]
-    explains: [f:danke, f:bitte, f:ja, f:nein]
+    explains: [f:danke, f:bitte, f:ja, f:nein, t:451378, t:439763, t:1935119, t:6677670, t:2776004, t:397872]
     sources:
       - {src: en-wv-phrases, at: Grammar, find: "To express familiarity, one uses the ''du'' form; for formality, the ''Sie'' form."}
       - {src: en-wv-phrases, at: Grammar, find: "As a general rule the ''Sie'' form is used when one might address someone as \"Madam\" or \"Sir\". If on first name terms, one uses the ''du'' form."}

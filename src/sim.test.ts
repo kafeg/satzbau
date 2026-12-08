@@ -44,6 +44,7 @@ function reply({ card: c, q }: Question, ok: boolean, how: How): unknown {
     return ok ? f : f.slice(0, -1)
   }
   if (c.ex.id === 'words') return ok ? w.id : 'n:—'
+  if (c.ex.id === 'phrasebook') return ok ? w.id : 't:—'
   if (c.ex.id === 'gender' && w.pos === 'noun') return ok ? w.gender[0]! : (ORDER.find((x) => !w.gender.includes(x)) ?? w.gender[0]!)
   if (c.ex.id === 'plural' && w.pos === 'noun') return typesFor(w.lemma).find((t) => plRight(w, t, how) === ok) ?? typesFor(w.lemma)[0]
   if ((c.ex.id === 'conj' || c.ex.id === 'pret') && w.pos === 'verb') {
@@ -383,9 +384,9 @@ test('ученик 120 дней с другими настройками: без
   SQL ??= await initSqlJs()
   const { journal, issues, days } = simulate(open(base()), EXERCISES, { perDay: 30, size: 20, vary: [], write: false, speak: false })
   expect(issues).toEqual([])
-  // без подач в повторах — только основная, кнопками; у «Слов» вопросы переводом и на слух не выключаются, у «Чисел» — на слух
-  // у «Алфавита» основная — на слух
-  const main: Record<string, How[]> = { words: ['intro', 'word', 'ru', 'listen'], alphabet: ['intro', 'listen'], num: ['intro', 'word', 'listen'], neg: ['intro', 'word'], case: ['intro', 'word'], det: ['intro', 'word'], time: ['intro', 'word'], sondern: ['intro', 'word'], adj: ['intro', 'word'] }
+  // без подач в повторах — только основная, кнопками; у «Слов» и «Готовых фраз» вопросы переводом и на слух не выключаются,
+  // у «Чисел» — на слух; у «Алфавита» основная — на слух
+  const main: Record<string, How[]> = { words: ['intro', 'word', 'ru', 'listen'], phrasebook: ['intro', 'word', 'ru', 'listen'], alphabet: ['intro', 'listen'], num: ['intro', 'word', 'listen'], neg: ['intro', 'word'], case: ['intro', 'word'], det: ['intro', 'word'], time: ['intro', 'word'], sondern: ['intro', 'word'], adj: ['intro', 'word'] }
   expect(journal.every((a) => (main[a.ex] ?? ['word']).includes(a.how!))).toBe(true)
   // новых в день — до 30 (сверх — только «ещё 10 новых»), урок — до 20 карточек и бывает больше 10
   expect(Math.max(...days.map((d) => d.fresh as number))).toBe(30)

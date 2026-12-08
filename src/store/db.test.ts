@@ -75,6 +75,7 @@ const SHAPE: Record<Word['pos'], Record<string, Is>> = {
   cell: { ...ITEM, pos: isStr, rule: isStr, answer: isStr, text: isStr, pairs: all(tuple(isStr, isStr)), why: all(isStr),
     frames: all(obj({ id: isStr, de: isStr, tr: isStr, gap: tuple(isNum, isNum), mark: tuple(isNum, isNum), words: all(isStr), buttons: nil(all(isStr)), right: nil(isStr), why: isNum })) },
   num: { ...ITEM, pos: isStr, text: isStr, shown: all(isNum), words: all(tuple(isNum, all(isStr))) },
+  phrase: { ...ITEM, pos: isStr, ru: isStr },
 }
 const NTH = obj({ text: isStr, nth: isNum })
 

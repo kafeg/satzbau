@@ -11,9 +11,10 @@ SECTION = {'id', 'title', 'text', 'table', 'note', 'explains', 'sources'}
 def check(words, letters, sources, errors):
     """words — записи курса {id: запись}, letters — id букв по порядку, sources — rules/sources.yaml. Число модулей."""
     lemmas = {w['lemma'] for w in words.values()}
-    known = set(words) | set(letters)
-    placed, sections, explained = {}, set(), {}
     mods = course.load()
+    said = {p.get('id') for _, _, m in mods if isinstance(m.get('phrases'), list) for p in m['phrases']}
+    known = set(words) | set(letters) | said
+    placed, sections, explained = {}, set(), {}
     for k, (n, name, m) in enumerate(mods, 1):
         err = lambda kind, msg, name=name: errors[f'course-{kind}'].append(f'{name}: {msg}')  # noqa: E731
         if list(m) != course.KEYS:
@@ -33,6 +34,7 @@ def check(words, letters, sources, errors):
                 placed[i] = m['id']
         if not m['opens'] or not all(isinstance(x, str) for x in m['opens']):
             err('opens', 'opens — список id упражнений')
+        phrases(m, err)
         for s in m['dialog']:
             scene(s, sources, err)
         for s in m['sections']:
@@ -52,6 +54,24 @@ def steps(m, items, err):
     alone = [i for i in items if i not in told]
     if alone:
         err('steps', f'{", ".join(alone)}: не объясняет ни один раздел модуля — в занятие части не попадёт')
+
+
+def phrases(m, err):
+    """Готовая фраза: id Tatoeba, текст и перевод; она элемент своего модуля, а t:<id> в items — фраза этого модуля."""
+    ids = []
+    for p in m['phrases']:
+        if set(p) != course.PHRASE or not str(p['id']).startswith('t:') or not p['de'] or not p['ru']:
+            err('phrase', f'фраза {p}: нужны id t:<число>, de, ru')
+            continue
+        ids.append(p['id'])
+    for i, c in collections.Counter(ids).items():
+        if c > 1:
+            err('phrase', f'{i}: фраза дважды')
+    said = [i for i in m['items'] if str(i).startswith('t:')]
+    if missing := [i for i in ids if i not in said]:
+        err('phrase', f'{", ".join(missing)}: фраза не в items модуля')
+    if other := [i for i in said if i not in ids]:
+        err('phrase', f'{", ".join(other)}: в items, но не фраза этого модуля')
 
 
 def scene(s, sources, err):

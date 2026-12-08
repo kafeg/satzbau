@@ -11,8 +11,8 @@
 | **модуль** | шаг курса: элементы по порядку показа, упражнения, которые он открывает, диалог и объяснение по разделам (`docs/course.md`) | `course/*.yaml` → база |
 | **пул** | элементы модулей 1…N (N — выбранный модуль): откуда новые и числа слов; повторы — из всех начатых карточек | считается |
 | **упражнение** | что спрашиваем о слове: значение, род, множественное… У каждого стабильный `id` | `core/exercises/` |
-| **вход** | упражнения с `entry`: «Слова», «Алфавит», «Числа» и все на клетки правила: новые карточки есть только у них; у остальных — карточки слов, которые прошли «Слова» | `core/exercises/words.ts`, `alphabet.ts`, `num.ts`, `core/cell.ts` |
-| **карточка** | пара «упражнение + элемент»: `gender n:Zahn`, `alphabet l:sch`, `neg neg-kein`. Элемент — слово, буква алфавита, клетка правила или ступень чисел (`Word = Lexeme \| Letter \| Cell \| Num`). Повторы ведутся по карточке | считается |
+| **вход** | упражнения с `entry`: «Слова», «Алфавит», «Готовые фразы», «Числа» и все на клетки правила: новые карточки есть только у них; у остальных — карточки слов, которые прошли «Слова» | `core/exercises/words.ts`, `alphabet.ts`, `phrasebook.ts`, `num.ts`, `core/cell.ts` |
+| **карточка** | пара «упражнение + элемент»: `gender n:Zahn`, `alphabet l:sch`, `neg neg-kein`. Элемент — слово, буква алфавита, клетка правила, ступень чисел или готовая фраза модуля (`Word = Lexeme \| Letter \| Cell \| Num \| Phrase`). Повторы ведутся по карточке | считается |
 | **ответ** | одна запись журнала: время, карточка, верно или нет, что ответил | журнал |
 | **журнал** | все ответы. **Единственное, что приложение хранит** | IndexedDB |
 | **состояние повторов** | карточки FSRS: когда спросить снова | пересчитывается из журнала |
@@ -100,7 +100,7 @@ devDependencies): любые кавычки, `import type`, `export … from`, `
 ```
 src/
   core/
-    types.ts          Word (Lexeme | Letter | Cell | Num), Lexeme (Noun | Verb | Bare), Level, Answer
+    types.ts          Word (Lexeme | Letter | Cell | Num | Phrase), Lexeme (Noun | Verb | Bare), Level, Answer
     settings.ts       настройки и состояние приложения: ключ, по умолчанию, допустимые; разбор сохранённого
     verb.ts           лица и формы по времени (Präsens, Präteritum), класс глагола по формам, смена гласной
     finite.ts         ответ о личной форме: выбор лица, проверка, чтение написанного (спряжение, Präteritum)
@@ -118,6 +118,7 @@ src/
       exercise.ts     контракт упражнения: Exercise, AnyExercise
       index.ts        реестр упражнений: только собирает
       words.ts        «Слова» — вход для слов
+      phrasebook.ts   «Готовые фразы» — вход для фраз модулей
       alphabet.ts     «Алфавит» — вход для букв
       num.ts          «Числа» — вход для ступеней чисел
       gender.ts       род
@@ -162,7 +163,7 @@ src/
       fit.ts          шрифт по длине: одно правило для слова, строк раскладки и форм
     exercises/        данные упражнений для общих частей
       index.ts        реестр пар упражнение + экран: только собирает; viewOf
-      Words.tsx Alphabet.tsx Num.tsx Gender.tsx Plural.tsx Conj.tsx Imp.tsx Perf.tsx Pret.tsx Neg.tsx Case.tsx Det.tsx Time.tsx Sondern.tsx Adj.tsx
+      Words.tsx Alphabet.tsx Phrasebook.tsx Num.tsx Gender.tsx Plural.tsx Conj.tsx Imp.tsx Perf.tsx Pret.tsx Neg.tsx Case.tsx Det.tsx Time.tsx Sondern.tsx Adj.tsx
     styles.css
   main.tsx
   env.d.ts            типы констант сборки: __VERSION__, __DB__
@@ -240,7 +241,7 @@ type Exercise<A, W extends Word = Noun> = {
 | `phrase` | фраза с пропуском на месте ответа: `___ Rechnung bitte.`, `Ich mag ___.`, `___ du Auto?` |
 | `board` | раскладка: несколько вопросов строками в карточке |
 | `ru` | русский перевод: спрашиваем немецкое слово («Слова») |
-| `listen` | на экране ничего, слово звучит само («Слова») |
+| `listen` | на экране ничего, слово или фраза звучит сама («Слова», «Готовые фразы») |
 | `intro` | знакомство: слово, перевод, пример; ответ — одна кнопка «Дальше» («Слова», основная) |
 
 | ответ (снизу) | что на экране |
@@ -252,6 +253,7 @@ type Exercise<A, W extends Word = Noun> = {
 | упражнение | `hows` (первая — основная) |
 |---|---|
 | слова | `intro`, `word`, `ru`, `listen`, `ru+write`, `ru+speak` (`docs/ex-words.md`) |
+| готовые фразы | `intro`, `word`, `ru`, `listen`, `ru+write`, `listen+write` (диктант), `ru+speak` (`docs/ex-phrasebook.md`) |
 | род | `word`, `phrase`, `board` — всё кнопками; письма нет: der, die, das полем — тот же выбор из трёх |
 | множественное | `word`, `phrase`, `word+write`, `phrase+write`, `word+speak`, `phrase+speak`; форма вне восьми типов не спрашивается (`docs/ex-plural.md`) |
 | спряжение, Präteritum | `word`, `phrase`, `board`, `word+write`, `phrase+write`, `word+speak`, `phrase+speak`; раскладки письмом и голосом нет: шесть полей на телефоне |
@@ -449,7 +451,7 @@ SQLite: `words`, `themes`, `sentences`, `tokens`, `rules`, `hints`, `clozes` (ф
 
 ## Карточка и элемент
 Карточка — пара «упражнение + элемент». Элемент — слово любой части речи, буква алфавита или **клетка правила**
-(`Word = Lexeme | Letter | Cell`, по `pos`): `Exercise.fits`, `pool`, `overview`, общие части экрана берут `Word`;
+(`Word = Lexeme | Letter | Cell | Num | Phrase`, по `pos`): `Exercise.fits`, `pool`, `overview`, общие части экрана берут `Word`;
 порядок новых — у упражнения (`Exercise.order`), раздел главной — `Exercise.pos`, пример — по полю (`sg`, `pl`, `pres:2s`).
 У элемента общие `id`, уровень и `ru` (у буквы и клетки — null); журнал, FSRS и сборщик урока знают только ключ
 карточки и не менялись.

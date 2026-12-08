@@ -88,6 +88,9 @@ def main():
             for x in sec['sources']:
                 n += 1
                 find(f'{name} {sec["id"]}', x)
+        # готовая фраза — как реплика Tatoeba: тот же текст, прямой перевод
+        n += len(m['phrases'])
+        lines += [(name, p) for p in m['phrases']]
     bad += tatoeba_lines(lines)
     print(f'ссылок проверено: {n}, страниц: {len(pages)}')
     for b in bad:
@@ -96,7 +99,7 @@ def main():
 
 
 def tatoeba_lines(lines):
-    """Реплика с id Tatoeba: та же немецкая фраза, перевод — прямой перевод человека на русский."""
+    """Реплика с id Tatoeba и готовая фраза: та же немецкая фраза, перевод — прямой перевод человека на русский."""
     if not lines:
         return []
     if not os.path.exists(srcs.raw('links.tar.bz2')):

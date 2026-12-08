@@ -35,7 +35,7 @@ function counter(l: L): string {
 // и берёт остаток экрана, «Дальше» всегда внизу — и без ошибок (docs/app.md, «Экран ответа»)
 const KEEP: Record<How, boolean> = {
   word: true, phrase: true, board: false, ru: true, listen: true, intro: true,
-  'word+write': true, 'phrase+write': true, 'word+speak': true, 'phrase+speak': true, 'ru+write': true, 'ru+speak': true,
+  'word+write': true, 'phrase+write': true, 'word+speak': true, 'phrase+speak': true, 'ru+write': true, 'ru+speak': true, 'listen+write': true,
 }
 
 function tagOf(step: Step): [string, boolean] {

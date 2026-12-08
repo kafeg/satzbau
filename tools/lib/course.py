@@ -6,7 +6,9 @@ import yaml
 
 from srcs import ROOT
 
-KEYS = ['id', 'title', 'goal', 'items', 'opens', 'steps', 'dialog', 'sections']
+KEYS = ['id', 'title', 'goal', 'items', 'opens', 'phrases', 'steps', 'dialog', 'sections']
+# готовая фраза — элемент t:<id Tatoeba>: текст и прямой перевод человека (docs/course.md, «Файл модуля»)
+PHRASE = {'id', 'de', 'ru'}
 TABLES = ('letters', 'gloss', 'rules', 'phrases')
 ALL_LETTERS = 'l:*'
 

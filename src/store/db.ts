@@ -3,12 +3,13 @@
 import initSqlJs, { type Database, type SqlValue } from 'sql.js'
 import wasmUrl from 'sql.js/dist/sql-wasm.wasm?url'
 import type { Module, Scene, Section } from '../core/course.ts'
-import type { Cell, Cloze, Example, Frame, Hint, Letter, Level, Noun, Num, Spot, Theme, Verb, Word } from '../core/types.ts'
+import type { Cell, Cloze, Example, Frame, Hint, Letter, Level, Noun, Num, Phrase, Spot, Theme, Verb, Word } from '../core/types.ts'
 import { cached } from './offline.ts'
 
 export type Data = {
   meta: Record<string, string>
-  // слова курса всех частей речи (таблица words), буквы алфавита (letters), клетки правила (cells) и ступени чисел (numbers); кому какое
+  // слова курса всех частей речи (таблица words), буквы алфавита (letters), клетки правила (cells), ступени чисел (numbers)
+  // и готовые фразы (phrases); кому какое
   // упражнение подходит — решает fits
   words: Word[]
   // существительные из words — экранам, которые пока знают только их
@@ -172,6 +173,18 @@ export function open(db: Database): Data {
     skip: {},
   }))
   words.push(...nums)
+  // готовые фразы модулей (docs/ex-phrasebook.md): текст и прямой перевод Tatoeba
+  const phrases: Phrase[] = rows(db, 'SELECT * FROM phrases ORDER BY n').map((r) => ({
+    id: r.id as string,
+    pos: 'phrase',
+    lemma: r.de as string,
+    ru: r.ru as string,
+    n: r.n as number,
+    level: 'A1',
+    freq: null,
+    skip: {},
+  }))
+  words.push(...phrases)
   const nouns = words.filter((w): w is Noun => w.pos === 'noun')
   const themes: Theme[] = rows(db, 'SELECT id, title FROM themes ORDER BY n').map((r) => ({
     id: r.id as string,
