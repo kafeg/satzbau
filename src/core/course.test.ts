@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { type Module, current, opener, parts, sectionOf, tatoeba, upTo } from './course.ts'
+import { type Module, current, opener, parts, prep, sectionOf, tatoeba, upTo } from './course.ts'
 
 const mod = (n: number, items: string[], opens: string[], explains: string[][] = []): Module => ({
   id: `m${n}`, n, title: `M${n}`, goal: '', items, opens, dialog: [],
@@ -31,6 +31,19 @@ test('части модуля: разделы по steps, занятие — э�
   expect(parts(m).map((p) => [p.sections.map((s) => s.id), p.items])).toEqual([
     [['s10', 's11'], ['l:a', 'l:b']],
     [['s12'], ['f:hallo']],
+  ])
+})
+
+test('подготовка: буквы сеткой, слова и фразы списками по разделам в порядке частей', () => {
+  const m = {
+    ...mod(1, ['f:hallo', 'l:a', 't:1', 'f:danke'], ['words'], [['l:a'], ['t:1', 'f:danke'], ['f:hallo'], []]),
+    steps: [['s10', 's12'], ['s11', 's13']],
+  }
+  const p = prep(m, (id) => id.startsWith('l:'))
+  expect(p.letters).toEqual(['l:a'])
+  expect(p.lists.map((l) => [l.title, l.items])).toEqual([
+    ['', ['f:hallo']],
+    ['', ['t:1', 'f:danke']],
   ])
 })
 

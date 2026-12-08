@@ -11,7 +11,7 @@ import { NAME, alphabet } from '../core/exercises/alphabet.ts'
 import { conj } from '../core/exercises/conj.ts'
 import { type Overview, overview } from '../core/lesson.ts'
 import { pool } from '../core/pool.ts'
-import { upTo } from '../core/course.ts'
+import { prep as prepOf, upTo } from '../core/course.ts'
 import { start } from '../core/run.ts'
 import { DEFAULTS } from '../core/settings.ts'
 import { empty, init, replay } from '../core/srs.ts'
@@ -21,6 +21,7 @@ import { type Data, open } from '../store/db.ts'
 import { Board } from './answer/Board.tsx'
 import { viewOf } from './exercises/index.ts'
 import { Course } from './course/Course.tsx'
+import { Prep } from './course/Prep.tsx'
 import { Home } from './Home.tsx'
 import { Progress } from './Progress.tsx'
 import { Result } from './Result.tsx'
@@ -54,7 +55,7 @@ test('курс: новое — только из модулей 1…N и отк�
   expect(ov.fresh.every((c) => items.includes(c.word.id))).toBe(true)
   expect(ov.due.map((c) => `${c.ex.id} ${c.word.id}`)).toContain(`gender ${noun.id}`)
   const course = renderToStaticMarkup(
-    <Course modules={data.modules} module={m1} counts={new Map([[m1.id, ov.items]])} parts={[{ title: 'Алфавит', sub: '2 стр.', done: true }]} score={[40, 54]} onPick={noop} onDialog={noop} onPart={noop} onPractice={noop} onCheck={noop} onDrill={noop} onProgress={noop} onSettings={noop} dot={false} />,
+    <Course modules={data.modules} module={m1} counts={new Map([[m1.id, ov.items]])} parts={[{ title: 'Алфавит', sub: '2 стр.', done: true }]} prep="слова и фразы со звуком: 16" score={[40, 54]} onPick={noop} onPrep={noop} onDialog={noop} onPart={noop} onPractice={noop} onCheck={noop} onDrill={noop} onProgress={noop} onSettings={noop} dot={false} />,
   )
   expect(course).toContain(`начато 1 из ${items.length}`)
   expect(course).toContain(m1.goal)
@@ -62,6 +63,14 @@ test('курс: новое — только из модулей 1…N и отк�
   expect(course).toContain('<li class="done">')
   expect(course).toContain('Часть 1 · Алфавит')
   expect(course).toContain('последний итог: 40 из 54')
+  expect(course).toContain('Подготовка')
+  // подготовка: буквы сеткой, слова и фразы списками по разделам — с транскрипцией и переводом
+  const words = new Map(data.words.map((w) => [w.id, w]))
+  const prep = renderToStaticMarkup(<Prep module={m1} words={words} data={data} onBack={noop} />)
+  expect(prep).toContain('class="prep-abc"')
+  expect(prep).toContain('[viː ɡeːt ɛs diːɐ̯]')
+  expect(prep).toContain('Как дела?')
+  for (const t of prepOf(m1, (id) => words.get(id)?.pos === 'letter').lists) expect(prep).toContain(t.title)
   // «Прогресс» — слова (без букв), тот же обзор
   const progress = renderToStaticMarkup(<Progress title="Модуль 1 · Привет" ov={ov} each={[]} stored onBack={noop} />)
   expect(progress).toContain(`Модуль 1 · Привет · ${ws.filter(isLexeme).length} слов`)

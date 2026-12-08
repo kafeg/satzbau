@@ -13,6 +13,7 @@ import { first } from '../store/offline.ts'
 import { download, parse } from '../store/transfer.ts'
 import { Course } from './course/Course.tsx'
 import { Dialog } from './course/Dialog.tsx'
+import { Prep } from './course/Prep.tsx'
 import { Explain } from './course/Explain.tsx'
 import { Home } from './Home.tsx'
 import { Lesson } from './Lesson.tsx'
@@ -33,7 +34,7 @@ const heardOnly = (ex: AnyExercise) => ex.hows.every((h) => askOf(h) === 'intro'
 // home — «Тренажёр»; only — урок одного упражнения; без него — все вперемешку
 // course — урок курса (часть, домашка, итог): после него — к модулю; check — итог модуля, его счёт запоминается
 type From = { only?: string; course?: 'part' | 'practice' | 'check' }
-type Screen = { k: 'course' } | { k: 'dialog' } | { k: 'explain'; part: number } | { k: 'home' } | { k: 'progress' } | { k: 'settings' } | ({ k: 'lesson'; lesson: L } & From) | ({ k: 'result'; lesson: L } & From)
+type Screen = { k: 'course' } | { k: 'prep' } | { k: 'dialog' } | { k: 'explain'; part: number } | { k: 'home' } | { k: 'progress' } | { k: 'settings' } | ({ k: 'lesson'; lesson: L } & From) | ({ k: 'result'; lesson: L } & From)
 
 export function App() {
   const [data, setData] = useState<Data | null>(null)
@@ -120,6 +121,13 @@ export function App() {
     }
     return out
   }, [mods, byId, exs, mem, at, p.perDay, gate, isOpen])
+  // подпись подготовки: слова и фразы, буквы и сочетания модуля
+  const prepSub = useMemo(() => {
+    const ws = (mod?.items ?? []).flatMap((id) => byId.get(id) ?? [])
+    const abc = ws.filter((w) => w.pos === 'letter').length
+    const rest = ws.length - abc
+    return [rest > 0 && `слова и фразы со звуком: ${rest}`, abc > 0 && `алфавит сеткой: ${abc}`].filter(Boolean).join(' · ')
+  }, [mod, byId])
   const why = useCallback((id: string) => sectionOf(mods, id), [mods])
   // части выбранного модуля (docs/course.md, «Модуль»): занятие — все элементы части, без лимита дня
   const ps = useMemo(() => (mod ? parts(mod) : []), [mod])
@@ -254,6 +262,7 @@ export function App() {
   const tabs = <TabBar tab={tab} dot={fresh} onTab={(t) => setScreen({ k: t === 'learn' ? 'home' : t })} />
   const toCourse = () => setScreen({ k: 'course' })
 
+  if (screen.k === 'prep' && data) return <Prep module={mod} words={byId} data={data} onBack={toCourse} />
   if (screen.k === 'dialog') return <Dialog module={mod} onExplain={() => (ps.length > 0 ? setScreen({ k: 'explain', part: 0 }) : toCourse())} onBack={toCourse} />
   if (screen.k === 'explain') {
     const i = screen.part
@@ -268,8 +277,10 @@ export function App() {
           module={mod}
           counts={counts}
           parts={partRows}
+          prep={prepSub}
           score={p.scores[mod.id]}
           onPick={(n) => setPref('module', n)}
+          onPrep={() => setScreen({ k: 'prep' })}
           onDialog={() => setScreen({ k: 'dialog' })}
           onPart={(part) => setScreen({ k: 'explain', part })}
           onPractice={beginPractice}

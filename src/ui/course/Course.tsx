@@ -1,5 +1,5 @@
-// Вкладка «Курс» (docs/course.md, «Модуль»): выбранный модуль — цель, сколько начато, шаги: диалог, части «теория →
-// занятие», домашка, итог; ниже — все модули, любой можно выбрать. Выбранный модуль — настройка: тренажёр гоняет модули 1…N.
+// Вкладка «Курс» (docs/course.md, «Модуль»): выбранный модуль — цель, сколько начато, шаги: подготовка, диалог, части
+// «теория → занятие», домашка, итог; ниже — все модули, любой можно выбрать. Выбранный модуль — настройка: тренажёр гоняет модули 1…N.
 import type { Module } from '../../core/course.ts'
 import type { Counts } from '../../core/lesson.ts'
 import { plural } from '../../core/text.ts'
@@ -12,9 +12,12 @@ type Props = {
   counts: Map<string, Counts>
   // части модуля: название, подпись (страницы, элементы занятия, сколько начато), всё начато
   parts: { title: string; sub: string; done: boolean }[]
+  // подпись подготовки: сколько слов и фраз, букв
+  prep: string
   // счёт последнего итога: [верно с первого раза, вопросов]
   score: [number, number] | undefined
   onPick: (n: number) => void
+  onPrep: () => void
   onDialog: () => void
   onPart: (i: number) => void
   onPractice: () => void
@@ -67,8 +70,10 @@ export function Course({
   module: m,
   counts,
   parts,
+  prep,
   score,
   onPick,
+  onPrep,
   onDialog,
   onPart,
   onPractice,
@@ -103,8 +108,9 @@ export function Course({
         </div>
       </div>
       <ul className="exl steps">
+        <Step n={1} title="Подготовка" sub={prep} on={onPrep} />
         <Step
-          n={1}
+          n={2}
           title="Диалог"
           sub={`${m.dialog.map((s) => `«${s.title}»`).join(', ')} · ${lines} реплик`}
           on={onDialog}
@@ -112,7 +118,7 @@ export function Course({
         {parts.map((p, i) => (
           <Step
             key={i}
-            n={i + 2}
+            n={i + 3}
             title={`Часть ${i + 1} · ${p.title}`}
             sub={p.sub}
             done={p.done}
@@ -120,14 +126,14 @@ export function Course({
           />
         ))}
         <Step
-          n={parts.length + 2}
+          n={parts.length + 3}
           title="Домашка"
           sub={`все ${total(c)} ${plural(total(c), ['элемент', 'элемента', 'элементов'])} модуля вперемешку, разными подачами`}
           on={onPractice}
           off={begun(c) === 0}
         />
         <Step
-          n={parts.length + 3}
+          n={parts.length + 4}
           title="Итог модуля"
           sub={`каждый элемент один раз${score ? ` · последний итог: ${score[0]} из ${score[1]}` : ''}`}
           on={onCheck}

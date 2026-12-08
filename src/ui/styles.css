@@ -2956,3 +2956,101 @@ main.course .bottom.pager .secondary {
   color: var(--text-2);
   font-size: var(--fs-caption);
 }
+
+/* подготовка модуля (course/Prep.tsx): сетка букв, карточка нажатой, списки слов и фраз со звуком */
+.prep {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+
+.prep-abc {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+  gap: var(--s2);
+}
+
+.prep-abc button {
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.prep-abc button.on {
+  border: 2px solid var(--accent);
+}
+
+.prep-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  margin-top: var(--s3);
+}
+
+/* кнопка «всё подряд» не уезжает со списком: «Стоп» всегда под рукой, вверху экрана */
+.prep-all {
+  position: sticky;
+  top: var(--s2);
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.prep-all button {
+  min-height: 48px;
+  padding: 0 var(--s5);
+}
+
+.prep-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prep-list li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+}
+
+.prep-list li.on .say-row {
+  border: 2px solid var(--accent);
+}
+
+.prep-list .example {
+  padding: var(--s2) var(--s3);
+  font-size: 14px;
+}
+
+.prep-list .example .de {
+  font-size: 15px;
+}
+
+.prep-tx {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px var(--s2);
+}
+
+.prep-de {
+  font-size: var(--fs-card);
+}
+
+.prep-ipa,
+.prep-ru {
+  color: var(--text-2);
+  font-size: 15px;
+}
+
+.prep-ru {
+  flex-basis: 100%;
+}

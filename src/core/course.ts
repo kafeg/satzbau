@@ -25,6 +25,17 @@ export function parts(m: Module): Part[] {
   })
 }
 
+// подготовка модуля (docs/course.md, «Подготовка»): буквы и сочетания — сеткой, остальное — списки по разделам в порядке
+// частей; в списке — элементы раздела в порядке модуля. letter — элемент алфавита
+export type Prep = { letters: string[]; lists: { title: string; items: string[] }[] }
+export function prep(m: Module, letter: (id: string) => boolean): Prep {
+  const lists = parts(m)
+    .flatMap((p) => p.sections)
+    .map((s) => ({ title: s.title, items: m.items.filter((i) => !letter(i) && s.explains.includes(i)) }))
+    .filter((l) => l.items.length > 0)
+  return { letters: m.items.filter(letter), lists }
+}
+
 // выбранный модуль в пределах курса: настройка могла остаться от курса длиннее
 export const current = (mods: Module[], n: number): Module | undefined => mods[Math.min(Math.max(1, n), mods.length) - 1]
 
