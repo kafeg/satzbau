@@ -19,9 +19,9 @@ import { type ImpPerson, impOptions, right as impRight } from './core/exercises/
 import { AUX, right as perfRight } from './core/exercises/perf.ts'
 import { right as plRight, typesFor, plural as plEx } from './core/exercises/plural.ts'
 import { words as wordsEx } from './core/exercises/words.ts'
-import { type Card, type Question, type Step, arrange, build, checkup, fieldOf, freshToday, overview, practice, questions, results, steps, varyOf, whole } from './core/lesson.ts'
+import { type Card, type Question, type Step, arrange, build, checkup, exam, fieldOf, freshToday, overview, practice, questions, results, steps, varyOf, whole } from './core/lesson.ts'
 import { pool } from './core/pool.ts'
-import { current as moduleOf, parts, upTo } from './core/course.ts'
+import { TESTS, current as moduleOf, parts, upTo } from './core/course.ts'
 import { answer, cards as lessonCards, count, current, done, next, start } from './core/run.ts'
 import { type Memory, apply, dueIn, empty, init, replay } from './core/srs.ts'
 import { type Answer, type How, type Theme, type Word, askOf, texted } from './core/types.ts'
@@ -241,7 +241,7 @@ function simulate(data: Data, exercises: AnyExercise[] = EXERCISES, set: Pick<Pr
 let SQL: Awaited<ReturnType<typeof initSqlJs>>
 // ученик проходит модуль 1 по шагам курса (App): каждая часть — занятие по всем её элементам, потом домашка и итог;
 // отвечает верно
-test('модуль 1 по частям: занятие части — все её элементы, домашка и итог — каждый элемент модуля один раз', async () => {
+test('модуль 1 по частям: занятие части — все её элементы, домашка — каждый элемент модуля один раз, тесты — каждый в одном', async () => {
   await init()
   SQL ??= await initSqlJs()
   const data = open(base())
@@ -275,15 +275,23 @@ test('модуль 1 по частям: занятие части — все е�
     expect(cards.filter((c) => c.fresh).map((c) => c.word.id).sort(), p.sections[0]!.id).toEqual([...p.items].sort())
     run(steps(cards, mem, can, varyOf(DEFAULTS), rnd))
   }
-  // домашка и итог: каждый элемент — одна карточка; в итоге без знакомства, основной подачей с вопросом
+  // домашка: каждый элемент — одна карточка
   const ws = m1.items.map((id) => byId.get(id)!)
   const cards = practice(ws, EXERCISES, mem, isOpen, rnd)
   expect(cards.map((c) => c.word.id).sort()).toEqual([...m1.items].sort())
   expect(cards.every((c) => !c.fresh)).toBe(true)
-  const ss = checkup(cards, can, rnd)
-  expect(ss.length).toBe(cards.length)
-  expect(ss.filter((s) => s.how !== quiz(s.cards[0]!.ex))).toEqual([])
-  expect(lessonCards(run(ss)).length).toBe(m1.items.length)
+  // тесты: элемент — в одном тесте, каждый один раз без знакомства; подача теста, где её у элемента нет — основная
+  const tested: string[] = []
+  for (const tt of TESTS) {
+    const cs = exam(ws, EXERCISES.filter((e) => tt.exs.includes(e.id)), isOpen)
+    const ss = checkup(cs, can, rnd, tt.how)
+    expect(ss.length, tt.id).toBe(cs.length)
+    expect(ss.filter((s) => s.how !== tt.how && s.cards[0]!.ex.has?.(s.cards[0]!.word, tt.how) !== false).map((s) => s.cards[0]!.word.id), tt.id).toEqual([])
+    expect(ss.filter((s) => s.how !== tt.how).every((s) => s.how === quiz(s.cards[0]!.ex))).toBe(true)
+    expect(lessonCards(run(ss)).length).toBe(cs.length)
+    tested.push(...cs.map((c) => c.word.id))
+  }
+  expect(tested.sort()).toEqual([...m1.items].sort())
 }, 120_000)
 
 const base = (): Database => new SQL.Database(gunzipSync(readFileSync('build/satzbau.sqlite.gz')))

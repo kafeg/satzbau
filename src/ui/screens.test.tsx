@@ -55,14 +55,15 @@ test('курс: новое — только из модулей 1…N и отк�
   expect(ov.fresh.every((c) => items.includes(c.word.id))).toBe(true)
   expect(ov.due.map((c) => `${c.ex.id} ${c.word.id}`)).toContain(`gender ${noun.id}`)
   const course = renderToStaticMarkup(
-    <Course modules={data.modules} module={m1} counts={new Map([[m1.id, ov.items]])} parts={[{ title: 'Алфавит', sub: '2 стр.', done: true }]} prep="слова и фразы со звуком: 16" score={[40, 54]} onPick={noop} onPrep={noop} onDialog={noop} onPart={noop} onPractice={noop} onCheck={noop} onDrill={noop} onProgress={noop} onSettings={noop} dot={false} />,
+    <Course modules={data.modules} module={m1} counts={new Map([[m1.id, ov.items]])} parts={[{ title: 'Алфавит', sub: '2 стр.', done: true }]} prep="слова и фразы со звуком: 16" tests={[{ title: 'Алфавит', sub: 'как читается в слове', n: 47, score: [40, 47] }]} onPick={noop} onPrep={noop} onDialog={noop} onPart={noop} onPractice={noop} onTest={noop} onDrill={noop} onProgress={noop} onSettings={noop} dot={false} />,
   )
   expect(course).toContain(`начато 1 из ${items.length}`)
   expect(course).toContain(m1.goal)
-  // шаги модуля: диалог, части, домашка, итог со счётом последней проверки
+  // шаги модуля: диалог, части, домашка, тесты со счётом последнего прохода
   expect(course).toContain('<li class="done">')
   expect(course).toContain('Часть 1 · Алфавит')
-  expect(course).toContain('последний итог: 40 из 54')
+  expect(course).toContain('Тест · Алфавит')
+  expect(course).toContain('как читается в слове: 47 вопросов по разу · последний: 40 из 47')
   expect(course).toContain('Подготовка')
   // подготовка: буквы сеткой, слова и фразы списками по разделам — с транскрипцией и переводом
   const words = new Map(data.words.map((w) => [w.id, w]))

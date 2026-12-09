@@ -189,15 +189,23 @@ export function practice(words: Word[], exs: AnyExercise[], m: Memory, open: (ex
   return shuffle(out, rnd)
 }
 
-// итог модуля: те же карточки без знакомства — каждая один раз основной подачей с вопросом (quiz); счёт — на экране итога
-export const checkup = (cards: Card[], can: (how: How, c: Card) => boolean, rnd: () => number): Step[] =>
-  steps(
-    cards.map((c) => ({ ...c, fresh: false })),
-    empty(),
-    can,
-    [],
-    rnd,
-  )
+// тест модуля (docs/course.md, «Тесты»): элемент — карточкой своего открытого входа из exs, в порядке модуля
+export const exam = (words: Word[], exs: AnyExercise[], open: (ex: AnyExercise) => boolean): Card[] =>
+  words.flatMap((word) => {
+    const ex = exs.find((x) => x.entry && open(x) && x.fits(word))
+    return ex ? [{ ex, word, fresh: false }] : []
+  })
+
+// шаги теста: каждая карточка один раз вперемешку, без знакомства, подачей теста (how); у элемента её нет — основной с
+// вопросом (quiz)
+export function checkup(cards: Card[], can: (how: How, c: Card) => boolean, rnd: () => number, how?: How): Step[] {
+  return steps(shuffle([...cards], rnd), empty(), can, [], rnd).map((s) => {
+    const c = s.cards[0]!
+    if (!how || !c.ex.hows.includes(how)) return s
+    const card = c.ex.ask ? { ...c, q: c.ex.ask(c.word, undefined, rnd(), c.open, how) } : c
+    return can(how, card) && answerable(how, card) ? { ...s, how, cards: [card] } : s
+  })
+}
 
 // ответить этой подачей у карточки можно: она есть у элемента (Exercise.has); письмом и голосом — если есть верная форма
 // (у «kein Pl.» нет). Микрофон и распознавание заранее не проверяем: не сработали — это видно на самой карточке

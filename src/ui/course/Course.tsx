@@ -1,5 +1,5 @@
 // Вкладка «Курс» (docs/course.md, «Модуль»): выбранный модуль — цель, сколько начато, шаги: подготовка, диалог, части
-// «теория → занятие», домашка, итог; ниже — все модули, любой можно выбрать. Выбранный модуль — настройка: тренажёр гоняет модули 1…N.
+// «теория → занятие», домашка, тесты; ниже — все модули, любой можно выбрать. Выбранный модуль — настройка: тренажёр гоняет модули 1…N.
 import type { Module } from '../../core/course.ts'
 import type { Counts } from '../../core/lesson.ts'
 import { plural } from '../../core/text.ts'
@@ -14,14 +14,14 @@ type Props = {
   parts: { title: string; sub: string; done: boolean }[]
   // подпись подготовки: сколько слов и фраз, букв
   prep: string
-  // счёт последнего итога: [верно с первого раза, вопросов]
-  score: [number, number] | undefined
+  // тесты модуля: название, подача, вопросов, счёт последнего прохода [верно с первого раза, вопросов]
+  tests: { title: string; sub: string; n: number; score?: [number, number] }[]
   onPick: (n: number) => void
   onPrep: () => void
   onDialog: () => void
   onPart: (i: number) => void
   onPractice: () => void
-  onCheck: () => void
+  onTest: (i: number) => void
   onDrill: () => void
   onProgress: () => void
   onSettings: () => void
@@ -71,13 +71,13 @@ export function Course({
   counts,
   parts,
   prep,
-  score,
+  tests,
   onPick,
   onPrep,
   onDialog,
   onPart,
   onPractice,
-  onCheck,
+  onTest,
   onDrill,
   onProgress,
   onSettings,
@@ -132,13 +132,16 @@ export function Course({
           on={onPractice}
           off={begun(c) === 0}
         />
-        <Step
-          n={parts.length + 4}
-          title="Итог модуля"
-          sub={`каждый элемент один раз${score ? ` · последний итог: ${score[0]} из ${score[1]}` : ''}`}
-          on={onCheck}
-          off={begun(c) === 0}
-        />
+        {tests.map((t, i) => (
+          <Step
+            key={t.title}
+            n={parts.length + 4 + i}
+            title={`Тест · ${t.title}`}
+            sub={`${t.sub}: ${t.n} ${plural(t.n, ['вопрос', 'вопроса', 'вопросов'])} по разу${t.score ? ` · последний: ${t.score[0]} из ${t.score[1]}` : ''}`}
+            on={() => onTest(i)}
+            off={begun(c) === 0}
+          />
+        ))}
       </ul>
       <div>
         <div className="section">Модули</div>

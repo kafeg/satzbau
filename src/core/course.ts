@@ -1,5 +1,7 @@
 // Курс (docs/course.md): модули по порядку. Модуль — слой над упражнениями: выбирает элементы и открывает упражнения,
 // но ни одно упражнение и ни урок о модулях не знают — App передаёт уроку пул и предикат «упражнение открыто».
+import type { How } from './types.ts'
+
 export type Ref = { url: string; label: string; license: string }
 // реплика: id — фраза Tatoeba (t:…), без него — из источника сцены
 export type Line = { who: string; de: string; ru: string; id?: string }
@@ -35,6 +37,13 @@ export function prep(m: Module, letter: (id: string) => boolean): Prep {
     .filter((l) => l.items.length > 0)
   return { letters: m.items.filter(letter), lists }
 }
+
+// тесты модуля (docs/course.md, «Тесты»): входы теста (id упражнений) и его подача; элемент модуля — в тесте своего входа
+export type Test = { id: string; title: string; sub: string; exs: string[]; how: How }
+export const TESTS: Test[] = [
+  { id: 'abc', title: 'Алфавит', sub: 'как читается в слове', exs: ['alphabet'], how: 'word' },
+  { id: 'tr', title: 'Переведите', sub: 'с русского на немецкий', exs: ['words', 'phrasebook'], how: 'ru' },
+]
 
 // выбранный модуль в пределах курса: настройка могла остаться от курса длиннее
 export const current = (mods: Module[], n: number): Module | undefined => mods[Math.min(Math.max(1, n), mods.length) - 1]

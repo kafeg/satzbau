@@ -2,8 +2,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { AnyExercise } from '../core/exercises/exercise.ts'
 import { EXERCISES } from '../core/exercises/index.ts'
-import { current, opener, parts, sectionOf, upTo } from '../core/course.ts'
-import { type Card, type Counts, type Overview, build, checkup, fieldOf, overview, practice, steps, varyOf, whole } from '../core/lesson.ts'
+import { TESTS, type Test, current, opener, parts, sectionOf, upTo } from '../core/course.ts'
+import { type Card, type Counts, type Overview, build, checkup, exam, fieldOf, overview, practice, steps, varyOf, whole } from '../core/lesson.ts'
 import { type Lesson as L, asked as questionsOf, firstTry, start } from '../core/run.ts'
 import { type Memory, apply, empty, init, replay } from '../core/srs.ts'
 import { type Answer, type How, type Lexeme, type Word, askOf, ipaOf, isLexeme } from '../core/types.ts'
@@ -32,8 +32,8 @@ const KIND: Record<Exclude<Word['pos'], Lexeme['pos']>, string> = { letter: 'А�
 const heardOnly = (ex: AnyExercise) => ex.hows.every((h) => askOf(h) === 'intro' || askOf(h) === 'listen')
 
 // home — «Тренажёр»; only — урок одного упражнения; без него — все вперемешку
-// course — урок курса (часть, домашка, итог): после него — к модулю; check — итог модуля, его счёт запоминается
-type From = { only?: string; course?: 'part' | 'practice' | 'check' }
+// course — урок курса (часть, домашка, тест): после него — к модулю; test — id теста модуля, его счёт запоминается
+type From = { only?: string; course?: 'part' | 'practice' | 'test'; test?: string }
 type Screen = { k: 'course' } | { k: 'prep' } | { k: 'dialog' } | { k: 'explain'; part: number } | { k: 'home' } | { k: 'progress' } | { k: 'settings' } | ({ k: 'lesson'; lesson: L } & From) | ({ k: 'result'; lesson: L } & From)
 
 export function App() {
@@ -163,9 +163,17 @@ export function App() {
     const cards = practice(modWords(), exs, mem ?? empty(), isOpen, Math.random)
     go(cards.length > 0 ? lessonOf(cards) : null, 'practice')
   }
-  const beginCheck = () => {
-    const cards = practice(modWords(), exs, mem ?? empty(), isOpen, Math.random)
-    go(cards.length > 0 ? start(checkup(cards, can, Math.random)) : null, 'check')
+  // тесты модуля (docs/course.md, «Тесты»): только те, где у модуля есть элементы
+  const tests = useMemo(
+    () =>
+      TESTS.map((t) => ({ t, cards: exam(mod ? mod.items.flatMap((id) => byId.get(id) ?? []) : [], exs.filter((e) => t.exs.includes(e.id)), isOpen) })).filter(
+        (x) => x.cards.length > 0,
+      ),
+    [mod, byId, exs, isOpen],
+  )
+  const scoreKey = (t: string) => `${mod?.id}:${t}`
+  const beginTest = (t: Test, cards: Card[]) => {
+    if (cards.length > 0) setScreen({ k: 'lesson', lesson: start(checkup(cards, can, Math.random, t.how)), course: 'test', test: t.id })
   }
 
   const begin = (extra: number, only?: string) => {
@@ -234,7 +242,7 @@ export function App() {
         why={why}
         onRecord={record}
         onDone={(l) => {
-          if (screen.course === 'check' && mod) setPref('scores', { ...p.scores, [mod.id]: [firstTry(l), questionsOf(l).length] })
+          if (screen.test) setPref('scores', { ...p.scores, [scoreKey(screen.test)]: [firstTry(l), questionsOf(l).length] })
           setScreen({ k: 'result', lesson: l, only: screen.only, course: screen.course })
         }}
         onClose={() => setScreen({ k: screen.course ? 'course' : 'home' })}
@@ -278,13 +286,13 @@ export function App() {
           counts={counts}
           parts={partRows}
           prep={prepSub}
-          score={p.scores[mod.id]}
+          tests={tests.map(({ t, cards }) => ({ title: t.title, sub: t.sub, n: cards.length, score: p.scores[scoreKey(t.id)] }))}
           onPick={(n) => setPref('module', n)}
           onPrep={() => setScreen({ k: 'prep' })}
           onDialog={() => setScreen({ k: 'dialog' })}
           onPart={(part) => setScreen({ k: 'explain', part })}
           onPractice={beginPractice}
-          onCheck={beginCheck}
+          onTest={(i) => beginTest(tests[i]!.t, tests[i]!.cards)}
           onDrill={() => setScreen({ k: 'home' })}
           onProgress={() => setScreen({ k: 'progress' })}
           onSettings={() => setScreen({ k: 'settings' })}
