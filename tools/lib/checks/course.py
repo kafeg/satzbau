@@ -46,12 +46,16 @@ def check(words, letters, sources, errors):
 
 
 def steps(m, items, err):
-    """Части: разделы по порядку, каждый один раз; каждый элемент модуля объясняет раздел модуля — иначе он не попадёт
-    ни в одно занятие части (docs/course.md, «Части»)."""
+    """Части и «Почитать»: вместе все разделы по порядку, каждый один раз; раздел «Почитать» ничего не объясняет;
+    каждый элемент модуля объясняет раздел модуля — иначе он не попадёт ни в одно занятие части (docs/course.md, «Части»)."""
     ids = [s.get('id') for s in m['sections']]
     flat = [x for st in m['steps'] for x in (st if isinstance(st, list) else [st])]
-    if not all(isinstance(st, list) and st for st in m['steps']) or flat != ids:
-        err('steps', f'steps {m["steps"]}: части — непустые списки id разделов, все разделы по порядку {ids}')
+    read = m['read'] if isinstance(m['read'], list) else [m['read']]
+    if not all(isinstance(st, list) and st for st in m['steps']) or flat + read != ids:
+        err('steps', f'steps {m["steps"]} и read {m["read"]}: части — непустые списки id разделов, потом «Почитать»; '
+                     f'вместе все разделы по порядку {ids}')
+    if busy := [s['id'] for s in m['sections'] if s.get('id') in read and s.get('explains')]:
+        err('steps', f'{", ".join(busy)}: раздел «Почитать» без занятия — explains пустой')
     told = {x for s in m['sections'] for x in s.get('explains', [])}
     alone = [i for i in items if i not in told]
     if alone:

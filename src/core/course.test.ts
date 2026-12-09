@@ -1,10 +1,11 @@
 import { expect, test } from 'vitest'
-import { type Module, current, opener, parts, prep, sectionOf, tatoeba, upTo } from './course.ts'
+import { type Module, current, opener, parts, prep, reading, sectionOf, tatoeba, upTo } from './course.ts'
 
 const mod = (n: number, items: string[], opens: string[], explains: string[][] = []): Module => ({
   id: `m${n}`, n, title: `M${n}`, goal: '', items, opens, dialog: [],
   sections: explains.map((e, i) => ({ id: `s${n}${i}`, title: '', text: '', explains: e, refs: [] })),
   steps: explains.map((_, i) => [`s${n}${i}`]),
+  read: [],
 })
 const MODS = [mod(1, ['f:hallo', 'l:a'], ['words', 'alphabet'], [['l:a'], ['f:hallo']]), mod(2, ['n:Frau'], ['gender'], [['gender-e']])]
 
@@ -32,6 +33,11 @@ test('части модуля: разделы по steps, занятие — э�
     [['s10', 's11'], ['l:a', 'l:b']],
     [['s12'], ['f:hallo']],
   ])
+})
+
+test('«Почитать»: разделы read по порядку модуля, без занятия', () => {
+  const m = { ...mod(1, ['f:hallo'], ['words'], [['f:hallo'], [], []]), steps: [['s10']], read: ['s11', 's12'] }
+  expect([reading(m).sections.map((s) => s.id), reading(m).items]).toEqual([['s11', 's12'], []])
 })
 
 test('подготовка: буквы сеткой, слова и фразы списками по разделам в порядке частей', () => {

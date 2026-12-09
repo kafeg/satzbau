@@ -5,7 +5,7 @@ import { type Module, type Scene, tatoeba } from '../../core/course.ts'
 import { record } from '../../store/audio.ts'
 import { Say, Speaker } from '../answer/Say.tsx'
 
-type Props = { module: Module; onExplain: () => void; onBack: () => void }
+type Props = { module: Module; onBack: () => void }
 
 // запись — файлом в памяти (store/audio.ts)
 function Record({ file }: { file: string }) {
@@ -95,7 +95,7 @@ function Sources({ scene }: { scene: Scene }) {
   )
 }
 
-export function Dialog({ module, onExplain, onBack }: Props) {
+export function Dialog({ module, onBack }: Props) {
   const [i, setI] = useState(0)
   const n = module.dialog.length
   // новая страница — сверху
@@ -122,8 +122,8 @@ export function Dialog({ module, onExplain, onBack }: Props) {
       <Lines scene={s} />
       <div className="bottom">
         <Sources scene={s} />
-        <button className="primary" onClick={() => (last ? onExplain() : setI(i + 1))}>
-          {last ? 'Дальше: часть 1' : `Дальше: «${module.dialog[i + 1]!.title}»`}
+        <button className="primary" onClick={() => (last ? onBack() : setI(i + 1))}>
+          {last ? 'Готово' : `Дальше: «${module.dialog[i + 1]!.title}»`}
         </button>
       </div>
     </main>

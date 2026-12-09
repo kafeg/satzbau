@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { AnyExercise } from '../core/exercises/exercise.ts'
 import { EXERCISES } from '../core/exercises/index.ts'
-import { TESTS, type Test, current, opener, parts, sectionOf, upTo } from '../core/course.ts'
+import { TESTS, type Test, current, opener, parts, reading, sectionOf, upTo } from '../core/course.ts'
 import { type Card, type Counts, type Overview, build, checkup, exam, fieldOf, overview, practice, steps, varyOf, whole } from '../core/lesson.ts'
 import { type Lesson as L, asked as questionsOf, firstTry, start } from '../core/run.ts'
 import { type Memory, apply, empty, init, replay } from '../core/srs.ts'
@@ -34,7 +34,7 @@ const heardOnly = (ex: AnyExercise) => ex.hows.every((h) => askOf(h) === 'intro'
 // home — «Тренажёр»; only — урок одного упражнения; без него — все вперемешку
 // course — урок курса (часть, домашка, тест): после него — к модулю; test — id теста модуля, его счёт запоминается
 type From = { only?: string; course?: 'part' | 'practice' | 'test'; test?: string }
-type Screen = { k: 'course' } | { k: 'prep' } | { k: 'dialog' } | { k: 'explain'; part: number } | { k: 'home' } | { k: 'progress' } | { k: 'settings' } | ({ k: 'lesson'; lesson: L } & From) | ({ k: 'result'; lesson: L } & From)
+type Screen = { k: 'course' } | { k: 'prep' } | { k: 'dialog' } | { k: 'explain'; part: number } | { k: 'read' } | { k: 'home' } | { k: 'progress' } | { k: 'settings' } | ({ k: 'lesson'; lesson: L } & From) | ({ k: 'result'; lesson: L } & From)
 
 export function App() {
   const [data, setData] = useState<Data | null>(null)
@@ -271,11 +271,15 @@ export function App() {
   const toCourse = () => setScreen({ k: 'course' })
 
   if (screen.k === 'prep' && data) return <Prep module={mod} words={byId} data={data} onBack={toCourse} />
-  if (screen.k === 'dialog') return <Dialog module={mod} onExplain={() => (ps.length > 0 ? setScreen({ k: 'explain', part: 0 }) : toCourse())} onBack={toCourse} />
+  if (screen.k === 'dialog') return <Dialog module={mod} onBack={toCourse} />
   if (screen.k === 'explain') {
     const i = screen.part
     const first = ps.slice(0, i).reduce((n, pt) => n + pt.sections.length, 0)
-    return <Explain key={i} part={ps[i]!} n={i + 1} first={first} words={byId} onStart={() => (ps[i]!.items.length > 0 ? beginPart(i) : toCourse())} onBack={toCourse} />
+    return <Explain key={i} part={ps[i]!} title={`Часть ${i + 1}`} first={first} words={byId} onStart={() => (ps[i]!.items.length > 0 ? beginPart(i) : toCourse())} onBack={toCourse} />
+  }
+  if (screen.k === 'read') {
+    const r = reading(mod)
+    return <Explain part={r} title="Почитать" first={mod.sections.length - r.sections.length} words={byId} onStart={toCourse} onBack={toCourse} />
   }
   if (screen.k === 'course')
     return (
@@ -286,10 +290,12 @@ export function App() {
           counts={counts}
           parts={partRows}
           prep={prepSub}
+          read={mod ? reading(mod).sections.map((s) => s.title) : []}
           tests={tests.map(({ t, cards }) => ({ title: t.title, sub: t.sub, n: cards.length, score: p.scores[scoreKey(t.id)] }))}
           onPick={(n) => setPref('module', n)}
           onPrep={() => setScreen({ k: 'prep' })}
           onDialog={() => setScreen({ k: 'dialog' })}
+          onRead={() => setScreen({ k: 'read' })}
           onPart={(part) => setScreen({ k: 'explain', part })}
           onPractice={beginPractice}
           onTest={(i) => beginTest(tests[i]!.t, tests[i]!.cards)}

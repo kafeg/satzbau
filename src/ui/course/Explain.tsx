@@ -1,4 +1,5 @@
-// Теория части модуля (docs/course.md, «Модуль»): раздел — страница, «Назад» и «Дальше»; после последней — занятие части.
+// Теория части модуля и «Почитать» (docs/course.md, «Шаги модуля»): раздел — страница, «Назад» и «Дальше»; после
+// последней — занятие части, если у неё есть элементы.
 import { useEffect, useState } from 'react'
 import type { Part } from '../../core/course.ts'
 import type { Word } from '../../core/types.ts'
@@ -6,15 +7,15 @@ import { Section } from './Section.tsx'
 
 type Props = {
   part: Part
-  // номер части с 1 и номер её первого раздела в модуле: страницы нумеруются по модулю
-  n: number
+  // заголовок («Часть 2», «Почитать») и номер первого раздела в модуле: страницы нумеруются по модулю
+  title: string
   first: number
   words: Map<string, Word>
   onStart: () => void
   onBack: () => void
 }
 
-export function Explain({ part, n, first, words, onStart, onBack }: Props) {
+export function Explain({ part, title, first, words, onStart, onBack }: Props) {
   const [i, setI] = useState(0)
   const ss = part.sections
   // новая страница — сверху
@@ -30,7 +31,7 @@ export function Explain({ part, n, first, words, onStart, onBack }: Props) {
           ‹
         </button>
         <h1>
-          Часть {n} · {i + 1} из {ss.length}
+          {title} · {i + 1} из {ss.length}
         </h1>
       </header>
       <Section key={s.id} s={s} n={first + i + 1} words={words} />

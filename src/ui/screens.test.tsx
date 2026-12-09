@@ -55,16 +55,17 @@ test('курс: новое — только из модулей 1…N и отк�
   expect(ov.fresh.every((c) => items.includes(c.word.id))).toBe(true)
   expect(ov.due.map((c) => `${c.ex.id} ${c.word.id}`)).toContain(`gender ${noun.id}`)
   const course = renderToStaticMarkup(
-    <Course modules={data.modules} module={m1} counts={new Map([[m1.id, ov.items]])} parts={[{ title: 'Алфавит', sub: '2 стр.', done: true }]} prep="слова и фразы со звуком: 16" tests={[{ title: 'Алфавит', sub: 'как читается в слове', n: 47, score: [40, 47] }]} onPick={noop} onPrep={noop} onDialog={noop} onPart={noop} onPractice={noop} onTest={noop} onDrill={noop} onProgress={noop} onSettings={noop} dot={false} />,
+    <Course modules={data.modules} module={m1} counts={new Map([[m1.id, ov.items]])} parts={[{ title: 'Алфавит', sub: '2 стр.', done: true }]} prep="слова и фразы со звуком: 16" read={['Немецкий — откуда он']} tests={[{ title: 'Алфавит', sub: 'как читается в слове', n: 47, score: [40, 47] }]} onPick={noop} onPrep={noop} onDialog={noop} onRead={noop} onPart={noop} onPractice={noop} onTest={noop} onDrill={noop} onProgress={noop} onSettings={noop} dot={false} />,
   )
   expect(course).toContain(`начато 1 из ${items.length}`)
   expect(course).toContain(m1.goal)
-  // шаги модуля: диалог, части, домашка, тесты со счётом последнего прохода
+  // пять частей: подготовка, теория (части), домашка, тесты со счётом последнего прохода, дополнительно
+  expect(course.match(/<div class="section">\d · [^<]+<\/div>/g)).toEqual(
+    ['1 · Подготовка', '2 · Теория', '3 · Домашка', '4 · Тесты', '5 · Дополнительно'].map((x) => `<div class="section">${x}</div>`),
+  )
   expect(course).toContain('<li class="done">')
-  expect(course).toContain('Часть 1 · Алфавит')
-  expect(course).toContain('Тест · Алфавит')
+  expect(course).toContain('Почитать')
   expect(course).toContain('как читается в слове: 47 вопросов по разу · последний: 40 из 47')
-  expect(course).toContain('Подготовка')
   // подготовка: буквы сеткой, слова и фразы списками по разделам — с транскрипцией и переводом
   const words = new Map(data.words.map((w) => [w.id, w]))
   const prep = renderToStaticMarkup(<Prep module={m1} words={words} data={data} onBack={noop} />)

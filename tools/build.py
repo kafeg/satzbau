@@ -73,9 +73,11 @@ CREATE TABLE frames (cell TEXT NOT NULL, i INTEGER NOT NULL, sentence INTEGER NO
 -- числа (numbers/, tools/lib/nums.py): ступень правила сложения; n — порядок новых; text — правило на знакомстве; shown —
 -- числа знакомства; words — числа ступени и написания [[47, ["siebenundvierzig"]]], первое — основное
 -- курс (tools/lib/course.py, docs/course.md): n — порядок модулей; items — элементы по порядку (буквы раскрыты), opens —
--- id упражнений; dialog и sections — сцены и разделы как в course/, источники — ссылками для экрана (refs)
+-- id упражнений; dialog и sections — сцены и разделы как в course/, источники — ссылками для экрана (refs); steps — части,
+-- read — разделы «Почитать»
 CREATE TABLE modules (id TEXT PRIMARY KEY, n INTEGER NOT NULL, title TEXT NOT NULL, goal TEXT NOT NULL, items TEXT NOT NULL,
-  opens TEXT NOT NULL, dialog TEXT NOT NULL, sections TEXT NOT NULL, steps TEXT NOT NULL);
+  opens TEXT NOT NULL, dialog TEXT NOT NULL, sections TEXT NOT NULL, steps TEXT NOT NULL,
+  read TEXT NOT NULL);
 -- готовые фразы модулей (docs/course.md): элемент t:<id Tatoeba>, n — порядок по курсу; de и ru — текст и прямой перевод
 CREATE TABLE phrases (id TEXT PRIMARY KEY, n INTEGER NOT NULL, de TEXT NOT NULL, ru TEXT NOT NULL, ipa TEXT);
 CREATE TABLE numbers (id TEXT PRIMARY KEY, n INTEGER NOT NULL, title TEXT NOT NULL, text TEXT NOT NULL,
@@ -271,9 +273,9 @@ def main():
             sys.exit(f'{name}: {", ".join(miss)}, таких записей нет (сначала verify.py)')
         dialog = [{**{x: v for x, v in sc.items() if x != 'sources'}, 'refs': module_refs(src, sc.get('sources', []))} for sc in m['dialog']]
         sections = [{**{x: v for x, v in sc.items() if x != 'sources'}, 'refs': module_refs(src, sc['sources'])} for sc in m['sections']]
-        db.execute('INSERT INTO modules VALUES (?,?,?,?,?,?,?,?,?)', (m['id'], k, m['title'], m['goal'], json.dumps(items, ensure_ascii=False),
+        db.execute('INSERT INTO modules VALUES (?,?,?,?,?,?,?,?,?,?)', (m['id'], k, m['title'], m['goal'], json.dumps(items, ensure_ascii=False),
                    json.dumps(m['opens']), json.dumps(dialog, ensure_ascii=False), json.dumps(sections, ensure_ascii=False),
-                   json.dumps(m['steps'])))
+                   json.dumps(m['steps']), json.dumps(m['read'])))
     db.commit()
     db.execute('VACUUM')
     db.close()

@@ -1,5 +1,6 @@
-// Вкладка «Курс» (docs/course.md, «Модуль»): выбранный модуль — цель, сколько начато, шаги: подготовка, диалог, части
-// «теория → занятие», домашка, тесты; ниже — все модули, любой можно выбрать. Выбранный модуль — настройка: тренажёр гоняет модули 1…N.
+// Вкладка «Курс» (docs/course.md, «Шаги модуля»): выбранный модуль — цель, сколько начато, пять частей: подготовка,
+// теория (части «страницы → занятие»), домашка, тесты, дополнительно (диалог, «Почитать»); ниже — все модули, любой можно выбрать. Выбранный модуль — настройка: тренажёр гоняет модули 1…N.
+import type { ReactNode } from 'react'
 import type { Module } from '../../core/course.ts'
 import type { Counts } from '../../core/lesson.ts'
 import { plural } from '../../core/text.ts'
@@ -14,11 +15,14 @@ type Props = {
   parts: { title: string; sub: string; done: boolean }[]
   // подпись подготовки: сколько слов и фраз, букв
   prep: string
+  // заголовки разделов «Почитать»
+  read: string[]
   // тесты модуля: название, подача, вопросов, счёт последнего прохода [верно с первого раза, вопросов]
   tests: { title: string; sub: string; n: number; score?: [number, number] }[]
   onPick: (n: number) => void
   onPrep: () => void
   onDialog: () => void
+  onRead: () => void
   onPart: (i: number) => void
   onPractice: () => void
   onTest: (i: number) => void
@@ -28,9 +32,22 @@ type Props = {
   dot: boolean
 }
 
+// часть модуля: заголовок с номером, шаги списком
+function Part({ n, title, children }: { n: number; title: string; children: ReactNode }) {
+  return (
+    <div>
+      <div className="section">
+        {n} · {title}
+      </div>
+      <ul className="exl steps">{children}</ul>
+    </div>
+  )
+}
+
 const begun = (c?: Counts) => (c ? c.learned + c.learning : 0)
 const total = (c?: Counts) => (c ? c.learned + c.learning + c.untouched : 0)
 
+// строка шага; n — номер части теории: кружок, у начатой целиком — закрашен
 function Step({
   n,
   title,
@@ -39,7 +56,7 @@ function Step({
   off,
   done,
 }: {
-  n: number
+  n?: number
   title: string
   sub: string
   on: () => void
@@ -50,7 +67,7 @@ function Step({
     <li className={done ? 'done' : ''}>
       <button className="exr" onClick={on} disabled={off}>
         <span>
-          <span className="n">{n}</span>
+          {n !== undefined && <span className="n">{n}</span>}
           <span>
             <span className="t">{title}</span>
             <span className="s">{sub}</span>
@@ -71,10 +88,12 @@ export function Course({
   counts,
   parts,
   prep,
+  read,
   tests,
   onPick,
   onPrep,
   onDialog,
+  onRead,
   onPart,
   onPractice,
   onTest,
@@ -107,42 +126,45 @@ export function Course({
           начато {begun(c)} из {total(c)}
         </div>
       </div>
-      <ul className="exl steps">
-        <Step n={1} title="Подготовка" sub={prep} on={onPrep} />
-        <Step
-          n={2}
-          title="Диалог"
-          sub={`${m.dialog.map((s) => `«${s.title}»`).join(', ')} · ${lines} реплик`}
-          on={onDialog}
-        />
+      <Part n={1} title="Подготовка">
+        <Step title="Слова, фразы, алфавит" sub={prep} on={onPrep} />
+      </Part>
+      <Part n={2} title="Теория">
         {parts.map((p, i) => (
-          <Step
-            key={i}
-            n={i + 3}
-            title={`Часть ${i + 1} · ${p.title}`}
-            sub={p.sub}
-            done={p.done}
-            on={() => onPart(i)}
-          />
+          <Step key={i} n={i + 1} title={p.title} sub={p.sub} done={p.done} on={() => onPart(i)} />
         ))}
+      </Part>
+      <Part n={3} title="Домашка">
         <Step
-          n={parts.length + 3}
-          title="Домашка"
-          sub={`все ${total(c)} ${plural(total(c), ['элемент', 'элемента', 'элементов'])} модуля вперемешку, разными подачами`}
+          title="Всё вперемешку"
+          sub={`${total(c)} ${plural(total(c), ['элемент', 'элемента', 'элементов'])} модуля, разными подачами`}
           on={onPractice}
           off={begun(c) === 0}
         />
-        {tests.map((t, i) => (
+      </Part>
+      {tests.length > 0 && (
+        <Part n={4} title="Тесты">
+          {tests.map((t, i) => (
+            <Step
+              key={t.title}
+              title={t.title}
+              sub={`${t.sub}: ${t.n} ${plural(t.n, ['вопрос', 'вопроса', 'вопросов'])} по разу${t.score ? ` · последний: ${t.score[0]} из ${t.score[1]}` : ''}`}
+              on={() => onTest(i)}
+              off={begun(c) === 0}
+            />
+          ))}
+        </Part>
+      )}
+      <Part n={5} title="Дополнительно">
+        {m.dialog.length > 0 && (
           <Step
-            key={t.title}
-            n={parts.length + 4 + i}
-            title={`Тест · ${t.title}`}
-            sub={`${t.sub}: ${t.n} ${plural(t.n, ['вопрос', 'вопроса', 'вопросов'])} по разу${t.score ? ` · последний: ${t.score[0]} из ${t.score[1]}` : ''}`}
-            on={() => onTest(i)}
-            off={begun(c) === 0}
+            title="Диалог"
+            sub={`${m.dialog.map((s) => `«${s.title}»`).join(', ')} · ${lines} реплик`}
+            on={onDialog}
           />
-        ))}
-      </ul>
+        )}
+        {read.length > 0 && <Step title="Почитать" sub={read.join(' · ')} on={onRead} />}
+      </Part>
       <div>
         <div className="section">Модули</div>
         <ul className="list mods">

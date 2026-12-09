@@ -54,6 +54,15 @@ en-wp-orth:
 ru-wp-translit:
   url: https://ru.wikipedia.org/wiki/Немецко-русская_практическая_транскрипция
   license: CC BY-SA 4.0
+ru-wp-de:
+  url: https://ru.wikipedia.org/wiki/Немецкий_язык
+  license: CC BY-SA 4.0
+ru-wp-dehist:
+  url: https://ru.wikipedia.org/wiki/История_немецкого_языка
+  license: CC BY-SA 4.0
+ru-wp-abc:
+  url: https://ru.wikipedia.org/wiki/Немецкий_алфавит
+  license: CC BY-SA 4.0
 de-wikt-kein:
   url: https://de.wiktionary.org/wiki/kein
   license: CC BY-SA 4.0

@@ -13,8 +13,9 @@ export type Table =
   | { kind: 'rules'; rows: string[][] }
   | { kind: 'phrases'; rows: string[][] }
 export type Section = { id: string; title: string; text: string; table?: Table; note?: string; explains: string[]; refs: Ref[] }
-// n — номер с 1; items — элементы по порядку показа; opens — id упражнений; steps — части: id разделов по порядку
-export type Module = { id: string; n: number; title: string; goal: string; items: string[]; opens: string[]; dialog: Scene[]; sections: Section[]; steps: string[][] }
+// n — номер с 1; items — элементы по порядку показа; opens — id упражнений; steps — части: id разделов по порядку; read —
+// разделы «Почитать»
+export type Module = { id: string; n: number; title: string; goal: string; items: string[]; opens: string[]; dialog: Scene[]; sections: Section[]; steps: string[][]; read: string[] }
 
 // часть модуля (docs/course.md, «Части»): страницы теории, потом занятие по всем элементам, которые они объясняют
 export type Part = { sections: Section[]; items: string[] }
@@ -26,6 +27,9 @@ export function parts(m: Module): Part[] {
     return { sections, items: m.items.filter((i) => told.has(i)) }
   })
 }
+
+// «Почитать» (docs/course.md, «Шаги модуля»): разделы без занятия — страницами, как теория части
+export const reading = (m: Module): Part => ({ sections: m.sections.filter((s) => m.read.includes(s.id)), items: [] })
 
 // подготовка модуля (docs/course.md, «Подготовка»): буквы и сочетания — сеткой, остальное — списки по разделам в порядке
 // частей; в списке — элементы раздела в порядке модуля. letter — элемент алфавита

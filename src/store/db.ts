@@ -203,6 +203,7 @@ export function open(db: Database): Data {
     dialog: json(r.dialog) as Scene[],
     sections: json(r.sections) as Section[],
     steps: json(r.steps) as string[][],
+    read: json(r.read) as string[],
   }))
   return {
     meta,
